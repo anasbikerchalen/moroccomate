@@ -362,6 +362,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-2",
@@ -481,6 +489,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: [],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-3",
@@ -600,6 +616,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-4",
@@ -719,6 +743,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-5",
@@ -838,6 +870,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-6",
@@ -957,6 +997,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-7",
@@ -1076,6 +1124,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-8",
@@ -1195,6 +1251,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: ['halal'],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-9",
@@ -1314,6 +1378,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-10",
@@ -1431,6 +1503,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-11",
@@ -1550,6 +1630,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-12",
@@ -1669,6 +1757,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-13",
@@ -1788,6 +1884,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: ['halal'],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-14",
@@ -1907,6 +2011,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-15",
@@ -2026,6 +2138,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-16",
@@ -2145,6 +2265,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: ['halal'],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-17",
@@ -2262,6 +2390,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-18",
@@ -2381,6 +2517,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-19",
@@ -2500,6 +2644,14 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "or-sleep-20",
@@ -2619,5 +2771,13 @@ export const ourikaSleep: SleepListing[] = [
     tags: ["dorm", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   }
 ]

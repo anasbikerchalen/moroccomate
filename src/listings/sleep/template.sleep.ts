@@ -47,12 +47,14 @@ export const SLEEP_ALLOWED_OPTIONS = {
     'credit_card',
     'visa',
     'mastercard',
+    'cmi',
     'apple_pay',
     'google_pay',
     'bank_transfer'
   ] as const,
   amenities: [
     'pool',
+    'heated-pool',
     'breakfast',
     'ac',
     'heating',
@@ -65,7 +67,20 @@ export const SLEEP_ALLOWED_OPTIONS = {
     'elevator',
     'laundry',
     'room-service',
-    'pet-friendly'
+    'pet-friendly',
+    'airport-transfer',
+    'workspace',
+    '24h-reception',
+    'halal',
+    'vegetarian-friendly',
+    'vegan-friendly',
+    'gluten-free'
+  ] as const,
+  dietaryOptions: ['halal', 'vegetarian', 'vegan', 'gluten-free'] as const,
+  coupleIdPolicy: [
+    'marriage-cert-for-moroccans',
+    'all-welcome-id-required',
+    'check-directly'
   ] as const,
   roomFeatures: [
     'soundproof',
@@ -184,6 +199,15 @@ export const EMPTY_SLEEP_TEMPLATE: SleepListing = {
   googleRating: 4.7,
   googleReviewCount: 250,
 
+  // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+  hasHeatedPool: null, // true | false | null
+  hasAirportTransfer: true, // true | false | null
+  acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+  has24hReception: false, // true | false | null
+  hasWorkspace: false, // true | false | null
+  dietaryOptions: [], // Options from SLEEP_ALLOWED_OPTIONS.dietaryOptions
+  coupleIdPolicy: 'check-directly', // Options from SLEEP_ALLOWED_OPTIONS.coupleIdPolicy
+
   // Multi-platform Reviews Section Holder (hidden on UI until populated)
   // Sources for Sleep: Tripadvisor, Booking.com, Google Travel, Hotels.com, Expedia
   reviewsData: {
@@ -265,5 +289,12 @@ export const SAMPLE_SLEEP_LISTING: SleepListing = {
     lng: -7.9942
   },
   googleRating: 4.8,
-  googleReviewCount: 780
+  googleReviewCount: 780,
+  hasHeatedPool: null,
+  hasAirportTransfer: true,
+  acceptsCmiCard: null,
+  has24hReception: false,
+  hasWorkspace: false,
+  dietaryOptions: [],
+  coupleIdPolicy: 'check-directly'
 };

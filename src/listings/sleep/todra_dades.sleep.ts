@@ -363,6 +363,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-2",
@@ -486,6 +494,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-3",
@@ -609,6 +625,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-4",
@@ -732,6 +756,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-5",
@@ -855,6 +887,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-6",
@@ -978,6 +1018,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-7",
@@ -1101,6 +1149,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-8",
@@ -1222,6 +1278,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-9",
@@ -1345,6 +1409,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-10",
@@ -1468,6 +1540,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-11",
@@ -1591,6 +1671,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-12",
@@ -1714,6 +1802,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-13",
@@ -1837,6 +1933,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-14",
@@ -1958,6 +2062,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-15",
@@ -2081,6 +2193,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-16",
@@ -2204,6 +2324,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-17",
@@ -2327,6 +2455,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-18",
@@ -2450,6 +2586,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-19",
@@ -2573,6 +2717,14 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "td-sleep-20",
@@ -2696,5 +2848,13 @@ export const todra_dadesSleep: SleepListing[] = [
     tags: ["dorm", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   }
 ]

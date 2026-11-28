@@ -336,6 +336,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "mountain-view", "pool", "heated-pools", "indoor-pool", "rooftop-terrace", "in-medina", "spa", "5-star", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-2',
@@ -433,6 +441,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "mountain-view", "pool", "in-medina", "5-star", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-3',
@@ -532,6 +548,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "mountain-view", "pool", "rooftop-terrace", "5-star", "in-medina", "spa", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-4',
@@ -629,6 +653,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "pool", "rooftop-terrace", "in-medina", "spa", "mountain-view"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-5',
@@ -726,6 +758,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "mountain-view", "pool", "rooftop-terrace", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-6',
@@ -823,6 +863,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "rooftop-terrace", "in-medina", "mountain-view"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-7',
@@ -920,6 +968,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "rooftop-terrace", "in-medina", "mountain-view"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-8',
@@ -1017,6 +1073,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "spa", "rooftop-terrace", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-9',
@@ -1114,6 +1178,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "spa", "rooftop-terrace", "in-medina", "mountain-view"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-10',
@@ -1211,6 +1283,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "rooftop-terrace", "in-medina", "mountain-view"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-11',
@@ -1308,6 +1388,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "rooftop-terrace", "in-medina", "mountain-view"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-12',
@@ -1405,6 +1493,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "rooftop-terrace", "in-medina", "mountain-view"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-13',
@@ -1502,6 +1598,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["dorm", "rooftop-terrace", "mountain-view", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-14',
@@ -1599,6 +1703,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["dorm", "rooftop-terrace", "mountain-view", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-15',
@@ -1696,6 +1808,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "rooftop-terrace", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-16',
@@ -1793,6 +1913,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["dorm", "heritage", "rooftop-terrace", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-17',
@@ -1890,6 +2018,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "mountain-view", "rooftop-terrace", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-18',
@@ -1987,6 +2123,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["dorm", "rooftop-terrace", "mountain-view", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-19',
@@ -2084,6 +2228,14 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["dorm", "rooftop-terrace", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'ch-sleep-20',
@@ -2181,5 +2333,13 @@ export const chefchaouenSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "pool", "mountain-view", "rooftop-terrace", "in-medina"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   }
 ]

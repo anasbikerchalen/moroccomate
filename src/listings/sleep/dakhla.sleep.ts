@@ -356,6 +356,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["5-star", "luxury", "spa", "lagoon-view", "pool", "on-the-beach", "private-beach", "airport-shuttle", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-2",
@@ -475,6 +483,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["on-the-beach", "lagoon-view", "kitesurf-hotels", "desert-camps", "all-inclusive"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-3",
@@ -592,6 +608,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["5-star", "pool", "spa", "lagoon-view", "kitesurf-hotels", "private-beach", "airport-shuttle", "all-inclusive", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-4",
@@ -711,6 +735,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["kitesurf-hotels", "all-inclusive", "lagoon-view", "on-the-beach", "airport-shuttle", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-5",
@@ -830,6 +862,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["5-star", "pool", "spa", "lagoon-view", "kitesurf-hotels", "desert-camps", "private-beach", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-6",
@@ -945,6 +985,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["5-star", "pool", "spa", "private-beach", "desert-camps", "airport-shuttle", "lagoon-view", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-7",
@@ -1064,6 +1112,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["lagoon-view", "kitesurf-hotels", "on-the-beach", "all-inclusive", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-8",
@@ -1183,6 +1239,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["pool", "spa", "lagoon-view", "kitesurf-hotels", "all-inclusive", "private-beach", "airport-shuttle", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-9",
@@ -1302,6 +1366,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["pool", "desert-camps", "lagoon-view", "kitesurf-hotels", "all-inclusive", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-10",
@@ -1421,6 +1493,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["lagoon-view", "kitesurf-hotels", "all-inclusive", "airport-shuttle", "dorm"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-11",
@@ -1540,6 +1620,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["pool", "spa", "lagoon-view", "rooftop-terrace", "private-beach", "airport-shuttle", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-12",
@@ -1659,6 +1747,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["lagoon-view", "kitesurf-hotels", "all-inclusive", "spa", "airport-shuttle", "on-the-beach", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-13",
@@ -1778,6 +1874,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["pool", "private-beach", "surf-hotels", "kitesurf-hotels", "on-the-beach", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-14",
@@ -1897,6 +2001,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["lagoon-view", "kitesurf-hotels", "desert-camps", "all-inclusive", "rooftop-terrace", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-15",
@@ -2016,6 +2128,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["kitesurf-hotels", "lagoon-view", "airport-shuttle", "rooftop-terrace"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-16",
@@ -2135,6 +2255,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["on-the-beach", "private-beach", "kitesurf-hotels", "surf-hotels", "all-inclusive", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-17",
@@ -2254,6 +2382,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["lagoon-view", "rooftop-terrace", "airport-shuttle", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-18",
@@ -2373,6 +2509,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["airport-shuttle", "rooftop-terrace", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-19",
@@ -2492,6 +2636,14 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["pool", "on-the-beach", "private-beach", "ocean-view", "airport-shuttle", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "da-sleep-20",
@@ -2611,5 +2763,13 @@ export const dakhlaSleep: SleepListing[] = [
     tags: ["5-star", "pool", "spa", "on-the-beach", "private-beach", "airport-shuttle", "family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   }
 ]

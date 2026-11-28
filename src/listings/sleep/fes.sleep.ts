@@ -356,6 +356,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["heritage", "5-star", "pool", "rooftop-terrace", "spa", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-2",
@@ -475,6 +483,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "5-star", "pool", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-3",
@@ -595,6 +611,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["heritage", "5-star", "pool", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-4",
@@ -716,6 +740,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "pool", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-5",
@@ -837,6 +869,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["heritage", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-6",
@@ -956,6 +996,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-7",
@@ -1075,6 +1123,14 @@ export const fesSleep: SleepListing[] = [
     tags: [],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-8",
@@ -1194,6 +1250,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-9",
@@ -1313,6 +1377,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-10",
@@ -1432,6 +1504,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "pool", "rooftop-terrace", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-11",
@@ -1551,6 +1631,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["dorm", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-12",
@@ -1670,6 +1758,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["dorm", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-13",
@@ -1789,6 +1885,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "pool", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-14",
@@ -1908,6 +2012,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-15",
@@ -2027,6 +2139,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "pool", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-16",
@@ -2146,6 +2266,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "5-star", "pool", "heated-pools", "spa", "rooftop-terrace", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-17",
@@ -2259,6 +2387,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-18",
@@ -2378,6 +2514,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["heritage", "5-star", "pool", "rooftop-terrace", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-19",
@@ -2491,6 +2635,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-20",
@@ -2610,6 +2762,14 @@ export const fesSleep: SleepListing[] = [
     tags: ["family-favorite", "heritage", "5-star", "pool", "rooftop-terrace", "spa", "in-medina", "airport-shuttle"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: "f-sleep-21",
@@ -2767,5 +2927,13 @@ export const fesSleep: SleepListing[] = [
     },
     tags: ["hotel", "spa", "hammam", "pool", "gym", "parking"],
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   }
 ]

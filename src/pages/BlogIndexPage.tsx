@@ -245,7 +245,7 @@ export default function BlogIndexPage() {
 
                     <div className="mt-5 pt-4 border-t border-[#E9D8C8]/70 flex flex-wrap items-center justify-between gap-3">
                       <span className="font-sans text-xs text-[#71685F]">
-                        {loc.authorName} · {leadArticle.linkedPlaces.length}{' '}
+                        {loc.authorRole} · {leadArticle.linkedPlaces.length}{' '}
                         {ui.placesReferencedCount}
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#8A6D1F] group-hover:text-[#C85A32] transition-colors">

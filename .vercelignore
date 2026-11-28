@@ -1,0 +1,11 @@
+.aistudio
+.git
+node_modules
+dist
+Menu_images
+Mimi_images
+moroccomate_src
+temp_repo
+bun.lock
+*.md
+!README.md

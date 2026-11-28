@@ -15,11 +15,44 @@ import type { NearbyPlace } from '../../types/stay';
 import { getAreasByCityBase } from '../../data/tourismAreas';
 import { useLangPath } from '../../utils/localeRouting';
 import LocalizedLink from '../ui/LocalizedLink';
+import { evaluateStayFit } from '../../engine/stayFitEngine';
+import { getStayFitUiCopy } from '../../data/stayFitI18n';
+import {
+  getStayFitProfileInput,
+  hasActiveStayFitProfile,
+  useStayFitStore,
+} from '../../state/stayFitStore';
 
 export default function CategoryListing() {
   const { filters, setFilters, activeCategory } = useExploreStore();
   const { city } = useParameterStore();
-  const { navigateLang } = useLangPath();
+  const { lang, navigateLang } = useLangPath();
+  const stayFitSelectedBubbles = useStayFitStore((s) => s.selectedBubbles);
+  const stayFitQuickCheckMode = useStayFitStore((s) => s.quickCheckMode);
+  const stayFitAnswers = useStayFitStore((s) => s.answers);
+  const stayFitCompletedAt = useStayFitStore((s) => s.completedAt);
+
+  const hasStayFitProfile = useMemo(
+    () =>
+      activeCategory === 'sleep' &&
+      hasActiveStayFitProfile({
+        answers: stayFitAnswers,
+        completedAt: stayFitCompletedAt,
+      }),
+    [activeCategory, stayFitAnswers, stayFitCompletedAt]
+  );
+
+  const stayFitProfileInput = useMemo(
+    () =>
+      getStayFitProfileInput({
+        selectedBubbles: stayFitSelectedBubbles,
+        quickCheckMode: stayFitQuickCheckMode,
+        answers: stayFitAnswers,
+      }),
+    [stayFitSelectedBubbles, stayFitQuickCheckMode, stayFitAnswers]
+  );
+
+  const stayFitCopy = useMemo(() => getStayFitUiCopy(lang), [lang]);
 
   // Open a listing on its own name-based page (/place/... or /things/...);
   // the legacy fallback keeps working if a URL cannot be resolved
@@ -252,6 +285,9 @@ export default function CategoryListing() {
 
           // Shop category: template-designed cards (sleep-shop-template design)
           const listingUrl = getListingUrl(item) || `/finder/${item.city || city || 'marrakech'}/${item.id}`;
+          const personalStayFit = hasStayFitProfile
+            ? evaluateStayFit(item, stayFitProfileInput, { includeAlternatives: false })
+            : null;
 
           if (isShopping) {
             return (
@@ -380,6 +416,20 @@ export default function CategoryListing() {
                 
                 <div className="flex items-center gap-3 text-stone-500 text-xs flex-wrap">
                   <span className="capitalize font-medium">{item.neighborhood || 'Medina'}</span>
+                  {personalStayFit && personalStayFit.confirmedCount > 0 && (
+                    <span
+                      className={cn(
+                        'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold border tabular-nums',
+                        personalStayFit.verdictTier === 'excellent' || personalStayFit.verdictTier === 'good'
+                          ? 'bg-[#1F5A3B]/10 text-[#1F5A3B] border-[#1F5A3B]/25'
+                          : personalStayFit.verdictTier === 'mixed'
+                            ? 'bg-amber-50 text-amber-800 border-amber-200'
+                            : 'bg-rose-50 text-rose-800 border-rose-200'
+                      )}
+                    >
+                      {stayFitCopy.trigger.badgeMatch(personalStayFit.matchPercent)}
+                    </span>
+                  )}
                   {isShopping && shopStatusText && (
                     <>
                       <span className="text-stone-300">•</span>

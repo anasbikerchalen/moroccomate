@@ -91,6 +91,13 @@ export const SLEEP_TAG_RULES: TagRule[] = [
 export const SLEEP_EXTRA_TAG_RULES: TagRule[] = [
   // Example of a real working rule:
   { tag: 'family-favorite', condition: l => !!l?.kidsStayFree || ((l?.groupTypes || []).some((g: any) => /famil/i.test(String(g))) && !!l?.hasPool) },
+  { tag: 'heated-pool', condition: l => l?.hasHeatedPool === true },
+  { tag: 'airport-transfer', condition: l => l?.hasAirportTransfer === true },
+  { tag: 'cmi-card', condition: l => l?.acceptsCmiCard === true || (l?.paymentMethods || []).some((m: any) => /cmi/i.test(String(m))) },
+  { tag: 'workspace', condition: l => l?.hasWorkspace === true || (l?.roomFeatures || []).some((f: any) => /workspace/i.test(String(f))) },
+  { tag: '24h-reception', condition: l => l?.has24hReception === true },
+  { tag: 'vegetarian-friendly', condition: l => Array.isArray(l?.dietaryOptions) && (l.dietaryOptions.includes('vegetarian') || l.dietaryOptions.includes('vegan')) },
+  { tag: 'gluten-free', condition: l => Array.isArray(l?.dietaryOptions) && l.dietaryOptions.includes('gluten-free') },
 ];
 
 // ── 3. READ-TIME ENRICHMENT (non-mutating) ──

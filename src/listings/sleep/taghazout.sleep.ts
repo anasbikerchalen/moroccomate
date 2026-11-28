@@ -160,6 +160,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', '5-star', 'spa', 'heated-pools', 'private-beach'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-2',
@@ -238,6 +246,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', '5-star', 'spa', 'heated-pools', 'private-beach'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-3',
@@ -316,6 +332,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', '5-star', 'spa', 'heated-pools', 'private-beach'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-4',
@@ -394,6 +418,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', 'spa'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: true,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-5',
@@ -472,6 +504,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', 'all-inclusive', '5-star', 'spa', 'heated-pools', 'private-beach', 'swim-up-rooms'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-6',
@@ -550,6 +590,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', 'all-inclusive', '5-star', 'spa', 'heated-pools', 'private-beach', 'swim-up-rooms'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-7',
@@ -628,6 +676,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', 'spa', 'heated-pools', 'private-beach'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-8',
@@ -708,6 +764,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', 'spa', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-9',
@@ -786,6 +850,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-10',
@@ -866,6 +938,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['surf-hotels', 'pool', 'ocean-view', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-11',
@@ -944,6 +1024,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'ocean-view'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-12',
@@ -1022,6 +1110,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'ocean-view', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-13',
@@ -1100,6 +1196,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'ocean-view', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-14',
@@ -1178,6 +1282,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['surf-hotels', 'pool', 'ocean-view', 'heated-pools', 'spa', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-15',
@@ -1256,6 +1368,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['surf-hotels', 'pool', 'ocean-view', 'heated-pools', 'spa'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-16',
@@ -1334,6 +1454,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'ocean-view', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-17',
@@ -1412,6 +1540,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'ocean-view', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-18',
@@ -1490,6 +1626,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'ocean-view', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-19',
@@ -1568,6 +1712,14 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['surf-hotels', 'ocean-view', 'rooftop-terrace'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   },
   {
     id: 'tag-sleep-20',
@@ -1646,5 +1798,13 @@ export const taghazoutSleep: SleepListing[] = [
     tags: ['on-the-beach', 'surf-hotels', 'pool', 'ocean-view', '5-star', 'spa', 'heated-pools', 'private-beach'],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
+    // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: null,
+    hasWorkspace: null,
+    dietaryOptions: [],
+    coupleIdPolicy: 'check-directly',
   }
 ];

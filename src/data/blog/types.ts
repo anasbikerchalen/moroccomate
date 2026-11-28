@@ -8,7 +8,13 @@ export type BlogImageKey =
   | 'riad-courtyard'
   | 'essaouira-ramparts'
   | 'chefchaouen-blue'
-  | 'sahara-dunes';
+  | 'sahara-dunes'
+  | 'agadir-bay-dining'
+  | 'agadir-marina-dining'
+  | 'agadir-beachfront-table'
+  | 'agadir-seaview-sunset'
+  | 'agadir-traditional-dining'
+  | 'agadir-seafood-dining';
 
 export type PlaceRef =
   | {
@@ -25,7 +31,9 @@ export type PlaceRef =
 
 export type InlineSegment =
   | { type: 'text'; text: string }
+  | { type: 'strong'; text: string }
   | { type: 'place'; label: string; ref: PlaceRef }
+  | { type: 'blog'; label: string; slug: string }
   | {
       type: 'finder';
       label: string;
@@ -36,9 +44,38 @@ export type InlineSegment =
 export type ArticleBlock =
   | { type: 'paragraph'; segments: InlineSegment[] }
   | { type: 'heading'; id: string; index: string; text: string }
+  | {
+      type: 'subheading';
+      id: string;
+      rank?: string;
+      text: string;
+      subtitle?: string;
+      ref?: PlaceRef;
+    }
+  | {
+      type: 'quick-facts';
+      items: Array<{ label: string; value: string }>;
+    }
+  | {
+      type: 'jump-nav';
+      title: string;
+      items: Array<{ label: string; targetId: string }>;
+    }
+  | {
+      type: 'comparison-table';
+      columns: string[];
+      rows: Array<{
+        cells: Array<string | { label: string; targetId?: string; ref?: PlaceRef }>;
+      }>;
+    }
+  | {
+      type: 'bullet-list';
+      ordered?: boolean;
+      items: Array<{ lead?: string; segments: InlineSegment[] }>;
+    }
   | { type: 'pullquote'; quote: string; attribution?: string }
   | { type: 'figure'; imageKey: BlogImageKey; figNumber: string; caption: string }
-  | { type: 'place-dispatch'; note: string; ref: PlaceRef }
+  | { type: 'place-dispatch'; note: string; ref: PlaceRef; compact?: boolean }
   | {
       type: 'field-ledger';
       title: string;
@@ -51,11 +88,13 @@ export interface LocalizedArticleContent {
   deck: string;
   seoTitle: string;
   seoDescription: string;
+  seoKeywords?: string[];
   authorName: string;
   authorRole: string;
   kickerCityLabel: string;
   heroCaption: string;
   blocks: ArticleBlock[];
+  faqs?: Array<{ question: string; answer: string }>;
 }
 
 export interface BlogArticle {
@@ -68,5 +107,6 @@ export interface BlogArticle {
   heroImageKey: BlogImageKey;
   featured?: boolean;
   linkedPlaces: PlaceRef[];
+  featuredRestaurants?: string[];
   translations: Record<AppLanguage, LocalizedArticleContent>;
 }

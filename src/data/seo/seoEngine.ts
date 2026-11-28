@@ -1858,8 +1858,25 @@ export function buildBlogArticleSeo(params: {
   title: string;
   authorName: string;
   lang: AppLanguage;
+  keywords?: string[];
+  aboutCity?: string;
+  mentions?: Array<{ name: string; url?: string }>;
+  faqs?: FaqItem[];
 }): SeoBundle {
-  const { slug, heroImageKey, publishedAt, seoTitle, seoDescription, title, authorName, lang } = params;
+  const {
+    slug,
+    heroImageKey,
+    publishedAt,
+    seoTitle,
+    seoDescription,
+    title,
+    authorName,
+    lang,
+    keywords,
+    aboutCity,
+    mentions,
+    faqs,
+  } = params;
   const canonical = `/blog/${slug}`;
   const fullUrl = `${BASE_URL}${localizePath(canonical, lang)}`;
   const image = `${BASE_URL}/images/blog/${heroImageKey}.jpg`;
@@ -1872,15 +1889,37 @@ export function buildBlogArticleSeo(params: {
     ar: { home: 'الرئيسية', blog: 'المدونة' },
   };
 
-  const schemaData = {
+  const schemaData: Record<string, any> = {
     headline: title,
     image,
     datePublished: publishedAt,
     dateModified: publishedAt,
     inLanguage: lang,
+    ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
+    ...(aboutCity
+      ? {
+          about: {
+            '@type': 'City',
+            name: aboutCity,
+            addressCountry: 'MA',
+          },
+        }
+      : {}),
+    ...(mentions && mentions.length > 0
+      ? {
+          mentions: mentions.slice(0, 15).map((m) => ({
+            '@type': 'Restaurant',
+            name: m.name,
+            ...(m.url
+              ? { url: m.url.startsWith('http') ? m.url : `${BASE_URL}${m.url}` }
+              : {}),
+          })),
+        }
+      : {}),
     author: {
-      '@type': 'Person',
-      name: authorName,
+      '@type': 'Organization',
+      name: authorName || SITE_NAME,
+      url: BASE_URL,
     },
     publisher: {
       '@type': 'Organization',
@@ -1917,6 +1956,7 @@ export function buildBlogArticleSeo(params: {
       { name: navLabels[lang].blog, item: '/blog' },
       { name: title, item: canonical },
     ],
+    ...(faqs && faqs.length > 0 ? { faq: faqs } : {}),
   };
 }
 

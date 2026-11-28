@@ -237,6 +237,7 @@ for (const [regKey, rawList] of Object.entries(listingsRegistry)) {
       checkArrayField(item, regKey, 'roomFeatures', { itemType: 'string' });
       checkArrayField(item, regKey, 'paymentMethods', { itemType: 'string' });
       checkArrayField(item, regKey, 'languagesSpoken', { itemType: 'string' });
+      checkArrayField(item, regKey, 'dietaryOptions', { itemType: 'string' });
       checkArrayField(item, regKey, 'pros', { itemType: 'string' });
       checkArrayField(item, regKey, 'cons', { itemType: 'string' });
       checkArrayField(item, regKey, 'roomTypes', {

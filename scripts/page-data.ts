@@ -26,7 +26,6 @@ import {
   buildBlogArticleSeo,
   buildBlogIndexSeo,
   buildBrowseSeo,
-  buildFinderHubSeo,
   buildHomeSeo,
   buildMenuSeo,
   buildPlaceSeo,
@@ -39,6 +38,7 @@ import {
   type TrustPageKey,
 } from '../src/data/seo/seoEngine';
 import { getAllBlogArticles, getLocalizedArticleContent } from '../src/data/blog';
+import { resolveBlogPlace } from '../src/data/blog/placeResolver';
 import { getEatPriceMetrics } from '../src/utils/eatPrice';
 import { getWalkingDistancePlaces, formatNearbyTravelLabel } from '../src/engine/proximityEngine';
 import {
@@ -485,20 +485,6 @@ export function collectStaticPages(): IndexablePage[] {
       h1: home.h1,
     });
 
-    const finder = buildFinderHubSeo(lang);
-    pages.push({
-      path: localizePath('/finder', lang),
-      basePath: '/finder',
-      lang,
-      hasLocalizedRoutes: true,
-      priority: lang === 'en' ? 0.9 : 0.85,
-      title: finder.title,
-      description: finder.description,
-      image: finder.image,
-      jsonLd: finder.jsonLd,
-      h1: finder.h1,
-    });
-
     const trustKeys: TrustPageKey[] = ['about', 'contact', 'privacy', 'terms'];
     for (const key of trustKeys) {
       const trustSeo = buildTrustPageSeo(key, lang);
@@ -705,6 +691,29 @@ export function collectBlogPages(): IndexablePage[] {
     const basePath = `/blog/${article.slug}`;
     for (const lang of SUPPORTED_LANGS) {
       const loc = getLocalizedArticleContent(article, lang);
+      const resolvedPlaces = article.linkedPlaces.map((ref) => resolveBlogPlace(ref, lang));
+      const localizedPlaces = resolvedPlaces.map((p) => ({
+        name: p.name,
+        url: localizePath(p.url, lang),
+        rating: p.rating ?? undefined,
+        neighborhood: p.neighborhood,
+      }));
+      const mergedMentions: Array<{ name: string; url?: string }> = [];
+      const seenMention = new Set<string>();
+      for (const p of localizedPlaces) {
+        const key = p.name.trim().toLowerCase();
+        if (!seenMention.has(key)) {
+          seenMention.add(key);
+          mergedMentions.push({ name: p.name, url: p.url });
+        }
+      }
+      for (const name of article.featuredRestaurants ?? []) {
+        const key = name.trim().toLowerCase();
+        if (key && !seenMention.has(key)) {
+          seenMention.add(key);
+          mergedMentions.push({ name: name.trim() });
+        }
+      }
       const artSeo = buildBlogArticleSeo({
         slug: article.slug,
         heroImageKey: article.heroImageKey,
@@ -714,6 +723,10 @@ export function collectBlogPages(): IndexablePage[] {
         title: loc.title,
         authorName: loc.authorName,
         lang,
+        keywords: loc.seoKeywords,
+        aboutCity: loc.kickerCityLabel,
+        mentions: mergedMentions,
+        faqs: loc.faqs,
       });
       pages.push({
         path: localizePath(basePath, lang),
@@ -726,11 +739,20 @@ export function collectBlogPages(): IndexablePage[] {
         image: artSeo.image,
         jsonLd: artSeo.jsonLd,
         breadcrumbs: artSeo.breadcrumbs,
+        faq: artSeo.faq,
         h1: artSeo.h1,
+        images: [
+          {
+            loc: artSeo.image,
+            title: loc.title,
+            caption: loc.heroCaption,
+          },
+        ],
         meta: {
           city: loc.kickerCityLabel,
           citySlug: article.cityId,
           fullDescription: loc.deck,
+          matchedPlaces: localizedPlaces,
         },
       });
     }

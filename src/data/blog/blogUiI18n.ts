@@ -44,6 +44,7 @@ export interface BlogUiStrings {
   figurePrefix: string;
   noteCautionLabel: string;
   noteFieldLabel: string;
+  faqHeading: string;
 }
 
 export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
@@ -96,6 +97,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     figurePrefix: 'Photo',
     noteCautionLabel: 'Good to Know',
     noteFieldLabel: 'Quick Reference',
+    faqHeading: 'Frequently Asked Questions',
   },
   fr: {
     publicationTitle: 'Blog Moroccan Mate',
@@ -146,6 +148,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     figurePrefix: 'Photo',
     noteCautionLabel: 'Conseil pratique',
     noteFieldLabel: 'Repères pratiques',
+    faqHeading: 'Questions fréquentes',
   },
   es: {
     publicationTitle: 'Blog de Moroccan Mate',
@@ -196,6 +199,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     figurePrefix: 'Foto',
     noteCautionLabel: 'Aviso práctico',
     noteFieldLabel: 'Referencia rápida',
+    faqHeading: 'Preguntas frecuentes',
   },
   de: {
     publicationTitle: 'Moroccan Mate Blog',
@@ -246,6 +250,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     figurePrefix: 'Foto',
     noteCautionLabel: 'Gut zu wissen',
     noteFieldLabel: 'Kurzübersicht',
+    faqHeading: 'Häufig gestellte Fragen',
   },
   ar: {
     publicationTitle: 'مدونة Moroccan Mate',
@@ -296,5 +301,6 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     figurePrefix: 'صورة',
     noteCautionLabel: 'معلومة مهمة',
     noteFieldLabel: 'ملخص سريع',
+    faqHeading: 'الأسئلة الشائعة',
   },
 };

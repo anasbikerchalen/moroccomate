@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
   SUPPORTED_LANGS,
@@ -74,6 +74,26 @@ export const SEO: React.FC<SEOProps> = ({
   const fullImageUrl = image.startsWith('http')
     ? image
     : `${BASE_URL}${image.startsWith('/') ? '' : '/'}${image}`;
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = fullTitle;
+
+    // Remove static index.html fallback meta tags marked with data-rh="true" once React 19 renders its own tags
+    const staticFallbacks = document.head.querySelectorAll<HTMLMetaElement>(
+      'meta[data-rh="true"][name="description"], meta[data-rh="true"][property^="og:"], meta[data-rh="true"][name^="twitter:"]'
+    );
+    staticFallbacks.forEach((node) => {
+      node.remove();
+    });
+
+    const rafId = window.requestAnimationFrame(() => {
+      if (document.title !== fullTitle) {
+        document.title = fullTitle;
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [fullTitle, metaDescription, canonicalUrl, fullImageUrl]);
 
   const baseJsonLd = {
     '@context': 'https://schema.org',

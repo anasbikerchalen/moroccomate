@@ -22,15 +22,15 @@ export const BroadsheetHeader: React.FC<BroadsheetHeaderProps> = ({ active = 'bl
 
   return (
     <>
-      <header className="relative z-40 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 pt-4 md:pt-5 flex items-center justify-between gap-2">
-        <LocalizedLink to="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0 group">
+      <header className="relative z-40 max-w-[1400px] mx-auto px-3 sm:px-6 md:px-10 pt-4 md:pt-5 flex items-center justify-between gap-1.5 sm:gap-2 overflow-x-clip">
+        <LocalizedLink to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink group">
           <img
             src={logoImg}
             alt="Moroccan Mate logo"
-            className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 object-contain"
+            className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 object-contain"
           />
           <div className="min-w-0">
-            <p className="font-display text-base sm:text-lg md:text-xl font-semibold leading-none text-[#29231F] whitespace-nowrap group-hover:text-[#C85A32] transition-colors">
+            <p className="font-display text-[15px] sm:text-lg md:text-xl font-semibold leading-none text-[#29231F] whitespace-nowrap truncate group-hover:text-[#C85A32] transition-colors">
               Moroccan Mate
             </p>
             <p className="hidden sm:block font-sans text-[9px] font-bold uppercase tracking-[0.22em] text-[#71685F] mt-1">
@@ -39,7 +39,7 @@ export const BroadsheetHeader: React.FC<BroadsheetHeaderProps> = ({ active = 'bl
           </div>
         </LocalizedLink>
 
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
           <div className="hidden lg:flex items-center gap-2 mr-1">
             <span className="font-sans text-xs text-[#71685F]">{t('home.personalGuide')}</span>
           </div>
@@ -49,7 +49,7 @@ export const BroadsheetHeader: React.FC<BroadsheetHeaderProps> = ({ active = 'bl
           <LocalizedLink
             to="/blog"
             aria-current={active === 'blog' ? 'page' : undefined}
-            className={`group relative flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full border shadow-xs hover:shadow-md transition-all duration-200 whitespace-nowrap shrink-0 ${
+            className={`group relative flex items-center gap-1.5 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full border shadow-xs hover:shadow-md transition-all duration-200 whitespace-nowrap shrink-0 ${
               isBlogActive
                 ? 'bg-[#FAF3E0] border-[#C9A84C]/60'
                 : 'bg-white/90 hover:bg-white border-[#EADBCE] hover:border-[#C9A84C]/50'
@@ -64,7 +64,7 @@ export const BroadsheetHeader: React.FC<BroadsheetHeaderProps> = ({ active = 'bl
 
           <LocalizedLink
             to="/eat/marrakech/near-me"
-            className="group relative flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#EADBCE] transition-all duration-200 whitespace-nowrap shrink-0"
+            className="group relative flex items-center gap-1.5 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#EADBCE] transition-all duration-200 whitespace-nowrap shrink-0"
             title={t('common.nearMeTitle')}
           >
             <Compass className="w-4 h-4 text-[#C2613C] transition-transform group-hover:rotate-45 shrink-0" />
@@ -79,7 +79,7 @@ export const BroadsheetHeader: React.FC<BroadsheetHeaderProps> = ({ active = 'bl
               setHasOpenedFavorites(true);
               setFavoritesOpen(true);
             }}
-            className="group relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#EADBCE] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+            className="group relative flex items-center gap-1.5 sm:gap-2 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#EADBCE] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
             aria-label={t('common.viewSaved')}
             title={t('common.viewSaved')}
           >

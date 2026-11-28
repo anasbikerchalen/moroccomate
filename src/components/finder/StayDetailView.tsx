@@ -1,7 +1,7 @@
 // src/components/finder/StayDetailView.tsx
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { MapPin, Home, ExternalLink, Phone, Wifi, Wind, Coffee, Waves, ShieldCheck, Clock, Sun, Accessibility, Sparkles, Footprints, BedDouble, ScrollText, HelpCircle, MessageSquareText, UtensilsCrossed } from 'lucide-react';
+import { MapPin, Home, ExternalLink, Phone, Wifi, Wind, Coffee, Waves, ShieldCheck, Clock, Sun, Accessibility, Sparkles, Footprints, BedDouble, ScrollText, HelpCircle, MessageSquareText, UtensilsCrossed, Compass } from 'lucide-react';
 import { adaptToStayListing, getStayPrice, getStayLifestyle, getStayOwnerAnswer } from '../../engine/stayAdapter';
 import { useSavedStore } from '../../state/savedStore';
 import { WalkingDistanceSection } from './stay/WalkingDistanceSection';
@@ -12,7 +12,7 @@ import { PoliciesSection } from './stay/PoliciesSection';
 import InteractiveRestaurantMenu from '../menu/InteractiveRestaurantMenu';
 import PlaceFAQSection from '../common/PlaceFAQSection';
 import { buildPlaceFaqs } from '../../data/seo/faqEngine';
-import { useAppLanguage } from '../../utils/localeRouting';
+import { useLangPath } from '../../utils/localeRouting';
 import { LocationBottomBar } from './stay/LocationBottomBar';
 import PlaceReviewsSection from '../reviews/PlaceReviewsSection';
 import ListingHeroHeader, { WhatsAppIcon, type HeroFeatureChip, type HeroMetadataItem } from './ListingHeroHeader';
@@ -25,6 +25,17 @@ import {
   isOtaBookingUrl,
   trackStayAffiliateClick,
 } from '../../utils/stayAffiliate';
+import { getSleepListingsByCity } from '../../data/controllers/sleepController';
+import { evaluateStayFit } from '../../engine/stayFitEngine';
+import { getStayFitUiCopy } from '../../data/stayFitI18n';
+import {
+  getStayFitProfileInput,
+  hasActiveStayFitProfile,
+  useStayFitStore,
+} from '../../state/stayFitStore';
+import type { StayFitAlternative, StayFitBubbleId } from '../../types/stayFit';
+import { StayFitFloatingDock, StayFitTriggerCard } from './stay/StayFitTriggerCard';
+import { StayFitModal, type StayFitModalStep } from './stay/StayFitModal';
 
 interface StayDetailViewProps {
   item: any;
@@ -38,11 +49,25 @@ const LIFESTYLE_LABEL: Record<string, string> = {
 };
 
 export default function StayDetailView({ item }: StayDetailViewProps) {
-  const lang = useAppLanguage();
+  const { lang, navigateLang } = useLangPath();
   const ui = useMemo(() => getPlaceUiCopy(lang), [lang]);
+  const fitCopy = useMemo(() => getStayFitUiCopy(lang), [lang]);
   const { toggleBookmark, isBookmarked } = useSavedStore();
   const [selectedReviewSource, setSelectedReviewSource] = useState<ReviewSource | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [fitModalOpen, setFitModalOpen] = useState(false);
+  const [fitModalStep, setFitModalStep] = useState<StayFitModalStep>(1);
+  const [isHeroFitVisible, setIsHeroFitVisible] = useState(true);
+  const fitHeroRef = useRef<HTMLDivElement | null>(null);
+
+  const {
+    selectedBubbles,
+    quickCheckMode,
+    answers,
+    completedAt,
+    setSelectedBubbles,
+    setQuickCheckMode,
+  } = useStayFitStore();
 
   // Bridge: collected sleep listing → new modular stay template schema
   const stay = useMemo(() => adaptToStayListing(item), [item]);
@@ -64,6 +89,87 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
   const lifestyle = getStayLifestyle(item);
   const idString = String(item?.id || '');
   const bookmarked = isBookmarked(idString);
+
+  useEffect(() => {
+    setFitModalOpen(false);
+  }, [idString]);
+
+  useEffect(() => {
+    const el = fitHeroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      const onScroll = () => setIsHeroFitVisible(window.scrollY < 320);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsHeroFitVisible(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [idString]);
+
+  const hasFitProfile = useMemo(
+    () => hasActiveStayFitProfile({ answers, completedAt }),
+    [answers, completedAt]
+  );
+
+  const citySleepListings = useMemo(
+    () => getSleepListingsByCity(item?.city || stay.location.city),
+    [item?.city, stay.location.city]
+  );
+
+  const fitEvaluation = useMemo(() => {
+    if (!hasFitProfile && !fitModalOpen) return null;
+    return evaluateStayFit(
+      item,
+      getStayFitProfileInput({ selectedBubbles, quickCheckMode, answers }),
+      {
+        cityListings: citySleepListings,
+        includeAlternatives: true,
+        alternativeLimit: 3,
+      }
+    );
+  }, [hasFitProfile, fitModalOpen, item, selectedBubbles, quickCheckMode, answers, citySleepListings]);
+
+  const handleOpenStartQuiz = () => {
+    setFitModalStep(1);
+    setFitModalOpen(true);
+  };
+
+  const handleOpenQuickCheck = () => {
+    setQuickCheckMode(true);
+    setFitModalStep(2);
+    setFitModalOpen(true);
+  };
+
+  const handleQuickTopicClick = (bubbleId: StayFitBubbleId) => {
+    setSelectedBubbles([bubbleId]);
+    setFitModalStep(2);
+    setFitModalOpen(true);
+  };
+
+  const handleOpenResults = () => {
+    setFitModalStep(3);
+    setFitModalOpen(true);
+  };
+
+  const handleOpenEditPriorities = () => {
+    setFitModalStep(1);
+    setFitModalOpen(true);
+  };
+
+  const handleNavigateAlternative = (alt: StayFitAlternative) => {
+    if (!alt?.placeUrl) return;
+    navigateLang(alt.placeUrl);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const stayReviewsData = stay.reviewsData || item?.reviewsData || item?.ui?.reviewsData;
   const stayMenu = item?.menu || item?.ui?.menu;
@@ -233,11 +339,37 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           saveLabel: ui.hero.saveFavorites,
           savedLabel: ui.hero.savedFavorites,
         }}
+        bottomHeroNode={
+          <div id="stay-fit-hero" ref={fitHeroRef}>
+            <StayFitTriggerCard
+              stayName={stay.name}
+              lang={lang}
+              copy={fitCopy}
+              hasProfile={hasFitProfile}
+              evaluation={fitEvaluation}
+              onStartQuiz={handleOpenStartQuiz}
+              onStartQuickCheck={handleOpenQuickCheck}
+              onQuickTopicClick={handleQuickTopicClick}
+              onOpenResults={handleOpenResults}
+              onEditPriorities={handleOpenEditPriorities}
+            />
+          </div>
+        }
       />
 
       {/* Sticky Section Navigator */}
       <ListingSectionNavigator
         items={[
+          {
+            id: 'fit',
+            label:
+              hasFitProfile && fitEvaluation && fitEvaluation.confirmedCount > 0
+                ? `${fitEvaluation.matchPercent}% Fit`
+                : 'Fit Check',
+            targetId: 'stay-fit-hero',
+            icon: <Compass className="w-4 h-4" />,
+            available: true,
+          },
           {
             id: 'nearby',
             label: 'Nearby',
@@ -385,6 +517,32 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           <LocationBottomBar location={stay.location} propertyName={stay.name} />
         )}
       </div>
+
+      {/* Always-visible floating dock when scrolled past the Hero Fit Card */}
+      <StayFitFloatingDock
+        visible={!isHeroFitVisible && !fitModalOpen}
+        stayName={stay.name}
+        lang={lang}
+        copy={fitCopy}
+        hasProfile={hasFitProfile}
+        evaluation={fitEvaluation}
+        onStartQuiz={handleOpenStartQuiz}
+        onOpenResults={handleOpenResults}
+        onEditPriorities={handleOpenEditPriorities}
+      />
+
+      {/* Full-screen mobile / 88% centered theater window on desktop */}
+      <StayFitModal
+        isOpen={fitModalOpen}
+        initialStep={fitModalStep}
+        onClose={() => setFitModalOpen(false)}
+        lang={lang}
+        stayName={stay.name}
+        cityLabel={stay.location.city}
+        contactWhatsapp={stay.contact_whatsapp}
+        evaluation={fitEvaluation}
+        onNavigateAlternative={handleNavigateAlternative}
+      />
     </motion.div>
   );
 }

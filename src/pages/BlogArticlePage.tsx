@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Clock, MapPin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useLangPath } from '../utils/localeRouting';
+import { localizePath, useLangPath } from '../utils/localeRouting';
 import {
   getAdjacentBlogArticles,
   getAllBlogArticles,
@@ -27,12 +27,30 @@ function renderInlineSegments(segments: InlineSegment[], lang: ReturnType<typeof
     if (seg.type === 'text') {
       return <React.Fragment key={i}>{seg.text}</React.Fragment>;
     }
+    if (seg.type === 'strong') {
+      return (
+        <strong key={i} className="font-semibold text-[#29231F]">
+          {seg.text}
+        </strong>
+      );
+    }
     if (seg.type === 'place') {
       const resolved = resolveBlogPlace(seg.ref, lang);
       return (
         <LocalizedLink
           key={i}
           to={resolved.url}
+          className="text-[#C85A32] font-semibold underline decoration-[#C85A32]/40 underline-offset-4 hover:decoration-[#C85A32] hover:text-[#9E4222] transition-colors"
+        >
+          {seg.label}
+        </LocalizedLink>
+      );
+    }
+    if (seg.type === 'blog') {
+      return (
+        <LocalizedLink
+          key={i}
+          to={`/blog/${seg.slug}`}
           className="text-[#C85A32] font-semibold underline decoration-[#C85A32]/40 underline-offset-4 hover:decoration-[#C85A32] hover:text-[#9E4222] transition-colors"
         >
           {seg.label}
@@ -125,6 +143,105 @@ export default function BlogArticlePage() {
   }
 
   const localized = getLocalizedArticleContent(article, lang);
+  const mentionedPlaces = useMemo(
+    () => article.linkedPlaces.map((ref) => resolveBlogPlace(ref, lang)),
+    [article.linkedPlaces, lang]
+  );
+
+  const schemaMentions = useMemo(() => {
+    const combined: Array<{ name: string; url?: string }> = [];
+    const seen = new Set<string>();
+    for (const p of mentionedPlaces) {
+      const key = p.name.trim().toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        combined.push({ name: p.name, url: localizePath(p.url, lang) });
+      }
+    }
+    for (const name of article.featuredRestaurants ?? []) {
+      const key = name.trim().toLowerCase();
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        combined.push({ name: name.trim() });
+      }
+    }
+    return combined;
+  }, [mentionedPlaces, article.featuredRestaurants, lang]);
+
+  const orderedSidebarPlaces = useMemo(() => {
+    const normalize = (s: string) =>
+      s
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/^(restaurant|café|cafe)\s+/i, '')
+        .replace(/\s+(restaurant|agadir|marina|restaurant\s+agadir)+$/gi, '')
+        .replace(/\s+(restaurant|agadir|marina)+$/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    if (!article.featuredRestaurants || article.featuredRestaurants.length === 0) {
+      return mentionedPlaces.map((p) => ({
+        key: p.key,
+        name: p.name,
+        subtitle: `${p.categoryLabel} · ${p.neighborhood}`,
+        to: p.url,
+        anchorId: undefined as string | undefined,
+      }));
+    }
+
+    const subheadings = localized.blocks.filter(
+      (b): b is Extract<ArticleBlock, { type: 'subheading' }> => b.type === 'subheading'
+    );
+
+    return article.featuredRestaurants.map((name, idx) => {
+      const targetNorm = normalize(name);
+      const targetParts = targetNorm
+        .split(/\s*[&/]\s*/)
+        .map((part) => normalize(part))
+        .filter((part) => part.length >= 5);
+      const exactPlace = mentionedPlaces.find((p) => {
+        const placeNorm = normalize(p.name);
+        return (
+          p.name.trim().toLowerCase() === name.trim().toLowerCase() ||
+          placeNorm === targetNorm ||
+          targetParts.some(
+            (part) =>
+              placeNorm === part ||
+              placeNorm.startsWith(part) ||
+              part.startsWith(placeNorm)
+          ) ||
+          (targetNorm.length >= 6 &&
+            (placeNorm.startsWith(targetNorm) || targetNorm.startsWith(placeNorm)))
+        );
+      });
+      const matchingSubheading = subheadings.find((s) => {
+        const subText = s.text.toLowerCase().replace(/[’‘`]/g, "'");
+        return (
+          subText.includes(name.toLowerCase().replace(/[’‘`]/g, "'")) ||
+          subText.includes(targetNorm)
+        );
+      });
+
+      if (exactPlace) {
+        return {
+          key: exactPlace.key,
+          name: name.includes('&') ? name : exactPlace.name,
+          subtitle: `${idx + 1}. ${exactPlace.categoryLabel} · ${exactPlace.neighborhood}`,
+          to: exactPlace.url,
+          anchorId: undefined as string | undefined,
+        };
+      }
+
+      return {
+        key: `featured-${idx}-${name}`,
+        name,
+        subtitle: `${idx + 1}. ${localized.kickerCityLabel}`,
+        to: undefined as string | undefined,
+        anchorId: matchingSubheading?.id,
+      };
+    });
+  }, [article.featuredRestaurants, mentionedPlaces, localized.blocks, localized.kickerCityLabel]);
+
   const seoBundle = useMemo(
     () =>
       buildBlogArticleSeo({
@@ -136,8 +253,12 @@ export default function BlogArticlePage() {
         title: localized.title,
         authorName: localized.authorName,
         lang,
+        keywords: localized.seoKeywords,
+        aboutCity: localized.kickerCityLabel,
+        mentions: schemaMentions,
+        faqs: localized.faqs,
       }),
-    [article, localized, lang]
+    [article, localized, lang, schemaMentions]
   );
 
   const chapters = useMemo(
@@ -146,11 +267,6 @@ export default function BlogArticlePage() {
         (b): b is Extract<ArticleBlock, { type: 'heading' }> => b.type === 'heading'
       ),
     [localized.blocks]
-  );
-
-  const mentionedPlaces = useMemo(
-    () => article.linkedPlaces.map((ref) => resolveBlogPlace(ref, lang)),
-    [article.linkedPlaces, lang]
   );
 
   const { prev, next } = useMemo(() => getAdjacentBlogArticles(article.slug), [article.slug]);
@@ -167,6 +283,7 @@ export default function BlogArticlePage() {
         schemaType={seoBundle.schemaType}
         schemaData={seoBundle.schemaData}
         breadcrumbs={seoBundle.breadcrumbs}
+        faq={localized.faqs}
       />
 
       {/* Reading Progress Gold Bar */}
@@ -227,11 +344,7 @@ export default function BlogArticlePage() {
             </p>
 
             <div className="mt-5 pt-4 border-t border-[#E9D8C8]/70 flex flex-wrap items-center justify-between gap-4 text-xs text-[#71685F]">
-              <div>
-                <span className="text-[#29231F] font-semibold">{localized.authorName}</span>
-                <span aria-hidden="true"> · </span>
-                <span>{localized.authorRole}</span>
-              </div>
+              <span className="text-[#29231F] font-semibold">{localized.authorRole}</span>
               <time dateTime={article.publishedAt}>{article.publishedAt}</time>
             </div>
           </div>
@@ -252,16 +365,118 @@ export default function BlogArticlePage() {
         {/* Main Reading Layout: Article Body + Sticky Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 mt-8 gap-8 items-start">
           {/* Primary Prose Column */}
-          <article className="lg:col-span-8 rounded-[24px] border border-[#E9D8C8] bg-[#FFFDF9] p-6 sm:p-8 md:p-10 shadow-[0_6px_24px_rgba(80,55,35,0.05)]">
+          <article className="min-w-0 lg:col-span-8 rounded-[24px] border border-[#E9D8C8] bg-[#FFFDF9] p-6 sm:p-8 md:p-10 shadow-[0_6px_24px_rgba(80,55,35,0.05)]">
             {localized.blocks.map((block, index) => {
               if (block.type === 'paragraph') {
                 return (
                   <p
                     key={index}
-                    className="font-sans text-[16px] sm:text-[17px] leading-[1.8] text-[#29231F] mb-6"
+                    className="font-sans text-[16px] sm:text-[17px] leading-[1.78] text-[#29231F] mb-5"
                   >
                     {renderInlineSegments(block.segments, lang)}
                   </p>
+                );
+              }
+
+              if (block.type === 'jump-nav') {
+                return (
+                  <nav
+                    key={index}
+                    aria-label={block.title}
+                    className="my-6 rounded-xl border border-[#E9D8C8] bg-[#FAF7F2] p-4 sm:p-5"
+                  >
+                    <p className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#8A6D1F] mb-3">
+                      {block.title}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {block.items.map((item) => (
+                        <a
+                          key={item.targetId}
+                          href={`#${item.targetId}`}
+                          className="inline-flex items-center px-3 py-1.5 rounded-lg border border-[#E9D8C8] bg-[#FFFDF9] hover:border-[#C9A84C] hover:text-[#C85A32] text-xs font-medium text-[#29231F] transition-colors"
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  </nav>
+                );
+              }
+
+              if (block.type === 'comparison-table') {
+                return (
+                  <div
+                    key={index}
+                    className="my-6 w-full max-w-full rounded-xl border border-[#E9D8C8] bg-[#FFFDF9] overflow-hidden"
+                  >
+                    <div className="w-full overflow-x-auto">
+                      <table className="w-full text-start border-collapse text-xs sm:text-[13px]">
+                        <thead>
+                          <tr className="bg-[#FAF3EA] border-b border-[#E9D8C8]">
+                            {block.columns.map((col, cIdx) => (
+                              <th
+                                key={cIdx}
+                                scope="col"
+                                className="px-3.5 py-3 text-start font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[#71685F] whitespace-nowrap"
+                              >
+                                {col}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#E9D8C8]/70">
+                          {block.rows.map((row, rIdx) => (
+                            <tr key={rIdx} className="hover:bg-[#FAF7F2]/70 transition-colors">
+                              {row.cells.map((cell, cellIdx) => {
+                                if (typeof cell === 'string') {
+                                  return (
+                                    <td
+                                      key={cellIdx}
+                                      className={`px-3.5 py-2.5 text-[#625950] align-top ${
+                                        cellIdx === block.columns.length - 1 ? 'tabular-nums font-medium text-[#29231F] min-w-[115px]' : ''
+                                      }`}
+                                    >
+                                      {cell}
+                                    </td>
+                                  );
+                                }
+                                if (cell.targetId) {
+                                  return (
+                                    <td key={cellIdx} className="px-3.5 py-2.5 font-semibold text-[#29231F] align-top">
+                                      <a
+                                        href={`#${cell.targetId}`}
+                                        className="text-[#C85A32] hover:text-[#9E4222] underline decoration-[#C85A32]/35 underline-offset-4 transition-colors"
+                                      >
+                                        {cell.label}
+                                      </a>
+                                    </td>
+                                  );
+                                }
+                                if (cell.ref) {
+                                  const resolved = resolveBlogPlace(cell.ref, lang);
+                                  return (
+                                    <td key={cellIdx} className="px-3.5 py-2.5 font-semibold text-[#29231F] align-top">
+                                      <LocalizedLink
+                                        to={resolved.url}
+                                        className="text-[#C85A32] hover:text-[#9E4222] underline decoration-[#C85A32]/35 underline-offset-4 transition-colors"
+                                      >
+                                        {cell.label}
+                                      </LocalizedLink>
+                                    </td>
+                                  );
+                                }
+                                return (
+                                  <td key={cellIdx} className="px-3.5 py-2.5 font-semibold text-[#29231F] align-top">
+                                    {cell.label}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 );
               }
 
@@ -270,9 +485,9 @@ export default function BlogArticlePage() {
                   <h2
                     key={index}
                     id={block.id}
-                    className="scroll-mt-10 mt-10 mb-4 pt-6 border-t border-[#E9D8C8]/70 font-display text-2xl sm:text-[26px] font-semibold leading-snug text-[#29231F] flex items-baseline gap-2.5 text-balance"
+                    className="scroll-mt-10 mt-10 mb-4 pt-6 border-t border-[#E9D8C8]/75 font-display text-2xl sm:text-[26px] font-semibold leading-snug text-[#29231F] flex items-baseline gap-2.5 text-balance"
                   >
-                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-[#FAF3E0] border border-[#C9A84C]/35 font-sans text-xs font-bold text-[#8A6D1F] shrink-0">
+                    <span className="font-sans text-xs font-bold tracking-[0.12em] text-[#C85A32] tabular-nums shrink-0">
                       {block.index}
                     </span>
                     <span>{block.text}</span>
@@ -280,11 +495,101 @@ export default function BlogArticlePage() {
                 );
               }
 
+              if (block.type === 'subheading') {
+                const resolvedRef = block.ref ? resolveBlogPlace(block.ref, lang) : null;
+                return (
+                  <div
+                    key={index}
+                    id={block.id}
+                    className="scroll-mt-10 mt-8 mb-3 pt-5 border-t border-[#E9D8C8]/60 flex flex-wrap items-baseline justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <h3 className="font-display text-xl sm:text-[22px] font-semibold leading-snug text-[#29231F] text-balance">
+                        {block.rank && (
+                          <span className="font-sans text-sm font-bold text-[#C85A32] tabular-nums me-2">
+                            {block.rank}.
+                          </span>
+                        )}
+                        <span>{block.text}</span>
+                      </h3>
+                      {block.subtitle && (
+                        <p className="mt-1 font-sans text-xs font-medium text-[#71685F]">
+                          {block.subtitle}
+                        </p>
+                      )}
+                    </div>
+                    {resolvedRef && !resolvedRef.isFallback && (
+                      <LocalizedLink
+                        to={resolvedRef.url}
+                        className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-[#C85A32] hover:text-[#9E4222] underline decoration-[#C85A32]/35 underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>{ui.viewListing}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                      </LocalizedLink>
+                    )}
+                  </div>
+                );
+              }
+
+              if (block.type === 'quick-facts') {
+                return (
+                  <dl
+                    key={index}
+                    className="mt-3 mb-4 rounded-xl border border-[#E9D8C8] bg-[#FAF7F2]/75 px-4 py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5"
+                  >
+                    {block.items.map((item, fIdx) => {
+                      const isTrailingOdd =
+                        block.items.length % 2 === 1 && fIdx === block.items.length - 1;
+                      return (
+                        <div
+                          key={fIdx}
+                          className={`min-w-0 ${
+                            isTrailingOdd
+                              ? 'sm:col-span-2 pt-2 border-t border-[#E9D8C8]/65'
+                              : ''
+                          }`}
+                        >
+                          <dt className="font-sans text-[10px] font-bold uppercase tracking-[0.12em] text-[#71685F]">
+                            {item.label}
+                          </dt>
+                          <dd className="font-sans text-[13px] font-medium text-[#29231F] leading-snug mt-0.5 tabular-nums">
+                            {item.value}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                );
+              }
+
+              if (block.type === 'bullet-list') {
+                const ListTag = block.ordered ? 'ol' : 'ul';
+                return (
+                  <ListTag
+                    key={index}
+                    className={`my-4 mb-6 space-y-2 ps-5 font-sans text-[15px] sm:text-[16px] leading-relaxed text-[#29231F] ${
+                      block.ordered ? 'list-decimal marker:font-semibold marker:text-[#C85A32]' : 'list-disc marker:text-[#C9A84C]'
+                    }`}
+                  >
+                    {block.items.map((item, bIdx) => (
+                      <li key={bIdx}>
+                        {item.lead && (
+                          <strong className="font-semibold text-[#29231F] me-1.5">
+                            {item.lead}:
+                          </strong>
+                        )}
+                        {renderInlineSegments(item.segments, lang)}
+                      </li>
+                    ))}
+                  </ListTag>
+                );
+              }
+
               if (block.type === 'pullquote') {
                 return (
                   <blockquote
                     key={index}
-                    className="my-8 rounded-2xl bg-[#FAF3EA] border-s-4 border-[#C9A84C] p-6"
+                    className="my-8 rounded-2xl bg-[#FAF3EA] border border-[#E9D8C8] p-6"
                   >
                     <p className="font-display italic text-xl sm:text-2xl leading-snug text-[#29231F]">
                       “{block.quote}”
@@ -319,6 +624,7 @@ export default function BlogArticlePage() {
                     key={index}
                     placeRef={block.ref}
                     note={block.note}
+                    compact={block.compact}
                   />
                 );
               }
@@ -339,10 +645,8 @@ export default function BlogArticlePage() {
                         {block.title}
                       </h3>
                       <span
-                        className={`font-sans text-[10px] font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full ${
-                          isCaution
-                            ? 'bg-[#C85A32]/15 text-[#C85A32]'
-                            : 'bg-[#C9A84C]/20 text-[#8A6D1F]'
+                        className={`font-sans text-[10px] font-bold uppercase tracking-[0.14em] ${
+                          isCaution ? 'text-[#C85A32]' : 'text-[#8A6D1F]'
                         }`}
                       >
                         {isCaution ? ui.noteCautionLabel : ui.noteFieldLabel}
@@ -358,7 +662,7 @@ export default function BlogArticlePage() {
                             {row.label}
                           </dt>
                           <dd className="sm:col-span-7">
-                            <span className="font-sans text-xs font-bold text-[#C85A32] block">
+                            <span className="font-sans text-xs font-bold text-[#C85A32] block tabular-nums">
                               {row.value}
                             </span>
                             {row.detail && (
@@ -376,10 +680,47 @@ export default function BlogArticlePage() {
 
               return null;
             })}
+
+            {localized.faqs && localized.faqs.length > 0 && (
+              <section
+                id="article-faq"
+                aria-labelledby="article-faq-heading"
+                className="mt-10 pt-8 border-t border-[#E9D8C8]/70"
+              >
+                <h2
+                  id="article-faq-heading"
+                  className="font-display text-2xl sm:text-[26px] font-semibold text-[#29231F] mb-5"
+                >
+                  {ui.faqHeading}
+                </h2>
+                <div className="space-y-3.5">
+                  {localized.faqs.map((item, idx) => (
+                    <details
+                      key={idx}
+                      open={idx === 0}
+                      className="rounded-2xl border border-[#E9D8C8] bg-[#FAF7F2] p-4 sm:p-5 group"
+                    >
+                      <summary className="cursor-pointer list-none font-display text-base sm:text-lg font-semibold text-[#29231F] flex items-center justify-between gap-3">
+                        <span>{item.question}</span>
+                        <span
+                          aria-hidden="true"
+                          className="text-xs font-sans font-bold text-[#8A6D1F] shrink-0 group-open:rotate-45 transition-transform"
+                        >
+                          +
+                        </span>
+                      </summary>
+                      <p className="mt-3 font-sans text-sm sm:text-[15px] leading-relaxed text-[#625950]">
+                        {item.answer}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
           </article>
 
           {/* Sticky Sidebar Cards */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-6 space-y-5">
+          <aside className="min-w-0 lg:col-span-4 lg:sticky lg:top-6 space-y-5">
             {/* Chapters Card */}
             {chapters.length > 0 && (
               <div className="rounded-2xl border border-[#E9D8C8] bg-[#FFFDF9] p-5 shadow-[0_4px_20px_rgba(80,55,35,0.05)]">
@@ -409,26 +750,56 @@ export default function BlogArticlePage() {
                 {ui.mentionedHeading}
               </h2>
               <div className="divide-y divide-[#E9D8C8]/50">
-                {mentionedPlaces.map((place) => (
-                  <LocalizedLink
-                    key={place.key}
-                    to={place.url}
-                    className="group py-3 flex items-start justify-between gap-3"
-                  >
-                    <div className="min-w-0">
+                {orderedSidebarPlaces.map((entry) =>
+                  entry.to ? (
+                    <LocalizedLink
+                      key={entry.key}
+                      to={entry.to}
+                      className="group py-2.5 flex items-start justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
+                          {entry.subtitle}
+                        </span>
+                        <span className="font-sans text-sm font-semibold text-[#29231F] group-hover:text-[#C85A32] transition-colors block mt-0.5">
+                          {entry.name}
+                        </span>
+                      </div>
+                      <ArrowUpRight
+                        className="w-4 h-4 text-[#C9A84C] group-hover:text-[#C85A32] shrink-0 mt-1 rtl:-scale-x-100"
+                        aria-hidden="true"
+                      />
+                    </LocalizedLink>
+                  ) : entry.anchorId ? (
+                    <a
+                      key={entry.key}
+                      href={`#${entry.anchorId}`}
+                      className="group py-2.5 flex items-start justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
+                          {entry.subtitle}
+                        </span>
+                        <span className="font-sans text-sm font-semibold text-[#29231F] group-hover:text-[#C85A32] transition-colors block mt-0.5">
+                          {entry.name}
+                        </span>
+                      </div>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 text-[#71685F] group-hover:text-[#C85A32] shrink-0 mt-1 rtl:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : (
+                    <div key={entry.key} className="py-2.5">
                       <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
-                        {place.categoryLabel} · {place.neighborhood}
+                        {entry.subtitle}
                       </span>
-                      <span className="font-sans text-sm font-semibold text-[#29231F] group-hover:text-[#C85A32] transition-colors block mt-0.5">
-                        {place.name}
+                      <span className="font-sans text-sm font-semibold text-[#29231F] block mt-0.5">
+                        {entry.name}
                       </span>
                     </div>
-                    <ArrowUpRight
-                      className="w-4 h-4 text-[#C9A84C] group-hover:text-[#C85A32] shrink-0 mt-1 rtl:-scale-x-100"
-                      aria-hidden="true"
-                    />
-                  </LocalizedLink>
-                ))}
+                  )
+                )}
               </div>
             </div>
 

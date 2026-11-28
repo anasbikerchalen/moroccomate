@@ -58,6 +58,13 @@ import defaultHeroBg from '../../assets/images/finder/finder_hero_matte_17862970
 import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../../utils/localeRouting';
 import { translateQuizQuestion } from '../../data/explore/quizTranslations';
+import { evaluateStayFit } from '../../engine/stayFitEngine';
+import { getStayFitUiCopy } from '../../data/stayFitI18n';
+import {
+  getStayFitProfileInput,
+  hasActiveStayFitProfile,
+  useStayFitStore,
+} from '../../state/stayFitStore';
 
 const getHeroImage = (cat: string | null) => {
   if (cat === 'food' || cat === 'eat') return foodHeroBg;
@@ -142,6 +149,33 @@ export default function ResultPage() {
 
   const { toggleBookmark, isBookmarked } = useSavedStore();
   const navigate = useNavigate();
+
+  const stayFitSelectedBubbles = useStayFitStore((s) => s.selectedBubbles);
+  const stayFitQuickCheckMode = useStayFitStore((s) => s.quickCheckMode);
+  const stayFitAnswers = useStayFitStore((s) => s.answers);
+  const stayFitCompletedAt = useStayFitStore((s) => s.completedAt);
+
+  const hasStayFitProfile = useMemo(
+    () =>
+      activeCategory === 'sleep' &&
+      hasActiveStayFitProfile({
+        answers: stayFitAnswers,
+        completedAt: stayFitCompletedAt,
+      }),
+    [activeCategory, stayFitAnswers, stayFitCompletedAt]
+  );
+
+  const stayFitProfileInput = useMemo(
+    () =>
+      getStayFitProfileInput({
+        selectedBubbles: stayFitSelectedBubbles,
+        quickCheckMode: stayFitQuickCheckMode,
+        answers: stayFitAnswers,
+      }),
+    [stayFitSelectedBubbles, stayFitQuickCheckMode, stayFitAnswers]
+  );
+
+  const stayFitCopy = useMemo(() => getStayFitUiCopy(lang), [lang]);
   
   const [visibleCount, setVisibleCount] = useState(5);
   const [showFilters, setShowFilters] = useState(false);
@@ -1137,6 +1171,10 @@ export default function ResultPage() {
                   : { label: t('results.goodMatch'), emoji: '🟠', cls: 'bg-amber-50 text-amber-700 border-amber-200' }
               : null;
 
+            const personalStayFit = hasStayFitProfile
+              ? evaluateStayFit(item, stayFitProfileInput, { includeAlternatives: false })
+              : null;
+
             const rawCardHref = (() => {
               if (activeCategory === 'things-to-do') {
                 const activitySlug = getActivityById(item.id)?.slug || item.id;
@@ -1263,6 +1301,20 @@ export default function ResultPage() {
 
                       {/* Location & Trust Row — real stored data only */}
                       <div className="flex items-center flex-wrap gap-x-2 gap-y-1.5 text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-3">
+                        {personalStayFit && personalStayFit.confirmedCount > 0 && (
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold normal-case tracking-normal border tabular-nums",
+                              personalStayFit.verdictTier === 'excellent' || personalStayFit.verdictTier === 'good'
+                                ? "bg-[#1F5A3B]/10 text-[#1F5A3B] border-[#1F5A3B]/25"
+                                : personalStayFit.verdictTier === 'mixed'
+                                  ? "bg-amber-50 text-amber-800 border-amber-200"
+                                  : "bg-rose-50 text-rose-800 border-rose-200"
+                            )}
+                          >
+                            {stayFitCopy.trigger.badgeMatch(personalStayFit.matchPercent)}
+                          </span>
+                        )}
                         {matchBadge && (
                           <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold normal-case tracking-normal border", matchBadge.cls)}>
                             {matchBadge.emoji} {matchBadge.label}

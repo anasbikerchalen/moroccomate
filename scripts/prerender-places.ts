@@ -43,7 +43,7 @@ for (const page of pages) {
   const dir = LANG_META[lang].dir;
   const ui = PRERENDER_UI_I18N[lang];
   const homeUrl = localizePath('/', lang);
-  const finderUrl = localizePath('/finder', lang);
+  const finderUrl = homeUrl;
   const url = `${BASE_URL}${page.path === '/' ? '/' : page.path}`;
 
   const hreflangLinks = page.hasLocalizedRoutes
@@ -151,7 +151,33 @@ for (const page of pages) {
     `</section>`;
 
   let preContent = '';
-  if (page.meta?.matchedPlaces && page.meta.matchedPlaces.length > 0) {
+  if (page.basePath.startsWith('/blog/')) {
+    const m = page.meta || {};
+    const placesHtml =
+      m.matchedPlaces && m.matchedPlaces.length > 0
+        ? `<section style="margin:24px 0;"><h2 style="font-size:18px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(cityLabel)}</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;">${m.matchedPlaces
+            .map(
+              (p) =>
+                `<li style="padding:12px 14px;border:1px solid #e9e1d4;border-radius:12px;background:#fff;">` +
+                `<a href="${esc(p.url)}" style="color:#173042;font-weight:700;font-size:15px;text-decoration:none;">${esc(p.name)}</a>` +
+                `${p.neighborhood || p.rating ? `<p style="margin:4px 0 0;font-size:13px;color:#66757D;">${p.neighborhood ? esc(p.neighborhood) : ''}${p.rating ? ` · ★ ${p.rating}` : ''}</p>` : ''}` +
+                `</li>`
+            )
+            .join('')}</ul></section>`
+        : '';
+
+    preContent =
+      `<div dir="${dir}" style="max-width:840px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+      `<nav style="font-size:12px;color:#71685F;margin-bottom:16px;">` +
+      `<a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a> / <a href="${esc(localizePath('/blog', lang))}" style="color:#71685F;">Blog</a> / <span>${esc(page.h1)}</span>` +
+      `</nav>` +
+      `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
+      `<p style="font-size:16px;line-height:1.6;color:#555;margin:0 0 24px;">${esc(m.fullDescription || page.description)}</p>` +
+      placesHtml +
+      faqHtml +
+      cityExploreLinks +
+      `</div>`;
+  } else if (page.meta?.matchedPlaces && page.meta.matchedPlaces.length > 0) {
     const itemsHtml = page.meta.matchedPlaces
       .map(
         (p) =>

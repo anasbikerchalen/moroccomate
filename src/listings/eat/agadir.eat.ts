@@ -2882,10 +2882,10 @@ export const agadirEat: EatListing[] = [
     filter: {
       pricePerPerson: 12,
       isHalal: true,
-      halalStatus: "halal-certified",
+      halalStatus: "likely-halal-food",
       isVegetarianFriendly: true,
-      servesAlcohol: false,
-      alcoholPolicy: "dry",
+      servesAlcohol: true,
+      alcoholPolicy: "serves-alcohol",
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -2903,7 +2903,7 @@ export const agadirEat: EatListing[] = [
         "late-night",
         "breakfast",
         "budget",
-        "dry",
+        "alcohol",
         "dinner"
       ],
       isHiddenGem: false,

@@ -1,11 +1,22 @@
 import type { AppLanguage } from '../../utils/localeRouting';
 import { ARTICLES_PART_1 } from './articlesPart1';
 import { ARTICLES_PART_2 } from './articlesPart2';
+import { ARTICLES_AGADIR_PART_1 } from './articlesAgadirPart1';
+import { ARTICLES_AGADIR_PART_2 } from './articlesAgadirPart2';
+import { ARTICLES_AGADIR_PART_3 } from './articlesAgadirPart3';
+import { ARTICLES_AGADIR_PART_4 } from './articlesAgadirPart4';
 import type { BlogArticle, BlogDesk, LocalizedArticleContent } from './types';
 
 export * from './types';
 
-const ALL_BLOG_ARTICLES: BlogArticle[] = [...ARTICLES_PART_1, ...ARTICLES_PART_2];
+const ALL_BLOG_ARTICLES: BlogArticle[] = [
+  ...ARTICLES_PART_1,
+  ...ARTICLES_PART_2,
+  ...ARTICLES_AGADIR_PART_1,
+  ...ARTICLES_AGADIR_PART_2,
+  ...ARTICLES_AGADIR_PART_3,
+  ...ARTICLES_AGADIR_PART_4,
+];
 
 export function getAllBlogArticles(): BlogArticle[] {
   return ALL_BLOG_ARTICLES;
@@ -26,13 +37,19 @@ export function getLocalizedArticleContent(
 
 export function getRelatedBlogArticles(article: BlogArticle, limit = 3): BlogArticle[] {
   const others = ALL_BLOG_ARTICLES.filter((a) => a.slug !== article.slug);
-  const sameCityOrDesk = others.filter(
-    (a) => a.cityId === article.cityId || a.desk === article.desk
+  const sameCityAndDesk = others.filter(
+    (a) => a.cityId === article.cityId && a.desk === article.desk
+  );
+  const sameCityOtherDesk = others.filter(
+    (a) => a.cityId === article.cityId && a.desk !== article.desk
+  );
+  const sameDeskOtherCity = others.filter(
+    (a) => a.cityId !== article.cityId && a.desk === article.desk
   );
   const remaining = others.filter(
     (a) => a.cityId !== article.cityId && a.desk !== article.desk
   );
-  return [...sameCityOrDesk, ...remaining].slice(0, limit);
+  return [...sameCityAndDesk, ...sameCityOtherDesk, ...sameDeskOtherCity, ...remaining].slice(0, limit);
 }
 
 export function getAdjacentBlogArticles(slug: string): {

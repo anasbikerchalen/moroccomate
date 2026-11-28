@@ -129,6 +129,8 @@ export interface ListingHeroHeaderProps {
   highlightBadge?: string;
   /** Optional extra node under left column (e.g. SavvyBadge) */
   extraLeftNode?: React.ReactNode;
+  /** Optional full-width hero band rendered cleanly below the 12-column split */
+  bottomHeroNode?: React.ReactNode;
   className?: string;
 }
 
@@ -202,6 +204,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
   storefrontBanner,
   highlightBadge,
   extraLeftNode,
+  bottomHeroNode,
   className,
 }) => {
   const lang = useAppLanguage();
@@ -957,6 +960,12 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
             )}
           </div>
         </div>
+
+        {bottomHeroNode && (
+          <div className="mt-6">
+            {bottomHeroNode}
+          </div>
+        )}
         </div>
       </div>
     </section>

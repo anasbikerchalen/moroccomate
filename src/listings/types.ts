@@ -207,6 +207,20 @@ export interface SleepListing {
   foodStyles?: string[]
   /** Whether the property's restaurants/bars serve alcohol */
   servesAlcohol?: boolean
+  /** Whether the property has a heated or indoor swimming pool (null = unconfirmed) */
+  hasHeatedPool?: boolean | null
+  /** Whether airport shuttle / pickup transfer is available (null = unconfirmed) */
+  hasAirportTransfer?: boolean | null
+  /** Whether Moroccan CMI local bank cards are accepted (null = unconfirmed) */
+  acceptsCmiCard?: boolean | null
+  /** Whether 24-hour reception or late-night check-in is available (null = unconfirmed) */
+  has24hReception?: boolean | null
+  /** Whether a dedicated laptop desk or co-working workspace is available (null = unconfirmed) */
+  hasWorkspace?: boolean | null
+  /** Verified dietary accommodations offered on-site */
+  dietaryOptions?: ('halal' | 'vegetarian' | 'vegan' | 'gluten-free')[]
+  /** Check-in documentation policy for unmarried Moroccan couples ('check-directly' = unconfirmed) */
+  coupleIdPolicy?: 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly' | null
 }
 
 export interface MenuItem {
