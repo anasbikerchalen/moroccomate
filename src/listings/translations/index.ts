@@ -7,6 +7,8 @@ import type {
   ListingLocaleOverride,
   ListingTranslationRecord,
   NonDefaultListingLang,
+  TranslatableMenuItemOverride,
+  TranslatableMenuSectionOverride,
   TranslatableWorryOverride,
 } from './types';
 
@@ -14,6 +16,11 @@ import { agadirEatFr } from './eat/agadir.eat.fr';
 import { agadirEatEs } from './eat/agadir.eat.es';
 import { agadirEatDe } from './eat/agadir.eat.de';
 import { agadirEatAr } from './eat/agadir.eat.ar';
+
+import { agadirSleepFr } from './sleep/agadir.sleep.fr';
+import { agadirSleepEs } from './sleep/agadir.sleep.es';
+import { agadirSleepDe } from './sleep/agadir.sleep.de';
+import { agadirSleepAr } from './sleep/agadir.sleep.ar';
 
 export type {
   NonDefaultListingLang,
@@ -53,6 +60,13 @@ registerCityCategory({
   es: agadirEatEs,
   de: agadirEatDe,
   ar: agadirEatAr,
+});
+
+registerCityCategory({
+  fr: agadirSleepFr,
+  es: agadirSleepEs,
+  de: agadirSleepDe,
+  ar: agadirSleepAr,
 });
 
 function hasSubstantiveCopy(override: ListingLocaleOverride | undefined): boolean {
@@ -128,6 +142,67 @@ function mergeWorries(
   return originalWorries;
 }
 
+function mergeMenuOverride(
+  originalMenu: any,
+  menuOverride: ListingLocaleOverride['menu'],
+  lang: AppLanguage
+): any {
+  if (!originalMenu || !menuOverride) return originalMenu;
+  const secOverrideMap = new Map<string, TranslatableMenuSectionOverride>();
+  if (Array.isArray(menuOverride.sections)) {
+    for (const sec of menuOverride.sections) {
+      if (sec?.id) secOverrideMap.set(sec.id, sec);
+    }
+  }
+
+  const nextSections = Array.isArray(originalMenu.sections)
+    ? originalMenu.sections.map((sec: any, idx: number) => {
+        const secOv =
+          (sec?.id ? secOverrideMap.get(sec.id) : undefined) ||
+          menuOverride.sections?.[idx];
+        if (!secOv) return sec;
+
+        const itemOverrideMap = new Map<string, TranslatableMenuItemOverride>();
+        if (Array.isArray(secOv.items)) {
+          for (const it of secOv.items) {
+            if (it?.id) itemOverrideMap.set(it.id, it);
+          }
+        }
+
+        const nextItems = Array.isArray(sec.items)
+          ? sec.items.map((item: any, itemIdx: number) => {
+              const itOv =
+                (item?.id ? itemOverrideMap.get(item.id) : undefined) ||
+                secOv.items?.[itemIdx];
+              if (!itOv) return item;
+              return {
+                ...item,
+                ...(itOv.name ? { name: itOv.name } : {}),
+                ...(itOv.description ? { description: itOv.description } : {}),
+                ...(itOv.portionNotes ? { portionNotes: itOv.portionNotes } : {}),
+                _localizedLang: lang,
+              };
+            })
+          : sec.items;
+
+        return {
+          ...sec,
+          ...(secOv.title ? { title: secOv.title } : {}),
+          ...(secOv.description ? { description: secOv.description } : {}),
+          ...(nextItems !== sec.items ? { items: nextItems } : {}),
+          _localizedLang: lang,
+        };
+      })
+    : originalMenu.sections;
+
+  return {
+    ...originalMenu,
+    ...(menuOverride.lastUpdated ? { lastUpdated: menuOverride.lastUpdated } : {}),
+    ...(nextSections !== originalMenu.sections ? { sections: nextSections } : {}),
+    _localizedLang: lang,
+  };
+}
+
 /**
  * Overlays translated prose fields onto a cloned listing object while
  * leaving English or untranslated listings untouched. Preserves non-text
@@ -163,6 +238,65 @@ export function localizeListing<T extends Record<string, any>>(
   if (override.houseRules) topOverlay.houseRules = override.houseRules;
   if (override.ownerAnswer) topOverlay.ownerAnswer = override.ownerAnswer;
 
+  // Stay-specific top-level fields
+  if (override.locationSummary) topOverlay.locationSummary = override.locationSummary;
+  if (override.neighborhoodOverview) topOverlay.neighborhoodOverview = override.neighborhoodOverview;
+  if (override.hiddenFeesNotice) topOverlay.hiddenFeesNotice = override.hiddenFeesNotice;
+  if (override.availabilityText) topOverlay.availabilityText = override.availabilityText;
+  if (override.cancellationPolicy) topOverlay.cancellationPolicy = override.cancellationPolicy;
+  if (override.childPolicy) topOverlay.childPolicy = override.childPolicy;
+  if (override.foodStyles) topOverlay.foodStyles = override.foodStyles;
+  if (override.bestDishes) topOverlay.bestDishes = override.bestDishes;
+
+  if (override.logistics && listing.logistics && typeof listing.logistics === 'object') {
+    topOverlay.logistics = {
+      ...listing.logistics,
+      ...(override.logistics.checkIn ? { checkIn: override.logistics.checkIn } : {}),
+      ...(override.logistics.checkOut ? { checkOut: override.logistics.checkOut } : {}),
+      ...(override.logistics.luggageStorage ? { luggageStorage: override.logistics.luggageStorage } : {}),
+      ...(override.logistics.parking ? { parking: override.logistics.parking } : {}),
+      ...(override.logistics.airportTransfer ? { airportTransfer: override.logistics.airportTransfer } : {}),
+    };
+  }
+
+  if (Array.isArray(override.roomTypes) && Array.isArray(listing.roomTypes)) {
+    topOverlay.roomTypes = listing.roomTypes.map((room: any, idx: number) => {
+      const ov = override.roomTypes?.[idx];
+      if (!ov) return room;
+      return {
+        ...room,
+        ...(ov.name ? { name: ov.name } : {}),
+        ...(ov.view ? { view: ov.view } : {}),
+        ...(ov.beds ? { beds: ov.beds } : {}),
+        ...(ov.urgentText ? { urgentText: ov.urgentText } : {}),
+      };
+    });
+  }
+
+  if (Array.isArray(override.neighborhoodDistances) && Array.isArray(listing.neighborhoodDistances)) {
+    topOverlay.neighborhoodDistances = listing.neighborhoodDistances.map((dist: any, idx: number) => {
+      const ov = override.neighborhoodDistances?.[idx];
+      if (!ov) return dist;
+      return {
+        ...dist,
+        ...(ov.label ? { label: ov.label } : {}),
+        ...(ov.distance ? { distance: ov.distance } : {}),
+        ...(ov.time ? { time: ov.time } : {}),
+      };
+    });
+  }
+
+  if (override.reviewHighlights && listing.reviewHighlights && typeof listing.reviewHighlights === 'object') {
+    topOverlay.reviewHighlights = {
+      ...listing.reviewHighlights,
+      ...override.reviewHighlights,
+    };
+  }
+
+  if (override.menu && listing.menu) {
+    topOverlay.menu = mergeMenuOverride(listing.menu, override.menu, lang);
+  }
+
   const nextTopWorries = listing.worries
     ? mergeWorries(listing.worries, override.worries)
     : undefined;
@@ -178,9 +312,13 @@ export function localizeListing<T extends Record<string, any>>(
     if (override.customStory) uiOverlay.customStory = override.customStory;
     if (override.editorialGuide) uiOverlay.editorialGuide = override.editorialGuide;
     if (override.knowBeforeYouGo) uiOverlay.knowBeforeYouGo = override.knowBeforeYouGo;
+    if (override.bestDishes) uiOverlay.bestDishes = override.bestDishes;
     if (override.faqs) {
       uiOverlay.faqs = override.faqs;
       if (listing.ui.faq !== undefined) uiOverlay.faq = override.faqs;
+    }
+    if (override.menu && listing.ui.menu) {
+      uiOverlay.menu = mergeMenuOverride(listing.ui.menu, override.menu, lang);
     }
     if (listing.ui.worries) {
       uiOverlay.worries = mergeWorries(listing.ui.worries, override.worries);

@@ -1,6 +1,8 @@
 import React from 'react';
 import { MapPin, ExternalLink } from 'lucide-react';
 import { PropertyLocation } from '../../../types/stay';
+import { useAppLanguage } from '../../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../../data/placeUiI18n';
 
 interface LocationBottomBarProps {
   location: PropertyLocation;
@@ -11,6 +13,9 @@ export const LocationBottomBar: React.FC<LocationBottomBarProps> = ({
   location,
   propertyName
 }) => {
+  const lang = useAppLanguage();
+  const ui = getPlaceUiCopy(lang);
+
   const handleOpenMap = () => {
     if (location.directions_url) {
       window.open(location.directions_url, '_blank', 'noopener,noreferrer');
@@ -32,7 +37,7 @@ export const LocationBottomBar: React.FC<LocationBottomBarProps> = ({
           </div>
           <div>
             <h3 className="text-base font-bold text-[#1c1917]">
-              Location
+              {ui.stay.locationBar.title}
             </h3>
             <p className="text-sm text-[#736554]">
               {location.exact_address}
@@ -46,7 +51,7 @@ export const LocationBottomBar: React.FC<LocationBottomBarProps> = ({
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#dca448] px-6 py-2.5 text-sm font-semibold text-[#221c15] shadow-xs transition-all hover:bg-[#cf973b] hover:shadow-sm active:scale-98 cursor-pointer self-start sm:self-auto"
         >
           <ExternalLink className="w-4 h-4" />
-          <span>Open exact location</span>
+          <span>{ui.stay.locationBar.openExactLocation}</span>
         </button>
       </div>
     </section>

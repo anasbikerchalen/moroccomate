@@ -14,6 +14,8 @@
 import type { StayListing, PropertyType, NearbyPlace, PropertyFeature } from '../types/stay';
 import { getWalkingDistancePlaces } from './proximityEngine';
 import { cityMap } from '../data/cities';
+import type { AppLanguage } from '../utils/localeRouting';
+import { getPlaceUiCopy, localizeCityName } from '../data/placeUiI18n';
 
 // ---------------------------------------------------------------
 // Property type mapping (old AccommodationType → template PropertyType)
@@ -129,11 +131,67 @@ const FEATURE_LIBRARY: Record<string, PropertyFeature> = {
   }
 };
 
+const FEATURE_LIBRARY_I18N: Record<
+  AppLanguage,
+  Record<string, PropertyFeature>
+> = {
+  en: FEATURE_LIBRARY,
+  fr: {
+    patio: { id: 'feature-patio', name: 'Patio central', category: 'Espace traditionnel', description: 'Un patio calme à ciel ouvert orné de zelliges traditionnels et de verdure.', icon: 'central-patio' },
+    courtyard: { id: 'feature-courtyard', name: 'Cour ombragée', category: 'Espace traditionnel', description: 'Un coin frais pour se reposer aux heures les plus chaudes.', icon: 'shaded-courtyard' },
+    rooftop: { id: 'feature-rooftop', name: 'Terrasse ensoleillée', category: 'Espace traditionnel', description: 'Vue dégagée, soleil du matin et espace détente en fin de journée.', icon: 'sunny-rooftop' },
+    pool: { id: 'feature-pool', name: 'Piscine', category: 'Bien-être & Détente', description: 'Un bassin pour se rafraîchir entre deux découvertes.', icon: 'swimming-pool' },
+    hammam: { id: 'feature-hammam', name: 'Hammam & spa', category: 'Bien-être & Détente', description: 'Bain de vapeur marocain traditionnel et gommage sur place.', icon: 'hammam' },
+    garden: { id: 'feature-garden', name: 'Jardin luxuriant', category: 'Extérieur & Nature', description: 'Fleurs d’oranger, palmiers et plantes parfumées autour de l’établissement.', icon: 'garden' },
+    campfire: { id: 'feature-campfire', name: 'Espace feu de camp', category: 'Dîner & Convivialité', description: 'Soirées conviviales autour du feu avec percussions et récits locaux.', icon: 'campfire' },
+    stargazing: { id: 'feature-stargazing', name: 'Terrasse d’observation', category: 'Extérieur & Nature', description: 'Observation du ciel étoilé sans pollution lumineuse.', icon: 'stargazing' },
+    beach: { id: 'feature-beach', name: 'Accès direct plage', category: 'Extérieur & Nature', description: 'Quelques pas mènent directement au bord de l’océan.', icon: 'beach-access' },
+    salon: { id: 'feature-salon', name: 'Salon marocain', category: 'Espace commun', description: 'Salon traditionnel aux plafonds en cèdre sculpté.', icon: 'traditional-salon' },
+  },
+  es: {
+    patio: { id: 'feature-patio', name: 'Patio central', category: 'Espacio tradicional', description: 'Un tranquilo patio abierto con azulejos zellige tradicionales y vegetación.', icon: 'central-patio' },
+    courtyard: { id: 'feature-courtyard', name: 'Patio sombreado', category: 'Espacio tradicional', description: 'Un rincón fresco para descansar durante las horas de más calor.', icon: 'shaded-courtyard' },
+    rooftop: { id: 'feature-rooftop', name: 'Azotea soleada', category: 'Espacio tradicional', description: 'Vistas abiertas, sol de mañana y lugar perfecto para relajarse.', icon: 'sunny-rooftop' },
+    pool: { id: 'feature-pool', name: 'Piscina', category: 'Bienestar y Relax', description: 'Una piscina para refrescarse entre visitas.', icon: 'swimming-pool' },
+    hammam: { id: 'feature-hammam', name: 'Hammam y spa', category: 'Bienestar y Relax', description: 'Baño de vapor marroquí tradicional y exfoliación en el alojamiento.', icon: 'hammam' },
+    garden: { id: 'feature-garden', name: 'Jardín frondoso', category: 'Exterior y Naturaleza', description: 'Azahar, palmeras y plantas aromáticas rodeando la propiedad.', icon: 'garden' },
+    campfire: { id: 'feature-campfire', name: 'Zona de hoguera', category: 'Cenas y Ambiente', description: 'Veladas junto al fuego con música tradicional bereber.', icon: 'campfire' },
+    stargazing: { id: 'feature-stargazing', name: 'Terraza astronómica', category: 'Exterior y Naturaleza', description: 'Observación de estrellas bajo cielos despejados.', icon: 'stargazing' },
+    beach: { id: 'feature-beach', name: 'Acceso directo a la playa', category: 'Exterior y Naturaleza', description: 'Un corto paseo lleva directamente hasta la orilla.', icon: 'beach-access' },
+    salon: { id: 'feature-salon', name: 'Salón tradicional', category: 'Zona común', description: 'Salón marroquí con techos artesanales de cedro.', icon: 'traditional-salon' },
+  },
+  de: {
+    patio: { id: 'feature-patio', name: 'Zentraler Patio', category: 'Traditioneller Bereich', description: 'Ruhiger Innenhof unter freiem Himmel mit Zellige-Fliesen und Pflanzen.', icon: 'central-patio' },
+    courtyard: { id: 'feature-courtyard', name: 'Schattiger Innenhof', category: 'Traditioneller Bereich', description: 'Ein kühler Rückzugsort für die wärmsten Stunden des Tages.', icon: 'shaded-courtyard' },
+    rooftop: { id: 'feature-rooftop', name: 'Sonnige Dachterrasse', category: 'Traditioneller Bereich', description: 'Freier Ausblick, Morgensonne und Entspannung nach dem Stadtbummel.', icon: 'sunny-rooftop' },
+    pool: { id: 'feature-pool', name: 'Swimmingpool', category: 'Wellness & Entspannung', description: 'Ein Pool zur Erfrischung zwischen Ihren Ausflügen.', icon: 'swimming-pool' },
+    hammam: { id: 'feature-hammam', name: 'Hammam & Spa', category: 'Wellness & Entspannung', description: 'Traditionelles marokkanisches Dampfbad und Peeling vor Ort.', icon: 'hammam' },
+    garden: { id: 'feature-garden', name: 'Üppiger Garten', category: 'Außenbereich & Natur', description: 'Orangenblüten, Palmen und duftende Kräuter rund um das Haus.', icon: 'garden' },
+    campfire: { id: 'feature-campfire', name: 'Lagerfeuerplatz', category: 'Essen & Geselligkeit', description: 'Abendliche Runde am Feuer mit Berber-Trommeln und Geschichten.', icon: 'campfire' },
+    stargazing: { id: 'feature-stargazing', name: 'Sternenterrasse', category: 'Außenbereich & Natur', description: 'Klarer Nachthimmel ohne Lichtverschmutzung direkt vom Haus aus.', icon: 'stargazing' },
+    beach: { id: 'feature-beach', name: 'Direkter Strandzugang', category: 'Außenbereich & Natur', description: 'Nur wenige Schritte bis direkt an die Atlantikküste.', icon: 'beach-access' },
+    salon: { id: 'feature-salon', name: 'Traditioneller Salon', category: 'Gemeinschaftsbereich', description: 'Marokkanischer Aufenthaltsraum mit kunstvollen Zedernholzdecken.', icon: 'traditional-salon' },
+  },
+  ar: {
+    patio: { id: 'feature-patio', name: 'فناء مركزي', category: 'فضاء تقليدي', description: 'فناء هادئ مفتوح للسماء مزين بالزليج المغربي والنباتات.', icon: 'central-patio' },
+    courtyard: { id: 'feature-courtyard', name: 'فناء مظلل', category: 'فضاء تقليدي', description: 'ركن منعش للجلوس والاسترخاء خلال ساعات الظهيرة.', icon: 'shaded-courtyard' },
+    rooftop: { id: 'feature-rooftop', name: 'تراس مشمس على السطح', category: 'فضاء تقليدي', description: 'إطلالة مفتوحة وأجواء مثالية للاسترخاء صباحاً ومساءً.', icon: 'sunny-rooftop' },
+    pool: { id: 'feature-pool', name: 'مسبح', category: 'الاستجمام والعافية', description: 'مسبح للانتعاش والاسترخاء بين الجولات.', icon: 'swimming-pool' },
+    hammam: { id: 'feature-hammam', name: 'حمام تقليدي وسبا', category: 'الاستجمام والعافية', description: 'حمام بخار مغربي أصيل وعلاجات تقشير وتدليك في الموقع.', icon: 'hammam' },
+    garden: { id: 'feature-garden', name: 'حديقة غناء', category: 'الطبيعة والفضاء الخارجي', description: 'أشجار النخيل وزهر البرتقال والنباتات العطرية المحيطة بالإقامة.', icon: 'garden' },
+    campfire: { id: 'feature-campfire', name: 'جلسة نار مسائية', category: 'سهرات وضيافة', description: 'تجمع مسائي دافئ مع الإيقاعات الأمازيغية الأصيلة.', icon: 'campfire' },
+    stargazing: { id: 'feature-stargazing', name: 'تراس لمراقبة النجوم', category: 'الطبيعة والفضاء الخارجي', description: 'سماء صافية ومثالية لتأمل النجوم ليلاً.', icon: 'stargazing' },
+    beach: { id: 'feature-beach', name: 'وصول مباشر للشاطئ', category: 'الطبيعة والفضاء الخارجي', description: 'خطوات قليلة تفصلك مباشرة عن رمال الشاطئ.', icon: 'beach-access' },
+    salon: { id: 'feature-salon', name: 'صالون مغربي تقليدي', category: 'فضاء مشترك', description: 'جلسة مغربية أصيلة بسقف من خشب الأرز المنقوش.', icon: 'traditional-salon' },
+  },
+};
+
 /**
  * Derive the stay's traditional spaces from what the property really has
  * (booleans + collected room features + property type). No invented features.
  */
-function deriveTraditionalSpaces(listing: any): PropertyFeature[] {
+function deriveTraditionalSpaces(listing: any, lang: AppLanguage = 'en'): PropertyFeature[] {
+  const lib = FEATURE_LIBRARY_I18N[lang] || FEATURE_LIBRARY;
   const spaces: PropertyFeature[] = [];
   const haystack: string = [
     ...(listing.amenities || []),
@@ -144,18 +202,18 @@ function deriveTraditionalSpaces(listing: any): PropertyFeature[] {
   const type = String(listing.type || '').toLowerCase();
 
   if (type === 'riad' || type === 'dar') {
-    spaces.push(FEATURE_LIBRARY.patio, FEATURE_LIBRARY.courtyard);
+    spaces.push(lib.patio, lib.courtyard);
   } else if (type === 'kasbah') {
-    spaces.push(FEATURE_LIBRARY.courtyard);
+    spaces.push(lib.courtyard);
   } else if (type === 'desert-camp') {
-    spaces.push(FEATURE_LIBRARY.campfire, FEATURE_LIBRARY.stargazing);
+    spaces.push(lib.campfire, lib.stargazing);
   }
-  if (listing.hasRooftop) spaces.push(FEATURE_LIBRARY.rooftop);
-  if (listing.hasPool || haystack.includes('pool')) spaces.push(FEATURE_LIBRARY.pool);
-  if (haystack.includes('hammam') || haystack.includes('spa')) spaces.push(FEATURE_LIBRARY.hammam);
-  if (haystack.includes('garden')) spaces.push(FEATURE_LIBRARY.garden);
-  if (listing.nearBeach) spaces.push(FEATURE_LIBRARY.beach);
-  if (haystack.includes('salon')) spaces.push(FEATURE_LIBRARY.salon);
+  if (listing.hasRooftop) spaces.push(lib.rooftop);
+  if (listing.hasPool || haystack.includes('pool')) spaces.push(lib.pool);
+  if (haystack.includes('hammam') || haystack.includes('spa')) spaces.push(lib.hammam);
+  if (haystack.includes('garden')) spaces.push(lib.garden);
+  if (listing.nearBeach) spaces.push(lib.beach);
+  if (haystack.includes('salon')) spaces.push(lib.salon);
 
   // Deduplicate and cap for a clean, minimal grid
   const seen = new Set<string>();
@@ -168,17 +226,58 @@ function deriveTraditionalSpaces(listing: any): PropertyFeature[] {
 // Room details (beds, bathroom, view, sleeps)
 // ---------------------------------------------------------------
 const BED_TYPE_MAP: Record<string, string> = {
-  king: 'King', queen: 'Queen', double: 'Double', single: 'Single',
-  bunk: 'Bunk', twin: 'Twin', 'sofa bed': 'Sofa Bed', sofa: 'Sofa Bed'
+  'king-size': 'King',
+  king: 'King',
+  'queen-size': 'Queen',
+  queen: 'Queen',
+  double: 'Double',
+  single: 'Single',
+  bunk: 'Bunk',
+  twin: 'Twin',
+  'sofa bed': 'Sofa Bed',
+  sofa: 'Sofa Bed',
+  'canapé-lit': 'Sofa Bed',
+  'sofá cama': 'Sofa Bed',
+  schlafsofa: 'Sofa Bed',
+  'lit double': 'Double',
+  'lit simple': 'Single',
+  'lits jumeaux': 'Twin',
+  jumeaux: 'Twin',
+  superposé: 'Bunk',
+  dobles: 'Double',
+  doble: 'Double',
+  individuales: 'Single',
+  individual: 'Single',
+  simple: 'Single',
+  litera: 'Bunk',
+  doppelbett: 'Double',
+  doppel: 'Double',
+  einzelbetten: 'Single',
+  einzelbett: 'Single',
+  einzel: 'Single',
+  etagenbett: 'Bunk',
+  'أريكة سرير': 'Sofa Bed',
+  أريكة: 'Sofa Bed',
+  كينغ: 'King',
+  كوين: 'Queen',
+  مزدوجة: 'Double',
+  مزدوج: 'Double',
+  توأم: 'Twin',
+  طابقين: 'Bunk',
+  بطابقين: 'Bunk',
+  فردية: 'Single',
+  فردي: 'Single',
 };
 
 function parseBeds(bedsString?: string): { bed_type: any; quantity: number }[] {
   if (!bedsString) return [{ bed_type: 'Double', quantity: 1 }];
   const beds: { bed_type: any; quantity: number }[] = [];
-  const matches = bedsString.matchAll(/(\d+)?\s*[x×]?\s*(king|queen|double|single|bunk|twin|sofa bed|sofa)/gi);
+  const matches = bedsString.matchAll(
+    /(\d+)?\s*[x×]?\s*(?:(?:lits?|camas?|سرير|أسرة|أسرّة)\s+)?(king-size|queen-size|sofa bed|canapé-lit|sofá cama|schlafsofa|lit double|lit simple|lits jumeaux|doppelbett|einzelbetten|einzelbett|etagenbett|individuales|أريكة سرير|king|queen|double|single|bunk|twin|sofa|dobles|doble|doppel|einzel|individual|simple|jumeaux|superposé|litera|أريكة|كينغ|كوين|مزدوجة|مزدوج|توأم|طابقين|بطابقين|فردية|فردي)/gi
+  );
   for (const m of matches) {
     const bedType = BED_TYPE_MAP[m[2].toLowerCase()] || 'Double';
-    const quantity = m[1] ? parseInt(m[1]) : 1;
+    const quantity = m[1] ? parseInt(m[1], 10) : 1;
     const existing = beds.find((b) => b.bed_type === bedType);
     if (existing) existing.quantity += quantity;
     else beds.push({ bed_type: bedType, quantity });
@@ -189,18 +288,27 @@ function parseBeds(bedsString?: string): { bed_type: any; quantity: number }[] {
 function parseViewType(view?: string): { view_type: any; view_label?: string } {
   if (!view) return { view_type: 'courtyard', view_label: undefined };
   const v = view.toLowerCase();
-  if (v.includes('sea') || v.includes('ocean')) return { view_type: 'sea', view_label: view };
-  if (v.includes('mountain')) return { view_type: 'mountain', view_label: view };
-  if (v.includes('desert') || v.includes('dune')) return { view_type: 'desert', view_label: view };
-  if (v.includes('pool')) return { view_type: 'pool', view_label: view };
-  if (v.includes('garden')) return { view_type: 'garden', view_label: view };
-  if (v.includes('city') || v.includes('skyline')) return { view_type: 'city', view_label: view };
-  if (v.includes('street')) return { view_type: 'street', view_label: view };
-  if (v.includes('courtyard') || v.includes('patio')) return { view_type: 'courtyard', view_label: view };
+  if (/sea|ocean|mer|mar\b|meer|atlant|بحر|محيط/.test(v)) return { view_type: 'sea', view_label: view };
+  if (/mountain|montagne|montaña|berg|جبل/.test(v)) return { view_type: 'mountain', view_label: view };
+  if (/desert|dune|désert|desierto|wüste|صحراء/.test(v)) return { view_type: 'desert', view_label: view };
+  if (/pool|piscine|piscina|مسبح/.test(v)) return { view_type: 'pool', view_label: view };
+  if (/garden|jardin|jardín|garten|حديقة/.test(v)) return { view_type: 'garden', view_label: view };
+  if (/city|skyline|ville|ciudad|stadt|مدينة/.test(v)) return { view_type: 'city', view_label: view };
+  if (/street|rue|calle|straße|شارع/.test(v)) return { view_type: 'street', view_label: view };
+  if (/courtyard|patio|innen|فناء/.test(v)) return { view_type: 'courtyard', view_label: view };
   return { view_type: 'courtyard', view_label: view };
 }
 
-function deriveRoomDetails(listing: any) {
+const DEFAULT_ROOM_NAME_I18N: Record<AppLanguage, string> = {
+  en: 'Standard Double Room',
+  fr: 'Chambre Double Standard',
+  es: 'Habitación Doble Estándar',
+  de: 'Standard-Doppelzimmer',
+  ar: 'غرفة مزدوجة قياسية',
+};
+
+function deriveRoomDetails(listing: any, lang: AppLanguage = 'en') {
+  const ui = getPlaceUiCopy(lang);
   const roomTypesList = Array.isArray(listing?.roomTypes) ? listing.roomTypes : [];
   const roomType = roomTypesList[0] || {};
   const groupTypes: string[] = Array.isArray(listing?.groupTypes) ? listing.groupTypes : [];
@@ -209,10 +317,10 @@ function deriveRoomDetails(listing: any) {
   const ensuite = listing?.hasEnsuite !== undefined ? listing.hasEnsuite : String(listing?.type || '').toLowerCase() !== 'hostel';
 
   return {
-    room_name: roomType.name || 'Standard Double Room',
+    room_name: roomType.name || DEFAULT_ROOM_NAME_I18N[lang],
     beds: parseBeds(roomType.beds),
     bathroom_type: (ensuite ? 'private' : 'shared') as 'private' | 'shared',
-    bathroom_label: ensuite ? 'Private bathroom' : 'Shared bathroom',
+    bathroom_label: ensuite ? ui.stay.rooms.privateBathroom : ui.stay.rooms.sharedBathroom,
     view_type: view.view_type,
     view_label: view.view_label,
     max_guests: roomType.max_guests || maxGuests,
@@ -225,7 +333,20 @@ function deriveRoomDetails(listing: any) {
 // ---------------------------------------------------------------
 // Structured amenities, policies & visibility
 // ---------------------------------------------------------------
-function deriveAmenities(listing: any) {
+const EXTRA_SERVICE_NAMES_I18N: Record<
+  AppLanguage,
+  { airport: string; luggage: string; laundry: string; roomService: string; extraBlankets: string; wifiNone: string }
+> = {
+  en: { airport: 'Airport transfer', luggage: 'Luggage storage', laundry: 'Laundry service', roomService: 'Room service', extraBlankets: 'Extra blankets', wifiNone: 'Wi-Fi not confirmed' },
+  fr: { airport: 'Transfert aéroport', luggage: 'Bagagerie', laundry: 'Blanchisserie', roomService: 'Service en chambre', extraBlankets: 'Couvertures supplémentaires', wifiNone: 'Wi-Fi non confirmé' },
+  es: { airport: 'Traslado al aeropuerto', luggage: 'Consigna de equipaje', laundry: 'Servicio de lavandería', roomService: 'Servicio de habitaciones', extraBlankets: 'Mantas adicionales', wifiNone: 'Wi-Fi no confirmado' },
+  de: { airport: 'Flughafentransfer', luggage: 'Gepäckaufbewahrung', laundry: 'Wäscheservice', roomService: 'Zimmerservice', extraBlankets: 'Zusätzliche Decken', wifiNone: 'WLAN nicht bestätigt' },
+  ar: { airport: 'نقل من وإلى المطار', luggage: 'حفظ الأمتعة', laundry: 'خدمة غسيل الملابس', roomService: 'خدمة الغرف', extraBlankets: 'أغطية إضافية', wifiNone: 'توفر الواي فاي غير مؤكد' },
+};
+
+function deriveAmenities(listing: any, lang: AppLanguage = 'en') {
+  const ui = getPlaceUiCopy(lang);
+  const svcI18n = EXTRA_SERVICE_NAMES_I18N[lang];
   const amenitiesList: string[] = Array.isArray(listing?.amenities) ? listing.amenities : [];
   const haystack = amenitiesList.join(' ').toLowerCase();
   const hasAC = !!listing.hasAC || haystack.includes('air conditioning') || haystack.includes(' ac ');
@@ -233,20 +354,20 @@ function deriveAmenities(listing: any) {
   const hasWifi = haystack.includes('wifi') || haystack.includes('wi-fi');
 
   const climateDetails: string[] = [];
-  if (hasAC) climateDetails.push('Air conditioning');
-  if (hasHeating) climateDetails.push('Heating');
-  if (listing.hasExtraBlankets) climateDetails.push('Extra blankets');
+  if (hasAC) climateDetails.push(ui.stay.amenities.airConditioning);
+  if (hasHeating) climateDetails.push(ui.stay.amenities.heating);
+  if (listing.hasExtraBlankets) climateDetails.push(svcI18n.extraBlankets);
 
   const logistics = listing.logistics || {};
   const services: { id: string; name: string; available: boolean; is_free?: boolean }[] = [];
-  if (logistics.airportTransfer && !/no|none|not/i.test(String(logistics.airportTransfer))) {
-    services.push({ id: 'srv-airport', name: 'Airport transfer', available: true });
+  if (logistics.airportTransfer && !/^(no|none|not|non|aucun|nein|لا)\b/i.test(String(logistics.airportTransfer))) {
+    services.push({ id: 'srv-airport', name: svcI18n.airport, available: true });
   }
-  if (logistics.luggageStorage && !/none/i.test(String(logistics.luggageStorage))) {
-    services.push({ id: 'srv-luggage', name: 'Luggage storage', available: true });
+  if (logistics.luggageStorage && !/^(none|no|aucun|ninguno|keine|لا)\b/i.test(String(logistics.luggageStorage))) {
+    services.push({ id: 'srv-luggage', name: svcI18n.luggage, available: true });
   }
-  if (listing.hasLaundryService) services.push({ id: 'srv-laundry', name: 'Laundry service', available: true });
-  if (listing.hasRoomService) services.push({ id: 'srv-roomservice', name: 'Room service', available: true });
+  if (listing.hasLaundryService) services.push({ id: 'srv-laundry', name: svcI18n.laundry, available: true });
+  if (listing.hasRoomService) services.push({ id: 'srv-roomservice', name: svcI18n.roomService, available: true });
 
   return {
     climate: {
@@ -260,27 +381,87 @@ function deriveAmenities(listing: any) {
     breakfast: {
       available: !!listing.hasBreakfast,
       included: !!listing.hasBreakfast,
-      type: 'Traditional Moroccan breakfast',
+      type: ui.stay.amenities.defaultBreakfastType,
       start_time: '08:00',
       end_time: '10:30',
-      notes: listing.hasBreakfast ? 'Included · 08:00 – 10:30' : undefined
+      notes: listing.hasBreakfast ? `${ui.stay.amenities.included} · 08:00 – 10:30` : undefined
     },
     wifi: {
       available: hasWifi,
-      location: 'rooms and common areas',
-      quality: hasWifi ? 'Fast Wi-Fi available' : 'Wi-Fi not confirmed'
+      location: ui.stay.amenities.defaultWifiLocation,
+      quality: hasWifi ? ui.stay.amenities.defaultWifiQuality : svcI18n.wifiNone
     },
     extra_services: { services }
   };
 }
 
-function derivePolicies(listing: any) {
+const POLICY_I18N: Record<
+  AppLanguage,
+  {
+    hostAvailable: string;
+    onNotice: string;
+    cardCash: string;
+    freeCancelDefault: string;
+    customCancelDefault: string;
+    penaltyDefault: string;
+    inWord: string;
+  }
+> = {
+  en: {
+    hostAvailable: 'Host available',
+    onNotice: '( on notice )',
+    cardCash: 'Credit card & Cash accepted',
+    freeCancelDefault: 'Free cancellation up to 48 hours before arrival.',
+    customCancelDefault: 'Cancellation terms apply — confirm with the property before booking.',
+    penaltyDefault: 'After that, the first night is charged.',
+    inWord: 'in',
+  },
+  fr: {
+    hostAvailable: 'Accueil assuré',
+    onNotice: '( sur préavis )',
+    cardCash: 'Carte bancaire et espèces acceptées',
+    freeCancelDefault: "Annulation gratuite jusqu'à 48 heures avant l'arrivée.",
+    customCancelDefault: "Conditions d'annulation applicables — à confirmer avant réservation.",
+    penaltyDefault: 'Passé ce délai, la première nuit est facturée.',
+    inWord: 'à',
+  },
+  es: {
+    hostAvailable: 'Anfitrión disponible',
+    onNotice: '( previo aviso )',
+    cardCash: 'Se acepta tarjeta y efectivo',
+    freeCancelDefault: 'Cancelación gratuita hasta 48 horas antes de la llegada.',
+    customCancelDefault: 'Aplican condiciones de cancelación — confirmar antes de reservar.',
+    penaltyDefault: 'Pasado ese plazo, se cobrará la primera noche.',
+    inWord: 'en',
+  },
+  de: {
+    hostAvailable: 'Gastgeber erreichbar',
+    onNotice: '( nach Voranmeldung )',
+    cardCash: 'Kreditkarte & Barzahlung akzeptiert',
+    freeCancelDefault: 'Kostenlose Stornierung bis zu 48 Stunden vor Anreise.',
+    customCancelDefault: 'Es gelten Stornierungsbedingungen — vor Buchung prüfen.',
+    penaltyDefault: 'Danach wird die erste Nacht berechnet.',
+    inWord: 'in',
+  },
+  ar: {
+    hostAvailable: 'المضيف متاح للاستقبال',
+    onNotice: '( بإشعار مسبق )',
+    cardCash: 'يُقبل الدفع بالبطاقة والنقد',
+    freeCancelDefault: 'إلغاء مجاني حتى 48 ساعة قبل الوصول.',
+    customCancelDefault: 'تُطبق شروط الإلغاء — يُرجى التأكد عند الحجز.',
+    penaltyDefault: 'بعد ذلك تُحتسب تكلفة الليلة الأولى.',
+    inWord: 'في',
+  },
+};
+
+function derivePolicies(listing: any, lang: AppLanguage = 'en') {
+  const pI18n = POLICY_I18N[lang];
   const logistics = listing.logistics || {};
   const checkIn = String(logistics.checkIn || '14:00');
   const times = checkIn.match(/(\d{1,2}:\d{2})/g) || [];
   const checkInStart = times[0] || '14:00';
   const checkInEnd = times[1] || '23:00';
-  const checkOut = String(logistics.checkOut || '11:00').replace(/^until\s*/i, '') || '11:00';
+  const checkOut = String(logistics.checkOut || '11:00').replace(/^(until|before|avant|antes de|vor|قبل)\s*/i, '') || '11:00';
 
   const paymentMethods: string[] = (Array.isArray(listing?.paymentMethods) ? listing.paymentMethods : []).map((m: string) => {
     const pm = String(m).toLowerCase();
@@ -298,14 +479,14 @@ function derivePolicies(listing: any) {
     check_out_time: checkOut,
     late_arrivals: {
       type: 'host_available' as const,
-      primary_text: 'Host available',
-      secondary_text: '( on notice )'
+      primary_text: pI18n.hostAvailable,
+      secondary_text: pI18n.onNotice
     },
     payment: {
       methods: methods as any[],
       currencies: ['MAD', 'EUR'] as any[],
       cash_preferred: methods.includes('cash'),
-      notes: methods.includes('credit_card') && methods.includes('cash') ? 'Credit card & Cash accepted' : undefined
+      notes: methods.includes('credit_card') && methods.includes('cash') ? pI18n.cardCash : undefined
     },
     cancellation: {
       type: (freeCancellation ? 'free_cancellation' : 'custom') as any,
@@ -313,9 +494,9 @@ function derivePolicies(listing: any) {
       policy_summary:
         listing?.cancellationPolicy ||
         (freeCancellation
-          ? 'Free cancellation up to 48 hours before arrival.'
-          : 'Cancellation terms apply — confirm with the property before booking.'),
-      penalty_summary: freeCancellation ? 'After that, the first night is charged.' : undefined
+          ? pI18n.freeCancelDefault
+          : pI18n.customCancelDefault),
+      penalty_summary: freeCancellation ? pI18n.penaltyDefault : undefined
     }
   };
 }
@@ -338,27 +519,32 @@ function deriveVisibility(walking: NearbyPlace[], spaces: PropertyFeature[], ame
 // ---------------------------------------------------------------
 // MAIN ADAPTER — SleepListing → template StayListing
 // ---------------------------------------------------------------
-export function adaptToStayListing(listing: any): StayListing {
+export function adaptToStayListing(listing: any, lang: AppLanguage = 'en'): StayListing {
+  const ui = getPlaceUiCopy(lang);
+  const pI18n = POLICY_I18N[lang];
   const type = mapPropertyType(listing?.type);
-  const cityName = getCityName(listing?.city);
+  const localizedType =
+    ui.stay.propertyTypes[String(listing?.type || '').toLowerCase()] || type;
+  const rawCityName = getCityName(listing?.city);
+  const cityName = localizeCityName(String(listing?.city || ''), rawCityName, lang);
   const coordinates = listing?.coordinates
     ? { lat: listing.coordinates.lat, lng: listing.coordinates.lng }
     : getCityCenter(listing?.city);
 
   const walking = getWalkingDistancePlaces(listing);
-  const spaces = deriveTraditionalSpaces(listing);
-  const amenities = deriveAmenities(listing);
-  const policies = derivePolicies(listing);
+  const spaces = deriveTraditionalSpaces(listing, lang);
+  const amenities = deriveAmenities(listing, lang);
+  const policies = derivePolicies(listing, lang);
   const visibility = deriveVisibility(walking, spaces, amenities);
 
   return {
     id: String(listing?.id || 'stay-unknown'),
-    name: String(listing?.name || 'Moroccan Stay'),
+    name: String(listing?.name || ui.stay.defaultStayType),
     type,
-    tagline: listing?.locationSummary || `${type} in ${listing?.neighborhood || cityName}`,
+    tagline: listing?.locationSummary || `${localizedType} ${pI18n.inWord} ${listing?.neighborhood || cityName}`,
     // No hosted hero image — StayHeader renders a decorative gradient panel instead
     hero_image_url: '',
-    hero_image_alt: `${listing?.name || 'Stay'} — ${listing?.neighborhood || ''} ${cityName}`.trim(),
+    hero_image_alt: `${listing?.name || ui.stay.defaultStayType} — ${listing?.neighborhood || ''} ${cityName}`.trim(),
     gallery: (listing?.images || []).slice(0, 5),
     location: {
       city: cityName,
@@ -367,11 +553,11 @@ export function adaptToStayListing(listing: any): StayListing {
       latitude: coordinates.lat,
       longitude: coordinates.lng,
       directions_url: listing?.googleMapsUrl || undefined,
-      directions_label: 'Get directions'
+      directions_label: ui.hero.getDirections
     },
     walking_distance: walking,
     traditional_spaces: spaces,
-    room_details: deriveRoomDetails(listing),
+    room_details: deriveRoomDetails(listing, lang),
     amenities,
     policies,
     visibility,
@@ -386,9 +572,16 @@ export function adaptToStayListing(listing: any): StayListing {
 // ---------------------------------------------------------------
 // SHARED HELPERS — used by Finder cards & Quiz to read the new fields
 // ---------------------------------------------------------------
-/** Display price for a stay (per night). */
+/** Display price for a stay (per night, EUR benchmark stored in sleep listings). */
 export function getStayPrice(listing: any): number {
   return listing?.pricePerNight ?? 0;
+}
+
+/** Approximate nightly price in Moroccan Dirhams (MAD) from stored EUR-scale pricePerNight. */
+export function getStayPriceMad(listingOrPrice: any): number {
+  const raw = typeof listingOrPrice === 'number' ? listingOrPrice : getStayPrice(listingOrPrice);
+  if (!raw || raw <= 0) return 0;
+  return Math.round((raw * 10.8) / 10) * 10;
 }
 
 /** Whether the stay has a pool (structured amenities, with legacy fallback). */
@@ -421,28 +614,55 @@ export function getStaySpaces(listing: any): PropertyFeature[] {
 /**
  * Factual owner information answer for a sleep listing.
  */
-export function getStayOwnerAnswer(listing: any): string {
-  const name = listing?.name || 'This property';
-  const type = (listing?.type || 'stay').toLowerCase();
-  const city = listing?.city 
-    ? (listing.city.charAt(0).toUpperCase() + listing.city.slice(1).replace(/_/g, ' ')) 
-    : 'Morocco';
-  const neighborhood = listing?.neighborhood ? `in ${listing.neighborhood}, ${city}` : `in ${city}`;
+export function getStayOwnerAnswer(listing: any, lang: AppLanguage = 'en'): string {
+  if (listing?.ownerAnswer && lang !== 'en') {
+    return String(listing.ownerAnswer);
+  }
+  const ui = getPlaceUiCopy(lang);
+  const name = listing?.name || ui.stay.defaultStayType;
+  const rawType = String(listing?.type || 'stay').toLowerCase();
+  const localizedType = (ui.stay.propertyTypes[rawType] || rawType).toLowerCase();
+  const rawCity = listing?.city
+    ? listing.city.charAt(0).toUpperCase() + listing.city.slice(1).replace(/_/g, ' ')
+    : ui.stay.moroccoCountry;
+  const city = localizeCityName(String(listing?.city || ''), rawCity, lang);
+  const story = listing?.customStory || '';
 
+  if (lang === 'fr') {
+    const loc = listing?.neighborhood ? `dans le quartier ${listing.neighborhood} à ${city}` : `à ${city}`;
+    if (listing?.owner) return `${name} appartient à ${listing.owner}.`;
+    if (story) return `${name} est un établissement (${localizedType}) situé ${loc}. ${story}`;
+    return `${name} est un établissement indépendant (${localizedType}) situé ${loc}, géré par une équipe d'accueil marocaine dédiée.`;
+  }
+  if (lang === 'es') {
+    const loc = listing?.neighborhood ? `en ${listing.neighborhood}, ${city}` : `en ${city}`;
+    if (listing?.owner) return `${name} pertenece a ${listing.owner}.`;
+    if (story) return `${name} es un alojamiento (${localizedType}) ubicado ${loc}. ${story}`;
+    return `${name} es un alojamiento de gestión independiente (${localizedType}) situado ${loc}.`;
+  }
+  if (lang === 'de') {
+    const loc = listing?.neighborhood ? `im Viertel ${listing.neighborhood} in ${city}` : `in ${city}`;
+    if (listing?.owner) return `${name} gehört ${listing.owner}.`;
+    if (story) return `${name} ist eine Unterkunft (${localizedType}) ${loc}. ${story}`;
+    return `${name} ist eine eigenständig geführte Unterkunft (${localizedType}) ${loc} mit engagiertem Gastgeberteam vor Ort.`;
+  }
+  if (lang === 'ar') {
+    const loc = listing?.neighborhood ? `في حي ${listing.neighborhood} بمدينة ${city}` : `في ${city}`;
+    if (listing?.owner) return `يمتلك ${name} ${listing.owner}.`;
+    if (story) return `يُعد ${name} (${localizedType}) مكان إقامة يقع ${loc}. ${story}`;
+    return `${name} هو مكان إقامة مستقل (${localizedType}) يقع ${loc} ويُدار بفريق ضيافة مغربي متكامل في الموقع.`;
+  }
+
+  const neighborhood = listing?.neighborhood ? `in ${listing.neighborhood}, ${city}` : `in ${city}`;
   if (listing?.owner) {
     return `${name} is owned by ${listing.owner}.`;
   }
-
-  const story = listing?.customStory || '';
-
   if (/owner|founder|designed by|restored by|family|created by|labor of love/i.test(story)) {
-    return `${name} is an independently owned ${type} ${neighborhood}. ${story}`;
+    return `${name} is an independently owned ${rawType} ${neighborhood}. ${story}`;
   }
-
   if (story) {
-    return `${name} is a privately owned and operated ${type} ${neighborhood}. ${story}`;
+    return `${name} is a privately owned and operated ${rawType} ${neighborhood}. ${story}`;
   }
-
-  return `${name} is an independently owned and operated ${type} ${neighborhood}, managed with dedicated on-site Moroccan hospitality staff.`;
+  return `${name} is an independently owned and operated ${rawType} ${neighborhood}, managed with dedicated on-site Moroccan hospitality staff.`;
 }
 

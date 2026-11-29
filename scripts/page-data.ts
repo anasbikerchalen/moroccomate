@@ -32,6 +32,7 @@ import {
   buildSearchIntentSeo,
   buildThingsSeo,
   buildTrustPageSeo,
+  buildSitemapPageSeo,
   extractListingReviewsData,
   type BreadcrumbItem,
   type FaqItem,
@@ -155,7 +156,6 @@ export function collectPlacePages(): IndexablePage[] {
         ? (eatMetrics?.avgPersonMad ?? 0)
         : Number(listing.pricePerPerson ?? listing.filter?.pricePerPerson ?? 0);
     const rating = getListingRating(listing);
-    const ownerAnswer = isSleep ? getStayOwnerAnswer(listing) : undefined;
     const basePlacePath = `/place/${city}/${category}/${slug}`;
     const menuData = isEat || isSleep ? (listing.ui?.menu || listing.menu) : undefined;
     const hasMenu = Boolean(
@@ -195,15 +195,6 @@ export function collectPlacePages(): IndexablePage[] {
         : undefined;
 
     const rawNearby = isEat || isSleep ? getWalkingDistancePlaces(listing) : [];
-    const nearbyDistances =
-      rawNearby.length > 0
-        ? rawNearby.slice(0, 6).map((p) => ({
-            name: p.name,
-            travelLabel: formatNearbyTravelLabel(p),
-            distanceText: typeof p.distance_km === 'number' ? `${p.distance_km} km` : undefined,
-          }))
-        : undefined;
-
     const rawReviewsList = extractListingReviewsData(listing)?.reviews || [];
     const sampleReviews = Array.isArray(rawReviewsList)
       ? rawReviewsList
@@ -221,6 +212,15 @@ export function collectPlacePages(): IndexablePage[] {
 
     for (const lang of langsForListing) {
       const localizedListing = localizeListing(listing, lang);
+      const localizedNearby = isEat || isSleep ? getWalkingDistancePlaces(localizedListing) : rawNearby;
+      const nearbyDistances =
+        localizedNearby.length > 0
+          ? localizedNearby.slice(0, 6).map((p) => ({
+              name: p.name,
+              travelLabel: formatNearbyTravelLabel(p, lang),
+              distanceText: typeof p.distance_km === 'number' ? `${p.distance_km} km` : undefined,
+            }))
+          : undefined;
       const seasonalHoursNote: string | undefined =
         localizedListing.ui?.seasonalHoursNote || localizedListing.seasonalHoursNote;
       const rawEditorial =
@@ -239,7 +239,7 @@ export function collectPlacePages(): IndexablePage[] {
         ? (localizedListing.ui?.knowBeforeYouGo || localizedListing.knowBeforeYouGo)
         : undefined;
       const localizedOwnerAnswer = isSleep
-        ? (localizedListing.ownerAnswer || ownerAnswer)
+        ? getStayOwnerAnswer(localizedListing, lang)
         : undefined;
 
       const seo = buildPlaceSeo({
@@ -253,8 +253,9 @@ export function collectPlacePages(): IndexablePage[] {
       });
 
       const catLabel = CATEGORY_LABELS_I18N[lang]?.[category] || PLACE_CATEGORY_LABEL[category];
+      const localizedMenuData = isEat || isSleep ? (localizedListing.ui?.menu || localizedListing.menu) : undefined;
       const fullMenuSections = hasMenu
-        ? (menuData?.sections || []).map((sec: any) => ({
+        ? ((localizedMenuData?.sections || menuData?.sections) || []).map((sec: any) => ({
             title: getLocalizedSectionTitle(sec, lang),
             description: getLocalizedSectionDescription(sec, lang),
             items: (sec.items || []).map((it: any) => ({
@@ -502,6 +503,21 @@ export function collectStaticPages(): IndexablePage[] {
         h1: trustSeo.h1,
       });
     }
+
+    const sitemapSeo = buildSitemapPageSeo(lang);
+    pages.push({
+      path: localizePath('/sitemap', lang),
+      basePath: '/sitemap',
+      lang,
+      hasLocalizedRoutes: true,
+      priority: 0.6,
+      title: sitemapSeo.title,
+      description: sitemapSeo.description,
+      image: sitemapSeo.image,
+      jsonLd: sitemapSeo.jsonLd,
+      breadcrumbs: sitemapSeo.breadcrumbs,
+      h1: sitemapSeo.h1,
+    });
   }
 
   for (const segment of segments) {

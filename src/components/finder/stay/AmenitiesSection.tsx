@@ -1,7 +1,8 @@
 import React from 'react';
-import { Snowflake, Coffee, Wifi, Luggage, Check, X } from 'lucide-react';
+import { Snowflake, Coffee, Wifi, Luggage, Check } from 'lucide-react';
 import { PropertyAmenities, SectionVisibilityFlags } from '../../../types/stay';
-import { StayIcon } from './StayIcon';
+import { useAppLanguage } from '../../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../../data/placeUiI18n';
 
 interface AmenitiesSectionProps {
   amenities: PropertyAmenities;
@@ -12,6 +13,8 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
   amenities,
   visibility = {}
 }) => {
+  const lang = useAppLanguage();
+  const ui = getPlaceUiCopy(lang);
   const { climate, breakfast, wifi, extra_services } = amenities;
 
   const showBreakfast = visibility.show_breakfast !== false && breakfast?.available !== false;
@@ -20,7 +23,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
   return (
     <section className="mb-12 w-full">
       <h2 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
-        Comfort & amenities
+        {ui.stay.amenities.title}
       </h2>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -32,7 +35,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 <Snowflake className="w-5 h-5 text-[#293d1f]" />
               </div>
               <h3 className="text-base font-bold text-[#1c1917]">
-                Climate control
+                {ui.stay.amenities.climateControl}
               </h3>
             </div>
 
@@ -50,19 +53,21 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   {climate.has_ac && (
                     <li className="flex items-center gap-2">
                       <Check className="w-3.5 h-3.5 text-[#3e572a] shrink-0" />
-                      <span>Air conditioning ({climate.working ? 'working' : 'available'})</span>
+                      <span>
+                        {ui.stay.amenities.airConditioning} ({climate.working ? ui.stay.amenities.working : ui.stay.amenities.available})
+                      </span>
                     </li>
                   )}
                   {climate.has_heating && (
                     <li className="flex items-center gap-2">
                       <Check className="w-3.5 h-3.5 text-[#3e572a] shrink-0" />
-                      <span>Heating (available)</span>
+                      <span>{ui.stay.amenities.heating} ({ui.stay.amenities.available})</span>
                     </li>
                   )}
                   {climate.has_extra_blankets && (
                     <li className="flex items-center gap-2">
                       <Check className="w-3.5 h-3.5 text-[#3e572a] shrink-0" />
-                      <span>Extra blankets (available)</span>
+                      <span>{ui.stay.amenities.extraBlankets} ({ui.stay.amenities.available})</span>
                     </li>
                   )}
                 </>
@@ -80,17 +85,17 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <Coffee className="w-5 h-5 text-[#7c3f19]" />
                 </div>
                 <h3 className="text-base font-bold text-[#1c1917]">
-                  Breakfast
+                  {ui.stay.amenities.breakfast}
                 </h3>
               </div>
 
               <div className="space-y-1.5 pt-2 text-xs">
                 <p className="font-medium text-[#2d251d]">
-                  {breakfast.type || 'Traditional Moroccan breakfast'}
+                  {breakfast.type || ui.stay.amenities.defaultBreakfastType}
                 </p>
                 <p className="font-semibold text-[#1f1b16]">
                   {breakfast.notes ||
-                    `${breakfast.included ? 'Included' : 'Available'} · ${breakfast.start_time || '08:00'} – ${breakfast.end_time || '10:30'}`}
+                    `${breakfast.included ? ui.stay.amenities.included : ui.stay.amenities.available} · ${breakfast.start_time || '08:00'} – ${breakfast.end_time || '10:30'}`}
                 </p>
               </div>
             </div>
@@ -105,16 +110,16 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 <Wifi className="w-5 h-5 text-[#284457]" />
               </div>
               <h3 className="text-base font-bold text-[#1c1917]">
-                Wi-Fi
+                {ui.stay.amenities.wifi}
               </h3>
             </div>
 
             <div className="space-y-1 pt-2 text-xs text-[#524639]">
               <p className="font-medium text-[#2d251d]">
-                {wifi.quality || 'Fast Wi-Fi available'}
+                {wifi.quality || ui.stay.amenities.defaultWifiQuality}
               </p>
               <p className="text-[#786b5b]">
-                {wifi.location ? `inside ${wifi.location}` : 'inside rooms and courtyard'}
+                {wifi.location ? ui.stay.amenities.insidePrefix(wifi.location) : ui.stay.amenities.defaultWifiLocation}
               </p>
             </div>
           </div>
@@ -129,7 +134,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                   <Luggage className="w-5 h-5 text-[#3b2d1d]" />
                 </div>
                 <h3 className="text-base font-bold text-[#1c1917]">
-                  Extra services
+                  {ui.stay.amenities.extraServices}
                 </h3>
               </div>
 

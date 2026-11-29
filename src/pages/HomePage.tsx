@@ -26,6 +26,7 @@ import catFoodImg from '../assets/images/home/home_category_food_circle.jpg';
 import catStaysImg from '../assets/images/home/home_category_sleep_circle.jpg';
 import catThingsImg from '../assets/images/home/home_category_things_circle.jpg';
 import catShoppingImg from '../assets/images/home/home_category_shopping_circle.jpg';
+import camelRelaxGuideImg from '../assets/images/camel_relax_guide.png';
 
 // Regional classification and tags for all 31 Touristic destinations
 const CITY_DESTINATIONS_META: Record<string, { region: 'imperial' | 'coast' | 'sahara' | 'atlas'; vibeLabel: string; icon: string }> = {
@@ -263,10 +264,10 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.22, ease: 'easeOut' }}
-            className="mt-3 sm:mt-3.5 w-full max-w-[980px] relative z-20"
+            className="mt-3 sm:mt-3.5 w-full max-w-[980px] relative z-30"
           >
             {/* Compact Destination Quick Bar */}
-            <div className={`bg-[#FFFDF9]/95 backdrop-blur-sm border rounded-2xl lg:rounded-full px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap lg:flex-nowrap transition-all duration-300 ${
+            <div className={`bg-[#FFFDF9]/95 backdrop-blur-sm border rounded-2xl lg:rounded-full lg:w-fit lg:mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap lg:flex-nowrap transition-all duration-300 ${
               isAwaitingCity
                 ? 'gold-breathe border-[#C9A84C] ring-2 ring-[#C9A84C]/35 shadow-[0_8px_32px_rgba(201,168,76,0.22)]'
                 : 'border-[#E9D8C8] shadow-[0_4px_20px_rgba(80,55,35,0.06)]'
@@ -458,8 +459,48 @@ export default function HomePage() {
           </motion.div>
 
           {/* Category Cards */}
-          <div className="mt-4 sm:mt-5 md:mt-6 w-full max-w-[1200px]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 md:gap-5">
+          <div className="relative mt-3 sm:mt-4 min-[1180px]:mt-6 w-full max-w-[1200px]">
+            {/* Relaxing Kid Camel Guide: compact horizontal strip on mobile/tablet (<1180px), zero-push far-right overlay on desktop (>=1180px) */}
+            {!showAllCities && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28, ease: 'easeOut' }}
+                className="flex justify-end items-end mb-[-6px] sm:mb-[-8px] min-[1180px]:mb-0 min-[1180px]:absolute min-[1180px]:bottom-[calc(100%-10px)] min-[1180px]:end-[-24px] xl:end-[-44px] z-20 pointer-events-none"
+              >
+                <div className="flex flex-row min-[1180px]:flex-col items-center min-[1180px]:items-start gap-2 min-[1180px]:gap-0.5 relative">
+                  <motion.div
+                    animate={{ y: [0, -3, 0] }}
+                    transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                    className="relative max-w-[185px] sm:max-w-[230px] min-[1180px]:max-w-[205px] rounded-2xl border-2 border-[#C9A84C] bg-[#FFFBF2]/95 backdrop-blur-xs px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-start shadow-[0_8px_20px_-6px_rgba(80,55,35,0.22)]"
+                  >
+                    <p className="font-sans text-[11px] sm:text-xs font-semibold leading-snug text-[#29231F]">
+                      {isAwaitingCity ? t('home.camelGuidePickCity') : t('home.camelGuideDefault')}
+                    </p>
+                    {/* Side tail pointing at camel on mobile/tablet */}
+                    <span
+                      aria-hidden="true"
+                      className="min-[1180px]:hidden absolute end-[-6px] top-1/2 -translate-y-1/2 h-2.5 w-2.5 rotate-45 border-t-2 border-r-2 rtl:border-t-0 rtl:border-r-0 rtl:border-b-2 rtl:border-l-2 border-[#C9A84C] bg-[#FFFBF2]"
+                    />
+                    {/* Downward tail pointing at camel's head on desktop */}
+                    <span
+                      aria-hidden="true"
+                      className="hidden min-[1180px]:block absolute -bottom-[7px] start-9 h-3 w-3 rotate-45 border-b-2 border-r-2 border-[#C9A84C] bg-[#FFFBF2]"
+                    />
+                  </motion.div>
+
+                  <img
+                    src={camelRelaxGuideImg}
+                    alt=""
+                    aria-hidden="true"
+                    referrerPolicy="no-referrer"
+                    className="w-[96px] sm:w-[118px] min-[1180px]:w-[162px] xl:w-[178px] h-auto shrink-0 object-contain select-none drop-shadow-[0_6px_14px_rgba(80,55,35,0.14)] rtl:-scale-x-100"
+                  />
+                </div>
+              </motion.div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 md:gap-5 relative z-20">
               {CATEGORY_DEFS.map((cat, i) => {
                 const active = selectedCategory === cat.id;
                 const categoryHref = lp(`/finder/${(selectedCity || 'marrakech').toLowerCase()}/${cat.id}`);

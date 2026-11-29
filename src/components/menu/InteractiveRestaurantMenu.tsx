@@ -117,11 +117,13 @@ export default function InteractiveRestaurantMenu({
   // All sections start expanded so visitors & search engines read every item inline
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(() => new Set());
 
-  // Sync menu language with route language when navigating (/en -> en, /es -> es, /de -> de, /ar -> ar)
+  // Sync menu language with route language when navigating (/en -> en, /fr -> fr, /es -> es, /de -> de, /ar -> ar)
   useEffect(() => {
     if (hasManualLang) return;
     const mapped: MenuLanguage =
-      routeLang === 'es' || routeLang === 'de' || routeLang === 'ar' ? routeLang : 'en';
+      routeLang === 'fr' || routeLang === 'es' || routeLang === 'de' || routeLang === 'ar'
+        ? routeLang
+        : 'en';
     if (menuLanguage !== mapped) {
       setMenuLanguage(mapped);
     }
@@ -172,7 +174,11 @@ export default function InteractiveRestaurantMenu({
     return sections.reduce((acc, s) => acc + s.items.length, 0);
   }, [sections]);
 
-  const keepFrenchHeadings = routeLang === 'fr' && !hasManualLang && menuLanguage === 'en';
+  const keepFrenchHeadings =
+    routeLang === 'fr' &&
+    !hasManualLang &&
+    menuLanguage === 'fr' &&
+    (menu as any)?._localizedLang !== 'fr';
 
   // Booklet filtered sections
   const bookletSections = useMemo(() => {

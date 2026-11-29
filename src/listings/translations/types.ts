@@ -20,6 +20,54 @@ export interface TranslatableEditorialPart {
   body: string;
 }
 
+export interface TranslatableStayLogisticsOverride {
+  checkIn?: string;
+  checkOut?: string;
+  luggageStorage?: string;
+  parking?: string;
+  airportTransfer?: string;
+}
+
+export interface TranslatableRoomTypeOverride {
+  name?: string;
+  view?: string;
+  beds?: string;
+  urgentText?: string;
+}
+
+export interface TranslatableNeighborhoodDistanceOverride {
+  label?: string;
+  distance?: string;
+  time?: string;
+}
+
+export interface TranslatableReviewHighlightsOverride {
+  solo?: string;
+  couples?: string;
+  families?: string;
+  business?: string;
+  nomad?: string;
+}
+
+export interface TranslatableMenuItemOverride {
+  id: string;
+  name?: string;
+  description?: string;
+  portionNotes?: string;
+}
+
+export interface TranslatableMenuSectionOverride {
+  id: string;
+  title?: string;
+  description?: string;
+  items?: TranslatableMenuItemOverride[];
+}
+
+export interface TranslatableMenuOverride {
+  lastUpdated?: string;
+  sections?: TranslatableMenuSectionOverride[];
+}
+
 export interface ListingLocaleOverride {
   description?: string;
   short_description?: string;
@@ -33,13 +81,26 @@ export interface ListingLocaleOverride {
   knowBeforeYouGo?: string[];
   faqs?: TranslatableFaqOverride[];
   worries?: TranslatableWorryOverride[];
-  // Shared fields for Sleep / Shop / Things batches
+  // Shared / Stay fields
   highlights?: string[];
   goodToKnow?: string[];
   includedItems?: string[];
   requirements?: string[];
   houseRules?: string[];
   ownerAnswer?: string;
+  locationSummary?: string;
+  neighborhoodOverview?: string;
+  hiddenFeesNotice?: string;
+  availabilityText?: string;
+  cancellationPolicy?: string;
+  childPolicy?: string;
+  foodStyles?: string[];
+  bestDishes?: string[];
+  logistics?: TranslatableStayLogisticsOverride;
+  roomTypes?: TranslatableRoomTypeOverride[];
+  neighborhoodDistances?: TranslatableNeighborhoodDistanceOverride[];
+  reviewHighlights?: TranslatableReviewHighlightsOverride;
+  menu?: TranslatableMenuOverride;
 }
 
 export type CityCategoryLangTranslations = Record<string, ListingLocaleOverride>;

@@ -1,6 +1,6 @@
 import type { MenuItem, MenuSection } from '../listings/types';
 
-export type MenuLanguage = 'ar' | 'en' | 'es' | 'de';
+export type MenuLanguage = 'ar' | 'en' | 'fr' | 'es' | 'de';
 
 export interface LanguageOption {
   code: MenuLanguage;
@@ -11,12 +11,16 @@ export interface LanguageOption {
 export const MENU_LANGUAGES: LanguageOption[] = [
   { code: 'ar', label: 'Arabic', nativeLabel: 'العربية' },
   { code: 'en', label: 'English', nativeLabel: 'English' },
+  { code: 'fr', label: 'French', nativeLabel: 'Français' },
   { code: 'es', label: 'Español', nativeLabel: 'Español' },
   { code: 'de', label: 'German', nativeLabel: 'Deutsch' },
 ];
 
 // Comprehensive translations for dishes across all active restaurant menus
-export const DISH_TRANSLATIONS: Record<string, Record<MenuLanguage, string>> = {
+export const DISH_TRANSLATIONS: Record<
+  string,
+  Record<'ar' | 'en' | 'es' | 'de', string> & Partial<Record<'fr', string>>
+> = {
   // --- Les Blancs Agadir ---
   'Gambas al Ajillo (Crevettes à l’Ail)': {
     ar: 'كروفيت بالثوم وزيت الزيتون البكر',
@@ -754,26 +758,27 @@ export function getDishTranslation(
   lang: MenuLanguage
 ): string {
   // 1. Direct translation stored on the dish item
-  if (dish.translations && dish.translations[lang]) {
-    return dish.translations[lang]!;
+  const inlineTr = (dish.translations as Record<string, string | undefined> | undefined)?.[lang];
+  if (inlineTr) {
+    return inlineTr;
   }
 
   // 2. Exact match in the comprehensive DISH_TRANSLATIONS dictionary
   const exact = DISH_TRANSLATIONS[dish.name];
   if (exact && exact[lang]) {
-    return exact[lang];
+    return exact[lang]!;
   }
 
   // 3. Fallbacks based on language
   if (lang === 'ar') {
-    return dish.localName || dish.name;
+    return dish.localName || '';
   }
 
   if (lang === 'en') {
     return dish.name;
   }
 
-  return dish.name;
+  return '';
 }
 
 const SECTION_TITLE_EN_MAP: Record<string, string> = {
@@ -813,6 +818,9 @@ const SECTION_DESC_EN_MAP: Record<string, string> = {
 };
 
 export function getLocalizedSectionTitle(section: MenuSection, lang: MenuLanguage): string {
+  if ((section as any)._localizedLang === lang) {
+    return section.title;
+  }
   if (lang === 'en') {
     if (section.titleEn) return section.titleEn;
     if (SECTION_TITLE_EN_MAP[section.title]) return SECTION_TITLE_EN_MAP[section.title];
@@ -829,6 +837,9 @@ export function getLocalizedSectionTitle(section: MenuSection, lang: MenuLanguag
 }
 
 export function getLocalizedSectionDescription(section: MenuSection, lang: MenuLanguage): string {
+  if ((section as any)._localizedLang === lang) {
+    return section.description || '';
+  }
   if (lang === 'en') {
     if (section.descriptionEn) return section.descriptionEn;
     if (section.description && SECTION_DESC_EN_MAP[section.description]) {
@@ -840,6 +851,9 @@ export function getLocalizedSectionDescription(section: MenuSection, lang: MenuL
 }
 
 export function getDishDisplayName(dish: MenuItem, lang: MenuLanguage): string {
+  if ((dish as any)._localizedLang === lang) {
+    return dish.name;
+  }
   if (lang === 'en' && dish.nameEn) {
     return dish.nameEn;
   }
@@ -847,6 +861,9 @@ export function getDishDisplayName(dish: MenuItem, lang: MenuLanguage): string {
 }
 
 export function getDishSecondaryText(dish: MenuItem, lang: MenuLanguage): string {
+  if ((dish as any)._localizedLang === lang) {
+    return '';
+  }
   if (lang === 'en') {
     const enDesc = dish.translations?.en || DISH_TRANSLATIONS[dish.name]?.en || '';
     // Avoid repeating identical text if description already matches the dish name
@@ -855,6 +872,10 @@ export function getDishSecondaryText(dish: MenuItem, lang: MenuLanguage): string
     }
     return enDesc;
   }
-  return getDishTranslation(dish, lang);
+  const translated = getDishTranslation(dish, lang);
+  if (!translated || translated.toLowerCase() === getDishDisplayName(dish, lang).toLowerCase()) {
+    return '';
+  }
+  return translated;
 }
 

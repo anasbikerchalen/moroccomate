@@ -9,7 +9,7 @@ import logoImg from '../../assets/images/logo.png';
 const FavoritesDrawer = lazy(() => import('../finder/FavoritesDrawer'));
 
 interface BroadsheetHeaderProps {
-  active?: 'blog' | 'article';
+  active?: 'blog' | 'article' | 'none';
 }
 
 export const BroadsheetHeader: React.FC<BroadsheetHeaderProps> = ({ active = 'blog' }) => {

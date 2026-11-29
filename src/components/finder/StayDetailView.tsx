@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { MapPin, Home, ExternalLink, Phone, Wifi, Wind, Coffee, Waves, ShieldCheck, Clock, Sun, Accessibility, Sparkles, Footprints, BedDouble, ScrollText, HelpCircle, MessageSquareText, UtensilsCrossed, Compass } from 'lucide-react';
-import { adaptToStayListing, getStayPrice, getStayLifestyle, getStayOwnerAnswer } from '../../engine/stayAdapter';
+import { adaptToStayListing, getStayPrice, getStayPriceMad, getStayLifestyle, getStayOwnerAnswer } from '../../engine/stayAdapter';
 import { useSavedStore } from '../../state/savedStore';
 import { WalkingDistanceSection } from './stay/WalkingDistanceSection';
 import { TraditionalSpacesSection } from './stay/TraditionalSpacesSection';
@@ -19,7 +19,7 @@ import ListingHeroHeader, { WhatsAppIcon, type HeroFeatureChip, type HeroMetadat
 import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSectionNavigator';
 import { hasVerifiedReviews } from './listingNavUtils';
 import type { ReviewSource } from '../../types/reviews';
-import { getPlaceUiCopy } from '../../data/placeUiI18n';
+import { getPlaceUiCopy, localizeCityName } from '../../data/placeUiI18n';
 import {
   getStayAffiliateBookingUrl,
   isOtaBookingUrl,
@@ -41,12 +41,6 @@ interface StayDetailViewProps {
   item: any;
   onBack: () => void;
 }
-
-const LIFESTYLE_LABEL: Record<string, string> = {
-  lean: 'Budget-Friendly',
-  balanced: 'Mid-Range',
-  premium: 'Luxury'
-};
 
 export default function StayDetailView({ item }: StayDetailViewProps) {
   const { lang, navigateLang } = useLangPath();
@@ -70,23 +64,31 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
   } = useStayFitStore();
 
   // Bridge: collected sleep listing → new modular stay template schema
-  const stay = useMemo(() => adaptToStayListing(item), [item]);
+  const stay = useMemo(() => adaptToStayListing(item, lang), [item, lang]);
   const affiliateBookingUrl = useMemo(() => getStayAffiliateBookingUrl(item, stay), [item, stay]);
+  const localizedCityLabel = useMemo(
+    () => localizeCityName(String(item?.city || ''), stay.location.city, lang),
+    [item?.city, stay.location.city, lang]
+  );
 
   const stayFaqs = useMemo(
     () =>
       buildPlaceFaqs({
         listing: item,
         category: 'sleep',
-        cityLabel: stay.location.city,
+        cityLabel: localizedCityLabel,
         lang,
-        ownerAnswer: getStayOwnerAnswer(item),
+        ownerAnswer: getStayOwnerAnswer(item, lang),
       }),
-    [item, stay.location.city, lang]
+    [item, localizedCityLabel, lang]
   );
 
   const price = getStayPrice(item);
+  const priceMad = getStayPriceMad(price);
   const lifestyle = getStayLifestyle(item);
+  const lifestyleKey = (lifestyle === 'lean' || lifestyle === 'balanced' || lifestyle === 'premium'
+    ? lifestyle
+    : 'balanced') as 'lean' | 'balanced' | 'premium';
   const idString = String(item?.id || '');
   const bookmarked = isBookmarked(idString);
 
@@ -196,22 +198,25 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
     }
   };
 
-  const stayTypeLabel = stay.type
-    ? stay.type.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-    : 'Moroccan Stay';
+  const rawTypeKey = String(item?.type || stay.type || '').toLowerCase();
+  const stayTypeLabel =
+    ui.stay.propertyTypes[rawTypeKey] ||
+    (stay.type
+      ? stay.type.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+      : ui.stay.defaultStayType);
 
   const stayMetadata: HeroMetadataItem[] = [
     {
       id: 'location',
       icon: <MapPin className="w-4 h-4 text-[#C85A32] shrink-0" />,
-      label: `${stay.location.city}, Morocco`,
+      label: `${localizedCityLabel}, ${ui.stay.moroccoCountry}`,
       sublabel: stay.location.neighborhood ? `· ${stay.location.neighborhood}` : undefined,
     },
     {
       id: 'type-price',
       icon: <Home className="w-4 h-4 text-[#C85A32] shrink-0" />,
-      label: price > 0 ? `${price} MAD/night` : stayTypeLabel,
-      sublabel: `· ${LIFESTYLE_LABEL[lifestyle] || lifestyle}`,
+      label: priceMad > 0 ? `~${priceMad.toLocaleString('en-US')} MAD${ui.stay.perNightSuffix}` : stayTypeLabel,
+      sublabel: `· ${ui.stay.lifestyleLabels[lifestyleKey] || lifestyle}`,
       tone: 'accent',
     },
     ...(item?.logistics?.checkIn
@@ -219,7 +224,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           {
             id: 'checkin',
             icon: <Clock className="w-4 h-4 text-[#1F5A3B] shrink-0" />,
-            label: `Check-in ${item.logistics.checkIn}`,
+            label: `${ui.stay.checkInPrefix} ${item.logistics.checkIn}`,
             tone: 'open' as const,
           },
         ]
@@ -228,28 +233,28 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
 
   const stayFeatures: HeroFeatureChip[] = [
     ...(item?.hasBreakfast || stay.amenities?.breakfast?.included || stay.amenities?.breakfast?.available
-      ? [{ id: 'breakfast', label: 'Breakfast Included', icon: <Coffee className="w-3.5 h-3.5 text-amber-700" />, tone: 'amber' as const }]
+      ? [{ id: 'breakfast', label: ui.stay.chips.breakfastIncluded, icon: <Coffee className="w-3.5 h-3.5 text-amber-700" />, tone: 'amber' as const }]
       : []),
     ...(item?.hasPool || stay.traditional_spaces?.some((s) => s.id.includes('pool') || s.name.toLowerCase().includes('pool'))
-      ? [{ id: 'pool', label: 'Swimming Pool', icon: <Waves className="w-3.5 h-3.5 text-sky-600" />, tone: 'sky' as const }]
+      ? [{ id: 'pool', label: ui.stay.chips.swimmingPool, icon: <Waves className="w-3.5 h-3.5 text-sky-600" />, tone: 'sky' as const }]
       : []),
     ...(stay.amenities?.wifi?.available || item?.amenities?.includes('wifi')
-      ? [{ id: 'wifi', label: 'Free Wi-Fi', icon: <Wifi className="w-3.5 h-3.5 text-sky-600" /> }]
+      ? [{ id: 'wifi', label: ui.stay.chips.freeWifi, icon: <Wifi className="w-3.5 h-3.5 text-sky-600" /> }]
       : []),
     ...(item?.hasAC || stay.amenities?.climate?.has_ac
-      ? [{ id: 'ac', label: 'Air Conditioning', icon: <Wind className="w-3.5 h-3.5 text-sky-600" /> }]
+      ? [{ id: 'ac', label: ui.stay.chips.airConditioning, icon: <Wind className="w-3.5 h-3.5 text-sky-600" /> }]
       : []),
     ...(item?.hasRooftop || stay.traditional_spaces?.some((s) => s.id.includes('rooftop') || s.name.toLowerCase().includes('rooftop'))
-      ? [{ id: 'rooftop', label: 'Rooftop Terrace', icon: <Sun className="w-3.5 h-3.5 text-amber-600" /> }]
+      ? [{ id: 'rooftop', label: ui.stay.chips.rooftopTerrace, icon: <Sun className="w-3.5 h-3.5 text-amber-600" /> }]
       : []),
     ...(item?.freeCancellation
-      ? [{ id: 'cancel', label: 'Free Cancellation', icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />, tone: 'emerald' as const }]
+      ? [{ id: 'cancel', label: ui.stay.chips.freeCancellation, icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />, tone: 'emerald' as const }]
       : []),
     ...(item?.isWheelchairAccessible
-      ? [{ id: 'access', label: 'Accessible', icon: <Accessibility className="w-3.5 h-3.5 text-emerald-700" /> }]
+      ? [{ id: 'access', label: ui.stay.chips.accessible, icon: <Accessibility className="w-3.5 h-3.5 text-emerald-700" /> }]
       : []),
     ...(item?.isHiddenGem
-      ? [{ id: 'gem', label: 'Hidden Gem', icon: <Sparkles className="w-3.5 h-3.5 text-purple-600" />, tone: 'purple' as const }]
+      ? [{ id: 'gem', label: ui.stay.chips.hiddenGem, icon: <Sparkles className="w-3.5 h-3.5 text-purple-600" />, tone: 'purple' as const }]
       : []),
   ];
 
@@ -259,23 +264,23 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
 
   const stayPrimaryAction = hasDirectNonOtaBooking
     ? {
-        label: 'Direct Booking',
+        label: ui.stay.directBooking,
         href: stay.booking_url,
         icon: <ExternalLink className="w-4 h-4 shrink-0" />,
         variant: 'terracotta' as const,
-        title: 'Official direct reservation website',
+        title: ui.stay.directBookingTitle,
       }
     : cleanWhatsapp
       ? {
-          label: 'WhatsApp Host',
+          label: ui.stay.whatsappHost,
           href: `https://wa.me/${cleanWhatsapp}`,
           icon: <WhatsAppIcon variant="monochrome" className="w-4 h-4 shrink-0" />,
           variant: 'whatsapp' as const,
-          title: 'Message host directly on WhatsApp',
+          title: ui.stay.whatsappHostTitle,
         }
       : cleanPhone
         ? {
-            label: 'Call Riad',
+            label: ui.stay.callStay,
             href: `tel:${cleanPhone}`,
             icon: <Phone className="w-4 h-4 shrink-0" />,
             variant: 'dark' as const,
@@ -302,7 +307,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         activeReviewSource={selectedReviewSource}
         onSelectReviewSource={setSelectedReviewSource}
         features={stayFeatures}
-        highlightBadge={item?.isVerified ? 'Verified Stay' : undefined}
+        highlightBadge={item?.isVerified ? ui.stay.verifiedStay : undefined}
         actions={{
           directionsUrl,
           directionsLabel: ui.hero.getDirections,
@@ -364,64 +369,64 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             id: 'fit',
             label:
               hasFitProfile && fitEvaluation && fitEvaluation.confirmedCount > 0
-                ? `${fitEvaluation.matchPercent}% Fit`
-                : 'Fit Check',
+                ? ui.stay.nav.fitPercent(fitEvaluation.matchPercent)
+                : ui.stay.nav.fitCheck,
             targetId: 'stay-fit-hero',
             icon: <Compass className="w-4 h-4" />,
             available: true,
           },
           {
             id: 'nearby',
-            label: 'Nearby',
+            label: ui.stay.nav.nearby,
             targetId: 'stay-nearby-section',
             icon: <Footprints className="w-4 h-4" />,
             available: stay.visibility.show_walking_distance !== false && Array.isArray(stay.walking_distance) && stay.walking_distance.length > 0,
           },
           {
             id: 'spaces',
-            label: 'Spaces',
+            label: ui.stay.nav.spaces,
             targetId: 'stay-spaces-section',
             icon: <Home className="w-4 h-4" />,
             available: stay.visibility.show_traditional_spaces !== false && Array.isArray(stay.traditional_spaces) && stay.traditional_spaces.length > 0,
           },
           {
             id: 'rooms',
-            label: 'Rooms',
+            label: ui.stay.nav.rooms,
             targetId: 'stay-rooms-section',
             icon: <BedDouble className="w-4 h-4" />,
             available: stay.visibility.show_room_details !== false && Boolean(stay.room_details),
           },
           {
             id: 'amenities',
-            label: 'Amenities',
+            label: ui.stay.nav.amenities,
             targetId: 'stay-amenities-section',
             icon: <Sparkles className="w-4 h-4" />,
             available: stay.visibility.show_comfort_amenities !== false && Boolean(stay.amenities),
           },
           {
             id: 'menu',
-            label: 'Menu',
+            label: ui.stay.nav.menu,
             targetId: 'restaurant-menu-section',
             icon: <UtensilsCrossed className="w-4 h-4" />,
             available: hasStayMenu,
           },
           {
             id: 'policies',
-            label: 'Policies',
+            label: ui.stay.nav.policies,
             targetId: 'stay-policies-section',
             icon: <ScrollText className="w-4 h-4" />,
             available: stay.visibility.show_policies !== false && Boolean(stay.policies),
           },
           {
             id: 'faq',
-            label: 'FAQ',
+            label: ui.stay.nav.faq,
             targetId: 'stay-faq-section',
             icon: <HelpCircle className="w-4 h-4" />,
             available: stay.visibility?.show_faq !== false && stayFaqs.length > 0,
           },
           {
             id: 'reviews',
-            label: 'Reviews',
+            label: ui.stay.nav.reviews,
             targetId: 'stay-reviews-section',
             icon: <MessageSquareText className="w-4 h-4" />,
             available: stay.visibility?.show_reviews !== false && hasVerifiedReviews(stayReviewsData),
@@ -469,7 +474,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             restaurantId={idString}
             restaurantName={stay.name}
             city={stay.location.city}
-            primaryCuisine={Array.isArray(item?.foodStyles) && item.foodStyles[0] ? item.foodStyles[0] : 'Moroccan & International'}
+            primaryCuisine={Array.isArray(item?.foodStyles) && item.foodStyles[0] ? item.foodStyles[0] : ui.stay.primaryCuisineFallback}
             highlightedDishes={Array.isArray(item?.bestDishes) ? item.bestDishes : []}
             reservationContact={stay.phone}
             whatsappNumber={stay.contact_whatsapp}
@@ -494,7 +499,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             <PlaceFAQSection
               faqs={stayFaqs}
               placeName={stay.name}
-              subtitle="Essential owner details, nightly rates, policies, and property information"
+              subtitle={ui.stay.faqSubtitle}
             />
           </div>
         )}

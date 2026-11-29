@@ -305,6 +305,121 @@ export interface PlaceUiCopy {
     reasonTopRated: string;
     reasonCityDiscovery: string;
   };
+  stay: {
+    includedLabel: string;
+    aLaCarteLabel: string;
+    primaryCuisineFallback: string;
+    moroccoCountry: string;
+    perNightSuffix: string;
+    checkInPrefix: string;
+    verifiedStay: string;
+    directBooking: string;
+    directBookingTitle: string;
+    whatsappHost: string;
+    whatsappHostTitle: string;
+    callStay: string;
+    lifestyleLabels: Record<'lean' | 'balanced' | 'premium', string>;
+    propertyTypes: Record<string, string>;
+    defaultStayType: string;
+    chips: {
+      breakfastIncluded: string;
+      swimmingPool: string;
+      freeWifi: string;
+      airConditioning: string;
+      rooftopTerrace: string;
+      freeCancellation: string;
+      accessible: string;
+      hiddenGem: string;
+    };
+    nav: {
+      fitCheck: string;
+      fitPercent: (pct: number) => string;
+      nearby: string;
+      spaces: string;
+      rooms: string;
+      amenities: string;
+      menu: string;
+      policies: string;
+      faq: string;
+      reviews: string;
+    };
+    faqSubtitle: string;
+    nearby: {
+      landmarksTitle: string;
+      walkingTitle: string;
+      driveSubtitle: string;
+      walkSubtitle: string;
+      whatsNearby: string;
+      categories: {
+        square: string;
+        market: string;
+        taxi: string;
+        trainStation: string;
+        busStation: string;
+        airport: string;
+        marina: string;
+        landmark: string;
+        beach: string;
+        park: string;
+        mosque: string;
+        museum: string;
+        golf: string;
+        entertainment: string;
+        other: string;
+      };
+    };
+    spaces: {
+      title: string;
+      subtitle: string;
+    };
+    rooms: {
+      title: string;
+      bedLabel: string;
+      bathroomLabel: string;
+      viewLabel: string;
+      sleepsLabel: string;
+      bedWord: string;
+      guestSingular: string;
+      guestPlural: string;
+      privateBathroom: string;
+      sharedBathroom: string;
+      noPrivateBathroom: string;
+      bedTypes: Record<string, string>;
+      views: Record<string, string>;
+    };
+    amenities: {
+      title: string;
+      climateControl: string;
+      breakfast: string;
+      wifi: string;
+      extraServices: string;
+      airConditioning: string;
+      heating: string;
+      extraBlankets: string;
+      working: string;
+      available: string;
+      included: string;
+      insidePrefix: (loc: string) => string;
+      defaultWifiLocation: string;
+      defaultBreakfastType: string;
+      defaultWifiQuality: string;
+    };
+    policies: {
+      title: string;
+      checkIn: string;
+      checkOut: string;
+      lateArrivals: string;
+      payment: string;
+      cancellation: string;
+      creditCardsAccepted: string;
+      moroccanDirham: string;
+      cashPreferred: string;
+    };
+    locationBar: {
+      title: string;
+      openExactLocation: string;
+    };
+  };
 }
 
 export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
@@ -619,6 +734,150 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       reasonTopRated: 'Top Rated',
       reasonCityDiscovery: 'City Discovery',
     },
+    stay: {
+      includedLabel: 'Included',
+      aLaCarteLabel: 'À la carte',
+      primaryCuisineFallback: 'Moroccan & International',
+      moroccoCountry: 'Morocco',
+      perNightSuffix: '/night',
+      checkInPrefix: 'Check-in',
+      verifiedStay: 'Verified Stay',
+      directBooking: 'Direct Booking',
+      directBookingTitle: 'Official direct reservation website',
+      whatsappHost: 'WhatsApp Host',
+      whatsappHostTitle: 'Message host directly on WhatsApp',
+      callStay: 'Call Stay',
+      lifestyleLabels: { lean: 'Budget-Friendly', balanced: 'Mid-Range', premium: 'Luxury' },
+      propertyTypes: {
+        riad: 'Riad',
+        dar: 'Dar',
+        'desert-camp': 'Desert Camp',
+        kasbah: 'Kasbah',
+        hotel: 'Hotel',
+        guesthouse: 'Guesthouse',
+        hostel: 'Hostel',
+        lodge: 'Lodge',
+        resort: 'Resort',
+        apartment: 'Apartment',
+        villa: 'Villa',
+      },
+      defaultStayType: 'Moroccan Stay',
+      chips: {
+        breakfastIncluded: 'Breakfast Included',
+        swimmingPool: 'Swimming Pool',
+        freeWifi: 'Free Wi-Fi',
+        airConditioning: 'Air Conditioning',
+        rooftopTerrace: 'Rooftop Terrace',
+        freeCancellation: 'Free Cancellation',
+        accessible: 'Accessible',
+        hiddenGem: 'Hidden Gem',
+      },
+      nav: {
+        fitCheck: 'Fit Check',
+        fitPercent: (pct) => `${pct}% Fit`,
+        nearby: 'Nearby',
+        spaces: 'Spaces',
+        rooms: 'Rooms',
+        amenities: 'Amenities',
+        menu: 'Menu',
+        policies: 'Policies',
+        faq: 'FAQ',
+        reviews: 'Reviews',
+      },
+      faqSubtitle: 'Essential owner details, nightly rates, policies, and property information',
+      nearby: {
+        landmarksTitle: 'Nearby landmarks & access',
+        walkingTitle: 'Walking distance',
+        driveSubtitle: 'Estimated walking and driving times from the property',
+        walkSubtitle: 'Approximate walking times from the property',
+        whatsNearby: 'What’s nearby',
+        categories: {
+          square: 'Popular square',
+          market: 'Traditional market',
+          taxi: 'Local transport',
+          trainStation: 'Main station',
+          busStation: 'Bus station',
+          airport: 'Airport',
+          marina: 'Marina & harbor',
+          landmark: 'Landmark',
+          beach: 'Beach',
+          park: 'Park & gardens',
+          mosque: 'Mosque',
+          museum: 'Museum',
+          golf: 'Golf course',
+          entertainment: 'Entertainment',
+          other: 'Nearby spot',
+        },
+      },
+      spaces: {
+        title: 'Traditional spaces',
+        subtitle: 'The details that make this stay feel distinctly Moroccan.',
+      },
+      rooms: {
+        title: 'Room details',
+        bedLabel: 'Bed',
+        bathroomLabel: 'Bathroom',
+        viewLabel: 'View',
+        sleepsLabel: 'Sleeps',
+        bedWord: 'bed',
+        guestSingular: 'guest',
+        guestPlural: 'guests',
+        privateBathroom: 'Private bathroom',
+        sharedBathroom: 'Shared bathroom',
+        noPrivateBathroom: 'No private bathroom',
+        bedTypes: {
+          King: 'King',
+          Queen: 'Queen',
+          Double: 'Double',
+          Single: 'Single',
+          Bunk: 'Bunk',
+          Twin: 'Twin',
+          'Sofa Bed': 'Sofa Bed',
+        },
+        views: {
+          courtyard: 'Courtyard view',
+          desert: 'Desert view',
+          sea: 'Sea view',
+          garden: 'Garden view',
+          mountain: 'Mountain view',
+          pool: 'Pool view',
+          city: 'City view',
+          street: 'Street view',
+        },
+      },
+      amenities: {
+        title: 'Comfort & amenities',
+        climateControl: 'Climate control',
+        breakfast: 'Breakfast',
+        wifi: 'Wi-Fi',
+        extraServices: 'Extra services',
+        airConditioning: 'Air conditioning',
+        heating: 'Heating',
+        extraBlankets: 'Extra blankets',
+        working: 'working',
+        available: 'available',
+        included: 'Included',
+        insidePrefix: (loc) => `inside ${loc}`,
+        defaultWifiLocation: 'inside rooms and courtyard',
+        defaultBreakfastType: 'Traditional Moroccan breakfast',
+        defaultWifiQuality: 'Fast Wi-Fi available',
+      },
+      policies: {
+        title: 'Policies & payments',
+        checkIn: 'Check-in',
+        checkOut: 'Check-out',
+        lateArrivals: 'Late arrivals',
+        payment: 'Payment',
+        cancellation: 'Cancellation',
+        creditCardsAccepted: 'Credit cards accepted',
+        moroccanDirham: 'Moroccan Dirham (MAD)',
+        cashPreferred: 'Cash preferred',
+      },
+      locationBar: {
+        title: 'Location',
+        openExactLocation: 'Open exact location',
+      },
+    },
   },
   fr: {
     hero: {
@@ -930,6 +1189,150 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       reasonVerifiedPick: 'Sélection vérifiée',
       reasonTopRated: 'Très bien noté',
       reasonCityDiscovery: 'Découverte locale',
+    },
+    stay: {
+      includedLabel: 'Inclus',
+      aLaCarteLabel: 'À la carte',
+      primaryCuisineFallback: 'Marocaine & Internationale',
+      moroccoCountry: 'Maroc',
+      perNightSuffix: '/nuit',
+      checkInPrefix: 'Arrivée',
+      verifiedStay: 'Hébergement vérifié',
+      directBooking: 'Réservation directe',
+      directBookingTitle: 'Site officiel de réservation directe',
+      whatsappHost: 'WhatsApp Hôte',
+      whatsappHostTitle: "Contacter l'hébergement sur WhatsApp",
+      callStay: 'Appeler',
+      lifestyleLabels: { lean: 'Économique', balanced: 'Milieu de gamme', premium: 'Luxe' },
+      propertyTypes: {
+        riad: 'Riad',
+        dar: 'Dar',
+        'desert-camp': 'Camp du désert',
+        kasbah: 'Kasbah',
+        hotel: 'Hôtel',
+        guesthouse: "Maison d'hôtes",
+        hostel: 'Auberge',
+        lodge: 'Lodge',
+        resort: 'Resort',
+        apartment: 'Appartement',
+        villa: 'Villa',
+      },
+      defaultStayType: 'Hébergement au Maroc',
+      chips: {
+        breakfastIncluded: 'Petit-déjeuner inclus',
+        swimmingPool: 'Piscine',
+        freeWifi: 'Wi-Fi gratuit',
+        airConditioning: 'Climatisation',
+        rooftopTerrace: 'Terrasse sur le toit',
+        freeCancellation: 'Annulation gratuite',
+        accessible: 'Accessible PMR',
+        hiddenGem: 'Pépite cachée',
+      },
+      nav: {
+        fitCheck: 'Compatibilité',
+        fitPercent: (pct) => `${pct}% adapté`,
+        nearby: 'À proximité',
+        spaces: 'Espaces',
+        rooms: 'Chambres',
+        amenities: 'Équipements',
+        menu: 'Carte',
+        policies: 'Conditions',
+        faq: 'FAQ',
+        reviews: 'Avis',
+      },
+      faqSubtitle: 'Informations essentielles, tarifs par nuit, conditions et services',
+      nearby: {
+        landmarksTitle: 'Sites à proximité & accès',
+        walkingTitle: 'À distance de marche',
+        driveSubtitle: "Temps estimés à pied et en voiture depuis l'établissement",
+        walkSubtitle: "Temps de marche approximatifs depuis l'établissement",
+        whatsNearby: 'À proximité',
+        categories: {
+          square: 'Place emblématique',
+          market: 'Marché traditionnel',
+          taxi: 'Transport local',
+          trainStation: 'Gare principale',
+          busStation: 'Gare routière',
+          airport: 'Aéroport',
+          marina: 'Marina & port',
+          landmark: 'Site d’intérêt',
+          beach: 'Plage',
+          park: 'Parc & jardins',
+          mosque: 'Mosquée',
+          museum: 'Musée',
+          golf: 'Parcours de golf',
+          entertainment: 'Loisirs',
+          other: 'Point d’intérêt',
+        },
+      },
+      spaces: {
+        title: 'Espaces & caractère',
+        subtitle: 'Les détails architecturaux et de détente qui signent ce séjour marocain.',
+      },
+      rooms: {
+        title: 'Détails de la chambre',
+        bedLabel: 'Couchage',
+        bathroomLabel: 'Salle de bain',
+        viewLabel: 'Vue',
+        sleepsLabel: 'Capacité',
+        bedWord: 'lit',
+        guestSingular: 'personne',
+        guestPlural: 'personnes',
+        privateBathroom: 'Salle de bain privative',
+        sharedBathroom: 'Salle de bain partagée',
+        noPrivateBathroom: 'Sans salle de bain privative',
+        bedTypes: {
+          King: 'King',
+          Queen: 'Queen',
+          Double: 'double',
+          Single: 'simple',
+          Bunk: 'superposé',
+          Twin: 'jumeau',
+          'Sofa Bed': 'canapé-lit',
+        },
+        views: {
+          courtyard: 'Vue sur le patio',
+          desert: 'Vue sur le désert',
+          sea: 'Vue sur la mer',
+          garden: 'Vue sur le jardin',
+          mountain: 'Vue sur la montagne',
+          pool: 'Vue sur la piscine',
+          city: 'Vue sur la ville',
+          street: 'Vue sur la rue',
+        },
+      },
+      amenities: {
+        title: 'Confort & équipements',
+        climateControl: 'Climatisation & chauffage',
+        breakfast: 'Petit-déjeuner',
+        wifi: 'Wi-Fi',
+        extraServices: 'Services complémentaires',
+        airConditioning: 'Climatisation',
+        heating: 'Chauffage',
+        extraBlankets: 'Couvertures supplémentaires',
+        working: 'fonctionnel',
+        available: 'disponible',
+        included: 'Inclus',
+        insidePrefix: (loc) => `dans ${loc}`,
+        defaultWifiLocation: 'dans les chambres et le patio',
+        defaultBreakfastType: 'Petit-déjeuner marocain traditionnel',
+        defaultWifiQuality: 'Wi-Fi haut débit disponible',
+      },
+      policies: {
+        title: 'Conditions & paiements',
+        checkIn: 'Arrivée',
+        checkOut: 'Départ',
+        lateArrivals: 'Arrivées tardives',
+        payment: 'Paiement',
+        cancellation: 'Annulation',
+        creditCardsAccepted: 'Cartes bancaires acceptées',
+        moroccanDirham: 'Dirham marocain (MAD)',
+        cashPreferred: 'Espèces appréciées',
+      },
+      locationBar: {
+        title: 'Localisation',
+        openExactLocation: "Ouvrir l'emplacement exact",
+      },
     },
   },
   es: {
@@ -1243,6 +1646,150 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       reasonTopRated: 'Mejor valorado',
       reasonCityDiscovery: 'Descubrimiento local',
     },
+    stay: {
+      includedLabel: 'Incluido',
+      aLaCarteLabel: 'A la carta',
+      primaryCuisineFallback: 'Marroquí e Internacional',
+      moroccoCountry: 'Marruecos',
+      perNightSuffix: '/noche',
+      checkInPrefix: 'Check-in',
+      verifiedStay: 'Alojamiento verificado',
+      directBooking: 'Reserva directa',
+      directBookingTitle: 'Sitio web oficial de reserva directa',
+      whatsappHost: 'WhatsApp Anfitrión',
+      whatsappHostTitle: 'Enviar mensaje directo por WhatsApp',
+      callStay: 'Llamar',
+      lifestyleLabels: { lean: 'Económico', balanced: 'Gama media', premium: 'Lujo' },
+      propertyTypes: {
+        riad: 'Riad',
+        dar: 'Dar',
+        'desert-camp': 'Campamento',
+        kasbah: 'Kasbah',
+        hotel: 'Hotel',
+        guesthouse: 'Casa de huéspedes',
+        hostel: 'Hostal',
+        lodge: 'Lodge',
+        resort: 'Resort',
+        apartment: 'Apartamento',
+        villa: 'Villa',
+      },
+      defaultStayType: 'Alojamiento en Marruecos',
+      chips: {
+        breakfastIncluded: 'Desayuno incluido',
+        swimmingPool: 'Piscina',
+        freeWifi: 'Wi-Fi gratis',
+        airConditioning: 'Aire acondicionado',
+        rooftopTerrace: 'Terraza en la azotea',
+        freeCancellation: 'Cancelación gratuita',
+        accessible: 'Accesible',
+        hiddenGem: 'Joya oculta',
+      },
+      nav: {
+        fitCheck: 'Compatibilidad',
+        fitPercent: (pct) => `${pct}% afinidad`,
+        nearby: 'Cercanías',
+        spaces: 'Espacios',
+        rooms: 'Habitaciones',
+        amenities: 'Servicios',
+        menu: 'Carta',
+        policies: 'Políticas',
+        faq: 'Preguntas',
+        reviews: 'Reseñas',
+      },
+      faqSubtitle: 'Detalles del alojamiento, tarifas por noche, políticas y servicios',
+      nearby: {
+        landmarksTitle: 'Lugares cercanos y accesos',
+        walkingTitle: 'A poca distancia a pie',
+        driveSubtitle: 'Tiempos estimados a pie y en coche desde el alojamiento',
+        walkSubtitle: 'Tiempos aproximados caminando desde el alojamiento',
+        whatsNearby: 'Qué hay cerca',
+        categories: {
+          square: 'Plaza popular',
+          market: 'Mercado tradicional',
+          taxi: 'Transporte local',
+          trainStation: 'Estación principal',
+          busStation: 'Estación de autobuses',
+          airport: 'Aeropuerto',
+          marina: 'Puerto deportivo',
+          landmark: 'Punto de interés',
+          beach: 'Playa',
+          park: 'Parque y jardines',
+          mosque: 'Mezquita',
+          museum: 'Museo',
+          golf: 'Campo de golf',
+          entertainment: 'Ocio',
+          other: 'Lugar cercano',
+        },
+      },
+      spaces: {
+        title: 'Espacios y encanto local',
+        subtitle: 'Los detalles que hacen que esta estancia se sienta auténticamente marroquí.',
+      },
+      rooms: {
+        title: 'Detalles de la habitación',
+        bedLabel: 'Cama',
+        bathroomLabel: 'Baño',
+        viewLabel: 'Vistas',
+        sleepsLabel: 'Capacidad',
+        bedWord: 'cama',
+        guestSingular: 'huésped',
+        guestPlural: 'huéspedes',
+        privateBathroom: 'Baño privado',
+        sharedBathroom: 'Baño compartido',
+        noPrivateBathroom: 'Sin baño privado',
+        bedTypes: {
+          King: 'King',
+          Queen: 'Queen',
+          Double: 'doble',
+          Single: 'individual',
+          Bunk: 'litera',
+          Twin: 'individual',
+          'Sofa Bed': 'sofá cama',
+        },
+        views: {
+          courtyard: 'Vistas al patio',
+          desert: 'Vistas al desierto',
+          sea: 'Vistas al mar',
+          garden: 'Vistas al jardín',
+          mountain: 'Vistas a la montaña',
+          pool: 'Vistas a la piscina',
+          city: 'Vistas a la ciudad',
+          street: 'Vistas a la calle',
+        },
+      },
+      amenities: {
+        title: 'Comodidades y servicios',
+        climateControl: 'Climatización',
+        breakfast: 'Desayuno',
+        wifi: 'Wi-Fi',
+        extraServices: 'Servicios adicionales',
+        airConditioning: 'Aire acondicionado',
+        heating: 'Calefacción',
+        extraBlankets: 'Mantas adicionales',
+        working: 'operativo',
+        available: 'disponible',
+        included: 'Incluido',
+        insidePrefix: (loc) => `en ${loc}`,
+        defaultWifiLocation: 'en habitaciones y zonas comunes',
+        defaultBreakfastType: 'Desayuno marroquí tradicional',
+        defaultWifiQuality: 'Wi-Fi rápido disponible',
+      },
+      policies: {
+        title: 'Políticas y pagos',
+        checkIn: 'Entrada',
+        checkOut: 'Salida',
+        lateArrivals: 'Llegadas tardías',
+        payment: 'Pago',
+        cancellation: 'Cancelación',
+        creditCardsAccepted: 'Se aceptan tarjetas',
+        moroccanDirham: 'Dírham marroquí (MAD)',
+        cashPreferred: 'Preferible en efectivo',
+      },
+      locationBar: {
+        title: 'Ubicación',
+        openExactLocation: 'Abrir ubicación exacta',
+      },
+    },
   },
   de: {
     hero: {
@@ -1554,6 +2101,150 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       reasonVerifiedPick: 'Geprüfte Wahl',
       reasonTopRated: 'Top bewertet',
       reasonCityDiscovery: 'Stadt-Entdeckung',
+    },
+    stay: {
+      includedLabel: 'Inklusive',
+      aLaCarteLabel: 'À la carte',
+      primaryCuisineFallback: 'Marokkanisch & International',
+      moroccoCountry: 'Marokko',
+      perNightSuffix: '/Nacht',
+      checkInPrefix: 'Check-in',
+      verifiedStay: 'Geprüfte Unterkunft',
+      directBooking: 'Direktbuchung',
+      directBookingTitle: 'Offizielle Direktbuchungs-Website',
+      whatsappHost: 'WhatsApp Gastgeber',
+      whatsappHostTitle: 'Gastgeber direkt per WhatsApp schreiben',
+      callStay: 'Anrufen',
+      lifestyleLabels: { lean: 'Preiswert', balanced: 'Mittelklasse', premium: 'Luxus' },
+      propertyTypes: {
+        riad: 'Riad',
+        dar: 'Dar',
+        'desert-camp': 'Wüstencamp',
+        kasbah: 'Kasbah',
+        hotel: 'Hotel',
+        guesthouse: 'Gästehaus',
+        hostel: 'Hostel',
+        lodge: 'Lodge',
+        resort: 'Resort',
+        apartment: 'Apartment',
+        villa: 'Villa',
+      },
+      defaultStayType: 'Unterkunft in Marokko',
+      chips: {
+        breakfastIncluded: 'Frühstück inklusive',
+        swimmingPool: 'Swimmingpool',
+        freeWifi: 'Kostenloses WLAN',
+        airConditioning: 'Klimaanlage',
+        rooftopTerrace: 'Dachterrasse',
+        freeCancellation: 'Kostenlose Stornierung',
+        accessible: 'Barrierefrei',
+        hiddenGem: 'Geheimtipp',
+      },
+      nav: {
+        fitCheck: 'Fit-Check',
+        fitPercent: (pct) => `${pct}% Treffer`,
+        nearby: 'In der Nähe',
+        spaces: 'Bereiche',
+        rooms: 'Zimmer',
+        amenities: 'Ausstattung',
+        menu: 'Speisekarte',
+        policies: 'Richtlinien',
+        faq: 'FAQ',
+        reviews: 'Bewertungen',
+      },
+      faqSubtitle: 'Wichtige Infos zu Gastgeber, Übernachtungspreisen und Hausregeln',
+      nearby: {
+        landmarksTitle: 'Sehenswürdigkeiten & Anbindung',
+        walkingTitle: 'Fußläufig erreichbar',
+        driveSubtitle: 'Geschätzte Geh- und Fahrzeiten ab der Unterkunft',
+        walkSubtitle: 'Ungefähre Gehzeiten ab der Unterkunft',
+        whatsNearby: 'In der Umgebung',
+        categories: {
+          square: 'Bekannter Platz',
+          market: 'Traditioneller Markt',
+          taxi: 'Nahverkehr',
+          trainStation: 'Hauptbahnhof',
+          busStation: 'Busbahnhof',
+          airport: 'Flughafen',
+          marina: 'Marina & Hafen',
+          landmark: 'Wahrzeichen',
+          beach: 'Strand',
+          park: 'Park & Gärten',
+          mosque: 'Moschee',
+          museum: 'Museum',
+          golf: 'Golfplatz',
+          entertainment: 'Freizeit',
+          other: 'In der Nähe',
+        },
+      },
+      spaces: {
+        title: 'Traditionelle Bereiche',
+        subtitle: 'Architektonische Details, die diesen Aufenthalt typisch marokkanisch machen.',
+      },
+      rooms: {
+        title: 'Zimmerdetails',
+        bedLabel: 'Bett',
+        bathroomLabel: 'Badezimmer',
+        viewLabel: 'Ausblick',
+        sleepsLabel: 'Personen',
+        bedWord: 'Bett',
+        guestSingular: 'Gast',
+        guestPlural: 'Gäste',
+        privateBathroom: 'Eigenes Badezimmer',
+        sharedBathroom: 'Gemeinschaftsbad',
+        noPrivateBathroom: 'Kein eigenes Bad',
+        bedTypes: {
+          King: 'King-Size',
+          Queen: 'Queen-Size',
+          Double: 'Doppel',
+          Single: 'Einzel',
+          Bunk: 'Etagen',
+          Twin: 'Einzel',
+          'Sofa Bed': 'Schlafsofa',
+        },
+        views: {
+          courtyard: 'Innenhofblick',
+          desert: 'Wüstenblick',
+          sea: 'Meerblick',
+          garden: 'Gartenblick',
+          mountain: 'Bergblick',
+          pool: 'Poolblick',
+          city: 'Stadtblick',
+          street: 'Straßenblick',
+        },
+      },
+      amenities: {
+        title: 'Komfort & Ausstattung',
+        climateControl: 'Klimatisierung',
+        breakfast: 'Frühstück',
+        wifi: 'WLAN',
+        extraServices: 'Zusatzservices',
+        airConditioning: 'Klimaanlage',
+        heating: 'Heizung',
+        extraBlankets: 'Zusätzliche Decken',
+        working: 'funktionsfähig',
+        available: 'verfügbar',
+        included: 'Inklusive',
+        insidePrefix: (loc) => `in ${loc}`,
+        defaultWifiLocation: 'in Zimmern & Innenhof',
+        defaultBreakfastType: 'Traditionelles marokkanisches Frühstück',
+        defaultWifiQuality: 'Schnelles WLAN verfügbar',
+      },
+      policies: {
+        title: 'Richtlinien & Zahlung',
+        checkIn: 'Check-in',
+        checkOut: 'Check-out',
+        lateArrivals: 'Späte Anreise',
+        payment: 'Zahlung',
+        cancellation: 'Stornierung',
+        creditCardsAccepted: 'Kreditkarten akzeptiert',
+        moroccanDirham: 'Marokkanischer Dirham (MAD)',
+        cashPreferred: 'Barzahlung bevorzugt',
+      },
+      locationBar: {
+        title: 'Standort',
+        openExactLocation: 'Genauen Standort öffnen',
+      },
     },
   },
   ar: {
@@ -1867,6 +2558,150 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       reasonVerifiedPick: 'اختيار موثق',
       reasonTopRated: 'الأعلى تقييماً',
       reasonCityDiscovery: 'اكتشاف محلي',
+    },
+    stay: {
+      includedLabel: 'مشمول',
+      aLaCarteLabel: 'حسب الطلب',
+      primaryCuisineFallback: 'مغربي وعالمي',
+      moroccoCountry: 'المغرب',
+      perNightSuffix: '/ليلة',
+      checkInPrefix: 'تسجيل الوصول',
+      verifiedStay: 'إقامة موثقة',
+      directBooking: 'حجز مباشر',
+      directBookingTitle: 'الموقع الرسمي للحجز المباشر',
+      whatsappHost: 'واتساب المضيف',
+      whatsappHostTitle: 'مراسلة المضيف مباشرة عبر واتساب',
+      callStay: 'اتصال',
+      lifestyleLabels: { lean: 'اقتصادي', balanced: 'متوسط', premium: 'فاخر' },
+      propertyTypes: {
+        riad: 'رياض',
+        dar: 'دار تقليدية',
+        'desert-camp': 'مخيم صحراوي',
+        kasbah: 'قصبة',
+        hotel: 'فندق',
+        guesthouse: 'دار ضيافة',
+        hostel: 'نزل شباب',
+        lodge: 'نزل بيئي',
+        resort: 'منتجع',
+        apartment: 'شقة فندقية',
+        villa: 'فيلا',
+      },
+      defaultStayType: 'إقامة في المغرب',
+      chips: {
+        breakfastIncluded: 'فطور مشمول',
+        swimmingPool: 'مسبح',
+        freeWifi: 'واي فاي مجاني',
+        airConditioning: 'تكييف هواء',
+        rooftopTerrace: 'تراس على السطح',
+        freeCancellation: 'إلغاء مجاني',
+        accessible: 'ملائم لذوي الاحتياجات',
+        hiddenGem: 'جوهرة خفية',
+      },
+      nav: {
+        fitCheck: 'توافق الإقامة',
+        fitPercent: (pct) => `توافق ${pct}%`,
+        nearby: 'بالقرب منك',
+        spaces: 'المساحات',
+        rooms: 'الغرف',
+        amenities: 'المرافق',
+        menu: 'قائمة الطعام',
+        policies: 'السياسات',
+        faq: 'الأسئلة الشائعة',
+        reviews: 'التقييمات',
+      },
+      faqSubtitle: 'معلومات أساسية عن الأسعار الليلية، السياسات وتفاصيل الإقامة',
+      nearby: {
+        landmarksTitle: 'معالم قريبة وسهولة الوصول',
+        walkingTitle: 'مسافة المشي',
+        driveSubtitle: 'أوقات تقديرية للمشي والقيادة من مكان الإقامة',
+        walkSubtitle: 'أوقات مشي تقريبية من مكان الإقامة',
+        whatsNearby: 'أماكن قريبة',
+        categories: {
+          square: 'ساحة رئيسية',
+          market: 'سوق تقليدي',
+          taxi: 'مواصلات محلية',
+          trainStation: 'محطة القطار',
+          busStation: 'محطة الحافلات',
+          airport: 'مطار',
+          marina: 'المارينا والميناء',
+          landmark: 'معلم سياحي',
+          beach: 'شاطئ',
+          park: 'حديقة ومنتزه',
+          mosque: 'مسجد',
+          museum: 'متحف',
+          golf: 'ملعب غولف',
+          entertainment: 'ترفيه',
+          other: 'مكان قريب',
+        },
+      },
+      spaces: {
+        title: 'فضاءات تقليدية',
+        subtitle: 'تفاصيل معمارية وأجواء مغربية أصيلة تميز مكان الإقامة.',
+      },
+      rooms: {
+        title: 'تفاصيل الغرفة',
+        bedLabel: 'السرير',
+        bathroomLabel: 'الحمام',
+        viewLabel: 'الإطلالة',
+        sleepsLabel: 'السعة',
+        bedWord: 'سرير',
+        guestSingular: 'ضيف',
+        guestPlural: 'ضيوف',
+        privateBathroom: 'حمام خاص',
+        sharedBathroom: 'حمام مشترك',
+        noPrivateBathroom: 'بدون حمام خاص',
+        bedTypes: {
+          King: 'كينغ',
+          Queen: 'كوين',
+          Double: 'مزدوج',
+          Single: 'فردي',
+          Bunk: 'بطابقين',
+          Twin: 'توأم',
+          'Sofa Bed': 'أريكة سرير',
+        },
+        views: {
+          courtyard: 'إطلالة على الفناء',
+          desert: 'إطلالة على الصحراء',
+          sea: 'إطلالة على البحر',
+          garden: 'إطلالة على الحديقة',
+          mountain: 'إطلالة على الجبل',
+          pool: 'إطلالة على المسبح',
+          city: 'إطلالة على المدينة',
+          street: 'إطلالة على الشارع',
+        },
+      },
+      amenities: {
+        title: 'الراحة والمرافق',
+        climateControl: 'التكييف والتدفئة',
+        breakfast: 'الإفطار',
+        wifi: 'الواي فاي',
+        extraServices: 'خدمات إضافية',
+        airConditioning: 'تكييف هواء',
+        heating: 'تدفئة',
+        extraBlankets: 'أغطية إضافية',
+        working: 'يعمل بكفاءة',
+        available: 'متوفر',
+        included: 'مشمول',
+        insidePrefix: (loc) => `في ${loc}`,
+        defaultWifiLocation: 'في الغرف والفناء',
+        defaultBreakfastType: 'فطور مغربي تقليدي',
+        defaultWifiQuality: 'واي فاي سريع متاح',
+      },
+      policies: {
+        title: 'السياسات وطرق الدفع',
+        checkIn: 'تسجيل الدخول',
+        checkOut: 'تسجيل المغادرة',
+        lateArrivals: 'الوصول المتأخر',
+        payment: 'الدفع',
+        cancellation: 'الإلغاء',
+        creditCardsAccepted: 'بطاقات الائتمان مقبولة',
+        moroccanDirham: 'الدرهم المغربي (MAD)',
+        cashPreferred: 'يُفضل الدفع نقداً',
+      },
+      locationBar: {
+        title: 'الموقع',
+        openExactLocation: 'فتح الموقع الدقيق',
+      },
     },
   },
 };

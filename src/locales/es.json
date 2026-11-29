@@ -155,6 +155,8 @@
     "searchCityPlaceholder": "Buscar ciudad...",
     "noCitiesMatch": "No hay destinos que coincidan con «{{query}}».",
     "pickCityAbove": "Elige una ciudad arriba para empezar",
+    "camelGuideDefault": "¡Empieza aquí! Elige una categoría abajo y una ciudad arriba.",
+    "camelGuidePickCity": "¡Genial! Ahora elige una ciudad arriba.",
     "regions": {
       "all": "Todos (31)",
       "imperial": "🏰 Imperiales e Historia",

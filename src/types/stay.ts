@@ -91,7 +91,7 @@ export type FeatureCategory =
 export interface PropertyFeature {
   id: string;
   name: string;
-  category: FeatureCategory;
+  category: FeatureCategory | (string & {});
   description: string;
   icon: string; // Identifier matching StayIcon
   highlight_tag?: string;

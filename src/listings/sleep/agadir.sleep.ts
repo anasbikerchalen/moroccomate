@@ -247,7 +247,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'A haven of well-being where Berber hospitality meets French elegance, right beside a private beach. Features thalasso spa and co-working space.',
     pricePerNight: 245,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'breakfast'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'breakfast', 'pet-friendly'],
     // ── RATINGS ──
     googleRating: 4.5,
     googleReviewCount: 4504,
@@ -270,7 +270,7 @@ export const agadirSleep: SleepListing[] = [
     hasElevator: true,
     hasLaundryService: true,
     hasRoomService: true,
-    petFriendly: false,
+    petFriendly: true,
     taxesIncluded: false,
     freeCancellation: true,
     kidsStayFree: false,
@@ -292,9 +292,9 @@ export const agadirSleep: SleepListing[] = [
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
-    customStory: 'Part of the Accor Sofitel collection, this flagship property opened in 2009 and was fully renovated in 2022 with a strong focus on thalassotherapy and sustainability.',
+    customStory: 'Part of the Accor Sofitel collection, this flagship property was built in 2011, opened in April 2012, and completed a major renovation in 2025 with a strong focus on thalassotherapy and sustainability.',
     neighborhoodOverview: 'Situated in the exclusive southern end of the Agadir bay promenade, offering the quietest beachfront experience away from the marina crowds.',
-    hiddenFeesNotice: 'City tax of 28.60 MAD per person/night not included.',
+    hiddenFeesNotice: 'City tax of 39.60 MAD per person/night not included. Pets allowed on request (charges may apply).',
     pros: ['Private beach access', 'World-class thalasso spa', 'Excellent French-Moroccan dining'],
     cons: ['Can feel large and resort-like', 'Breakfast not always included in base rate'],
 
@@ -422,7 +422,7 @@ export const agadirSleep: SleepListing[] = [
       checkOut: 'Before 12:00',
       luggageStorage: 'Free',
       parking: 'Free on-site',
-      contact: '+212528849200'
+      contact: '+212528253400'
     },
     roomFeatures: ['soundproof', 'workspace', 'balcony', 'ac', 'heating'],
     roomTypes: [
@@ -433,7 +433,7 @@ export const agadirSleep: SleepListing[] = [
     ],
     cancellationPolicy: 'Free cancellation up to 24h before check-in',
     childPolicy: 'Children welcome',
-    officialWebsite: 'https://all.accor.com/hotel/5707/index.en.shtml',
+    officialWebsite: 'https://all.accor.com/hotel/a7z3/index.en.shtml',
     instagramHandle: '@sofitelagadirroyalbay',
     isWheelchairAccessible: true,
 
@@ -513,7 +513,7 @@ export const agadirSleep: SleepListing[] = [
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
-    customStory: 'Part of the Fairmont brand, this 5-star resort opened in 2019 focusing on wellness and surf culture.',
+    customStory: 'Part of the Fairmont brand, this 5-star resort opened in 2021 focusing on wellness and surf culture.',
     neighborhoodOverview: 'Set in 45 acres of gardens in the Taghazout Bay area, a quieter upscale zone north of Agadir.',
     hiddenFeesNotice: 'City tax of 28.60 MAD per person/night not included.',
     pros: ['Stunning 45-acre gardens', 'Direct surf access', 'Multiple pools'],
@@ -623,11 +623,11 @@ export const agadirSleep: SleepListing[] = [
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
-    customStory: 'Formerly Royal Atlas, rebranded as The View. A popular 5-star with central beach location.',
+    customStory: 'Stands on the former Royal Atlas site after a full rebuild and rebrand, opening as The View Agadir in March 2024.',
     neighborhoodOverview: 'Located in the vibrant city centre, steps from the beach, restaurants and nightlife.',
     hiddenFeesNotice: 'City tax of 28.60 MAD per person/night not included.',
     pros: ['Great central location', 'Multiple restaurants', 'Rooftop pool'],
-    cons: ['Can get busy with events', 'Some rooms dated'],
+    cons: ['Can get busy with events', 'Premium resort pricing'],
 
     trustScores: {
       cleanliness: 8.9,
@@ -642,7 +642,7 @@ export const agadirSleep: SleepListing[] = [
       checkOut: 'Before 12:00',
       luggageStorage: 'Free',
       parking: 'Valet',
-      contact: '+212529080100'
+      contact: '+212528294040'
     },
     roomFeatures: ['workspace', 'balcony', 'ac', 'heating', 'sea-view'],
     roomTypes: [
@@ -653,7 +653,7 @@ export const agadirSleep: SleepListing[] = [
     ],
     cancellationPolicy: 'Free cancellation up to 24h before check-in',
     childPolicy: 'Children welcome',
-    officialWebsite: 'https://theviewhotels.com/the-view-agadir',
+    officialWebsite: 'https://theviewhotels.com/en/our-views/hotel-agadir',
     instagramHandle: '@theviewagadir',
     isWheelchairAccessible: true,
 
@@ -669,7 +669,7 @@ export const agadirSleep: SleepListing[] = [
       lng: -9.603529
     },
     tags: ["family-favorite"],
-    foodStyles: ['Neo-Moroccan', 'Italian Fine Dining', 'Poolside Grill & Lounge'],
+    foodStyles: ['Neo-Moroccan', 'Italian Fine Dining', 'Poolside Grill & Lounge', 'Buddha-Bar Beach & Nazka Fusion'],
     servesAlcohol: true,
     bestDishes: [
       'Chicken Pastilla',
@@ -679,7 +679,7 @@ export const agadirSleep: SleepListing[] = [
     ],
     menu: {
       currency: 'MAD',
-      lastUpdated: 'Verified Official Outlet Menus',
+      lastUpdated: 'Verified 2026 Official Outlet Menus',
       serviceChargeIncluded: true,
       sections: [
         {
@@ -715,25 +715,25 @@ export const agadirSleep: SleepListing[] = [
           items: [
             { id: 'sensya-carciofo', name: 'Carciofo Arrosto (Roasted Artichoke)', price: 140, dietary: ['vegetarian'], portionNotes: '140–160 MAD depending on garnish' },
             { id: 'sensya-cannoli-manzo', name: 'Cannoli di Manzo (Beef Tartare Cannoli)', price: 150, portionNotes: '150–200 MAD' },
-            { id: 'sensya-parmigiana', name: 'Parmigiana di Melanzane', price: 160, dietary: ['vegetarian'] },
-            { id: 'sensya-burrata', name: 'Carpaccio di Pomodoro con Burrata', price: 170, dietary: ['vegetarian'] },
-            { id: 'sensya-fresella', name: 'Fresella di Mare (Fish Salad)', price: 170, portionNotes: '170–260 MAD' },
+            { id: 'sensya-parmigiana', name: 'Parmigiana di Melanzane', price: 190, dietary: ['vegetarian'] },
+            { id: 'sensya-burrata', name: 'Carpaccio di Pomodoro con Burrata', price: 200, dietary: ['vegetarian'] },
+            { id: 'sensya-fresella', name: 'Fresella di Mare (Fish Salad)', price: 290 },
             { id: 'sensya-tonno', name: 'Tonno Agli Agrumi (Marinated Tuna)', price: 180 },
             { id: 'sensya-vongole', name: 'Sauté di Vongole', price: 180 },
             { id: 'sensya-astice', name: 'Zuppa di Astice (Lobster Soup)', price: 250 },
             { id: 'sensya-nerano', name: 'Linguine alla Nerano', price: 170, dietary: ['vegetarian'], portionNotes: '170–200 MAD' },
             { id: 'sensya-caprese', name: 'Ravioli Caprese', price: 170, dietary: ['vegetarian'], portionNotes: '170–200 MAD' },
-            { id: 'sensya-capelli', name: "Capelli d'Angelo (Caviar & Anchovy)", price: 180 },
+            { id: 'sensya-capelli', name: "Capelli d'Angelo (Caviar & Anchovy)", price: 295 },
             { id: 'sensya-gnocchi-seppia', name: 'Gnocchi alla Genovese di Seppia', price: 190, portionNotes: '190–220 MAD' },
             { id: 'sensya-gnocchi-mare', name: 'Gnocchi ai Frutti di Mare', price: 220 },
             { id: 'sensya-canneloni', name: 'Canneloni di Pesce Bianco', price: 240, portionNotes: '240–250 MAD' },
             { id: 'sensya-risotto', name: 'Risotto Gamberi di Mazza e Limone', price: 280 },
-            { id: 'sensya-tartufo', name: 'Tagliolini Burro e Tartufo (Butter & Truffle)', price: 300, isSignature: true, dietary: ['vegetarian'] },
+            { id: 'sensya-tartufo', name: 'Tagliolini Burro e Tartufo (Butter & Truffle)', price: 340, isSignature: true, dietary: ['vegetarian'] },
             { id: 'sensya-calamaro', name: 'Calamaro with Peppers & Almonds', price: 190 },
             { id: 'sensya-porchetta', name: 'Porchetta di Agnello (Rolled Lamb Belly)', price: 250 },
-            { id: 'sensya-filet-mignon', name: 'Beef Fillet Mignon', price: 260 },
+            { id: 'sensya-filet-mignon', name: 'Beef Fillet Mignon', price: 295 },
             { id: 'sensya-spigola', name: 'Spigola (Atlantic Sea Bass)', price: 280 },
-            { id: 'sensya-tbone', name: 'T-Bone Steak', price: 360 },
+            { id: 'sensya-tbone', name: 'T-Bone Steak', price: 790 },
             { id: 'sensya-king-prawns', name: 'King Prawns (6 pieces)', price: 380 },
             { id: 'sensya-desserts', name: 'Tiramisu, Mille-feuille, or Chocolate Delicacies', price: 120, dietary: ['vegetarian'] },
           ],
@@ -772,6 +772,16 @@ export const agadirSleep: SleepListing[] = [
             { id: 'chay-cocktails', name: 'Signature Cocktails (The View Martini, Smoked Negroni, Barrel Aged Manhattan)', price: 180, isSignature: true },
           ],
         },
+        {
+          id: 'buddha-bar-nazka',
+          title: 'Buddha-Bar Beach Agadir & Nazka by Buddha-Bar',
+          titleEn: 'Buddha-Bar Beach & Nazka',
+          description: 'Oceanfront lifestyle dining, sushi, Peruvian-Japanese Nikkei cuisine, and signature mixology',
+          items: [
+            { id: 'view-buddha-bar-beach', name: 'Buddha-Bar Beach — Pacific Rim Small Plates, Sushi & Signature Cocktails', price: 0, isSignature: true, portionNotes: 'À la carte beachfront restaurant & lounge' },
+            { id: 'view-nazka', name: 'Nazka by Buddha-Bar — Nikkei Ceviches, Robata & Fusion Sharing Plates', price: 0, portionNotes: 'À la carte evening dining' },
+          ],
+        },
       ],
     },
     // Multi-platform reviews holder (hidden on UI until populated)
@@ -794,7 +804,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Intimate and elegant boutique hotel blending traditional Moroccan elements with modern comforts, featuring a spa with Berber rituals.',
     pricePerNight: 230,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'gym', 'elevator', 'pet-friendly'],
     googleRating: 4.5,
     googleReviewCount: 850,
     tripadvisorRating: 4.5,
@@ -811,12 +821,12 @@ export const agadirSleep: SleepListing[] = [
     hasRooftop: true,
     hasEnsuite: true,
     hasRestaurant: true,
-    hasBar: false,
-    hasGym: false,
-    hasElevator: false,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: true,
     hasLaundryService: true,
     hasRoomService: true,
-    petFriendly: false,
+    petFriendly: true,
     taxesIncluded: false,
     freeCancellation: true,
     kidsStayFree: true,
@@ -834,13 +844,13 @@ export const agadirSleep: SleepListing[] = [
     locationSummary: "Agadir Seaside Promenade & Marina",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.39004,-9.593926/@30.39004,-9.593926,17z',
-    address: 'Baie des Palmiers, Secteur Touristique, Agadir 80000, Morocco',
+    address: 'Secteur R n° 19, 50 Baie des Palmiers, Cité Founty, Agadir 80000, Morocco',
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
     customStory: 'A boutique riad with 28 rooms offering a peaceful oasis near the beach.',
     neighborhoodOverview: 'A quiet residential pocket within the tourist zone, walking distance to the beach.',
-    hiddenFeesNotice: 'City tax not included.',
+    hiddenFeesNotice: 'City tax not included. Cats and dogs allowed on request.',
     pros: ['Beautiful traditional architecture', 'Excellent spa', 'Great breakfast'],
     cons: ['Location slightly away from main promenade', 'Small pool area'],
 
@@ -869,7 +879,7 @@ export const agadirSleep: SleepListing[] = [
     childPolicy: 'Children welcome',
     officialWebsite: 'https://www.riadvillablanche.com',
     instagramHandle: '@riadvillablanche',
-    isWheelchairAccessible: false,
+    isWheelchairAccessible: true,
 
     reviewHighlights: {
       solo: 'Peaceful boutique feel perfect for relaxation.',
@@ -905,13 +915,13 @@ export const agadirSleep: SleepListing[] = [
     lifestyle: 'balanced',
     amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'all-inclusive', 'restaurant', 'heated-pool', 'kids-club', 'private-beach'],
     googleRating: 4.4,
-    googleReviewCount: 7650,
-    tripadvisorRating: 4.4,
-    tripadvisorReviewCount: 4500,
+    googleReviewCount: 4500,
+    tripadvisorRating: 4.2,
+    tripadvisorReviewCount: 3642,
     bookingRating: 4.1,
     bookingReviewCount: 2100,
     hotelguruRating: 4.4,
-    hotelguruReviewCount: 7650,
+    hotelguruReviewCount: 4500,
 
     hasPool: true,
     hasBreakfast: true,
@@ -949,7 +959,7 @@ export const agadirSleep: SleepListing[] = [
 
     customStory: 'A flagship Riu Palace property popular for its all-inclusive model and direct beach access.',
     neighborhoodOverview: 'On the main tourist strip within walking distance to the marina.',
-    hiddenFeesNotice: 'City tax of 17.60 MAD per person/night not included.',
+    hiddenFeesNotice: 'City tax of 23.10 MAD per person/night not included (12.10 MAD city tax + 11.00 MAD tourism fee).',
     pros: ['Excellent value all-inclusive', 'Large pool area', 'Varied dining'],
     cons: ['Can feel crowded', 'Beach separated by promenade'],
 
@@ -1079,7 +1089,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Relaxed beachfront resort with pools, kids clubs, and all-inclusive dining. Ideal for easy, family-friendly holidays.',
     pricePerNight: 135,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'all-inclusive', 'kids-club', 'waterslides', 'water-park', 'heated-pool', 'private-beach'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'all-inclusive', 'kids-club', 'heated-pool', 'private-beach'],
     googleRating: 4.4,
     googleReviewCount: 4500,
     tripadvisorRating: 4.6,
@@ -1115,7 +1125,7 @@ export const agadirSleep: SleepListing[] = [
     // googlePlaceId: "PLACE_ID_HERE",
 
     tip: 'Each room has a terrace—request a sea-facing one at check-in as not all face the ocean by default.',
-    vibeTags: ['Family', 'All-Inclusive', 'Beachfront', 'Relaxed', 'Waterslides', 'Heated Pool', 'Kids Club', 'Private Beach'],
+    vibeTags: ['Family', 'All-Inclusive', 'Beachfront', 'Relaxed', 'Heated Pool', 'Kids Club', 'Private Beach'],
     locationSummary: "Agadir Seaside Promenade & Marina",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.3968045,-9.5968741',
@@ -1188,7 +1198,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Centrally located tower hotel offering panoramic views of the city and beaches. Features 3 outdoor pools and tennis courts.',
     pricePerNight: 105,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'views', 'tennis'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'views', 'tennis', 'breakfast', 'gym', 'pet-friendly'],
     googleRating: 3.8,
     googleReviewCount: 3500,
     tripadvisorRating: 3.4,
@@ -1199,18 +1209,18 @@ export const agadirSleep: SleepListing[] = [
     hotelguruReviewCount: 1300,
 
     hasPool: true,
-    hasBreakfast: false,
+    hasBreakfast: true,
     hasAC: true,
     hasHeating: true,
     hasRooftop: true,
     hasEnsuite: true,
     hasRestaurant: true,
     hasBar: true,
-    hasGym: false,
+    hasGym: true,
     hasElevator: true,
     hasLaundryService: true,
     hasRoomService: false,
-    petFriendly: false,
+    petFriendly: true,
     taxesIncluded: false,
     freeCancellation: true,
     kidsStayFree: false,
@@ -1225,7 +1235,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'The upper floors provide some of the best panoramic city-to-ocean views in Agadir at a lower price than beachfront resorts.',
     vibeTags: ['Views', 'Central', 'Budget-Friendly', 'Pool'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "City Centre / Agadir Bay",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.416685,-9.600146/@30.416685,-9.600146,17z',
     address: 'Boulevard Mohamed V, Agadir 80000, Morocco',
@@ -1234,9 +1244,9 @@ export const agadirSleep: SleepListing[] = [
 
     customStory: 'A long-standing 4-star tower hotel popular with travelers seeking value and views.',
     neighborhoodOverview: 'Central location near shops and restaurants.',
-    hiddenFeesNotice: 'City tax not included.',
-    pros: ['Excellent panoramic views', '3 pools', 'Central location'],
-    cons: ['Rooms vary in quality', 'Breakfast not included'],
+    hiddenFeesNotice: 'City tax not included. Small pets up to 5 kg allowed (fee applies).',
+    pros: ['Excellent panoramic views', '3 pools & daily buffet breakfast', 'Central location'],
+    cons: ['Rooms vary in quality', 'Outdoor pools and jacuzzi are not heated'],
 
     trustScores: {
       cleanliness: 8.0,
@@ -1280,7 +1290,7 @@ export const agadirSleep: SleepListing[] = [
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
     // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
-    hasHeatedPool: null,
+    hasHeatedPool: false,
     hasAirportTransfer: null,
     acceptsCmiCard: null,
     has24hReception: null,
@@ -1297,7 +1307,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Comfortable and affordable 4-star hotel near the beach and city centre, perfect for access to nightlife and shopping.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'beach', 'waterslides', 'water-park', 'heated-pool', 'all-inclusive', 'kids-club'],
+    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'beach', 'waterslides', 'water-park', 'heated-pool', 'all-inclusive', 'kids-club', 'gym'],
     googleRating: 4.2,
     googleReviewCount: 2800,
     tripadvisorRating: 4.3,
@@ -1315,7 +1325,7 @@ export const agadirSleep: SleepListing[] = [
     hasEnsuite: true,
     hasRestaurant: true,
     hasBar: true,
-    hasGym: false,
+    hasGym: true,
     hasElevator: true,
     hasLaundryService: true,
     hasRoomService: false,
@@ -1356,8 +1366,8 @@ export const agadirSleep: SleepListing[] = [
       location: 9.0
     },
     logistics: {
-      checkIn: '14:00 - 22:00',
-      checkOut: 'Before 11:00',
+      checkIn: '15:00 - 23:59',
+      checkOut: 'Before 12:00',
       luggageStorage: 'Free',
       parking: 'Free',
       contact: '+212528821212'
@@ -1406,7 +1416,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Charming, traditional riad offering authentic Moroccan style and a peaceful atmosphere in a residential area.',
     pricePerNight: 100,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'ac', 'breakfast', 'rooftop'],
+    amenities: ['wifi', 'ac', 'breakfast', 'rooftop', 'restaurant'],
     googleRating: 4.7,
     googleReviewCount: 610,
     tripadvisorRating: 4.7,
@@ -1422,7 +1432,7 @@ export const agadirSleep: SleepListing[] = [
     hasHeating: true,
     hasRooftop: true,
     hasEnsuite: true,
-    hasRestaurant: false,
+    hasRestaurant: true,
     hasBar: false,
     hasGym: false,
     hasElevator: false,
@@ -1434,12 +1444,13 @@ export const agadirSleep: SleepListing[] = [
     kidsStayFree: true,
 
     nearMedina: false,
+    locationFeel: 'ville-nouvelle',
     nearMosque: false,
     safetyLevel: 4,
     groupTypes: ['solo', 'couple', 'family', 'business-friendly'],
     // googlePlaceId: "PLACE_ID_HERE",
 
-    tip: 'Provides a deeply local, human-scale experience. Ask hosts for a guided introduction to the Souk El Had market.',
+    tip: 'Provides a deeply local, human-scale experience. Ask hosts for a guided introduction to the Souk El Had market or terrace Moroccan dinner.',
     vibeTags: ['Authentic', 'Traditional', 'Quiet', 'Local'],
     locationSummary: 'City Center - Residential',
     availabilityText: 'Available tonight',
@@ -1448,10 +1459,10 @@ export const agadirSleep: SleepListing[] = [
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
-    customStory: 'A family-run riad with 8 rooms in the heart of the city, known for personal hospitality.',
+    customStory: 'A family-run riad with 8 rooms in the heart of the city, known for personal hospitality and home-cooked Moroccan terrace dinners.',
     neighborhoodOverview: 'Residential area within walking distance to the market and attractions.',
     hiddenFeesNotice: 'None.',
-    pros: ['Authentic Moroccan experience', 'Excellent hosts', 'Great breakfast'],
+    pros: ['Authentic Moroccan experience', 'Excellent hosts', 'Great breakfast & terrace dining'],
     cons: ['No pool', 'Short walk to beach'],
 
     trustScores: {
@@ -1463,7 +1474,7 @@ export const agadirSleep: SleepListing[] = [
       location: 8.5
     },
     logistics: {
-      checkIn: '14:00 - 22:00',
+      checkIn: '17:30 (by appointment)',
       checkOut: 'Before 11:00',
       luggageStorage: 'Free',
       parking: 'Nearby public',
@@ -1514,7 +1525,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Well-regarded budget-friendly hotel in a nice part of town. Clean rooms and highly rated breakfast with fresh juice.',
     pricePerNight: 54.5,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'breakfast'],
+    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'bar', 'rooftop'],
     googleRating: 4.1,
     googleReviewCount: 2700,
     tripadvisorRating: 4.0,
@@ -1528,10 +1539,10 @@ export const agadirSleep: SleepListing[] = [
     hasBreakfast: true,
     hasAC: true,
     hasHeating: true,
-    hasRooftop: false,
+    hasRooftop: true,
     hasEnsuite: true,
     hasRestaurant: true,
-    hasBar: false,
+    hasBar: true,
     hasGym: false,
     hasElevator: false,
     hasLaundryService: true,
@@ -1551,7 +1562,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'A 10-minute walk from Ensemble Artisanal—your best base for authentic shopping at Souk El Had without breaking the bank.',
     vibeTags: ['Budget', 'Clean', 'Local', 'Value'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "Talborjt, City Centre",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.42503,-9.592518',
     address: 'Place Lahcen Oubrahim, Talborjt, Agadir 80000, Morocco',
@@ -1573,7 +1584,7 @@ export const agadirSleep: SleepListing[] = [
       location: 8.4
     },
     logistics: {
-      checkIn: '12:00 - 23:00',
+      checkIn: '14:00 - 23:00',
       checkOut: 'Before 12:00',
       luggageStorage: 'Free',
       parking: 'Nearby public',
@@ -1589,7 +1600,7 @@ export const agadirSleep: SleepListing[] = [
     childPolicy: 'Children welcome',
     officialWebsite: 'https://hotelsindibad.ma',
     instagramHandle: '',
-    isWheelchairAccessible: false,
+    isWheelchairAccessible: true,
 
     reviewHighlights: {
       solo: 'Perfect budget base for solo travelers.',
@@ -1652,7 +1663,7 @@ export const agadirSleep: SleepListing[] = [
 
     nearMedina: false,
     // sleep-location quiz question tag
-    locationFeel: "ville-nouvelle",
+    locationFeel: "countryside",
     nearMosque: false,
     safetyLevel: 4,
     groupTypes: ['solo', 'couple', 'friends', 'business-friendly'],
@@ -1660,7 +1671,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'Anza Beach has excellent waves and local art. Ask the host for local surf instructors—they are 30-50% cheaper than tourist-zone schools.',
     vibeTags: ['Surf', 'Authentic', 'Community', 'Budget'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "Anza Plage, North Agadir",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.4472742,-9.6587784',
     address: '14 Bloc B Dallas Anza, Agadir 80000, Morocco',
@@ -1686,7 +1697,7 @@ export const agadirSleep: SleepListing[] = [
       checkOut: 'Before 12:00',
       luggageStorage: 'Free',
       parking: 'Free',
-      contact: '+212678513011'
+      contact: '+212642203514'
     },
     roomFeatures: ['rooftop-access'],
     roomTypes: [
@@ -1709,8 +1720,8 @@ export const agadirSleep: SleepListing[] = [
       nomad: 'Surf community vibe.'
     },
     coordinates: {
-      lat: 30.455,
-      lng: -9.631722
+      lat: 30.4472742,
+      lng: -9.6587784
     },
     tags: ["dorm", "heritage"],
     // Multi-platform reviews holder (hidden on UI until populated)
@@ -1730,10 +1741,10 @@ export const agadirSleep: SleepListing[] = [
     type: 'hotel',
     neighborhood: 'Secteur Touristique',
     city: 'agadir',
-    description: 'Boutique hotel with Art Deco and Berber influences, offering a peaceful retreat away from large resort crowds.',
+    description: 'Boutique hotel with Art Deco and Berber influences, offering a peaceful retreat away from large resort crowds, featuring Restaurant Ayour, a poolside bar/lounge, and fitness center.',
     pricePerNight: 120,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'gym'],
     googleRating: 4.5,
     googleReviewCount: 2100,
     tripadvisorRating: 4.6,
@@ -1749,9 +1760,9 @@ export const agadirSleep: SleepListing[] = [
     hasHeating: true,
     hasRooftop: true,
     hasEnsuite: true,
-    hasRestaurant: false,
-    hasBar: false,
-    hasGym: false,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
     hasElevator: true,
     hasLaundryService: true,
     hasRoomService: true,
@@ -1770,7 +1781,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'Enjoy the tranquil saltwater pool, a rare find in the area.',
     vibeTags: ['Boutique', 'Spa', 'Quiet', 'Peaceful', 'Heated Pool'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "Founty / Secteur Touristique",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.3969,-9.593875',
     address: 'Chemin des Dunes, Secteur Touristique, Agadir 80000, Morocco',
@@ -1781,7 +1792,7 @@ export const agadirSleep: SleepListing[] = [
     neighborhoodOverview: 'Quiet street off the main tourist strip.',
     hiddenFeesNotice: 'City tax not included.',
     pros: ['Saltwater pool', 'Great spa', 'Quiet location'],
-    cons: ['Smaller property', 'Limited dining'],
+    cons: ['Smaller property', 'Marriage certificate required for couples at check-in'],
 
     trustScores: {
       cleanliness: 9.0,
@@ -1831,7 +1842,7 @@ export const agadirSleep: SleepListing[] = [
     has24hReception: null,
     hasWorkspace: true,
     dietaryOptions: [],
-    coupleIdPolicy: 'check-directly',
+    coupleIdPolicy: 'marriage-cert-for-moroccans',
   },
   {
     id: 'a-sleep-14',
@@ -1879,7 +1890,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'Great central location for exploring Agadir on foot.',
     vibeTags: ['Central', 'Vibrant', 'Value', 'Entertainment', 'Nightclub'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "City Centre / Agadir Bay",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.413342,-9.59801',
     address: 'Boulevard Mohamed V, Agadir 80000, Morocco',
@@ -1905,7 +1916,7 @@ export const agadirSleep: SleepListing[] = [
       checkOut: 'Before 11:00',
       luggageStorage: 'Free',
       parking: 'Free',
-      contact: '+212528842100'
+      contact: '+212528848304'
     },
     roomFeatures: ['ac', 'heating'],
     roomTypes: [
@@ -1974,12 +1985,13 @@ export const agadirSleep: SleepListing[] = [
         },
         {
           id: 'argana-restaurants',
-          title: "L'Arganier (Buffet) & Le Pacha / Mille & Une Nuits (Moroccan)",
-          titleEn: 'Main Buffet & Moroccan Restaurant',
-          description: 'Daily hotel buffet dining and traditional Moroccan garden dinners; full printed menu cards at hotel reception',
+          title: "L'Arganier, Le Pacha & Café Ô Fruits",
+          titleEn: 'Main Buffet, Moroccan & Café',
+          description: 'Daily hotel buffet dining, traditional Moroccan garden dinners, and on-site Café Ô Fruits; full printed menu cards at hotel reception',
           items: [
             { id: 'argana-larganier', name: "L'Arganier — Daily Breakfast & International Dinner Buffet", price: 0, portionNotes: 'Included for Half-Board / Full-Board guests; walk-in rates at reception', dietary: ['halal'] },
             { id: 'argana-lepacha', name: 'Le Pacha — Traditional Moroccan Tagines, Salads & Artisanal Breads', price: 0, isSignature: true, portionNotes: 'À la carte / garden dinner service at hotel', dietary: ['halal'] },
+            { id: 'argana-cafe-ofruits', name: 'Café Ô Fruits — Fresh Juices, Coffee & Light Café Fare', price: 0, portionNotes: 'On-site café pricing', dietary: ['vegetarian'] },
           ],
         },
       ],
@@ -2041,7 +2053,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'Stroll through the extensive manicured gardens for a relaxing afternoon.',
     vibeTags: ['Garden', 'Peaceful', 'Value', 'Central'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "City Centre / Agadir Bay",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.418648,-9.601664',
     address: 'Boulevard Mohamed V, Agadir 80000, Morocco',
@@ -2089,8 +2101,8 @@ export const agadirSleep: SleepListing[] = [
       nomad: 'Garden workspace.'
     },
     coordinates: {
-      lat: 30.599145,
-      lng: -9.497195
+      lat: 30.418648,
+      lng: -9.601664
     },
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
@@ -2142,7 +2154,7 @@ export const agadirSleep: SleepListing[] = [
 
     nearMedina: false,
     // sleep-location quiz question tag
-    locationFeel: "ville-nouvelle",
+    locationFeel: "countryside",
     nearMosque: false,
     safetyLevel: 5,
     groupTypes: ['solo', 'couple', 'family', 'friends', 'business-friendly', 'seniors'],
@@ -2150,10 +2162,10 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'Perfect for golf enthusiasts, with nearby access to premier courses.',
     vibeTags: ['Golf', 'Garden', 'Peaceful', 'Authentic'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "Bensergao / Inezgane Golf Area",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.35853,-9.56599',
-    address: 'Bensergao, BP 155, Agadir 80000, Morocco',
+    address: 'Avenue Moulay Ali Cherif, Bensergao, 80350 Inezgane Agadir, Morocco',
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
@@ -2199,8 +2211,8 @@ export const agadirSleep: SleepListing[] = [
       nomad: 'Nature-focused workspace.'
     },
     coordinates: {
-      lat: 30.420516,
-      lng: -9.583853
+      lat: 30.35853,
+      lng: -9.56599
     },
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
@@ -2252,7 +2264,7 @@ export const agadirSleep: SleepListing[] = [
 
     nearMedina: false,
     // sleep-location quiz question tag
-    locationFeel: "ville-nouvelle",
+    locationFeel: "countryside",
     nearMosque: false,
     safetyLevel: 5,
     groupTypes: ['solo', 'couple', 'friends', 'business-friendly'],
@@ -2260,7 +2272,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'Participate in the sunset yoga sessions facing the ocean for an unforgettable experience.',
     vibeTags: ['Surf', 'Yoga', 'Eco', 'Wellness', 'Beachfront', 'Private Beach', 'Kids Club'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "Imi Ouaddar (26 km North of Agadir)",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.5844651,-9.75736141',
     address: "Km 26 Route d'Essaouira, Imi Ouaddar, Agadir 80000, Morocco",
@@ -2362,7 +2374,7 @@ export const agadirSleep: SleepListing[] = [
 
     nearMedina: false,
     // sleep-location quiz question tag
-    locationFeel: "ville-nouvelle",
+    locationFeel: "countryside",
     nearMosque: false,
     safetyLevel: 4,
     groupTypes: ['solo', 'couple', 'friends', 'business-friendly'],
@@ -2370,7 +2382,7 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'The rooftop terrace is the perfect place to check the morning surf conditions.',
     vibeTags: ['Surf', 'Backpacker', 'Vibrant', 'Budget'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "Anza, North Agadir",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.447465,-9.659922',
     address: 'Project Social 9, Anza, Agadir 80000, Morocco',
@@ -2406,8 +2418,8 @@ export const agadirSleep: SleepListing[] = [
     ],
     cancellationPolicy: 'Free cancellation up to 24h before check-in',
     childPolicy: 'Not ideal for families',
-    officialWebsite: 'https://bluewavessurfhouse.com',
-    instagramHandle: '@bluewavessurfhouse',
+    officialWebsite: 'https://bluewavesurfhouse.com',
+    instagramHandle: '@bluewavesurfhouse',
     isWheelchairAccessible: false,
 
     reviewHighlights: {
@@ -2418,8 +2430,8 @@ export const agadirSleep: SleepListing[] = [
       nomad: 'Surf community.'
     },
     coordinates: {
-      lat: 30.546191,
-      lng: -9.708367
+      lat: 30.447465,
+      lng: -9.659922
     },
     tags: ["dorm"],
     // Multi-platform reviews holder (hidden on UI until populated)
@@ -2442,7 +2454,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Sprawling beachfront resort offering direct access to the promenade, lush palm gardens, and multiple dining options.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'tennis', 'private-beach', 'nightclub', 'all-inclusive'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'tennis', 'private-beach', 'nightclub', 'all-inclusive', 'gym'],
     googleRating: 4.0,
     googleReviewCount: 5200,
     tripadvisorRating: 3.7,
@@ -2460,7 +2472,7 @@ export const agadirSleep: SleepListing[] = [
     hasEnsuite: true,
     hasRestaurant: true,
     hasBar: true,
-    hasGym: false,
+    hasGym: true,
     hasElevator: true,
     hasLaundryService: true,
     hasRoomService: false,
@@ -2479,10 +2491,10 @@ export const agadirSleep: SleepListing[] = [
 
     tip: 'Great value for a true beachfront location in Agadir.',
     vibeTags: ['Beachfront', 'Resort', 'Value', 'Garden', 'Private Beach', 'Nightclub', 'All-Inclusive'],
-    locationSummary: "Sonaba & Tourist Zone",
+    locationSummary: "Secteur Balnéaire / Agadir Bay",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.410019,-9.601746',
-    address: 'Boulevard 20 Août, Secteur Touristique, Agadir 80000, Morocco',
+    address: 'Boulevard de Oued Souss, Rue Oued Sous BP 310, Secteur Balnéaire, Agadir 80000, Morocco',
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
@@ -2551,7 +2563,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Elegant and peaceful riad nestled among eucalyptus trees, offering a luxurious retreat near Agadir\'s main golf courses.',
     pricePerNight: 140,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant'],
+    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant', 'heated-pool'],
     googleRating: 4.8,
     googleReviewCount: 120,
     tripadvisorRating: 4.8,
@@ -2580,25 +2592,25 @@ export const agadirSleep: SleepListing[] = [
 
     nearMedina: false,
     // sleep-location quiz question tag
-    locationFeel: "ville-nouvelle",
+    locationFeel: "countryside",
     nearMosque: false,
     safetyLevel: 5,
     groupTypes: ['solo', 'couple', 'business-friendly', 'seniors'],
     // googlePlaceId: "PLACE_ID_HERE",
 
     tip: 'Enjoy a personalized cooking class offered by the riad\'s chef.',
-    vibeTags: ['Golf', 'Luxury', 'Peaceful', 'Garden'],
-    locationSummary: "Sonaba & Tourist Zone",
+    vibeTags: ['Golf', 'Luxury', 'Peaceful', 'Garden', 'Heated Pool'],
+    locationSummary: "Bensergao / Golf Area",
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/30.369605,-9.563207',
-    address: 'Bensergao, Chemin des Golfs, Agadir 80000, Morocco',
+    address: 'Chemin des Français, Aghroud Bensergao, Agadir 80000, Morocco',
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
     customStory: 'A luxury riad near the golf courses in a eucalyptus forest setting.',
     neighborhoodOverview: 'Eucalyptus forest setting near golf courses.',
     hiddenFeesNotice: 'None.',
-    pros: ['Luxurious and peaceful', 'Great golf proximity', 'Excellent service'],
+    pros: ['Luxurious and peaceful', 'Great golf proximity', 'Heated swimming pool & attentive service'],
     cons: ['Far from beach (5km)', 'Limited nightlife'],
 
     trustScores: {
@@ -2636,14 +2648,14 @@ export const agadirSleep: SleepListing[] = [
       nomad: 'Exclusive peaceful workspace.'
     },
     coordinates: {
-      lat: 30.407955,
-      lng: -9.600393
+      lat: 30.369605,
+      lng: -9.563207
     },
     tags: ["family-favorite"],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
     // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
-    hasHeatedPool: null,
+    hasHeatedPool: true,
     hasAirportTransfer: null,
     acceptsCmiCard: null,
     has24hReception: null,
@@ -2696,7 +2708,7 @@ export const agadirSleep: SleepListing[] = [
     vibeTags: ['Adults-Only', 'Central', 'Pool Bar', 'Lounge', '4-Star'],
     locationSummary: 'Boulevard du 20 Août, Agadir Bay',
     availabilityText: 'Available tonight',
-    googleMapsUrl: 'https://www.google.com/maps/place/30.4184,-9.5982/@30.4184,-9.5982,17z',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4122,-9.5975/@30.4122,-9.5975,17z',
     address: 'Boulevard du 20 Août, Agadir 80000, Morocco',
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
@@ -2744,8 +2756,8 @@ export const agadirSleep: SleepListing[] = [
       nomad: 'Reliable Wi-Fi and coffee bar for daytime work.'
     },
     coordinates: {
-      lat: 30.4184,
-      lng: -9.5982
+      lat: 30.4122,
+      lng: -9.5975
     },
     foodStyles: ['Moroccan', 'French & Italian', 'Lounge & Shisha Bar'],
     servesAlcohol: true,
@@ -2809,10 +2821,10 @@ export const agadirSleep: SleepListing[] = [
     type: 'hotel',
     neighborhood: 'Founty',
     city: 'agadir',
-    description: '5-star luxury palace hotel in Agadir\'s Founty district near the Royal Palace, featuring fine dining at La Table Du Monde, Café Dominium, Les Terrasses Du Palace, outdoor pools, and spa.',
+    description: '5-star luxury palace hotel in Agadir\'s Founty district near the Royal Palace, featuring 216 rooms and suites, fine dining at La Table Du Monde, Café Dominium, Les Terrasses Du Palace, and outdoor pools (spa listed as coming soon on official site).',
     pricePerNight: 145,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'parking', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'parking', 'room-service'],
     googleRating: 4.4,
     googleReviewCount: 720,
     bookingRating: 4.4,
@@ -2853,11 +2865,11 @@ export const agadirSleep: SleepListing[] = [
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
 
-    customStory: 'Flagship Agadir address of the Dominium Hotels group, uniting grand palace hospitality with multiple culinary spaces in the peaceful Founty quarter.',
+    customStory: 'Flagship 216-room Agadir address of the Dominium Hotels group, uniting grand palace hospitality with multiple culinary spaces in the peaceful Founty quarter.',
     neighborhoodOverview: 'Upscale Founty tourist sector roughly 1.3 km from Agadir Beach, close to the Royal Palace, Souk El Had, and Amazigh Culture Museum.',
     hiddenFeesNotice: 'City tax not included.',
     pros: ['Multiple signature dining & café venues', 'High staff & cleanliness scores (8.7+/10)', 'Spacious palace suites'],
-    cons: ['15-minute walk to the shoreline', 'Formal resort atmosphere'],
+    cons: ['15-minute walk to the shoreline', 'Dominium Spa & Hair Salon marked coming soon—verify availability before booking'],
 
     trustScores: {
       cleanliness: 8.9,
@@ -2869,14 +2881,14 @@ export const agadirSleep: SleepListing[] = [
     },
     logistics: {
       checkIn: '15:00 - 00:00',
-      checkOut: '11:00 - 12:00',
+      checkOut: 'Before 11:00',
       luggageStorage: 'Free',
       parking: 'Free on-site parking',
       contact: '+212528219621'
     },
     roomFeatures: ['ac', 'heating', 'balcony', 'safe', 'seating-area'],
     roomTypes: [
-      { name: 'Standard Luxury Room', view: 'Pool or garden view', price: 145, beds: '1 King or 2 Twin beds', size: '32 sqm', available: true },
+      { name: 'Standard Luxury Room', view: 'Pool or garden view', price: 145, beds: '1 King or 2 Twin beds', size: '28 sqm', available: true },
       { name: 'Deluxe Family Suite', view: 'Pool view', price: 210, beds: '1 King + Sofa bed', size: '55 sqm', available: true }
     ],
     neighborhoodDistances: [
@@ -2999,7 +3011,7 @@ export const agadirSleep: SleepListing[] = [
     vibeTags: ['Boutique', 'Spa', 'Beach Proximity', 'Lounge', 'Secteur Balnéaire'],
     locationSummary: 'Avenue des Dunes, Secteur Balnéaire',
     availabilityText: 'Available tonight',
-    googleMapsUrl: 'https://www.google.com/maps/place/30.417086,-9.603012/@30.417086,-9.603012,17z',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4061,-9.6004/@30.4061,-9.6004,17z',
     address: 'Avenue des Dunes, Secteur Balnéaire Touristique, Parcelle 30B, Agadir 80000, Morocco',
     paymentMethods: ['card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
@@ -3046,8 +3058,8 @@ export const agadirSleep: SleepListing[] = [
       business: 'Calm lounge atmosphere in the tourist district.'
     },
     coordinates: {
-      lat: 30.417086,
-      lng: -9.603012
+      lat: 30.4061,
+      lng: -9.6004
     },
     foodStyles: ['Moroccan', 'Mediterranean & International', 'Lounge & Snacks'],
     servesAlcohol: true,
@@ -3112,7 +3124,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Established 4-star hotel on Rue Hubert Giraud offering ~116 air-conditioned rooms with balconies, a swimming pool, spa, ocean-facing terrace, and Moroccan-international restaurant close to the beach and Agadir cable car.',
     pricePerNight: 55,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'balcony'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'balcony', 'gym'],
     googleRating: 4.0,
     googleReviewCount: 1750,
     bookingRating: 4.1,
@@ -3128,7 +3140,7 @@ export const agadirSleep: SleepListing[] = [
     hasEnsuite: true,
     hasRestaurant: true,
     hasBar: true,
-    hasGym: false,
+    hasGym: true,
     hasElevator: true,
     hasLaundryService: true,
     hasRoomService: true,
@@ -3157,7 +3169,7 @@ export const agadirSleep: SleepListing[] = [
     neighborhoodOverview: 'Central Ville Nouvelle location minutes from the beach, Valley of the Birds, Marina Agadir, and the Oufella cable car base.',
     hiddenFeesNotice: 'City tax payable on arrival.',
     pros: ['Strong value 4-star pricing (~$45–$60/night)', 'Helpful staff & welcoming pool terrace', 'Halal-certified Moroccan & international kitchen'],
-    cons: ['Classic decor rather than ultra-modern', 'Gentle uphill walk returning from the beach'],
+    cons: ['Classic decor rather than ultra-modern', 'Outdoor pool is unheated in winter', 'Gentle uphill walk returning from the beach'],
 
     trustScores: {
       cleanliness: 8.1,
@@ -3172,7 +3184,7 @@ export const agadirSleep: SleepListing[] = [
       checkOut: 'Before 12:00',
       luggageStorage: 'Free',
       parking: 'Free parking nearby',
-      contact: '+212528825998'
+      contact: '+212528820609'
     },
     roomFeatures: ['ac', 'balcony', 'minibar', 'walk-in-shower', 'tv'],
     roomTypes: [
@@ -3243,12 +3255,1912 @@ export const agadirSleep: SleepListing[] = [
     },
     reviewsData: { sources: [], reviews: [] },
     // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+
+  {
+    id: 'a-sleep-28',
+    name: 'Hotel Riu Tikida Dunas',
+    type: 'hotel',
+    neighborhood: 'Founty (Baie des Palmiers)',
+    city: 'agadir',
+    description: 'Expansive 4-star beachfront all-inclusive resort with 406 rooms across five 3-story buildings along Agadir Bay. Features three outdoor pools, a winter-heated indoor pool, children\'s pool, Spa & Wellness centre with hammam, private beach zone, sports courts, and four restaurants.',
+    pricePerNight: 165,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis'],
+    googleRating: 4.3,
+    googleReviewCount: 4290,
+    tripadvisorRating: 4.3,
+    tripadvisorReviewCount: 7367,
+    bookingRating: 3.9,
+    bookingReviewCount: 1796,
+    hotelguruRating: 4.2,
+    hotelguruReviewCount: 1796,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: false,
+    hasLaundryService: true,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['couple', 'family', 'friends', 'large-groups', 'seniors'],
+
+    tip: 'There are no elevators across the 3-story buildings, so request a ground-floor room if needed; in winter, head to the indoor pool since outdoor pools are unheated.',
+    vibeTags: ['4-Star', 'All-Inclusive', 'Beachfront', 'Family', 'Private Beach', 'Hammam Spa', 'Tennis'],
+    locationSummary: 'Founty (Baie des Palmiers) Beachfront',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.3984,-9.5977/@30.3984,-9.5977,17z',
+    address: 'Chemin des Dunes, B.P. 901, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English', 'German', 'Spanish'],
+
+    customStory: 'One of Tikida Group and RIU\'s flagship 4-star family resorts in Agadir, spanning 406 rooms across five 3-story buildings with RIU Land kids\' programming and themed Moroccan and Asian dining.',
+    neighborhoodOverview: 'Direct beachfront setting in Founty separated from the sand by the coastal promenade, ~1 km from the city centre and 5 km from La Médina d\'Agadir.',
+    hiddenFeesNotice: 'Local tourist tax payable at check-in; pets and assistance animals are not permitted.',
+    pros: ['Direct access to private sandy beach zone', 'Multiple pools including a warm indoor pool for winter stays', '4 restaurants, 4 bars, RIU Land kids\' club, tennis & sports'],
+    cons: ['No lifts/elevators in the 3-story accommodation buildings', 'Outdoor pools are not heated during winter months'],
+
+    trustScores: {
+      cleanliness: 8.2,
+      safety: 9.0,
+      staff: 8.6,
+      value: 7.5,
+      comfort: 8.3,
+      location: 8.9
+    },
+    logistics: {
+      checkIn: '15:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free private on-site accessible parking',
+      contact: '+212528849090'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'sea-view', 'garden-view', 'pool-view'],
+    roomTypes: [
+      { name: 'Double Standard Room', view: 'Garden or resort view', price: 165, beds: '1 Double or 2 Twin beds', size: '28 sqm', available: true },
+      { name: 'Double Sea View Room', view: 'Atlantic Ocean view', price: 185, beds: '1 Double or 2 Twin beds', size: '28 sqm', available: true },
+      { name: 'Junior Suite Sea View', view: 'Atlantic Ocean view', price: 255, beds: '1 King bed + sofa bed', size: '45 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: 'Direct', time: '1 min walk', icon: 'beach' },
+      { label: 'Agadir Birds Valley', distance: '2.3km', time: '6 min drive', icon: 'park' },
+      { label: 'Agadir Al-Massira Airport', distance: '25km', time: '30 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h–48h before check-in',
+    childPolicy: 'Family-friendly; RIU Land kids\' club, playground, and dedicated children\'s pool',
+    officialWebsite: 'https://www.riu.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Beachfront sunset walks and themed Moroccan & Asian dinners.',
+      families: 'Spacious grounds that rarely feel crowded, kids\' pool, and RIU Land activities.'
+    },
+    coordinates: {
+      lat: 30.3984,
+      lng: -9.5977
+    },
+    tags: ['family-favorite', 'beachfront', 'all-inclusive', 'private-beach'],
+    foodStyles: ['International Buffet (Tamaris)', 'Moroccan', 'Asian'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Traditional Moroccan Themed Dinner',
+      'Asian Specialty Restaurant',
+      'Daily Buffet Breakfast (07:30–10:30)',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-29',
+    name: 'Hotel Riu Tikida Beach',
+    type: 'hotel',
+    neighborhood: 'Founty (Baie des Palmiers)',
+    city: 'agadir',
+    description: 'Adults-Only (18+) 4-star beachfront all-inclusive resort with 251 remodeled rooms overlooking Agadir Bay. Offers a year-round outdoor pool, heated indoor pool, wellness spa, fitness centre, beauty salon, tennis courts, and beachfront dining.',
+    pricePerNight: 175,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'private-beach', 'tennis', 'nightclub', 'elevator'],
+    googleRating: 4.3,
+    googleReviewCount: 2600,
+    tripadvisorRating: 4.2,
+    tripadvisorReviewCount: 3642,
+    bookingRating: 4.0,
+    bookingReviewCount: 306,
+    hotelguruRating: 4.2,
+    hotelguruReviewCount: 2600,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['solo', 'couple', 'friends', 'seniors'],
+
+    tip: 'Strictly Adults-Only (18+) for a quieter poolside atmosphere—ask for a Lateral Sea View room if you want a balcony, as standard double rooms may not include one.',
+    vibeTags: ['Adults-Only', '4-Star', 'All-Inclusive', 'Beachfront', 'Spa', 'Couples', 'Tennis'],
+    locationSummary: 'Founty (Baie des Palmiers), near Papagayo',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4094,-9.5993/@30.4094,-9.5993,17z',
+    address: 'Chemin des Dunes, Route de l\'Oued Souss, BP 901, Founty, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English', 'German'],
+
+    customStory: 'Remodeled 251-room Adults-Only seaside sanctuary operated by Tikida Group and RIU Hotels & Resorts, earning Ecostars sustainability certification and high praise for courteous staff.',
+    neighborhoodOverview: 'Located in Founty roughly 700 m from Vacation Banque Populaire Center and adjacent to Papagayo nightclub and the beachfront promenade.',
+    hiddenFeesNotice: 'Local tourist tax payable on arrival; adults-only (18+) policy strictly enforced.',
+    pros: ['Peaceful Adults-Only (18+) resort atmosphere', 'Exceptional staff hospitality and well-kept beachfront gardens', 'Outdoor pool, heated indoor pool, gym, tennis & spa'],
+    cons: ['Entry-level rooms may lack a balcony', 'Nearby Papagayo nightclub area can be lively on weekends'],
+
+    trustScores: {
+      cleanliness: 8.4,
+      safety: 8.9,
+      staff: 8.8,
+      value: 7.9,
+      comfort: 8.5,
+      location: 8.8
+    },
+    logistics: {
+      checkIn: '15:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free private on-site parking',
+      contact: '+212528845400'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'sea-view', 'workspace'],
+    roomTypes: [
+      { name: 'Double Standard Room', view: 'Garden or resort view', price: 175, beds: '1 Double or 2 Twin beds', size: '24 sqm', available: true },
+      { name: 'Double Lateral Sea View Room', view: 'Partial Atlantic Ocean view with balcony', price: 205, beds: '1 Double or 2 Twin beds', size: '26 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: 'Direct', time: '2 min walk', icon: 'beach' },
+      { label: 'Souk El Had', distance: '2.3km', time: '7 min drive', icon: 'market' },
+      { label: 'Agadir Al-Massira Airport', distance: '20km', time: '25 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h–48h before check-in',
+    childPolicy: 'Adults-Only hotel (18+)',
+    officialWebsite: 'https://www.riu.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      solo: 'Safe, welcoming adults-only stay with attentive reception staff.',
+      couples: 'Beachfront walks, heated pool, and themed Moroccan dining.'
+    },
+    coordinates: {
+      lat: 30.4094,
+      lng: -9.5993
+    },
+    tags: ['adults-only', 'all-inclusive', 'beachfront', 'spa'],
+    foodStyles: ['International Buffet', 'Moroccan Themed Dining', 'Poolside & Lounge Bars'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Traditional Moroccan Themed Dinner',
+      'International Buffet Breakfast & Grill',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: true,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-30',
+    name: 'Amadil Ocean Club',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: '409-room 4-star beachfront resort on Chemin des Dunes featuring four swimming pools—including a 5-slide Aqua Club water park, kids\' water-games pool, and adults-only heated indoor spa pool—alongside a private beach area, Italian and Moroccan restaurants, and kids\' mini-club (ages 4–9).',
+    pricePerNight: 115,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'water-park', 'waterslides', 'kids-club', 'private-beach', 'nightclub', 'elevator', 'room-service'],
+    googleRating: 4.4,
+    googleReviewCount: 8800,
+    tripadvisorRating: 4.1,
+    tripadvisorReviewCount: 4579,
+    bookingRating: 4.5,
+    bookingReviewCount: 5281,
+    hotelguruRating: 4.3,
+    hotelguruReviewCount: 4579,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['couple', 'family', 'friends', 'large-groups'],
+
+    tip: 'Great family value right on the sand with 5 waterslides and a heated indoor adults-only spa pool (supplement applies); alcohol-free rooms are available on request.',
+    vibeTags: ['4-Star', 'Aqua Park', '5 Waterslides', 'Beachfront', 'Family', 'Private Beach', 'Burkini-Friendly'],
+    locationSummary: 'Secteur Balnéaire, Chemin des Dunes',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4038,-9.5998/@30.4038,-9.5998,17z',
+    address: 'Chemin des Dunes, Secteur Balnéaire, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Flagship beachfront family club operated by A Collection Hotels (Atlas Hospitality), pairing 409 balcony rooms with a 5-slide Aqua Park and direct access to Agadir\'s promenade.',
+    neighborhoodOverview: 'Prime Secteur Balnéaire beachfront location ~1 km from Agadir city centre, steps from Casino Atlantic Agadir and ~130–220 m from Corniche lounges.',
+    hiddenFeesNotice: 'City tax applies to guests aged 12+; indoor heated spa pool and business/laundry services carry a supplement. Burkini swimwear is permitted.',
+    pros: ['8.9/10 Booking.com score across 5,280+ reviews', '4 pools including a 5-slide Aqua Park and kids\' splash zone', 'Private beach access, Italian dining & warm staff hospitality'],
+    cons: ['Indoor heated pool is adults-only and requires a supplement', 'Busy resort atmosphere around the slides and main buffet'],
+
+    trustScores: {
+      cleanliness: 8.6,
+      safety: 8.9,
+      staff: 8.9,
+      value: 8.6,
+      comfort: 8.5,
+      location: 9.2
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free private on-site parking',
+      contact: '+212529080116'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'sea-view', 'pool-view'],
+    roomTypes: [
+      { name: 'Double / Twin Room', view: 'Garden, pool or partial sea view with balcony', price: 115, beds: '1 Double or 2 Twin beds', size: '24 sqm', available: true },
+      { name: 'Family / Sea View Room', view: 'Atlantic Ocean or pool view', price: 150, beds: '1 Double + Extra beds', size: '28 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: 'Direct', time: '1 min walk', icon: 'beach' },
+      { label: 'Agadir City Centre', distance: '1.0km', time: '12 min walk', icon: 'city' },
+      { label: 'Agadir Al-Massira Airport', distance: '24km', time: '28 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h before check-in',
+    childPolicy: 'Family-friendly; mini-club for ages 4–9, playground, waterslides, and babysitting',
+    officialWebsite: 'https://acollectionhotels.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Sea-view balconies, Italian restaurant, and adults-only indoor spa pool.',
+      families: '5-slide Aqua Park, friendly reception/animation team, and burkini-friendly pools.'
+    },
+    coordinates: {
+      lat: 30.4038,
+      lng: -9.5998
+    },
+    tags: ['family-favorite', 'water-park', 'beachfront', 'heated-pool'],
+    foodStyles: ['International & Moroccan Buffet', 'Italian Restaurant', 'Pool & Lounge Bar'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Italian À La Carte Dishes',
+      'Fresh Morning Breakfast Buffet',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-31',
+    name: "Dunes d'Or Ocean Club",
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: '406-room 4-star beachfront family resort in the Secteur Balnéaire just 500 m from Agadir\'s centre. Features a private beach with nautical club, Aqua Park water slides, two outdoor pools (heated option), kids\' and teen villages, four restaurants, spa, and fitness centre.',
+    pricePerNight: 110,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'water-park', 'waterslides', 'kids-club', 'private-beach', 'nightclub'],
+    googleRating: 4.4,
+    googleReviewCount: 7685,
+    tripadvisorRating: 4.1,
+    tripadvisorReviewCount: 4359,
+    bookingRating: 4.2,
+    bookingReviewCount: 4229,
+    hotelguruRating: 4.2,
+    hotelguruReviewCount: 4229,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['couple', 'family', 'friends', 'large-groups'],
+
+    tip: 'Ideal for families with both younger kids and teens (thanks to dedicated kids\' and teen clubs plus water slides), right across from the sand only 500 m from downtown.',
+    vibeTags: ['4-Star', 'Aqua Park', 'Beachfront', 'Private Beach', 'Nautical Club', 'Heated Pool', 'Family'],
+    locationSummary: 'Secteur Balnéaire, Chemin des Dunes',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4059,-9.5986/@30.4059,-9.5986,17z',
+    address: 'Chemin des Dunes, Secteur Balnéaire, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Managed by A Collection Hotels (formerly Labranda Les Dunes d\'Or), this 406-room resort pairs a beachfront private nautical club with a lively children\'s village and water slides.',
+    neighborhoodOverview: 'Central Secteur Balnéaire beachfront location 300 m from Casino Le Mirage and 500 m from Agadir\'s centre, with direct promenade access.',
+    hiddenFeesNotice: 'Local tourist tax payable at check-in; breakfast surcharge may apply on room-only rates.',
+    pros: ['8.4/10 Booking.com score across 4,229 reviews', 'Private beach + nautical base, Aqua Park slides, kids\' & teen clubs', 'Heated pool, spa centre & 406 air-conditioned balcony rooms'],
+    cons: ['Mixed feedback on buffet variety and occasional maintenance', 'Evening entertainment noise around central pool blocks'],
+
+    trustScores: {
+      cleanliness: 8.3,
+      safety: 8.8,
+      staff: 8.6,
+      value: 8.4,
+      comfort: 8.2,
+      location: 9.2
+    },
+    logistics: {
+      checkIn: '15:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free self-parking on site',
+      contact: '+212529080121'
+    },
+    roomFeatures: ['ac', 'heating', 'soundproof', 'balcony', 'sea-view', 'pool-view', 'garden-view'],
+    roomTypes: [
+      { name: 'Standard Room', view: 'Garden or pool view', price: 110, beds: '1 Double or 2 Twin beds', size: '24 sqm', available: true },
+      { name: 'Sea View / Family Room', view: 'Atlantic Ocean or pool view', price: 145, beds: '1 Double + Extra beds', size: '30 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: 'Direct', time: '1 min walk', icon: 'beach' },
+      { label: 'Casino Le Mirage', distance: '300m', time: '4 min walk', icon: 'entertainment' },
+      { label: 'Agadir City Centre', distance: '500m', time: '6 min walk', icon: 'city' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h–48h before check-in',
+    childPolicy: 'Family-friendly; dedicated children\'s village with kids\' club, teen club & water slides',
+    officialWebsite: 'https://acollectionhotels.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Private beach loungers, nautical sports, and spa relaxation.',
+      families: 'Aqua park water slides, teen & kids\' clubs, and spacious grounds.'
+    },
+    coordinates: {
+      lat: 30.4059,
+      lng: -9.5986
+    },
+    tags: ['family-favorite', 'water-park', 'beachfront', 'heated-pool'],
+    foodStyles: ['Moroccan Cuisine', 'International Buffet', 'Specialty Restaurants'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Traditional Moroccan Tagine & Couscous',
+      'Buffet Breakfast & Live Stations',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-32',
+    name: 'ROBINSON Agadir',
+    type: 'hotel',
+    neighborhood: 'Founty (Baie des Palmiers)',
+    city: 'agadir',
+    description: 'Sustainability-certified 4-star riad-inspired all-inclusive club resort next to the Royal Palace on Agadir\'s southern beachfront. Features a heated outdoor pool, WellFit Spa with indoor pool, hammam & sauna, 6 tennis courts, 2 padel courts, rooftop sundowner bar, live-cooking dining, and kids\' activities.',
+    pricePerNight: 245,
+    lifestyle: 'premium',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'rooftop', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis'],
+    googleRating: 4.5,
+    googleReviewCount: 2156,
+    tripadvisorRating: 4.4,
+    tripadvisorReviewCount: 1438,
+    bookingRating: 4.3,
+    bookingReviewCount: 595,
+    hotelguruRating: 4.4,
+    hotelguruReviewCount: 1438,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: true,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'nature-lover'],
+
+    tip: 'Arrive slightly before/after the 19:30 dinner rush to skip main buffet queues, head to the rooftop bar for sunset drinks, and note that fitness classes and entertainment run predominantly in German.',
+    vibeTags: ['4-Star', 'WellFit Spa', '6 Tennis & 2 Padel Courts', 'Heated Pool', 'Rooftop Bar', 'Private Beach'],
+    locationSummary: 'Founty (Baie des Palmiers), next to Royal Palace',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.3864,-9.5992/@30.3864,-9.5992,17z',
+    address: 'Chemin des Dunes, Founty 2, P.O. Box 31312, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English', 'German'],
+
+    customStory: 'TUI\'s flagship Moroccan club resort built in whitewashed riad-inspired architecture next to the Royal Palace, offering WellFit wellness, Atlas Mountain views, and high-level sports.',
+    neighborhoodOverview: 'Quiet southern Founty beachfront next to the Royal Palace (~18 min walk to Vacation Banque Populaire Center and ~3.8 km from La Grande Roue d\'Agadir).',
+    hiddenFeesNotice: 'WellFit spa massages, sauna, and wellness treatments carry extra charges; local tourist tax payable on arrival.',
+    pros: ['Heated main outdoor pool plus indoor WellFit spa pool & hammam', 'Top-tier sports: 6 tennis courts, 2 padel courts, Pilates & gym', '3 restaurants with standout live-cooking buffets & Café Maure'],
+    cons: ['Entertainment and group fitness activities are German-focused', 'Large resort grounds require walking; 19:30 dinner opening gets crowded'],
+
+    trustScores: {
+      cleanliness: 9.0,
+      safety: 9.3,
+      staff: 9.4,
+      value: 8.2,
+      comfort: 9.0,
+      location: 8.9
+    },
+    logistics: {
+      checkIn: '15:00 - 23:59',
+      checkOut: 'Before 11:00',
+      luggageStorage: 'Free',
+      parking: 'Free parking on site',
+      contact: '+212528219494'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'garden-view', 'sea-view', 'pool-view', 'workspace'],
+    roomTypes: [
+      { name: 'Double Room', view: 'Garden or courtyard view', price: 245, beds: '1 Double or 2 Twin beds', size: '30 sqm', available: true },
+      { name: 'Double Sea View Room', view: 'Atlantic Ocean view', price: 295, beds: '1 Double or 2 Twin beds', size: '32 sqm', available: true },
+      { name: 'Standard Suite', view: 'Atlantic Ocean view', price: 420, beds: '2 Single beds + 1 Sofa bed', size: '105 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: 'Direct', time: '1 min walk', icon: 'beach' },
+      { label: 'La Grande Roue d\'Agadir', distance: '3.8km', time: '9 min drive', icon: 'landmark' },
+      { label: 'Agadir Al-Massira Airport', distance: '25km', time: '32 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 48h before check-in',
+    childPolicy: 'Family-friendly; children\'s club, teen activities, and outdoor pools',
+    officialWebsite: 'https://www.robinson.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Rooftop sundowners, Moroccan Café Maure, and quiet beach walks by the Royal Palace.',
+      families: 'Spacious 105 sqm suites, multiple pools, and active sports clubs.'
+    },
+    coordinates: {
+      lat: 30.3864,
+      lng: -9.5992
+    },
+    tags: ['eco-certified', 'beachfront', 'heated-pool', 'sports', 'spa'],
+    foodStyles: ['International Live-Cooking Buffet', 'Moroccan Restaurant & Café Maure', 'Beach Bar'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Live-Cooking Station Grills & Moroccan Tagines',
+      'Continental & Healthy Breakfast Spread',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: true,
+    dietaryOptions: ['halal', 'vegetarian', 'vegan'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-33',
+    name: 'Allegro Agadir',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: 'Green Key-certified 321-room 4-star Barceló Hotel Group resort along Boulevard du 20 Août, a 5-to-8-minute walk across the street from Agadir Beach. Features a warm/heated outdoor pool, kids\' pool, Mini Club (ages 4–12), tennis, beach volleyball, 2 restaurants, 3 bars, and standout 9.6/10 guest Wi-Fi.',
+    pricePerNight: 105,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'tennis', 'nightclub', 'elevator', 'room-service'],
+    googleRating: 4.5,
+    googleReviewCount: 6100,
+    tripadvisorRating: 4.1,
+    tripadvisorReviewCount: 5772,
+    bookingRating: 3.9,
+    bookingReviewCount: 276,
+    hotelguruRating: 4.1,
+    hotelguruReviewCount: 5772,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: false,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['solo', 'couple', 'family', 'friends', 'business-friendly'],
+
+    tip: 'Praised for its warm pool, 9.6/10 Wi-Fi, and central walk-everywhere location; note ongoing water-park construction near some outer pool blocks and ask for a recently refreshed garden room.',
+    vibeTags: ['4-Star', 'Barceló Group', 'Green Key Certified', 'Warm Pool', 'Central', '9.6 Wi-Fi'],
+    locationSummary: 'Secteur Balnéaire, Boulevard du 20 Août',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4131,-9.6005/@30.4131,-9.6005,17z',
+    address: 'Boulevard du 20 Août, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
+
+    customStory: 'Operated by Spain\'s Barceló Hotel Group with Green Key sustainability certification, offering 321 balcony rooms, a 200-person theatre/event hall, and central access to Agadir\'s Corniche.',
+    neighborhoodOverview: 'Central Secteur Balnéaire address minutes from Agadir Open Air Theatre, Museum of Amazigh Culture, Royal Tennis Club, and a 5-minute walk across the avenue to Agadir Beach.',
+    hiddenFeesNotice: 'Local tourist tax payable on arrival; some specialty drinks and restaurants may incur surcharges.',
+    pros: ['9.6/10 Booking.com Wi-Fi score and warm/heated swimming pool', 'Warm, attentive Barceló staff and varied daily dinner buffet menus', '5-minute walk to Agadir Beach & boardwalk (30–40 min walk to Marina)'],
+    cons: ['Some older ground-level rooms show damp/aging prior to full refurbishment', 'Not directly on the sand (public beach is just across Boulevard du 20 Août)'],
+
+    trustScores: {
+      cleanliness: 8.0,
+      safety: 8.8,
+      staff: 8.6,
+      value: 8.4,
+      comfort: 8.1,
+      location: 9.0
+    },
+    logistics: {
+      checkIn: '15:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free self-parking on site',
+      contact: '+212528840233'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'pool-view', 'garden-view'],
+    roomTypes: [
+      { name: 'Superior Double / Twin Room', view: 'Garden or pool view with balcony', price: 105, beds: '1 Queen or 2 Twin beds', size: '24 sqm', available: true },
+      { name: 'Deluxe Room', view: 'Pool view with terrace', price: 145, beds: '1 King or 2 Twin beds', size: '30 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '500m', time: '5 min walk', icon: 'beach' },
+      { label: 'Amazigh Heritage Museum', distance: '700m', time: '9 min walk', icon: 'museum' },
+      { label: 'Agadir Al-Massira Airport', distance: '20.5km', time: '25 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available depending on selected Barceló rate plan',
+    childPolicy: 'Family-friendly; free Mini Club (ages 4–12) and dedicated children\'s pool',
+    officialWebsite: 'https://www.barcelo.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Central boardwalk walks and lively evening theatre shows.',
+      families: 'Mini Club (4–12), kids\' pool, and generous garden lawns.',
+      nomad: 'Outstanding 9.6/10 Wi-Fi across the property.'
+    },
+    coordinates: {
+      lat: 30.4131,
+      lng: -9.6005
+    },
+    tags: ['family-favorite', 'heated-pool', 'all-inclusive', 'central'],
+    foodStyles: ['International & Moroccan Buffet', 'Poolside Bar', '3 Bars/Lounges'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Rotating Daily Dinner Buffets',
+      'Fresh Breakfast Buffet',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: true,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-34',
+    name: 'Caribbean Village Agador',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: 'Budget-oriented 3-star village-style all-inclusive resort on Boulevard du 20 Août, roughly 300–600 m from Agadir Beach and its private beach section. Offers four outdoor pools, four tennis courts, gym, steam room/spa, daily animation, and kids\' club.',
+    pricePerNight: 70,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis'],
+    googleRating: 3.4,
+    googleReviewCount: 2131,
+    tripadvisorRating: 3.1,
+    tripadvisorReviewCount: 3265,
+    bookingRating: 3.0,
+    bookingReviewCount: 1629,
+    hotelguruRating: 3.1,
+    hotelguruReviewCount: 2131,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: false,
+    hasLaundryService: true,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 4,
+    groupTypes: ['solo', 'couple', 'family', 'friends', 'large-groups'],
+
+    tip: 'Bring Moroccan Dirhams in cash—the hotel enforces a cash-only policy on site for tourist taxes and incidentals, and guest rooms lack in-room Wi-Fi, kettles, and fridges unless rented.',
+    vibeTags: ['3-Star', 'Budget All-Inclusive', 'Village Style', '4 Pools & 4 Tennis Courts', 'Cash-Only On-Site'],
+    locationSummary: 'Secteur Balnéaire, Boulevard du 20 Août',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4113,-9.5972/@30.4113,-9.5972,17z',
+    address: 'Boulevard du 20 Août, Agadir 80000, Morocco',
+    paymentMethods: ['cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Traditional Moroccan-village-style 3-star club sharing extensive 11-hectare gardens, four pools, and four tennis courts with sister property El Pueblo Tamlelt—even featuring resident camel "Cappuccino" on the grounds.',
+    neighborhoodOverview: 'Central Boulevard du 20 Août location ~450 m from Casino Le Mirage, 550 m from Musée du Patrimoine Amazigh, and a 3–6 minute walk to the private beach area.',
+    hiddenFeesNotice: 'On-site payments (tourist tax and incidentals) are strictly cash-only; in-room Wi-Fi, kettles, and fridges are absent or incur rental fees.',
+    pros: ['Low budget all-inclusive pricing close to private beach loungers', '4 swimming pools, 4 tennis courts, gym & energetic animation team', 'Family rooms and kids\' club on expansive garden grounds'],
+    cons: ['Dated rooms and recurring maintenance/hot-water/cleanliness complaints', 'Cash-only on-site policy and Wi-Fi mostly limited to communal areas'],
+
+    trustScores: {
+      cleanliness: 6.1,
+      safety: 7.7,
+      staff: 7.2,
+      value: 7.5,
+      comfort: 6.2,
+      location: 8.6
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: '11:00 - 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free parking nearby / on site',
+      contact: '+212528841618'
+    },
+    roomFeatures: ['ac', 'heating', 'soundproof', 'balcony', 'garden-view', 'pool-view', 'sea-view'],
+    roomTypes: [
+      { name: 'Single / Double Standard Room', view: 'Garden or pool view', price: 70, beds: '1 Double or 2 Single beds', size: '18 sqm', available: true },
+      { name: 'Triple / Family Room', view: 'Garden or pool view', price: 100, beds: '1 Single + 1 Bunk bed', size: '20–30 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '590m', time: '6 min walk', icon: 'beach' },
+      { label: 'Casino Le Mirage', distance: '450m', time: '5 min walk', icon: 'entertainment' },
+      { label: 'Agadir Al-Massira Airport', distance: '20km', time: '25 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h–48h before check-in',
+    childPolicy: 'Family-friendly; kids\' club, bunk-bed rooms, and pool table; balconies/terraces may require supervision for young children',
+    isWheelchairAccessible: false,
+
+    reviewHighlights: {
+      couples: 'Budget sun-and-pool base steps from Boulevard du 20 Août.',
+      families: 'Multiple pools, daily animation, and kids\' club.'
+    },
+    coordinates: {
+      lat: 30.4113,
+      lng: -9.5972
+    },
+    tags: ['budget', 'all-inclusive', 'sports'],
+    foodStyles: ['International Buffet', 'Snack Bar & Deli'],
+    servesAlcohol: true,
+    bestDishes: [
+      'All-Inclusive Daily Buffets',
+      'Poolside Snack Bar Bites',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: false,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-35',
+    name: 'Hôtel Club Al Moggar Garden Beach',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: '404-room beachfront garden resort spanning 5 hectares on Boulevard Mohammed V near Agadir Marina. Historically offered private beach access, two outdoor pools, a 3-room hammam spa, fitness centre, and buffet dining—currently reported closed for extensive renovations through August 2027.',
+    pricePerNight: 75,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'private-beach', 'kids-club', 'tennis', 'room-service'],
+    googleRating: 3.7,
+    googleReviewCount: 3519,
+    tripadvisorRating: 3.1,
+    tripadvisorReviewCount: 1771,
+    bookingRating: 3.5,
+    bookingReviewCount: 1112,
+    hotelguruRating: 3.5,
+    hotelguruReviewCount: 1771,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: false,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 4,
+    groupTypes: ['solo', 'couple', 'family', 'friends', 'large-groups'],
+
+    tip: 'IMPORTANT: Major booking platforms list this property as closed for renovations from December 1, 2025 to August 28, 2027 (dates subject to change)—verify reopening status directly before planning a stay.',
+    vibeTags: ['Temporarily Closed (Renovating)', 'Beachfront', '5-Hectare Gardens', 'Marina Proximity', 'Hammam Spa'],
+    locationSummary: 'Secteur Balnéaire, Boulevard Mohammed V near Marina',
+    availabilityText: 'Temporarily closed for renovations (Dec 1, 2025 – Aug 28, 2027)',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4224,-9.6117/@30.4224,-9.6117,17z',
+    address: 'Boulevard Mohammed V, Secteur Balnéaire, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Long-standing 404-room northern beachfront resort set in 5 hectares of gardens between Boulevard Mohammed V and the Corniche, currently undergoing a multi-year closure/renovation cycle (Dec 2025 – Aug 2027).',
+    neighborhoodOverview: 'Northern Secteur Balnéaire location ~5 minutes on foot from Agadir Beach, 600 m from Shems Casino, and ~12 minutes\' walk from Agadir Marina.',
+    hiddenFeesNotice: 'Property listed as closed Dec 1, 2025 – Aug 28, 2027. Standard mandatory local fees: €1.22 city tax/night (under 12 exempt); Dec 31 gala dinner €53.87/adult. Pets not allowed.',
+    pros: ['Direct rear access to Agadir Beach & private sun-lounger section', 'Walking distance to Agadir Marina (12 min) and Shems Casino (600 m)', '5 hectares of gardens with 2 outdoor pools and hammam spa'],
+    cons: ['Currently closed for renovations through August 2027 (verify before booking)', 'Historical reviews cite many stairs across sloped grounds and aging rooms prior to closure'],
+
+    trustScores: {
+      cleanliness: 6.8,
+      safety: 8.2,
+      staff: 7.4,
+      value: 7.5,
+      comfort: 6.9,
+      location: 8.9
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free parking on site',
+      contact: '+212528840119'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'sea-view', 'garden-view'],
+    roomTypes: [
+      { name: 'Double Garden View Room', view: 'Garden view with balcony', price: 75, beds: '1 Double or 2 Twin beds', size: '18 sqm', available: false },
+      { name: 'Double Sea View Room', view: 'Atlantic Ocean view', price: 95, beds: '1 Double or 2 Twin beds', size: '20 sqm', available: false }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: 'Direct', time: '5 min walk', icon: 'beach' },
+      { label: 'Shems Casino', distance: '600m', time: '7 min walk', icon: 'entertainment' },
+      { label: 'Agadir Marina', distance: '950m', time: '12 min walk', icon: 'marina' }
+    ],
+    cancellationPolicy: 'Closed for renovations Dec 1, 2025 – Aug 28, 2027 (dates subject to change)',
+    childPolicy: 'Family-friendly with free cribs, kids\' pool, and children\'s club when open',
+    isWheelchairAccessible: false,
+
+    reviewHighlights: {
+      couples: 'Historically valued for quick beach and Marina access (currently renovating through 2027).',
+      families: 'Spacious 5-hectare gardens and two pool zones prior to its 2025–2027 renovation closure.'
+    },
+    coordinates: {
+      lat: 30.4224,
+      lng: -9.6117
+    },
+    tags: ['beachfront', 'renovating', 'marina-access'],
+    foodStyles: ['International Buffet (Ocean & Garden View)', 'Poolside Snack Bar'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Buffet Breakfast, Lunch & Dinner',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-36',
+    name: 'El Pueblo Tamlelt',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: 'Entry-level 3-star Moroccan-village resort on Boulevard du 20 Août, a 5-minute walk from Agadir Beach. Features four outdoor pools, tropical gardens, tennis, daily animation, and shared all-inclusive dining and leisure facilities with sister hotel Caribbean Village Agador.',
+    pricePerNight: 60,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'tennis', 'room-service'],
+    googleRating: 2.7,
+    googleReviewCount: 286,
+    tripadvisorRating: 2.9,
+    tripadvisorReviewCount: 1085,
+    bookingRating: 3.0,
+    bookingReviewCount: 1381,
+    hotelguruRating: 2.9,
+    hotelguruReviewCount: 1085,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: false,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 4,
+    groupTypes: ['solo', 'couple', 'family', 'friends'],
+
+    tip: 'Booked mainly for rock-bottom all-inclusive pricing under 5 minutes from the beach; inspect your room on arrival and ask the accommodating front desk to switch rooms if hot water or fixtures need attention.',
+    vibeTags: ['3-Star', 'Budget All-Inclusive', 'Village Style', '4 Pools', 'Animation Team', 'Near Beach'],
+    locationSummary: 'Secteur Balnéaire, Boulevard du 20 Août',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4126,-9.5965/@30.4126,-9.5965,17z',
+    address: 'Boulevard du 20 Août, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Adjacent sister property to Caribbean Village Agador (license 80000HC0302) nestled in tropical Moroccan gardens 200–300 m from the beach and 500 m from central Agadir.',
+    neighborhoodOverview: 'Central Boulevard du 20 Août setting less than 5 minutes on foot from Agadir Beach, surrounded by tourist shops, restaurants, and bars.',
+    hiddenFeesNotice: 'In-room safes incur a rental fee; local tourist tax payable on arrival.',
+    pros: ['Very low all-inclusive price point under 5 minutes from Agadir Beach', '4 outdoor pools, tennis, and upbeat animation team', 'Staff generally willing to switch rooms on request'],
+    cons: ['5.9/10 Booking.com rating citing dated rooms, plumbing/hot-water issues, and inconsistent housekeeping', 'Mixed food quality and basic buffet variety'],
+
+    trustScores: {
+      cleanliness: 6.6,
+      safety: 7.7,
+      staff: 7.4,
+      value: 7.6,
+      comfort: 6.4,
+      location: 8.6
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free parking on site',
+      contact: '+212528841618'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'garden-view', 'pool-view'],
+    roomTypes: [
+      { name: 'Standard Double / Twin Room', view: 'Garden view with balcony/terrace', price: 60, beds: '2 Single beds', size: '18–23 sqm', available: true },
+      { name: 'Family Room', view: 'Garden or pool view', price: 85, beds: '3 Single beds or Bunk bed', size: '25–32 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '250m', time: '4 min walk', icon: 'beach' },
+      { label: 'Agadir City Centre', distance: '500m', time: '7 min walk', icon: 'city' },
+      { label: 'Agadir Al-Massira Airport', distance: '24km', time: '28 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available depending on selected rate',
+    childPolicy: 'Family-friendly entertainment and multi-bed rooms available',
+    officialWebsite: 'https://www.elpueblotamlelt.com',
+    isWheelchairAccessible: false,
+
+    reviewHighlights: {
+      solo: 'Budget-friendly base close to the beach with friendly entertainers.',
+      families: 'Four outdoor pools and energetic daytime/evening animation.'
+    },
+    coordinates: {
+      lat: 30.4126,
+      lng: -9.5965
+    },
+    tags: ['budget', 'all-inclusive', 'heated-pool'],
+    foodStyles: ['International Buffet', 'Snack Kitchen & Bar'],
+    servesAlcohol: true,
+    bestDishes: [
+      'All-Inclusive Buffet Meals',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-37',
+    name: 'Bianca Beach Family & Resort',
+    type: 'hotel',
+    neighborhood: 'Marina Agadir',
+    city: 'agadir',
+    description: '4-star waterfront apart-resort directly on the quay of Agadir Marina with a private beach 150 m away. Features spacious two-bathroom apartments with balconies, microwaves, dishwashers, and kitchenettes across 3-to-4-story blocks, plus an indoor pool, gym, sauna, beach bar, poolside bar, and two restaurants.',
+    pricePerNight: 115,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'kitchenette', 'private-beach'],
+    googleRating: 4.2,
+    googleReviewCount: 177,
+    tripadvisorRating: 3.7,
+    tripadvisorReviewCount: 90,
+    bookingRating: 3.7,
+    bookingReviewCount: 86,
+    hotelguruRating: 3.7,
+    hotelguruReviewCount: 90,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: false,
+    hasLaundryService: false,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['couple', 'family', 'friends', 'large-groups'],
+
+    tip: 'Apartments sit in separate 3-to-4-story marina blocks with NO lifts/elevators and no kettles/irons in units (kitchenettes do have microwaves and dishwashers)—request a ground-floor unit if mobility or strollers matter.',
+    vibeTags: ['4-Star', 'Marina Quay', 'Family Apartments', 'Kitchenette', 'Indoor Pool', 'Private Beach'],
+    locationSummary: 'Marina Agadir, Quai Est waterfront',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.4240,-9.6183/@30.4240,-9.6183,17z',
+    address: 'La Marina d\'Agadir, Quai Est, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Apartment-resort built right along the Agadir Marina promenade, offering dual-balcony suites looking out over both the yacht harbor and the Atlantic beach with a mini-supermarket just around the corner.',
+    neighborhoodOverview: 'On the tranquil Marina Agadir quay, 150 m from the sandy beach, 3 km from Museum of Amazigh Culture, and surrounded by waterfront cafés and boutiques.',
+    hiddenFeesNotice: 'Local tourist tax payable at check-in; parking availability at the Marina is limited.',
+    pros: ['Unbeatable Marina Agadir & beachside promenade location (150 m to sand)', 'Two bathrooms per apartment (1 bath, 1 shower) plus kitchenette & dishwasher', 'Indoor swimming pool, sauna, gym, beach bar & 24h reception'],
+    cons: ['No elevators in the 3–4 story marina blocks', 'Patchy Wi-Fi in distant apartments and missing small items like kettles/irons'],
+
+    trustScores: {
+      cleanliness: 7.4,
+      safety: 8.6,
+      staff: 7.5,
+      value: 7.6,
+      comfort: 7.8,
+      location: 9.0
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Public / Marina parking nearby (fees may apply)',
+      contact: '+212529900900'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'sea-view', 'kitchenette'],
+    roomTypes: [
+      { name: 'Standard Double Suite', view: 'Marina or promenade view', price: 115, beds: '1 Queen bed + dining area', size: '55 sqm', available: true },
+      { name: 'Family Junior Suite', view: 'Ocean and Marina view', price: 165, beds: '1 Queen + 2 Twin beds (2 bathrooms)', size: '75 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Marina', distance: 'Direct', time: '1 min walk', icon: 'marina' },
+      { label: 'Agadir Beach', distance: '150m', time: '2 min walk', icon: 'beach' },
+      { label: 'Agadir Al-Massira Airport', distance: '28km', time: '30 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h–48h before check-in',
+    childPolicy: 'Family-friendly multi-room apartments',
+    isWheelchairAccessible: false,
+
+    reviewHighlights: {
+      couples: 'Dual balconies overlooking the yacht marina on one side and Agadir Beach on the other.',
+      families: 'Two bathrooms, full kitchenettes, and a mini-supermarket steps away.'
+    },
+    coordinates: {
+      lat: 30.4240,
+      lng: -9.6183
+    },
+    tags: ['marina', 'family-favorite', 'beachfront', 'apartments'],
+    foodStyles: ['International (2 On-Site Restaurants)', 'Beach & Poolside Bars'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Beachfront Brunch & Lunch',
+      'International Dinner Selection',
+    ],
+    reviewsData: { sources: [], reviews: [] },
     hasHeatedPool: null,
     hasAirportTransfer: null,
     acceptsCmiCard: null,
     has24hReception: true,
     hasWorkspace: null,
     dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-38',
+    name: 'Royal Mirage Agadir',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: '4-star contemporary complex across the street from Agadir Beach (280 m) and 1 minute from Shems Casino on Boulevard Mohammed V. Features an all-year outdoor pool, children\'s pool, memory-foam beds with private balconies, spa with sauna & steam room, Beldi Fusion Kitchen & buffet dining, and free parking.',
+    pricePerNight: 75,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'elevator', 'room-service', 'parking'],
+    googleRating: 3.6,
+    googleReviewCount: 1600,
+    tripadvisorRating: 4.0,
+    tripadvisorReviewCount: 2482,
+    bookingRating: 3.7,
+    bookingReviewCount: 638,
+    hotelguruRating: 3.7,
+    hotelguruReviewCount: 1600,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 4,
+    groupTypes: ['couple', 'family', 'friends', 'business-friendly'],
+
+    tip: 'Ask for an upper-floor Executive Sea View room facing away from Boulevard Mohammed V to minimize weekend road/club noise, and drop by Beldi Fusion Kitchen on site (open 07:00–01:00).',
+    vibeTags: ['4-Star', 'Central Seafront', 'All-Inclusive Option', 'Free Parking', 'Near Shems Casino'],
+    locationSummary: 'Secteur Balnéaire, Boulevard Mohammed V',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.41935,-9.60394/@30.41935,-9.60394,17z',
+    address: 'Boulevard Mohammed V, BP 339, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Long-standing seafront complex under Royal Mirage International overlooking Agadir Bay and the Kasbah hillside, pairing value all-inclusive stays with easy walking access to the beach and Corniche.',
+    neighborhoodOverview: 'Central Secteur Balnéaire right across from the beach promenade, 1 minute from Shems Casino, 2.2 km from Agadir Oufella Kasbah, and 2.4 km from Souk El Had.',
+    hiddenFeesNotice: 'Local tourist tax payable on arrival; Moroccan couples must present a marriage certificate at check-in. Check before booking if occasional renovation work is underway.',
+    pros: ['Great central location (8.3/10) across from Agadir Beach & Shems Casino', 'Free breakfast, free parking, and all-year outdoor pool', 'Memory-foam beds, private balconies & Beldi Fusion Kitchen on site'],
+    cons: ['Single-glazed windows let in weekend road & club noise on street-facing rooms', 'Cleanliness (6.6/10 on Expedia) and reception consistency draw mixed reviews'],
+
+    trustScores: {
+      cleanliness: 6.6,
+      safety: 8.1,
+      staff: 7.4,
+      value: 7.4,
+      comfort: 7.1,
+      location: 8.5
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free on-site garage & parking',
+      contact: '+212528843232'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'sea-view', 'pool-view', 'workspace'],
+    roomTypes: [
+      { name: 'Double / Twin Deluxe Room', view: 'Garden or city view with balcony', price: 75, beds: '1 Double or 2 Twin beds', size: '24 sqm', available: true },
+      { name: 'Executive Pool View Room', view: 'Pool & city view', price: 90, beds: '2 Twin beds', size: '31 sqm', available: true },
+      { name: 'Executive Sea View Room', view: 'Atlantic Ocean & Kasbah view', price: 105, beds: '1 Double bed', size: '31 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '280m', time: '4 min walk', icon: 'beach' },
+      { label: 'Shems Casino', distance: '100m', time: '1 min walk', icon: 'entertainment' },
+      { label: 'Souk El Had', distance: '2.4km', time: '7 min drive', icon: 'market' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h before check-in',
+    childPolicy: 'Children welcome; dedicated children\'s pool and babysitting services',
+    officialWebsite: 'https://www.royalmirageinternational.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Nightlife proximity and bay views from executive sea-view balconies.',
+      families: 'All-year outdoor pool, children\'s pool, and quick stroll to the sand.'
+    },
+    coordinates: {
+      lat: 30.41935,
+      lng: -9.60394
+    },
+    tags: ['central', 'sea-view', 'all-inclusive'],
+    foodStyles: ['Moroccan (Beldi Fusion Kitchen)', 'International Buffet', 'Pool & Lounge Bars'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Moroccan Classics at Beldi Fusion Kitchen (07:00–01:00)',
+      'Complimentary Buffet Breakfast',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: true,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'marriage-cert-for-moroccans',
+  },
+  {
+    id: 'a-sleep-39',
+    name: 'Ocean Atlantic View',
+    type: 'apartment',
+    neighborhood: 'Founty (Baie des Palmiers)',
+    city: 'agadir',
+    description: 'Top-rated 43-apartment boutique aparthotel (formerly Bo Hotel) in Sonaba/Founty, a 5-to-8-minute walk from Agadir Beach. Offers expansive 55–75 sqm studios and two-bedroom suites with Egyptian cotton sheets, full kitchens, outdoor & indoor plunge pools, Turkish hammam, sauna, gym, and OH MY BUN terrace dining.',
+    pricePerNight: 105,
+    lifestyle: 'balanced',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'gym', 'breakfast', 'kitchenette', 'parking', 'room-service'],
+    googleRating: 4.4,
+    googleReviewCount: 387,
+    tripadvisorRating: 3.7,
+    tripadvisorReviewCount: 141,
+    bookingRating: 4.5,
+    bookingReviewCount: 1867,
+    hotelguruRating: 4.3,
+    hotelguruReviewCount: 387,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: false,
+    hasGym: true,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['solo', 'couple', 'family', 'friends', 'business-friendly'],
+
+    tip: 'Earns 9.0/10 across 1,867 Booking.com reviews—avoid basement (-1) units by requesting a renovated upper-floor studio or suite with a large terrace, and note no alcohol is served on site.',
+    vibeTags: ['Boutique Aparthotel', '9.0/10 Booking Score', '55–75 sqm Suites', 'Alcohol-Free', 'Hammam & Sauna'],
+    locationSummary: 'Founty (Baie des Palmiers), Sonaba',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.39689,-9.59383/@30.39689,-9.59383,17z',
+    address: 'Secteur F, Sonaba, Founty, Agadir 80010, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Rebranded from Bo Hotel into Ocean Atlantic View, this 5-floor, 43-apartment residence pairs Egyptian cotton bedding, full gas/microwave kitchens, and standout reception hospitality with wellness hammam and spa treatments.',
+    neighborhoodOverview: 'Quiet Sonaba pocket of Founty roughly 500–600 m (5–8 min walk) from Agadir Beach, 1.1 km from Casino Le Mirage, and 2.3–3 km from Souk El Had.',
+    hiddenFeesNotice: 'No alcohol served on site; credit card or cash incidental deposit required at check-in (min age 18). Pets not allowed.',
+    pros: ['9.0/10 Wonderful rating across 1,867 Booking.com reviews', 'Huge 55–75 sqm studios & apartments with full kitchens (fridge, microwave, cooker)', 'Turkish hammam, Jacuzzi, sauna, fitness centre & OH MY BUN terrace dining'],
+    cons: ['Some lower-level (-1) rooms remain less renovated than upper floors', 'Alcohol-free property with a compact pool area'],
+
+    trustScores: {
+      cleanliness: 8.6,
+      safety: 9.0,
+      staff: 9.2,
+      value: 8.6,
+      comfort: 8.8,
+      location: 8.5
+    },
+    logistics: {
+      checkIn: '14:00 - 03:00',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free on-site self-parking',
+      contact: '+212528292401'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'sea-view', 'pool-view', 'kitchenette', 'workspace'],
+    roomTypes: [
+      { name: 'Deluxe Studio', view: 'City, pool or sea view with balcony', price: 97, beds: '1 King bed', size: '55 sqm', available: true },
+      { name: 'Pool View / Deluxe Apartment', view: 'Pool, sea or city view with terrace', price: 135, beds: '1 King or 2 Single beds + Living room', size: '75 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '550m', time: '7 min walk', icon: 'beach' },
+      { label: 'Souk El Had', distance: '2.5km', time: '7 min drive', icon: 'market' },
+      { label: 'Agadir Al-Massira Airport', distance: '19km', time: '25 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h–48h before check-in',
+    childPolicy: 'Family-friendly apartments sleeping 4–6; babysitting available',
+    officialWebsite: 'https://oceanatlanticview.ma',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Egyptian cotton linens, spacious balconies, and soothing hammam/sauna spa.',
+      families: '75 sqm full-kitchen apartments sleeping 4+ guests comfortably.',
+      nomad: 'Free wired & wireless in-room internet plus computer workstation.'
+    },
+    coordinates: {
+      lat: 30.39689,
+      lng: -9.59383
+    },
+    tags: ['aparthotel', 'kitchenette', 'renovated', 'beach-walk'],
+    foodStyles: ['OH MY BUN Terrace Burgers & Quick Bites', 'Coffee Shop / Café'],
+    servesAlcohol: false,
+    bestDishes: [
+      'Terrace Burgers & Quick Bites (OH MY BUN)',
+      'Morning Café Breakfast & Coffee',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: true,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-40',
+    name: 'Atlantic Palm Beach',
+    type: 'apartment',
+    neighborhood: 'Founty (Baie des Palmiers)',
+    city: 'agadir',
+    description: '105-suite 4-star apart-hotel in Founty\'s quiet Zone Touristique, roughly a 10-to-11-minute walk from Agadir Beach. Offers spacious self-catering suites for 1 to 6 guests with kitchenettes and terraces, an outdoor pool, children\'s pool, à la carte restaurant, mini-market, and conference room.',
+    pricePerNight: 70,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'breakfast', 'kitchenette', 'elevator', 'parking'],
+    googleRating: 3.9,
+    googleReviewCount: 912,
+    tripadvisorRating: 4.0,
+    tripadvisorReviewCount: 226,
+    bookingRating: 3.8,
+    bookingReviewCount: 1620,
+    hotelguruRating: 3.9,
+    hotelguruReviewCount: 912,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: false,
+    hasGym: false,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 5,
+    groupTypes: ['couple', 'family', 'friends', 'large-groups', 'business-friendly'],
+
+    tip: 'Note that Booking.com lists the spa and fitness area as under construction, and the pool is smaller than photos suggest—still great value for 4–6 person family suites with a mini-market on site.',
+    vibeTags: ['4-Star Aparthotel', '105 Suites', 'Sleeps Up to 6', 'Kitchenette', 'Founty', 'Quiet Hours'],
+    locationSummary: 'Founty (Baie des Palmiers), Zone Touristique',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.40173,-9.59119/@30.40173,-9.59119,17z',
+    address: 'City Founty A1, Secteur A, Zone Touristique, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Independent 105-suite apart-hotel (license 80000RH0012) designed for families and longer stays in Founty, enforcing quiet hours (23:00–08:00) and offering an on-site mini-market.',
+    neighborhoodOverview: 'Peaceful Founty residential-tourist zone ~10–11 minutes on foot from Agadir Beach, 4 km from La Médina d\'Agadir, and 6–7 km from Golf Les Dunes and Golf du Soleil.',
+    hiddenFeesNotice: 'Spa and fitness area currently noted under construction; in-room safety deposit box and breakfast carry extra charges on room-only bookings. Quiet hours 23:00–08:00; pets not allowed.',
+    pros: ['Spacious suites accommodating up to 6 guests with kitchenettes & terraces', 'Friendly, helpful 24h staff and well-rated breakfast buffet', 'Quiet Founty location enforcing 23:00–08:00 quiet hours'],
+    cons: ['Spa and gym currently listed as under construction', 'Outdoor pool is unheated and smaller than photos suggest; ~10 min walk to beach'],
+
+    trustScores: {
+      cleanliness: 7.9,
+      safety: 8.8,
+      staff: 8.3,
+      value: 8.1,
+      comfort: 8.2,
+      location: 8.3
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free parking / street parking nearby',
+      contact: '+212528235303'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'pool-view', 'sea-view', 'kitchenette'],
+    roomTypes: [
+      { name: 'Junior Suite', view: 'Pool, sea or boulevard view with terrace', price: 70, beds: '1 Double or 2 Twin beds + Sofa bed', size: '42 sqm', available: true },
+      { name: 'Superior Family Suite', view: 'Pool or hillside view with balcony', price: 115, beds: '2 Bedrooms + Living room (sleeps up to 6)', size: '75 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '850m', time: '11 min walk', icon: 'beach' },
+      { label: 'La Médina d\'Agadir', distance: '4.0km', time: '9 min drive', icon: 'landmark' },
+      { label: 'Agadir Al-Massira Airport', distance: '19km', time: '24 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h before check-in',
+    childPolicy: 'Family-friendly; children\'s pool and suites for up to 6 guests; bachelor(ette) parties not permitted',
+    officialWebsite: 'https://atlanticpalmbeach.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      couples: 'Peaceful quiet-hours policy (23:00–08:00) and private terrace.',
+      families: 'Multi-bedroom self-catering suites with mini-market convenience.'
+    },
+    coordinates: {
+      lat: 30.40173,
+      lng: -9.59119
+    },
+    tags: ['aparthotel', 'family-favorite', 'kitchenette', 'value'],
+    foodStyles: ['Affordable À La Carte Restaurant', 'Breakfast Buffet', 'Café'],
+    servesAlcohol: false,
+    bestDishes: [
+      'Morning Breakfast Buffet',
+      'Moroccan À La Carte Mains',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: false,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-41',
+    name: 'Oasis Hotel & Spa',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: 'Recently refreshed 152-room 4-star hotel on Rue Granada at Boulevard Mohammed V, just 200 m (5–8 minutes\' walk) from Agadir Beach and 10 minutes from the Marina and Valley of the Birds. Features an outdoor pool, children\'s pool, full-service spa, fitness centre, coffee shop/café, and garden terrace.',
+    pricePerNight: 60,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'parking'],
+    googleRating: 3.5,
+    googleReviewCount: 1900,
+    tripadvisorRating: 3.2,
+    tripadvisorReviewCount: 997,
+    bookingRating: 3.8,
+    bookingReviewCount: 614,
+    hotelguruRating: 3.6,
+    hotelguruReviewCount: 997,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: false,
+    hasLaundryService: true,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: true,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 4,
+    groupTypes: ['solo', 'couple', 'family', 'friends', 'business-friendly'],
+
+    tip: 'Chosen for its unbeatable 200 m stroll to Agadir Beach and 11-minute walk to the Marina—note that Hotels.com lists no elevators and card-only payment on site (no cash), and street-facing rooms pick up nearby nightlife noise.',
+    vibeTags: ['200m to Beach', '4-Star Value', 'Recently Refreshed', 'Marina Walk', 'Full-Service Spa'],
+    locationSummary: 'Secteur Balnéaire, Rue Granada & Blvd Mohammed V',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.42286,-9.60691/@30.42286,-9.60691,17z',
+    address: 'Rue Granada, Angle Boulevard Mohammed V, Agadir 80010, Morocco',
+    paymentMethods: ['card'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Formerly Tulip Inn Oasis Agadir, this classic 152-room central beach hotel features a palm-lined courtyard pool, renovated public lounges, and one of the closest value addresses to the northern Corniche.',
+    neighborhoodOverview: 'Northern Secteur Balnéaire corner ~200 m from Agadir Beach, 7 minutes\' walk to Shems Casino, 8 minutes to Valley of the Birds, and 11 minutes to Agadir Marina.',
+    hiddenFeesNotice: 'City tax of 9.90 MAD per person/night (exempt under 12); optional continental breakfast ~48 MAD adult / ~24 MAD child. Hotels.com notes card-only policy (Visa/Mastercard) and no elevators.',
+    pros: ['4.5/5 location score—200 m from the beach and 11 min walk to Marina', 'Helpful staff, outdoor pool, children\'s pool, fitness centre & full spa', 'Free self-parking and balconies with sea or pool views'],
+    cons: ['Some rooms suffer from A/C or plumbing issues, dated fittings, and nearby nightlife noise', 'No elevators reported on OTA listings; reception responsiveness can vary'],
+
+    trustScores: {
+      cleanliness: 7.2,
+      safety: 8.1,
+      staff: 7.4,
+      value: 7.7,
+      comfort: 7.1,
+      location: 8.9
+    },
+    logistics: {
+      checkIn: '14:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free accessible self-parking on site',
+      contact: '+212528843313'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'pool-view', 'sea-view', 'workspace'],
+    roomTypes: [
+      { name: 'Standard Double / Twin Room', view: 'Garden, street or pool view with balcony', price: 60, beds: '1 King or 2 Twin beds', size: '20 sqm', available: true },
+      { name: 'Sea View / Junior Suite', view: 'Partial Atlantic Ocean or pool view', price: 85, beds: '1 King bed', size: '25 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '200m', time: '5 min walk', icon: 'beach' },
+      { label: 'Vallée des Oiseaux', distance: '700m', time: '8 min walk', icon: 'park' },
+      { label: 'Agadir Marina', distance: '950m', time: '11 min walk', icon: 'marina' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h before check-in',
+    childPolicy: 'Children welcome; playground and children\'s pool on site',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      solo: 'Very convenient central walk to the beach, Marina, and cafés.',
+      couples: 'Renovated public areas and poolside balconies (ask for pool-facing away from clubs).'
+    },
+    coordinates: {
+      lat: 30.42286,
+      lng: -9.60691
+    },
+    tags: ['budget', 'beach-walk', 'central'],
+    foodStyles: ['Continental & Moroccan Breakfast', 'On-Site Restaurant & Café'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Continental Breakfast Spread',
+      'Café Coffee & Snacks',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: null,
+    hasAirportTransfer: null,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: true,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'marriage-cert-for-moroccans',
+  },
+  {
+    id: 'a-sleep-42',
+    name: 'Sud Bahia Agadir "Bahia City Hotel"',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: 'Ultra-budget 3-star central hotel on Rue des Administrations Publiques, roughly 400 m (7 minutes\' walk) from Agadir Beach and 3 minutes from Vallée des Oiseaux. Offers two outdoor pools, snack bar, cocktail bar, massage services, restaurant with live folk music, and an on-site nightclub.',
+    pricePerNight: 30,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'nightclub', 'elevator', 'room-service', 'parking'],
+    googleRating: 3.2,
+    googleReviewCount: 464,
+    tripadvisorRating: 2.4,
+    tripadvisorReviewCount: 434,
+    bookingRating: 2.8,
+    bookingReviewCount: 325,
+    hotelguruRating: 2.9,
+    hotelguruReviewCount: 464,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: false,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: true,
+    safetyLevel: 3,
+    groupTypes: ['solo', 'friends'],
+
+    tip: 'Only suited for ultra-budget transit stays (~£18–€25/night) prioritizing proximity to buses and the beach; rooms are heavily dated with poor Wi-Fi outside the lobby and nightclub noise until 02:00 AM.',
+    vibeTags: ['Ultra-Budget', '3-Star', 'Central Transit', 'Two Pools', 'Nightclub'],
+    locationSummary: 'Secteur Balnéaire / Rue des Administrations Publiques',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.42245,-9.60274/@30.42245,-9.60274,17z',
+    address: 'Rue des Administrations Publiques, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Built in 1976 and partially refreshed in 2016, Sud Bahia "Bahia City Hotel" sits beside the central administrative square and Vallée des Oiseaux as one of Agadir\'s lowest-priced 3-star stays.',
+    neighborhoodOverview: 'Very central location 3 minutes\' walk from Vallée des Oiseaux, 7 minutes (400 m) from Agadir Beach and Shems Casino, and 11 minutes from Mosquée Mohamed V.',
+    hiddenFeesNotice: 'Local tourist tax payable in MAD on arrival; safety deposit box rental extra. Confirm booking directly if using third-party sites.',
+    pros: ['Rock-bottom nightly rates (~$25–$35) close to city buses and shops', '400 m walk to Agadir Beach and 3 minutes to Vallée des Oiseaux', 'Two outdoor pools and polite daytime staff'],
+    cons: ['Heavily dated 1980s-style rooms with widespread cleanliness & bathroom complaints', 'Loud nightclub noise until ~02:00 AM, basic breakfast, and lobby-only Wi-Fi'],
+
+    trustScores: {
+      cleanliness: 5.6,
+      safety: 7.2,
+      staff: 7.2,
+      value: 7.2,
+      comfort: 5.6,
+      location: 8.4
+    },
+    logistics: {
+      checkIn: '15:00 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free parking on site',
+      contact: '+212528821125'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'garden-view', 'pool-view'],
+    roomTypes: [
+      { name: 'Standard Double Room', view: 'City or pool view with balcony', price: 30, beds: '1 Double bed', size: '20 sqm', available: true },
+      { name: 'Triple Room', view: 'City or pool view', price: 45, beds: '3 Single beds', size: '35 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '400m', time: '7 min walk', icon: 'beach' },
+      { label: 'Vallée des Oiseaux', distance: '250m', time: '3 min walk', icon: 'park' },
+      { label: 'Mosquée Mohamed V', distance: '900m', time: '11 min walk', icon: 'mosque' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h before check-in',
+    childPolicy: 'Triple rooms available, though late-night noise and worn rooms make it best for budget solo adults',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      solo: 'Very cheap central transit base near buses and the beach—pack earplugs for weekend nights.'
+    },
+    coordinates: {
+      lat: 30.42245,
+      lng: -9.60274
+    },
+    tags: ['budget', 'central', 'nightclub'],
+    foodStyles: ['Moroccan & International', 'Snack & Cocktail Bar'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Traditional Moroccan Tagine (Evening Service)',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: null,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-43',
+    name: 'Hamilton Agadir',
+    type: 'hotel',
+    neighborhood: 'Secteur Balnéaire',
+    city: 'agadir',
+    description: 'Budget-priced hotel on Avenue Mohammed V in central Agadir, ~12 minutes\' walk from Agadir Beach and 6 minutes from the Museum of Amazigh Culture. Offers outdoor and indoor pools, kids\' pool, full-service hammam/mud-bath spa, Restaurant Girona, poolside bar, free parking, and an on-site nightclub.',
+    pricePerNight: 45,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'heated-pool', 'nightclub', 'elevator', 'parking'],
+    googleRating: 2.9,
+    googleReviewCount: 1286,
+    tripadvisorRating: 2.6,
+    tripadvisorReviewCount: 268,
+    bookingRating: 3.2,
+    bookingReviewCount: 5131,
+    hotelguruRating: 3.0,
+    hotelguruReviewCount: 1286,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: true,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: true,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: false,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 4,
+    groupTypes: ['solo', 'friends', 'business-friendly'],
+
+    tip: 'Very affordable central rates (~€40–$50 direct), but note heavy late-night noise from the on-site Adrar nightclub and weak in-room Wi-Fi; confirm safe/breakfast charges (€2/night safe, €5 breakfast if not included).',
+    vibeTags: ['Budget', 'Central Ave Mohammed V', 'Indoor & Outdoor Pools', 'Hammam Spa', 'Nightclub'],
+    locationSummary: 'Secteur Balnéaire, Avenue Mohammed V',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.41531,-9.59447/@30.41531,-9.59447,17z',
+    address: 'Avenue Mohammed V, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English', 'Spanish', 'German'],
+
+    customStory: 'Managed by Eurohotel / Hamilton Hotels alongside sister property Hamilton Casablanca, providing low-cost rooms, large 65 sqm family suites, and a 2-room hammam spa along Agadir\'s main tourist avenue.',
+    neighborhoodOverview: 'Central Avenue Mohammed V location (4.7/5 Google transit/location score) ~12 minutes\' walk from Agadir Beach, 6 minutes from Museum of Amazigh Culture, and 19 minutes from Jardin d\'Olhão.',
+    hiddenFeesNotice: 'City tax €1.22 per person/night (exempt under 12); room safe €2/night; optional buffet breakfast ~€5 adult / €2.50 child. Spa access restricted for under-18s without supervision.',
+    pros: ['Low nightly rates (~$37–$50) with free on-site parking & 24h reception', 'Well-kept outdoor pool garden plus indoor pool, sauna & Turkish hammam', '4.7/5 Google location score for restaurants and transit'],
+    cons: ['Very loud nightclub bass/music late at night—poor fit for light sleepers or families', 'Low Google (2.9) and Booking (6.3/10) scores citing dirty bathrooms & weak in-room Wi-Fi'],
+
+    trustScores: {
+      cleanliness: 5.5,
+      safety: 7.6,
+      staff: 6.9,
+      value: 7.0,
+      comfort: 6.2,
+      location: 8.3
+    },
+    logistics: {
+      checkIn: '14:30 - 23:59',
+      checkOut: 'Before 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free on-site parking',
+      contact: '+212528840417'
+    },
+    roomFeatures: ['ac', 'heating', 'balcony', 'pool-view', 'garden-view', 'sea-view', 'workspace'],
+    roomTypes: [
+      { name: 'Standard / Executive Room', view: 'Pool, garden or sea view with balcony', price: 45, beds: '2 Single or 1 Extra-large Double bed', size: '28–30 sqm', available: true },
+      { name: 'Suite', view: 'Pool or city view', price: 85, beds: '1 Extra-large Double + sofa', size: '55 sqm', available: true },
+      { name: 'Family Suite', view: 'Pool or garden view', price: 165, beds: 'Multi-bed (7 beds)', size: '65 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '850m', time: '12 min walk', icon: 'beach' },
+      { label: 'Amazigh Heritage Museum', distance: '450m', time: '6 min walk', icon: 'museum' },
+      { label: 'Jardin d\'Olhão', distance: '1.5km', time: '19 min walk', icon: 'park' }
+    ],
+    cancellationPolicy: 'Free cancellation options available depending on selected rate',
+    childPolicy: 'Kids\' pool available, though late-night nightclub noise makes it unsuitable for young families',
+    officialWebsite: 'https://hotelhamiltonagadir.com',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      solo: 'Cheap Avenue Mohammed V base with free parking and excursion desk.',
+      business: 'Dedicated meeting space and affordable rates for short transit stays.'
+    },
+    coordinates: {
+      lat: 30.41531,
+      lng: -9.59447
+    },
+    tags: ['budget', 'central', 'nightclub', 'heated-pool'],
+    foodStyles: ['International (Restaurant Girona)', 'Breakfast Buffet (07:00–10:00)', 'Pool Bar'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Buffet Breakfast (07:00–10:00)',
+      'International Dinner Service (Restaurant Girona)',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: true,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: true,
+    dietaryOptions: ['halal', 'vegetarian'],
+    coupleIdPolicy: 'check-directly',
+  },
+  {
+    id: 'a-sleep-44',
+    name: 'Omega Hotel Agadir',
+    type: 'hotel',
+    neighborhood: 'Founty (Baie des Palmiers)',
+    city: 'agadir',
+    description: 'Simple, unpretentious 3-star budget hotel tucked into Cité Founty, a 12-minute walk from Agadir Beach and 6 minutes from beach camel/horse riding. Offers an outdoor pool, restaurant, bar/lounge, meeting room, room service, laundry service, and free on-site parking.',
+    pricePerNight: 35,
+    lifestyle: 'lean',
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'elevator', 'parking', 'room-service', 'laundry'],
+    googleRating: 3.4,
+    googleReviewCount: 797,
+    tripadvisorRating: 3.5,
+    tripadvisorReviewCount: 369,
+    bookingRating: 3.4,
+    bookingReviewCount: 124,
+    hotelguruRating: 3.4,
+    hotelguruReviewCount: 797,
+
+    hasPool: true,
+    hasBreakfast: true,
+    hasAC: true,
+    hasHeating: false,
+    hasRooftop: false,
+    hasEnsuite: true,
+    hasRestaurant: true,
+    hasBar: true,
+    hasGym: false,
+    hasElevator: true,
+    hasLaundryService: true,
+    hasRoomService: true,
+    petFriendly: false,
+    taxesIncluded: false,
+    freeCancellation: true,
+    kidsStayFree: false,
+
+    nearMedina: false,
+    nearBeach: true,
+    locationFeel: 'ville-nouvelle',
+    nearMosque: false,
+    safetyLevel: 4,
+    groupTypes: ['solo', 'friends', 'business-friendly'],
+
+    tip: 'Priced far below Agadir\'s 3-star average (~$27–$40/night)—best used strictly as a sleep-and-shower base in Founty while eating breakfast out at nearby boardwalk cafés.',
+    vibeTags: ['3-Star', 'Budget Base', 'Founty', 'Outdoor Pool', 'Free Parking', 'Bar/Lounge'],
+    locationSummary: 'Founty (Baie des Palmiers), Lot G11',
+    availabilityText: 'Available tonight',
+    googleMapsUrl: 'https://www.google.com/maps/place/30.3963,-9.5945/@30.3963,-9.5945,17z',
+    address: 'G11 Lot Founty, Agadir 80000, Morocco',
+    paymentMethods: ['card', 'cash'],
+    languagesSpoken: ['Arabic', 'French', 'English'],
+
+    customStory: 'Unpretentious 3-star budget property in Founty\'s side streets, offering one of the lowest room rates near Agadir Bay (~50% below average 3-star rates in town).',
+    neighborhoodOverview: 'Located in Cité Founty ~12 minutes\' walk from white-sand Agadir Beach, 6 minutes from coastal camel/horse riding, and ~3.1 km from central boardwalk dining.',
+    hiddenFeesNotice: 'Local tourist tax payable on arrival; verify check-in window (12:00 vs 15:00) on booking confirmation.',
+    pros: ['Ultra-affordable nightly rates (~$27–$40) in safe Founty', 'Free on-site parking, outdoor pool & friendly front-desk staff', '12-minute walk to Agadir Beach and on-site bar/restaurant'],
+    cons: ['Very basic rooms with frequent cleanliness, TV, and maintenance complaints', 'Unheated pool and limited breakfast offering'],
+
+    trustScores: {
+      cleanliness: 6.5,
+      safety: 7.9,
+      staff: 7.3,
+      value: 7.1,
+      comfort: 6.4,
+      location: 7.2
+    },
+    logistics: {
+      checkIn: '12:00 - 23:59',
+      checkOut: '11:30 - 12:00',
+      luggageStorage: 'Free',
+      parking: 'Free parking on site',
+      contact: '+212528229829'
+    },
+    roomFeatures: ['ac', 'balcony', 'pool-view'],
+    roomTypes: [
+      { name: 'Standard Double or Twin Room', view: 'City or pool view', price: 35, beds: '1 Double or 2 Twin beds', size: '22 sqm', available: true },
+      { name: 'Triple Room', view: 'City or pool view', price: 50, beds: '3 Single beds', size: '24 sqm', available: true }
+    ],
+    neighborhoodDistances: [
+      { label: 'Agadir Beach', distance: '850m', time: '12 min walk', icon: 'beach' },
+      { label: 'Agadir City Centre', distance: '3.1km', time: '8 min drive', icon: 'city' },
+      { label: 'Agadir Al-Massira Airport', distance: '19.1km', time: '30 min drive', icon: 'plane' }
+    ],
+    cancellationPolicy: 'Free cancellation options available up to 24h before check-in',
+    childPolicy: 'Basic accommodation best suited for budget solo travelers and groups',
+    isWheelchairAccessible: true,
+
+    reviewHighlights: {
+      solo: 'Very low-cost Founty sleep base for exploring Agadir and the coast.'
+    },
+    coordinates: {
+      lat: 30.3963,
+      lng: -9.5945
+    },
+    tags: ['budget', 'founty', 'simple-stay'],
+    foodStyles: ['On-Site Restaurant', 'Bar / Lounge'],
+    servesAlcohol: true,
+    bestDishes: [
+      'Basic Hotel Restaurant Meals',
+    ],
+    reviewsData: { sources: [], reviews: [] },
+    hasHeatedPool: false,
+    hasAirportTransfer: true,
+    acceptsCmiCard: null,
+    has24hReception: true,
+    hasWorkspace: null,
+    dietaryOptions: ['halal'],
     coupleIdPolicy: 'check-directly',
   }
 ]

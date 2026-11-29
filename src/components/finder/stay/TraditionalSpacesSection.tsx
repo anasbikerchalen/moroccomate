@@ -1,5 +1,7 @@
 import React from 'react';
 import { PropertyFeature } from '../../../types/stay';
+import { useAppLanguage } from '../../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../../data/placeUiI18n';
 import { StayIcon } from './StayIcon';
 
 interface TraditionalSpacesSectionProps {
@@ -10,20 +12,25 @@ interface TraditionalSpacesSectionProps {
 
 export const TraditionalSpacesSection: React.FC<TraditionalSpacesSectionProps> = ({
   spaces,
-  title = 'Traditional spaces',
-  subtitle = 'The details that make this stay feel distinctly Moroccan.'
+  title,
+  subtitle
 }) => {
+  const lang = useAppLanguage();
+  const ui = getPlaceUiCopy(lang);
   if (!Array.isArray(spaces) || spaces.length === 0) return null;
+
+  const resolvedTitle = title ?? ui.stay.spaces.title;
+  const resolvedSubtitle = subtitle ?? ui.stay.spaces.subtitle;
 
   return (
     <section className="mb-12 w-full">
       <div className="mb-5">
         <h2 className="font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
-          {title}
+          {resolvedTitle}
         </h2>
-        {subtitle && (
+        {resolvedSubtitle && (
           <p className="mt-1 text-sm text-[#736554]">
-            {subtitle}
+            {resolvedSubtitle}
           </p>
         )}
       </div>

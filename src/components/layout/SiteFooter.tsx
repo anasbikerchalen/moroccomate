@@ -77,9 +77,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               <LocalizedLink to="/blog" className={linkClass}>
                 {t('common.blog')}
               </LocalizedLink>
-              <a href="/sitemap.xml" className={linkClass}>
+              <LocalizedLink to="/sitemap" className={linkClass}>
                 {t('common.sitemap')}
-              </a>
+              </LocalizedLink>
             </div>
           </nav>
         </div>
@@ -127,9 +127,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         <LocalizedLink to="/eat/marrakech/near-me" className={linkClass}>
           {t('common.nearMe')}
         </LocalizedLink>
-        <a href="/sitemap.xml" className={linkClass}>
+        <LocalizedLink to="/sitemap" className={linkClass}>
           {t('common.sitemap')}
-        </a>
+        </LocalizedLink>
       </nav>
     </footer>
   );

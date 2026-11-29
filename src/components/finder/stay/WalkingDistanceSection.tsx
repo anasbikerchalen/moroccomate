@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Car, Footprints } from 'lucide-react';
 import { NearbyPlace } from '../../../types/stay';
 import { formatNearbyTravelLabel } from '../../../engine/proximityEngine';
+import { useAppLanguage } from '../../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../../data/placeUiI18n';
 import { StayIcon } from './StayIcon';
 import { WalkingDistanceMap } from './WalkingDistanceMap';
 
@@ -14,9 +16,32 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
   propertyName,
   nearbyPlaces
 }) => {
+  const lang = useAppLanguage();
+  const ui = getPlaceUiCopy(lang);
   const [hoveredPlaceId, setHoveredPlaceId] = useState<string | null>(null);
 
   if (!Array.isArray(nearbyPlaces) || nearbyPlaces.length === 0) return null;
+
+  const getLocalizedCategoryLabel = (category: string) => {
+    const key = String(category || '').toLowerCase().trim();
+    const cats = ui.stay.nearby.categories;
+    if (key === 'square') return cats.square;
+    if (key === 'souk / market' || key === 'market') return cats.market;
+    if (key === 'taxi' || key === 'transport') return cats.taxi;
+    if (key === 'train station') return cats.trainStation;
+    if (key === 'bus station') return cats.busStation;
+    if (key === 'airport') return cats.airport;
+    if (key === 'marina') return cats.marina;
+    if (key === 'landmark') return cats.landmark;
+    if (key === 'beach') return cats.beach;
+    if (key === 'park') return cats.park;
+    if (key === 'mosque') return cats.mosque;
+    if (key === 'museum') return cats.museum;
+    if (key === 'golf') return cats.golf;
+    if (key === 'entertainment') return cats.entertainment;
+    if (key === 'other') return cats.other;
+    return category;
+  };
 
   // Category visual presets matching Morocco Finder design
   const getCategoryTheme = (category: string, index: number) => {
@@ -75,12 +100,10 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
                 </div>
                 <div>
                   <h2 className="font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
-                    {hasDrive ? 'Nearby landmarks & access' : 'Walking distance'}
+                    {hasDrive ? ui.stay.nearby.landmarksTitle : ui.stay.nearby.walkingTitle}
                   </h2>
                   <p className="text-sm text-[#736554]">
-                    {hasDrive
-                      ? 'Estimated walking and driving times from the property'
-                      : 'Approximate walking times from the property'}
+                    {hasDrive ? ui.stay.nearby.driveSubtitle : ui.stay.nearby.walkSubtitle}
                   </p>
                 </div>
               </div>
@@ -99,7 +122,7 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
         {/* Right Column: "What's nearby" List */}
         <div className="flex flex-col justify-start lg:col-span-5 lg:pl-2">
           <h3 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
-            What’s nearby
+            {ui.stay.nearby.whatsNearby}
           </h3>
 
           <div className="divide-y divide-[#ece3d4] rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] shadow-xs">
@@ -131,16 +154,8 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
                       <h4 className="text-base font-semibold text-[#1c1917] truncate">
                         {place.name}
                       </h4>
-                      <p className="text-xs text-[#786b5b] capitalize truncate">
-                        {place.category === 'Square'
-                          ? 'Popular square'
-                          : place.category === 'Souk / Market'
-                          ? 'Traditional market'
-                          : place.category === 'Taxi'
-                          ? 'Local transport'
-                          : place.category === 'Train Station'
-                          ? 'Main station'
-                          : place.category}
+                      <p className="text-xs text-[#786b5b] truncate">
+                        {getLocalizedCategoryLabel(place.category)}
                       </p>
                     </div>
                   </div>
@@ -152,7 +167,7 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
                     ) : (
                       <Footprints className="w-4 h-4 text-[#8a7a69]" />
                     )}
-                    <span>{formatNearbyTravelLabel(place)}</span>
+                    <span>{formatNearbyTravelLabel(place, lang)}</span>
                   </div>
                 </div>
               );

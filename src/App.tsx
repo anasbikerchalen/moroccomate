@@ -93,6 +93,7 @@ const AboutPage = lazyWithRetry(() => import('./pages/AboutPage'));
 const ContactPage = lazyWithRetry(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazyWithRetry(() => import('./pages/PrivacyPolicyPage'));
 const TermsPage = lazyWithRetry(() => import('./pages/TermsPage'));
+const SitemapPage = lazyWithRetry(() => import('./pages/SitemapPage'));
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -131,6 +132,7 @@ function AppRoutes() {
       <Route path="/privacy-policy" element={<Navigate to={localizePath('/privacy', lang)} replace />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/terms-of-use" element={<Navigate to={localizePath('/terms', lang)} replace />} />
+      <Route path="/sitemap" element={<SitemapPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

@@ -11,7 +11,7 @@ import {
   getCityLabel,
 } from '../things-to-do';
 import { getEatPriceMetrics } from './eatPrice';
-import { getStayPrice } from '../engine/stayAdapter';
+import { getStayPrice, getStayPriceMad } from '../engine/stayAdapter';
 import type { ListingPlayCategory } from '../state/passportStore';
 import type { AppLanguage } from './localeRouting';
 import { localizeListing } from '../listings/translations';
@@ -99,8 +99,8 @@ function buildPlaceItemFromRaw(
       ? `${metrics.perPersonRangeText} ${ui.logistics.perPersonSuffix}`
       : undefined;
   } else if (category === 'sleep') {
-    const p = getStayPrice(raw);
-    if (p > 0) priceLabel = `${p} ${SLEEP_NIGHT_SUFFIX[lang] || SLEEP_NIGHT_SUFFIX.en}`;
+    const p = getStayPriceMad(getStayPrice(raw));
+    if (p > 0) priceLabel = `~${p.toLocaleString('en-US')} ${SLEEP_NIGHT_SUFFIX[lang] || SLEEP_NIGHT_SUFFIX.en}`;
   } else if (category === 'shopping') {
     const sp = SHOP_PRICING_LABELS[lang] || SHOP_PRICING_LABELS.en;
     if (raw.pricingModel === 'fixed') priceLabel = sp.fixed;

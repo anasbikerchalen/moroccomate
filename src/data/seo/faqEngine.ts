@@ -1,4 +1,5 @@
 import { getEatPriceMetrics } from '../../utils/eatPrice';
+import { getStayPriceMad } from '../../engine/stayAdapter';
 import { formatDuration } from '../../things-to-do/backend';
 import type { AppLanguage } from '../../utils/localeRouting';
 
@@ -377,7 +378,7 @@ export function buildPlaceFaqs({
       }
     }
   } else if (category === 'sleep') {
-    const price = Number(listing?.pricePerNight ?? listing?.pricing?.price ?? 0);
+    const price = getStayPriceMad(Number(listing?.pricePerNight ?? listing?.pricing?.price ?? 0));
     const amenities: string[] = Array.isArray(listing?.amenities) ? listing.amenities : [];
     const checkIn = listing?.logistics?.checkIn || listing?.policies?.check_in;
     const checkOut = listing?.logistics?.checkOut || listing?.policies?.check_out;
@@ -404,32 +405,98 @@ export function buildPlaceFaqs({
         question:
           lang === 'fr'
             ? `Quel est le tarif moyen par nuit à ${name} ?`
-            : `How much does a stay at ${name} in ${cityLabel} cost per night?`,
+            : lang === 'es'
+              ? `¿Cuál es la tarifa media por noche en ${name} en ${cityLabel}?`
+              : lang === 'de'
+                ? `Wie hoch ist der Übernachtungspreis im ${name} in ${cityLabel}?`
+                : lang === 'ar'
+                  ? `ما هو متوسط سعر الليلة في ${name} في ${cityLabel}؟`
+                  : `How much does a stay at ${name} in ${cityLabel} cost per night?`,
         answer:
           lang === 'fr'
-            ? `Les tarifs commencent généralement autour de ${price} MAD par nuit selon la saison et la catégorie de chambre.`
-            : `Nightly rates typically start around ${price} MAD per night depending on season, room category, and occupancy.${listing?.hasBreakfast ? ' Breakfast is included with most stays.' : ''}`,
+            ? `Les tarifs commencent généralement autour de ${price} MAD par nuit selon la saison et la catégorie de chambre.${listing?.hasBreakfast ? ' Le petit-déjeuner est inclus dans la plupart des séjours.' : ''}`
+            : lang === 'es'
+              ? `Las tarifas suelen partir de unos ${price} MAD por noche según la temporada y el tipo de habitación.${listing?.hasBreakfast ? ' El desayuno está incluido en la mayoría de las estancias.' : ''}`
+              : lang === 'de'
+                ? `Die Preise beginnen je nach Saison und Zimmerkategorie meist bei etwa ${price} MAD pro Nacht.${listing?.hasBreakfast ? ' Das Frühstück ist bei den meisten Buchungen inklusive.' : ''}`
+                : lang === 'ar'
+                  ? `تبدأ الأسعار عادةً من حوالي ${price} درهم مغربي لليلة حسب الموسم وفئة الغرفة.${listing?.hasBreakfast ? ' يشمل معظم الإقامات وجبة الإفطار.' : ''}`
+                  : `Nightly rates typically start around ${price} MAD per night depending on season, room category, and occupancy.${listing?.hasBreakfast ? ' Breakfast is included with most stays.' : ''}`,
       });
     }
 
     if (checkIn || checkOut || typeof freeCancel === 'boolean') {
       generated.push({
-        question: `What are the check-in times and policies at ${name}?`,
-        answer: `${checkIn ? `Check-in is typically from ${checkIn}` : 'Standard Moroccan riad/hotel check-in times apply'}${checkOut ? ` and check-out is until ${checkOut}` : ''}.${typeof freeCancel === 'boolean' ? (freeCancel ? ' Flexible free-cancellation windows are available on select rates.' : ' Check rate conditions at booking for cancellation deadlines.') : ''}`,
+        question:
+          lang === 'fr'
+            ? `Quels sont les horaires d'arrivée et conditions d'annulation à ${name} ?`
+            : lang === 'es'
+              ? `¿Cuáles son los horarios de entrada y políticas en ${name}?`
+              : lang === 'de'
+                ? `Wie sind die Check-in-Zeiten und Richtlinien im ${name}?`
+                : lang === 'ar'
+                  ? `ما هي مواعيد تسجيل الدخول وسياسات الإلغاء في ${name}؟`
+                  : `What are the check-in times and policies at ${name}?`,
+        answer:
+          lang === 'fr'
+            ? `${checkIn ? `L'enregistrement s'effectue généralement à partir de ${checkIn}` : "Les horaires d'arrivée standards s'appliquent"}${checkOut ? ` et le départ jusqu'à ${checkOut}` : ''}.${typeof freeCancel === 'boolean' ? (freeCancel ? " L'annulation gratuite est proposée sur certains tarifs." : " Vérifiez les conditions d'annulation lors de la réservation.") : ''}`
+            : lang === 'es'
+              ? `${checkIn ? `El check-in suele ser a partir de las ${checkIn}` : 'Se aplican los horarios habituales de entrada'}${checkOut ? ` y la salida hasta las ${checkOut}` : ''}.${typeof freeCancel === 'boolean' ? (freeCancel ? ' Hay tarifas con cancelación gratuita.' : ' Consulta las condiciones de cancelación al reservar.') : ''}`
+              : lang === 'de'
+                ? `${checkIn ? `Der Check-in ist in der Regel ab ${checkIn}` : 'Es gelten die regulären Check-in-Zeiten'}${checkOut ? ` und der Check-out bis ${checkOut}` : ''}.${typeof freeCancel === 'boolean' ? (freeCancel ? ' Für ausgewählte Tarife ist eine kostenlose Stornierung verfügbar.' : ' Bitte prüfen Sie die Stornierungsbedingungen bei der Buchung.') : ''}`
+                : lang === 'ar'
+                  ? `${checkIn ? `يبدأ تسجيل الوصول عادةً من ${checkIn}` : 'تُطبق مواعيد الوصول المعتادة'}${checkOut ? ` وتسجيل المغادرة حتى ${checkOut}` : ''}.${typeof freeCancel === 'boolean' ? (freeCancel ? ' تتوفر خيارات إلغاء مجاني على بعض الأسعار.' : ' يرجى مراجعة شروط الإلغاء عند الحجز.') : ''}`
+                  : `${checkIn ? `Check-in is typically from ${checkIn}` : 'Standard Moroccan riad/hotel check-in times apply'}${checkOut ? ` and check-out is until ${checkOut}` : ''}.${typeof freeCancel === 'boolean' ? (freeCancel ? ' Flexible free-cancellation windows are available on select rates.' : ' Check rate conditions at booking for cancellation deadlines.') : ''}`,
       });
     }
 
     if (amenities.length > 0) {
       generated.push({
-        question: `What amenities are available at ${name}?`,
-        answer: `Key facilities include ${amenities.slice(0, 8).join(', ')}${amenities.length > 8 ? ', and more' : ''}.`,
+        question:
+          lang === 'fr'
+            ? `Quels équipements sont disponibles à ${name} ?`
+            : lang === 'es'
+              ? `¿Qué servicios e instalaciones ofrece ${name}?`
+              : lang === 'de'
+                ? `Welche Ausstattung bietet das ${name}?`
+                : lang === 'ar'
+                  ? `ما هي المرافق والخدمات المتوفرة في ${name}؟`
+                  : `What amenities are available at ${name}?`,
+        answer:
+          lang === 'fr'
+            ? `Les principaux équipements incluent : ${amenities.slice(0, 8).join(', ')}${amenities.length > 8 ? ', et plus encore' : ''}.`
+            : lang === 'es'
+              ? `Entre sus principales servicios destacan: ${amenities.slice(0, 8).join(', ')}${amenities.length > 8 ? ', y más' : ''}.`
+              : lang === 'de'
+                ? `Zu den wichtigsten Ausstattungsmerkmalen gehören ${amenities.slice(0, 8).join(', ')}${amenities.length > 8 ? ' und mehr' : ''}.`
+                : lang === 'ar'
+                  ? `تشمل المرافق الأساسية: ${amenities.slice(0, 8).join('، ')}${amenities.length > 8 ? ' والمزيد' : ''}.`
+                  : `Key facilities include ${amenities.slice(0, 8).join(', ')}${amenities.length > 8 ? ', and more' : ''}.`,
       });
     }
 
     if (address || neighborhood) {
       generated.push({
-        question: `Where is ${name} located in ${cityLabel}?`,
-        answer: `${name} is situated in ${locPhrase}${address ? ` (${address})` : ''}${listing?.nearMedina ? ', giving convenient walking access to traditional souks and medina alleys' : listing?.nearBeach ? ', near the Atlantic waterfront' : ''}.`,
+        question:
+          lang === 'fr'
+            ? `Où se situe ${name} à ${cityLabel} ?`
+            : lang === 'es'
+              ? `¿Dónde está ubicado ${name} en ${cityLabel}?`
+              : lang === 'de'
+                ? `Wo liegt ${name} in ${cityLabel}?`
+                : lang === 'ar'
+                  ? `أين يقع ${name} في ${cityLabel}؟`
+                  : `Where is ${name} located in ${cityLabel}?`,
+        answer:
+          lang === 'fr'
+            ? `${name} est situé ${locPhrase}${address ? ` (${address})` : ''}${listing?.nearMedina ? ', à proximité des souks et ruelles de la médina' : listing?.nearBeach ? ', proche du front de mer atlantique' : ''}.`
+            : lang === 'es'
+              ? `${name} está ubicado en ${locPhrase}${address ? ` (${address})` : ''}${listing?.nearMedina ? ', con fácil acceso a pie a los zocos y la medina' : listing?.nearBeach ? ', junto al litoral atlántico' : ''}.`
+              : lang === 'de'
+                ? `${name} befindet sich in ${locPhrase}${address ? ` (${address})` : ''}${listing?.nearMedina ? ', mit kurzem Fußweg zu den Souks und der Medina' : listing?.nearBeach ? ', nahe der Atlantikküste' : ''}.`
+                : lang === 'ar'
+                  ? `يقع ${name} في ${locPhrase}${address ? ` (${address})` : ''}${listing?.nearMedina ? '، على مسافة قريبة من الأسواق والمدينة العتيقة' : listing?.nearBeach ? '، بالقرب من الواجهة البحرية الأطلسية' : ''}.`
+                  : `${name} is situated in ${locPhrase}${address ? ` (${address})` : ''}${listing?.nearMedina ? ', giving convenient walking access to traditional souks and medina alleys' : listing?.nearBeach ? ', near the Atlantic waterfront' : ''}.`,
       });
     }
   } else if (category === 'shopping') {

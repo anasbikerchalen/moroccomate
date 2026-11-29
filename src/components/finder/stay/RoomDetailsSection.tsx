@@ -1,49 +1,60 @@
 import React from 'react';
 import { Bed, Bath, Eye, Users } from 'lucide-react';
 import { RoomDetails } from '../../../types/stay';
-import { StayIcon } from './StayIcon';
+import { useAppLanguage } from '../../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../../data/placeUiI18n';
 
 interface RoomDetailsSectionProps {
   room: RoomDetails;
 }
 
 export const RoomDetailsSection: React.FC<RoomDetailsSectionProps> = ({ room }) => {
+  const lang = useAppLanguage();
+  const ui = getPlaceUiCopy(lang);
   if (!room) return null;
 
-  // Format bed string (e.g., "1 × Double bed" or "2 × Single bed, 1 × Sofa bed")
+  const formatOneBed = (quantity: number, bedType: string) => {
+    const label = ui.stay.rooms.bedTypes[bedType] || bedType;
+    if (bedType === 'Sofa Bed') {
+      return `${quantity} × ${label}`;
+    }
+    if (lang === 'fr' || lang === 'es' || lang === 'ar') {
+      return `${quantity} × ${ui.stay.rooms.bedWord} ${label}`;
+    }
+    if (lang === 'de') {
+      const compound = ['Double', 'Single', 'Bunk', 'Twin'].includes(bedType)
+        ? `${label}${ui.stay.rooms.bedWord}`
+        : `${label}-${ui.stay.rooms.bedWord}`;
+      return `${quantity} × ${compound}`;
+    }
+    return `${quantity} × ${label} ${ui.stay.rooms.bedWord}`;
+  };
+
+  // Format bed string
   const formattedBeds =
     Array.isArray(room.beds) && room.beds.length > 0
-      ? room.beds.map((b) => `${b.quantity} × ${b.bed_type} bed`).join(', ')
-      : '1 × Double bed';
+      ? room.beds.map((b) => formatOneBed(b.quantity, b.bed_type)).join(', ')
+      : formatOneBed(1, 'Double');
 
   // Format bathroom label
   const bathroomDisplay =
     room.bathroom_label ||
     (room.bathroom_type === 'private'
-      ? 'Private bathroom'
+      ? ui.stay.rooms.privateBathroom
       : room.bathroom_type === 'shared'
-      ? 'Shared bathroom'
-      : 'No private bathroom');
+      ? ui.stay.rooms.sharedBathroom
+      : ui.stay.rooms.noPrivateBathroom);
 
   // Format view label
   const viewDisplay =
     room.view_label ||
-    (room.view_type === 'courtyard'
-      ? 'Courtyard view'
-      : room.view_type === 'desert'
-      ? 'Desert view'
-      : room.view_type === 'sea'
-      ? 'Sea view'
-      : room.view_type === 'garden'
-      ? 'Garden view'
-      : room.view_type === 'mountain'
-      ? 'Mountain view'
-      : `${room.view_type} view`);
+    ui.stay.rooms.views[String(room.view_type || '').toLowerCase()] ||
+    ui.stay.rooms.views.courtyard;
 
   return (
     <section className="mb-12 w-full">
       <h2 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
-        Room details
+        {ui.stay.rooms.title}
       </h2>
 
       <div className="overflow-hidden rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] p-6 shadow-xs">
@@ -71,7 +82,7 @@ export const RoomDetailsSection: React.FC<RoomDetailsSectionProps> = ({ room }) 
             </div>
             <div>
               <span className="block text-xs font-semibold uppercase tracking-wider text-[#7e6f5e]">
-                Bed
+                {ui.stay.rooms.bedLabel}
               </span>
               <span className="mt-0.5 block text-sm font-medium text-[#1c1917]">
                 {formattedBeds}
@@ -86,7 +97,7 @@ export const RoomDetailsSection: React.FC<RoomDetailsSectionProps> = ({ room }) 
             </div>
             <div>
               <span className="block text-xs font-semibold uppercase tracking-wider text-[#7e6f5e]">
-                Bathroom
+                {ui.stay.rooms.bathroomLabel}
               </span>
               <span className="mt-0.5 block text-sm font-medium text-[#1c1917]">
                 {bathroomDisplay}
@@ -101,7 +112,7 @@ export const RoomDetailsSection: React.FC<RoomDetailsSectionProps> = ({ room }) 
             </div>
             <div>
               <span className="block text-xs font-semibold uppercase tracking-wider text-[#7e6f5e]">
-                View
+                {ui.stay.rooms.viewLabel}
               </span>
               <span className="mt-0.5 block text-sm font-medium text-[#1c1917]">
                 {viewDisplay}
@@ -116,10 +127,10 @@ export const RoomDetailsSection: React.FC<RoomDetailsSectionProps> = ({ room }) 
             </div>
             <div>
               <span className="block text-xs font-semibold uppercase tracking-wider text-[#7e6f5e]">
-                Sleeps
+                {ui.stay.rooms.sleepsLabel}
               </span>
               <span className="mt-0.5 block text-sm font-medium text-[#1c1917]">
-                {room.max_guests} {room.max_guests === 1 ? 'guest' : 'guests'}
+                {room.max_guests} {room.max_guests === 1 ? ui.stay.rooms.guestSingular : ui.stay.rooms.guestPlural}
               </span>
             </div>
           </div>

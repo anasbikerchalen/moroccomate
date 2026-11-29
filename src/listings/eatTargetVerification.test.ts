@@ -202,6 +202,15 @@ test('public/sitemap.xml includes localized fr/es/de/ar URLs for Agadir Eat and 
       }
     }
   }
+
+  for (const prefix of ['', '/fr', '/es', '/de', '/ar']) {
+    const stayLoc = `https://www.moroccanmate.com${prefix}/place/agadir/sleep/the-view-agadir`;
+    const stayMenuLoc = `${stayLoc}/menu`;
+    const sitemapLoc = `https://www.moroccanmate.com${prefix}/sitemap`;
+    assert.ok(blockByLoc.has(stayLoc), `Missing localized Agadir Stay URL in sitemap.xml: ${stayLoc}`);
+    assert.ok(blockByLoc.has(stayMenuLoc), `Missing localized Agadir Stay menu URL in sitemap.xml: ${stayMenuLoc}`);
+    assert.ok(blockByLoc.has(sitemapLoc), `Missing localized /sitemap URL in sitemap.xml: ${sitemapLoc}`);
+  }
 });
 
 

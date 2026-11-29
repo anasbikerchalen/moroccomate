@@ -155,6 +155,8 @@
     "searchCityPlaceholder": "Stadt suchen...",
     "noCitiesMatch": "Keine Ziele gefunden für „{{query}}“.",
     "pickCityAbove": "Wähle oben eine Stadt zum Starten",
+    "camelGuideDefault": "Hier starten! Unten Kategorie & oben Stadt wählen.",
+    "camelGuidePickCity": "Super! Wähle jetzt oben eine Stadt aus.",
     "regions": {
       "all": "Alle (31)",
       "imperial": "🏰 Königsstädte & Kultur",

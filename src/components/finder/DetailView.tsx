@@ -13,22 +13,18 @@ import StayDetailView from './StayDetailView';
 import ShopDetailView from './ShopDetailView';
 import ActivityDetailView from './ActivityDetailView';
 import { getEatPriceMetrics } from '../../utils/eatPrice';
+import { getStayPriceMad } from '../../engine/stayAdapter';
 import camelInsiderPointerImg from '../../assets/images/camel_insider_pointer.png';
 import { prefersReducedMotion } from '../../utils/playfulFeedback';
 import { useAppLanguage } from '../../utils/localeRouting';
 import { localizeListing } from '../../listings/translations';
+import { getPlaceUiCopy } from '../../data/placeUiI18n';
 
 interface DetailViewProps {
   item: any;
   onBack: () => void;
   category?: string | null;
 }
-
-const LIFESTYLE_LABEL: Record<string, string> = {
-  lean: 'Budget-Friendly',
-  balanced: 'Mid-Range',
-  premium: 'Luxury',
-};
 
 const LIFESTYLE_COLOR: Record<string, string> = {
   lean: 'bg-green-100 text-green-800',
@@ -61,6 +57,7 @@ function RatingStars({ rating }: { rating: number }) {
 export default function DetailView({ item: rawItem, onBack, category }: DetailViewProps) {
   const { omitGoogleImage } = useExploreStore();
   const lang = useAppLanguage();
+  const ui = useMemo(() => getPlaceUiCopy(lang), [lang]);
   const item = useMemo(
     () => (rawItem ? localizeListing(rawItem, lang) : rawItem),
     [rawItem, lang]
@@ -69,9 +66,9 @@ export default function DetailView({ item: rawItem, onBack, category }: DetailVi
   if (!item) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[40vh] text-stone-400">
-        <p className="text-lg">No listing selected.</p>
+        <p className="text-lg">{ui.logistics.noListingSelected}</p>
         <button onClick={onBack} className="mt-4 text-[#C9A84C] font-bold flex items-center gap-2">
-          <ArrowLeft className="w-4 h-4" /> Go Back
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {ui.logistics.goBack}
         </button>
       </div>
     );
@@ -148,7 +145,7 @@ export default function DetailView({ item: rawItem, onBack, category }: DetailVi
   const finalLifestyle = Array.isArray(lifestyle) ? lifestyle[0] : lifestyle;
   const eatMetrics = pricePerPerson ? getEatPriceMetrics(item) : null;
   const displayPrice = pricePerNight
-    ? `${pricePerNight} MAD/night`
+    ? `~${getStayPriceMad(Number(pricePerNight)).toLocaleString('en-US')} MAD/night`
     : eatMetrics?.perPersonRangeText
       ? `${eatMetrics.perPersonRangeText}/person`
       : price
@@ -202,7 +199,7 @@ export default function DetailView({ item: rawItem, onBack, category }: DetailVi
             'absolute top-4 left-4 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest',
             LIFESTYLE_COLOR[finalLifestyle] || 'bg-stone-100 text-stone-700'
           )}>
-            {LIFESTYLE_LABEL[finalLifestyle] || finalLifestyle}
+            {ui.stay.lifestyleLabels[finalLifestyle as 'lean' | 'balanced' | 'premium'] || finalLifestyle}
           </div>
         )}
         {badge && (

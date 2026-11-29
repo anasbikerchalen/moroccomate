@@ -105,9 +105,9 @@ export default function ClassicalDishRow({
           <span className="font-serif text-[13px] sm:text-[14px] font-bold text-[#3D2B1F] tabular-nums">
             {dish.price > 0
               ? formatPrice(dish.price, currency)
-              : /all-inclusive|included|buffet/i.test(dish.portionNotes || '')
-                ? 'Included'
-                : 'À la carte'}
+              : /all-inclusive|included|buffet|inclus|incluido|inklusive|inbegriffen|مشمول/i.test(dish.portionNotes || '')
+                ? ui.stay.includedLabel
+                : ui.stay.aLaCarteLabel}
           </span>
 
           {selected ? (

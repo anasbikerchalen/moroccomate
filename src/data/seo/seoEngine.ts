@@ -11,6 +11,7 @@ import {
 } from './i18nSeo';
 import type { SearchIntent } from './searchIntents';
 import { getEatPriceMetrics } from '../../utils/eatPrice';
+import { getStayPriceMad } from '../../engine/stayAdapter';
 import { buildPlaceFaqs } from './faqEngine';
 import {
   getLocalizedSectionTitle,
@@ -318,13 +319,13 @@ function buildMenuAssociatedMediaSchema(photos: MenuPhoto[], placeName: string) 
 
 function buildMenuSectionsSchema(menu: EatMenu | undefined, lang: AppLanguage) {
   if (!menu?.sections || !Array.isArray(menu.sections)) return [];
-  const menuLang: MenuLanguage | null = lang === 'fr' ? null : lang;
+  const menuLang: MenuLanguage = lang;
   return menu.sections.map((sec) => ({
     '@type': 'MenuSection',
-    name: menuLang ? getLocalizedSectionTitle(sec, menuLang) : sec.title,
+    name: getLocalizedSectionTitle(sec, menuLang),
     hasMenuItem: (sec.items || []).map((item) => {
-      const displayName = menuLang ? getDishDisplayName(item, menuLang) : item.name;
-      const secText = menuLang ? getDishSecondaryText(item, menuLang) : '';
+      const displayName = getDishDisplayName(item, menuLang);
+      const secText = getDishSecondaryText(item, menuLang);
       return {
         '@type': 'MenuItem',
         name: displayName,
@@ -1189,7 +1190,7 @@ export function buildPlaceSeo(params: {
 
   const eatMetrics = isEat ? getEatPriceMetrics(listing) : null;
   const price = isSleep
-    ? Number(listing?.pricePerNight ?? 0)
+    ? getStayPriceMad(Number(listing?.pricePerNight ?? 0))
     : isEat
       ? (eatMetrics?.avgPersonMad ?? 0)
       : Number(listing?.pricePerPerson ?? listing?.filter?.pricePerPerson ?? 0);
@@ -1448,13 +1449,42 @@ export function buildMenuSeo(params: {
     .map((d) => String(d || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim())
     .filter(Boolean)
     .slice(0, 2);
+  const defaultCuisine = isSleepMenu
+    ? lang === 'fr'
+      ? 'Marocaine & Internationale'
+      : lang === 'es'
+        ? 'Marroquí e Internacional'
+        : lang === 'de'
+          ? 'Marokkanisch & International'
+          : lang === 'ar'
+            ? 'مغربي وعالمي'
+            : 'Moroccan & International'
+    : lang === 'fr'
+      ? 'Marocaine'
+      : lang === 'es'
+        ? 'Marroquí'
+        : lang === 'de'
+          ? 'Marokkanisch'
+          : lang === 'ar'
+            ? 'مغربي'
+            : 'Moroccan';
   const primaryCuisine =
-    listing.foodStyles?.[0] || listing.quiz?.foodStyles?.[0] || (isSleepMenu ? 'Moroccan & International' : 'Moroccan');
+    listing.foodStyles?.[0] || listing.quiz?.foodStyles?.[0] || defaultCuisine;
   const avgPrice = Number(listing.filter?.pricePerPerson ?? listing.pricePerPerson ?? 20);
   const computedRange = computeMenuPriceRange(menu);
   const minPrice = computedRange?.min ?? (isSleepMenu ? 0 : Math.round(avgPrice * 6));
   const maxPrice = computedRange?.max ?? (isSleepMenu ? 0 : Math.round(avgPrice * 14));
-  const priceRangeText = minPrice > 0 && maxPrice > 0 ? `${minPrice}–${maxPrice} MAD` : 'Included / À la carte';
+  const fallbackIncludedText =
+    lang === 'fr'
+      ? 'Inclus / À la carte'
+      : lang === 'es'
+        ? 'Incluido / A la carta'
+        : lang === 'de'
+          ? 'Inklusive / À la carte'
+          : lang === 'ar'
+            ? 'مشمول / حسب الطلب'
+            : 'Included / À la carte';
+  const priceRangeText = minPrice > 0 && maxPrice > 0 ? `${minPrice}–${maxPrice} MAD` : fallbackIncludedText;
 
   const title = composeTitle(copy.title(name, cityLabel), SITE_NAME, 60);
   const description = smartDescription(
@@ -1494,13 +1524,24 @@ export function buildMenuSeo(params: {
       listing.alcoholPolicy === 'serves-alcohol'
   );
 
+  const fallbackSleepMenuAnswer =
+    lang === 'fr'
+      ? `${name} propose une restauration sur place et des formules bar (tout compris ou à la carte selon le séjour).`
+      : lang === 'es'
+        ? `${name} ofrece restaurante y bar en el alojamiento (todo incluido o a la carta según la estancia).`
+        : lang === 'de'
+          ? `${name} bietet hauseigene Restaurants und Bars (All-Inclusive oder À la carte je nach Buchung).`
+          : lang === 'ar'
+            ? `يوفر ${name} مطاعم وخدمات ضيافة في الموقع (إقامة شاملة أو حسب الطلب وفق الباقة).`
+            : `${name} offers on-site restaurant and bar dining (all-inclusive or à la carte depending on package).`;
+
   const faq: FaqItem[] = [
     {
       question: copy.faqPriceQ(name, cityLabel),
       answer:
         minPrice > 0 && maxPrice > 0
           ? copy.faqPriceA(name, minPrice, maxPrice)
-          : `${name} offers on-site restaurant and bar dining (all-inclusive or à la carte depending on package).`,
+          : fallbackSleepMenuAnswer,
     },
     {
       question: copy.faqAlcoholQ(name),
@@ -1961,6 +2002,7 @@ export function buildBlogArticleSeo(params: {
 }
 
 import { TRUST_PAGES_I18N } from '../trustPagesI18n';
+import { SITEMAP_PAGE_I18N } from '../sitemapI18n';
 
 export type TrustPageKey = 'about' | 'contact' | 'privacy' | 'terms';
 
@@ -2013,6 +2055,51 @@ export function buildTrustPageSeo(pageKey: TrustPageKey, lang: AppLanguage): Seo
     breadcrumbs: [
       { name: homeLabel[lang], item: '/' },
       { name: pageCopy.title, item: canonical },
+    ],
+  };
+}
+
+export function buildSitemapPageSeo(lang: AppLanguage): SeoBundle {
+  const copy = SITEMAP_PAGE_I18N[lang];
+  const canonical = '/sitemap';
+  const fullUrl = `${BASE_URL}${localizePath(canonical, lang)}`;
+
+  const homeLabel: Record<AppLanguage, string> = {
+    en: 'Home',
+    fr: 'Accueil',
+    es: 'Inicio',
+    de: 'Startseite',
+    ar: 'الرئيسية',
+  };
+
+  const schemaData = {
+    name: copy.title,
+    description: smartDescription(copy.seoDescription, 155),
+    url: fullUrl,
+    inLanguage: lang,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: BASE_URL,
+    },
+  };
+
+  return {
+    title: composeTitle(copy.seoTitle, SITE_NAME, 60),
+    description: smartDescription(copy.seoDescription, 155),
+    canonical,
+    image: DEFAULT_OG_IMAGE,
+    h1: copy.title,
+    schemaType: 'CollectionPage',
+    schemaData,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      ...schemaData,
+    },
+    breadcrumbs: [
+      { name: homeLabel[lang], item: '/' },
+      { name: copy.title, item: canonical },
     ],
   };
 }

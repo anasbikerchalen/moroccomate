@@ -156,6 +156,8 @@
     "searchCityPlaceholder": "ابحث عن مدينة...",
     "noCitiesMatch": "لم يتم العثور على وجهات مطابقة لـ \"{{query}}\".",
     "pickCityAbove": "اختر مدينة من الأعلى للبدء",
+    "camelGuideDefault": "ابدأ من هنا! اختر فئة بالأسفل ومدينة بالأعلى.",
+    "camelGuidePickCity": "رائع! اختر الآن مدينتك من الأعلى.",
     "regions": {
       "all": "الكل (31)",
       "imperial": "🏰 مدن عتيقة وتراث",

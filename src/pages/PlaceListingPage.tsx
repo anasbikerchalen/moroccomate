@@ -321,7 +321,7 @@ export default function PlaceListingPage() {
 
   const categoryLabel = CATEGORY_LABELS_I18N[lang]?.[category!] || PLACE_CATEGORY_LABEL[category!];
   const isSleep = category === 'sleep';
-  const ownerAnswer = isSleep ? getStayOwnerAnswer(listing) : '';
+  const ownerAnswer = isSleep ? getStayOwnerAnswer(listing, lang) : '';
 
   const seoBundle = buildPlaceSeo({
     listing,
