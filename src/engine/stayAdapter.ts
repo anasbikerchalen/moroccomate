@@ -227,36 +227,56 @@ function deriveTraditionalSpaces(listing: any, lang: AppLanguage = 'en'): Proper
 // ---------------------------------------------------------------
 const BED_TYPE_MAP: Record<string, string> = {
   'king-size': 'King',
+  kings: 'King',
   king: 'King',
   'queen-size': 'Queen',
+  queens: 'Queen',
   queen: 'Queen',
+  doubles: 'Double',
   double: 'Double',
+  singles: 'Single',
   single: 'Single',
+  bunks: 'Bunk',
   bunk: 'Bunk',
+  twins: 'Twin',
   twin: 'Twin',
+  'sofa beds': 'Sofa Bed',
   'sofa bed': 'Sofa Bed',
+  sofas: 'Sofa Bed',
   sofa: 'Sofa Bed',
+  'canapés-lits': 'Sofa Bed',
   'canapé-lit': 'Sofa Bed',
+  'sofás cama': 'Sofa Bed',
   'sofá cama': 'Sofa Bed',
+  schlafsofas: 'Sofa Bed',
   schlafsofa: 'Sofa Bed',
+  'lits double': 'Double',
   'lit double': 'Double',
+  'lits simples': 'Single',
   'lit simple': 'Single',
   'lits jumeaux': 'Twin',
   jumeaux: 'Twin',
+  superposés: 'Bunk',
   superposé: 'Bunk',
   dobles: 'Double',
   doble: 'Double',
   individuales: 'Single',
   individual: 'Single',
+  simples: 'Single',
   simple: 'Single',
+  literas: 'Bunk',
   litera: 'Bunk',
+  doppelbetten: 'Double',
   doppelbett: 'Double',
   doppel: 'Double',
   einzelbetten: 'Single',
   einzelbett: 'Single',
   einzel: 'Single',
+  etagenbetten: 'Bunk',
   etagenbett: 'Bunk',
+  'أسرّة أريكة': 'Sofa Bed',
   'أريكة سرير': 'Sofa Bed',
+  أرائك: 'Sofa Bed',
   أريكة: 'Sofa Bed',
   كينغ: 'King',
   كوين: 'Queen',
@@ -273,7 +293,7 @@ function parseBeds(bedsString?: string): { bed_type: any; quantity: number }[] {
   if (!bedsString) return [{ bed_type: 'Double', quantity: 1 }];
   const beds: { bed_type: any; quantity: number }[] = [];
   const matches = bedsString.matchAll(
-    /(\d+)?\s*[x×]?\s*(?:(?:lits?|camas?|سرير|أسرة|أسرّة)\s+)?(king-size|queen-size|sofa bed|canapé-lit|sofá cama|schlafsofa|lit double|lit simple|lits jumeaux|doppelbett|einzelbetten|einzelbett|etagenbett|individuales|أريكة سرير|king|queen|double|single|bunk|twin|sofa|dobles|doble|doppel|einzel|individual|simple|jumeaux|superposé|litera|أريكة|كينغ|كوين|مزدوجة|مزدوج|توأم|طابقين|بطابقين|فردية|فردي)/gi
+    /(\d+)?\s*[x×]?\s*(?:(?:lits?|camas?|سرير|أسرة|أسرّة)\s+)?(king-size|queen-size|sofa beds|sofa bed|canapés-lits|canapé-lit|sofás cama|sofá cama|schlafsofas|schlafsofa|lits double|lit double|lits simples|lit simple|lits jumeaux|doppelbetten|doppelbett|einzelbetten|einzelbett|etagenbetten|etagenbett|individuales|أسرّة أريكة|أريكة سرير|kings|king|queens|queen|doubles|double|singles|single|bunks|bunk|twins|twin|sofas|sofa|dobles|doble|doppel|einzel|individual|simples|simple|jumeaux|superposés|superposé|literas|litera|أرائك|أريكة|كينغ|كوين|مزدوجة|مزدوج|توأم|طابقين|بطابقين|فردية|فردي)/gi
   );
   for (const m of matches) {
     const bedType = BED_TYPE_MAP[m[2].toLowerCase()] || 'Double';
@@ -461,7 +481,7 @@ function derivePolicies(listing: any, lang: AppLanguage = 'en') {
   const times = checkIn.match(/(\d{1,2}:\d{2})/g) || [];
   const checkInStart = times[0] || '14:00';
   const checkInEnd = times[1] || '23:00';
-  const checkOut = String(logistics.checkOut || '11:00').replace(/^(until|before|avant|antes de|vor|قبل)\s*/i, '') || '11:00';
+  const checkOut = String(logistics.checkOut || '11:00').replace(/^(until|before|avant|antes de (?:las\s+)?|vor|قبل)\s*/i, '') || '11:00';
 
   const paymentMethods: string[] = (Array.isArray(listing?.paymentMethods) ? listing.paymentMethods : []).map((m: string) => {
     const pm = String(m).toLowerCase();

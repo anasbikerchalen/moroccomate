@@ -55,6 +55,13 @@ export interface SitemapPageCopy {
   };
   emptyState: string;
   resetFilters: string;
+  exploreCity: string;
+  backToAtlas: string;
+  showMore: (remaining: number) => string;
+  showAllArticles: (count: number) => string;
+  showFewerArticles: string;
+  readJournal: string;
+  searchResultsTitle: string;
 }
 
 export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
@@ -116,6 +123,13 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
     },
     emptyState: 'No cities, places, or guides matched your current filter.',
     resetFilters: 'Reset filters',
+    exploreCity: 'Explore directory',
+    backToAtlas: 'All destinations',
+    showMore: (remaining) => `Show ${remaining} more`,
+    showAllArticles: (count) => `View all ${count} journal guides`,
+    showFewerArticles: 'Show fewer guides',
+    readJournal: 'Open Travel Journal',
+    searchResultsTitle: 'Matching Places & Guides',
   },
   fr: {
     seoTitle: 'Plan du site — Villes, Adresses & Guides au Maroc',
@@ -175,6 +189,13 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
     },
     emptyState: 'Aucune ville, adresse ou guide ne correspond à votre filtre.',
     resetFilters: 'Réinitialiser les filtres',
+    exploreCity: 'Explorer la destination',
+    backToAtlas: 'Toutes les destinations',
+    showMore: (remaining) => `Afficher ${remaining} de plus`,
+    showAllArticles: (count) => `Voir les ${count} articles du journal`,
+    showFewerArticles: 'Afficher moins',
+    readJournal: 'Ouvrir le Journal',
+    searchResultsTitle: 'Adresses & Guides correspondants',
   },
   es: {
     seoTitle: 'Mapa del sitio — Ciudades, Lugares y Guías en Marruecos',
@@ -234,6 +255,13 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
     },
     emptyState: 'Ninguna ciudad, lugar o guía coincide con tu filtro actual.',
     resetFilters: 'Restablecer filtros',
+    exploreCity: 'Explorar directorio',
+    backToAtlas: 'Todos los destinos',
+    showMore: (remaining) => `Mostrar ${remaining} más`,
+    showAllArticles: (count) => `Ver las ${count} guías del diario`,
+    showFewerArticles: 'Mostrar menos',
+    readJournal: 'Abrir Diario de Viaje',
+    searchResultsTitle: 'Lugares y Guías coincidentes',
   },
   de: {
     seoTitle: 'Sitemap — Alle Städte, Orte & Guides für Marokko',
@@ -293,6 +321,13 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
     },
     emptyState: 'Keine Städte, Orte oder Guides entsprechen diesem Filter.',
     resetFilters: 'Filter zurücksetzen',
+    exploreCity: 'Verzeichnis öffnen',
+    backToAtlas: 'Alle Reiseziele',
+    showMore: (remaining) => `${remaining} weitere anzeigen`,
+    showAllArticles: (count) => `Alle ${count} Journal-Guides ansehen`,
+    showFewerArticles: 'Weniger anzeigen',
+    readJournal: 'Zum Reisejournal',
+    searchResultsTitle: 'Passende Orte & Guides',
   },
   ar: {
     seoTitle: 'خريطة الموقع — جميع المدن والأماكن والأدلة بالمغرب',
@@ -352,5 +387,12 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
     },
     emptyState: 'لا توجد مدن أو أماكن أو أدلة مطابقة لخيارات البحث الحالية.',
     resetFilters: 'إعادة ضبط الفلاتر',
+    exploreCity: 'استكشاف الدليل',
+    backToAtlas: 'جميع الوجهات',
+    showMore: (remaining) => `عرض ${remaining} إضافية`,
+    showAllArticles: (count) => `عرض جميع المقالات (${count})`,
+    showFewerArticles: 'عرض أقل',
+    readJournal: 'تصفح مدونة السفر',
+    searchResultsTitle: 'الأماكن والأدلة المطابقة',
   },
 };

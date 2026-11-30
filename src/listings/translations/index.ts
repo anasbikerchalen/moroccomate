@@ -22,6 +22,11 @@ import { agadirSleepEs } from './sleep/agadir.sleep.es';
 import { agadirSleepDe } from './sleep/agadir.sleep.de';
 import { agadirSleepAr } from './sleep/agadir.sleep.ar';
 
+import { marrakechSleepFr } from './sleep/marrakech.sleep.fr';
+import { marrakechSleepEs } from './sleep/marrakech.sleep.es';
+import { marrakechSleepDe } from './sleep/marrakech.sleep.de';
+import { marrakechSleepAr } from './sleep/marrakech.sleep.ar';
+
 export type {
   NonDefaultListingLang,
   TranslatableWorryOverride,
@@ -67,6 +72,13 @@ registerCityCategory({
   es: agadirSleepEs,
   de: agadirSleepDe,
   ar: agadirSleepAr,
+});
+
+registerCityCategory({
+  fr: marrakechSleepFr,
+  es: marrakechSleepEs,
+  de: marrakechSleepDe,
+  ar: marrakechSleepAr,
 });
 
 function hasSubstantiveCopy(override: ListingLocaleOverride | undefined): boolean {

@@ -23,7 +23,7 @@ Translate every curated listing across **French (`fr`)**, **Spanish (`es`)**, **
 
 - **Total listings across 25 cities:** **1,868** (`Eat: 556` · `Sleep: 469` · `Shop: 312` · `Things to Do: 531`)
 - **Non-empty city/category batches:** **89**
-- **Completed batches:** **1 / 89** (`58 / 1,868` listings — **Agadir · Eat**)
+- **Completed batches:** **3 / 89** (`167` listings — **Agadir · Eat (58)**, **Agadir · Sleep (41)**, **Marrakech · Sleep (68)**)
 
 ---
 
@@ -33,8 +33,8 @@ Translate every curated listing across **French (`fr`)**, **Spanish (`es`)**, **
 
 | # | City | Eat (556) | Sleep (469) | Shop (312) | Things to Do (531) | Total | Notes |
 |---:|---|---|---|---|---|---:|---|
-| 1 | **Agadir** (`agadir`) | [x] Eat (58) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (32) | 135 | Eat completed (`agadir.eat.{fr,es,de,ar}.ts`) |
-| 2 | **Marrakech** (`marrakech`) | [ ] Eat (33) | [ ] Sleep (21) | [ ] Shop (12) | [ ] Things (15) | 81 | High-traffic priority |
+| 1 | **Agadir** (`agadir`) | [x] Eat (58) | [x] Sleep (41) | [ ] Shop (25) | [ ] Things (32) | 156 | Eat & Sleep completed (`agadir.eat.*`, `agadir.sleep.*`) |
+| 2 | **Marrakech** (`marrakech`) | [ ] Eat (33) | [x] Sleep (68) | [ ] Shop (12) | [ ] Things (15) | 128 | Sleep completed (`marrakech.sleep.{fr,es,de,ar}.ts`) |
 | 3 | **Casablanca** (`casablanca`) | [ ] Eat (62) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (43) | 150 | Largest single city count |
 | 4 | **Fes** (`fes`) | [ ] Eat (25) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (25) | 95 | |
 | 5 | **Tangier** (`tangier`) | [ ] Eat (26) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (25) | 96 | |
@@ -64,3 +64,5 @@ Translate every curated listing across **French (`fr`)**, **Spanish (`es`)**, **
 ## Completed Log
 
 - **Agadir — Eat (58 listings · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/eat/agadir.eat.{fr,es,de,ar}.ts`.
+- **Agadir — Sleep (41 listings & 7 menus · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/sleep/agadir.sleep.{fr,es,de,ar}.ts`.
+- **Marrakech — Sleep (68 listings · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/sleep/marrakech.sleep.{fr,es,de,ar}.ts` (`m-sleep-1` through `m-sleep-68`).
