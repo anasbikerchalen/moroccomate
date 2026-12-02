@@ -27,6 +27,11 @@ import { marrakechSleepEs } from './sleep/marrakech.sleep.es';
 import { marrakechSleepDe } from './sleep/marrakech.sleep.de';
 import { marrakechSleepAr } from './sleep/marrakech.sleep.ar';
 
+import { casablancaSleepFr } from './sleep/casablanca.sleep.fr';
+import { casablancaSleepEs } from './sleep/casablanca.sleep.es';
+import { casablancaSleepDe } from './sleep/casablanca.sleep.de';
+import { casablancaSleepAr } from './sleep/casablanca.sleep.ar';
+
 export type {
   NonDefaultListingLang,
   TranslatableWorryOverride,
@@ -79,6 +84,13 @@ registerCityCategory({
   es: marrakechSleepEs,
   de: marrakechSleepDe,
   ar: marrakechSleepAr,
+});
+
+registerCityCategory({
+  fr: casablancaSleepFr,
+  es: casablancaSleepEs,
+  de: casablancaSleepDe,
+  ar: casablancaSleepAr,
 });
 
 function hasSubstantiveCopy(override: ListingLocaleOverride | undefined): boolean {

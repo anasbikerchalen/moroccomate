@@ -6,6 +6,7 @@ import { agadirEat } from './eat/agadir.eat';
 import { marrakechEat } from './eat/marrakech.eat';
 import { casablancaEat } from './eat/casablanca.eat';
 import { resolveEatWorries } from '../utils/eatWorriesResolver';
+import { getPlaceIndex } from './placeRoutes';
 import type { EatListing } from './types';
 
 const TARGET_LISTING_SPECS: Array<{
@@ -212,5 +213,34 @@ test('public/sitemap.xml includes localized fr/es/de/ar URLs for Agadir Eat and 
     assert.ok(blockByLoc.has(sitemapLoc), `Missing localized /sitemap URL in sitemap.xml: ${sitemapLoc}`);
   }
 });
+
+test('public/sitemap.xml includes localized fr/es/de/ar URLs for all 31 Casablanca Sleep stays', () => {
+  const sitemapPath = resolve(process.cwd(), 'public', 'sitemap.xml');
+  const xml = readFileSync(sitemapPath, 'utf8');
+
+  const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  const blockByLoc = new Map<string, string>();
+  for (const block of urlBlocks) {
+    const locMatch = block.match(/<loc>([^<]+)<\/loc>/);
+    if (locMatch) blockByLoc.set(locMatch[1], block);
+  }
+
+  const casaSleepIndex = getPlaceIndex('casablanca', 'sleep');
+  assert.equal(casaSleepIndex.bySlug.size, 31, 'Expected 31 Casablanca sleep slugs');
+
+  for (const slug of casaSleepIndex.bySlug.keys()) {
+    for (const prefix of ['', '/fr', '/es', '/de', '/ar']) {
+      const stayLoc = `https://www.moroccanmate.com${prefix}/place/casablanca/sleep/${slug}`;
+      const block = blockByLoc.get(stayLoc);
+      assert.ok(block, `Missing localized Casablanca Stay URL in sitemap.xml: ${stayLoc}`);
+      assert.match(block, /hreflang="fr"/);
+      assert.match(block, /hreflang="es"/);
+      assert.match(block, /hreflang="de"/);
+      assert.match(block, /hreflang="ar"/);
+      assert.match(block, /hreflang="x-default"/);
+    }
+  }
+});
+
 
 
