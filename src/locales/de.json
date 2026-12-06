@@ -138,7 +138,8 @@
     "blog": "Blog",
     "blogTitle": "Moroccan Mate Blog lesen",
     "independentGuide": "Unabhängiger Marokko-Guide",
-    "chooseLanguage": "Sprache"
+    "chooseLanguage": "Sprache",
+    "clear": "Suche löschen"
   },
   "home": {
     "brandTagline": "Echte Orte. Lokales Flair.",
@@ -223,7 +224,8 @@
           "body": "Königsstädte, Surfspots und Wüstentore mit exakten GPS-Entfernungen zu wichtigen Punkten."
         }
       ]
-    }
+    },
+    "pickCityForCategory": "Wähle jetzt eine Stadt für {{category}}"
   },
   "finder": {
     "title": "Finder",
@@ -285,7 +287,34 @@
     "fallbackTypeFood": "Restaurant",
     "fallbackTypeSleep": "Unterkunft",
     "fallbackTypeShopping": "Handwerksladen",
-    "fallbackTypeThings": "Sehenswürdigkeit"
+    "fallbackTypeThings": "Sehenswürdigkeit",
+    "sortBestMatch": "Beste Übereinstimmung",
+    "editQuiz": "Quiz bearbeiten",
+    "resetProfile": "Zurücksetzen",
+    "exactSummary": "{{exact}} von {{total}} exakten Treffern",
+    "closestMatchesHeading": "Ähnlichste Empfehlungen",
+    "relaxedNotice": "„{{label}}“ wurde zuerst gelockert, damit du starke Optionen nach %-Match siehst.",
+    "removeConstraint": "„{{label}}“ entfernen",
+    "matchPercentLabel": "{{pct}}% Match",
+    "tierStrong": "Stark",
+    "tierGood": "Gut",
+    "tierClose": "Nah",
+    "distanceGpsTooltip": "Luftlinie von deinem Standort",
+    "distanceCenterTooltip": "Luftlinie vom Stadtzentrum",
+    "removeFilterAria": "{{label}} entfernen",
+    "filterChips": {
+      "vegetarian": "Vegetarisch",
+      "halal": "Halal",
+      "servesAlcohol": "Alkoholausschank",
+      "pool": "Pool",
+      "ac": "Klimaanlage",
+      "verified": "Verifiziert",
+      "fixedPrice": "Festpreis",
+      "lowPressure": "Entspannt",
+      "kidFriendly": "Kinderfreundlich",
+      "accessible": "Barrierefrei",
+      "openNow": "Jetzt geöffnet"
+    }
   },
   "quiz": {
     "loadingSteps": "Quiz-Schritte werden geladen...",
@@ -317,7 +346,14 @@
       "betterSub": "Die du lieben wirst",
       "privateTitle": "Privat & sicher",
       "privateSub": "Deine Daten sind geschützt"
-    }
+    },
+    "liveMatchCount": "{{count}} Treffer",
+    "zeroMatchNotice": "Noch kein exakter Treffer – wir zeigen dir automatisch die besten Alternativen.",
+    "narrowMatchNotice": "Nur {{count}} exakte Treffer – wir zeigen auch die ähnlichsten Optionen.",
+    "singleSelectAutoHint": "Tippe auf eine Option, um automatisch fortzufahren",
+    "skipStep": "Überspringen",
+    "continueSelected": "Weiter ({{count}})",
+    "seeClosestMatches": "Ähnlichste ansehen"
   },
   "subcategory": {
     "backToFinder": "Zurück zum Finder",
@@ -442,7 +478,7 @@
     "exploreShopping": "Shopping ansehen",
     "discoverMore": "Mehr entdecken",
     "moreInCategory": "Weitere {{category}} in {{city}}",
-    "viewAllInCity": "Alle in {{city}} ansehen",
+    "viewAllInCity": "Alle {{category}} in {{city}} ansehen",
     "exploreByCategory": "{{city}} nach Kategorie & Interesse entdecken",
     "foodIn": "Essen in {{city}}",
     "staysIn": "Übernachten in {{city}}",
@@ -471,5 +507,12 @@
     "heading": "Diese Seite ist falsch abgebogen",
     "description": "Die gesuchte Seite existiert nicht — aber dein nächster Lieblingsort in Marokko wartet schon.",
     "backToHome": "Zur Startseite"
+  },
+  "errorBoundary": {
+    "unavailable": "{{name}} nicht verfügbar",
+    "title": "Etwas ist schiefgelaufen",
+    "description": "Beim Laden dieses Bereichs ist ein unerwarteter Fehler aufgetreten. Du kannst es erneut versuchen oder zur Startseite zurückkehren.",
+    "tryAgain": "Erneut versuchen",
+    "returnHome": "Zur Startseite"
   }
 }

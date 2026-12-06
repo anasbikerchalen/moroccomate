@@ -1,5 +1,7 @@
 import type { AppLanguage } from '../../utils/localeRouting';
 import type { QuizOption, QuizQuestion } from './questions';
+import { SLEEP_QUIZ_TRANSLATIONS } from './sleepQuiz';
+import { SHOP_QUIZ_TRANSLATIONS } from './shopQuiz';
 
 type NonEnLang = Exclude<AppLanguage, 'en'>;
 
@@ -3049,13 +3051,24 @@ const CITY_PICK_LABEL_TRANSLATIONS: Record<string, Record<NonEnLang, string>> = 
   'Wool Blankets': { fr: 'Couvertures en laine', es: 'Mantas de lana', de: 'Wolldecken', ar: 'أغطية صوفية' },
 };
 
+function lookupQuestionTranslation(
+  questionId: string,
+  lang: NonEnLang
+): QuestionTranslation | undefined {
+  return (
+    QUIZ_TRANSLATIONS[questionId]?.[lang] ||
+    SLEEP_QUIZ_TRANSLATIONS[questionId]?.[lang] ||
+    SHOP_QUIZ_TRANSLATIONS[questionId]?.[lang]
+  );
+}
+
 export function translateQuizOption(
   questionId: string,
   option: QuizOption,
   lang: AppLanguage
 ): QuizOption {
   if (lang === 'en') return option;
-  const translated = QUIZ_TRANSLATIONS[questionId]?.[lang]?.options?.[option.id];
+  const translated = lookupQuestionTranslation(questionId, lang)?.options?.[option.id];
   if (!translated) return option;
   return {
     ...option,
@@ -3069,7 +3082,7 @@ export function translateQuizQuestion(
   lang: AppLanguage
 ): QuizQuestion {
   if (lang === 'en') return question;
-  const entry = QUIZ_TRANSLATIONS[question.id]?.[lang];
+  const entry = lookupQuestionTranslation(question.id, lang);
   if (!entry) return question;
   return {
     ...question,
@@ -3085,7 +3098,7 @@ export function translateQuizOptionLabel(
   lang: AppLanguage
 ): string {
   if (lang === 'en') return fallback;
-  return QUIZ_TRANSLATIONS[questionId]?.[lang]?.options?.[optionId]?.label || fallback;
+  return lookupQuestionTranslation(questionId, lang)?.options?.[optionId]?.label || fallback;
 }
 
 export function translateCityPickLabel(

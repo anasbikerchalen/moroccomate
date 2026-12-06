@@ -27,15 +27,54 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
   const width = 440;
   const height = 300;
   const centerX = width / 2;
-  const centerY = height / 2 + 10;
+  const centerY = height / 2 + 8;
 
-  // Preset or dynamic spatial layout based on relative angle & distance
-  const defaultPositions = [
-    { x: centerX + 5, y: 70 },      // Top (e.g. Jemaa el-Fna)
-    { x: 95, y: 165 },             // Left (e.g. Souks)
-    { x: 350, y: 175 },            // Right (e.g. Taxi Station)
-    { x: centerX + 10, y: 250 },   // Bottom (e.g. Train Station)
-  ];
+  // Collision-free layouts for 1..6 landmarks keeping center stay label, N compass, and top-right hint clear
+  const getNodeLayout = (idx: number, total: number): { x: number; y: number; labelPos: 'above' | 'below' } => {
+    const layouts: Record<number, Array<{ x: number; y: number; labelPos: 'above' | 'below' }>> = {
+      1: [{ x: 215, y: 56, labelPos: 'above' }],
+      2: [
+        { x: 94, y: 136, labelPos: 'below' },
+        { x: 346, y: 136, labelPos: 'below' },
+      ],
+      3: [
+        { x: 215, y: 56, labelPos: 'above' },
+        { x: 94, y: 205, labelPos: 'below' },
+        { x: 346, y: 205, labelPos: 'below' },
+      ],
+      4: [
+        { x: 215, y: 58, labelPos: 'above' },
+        { x: 88, y: 152, labelPos: 'below' },
+        { x: 352, y: 152, labelPos: 'below' },
+        { x: 220, y: 244, labelPos: 'below' },
+      ],
+      5: [
+        { x: 215, y: 54, labelPos: 'above' },
+        { x: 352, y: 112, labelPos: 'below' },
+        { x: 334, y: 230, labelPos: 'below' },
+        { x: 108, y: 230, labelPos: 'below' },
+        { x: 88, y: 112, labelPos: 'below' },
+      ],
+      6: [
+        { x: 215, y: 52, labelPos: 'above' },
+        { x: 352, y: 102, labelPos: 'below' },
+        { x: 352, y: 204, labelPos: 'below' },
+        { x: 220, y: 248, labelPos: 'below' },
+        { x: 88, y: 204, labelPos: 'below' },
+        { x: 88, y: 102, labelPos: 'below' },
+      ],
+    };
+
+    const preset = layouts[Math.min(6, Math.max(1, total))];
+    if (preset && preset[idx]) {
+      return preset[idx];
+    }
+
+    const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / Math.max(1, total);
+    const x = centerX + Math.cos(angle) * 135;
+    const y = centerY + Math.sin(angle) * 92;
+    return { x, y, labelPos: y < centerY - 40 ? 'above' : 'below' };
+  };
 
   // Helper to get category badge colors matching mockup
   const getCategoryTheme = (category: string, index: number) => {
@@ -143,10 +182,7 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
       >
         {/* Connecting dotted lines from center stay to nearby places */}
         {nearbyPlaces.map((place, idx) => {
-          const pos = defaultPositions[idx] || {
-            x: centerX + Math.cos((idx * 2 * Math.PI) / nearbyPlaces.length) * 110,
-            y: centerY + Math.sin((idx * 2 * Math.PI) / nearbyPlaces.length) * 85
-          };
+          const pos = getNodeLayout(idx, nearbyPlaces.length);
           const isHighlighted = hoveredPlaceId === place.id || activeTooltip === place.id;
 
           return (
@@ -186,9 +222,9 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
           {/* Center Property Name Label Box */}
           <g transform={`translate(${centerX}, ${centerY + 34})`}>
             <rect
-              x="-65"
+              x="-68"
               y="-12"
-              width="130"
+              width="136"
               height="24"
               rx="12"
               fill="#ffffff"
@@ -209,12 +245,11 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
 
         {/* Peripheral Nearby Places Nodes */}
         {nearbyPlaces.map((place, idx) => {
-          const pos = defaultPositions[idx] || {
-            x: centerX + Math.cos((idx * 2 * Math.PI) / nearbyPlaces.length) * 110,
-            y: centerY + Math.sin((idx * 2 * Math.PI) / nearbyPlaces.length) * 85
-          };
+          const pos = getNodeLayout(idx, nearbyPlaces.length);
           const theme = getCategoryTheme(place.category, idx);
           const isHighlighted = hoveredPlaceId === place.id || activeTooltip === place.id;
+          const pillX = Math.max(74, Math.min(width - 74, pos.x));
+          const pillY = pos.labelPos === 'above' ? Math.max(24, pos.y - 28) : Math.min(height - 20, pos.y + 27);
 
           return (
             <g
@@ -274,7 +309,7 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
                 const modeShort = mode === 'drive' ? ui.logistics.minDriveShort(mins) : ui.logistics.minWalkShort(mins);
                 const shortName = place.name.length > 13 ? place.name.slice(0, 12) + '…' : place.name;
                 return (
-                  <g transform={`translate(${pos.x}, ${pos.y > centerY ? pos.y + 26 : pos.y - 20})`}>
+                  <g transform={`translate(${pillX}, ${pillY})`}>
                     <rect
                       x="-68"
                       y="-11"

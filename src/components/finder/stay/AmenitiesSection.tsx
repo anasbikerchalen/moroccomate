@@ -119,7 +119,12 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
                 {wifi.quality || ui.stay.amenities.defaultWifiQuality}
               </p>
               <p className="text-[#786b5b]">
-                {wifi.location ? ui.stay.amenities.insidePrefix(wifi.location) : ui.stay.amenities.defaultWifiLocation}
+                {wifi.location
+                  ? /^(inside|dans|en|in|في)\s+/i.test(wifi.location) ||
+                    wifi.location === ui.stay.amenities.defaultWifiLocation
+                    ? wifi.location
+                    : ui.stay.amenities.insidePrefix(wifi.location)
+                  : ui.stay.amenities.defaultWifiLocation}
               </p>
             </div>
           </div>

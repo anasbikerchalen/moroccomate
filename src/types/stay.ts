@@ -140,6 +140,8 @@ export interface RoomDetails {
   view_label?: string; // e.g., "Courtyard view", "Ocean view"
   max_guests: number;
   room_size_sqm?: number;
+  room_price_eur?: number;
+  urgent_text?: string;
 }
 
 // ==========================================
@@ -279,6 +281,7 @@ export interface StayListing {
   walking_distance: NearbyPlace[];
   traditional_spaces: PropertyFeature[];
   room_details: RoomDetails;
+  room_types?: RoomDetails[];
   amenities: PropertyAmenities;
   policies: PropertyPolicies;
   visibility: SectionVisibilityFlags;

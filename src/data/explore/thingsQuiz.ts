@@ -434,28 +434,28 @@ export const matchesThingsQuizAnswer = (item: any, optionId: string): boolean =>
 // shows the pending placeholder — never a fake or unrelated image.
 // ═══════════════════════════════════════════════════════════════════
 
-import thingsQuizCulture from '../../assets/images/quizzes/things/things_quiz_culture.jpg';
-import thingsQuizAdventureOutdoors from '../../assets/images/quizzes/things/things_quiz_adventure_outdoors.jpg';
-import thingsQuizWellness from '../../assets/images/quizzes/things/things_quiz_wellness.jpg';
-import thingsQuizHistoryHeritage from '../../assets/images/quizzes/things/things_quiz_history_heritage.jpg';
-import thingsQuizMedina from '../../assets/images/quizzes/things/things_quiz_medina.jpg';
-import thingsQuizGroupSolo from '../../assets/images/quizzes/things/things_quiz_group_solo.jpg';
-import thingsQuizGroupCouple from '../../assets/images/quizzes/things/things_quiz_group_couple.jpg';
-import thingsQuizGroupFamily from '../../assets/images/quizzes/things/things_quiz_group_family.jpg';
-import thingsQuizGroupFriends from '../../assets/images/quizzes/things/things_quiz_group_friends.jpg';
-import thingsQuizLocalGenuine from '../../assets/images/quizzes/things/things_quiz_local_genuine.jpg';
-import thingsQuizCoastal from '../../assets/images/quizzes/things/things_quiz_coastal.jpg';
-import thingsQuizNature from '../../assets/images/quizzes/things/things_quiz_nature.jpg';
-import thingsQuizDesert from '../../assets/images/quizzes/things/things_quiz_desert.jpg';
-import thingsQuizRelaxed from '../../assets/images/quizzes/things/things_quiz_relaxed.jpg';
-import thingsQuizHighEnergy from '../../assets/images/quizzes/things/things_quiz_high_energy.jpg';
-import thingsQuizAdventure from '../../assets/images/quizzes/things/things_quiz_adventure.jpg';
-import thingsQuizHammamWellness from '../../assets/images/quizzes/things/things_quiz_hammam_wellness.jpg';
-import thingsQuizFoodCooking from '../../assets/images/quizzes/things/things_quiz_food_cooking.jpg';
-import thingsQuizZen from '../../assets/images/quizzes/things/things_quiz_zen.jpg';
-import thingsQuizAuthentic from '../../assets/images/quizzes/things/things_quiz_authentic.jpg';
-import thingsLifestylePremium from '../../assets/images/quizzes/things/things_lifestyle_premium_1787150784925.jpg';
-import thingsQuizEasyUnhurried from '../../assets/images/quizzes/things/things_quiz_easy_unhurried.jpg';
+import thingsQuizCulture from '../../assets/images/quizzes/things/things_quiz_culture.webp';
+import thingsQuizAdventureOutdoors from '../../assets/images/quizzes/things/things_quiz_adventure_outdoors.webp';
+import thingsQuizWellness from '../../assets/images/quizzes/things/things_quiz_wellness.webp';
+import thingsQuizHistoryHeritage from '../../assets/images/quizzes/things/things_quiz_history_heritage.webp';
+import thingsQuizMedina from '../../assets/images/quizzes/things/things_quiz_medina.webp';
+import thingsQuizGroupSolo from '../../assets/images/quizzes/things/things_quiz_group_solo.webp';
+import thingsQuizGroupCouple from '../../assets/images/quizzes/things/things_quiz_group_couple.webp';
+import thingsQuizGroupFamily from '../../assets/images/quizzes/things/things_quiz_group_family.webp';
+import thingsQuizGroupFriends from '../../assets/images/quizzes/things/things_quiz_group_friends.webp';
+import thingsQuizLocalGenuine from '../../assets/images/quizzes/things/things_quiz_local_genuine.webp';
+import thingsQuizCoastal from '../../assets/images/quizzes/things/things_quiz_coastal.webp';
+import thingsQuizNature from '../../assets/images/quizzes/things/things_quiz_nature.webp';
+import thingsQuizDesert from '../../assets/images/quizzes/things/things_quiz_desert.webp';
+import thingsQuizRelaxed from '../../assets/images/quizzes/things/things_quiz_easy_unhurried.webp';
+import thingsQuizHighEnergy from '../../assets/images/quizzes/things/things_quiz_full_send.webp';
+import thingsQuizAdventure from '../../assets/images/quizzes/things/things_quiz_adventure.webp';
+import thingsQuizHammamWellness from '../../assets/images/quizzes/things/things_quiz_hammam_wellness.webp';
+import thingsQuizFoodCooking from '../../assets/images/quizzes/things/things_quiz_food_cooking.webp';
+import thingsQuizZen from '../../assets/images/quizzes/things/things_quiz_zen_chill.webp';
+import thingsQuizAuthentic from '../../assets/images/quizzes/things/things_quiz_local_genuine.webp';
+import thingsLifestylePremium from '../../assets/images/quizzes/things/things_lifestyle_premium_1787150784925.webp';
+import thingsQuizEasyUnhurried from '../../assets/images/quizzes/things/things_quiz_easy_unhurried.webp';
 
 /** Option id → existing image that fits (unmapped ids render the pending placeholder) */
 export const THINGS_QUIZ_OPTION_IMAGES: Record<string, string> = {

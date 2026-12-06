@@ -25,11 +25,11 @@ const rateBuckets = new Map<string, number[]>();
 const VALID_LANGS = new Set(['en', 'fr', 'es', 'de', 'ar']);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function stripHeaderControls(value: string): string {
+export function stripHeaderControls(value: string): string {
   return value.replace(/[\r\n\t]+/g, ' ').trim();
 }
 
-function escapeHtml(text: string): string {
+export function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

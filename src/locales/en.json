@@ -138,7 +138,8 @@
     "blog": "Blog",
     "blogTitle": "Read the Moroccan Mate Blog",
     "independentGuide": "Independent Morocco Guide",
-    "chooseLanguage": "Language"
+    "chooseLanguage": "Language",
+    "clear": "Clear search"
   },
   "home": {
     "brandTagline": "Real places. Local vibes.",
@@ -223,7 +224,8 @@
           "body": "Explore imperial medinas, Atlantic surf towns, and Sahara gateways with real GPS landmark distances."
         }
       ]
-    }
+    },
+    "pickCityForCategory": "Now pick a city for {{category}}"
   },
   "finder": {
     "title": "Finder",
@@ -285,7 +287,34 @@
     "fallbackTypeFood": "Dining Spot",
     "fallbackTypeSleep": "Stay",
     "fallbackTypeShopping": "Artisan Shop",
-    "fallbackTypeThings": "Attraction"
+    "fallbackTypeThings": "Attraction",
+    "sortBestMatch": "Best Match",
+    "editQuiz": "Edit quiz",
+    "resetProfile": "Reset",
+    "exactSummary": "{{exact}} of {{total}} exact matches",
+    "closestMatchesHeading": "Showing your closest matches",
+    "relaxedNotice": "Relaxed \"{{label}}\" first so you still see strong options ranked by % match.",
+    "removeConstraint": "Remove \"{{label}}\"",
+    "matchPercentLabel": "{{pct}}% match",
+    "tierStrong": "Strong",
+    "tierGood": "Good",
+    "tierClose": "Close",
+    "distanceGpsTooltip": "Straight-line distance from your location",
+    "distanceCenterTooltip": "Straight-line distance from city center",
+    "removeFilterAria": "Remove {{label}}",
+    "filterChips": {
+      "vegetarian": "Vegetarian",
+      "halal": "Halal",
+      "servesAlcohol": "Serves Alcohol",
+      "pool": "Pool",
+      "ac": "A/C",
+      "verified": "Verified",
+      "fixedPrice": "Fixed Price",
+      "lowPressure": "Low Pressure",
+      "kidFriendly": "Kid Friendly",
+      "accessible": "Accessible",
+      "openNow": "Open Now"
+    }
   },
   "quiz": {
     "loadingSteps": "Loading quiz steps...",
@@ -317,7 +346,14 @@
       "betterSub": "You'll love",
       "privateTitle": "Private & secure",
       "privateSub": "Your data is safe"
-    }
+    },
+    "liveMatchCount": "{{count}} matches",
+    "zeroMatchNotice": "No exact match yet — we will rank your closest options automatically.",
+    "narrowMatchNotice": "Only {{count}} exact matches — we will also show your closest options.",
+    "singleSelectAutoHint": "Tap one to continue automatically",
+    "skipStep": "Skip",
+    "continueSelected": "Continue ({{count}})",
+    "seeClosestMatches": "See closest matches"
   },
   "subcategory": {
     "backToFinder": "Back to Finder",
@@ -471,5 +507,12 @@
     "heading": "This page took a wrong turn",
     "description": "The page you're looking for doesn't exist — but your next favorite Moroccan spot is still waiting.",
     "backToHome": "Back to Home"
+  },
+  "errorBoundary": {
+    "unavailable": "{{name}} Unavailable",
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred while rendering this section. You can try again or return to the home page.",
+    "tryAgain": "Try Again",
+    "returnHome": "Return Home"
   }
 }

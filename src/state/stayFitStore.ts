@@ -24,6 +24,7 @@ export interface StayFitState {
   toggleSkipQuestion: (questionId: string) => void;
   toggleMustHave: (questionId: string) => void;
   markCompleted: () => void;
+  seedFromSleepQuiz: (bubbles: StayFitBubbleId[], seededAnswers: StayFitAnswerMap) => void;
   resetQuiz: () => void;
 }
 
@@ -136,6 +137,24 @@ export const useStayFitStore = create<StayFitState>()(
         }),
 
       markCompleted: () => set({ completedAt: Date.now() }),
+
+      seedFromSleepQuiz: (bubbles, seededAnswers) =>
+        set((state) => {
+          // Do not overwrite an already-completed Stay Fit assessment
+          if (state.completedAt !== null) return state;
+          const mergedAnswers: StayFitAnswerMap = { ...state.answers };
+          for (const [qId, ans] of Object.entries(seededAnswers)) {
+            const existing = mergedAnswers[qId];
+            if (!existing || (!existing.skipped && existing.selectedOptionIds.length === 0)) {
+              mergedAnswers[qId] = ans;
+            }
+          }
+          const mergedBubbles = Array.from(new Set([...state.selectedBubbles, ...bubbles]));
+          return {
+            selectedBubbles: mergedBubbles,
+            answers: mergedAnswers,
+          };
+        }),
 
       resetQuiz: () =>
         set({

@@ -23,7 +23,7 @@ Translate every curated listing across **French (`fr`)**, **Spanish (`es`)**, **
 
 - **Total listings across 25 cities:** **1,868** (`Eat: 556` · `Sleep: 469` · `Shop: 312` · `Things to Do: 531`)
 - **Non-empty city/category batches:** **89**
-- **Completed batches:** **3 / 89** (`167` listings — **Agadir · Eat (58)**, **Agadir · Sleep (41)**, **Marrakech · Sleep (68)**)
+- **Completed batches:** **5 / 89** (`228` listings — **Agadir · Eat (58)**, **Agadir · Sleep (41)**, **Marrakech · Sleep (68)**, **Casablanca · Sleep (31)**, **Chefchaouen · Sleep (30)**)
 
 ---
 
@@ -35,12 +35,12 @@ Translate every curated listing across **French (`fr`)**, **Spanish (`es`)**, **
 |---:|---|---|---|---|---|---:|---|
 | 1 | **Agadir** (`agadir`) | [x] Eat (58) | [x] Sleep (41) | [ ] Shop (25) | [ ] Things (32) | 156 | Eat & Sleep completed (`agadir.eat.*`, `agadir.sleep.*`) |
 | 2 | **Marrakech** (`marrakech`) | [ ] Eat (33) | [x] Sleep (68) | [ ] Shop (12) | [ ] Things (15) | 128 | Sleep completed (`marrakech.sleep.{fr,es,de,ar}.ts`) |
-| 3 | **Casablanca** (`casablanca`) | [ ] Eat (62) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (43) | 150 | Largest single city count |
+| 3 | **Casablanca** (`casablanca`) | [ ] Eat (62) | [x] Sleep (31) | [ ] Shop (25) | [ ] Things (43) | 161 | Largest single city count; Sleep completed (`casablanca.sleep.*`) |
 | 4 | **Fes** (`fes`) | [ ] Eat (25) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (25) | 95 | |
 | 5 | **Tangier** (`tangier`) | [ ] Eat (26) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (25) | 96 | |
 | 6 | **Rabat** (`rabat`) | [ ] Eat (26) | [ ] Sleep (20) | [ ] Shop (25) | [ ] Things (25) | 96 | |
 | 7 | **Essaouira** (`essaouira`) | [ ] Eat (20) | [ ] Sleep (20) | [ ] Shop (24) | [ ] Things (25) | 89 | |
-| 8 | **Chefchaouen** (`chefchaouen`) | [ ] Eat (20) | [ ] Sleep (20) | [ ] Shop (21) | [ ] Things (43) | 104 | |
+| 8 | **Chefchaouen** (`chefchaouen`) | [ ] Eat (20) | [x] Sleep (30) | [ ] Shop (21) | [ ] Things (43) | 114 | Sleep completed (`chefchaouen.sleep.{fr,es,de,ar}.ts`) |
 | 9 | **Meknes** (`meknes`) | [ ] Eat (34) | [ ] Sleep (20) | [ ] Shop (15) | [ ] Things (26) | 95 | |
 | 10 | **Ouarzazate** (`ouarzazate`) | [ ] Eat (33) | [ ] Sleep (20) | [ ] Shop (14) | [ ] Things (25) | 92 | |
 | 11 | **Al Hoceima** (`al_hoceima`) | [ ] Eat (30) | [ ] Sleep (20) | [ ] Shop (12) | [ ] Things (42) | 104 | |
@@ -66,3 +66,5 @@ Translate every curated listing across **French (`fr`)**, **Spanish (`es`)**, **
 - **Agadir — Eat (58 listings · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/eat/agadir.eat.{fr,es,de,ar}.ts`.
 - **Agadir — Sleep (41 listings & 7 menus · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/sleep/agadir.sleep.{fr,es,de,ar}.ts`.
 - **Marrakech — Sleep (68 listings · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/sleep/marrakech.sleep.{fr,es,de,ar}.ts` (`m-sleep-1` through `m-sleep-68`).
+- **Casablanca — Sleep (31 listings · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/sleep/casablanca.sleep.{fr,es,de,ar}.ts`.
+- **Chefchaouen — Sleep (30 listings · `fr`, `es`, `de`, `ar`)**: Translated & registered in `src/listings/translations/sleep/chefchaouen.sleep.{fr,es,de,ar}.ts` (`ch-sleep-1` through `ch-sleep-30`) — completed 2026-12-06.

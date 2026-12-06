@@ -10,21 +10,27 @@ import HubErrorBoundary from './components/ui/HubErrorBoundary.tsx';
 
 declare global {
   interface Window {
-    gtag?: (command: 'config', measurementId: string, params: { page_path: string }) => void;
+    gtag?: (
+      command: 'config' | 'event',
+      targetOrEvent: string,
+      params?: Record<string, any>
+    ) => void;
   }
 }
 
-const initialTrackedPath = typeof window !== 'undefined' ? window.location.pathname : '';
+const initialTrackedPath =
+  typeof window !== 'undefined' ? window.location.pathname + window.location.search : '';
 
 function PageViewTracker() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const lastTrackedPathRef = React.useRef(initialTrackedPath);
 
   useEffect(() => {
-    if (pathname === lastTrackedPathRef.current) return;
-    lastTrackedPathRef.current = pathname;
-    window.gtag?.('config', 'G-VRGKPQYHYC', { page_path: pathname });
-  }, [pathname]);
+    const fullPath = pathname + search;
+    if (fullPath === lastTrackedPathRef.current) return;
+    lastTrackedPathRef.current = fullPath;
+    window.gtag?.('config', 'G-VRGKPQYHYC', { page_path: fullPath });
+  }, [pathname, search]);
 
   return null;
 }

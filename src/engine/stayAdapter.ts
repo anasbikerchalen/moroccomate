@@ -11,11 +11,13 @@
  * Also exposes small helpers the Finder cards and Quiz use to read the
  * new structured fields in one place.
  */
-import type { StayListing, PropertyType, NearbyPlace, PropertyFeature } from '../types/stay';
+import type { StayListing, PropertyType, NearbyPlace, PropertyFeature, RoomDetails } from '../types/stay';
+import type { PlaceReviewsData, SourceRatingSummary } from '../types/reviews';
 import { getWalkingDistancePlaces } from './proximityEngine';
 import { cityMap } from '../data/cities';
 import type { AppLanguage } from '../utils/localeRouting';
 import { getPlaceUiCopy, localizeCityName } from '../data/placeUiI18n';
+import { isOtaBookingUrl } from '../utils/stayAffiliate';
 
 // ---------------------------------------------------------------
 // Property type mapping (old AccommodationType → template PropertyType)
@@ -305,18 +307,56 @@ function parseBeds(bedsString?: string): { bed_type: any; quantity: number }[] {
   return beds.length ? beds : [{ bed_type: 'Double', quantity: 1 }];
 }
 
-function parseViewType(view?: string): { view_type: any; view_label?: string } {
-  if (!view) return { view_type: 'courtyard', view_label: undefined };
-  const v = view.toLowerCase();
-  if (/sea|ocean|mer|mar\b|meer|atlant|بحر|محيط/.test(v)) return { view_type: 'sea', view_label: view };
-  if (/mountain|montagne|montaña|berg|جبل/.test(v)) return { view_type: 'mountain', view_label: view };
-  if (/desert|dune|désert|desierto|wüste|صحراء/.test(v)) return { view_type: 'desert', view_label: view };
-  if (/pool|piscine|piscina|مسبح/.test(v)) return { view_type: 'pool', view_label: view };
-  if (/garden|jardin|jardín|garten|حديقة/.test(v)) return { view_type: 'garden', view_label: view };
-  if (/city|skyline|ville|ciudad|stadt|مدينة/.test(v)) return { view_type: 'city', view_label: view };
-  if (/street|rue|calle|straße|شارع/.test(v)) return { view_type: 'street', view_label: view };
-  if (/courtyard|patio|innen|فناء/.test(v)) return { view_type: 'courtyard', view_label: view };
-  return { view_type: 'courtyard', view_label: view };
+function parseViewType(view?: string, listing?: any): { view_type: any; view_label?: string } {
+  if (view) {
+    const v = view.toLowerCase();
+    if (/sea|ocean|mer|mar\b|meer|atlant|بحر|محيط/.test(v)) return { view_type: 'sea', view_label: view };
+    if (/mountain|montagne|montaña|berg|جبل/.test(v)) return { view_type: 'mountain', view_label: view };
+    if (/desert|dune|désert|desierto|wüste|صحراء/.test(v)) return { view_type: 'desert', view_label: view };
+    if (/pool|piscine|piscina|مسبح/.test(v)) return { view_type: 'pool', view_label: view };
+    if (/garden|jardin|jardín|garten|حديقة/.test(v)) return { view_type: 'garden', view_label: view };
+    if (/city|skyline|ville|ciudad|stadt|مدينة/.test(v)) return { view_type: 'city', view_label: view };
+    if (/street|rue|calle|straße|شارع/.test(v)) return { view_type: 'street', view_label: view };
+    if (/courtyard|patio|innen|فناء/.test(v)) return { view_type: 'courtyard', view_label: view };
+    return { view_type: 'courtyard', view_label: view };
+  }
+
+  // Sensible fallback inference from verified listing attributes instead of forcing 'courtyard' on beachfront resorts
+  const features = [
+    ...(Array.isArray(listing?.roomFeatures) ? listing.roomFeatures : []),
+    ...(Array.isArray(listing?.amenities) ? listing.amenities : []),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  if (listing?.nearBeach || features.includes('sea-view') || features.includes('ocean-view')) {
+    return { view_type: 'sea', view_label: undefined };
+  }
+  if (features.includes('mountain-view')) return { view_type: 'mountain', view_label: undefined };
+  if (String(listing?.type || '').toLowerCase() === 'desert-camp') return { view_type: 'desert', view_label: undefined };
+  if (features.includes('garden-view') || features.includes('garden')) return { view_type: 'garden', view_label: undefined };
+  if (listing?.hasPool || features.includes('pool-view')) return { view_type: 'pool', view_label: undefined };
+  if (features.includes('courtyard-view') || listing?.nearMedina) return { view_type: 'courtyard', view_label: undefined };
+
+  const propType = String(listing?.type || '').toLowerCase();
+  if (propType === 'hotel' || propType === 'apartment' || propType === 'hostel') {
+    return { view_type: 'city', view_label: undefined };
+  }
+  return { view_type: 'courtyard', view_label: undefined };
+}
+
+function estimateBedGuestCapacity(beds: { bed_type: string; quantity: number }[]): number {
+  let total = 0;
+  for (const b of beds) {
+    const qty = Math.max(1, Number(b.quantity) || 1);
+    const bt = String(b.bed_type || 'Double');
+    if (bt === 'King' || bt === 'Queen' || bt === 'Double' || bt === 'Twin' || bt === 'Bunk') {
+      total += 2 * qty;
+    } else {
+      total += qty;
+    }
+  }
+  return Math.max(1, total);
 }
 
 const DEFAULT_ROOM_NAME_I18N: Record<AppLanguage, string> = {
@@ -327,25 +367,53 @@ const DEFAULT_ROOM_NAME_I18N: Record<AppLanguage, string> = {
   ar: 'غرفة مزدوجة قياسية',
 };
 
-function deriveRoomDetails(listing: any, lang: AppLanguage = 'en') {
+function sanitizeStayPriceEur(rawPrice: unknown, city?: string): number | undefined {
+  const n = Number(rawPrice);
+  if (!Number.isFinite(n) || n <= 0) return undefined;
+  if (n < 12 || (String(city || '').toLowerCase() === 'merzouga' && n <= 25)) {
+    return Math.round(n * 10);
+  }
+  return Math.round(n);
+}
+
+function mapSingleRoom(listing: any, roomType: any, lang: AppLanguage): RoomDetails {
   const ui = getPlaceUiCopy(lang);
-  const roomTypesList = Array.isArray(listing?.roomTypes) ? listing.roomTypes : [];
-  const roomType = roomTypesList[0] || {};
+  const beds = parseBeds(roomType?.beds);
+  const bedCapacity = estimateBedGuestCapacity(beds);
+  const roomNameStr = String(roomType?.name || DEFAULT_ROOM_NAME_I18N[lang]);
+  const isFamilyOrSuite = /family|famil|suite|villa|apartment|triple|quad|dorm/i.test(roomNameStr);
   const groupTypes: string[] = Array.isArray(listing?.groupTypes) ? listing.groupTypes : [];
-  const maxGuests = groupTypes.includes('large-groups') ? 6 : groupTypes.includes('family') || groupTypes.includes('families') ? 4 : 2;
-  const view = parseViewType(roomType.view);
+  const groupCap = groupTypes.includes('large-groups') ? 6 : groupTypes.includes('family') || groupTypes.includes('families') ? 4 : 2;
+  const inferredCap = isFamilyOrSuite ? Math.max(bedCapacity, groupCap) : bedCapacity;
+
+  const view = parseViewType(roomType?.view, listing);
   const ensuite = listing?.hasEnsuite !== undefined ? listing.hasEnsuite : String(listing?.type || '').toLowerCase() !== 'hostel';
 
   return {
-    room_name: roomType.name || DEFAULT_ROOM_NAME_I18N[lang],
-    beds: parseBeds(roomType.beds),
+    room_name: roomNameStr,
+    beds,
     bathroom_type: (ensuite ? 'private' : 'shared') as 'private' | 'shared',
     bathroom_label: ensuite ? ui.stay.rooms.privateBathroom : ui.stay.rooms.sharedBathroom,
     view_type: view.view_type,
     view_label: view.view_label,
-    max_guests: roomType.max_guests || maxGuests,
-    room_size_sqm: roomType.size ? parseInt(String(roomType.size)) || undefined : undefined
+    max_guests: roomType?.max_guests || inferredCap,
+    room_size_sqm: roomType?.size ? parseInt(String(roomType.size)) || undefined : undefined,
+    room_price_eur: sanitizeStayPriceEur(roomType?.price, listing?.city),
+    urgent_text: typeof roomType?.urgentText === 'string' && roomType.urgentText.trim() ? roomType.urgentText.trim() : undefined,
   };
+}
+
+function deriveRoomTypes(listing: any, lang: AppLanguage = 'en'): RoomDetails[] {
+  const roomTypesList = Array.isArray(listing?.roomTypes) ? listing.roomTypes : [];
+  if (roomTypesList.length === 0) {
+    return [mapSingleRoom(listing, {}, lang)];
+  }
+  return roomTypesList.map((rt: any) => mapSingleRoom(listing, rt, lang));
+}
+
+function deriveRoomDetails(listing: any, lang: AppLanguage = 'en'): RoomDetails {
+  const roomTypesList = Array.isArray(listing?.roomTypes) ? listing.roomTypes : [];
+  return mapSingleRoom(listing, roomTypesList[0] || {}, lang);
 }
 
 
@@ -368,10 +436,23 @@ function deriveAmenities(listing: any, lang: AppLanguage = 'en') {
   const ui = getPlaceUiCopy(lang);
   const svcI18n = EXTRA_SERVICE_NAMES_I18N[lang];
   const amenitiesList: string[] = Array.isArray(listing?.amenities) ? listing.amenities : [];
-  const haystack = amenitiesList.join(' ').toLowerCase();
-  const hasAC = !!listing.hasAC || haystack.includes('air conditioning') || haystack.includes(' ac ');
+  const tagsList: string[] = Array.isArray(listing?.tags) ? listing.tags : [];
+  const haystack = [...amenitiesList, ...tagsList].join(' ').toLowerCase();
+  const highlightsText = [
+    listing?.reviewHighlights?.business,
+    listing?.reviewHighlights?.nomad,
+    listing?.description,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  const hasAC = !!listing.hasAC || haystack.includes('air conditioning') || /\bac\b/.test(haystack);
   const hasHeating = !!listing.hasHeating || haystack.includes('heating');
-  const hasWifi = haystack.includes('wifi') || haystack.includes('wi-fi');
+  const hasWifi =
+    Boolean(listing?.hasWifi || listing?.hasWiFi) ||
+    haystack.includes('wifi') ||
+    haystack.includes('wi-fi') ||
+    (/(wi-?fi|internet)/i.test(highlightsText) && !/(no|without|poor|spotty)\s+(wi-?fi|internet)/i.test(highlightsText));
 
   const climateDetails: string[] = [];
   if (hasAC) climateDetails.push(ui.stay.amenities.airConditioning);
@@ -420,6 +501,8 @@ const POLICY_I18N: Record<
   {
     hostAvailable: string;
     onNotice: string;
+    reception24h: string;
+    lateCheckInSecondary: string;
     cardCash: string;
     freeCancelDefault: string;
     customCancelDefault: string;
@@ -430,6 +513,8 @@ const POLICY_I18N: Record<
   en: {
     hostAvailable: 'Host available',
     onNotice: '( on notice )',
+    reception24h: '24-hour front desk',
+    lateCheckInSecondary: '(late check-in supported)',
     cardCash: 'Credit card & Cash accepted',
     freeCancelDefault: 'Free cancellation up to 48 hours before arrival.',
     customCancelDefault: 'Cancellation terms apply — confirm with the property before booking.',
@@ -439,6 +524,8 @@ const POLICY_I18N: Record<
   fr: {
     hostAvailable: 'Accueil assuré',
     onNotice: '( sur préavis )',
+    reception24h: 'Réception 24h/24',
+    lateCheckInSecondary: '(arrivée tardive possible)',
     cardCash: 'Carte bancaire et espèces acceptées',
     freeCancelDefault: "Annulation gratuite jusqu'à 48 heures avant l'arrivée.",
     customCancelDefault: "Conditions d'annulation applicables — à confirmer avant réservation.",
@@ -448,6 +535,8 @@ const POLICY_I18N: Record<
   es: {
     hostAvailable: 'Anfitrión disponible',
     onNotice: '( previo aviso )',
+    reception24h: 'Recepción 24 horas',
+    lateCheckInSecondary: '(check-in tardío disponible)',
     cardCash: 'Se acepta tarjeta y efectivo',
     freeCancelDefault: 'Cancelación gratuita hasta 48 horas antes de la llegada.',
     customCancelDefault: 'Aplican condiciones de cancelación — confirmar antes de reservar.',
@@ -457,6 +546,8 @@ const POLICY_I18N: Record<
   de: {
     hostAvailable: 'Gastgeber erreichbar',
     onNotice: '( nach Voranmeldung )',
+    reception24h: '24-Stunden-Rezeption',
+    lateCheckInSecondary: '(später Check-in möglich)',
     cardCash: 'Kreditkarte & Barzahlung akzeptiert',
     freeCancelDefault: 'Kostenlose Stornierung bis zu 48 Stunden vor Anreise.',
     customCancelDefault: 'Es gelten Stornierungsbedingungen — vor Buchung prüfen.',
@@ -466,6 +557,8 @@ const POLICY_I18N: Record<
   ar: {
     hostAvailable: 'المضيف متاح للاستقبال',
     onNotice: '( بإشعار مسبق )',
+    reception24h: 'استقبال على مدار 24 ساعة',
+    lateCheckInSecondary: '(إمكانية تسجيل الوصول المتأخر)',
     cardCash: 'يُقبل الدفع بالبطاقة والنقد',
     freeCancelDefault: 'إلغاء مجاني حتى 48 ساعة قبل الوصول.',
     customCancelDefault: 'تُطبق شروط الإلغاء — يُرجى التأكد عند الحجز.',
@@ -491,22 +584,36 @@ function derivePolicies(listing: any, lang: AppLanguage = 'en') {
     return 'credit_card';
   });
   const methods = paymentMethods.length ? paymentMethods : ['credit_card', 'cash'];
+  const acceptsCard = methods.includes('credit_card');
+  const cashOnlyOrPreferred = (!acceptsCard && methods.includes('cash')) || Boolean(listing?.cashPreferred);
+
+  const propType = String(listing?.type || '').toLowerCase();
+  const isFrontDeskStay =
+    listing?.has24hReception === true ||
+    ((propType === 'hotel' || propType === 'resort' || propType === 'hostel' || propType === 'apartment') &&
+      listing?.has24hReception !== false);
 
   const freeCancellation = !!listing?.freeCancellation;
   return {
     check_in_start: checkInStart,
     check_in_end: checkInEnd,
     check_out_time: checkOut,
-    late_arrivals: {
-      type: 'host_available' as const,
-      primary_text: pI18n.hostAvailable,
-      secondary_text: pI18n.onNotice
-    },
+    late_arrivals: isFrontDeskStay
+      ? {
+          type: '24_hour_front_desk' as const,
+          primary_text: pI18n.reception24h,
+          secondary_text: pI18n.lateCheckInSecondary,
+        }
+      : {
+          type: 'host_available' as const,
+          primary_text: pI18n.hostAvailable,
+          secondary_text: pI18n.onNotice,
+        },
     payment: {
       methods: methods as any[],
       currencies: ['MAD', 'EUR'] as any[],
-      cash_preferred: methods.includes('cash'),
-      notes: methods.includes('credit_card') && methods.includes('cash') ? pI18n.cardCash : undefined
+      cash_preferred: cashOnlyOrPreferred,
+      notes: acceptsCard && methods.includes('cash') ? pI18n.cardCash : undefined
     },
     cancellation: {
       type: (freeCancellation ? 'free_cancellation' : 'custom') as any,
@@ -536,6 +643,59 @@ function deriveVisibility(walking: NearbyPlace[], spaces: PropertyFeature[], ame
 }
 
 
+/**
+ * Synthesizes multi-platform SourceRatingSummary entries from collected
+ * googleRating, tripadvisorRating, and bookingRating fields when `reviewsData`
+ * lacks populated `sources` (without fabricating review quote prose).
+ */
+function deriveReviewsData(listing: any): PlaceReviewsData | undefined {
+  const existing = listing?.reviewsData || listing?.ui?.reviewsData;
+  if (
+    existing &&
+    ((Array.isArray(existing.sources) && existing.sources.length > 0) ||
+      (Array.isArray(existing.reviews) && existing.reviews.length > 0))
+  ) {
+    return existing;
+  }
+
+  const sources: SourceRatingSummary[] = [];
+  const addSource = (
+    source: SourceRatingSummary['source'],
+    ratingRaw: unknown,
+    countRaw: unknown,
+    url?: string
+  ) => {
+    const rating = Number(ratingRaw);
+    if (!Number.isFinite(rating) || rating <= 0) return;
+    const count = Number(countRaw);
+    const maxRating = source === 'Booking.com' && rating > 5 ? 10 : 5;
+    sources.push({
+      source,
+      rating: Number(rating.toFixed(1)),
+      maxRating,
+      reviewCount: Number.isFinite(count) && count > 0 ? Math.round(count) : undefined,
+      url: url && url.startsWith('http') ? url : undefined,
+    });
+  };
+
+  const bookingUrl =
+    listing?.affiliateLinks?.bookingCom ||
+    (isOtaBookingUrl(listing?.bookingUrl) ? listing.bookingUrl : undefined);
+
+  addSource('Booking.com', listing?.bookingRating, listing?.bookingReviewCount, bookingUrl);
+  addSource('Tripadvisor', listing?.tripadvisorRating, listing?.tripadvisorReviewCount);
+  addSource('Google Maps', listing?.googleRating, listing?.googleReviewCount, listing?.googleMapsUrl);
+
+  if (sources.length === 0) {
+    return existing || undefined;
+  }
+
+  return {
+    sources,
+    reviews: Array.isArray(existing?.reviews) ? existing.reviews : [],
+  };
+}
+
 // ---------------------------------------------------------------
 // MAIN ADAPTER — SleepListing → template StayListing
 // ---------------------------------------------------------------
@@ -556,6 +716,8 @@ export function adaptToStayListing(listing: any, lang: AppLanguage = 'en'): Stay
   const amenities = deriveAmenities(listing, lang);
   const policies = derivePolicies(listing, lang);
   const visibility = deriveVisibility(walking, spaces, amenities);
+  const roomList = deriveRoomTypes(listing, lang);
+  const reviewsData = deriveReviewsData(listing);
 
   return {
     id: String(listing?.id || 'stay-unknown'),
@@ -577,11 +739,12 @@ export function adaptToStayListing(listing: any, lang: AppLanguage = 'en'): Stay
     },
     walking_distance: walking,
     traditional_spaces: spaces,
-    room_details: deriveRoomDetails(listing, lang),
+    room_details: roomList[0] || deriveRoomDetails(listing, lang),
+    room_types: roomList,
     amenities,
     policies,
     visibility,
-    reviewsData: listing?.reviewsData || listing?.ui?.reviewsData || undefined,
+    reviewsData,
     contact_whatsapp: listing?.contactWhatsApp || listing?.whatsappNumber || undefined,
     booking_url: listing?.bookingUrl || listing?.officialWebsite || undefined,
     phone: listing?.logistics?.contact || undefined,
@@ -592,14 +755,17 @@ export function adaptToStayListing(listing: any, lang: AppLanguage = 'en'): Stay
 // ---------------------------------------------------------------
 // SHARED HELPERS — used by Finder cards & Quiz to read the new fields
 // ---------------------------------------------------------------
-/** Display price for a stay (per night, EUR benchmark stored in sleep listings). */
+/** Display price for a stay (per night, EUR benchmark stored in sleep listings, normalized for Merzouga outliers). */
 export function getStayPrice(listing: any): number {
-  return listing?.pricePerNight ?? 0;
+  return sanitizeStayPriceEur(listing?.pricePerNight, listing?.city) ?? 0;
 }
 
 /** Approximate nightly price in Moroccan Dirhams (MAD) from stored EUR-scale pricePerNight. */
 export function getStayPriceMad(listingOrPrice: any): number {
-  const raw = typeof listingOrPrice === 'number' ? listingOrPrice : getStayPrice(listingOrPrice);
+  const raw =
+    typeof listingOrPrice === 'number'
+      ? sanitizeStayPriceEur(listingOrPrice) ?? 0
+      : getStayPrice(listingOrPrice);
   if (!raw || raw <= 0) return 0;
   return Math.round((raw * 10.8) / 10) * 10;
 }

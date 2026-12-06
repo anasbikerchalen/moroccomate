@@ -40,6 +40,7 @@ import {
 } from '../../utils/playfulFeedback';
 import { useAppLanguage } from '../../utils/localeRouting';
 import { getPlaceUiCopy, localizeMealType } from '../../data/placeUiI18n';
+import { BookingComIcon, BookingComWordmark } from './BookingComLogo';
 
 export type ListingHeroCategory = 'eat' | 'sleep' | 'things' | 'shop';
 
@@ -104,6 +105,14 @@ export interface HeroActionConfig {
     disclosure?: string;
     onClick?: () => void;
   };
+  /** Promotes affiliateAction as the dominant primary CTA (used on Sleep pages for Stay22) */
+  prioritizeAffiliateCta?: boolean;
+  /** Optional node rendered inside the Action Hub card above the primary CTA (e.g. Stay dates & price) */
+  actionHeaderNode?: React.ReactNode;
+  /** Optional reassurance microcopy directly under the primary Stay booking CTA */
+  bookingReassurance?: string;
+  /** Optional ref attached to the Action Hub card for scroll visibility detection */
+  actionCardRef?: React.Ref<HTMLDivElement>;
 }
 
 export interface ListingHeroHeaderProps {
@@ -457,382 +466,159 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
         </div>
 
         {/* Inner Hero Content */}
-        <div
-          className={cn(
-            'relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-8 sm:pb-10',
-            storefrontBanner?.logoUrl ? 'pt-5 sm:pt-6' : 'pt-6 sm:pt-8'
-          )}
-        >
-          {/* 1. CATEGORY KICKER + SERIF HEADLINE + INLINE METADATA BAR */}
-          <div className="space-y-3 mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6E4CE]/90 border border-[#E9CFAF] text-[#9A4722] text-xs font-bold tracking-wide shadow-2xs">
-            {DEFAULT_CATEGORY_ICON[category]}
-            <span>{categoryBadge}</span>
-          </div>
+        {(() => {
+          const heroHeadingBlock = (
+            <div className="space-y-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6E4CE]/90 border border-[#E9CFAF] text-[#9A4722] text-xs font-bold tracking-wide shadow-2xs">
+                {DEFAULT_CATEGORY_ICON[category]}
+                <span>{categoryBadge}</span>
+              </div>
 
-          <h1
-            className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#142333] tracking-tight leading-[1.12] max-w-4xl"
-            style={{ textWrap: 'balance' }}
-          >
-            {title}
-          </h1>
-
-          {subtitle && (
-            <p className="text-sm sm:text-base text-[#5E5448] max-w-2xl leading-relaxed">
-              {subtitle}
-            </p>
-          )}
-
-          {/* Clean Inline Metadata Strip with Vertical Hairlines */}
-          {metadata.length > 0 && (
-            <div className="flex flex-wrap items-center gap-y-2 gap-x-3 pt-0.5 text-sm text-[#3F372E]">
-              {metadata.map((item, index) => {
-                const isClickable = Boolean(item.onClick);
-                const textColorClass =
-                  item.tone === 'open'
-                    ? 'text-[#1F5A3B] font-semibold'
-                    : item.tone === 'closed'
-                      ? 'text-stone-600 font-medium'
-                      : item.tone === 'accent'
-                        ? 'text-[#142333] font-bold'
-                        : 'text-[#2D261E] font-medium';
-
-                return (
-                  <React.Fragment key={item.id}>
-                    {index > 0 && (
-                      <span className="h-4 w-px bg-[#DFD3C1] hidden sm:inline-block" aria-hidden="true" />
-                    )}
-                    <div
-                      className="relative inline-flex items-center"
-                      data-schedule-container={item.popoverContent ? 'true' : undefined}
-                    >
-                      {isClickable ? (
-                        <button
-                          type="button"
-                          onClick={item.onClick}
-                          aria-expanded={item.isExpanded}
-                          className={cn(
-                            'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -mx-2 -my-1 hover:bg-white/80 transition-colors cursor-pointer whitespace-nowrap',
-                            textColorClass
-                          )}
-                          title={ui.hero.clickScheduleTitle}
-                        >
-                          {item.icon}
-                          <span>{item.label}</span>
-                          {item.sublabel && (
-                            <span className="text-stone-500 font-normal text-xs">{item.sublabel}</span>
-                          )}
-                          <ChevronDown
-                            className={cn(
-                              'w-3.5 h-3.5 text-stone-500 transition-transform duration-200',
-                              item.isExpanded && 'rotate-180 text-[#1F5A3B]'
-                            )}
-                          />
-                        </button>
-                      ) : (
-                        <span className={cn('inline-flex items-center gap-1.5', textColorClass)}>
-                          {item.icon}
-                          <span>{item.label}</span>
-                          {item.sublabel && (
-                            <span className="text-stone-500 font-normal text-xs">{item.sublabel}</span>
-                          )}
-                        </span>
-                      )}
-
-                      {/* Optional Schedule Popover */}
-                      {item.popoverContent && (
-                        <AnimatePresence>{item.isExpanded && item.popoverContent}</AnimatePresence>
-                      )}
-                    </div>
-                  </React.Fragment>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* 2. SPLIT 12-COLUMN ARCHITECTURE */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT COLUMN (7 cols): Gated Ratings Bar + Feature Chips + Served For */}
-          <div className="lg:col-span-7 space-y-4">
-            {/* STRICTLY DATA-GATED MULTI-PLATFORM RATINGS & LOGOS CARD */}
-            {showRatingsCard && (
-              <div
-                className="bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-2xs"
-                id={`listing-hero-ratings-${category}`}
+              <h1
+                className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#142333] tracking-tight leading-[1.12] max-w-4xl"
+                style={{ textWrap: 'balance' }}
               >
-                <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-                  {/* Overall Average Score + Moroccan Mate Camel Logo */}
-                  <div className="flex items-center gap-3 shrink-0">
-                    <div className="flex flex-col items-start">
-                      <div className="flex items-center gap-2">
-                        <span className="text-3xl sm:text-[34px] leading-none font-extrabold text-[#142333] tabular-nums tracking-tight">
-                          {displayRating.toFixed(1)}
-                        </span>
-                        <motion.img
-                          whileHover={reduceMotion ? undefined : { rotate: [-4, 6, -3, 0], scale: 1.08 }}
-                          transition={{ duration: 0.4 }}
-                          src={logoImg}
-                          alt={ui.hero.moroccanMateRating}
-                          className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_4px_rgba(201,168,76,0.35)] select-none"
-                        />
-                      </div>
-                      {compactTotal && (
-                        <span className="mt-1 text-xs font-medium text-[#5C5348] tabular-nums">
-                          ({compactTotal} {ui.hero.reviewsWord})
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                {title}
+              </h1>
 
-                  {/* Platform Ratings & Logos (Matches Bottom PlaceReviewsSection) */}
-                  {sources.length > 0 && (
-                    <>
-                      <div className="h-10 w-px bg-[#DFD2BC] hidden sm:block shrink-0" aria-hidden="true" />
-                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 flex-1">
-                        {sources.map((s) => {
-                          const isSelected = activeReviewSource === s.source;
-                          const compactCount = formatCompactCount(s.reviewCount);
-                          const scoreText =
-                            s.maxRating && s.maxRating !== 5
-                              ? `${s.rating}/${s.maxRating}`
-                              : s.rating.toFixed(1);
-
-                          return (
-                            <button
-                              key={s.source}
-                              type="button"
-                              onClick={() => handlePlatformClick(s.source)}
-                              title={ui.hero.viewSourceReviews(s.source)}
-                              className={cn(
-                                'group inline-flex items-center gap-2 px-2 py-1 rounded-xl transition-all cursor-pointer text-left',
-                                isSelected
-                                  ? 'bg-white ring-2 ring-[#173042] shadow-2xs'
-                                  : 'hover:bg-white/75'
-                              )}
-                            >
-                              <PlatformIcon
-                                source={s.source}
-                                size="sm"
-                                className="w-7 h-7 group-hover:scale-105 transition-transform"
-                              />
-                              <div className="leading-tight">
-                                <div className="text-xs sm:text-sm font-bold text-[#142333] tabular-nums">
-                                  {scoreText}
-                                </div>
-                                {compactCount && (
-                                  <div className="text-[11px] text-[#6B6156] tabular-nums">
-                                    ({compactCount})
-                                  </div>
-                                )}
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
-
-                  {/* Highlight Badge (e.g. Top Rated) */}
-                  {resolvedHighlightBadge && (
-                    <>
-                      <div className="h-10 w-px bg-[#DFD2BC] hidden xl:block shrink-0" aria-hidden="true" />
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F5E3C8] border border-[#E6CA9F] text-[#7D4B16] text-xs font-bold whitespace-nowrap shrink-0">
-                        <Trophy className="w-3.5 h-3.5 text-[#C87A28]" />
-                        <span>{resolvedHighlightBadge}</span>
-                      </span>
-                    </>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* FEATURE ATTRIBUTES ROW (with clean +N more expansion) */}
-            {features.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2" id="listing-hero-features-row">
-                {visibleFeatures.map((feat) => {
-                  const toneClasses =
-                    feat.tone === 'emerald'
-                      ? 'bg-emerald-50/90 text-emerald-900 border-emerald-200/80'
-                      : feat.tone === 'amber'
-                        ? 'bg-amber-50/90 text-amber-900 border-amber-200/80'
-                        : feat.tone === 'sky'
-                          ? 'bg-sky-50/90 text-sky-900 border-sky-200/80'
-                          : feat.tone === 'purple'
-                            ? 'bg-purple-50/90 text-purple-900 border-purple-200/80'
-                            : 'bg-white/95 text-[#2D261E] border-[#E4D9C7]';
-
-                  const chipEl = (
-                    <span
-                      className={cn(
-                        'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border shadow-2xs transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap',
-                        toneClasses,
-                        feat.tooltip && 'cursor-help'
-                      )}
-                    >
-                      {feat.icon}
-                      <span>{feat.label}</span>
-                    </span>
-                  );
-
-                  return feat.tooltip ? (
-                    <TagTooltip key={feat.id} content={feat.tooltip}>
-                      {chipEl}
-                    </TagTooltip>
-                  ) : (
-                    <React.Fragment key={feat.id}>{chipEl}</React.Fragment>
-                  );
-                })}
-
-                {hiddenFeatureCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllFeatures((prev) => !prev)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 hover:bg-white text-[#2D261E] border border-[#E4D9C7] shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <span>{showAllFeatures ? ui.hero.showLess : ui.hero.plusMore(hiddenFeatureCount)}</span>
-                    <ChevronDown
-                      className={cn(
-                        'w-3.5 h-3.5 text-stone-500 transition-transform duration-200',
-                        showAllFeatures && 'rotate-180'
-                      )}
-                    />
-                  </button>
-                )}
-              </div>
-            )}
-
-            {/* PRESERVED "SERVED FOR" SECTION (Eat mealTypes or equivalent) */}
-            {servedFor.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5" id="eat-meal-types-row">
-                <span className="text-[11px] font-bold text-[#6F6559] uppercase tracking-wider mr-1">
-                  {resolvedServedForLabel}:
-                </span>
-                {servedFor.map((itemLabel, idx) => (
-                  <span
-                    key={`${itemLabel}-${idx}`}
-                    className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 text-[#2D261E] text-xs font-semibold capitalize border border-[#E4D9C7] shadow-2xs"
-                  >
-                    {localizeMealType(itemLabel, lang)}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {extraLeftNode}
-          </div>
-
-          {/* RIGHT COLUMN (5 cols): ACTION HUB CARD */}
-          <div className="lg:col-span-5 bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
-            {/* Primary Dual CTAs: Get Directions + Category Primary CTA */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {actions.onDirectionsClick ? (
-                <button
-                  type="button"
-                  onClick={actions.onDirectionsClick}
-                  id="listing-btn-get-directions"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
-                >
-                  <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
-                  <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                </button>
-              ) : (
-                <a
-                  href={actions.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id="listing-btn-get-directions"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
-                >
-                  <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
-                  <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                </a>
+              {subtitle && (
+                <p className="text-sm sm:text-base text-[#5E5448] max-w-2xl leading-relaxed">
+                  {subtitle}
+                </p>
               )}
 
-              {actions.primaryAction ? (
-                actions.primaryAction.variant === 'muted' ? (
-                  <div className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-stone-200/75 text-stone-500 font-bold text-xs sm:text-sm border border-stone-300/60 select-none whitespace-nowrap">
-                    {actions.primaryAction.icon}
-                    <span>{actions.primaryAction.label}</span>
-                  </div>
-                ) : actions.primaryAction.href ? (
-                  <a
-                    href={actions.primaryAction.href}
-                    target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
-                    rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
-                    title={actions.primaryAction.title}
-                    className={cn(
-                      'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
-                      actions.primaryAction.variant === 'whatsapp'
-                        ? 'bg-[#25D366] hover:bg-[#20BA59] text-white'
-                        : actions.primaryAction.variant === 'dark'
-                          ? 'bg-[#173042] hover:bg-[#0F2230] text-white'
-                          : 'bg-[#C85A32] hover:bg-[#B24B26] text-white'
-                    )}
-                  >
-                    {actions.primaryAction.icon || <CalendarCheck className="w-4 h-4 shrink-0" />}
-                    <span>{actions.primaryAction.label}</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={actions.primaryAction.onClick}
-                    title={actions.primaryAction.title}
-                    className={cn(
-                      'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
-                      actions.primaryAction.variant === 'whatsapp'
-                        ? 'bg-[#25D366] hover:bg-[#20BA59] text-white'
-                        : actions.primaryAction.variant === 'dark'
-                          ? 'bg-[#173042] hover:bg-[#0F2230] text-white'
-                          : 'bg-[#C85A32] hover:bg-[#B24B26] text-white'
-                    )}
-                  >
-                    {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
-                    <span>{actions.primaryAction.label}</span>
-                  </button>
-                )
-              ) : actions.affiliateAction ? (
-                <a
-                  href={actions.affiliateAction.href}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  onClick={actions.affiliateAction.onClick}
-                  title={actions.affiliateAction.title}
-                  id="listing-btn-check-availability"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#173042] hover:bg-[#0F2230] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
-                >
-                  <CalendarCheck className="w-4 h-4 text-[#C9A84C] shrink-0" />
-                  <span>{actions.affiliateAction.label}</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-75 shrink-0" />
-                </a>
-              ) : null}
+              {/* Clean Inline Metadata Strip with Vertical Hairlines */}
+              {metadata.length > 0 && (
+                <div className="flex flex-wrap items-center gap-y-2 gap-x-3 pt-0.5 text-sm text-[#3F372E]">
+                  {metadata.map((item, index) => {
+                    const isClickable = Boolean(item.onClick);
+                    const textColorClass =
+                      item.tone === 'open'
+                        ? 'text-[#1F5A3B] font-semibold'
+                        : item.tone === 'closed'
+                          ? 'text-stone-600 font-medium'
+                          : item.tone === 'accent'
+                            ? 'text-[#142333] font-bold'
+                            : 'text-[#2D261E] font-medium';
+
+                    return (
+                      <React.Fragment key={item.id}>
+                        {index > 0 && (
+                          <span className="h-4 w-px bg-[#DFD3C1] hidden sm:inline-block" aria-hidden="true" />
+                        )}
+                        <div
+                          className="relative inline-flex items-center"
+                          data-schedule-container={item.popoverContent ? 'true' : undefined}
+                        >
+                          {isClickable ? (
+                            <button
+                              type="button"
+                              onClick={item.onClick}
+                              aria-expanded={item.isExpanded}
+                              className={cn(
+                                'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -mx-2 -my-1 hover:bg-white/80 transition-colors cursor-pointer whitespace-nowrap',
+                                textColorClass
+                              )}
+                              title={ui.hero.clickScheduleTitle}
+                            >
+                              {item.icon}
+                              <span>{item.label}</span>
+                              {item.sublabel && (
+                                <span className="text-stone-500 font-normal text-xs">{item.sublabel}</span>
+                              )}
+                              <ChevronDown
+                                className={cn(
+                                  'w-3.5 h-3.5 text-stone-500 transition-transform duration-200',
+                                  item.isExpanded && 'rotate-180 text-[#1F5A3B]'
+                                )}
+                              />
+                            </button>
+                          ) : (
+                            <span className={cn('inline-flex items-center gap-1.5', textColorClass)}>
+                              {item.icon}
+                              <span>{item.label}</span>
+                              {item.sublabel && (
+                                <span className="text-stone-500 font-normal text-xs">{item.sublabel}</span>
+                              )}
+                            </span>
+                          )}
+
+                          {item.popoverContent && (
+                            <AnimatePresence>{item.isExpanded && item.popoverContent}</AnimatePresence>
+                          )}
+                        </div>
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              )}
             </div>
+          );
 
-            {/* Dedicated Partner Booking CTA when a primary Direct/WhatsApp CTA already occupies slot 2 */}
-            {actions.primaryAction && actions.affiliateAction && (
-              <a
-                href={actions.affiliateAction.href}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                onClick={actions.affiliateAction.onClick}
-                title={actions.affiliateAction.title}
-                id="listing-btn-check-availability"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#173042] hover:bg-[#0F2230] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
-              >
-                <CalendarCheck className="w-4 h-4 text-[#C9A84C] shrink-0" />
-                <span>{actions.affiliateAction.label}</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-75 shrink-0" />
-              </a>
-            )}
+          const featureChipsBlock = features.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2" id="listing-hero-features-row">
+              {visibleFeatures.map((feat) => {
+                const toneClasses =
+                  feat.tone === 'emerald'
+                    ? 'bg-emerald-50/90 text-emerald-900 border-emerald-200/80'
+                    : feat.tone === 'amber'
+                      ? 'bg-amber-50/90 text-amber-900 border-amber-200/80'
+                      : feat.tone === 'sky'
+                        ? 'bg-sky-50/90 text-sky-900 border-sky-200/80'
+                        : feat.tone === 'purple'
+                          ? 'bg-purple-50/90 text-purple-900 border-purple-200/80'
+                          : 'bg-white/95 text-[#2D261E] border-[#E4D9C7]';
 
-            {/* Structured Utility Zone:
-                Left -> Row 1 (Call, Copy, WhatsApp) + Row 2 (Save to Favorites, Share)
-                Right -> Website & Instagram */}
-            <div className="flex flex-col sm:flex-row sm:items-stretch justify-between gap-3 pt-1">
-              {/* LEFT SIDE: Two logical rows */}
-              <div className="flex flex-col gap-2 min-w-0">
-                {/* Row 1: Direct Contact (Call, Copy, WhatsApp) */}
-                {(cleanPhoneForTel || cleanWhatsApp) && (
+                const chipEl = (
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border shadow-2xs transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap',
+                      toneClasses,
+                      feat.tooltip && 'cursor-help'
+                    )}
+                  >
+                    {feat.icon}
+                    <span>{feat.label}</span>
+                  </span>
+                );
+
+                return feat.tooltip ? (
+                  <TagTooltip key={feat.id} content={feat.tooltip}>
+                    {chipEl}
+                  </TagTooltip>
+                ) : (
+                  <React.Fragment key={feat.id}>{chipEl}</React.Fragment>
+                );
+              })}
+
+              {hiddenFeatureCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllFeatures((prev) => !prev)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 hover:bg-white text-[#2D261E] border border-[#E4D9C7] shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>{showAllFeatures ? ui.hero.showLess : ui.hero.plusMore(hiddenFeatureCount)}</span>
+                  <ChevronDown
+                    className={cn(
+                      'w-3.5 h-3.5 text-stone-500 transition-transform duration-200',
+                      showAllFeatures && 'rotate-180'
+                    )}
+                  />
+                </button>
+              )}
+            </div>
+          ) : null;
+
+          const utilityInlineStrip = (
+            <div
+              className={cn(
+                actions.prioritizeAffiliateCta
+                  ? 'flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E5D9C5]'
+                  : 'flex flex-col sm:flex-row sm:items-stretch justify-between gap-3 pt-1'
+              )}
+            >
+              {actions.prioritizeAffiliateCta ? (
+                <>
                   <div className="flex flex-wrap items-center gap-2">
                     {cleanPhoneForTel && (
                       <>
@@ -872,101 +658,716 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                         <span>{ui.hero.whatsapp}</span>
                       </a>
                     )}
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        const willBookmark = !actions.isBookmarked;
+                        actions.onToggleBookmark();
+                        if (willBookmark) {
+                          playTactileSound('sparkle');
+                          spawnSaffronSparks(e.currentTarget, 14);
+                        } else {
+                          playTactileSound('tick');
+                        }
+                      }}
+                      id="listing-btn-save-to-list"
+                      className={cn(
+                        'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap shrink-0',
+                        actions.isBookmarked
+                          ? 'bg-[#1F4B34] text-white border-[#1F4B34]'
+                          : 'bg-white hover:bg-emerald-50/70 text-[#1F4B34] border-[#C2DAC6]'
+                      )}
+                    >
+                      <Heart className={cn('w-3.5 h-3.5 shrink-0 transition-transform duration-200', actions.isBookmarked && 'fill-current scale-110')} />
+                      <span>
+                        {actions.isBookmarked
+                          ? actions.savedLabel || ui.hero.savedFavorites
+                          : actions.saveLabel || ui.hero.saveFavorites}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleShareClick}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
+                      title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
+                    >
+                      {isLinkCopied ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      ) : (
+                        <Share2 className="w-3.5 h-3.5 text-stone-600 shrink-0" />
+                      )}
+                      <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
+                    </button>
                   </div>
-                )}
 
-                {/* Row 2: Save to Favorites (single save control) & Share */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      const willBookmark = !actions.isBookmarked;
-                      actions.onToggleBookmark();
-                      if (willBookmark) {
-                        playTactileSound('sparkle');
-                        spawnSaffronSparks(e.currentTarget, 14);
-                      } else {
-                        playTactileSound('tick');
-                      }
-                    }}
-                    id="listing-btn-save-to-list"
+                  {(actions.websiteUrl || actions.instagramUrl) && (
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {actions.websiteUrl && (
+                        <a
+                          href={actions.websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#173042] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
+                          title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
+                        >
+                          <Globe className="w-3.5 h-3.5 text-[#173042] shrink-0" />
+                          <span>{ui.hero.website}</span>
+                        </a>
+                      )}
+                      {actions.instagramUrl && (
+                        <a
+                          href={actions.instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50/70 text-[#9F1D48] border border-[#EED3DD] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
+                          title={ui.hero.openInstagramTitle}
+                        >
+                          <Instagram className="w-3.5 h-3.5 text-[#E1306C] shrink-0" />
+                          <span>{ui.hero.instagram}</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="flex flex-col gap-2 min-w-0">
+                    {(cleanPhoneForTel || cleanWhatsApp) && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        {cleanPhoneForTel && (
+                          <>
+                            <a
+                              href={`tel:${cleanPhoneForTel}`}
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#1F4B34] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
+                              title={ui.hero.callTargetTitle(actions.phone || '')}
+                            >
+                              <Phone className="w-3.5 h-3.5 shrink-0" />
+                              <span>{ui.hero.call}</span>
+                            </a>
+                            <button
+                              type="button"
+                              onClick={handleCopyPhoneClick}
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
+                              title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
+                            >
+                              {isPhoneCopied ? (
+                                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                              )}
+                              <span>{isPhoneCopied ? ui.hero.copied : ui.hero.copy}</span>
+                            </button>
+                          </>
+                        )}
+
+                        {cleanWhatsApp && (
+                          <a
+                            href={`https://wa.me/${cleanWhatsApp}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-emerald-50/70 text-[#126E5B] border border-[#C8E2D4] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
+                            title={ui.hero.messageWhatsAppTitle}
+                          >
+                            <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                            <span>{ui.hero.whatsapp}</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          const willBookmark = !actions.isBookmarked;
+                          actions.onToggleBookmark();
+                          if (willBookmark) {
+                            playTactileSound('sparkle');
+                            spawnSaffronSparks(e.currentTarget, 14);
+                          } else {
+                            playTactileSound('tick');
+                          }
+                        }}
+                        id="listing-btn-save-to-list"
+                        className={cn(
+                          'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap shrink-0',
+                          actions.isBookmarked
+                            ? 'bg-[#1F4B34] text-white border-[#1F4B34]'
+                            : 'bg-white hover:bg-emerald-50/70 text-[#1F4B34] border-[#C2DAC6]'
+                        )}
+                      >
+                        <Heart className={cn('w-3.5 h-3.5 shrink-0 transition-transform duration-200', actions.isBookmarked && 'fill-current scale-110')} />
+                        <span>
+                          {actions.isBookmarked
+                            ? actions.savedLabel || ui.hero.savedFavorites
+                            : actions.saveLabel || ui.hero.saveFavorites}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleShareClick}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
+                        title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
+                      >
+                        {isLinkCopied ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        ) : (
+                          <Share2 className="w-3.5 h-3.5 text-stone-600 shrink-0" />
+                        )}
+                        <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {(actions.websiteUrl || actions.instagramUrl) && (
+                    <div className="flex flex-row sm:flex-col items-center sm:items-end justify-start sm:justify-center gap-2 pt-2.5 border-t border-[#E5D9C5] sm:pt-0 sm:border-t-0 sm:border-l sm:pl-3.5 shrink-0">
+                      {actions.websiteUrl && (
+                        <a
+                          href={actions.websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#173042] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
+                          title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
+                        >
+                          <Globe className="w-3.5 h-3.5 text-[#173042] shrink-0" />
+                          <span>{ui.hero.website}</span>
+                        </a>
+                      )}
+
+                      {actions.instagramUrl && (
+                        <a
+                          href={actions.instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50/70 text-[#9F1D48] border border-[#EED3DD] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
+                          title={ui.hero.openInstagramTitle}
+                        >
+                          <Instagram className="w-3.5 h-3.5 text-[#E1306C] shrink-0" />
+                          <span>{ui.hero.instagram}</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          );
+
+          return (
+            <div
+              className={cn(
+                'relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-8 sm:pb-10',
+                storefrontBanner?.logoUrl ? 'pt-5 sm:pt-6' : 'pt-6 sm:pt-8'
+              )}
+            >
+              {actions.prioritizeAffiliateCta ? (
+                /* STAY HERO ARCHITECTURE: Spacious Main Booking Box (Left) + Vertical Capsule Ratings Pill (Right) */
+                <div
+                  className={cn(
+                    'grid grid-cols-1 gap-5 lg:gap-7 items-start',
+                    showRatingsCard && 'lg:grid-cols-[minmax(0,1fr)_228px]'
+                  )}
+                >
+                  {/* 1. TITLE + META + FEATURE CHIPS */}
+                  <div
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap shrink-0',
-                      actions.isBookmarked
-                        ? 'bg-[#1F4B34] text-white border-[#1F4B34]'
-                        : 'bg-white hover:bg-emerald-50/70 text-[#1F4B34] border-[#C2DAC6]'
+                      'space-y-4 min-w-0',
+                      showRatingsCard && 'lg:col-start-1 lg:row-start-1'
                     )}
                   >
-                    <Heart className={cn('w-3.5 h-3.5 shrink-0 transition-transform duration-200', actions.isBookmarked && 'fill-current scale-110')} />
-                    <span>
-                      {actions.isBookmarked
-                        ? actions.savedLabel || ui.hero.savedFavorites
-                        : actions.saveLabel || ui.hero.saveFavorites}
-                    </span>
-                  </button>
+                    {heroHeadingBlock}
+                    {featureChipsBlock}
+                    {extraLeftNode}
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={handleShareClick}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
-                    title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
-                  >
-                    {isLinkCopied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    ) : (
-                      <Share2 className="w-3.5 h-3.5 text-stone-600 shrink-0" />
+                  {/* 2. VERTICAL CAPSULE RATINGS PILL (Centered Right Sidecar on Desktop) */}
+                  {showRatingsCard && (
+                    <aside
+                      className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center w-full lg:w-[228px] bg-[#F6EFE3]/95 border border-[#E5D9C5] lg:border-[#DFC99B] rounded-2xl lg:rounded-full p-4 sm:p-5 lg:px-4 lg:py-8 shadow-xs lg:shadow-[0_12px_30px_-10px_rgba(20,35,51,0.10)]"
+                      id={`listing-hero-ratings-${category}`}
+                    >
+                      <div className="flex lg:flex-col items-start lg:items-center justify-between lg:justify-center gap-3 lg:gap-2 lg:text-center">
+                        {resolvedHighlightBadge && (
+                          <span className="order-2 lg:order-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5E3C8] border border-[#E6CA9F] text-[#7D4B16] text-[11px] font-bold whitespace-nowrap shrink-0">
+                            <Trophy className="w-3.5 h-3.5 text-[#C87A28]" />
+                            <span>{resolvedHighlightBadge}</span>
+                          </span>
+                        )}
+
+                        <div className="order-1 lg:order-2 flex flex-col items-start lg:items-center">
+                          <div className="flex items-center justify-center gap-2">
+                            <span className="text-3xl sm:text-[36px] lg:text-[38px] leading-none font-extrabold text-[#142333] tabular-nums tracking-tight">
+                              {displayRating.toFixed(1)}
+                            </span>
+                            <motion.img
+                              whileHover={reduceMotion ? undefined : { rotate: [-4, 6, -3, 0], scale: 1.08 }}
+                              transition={{ duration: 0.4 }}
+                              src={logoImg}
+                              alt={ui.hero.moroccanMateRating}
+                              className="w-8 h-8 object-contain drop-shadow-[0_2px_4px_rgba(201,168,76,0.35)] select-none"
+                            />
+                          </div>
+                          {compactTotal && (
+                            <span className="mt-1.5 text-xs font-semibold text-[#5C5348] tabular-nums">
+                              ({compactTotal} {ui.hero.reviewsWord})
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {sources.length > 0 && (
+                        <div className="mt-3.5 pt-3.5 lg:mt-4 lg:pt-4 border-t border-[#DFD2BC] flex flex-col md:grid md:grid-cols-3 lg:flex lg:flex-col gap-2">
+                          {sources.map((s) => {
+                            const isSelected = activeReviewSource === s.source;
+                            const compactCount = formatCompactCount(s.reviewCount);
+                            const scoreText =
+                              s.maxRating && s.maxRating !== 5
+                                ? `${s.rating}/${s.maxRating}`
+                                : s.rating.toFixed(1);
+
+                            return (
+                              <button
+                                key={s.source}
+                                type="button"
+                                onClick={() => handlePlatformClick(s.source)}
+                                title={ui.hero.viewSourceReviews(s.source)}
+                                className={cn(
+                                  'group w-full flex items-center justify-between gap-2 px-3 py-2 lg:px-2.5 lg:py-2 rounded-xl lg:rounded-2xl border transition-all cursor-pointer text-start',
+                                  isSelected
+                                    ? 'bg-white border-[#173042] ring-1 ring-[#173042] shadow-2xs'
+                                    : 'bg-white/80 border-[#EAE0CE] hover:bg-white hover:border-[#D6C5A9]'
+                                )}
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <PlatformIcon
+                                    source={s.source}
+                                    size="sm"
+                                    className="w-6 h-6 lg:w-[22px] lg:h-[22px] group-hover:scale-105 transition-transform"
+                                  />
+                                  <span className="text-xs lg:text-[11.5px] font-semibold text-[#142333] truncate">
+                                    {s.source}
+                                  </span>
+                                </div>
+
+                                <div className="flex items-baseline gap-1 shrink-0 tabular-nums">
+                                  <span className="text-xs lg:text-xs font-extrabold text-[#142333]">
+                                    {scoreText}
+                                  </span>
+                                  {compactCount && (
+                                    <span className="text-[11px] lg:text-[10.5px] text-[#6B6156]">
+                                      ({compactCount})
+                                    </span>
+                                  )}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      <div className="hidden lg:flex justify-center pt-3.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const reviewsEl = document.getElementById('traveler-reviews-heading');
+                            if (reviewsEl) {
+                              reviewsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-[#173042]/80 hover:text-[#173042] hover:bg-white/70 transition-colors cursor-pointer"
+                        >
+                          <span>{ui.nav.reviews}</span>
+                          <ChevronDown className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </aside>
+                  )}
+
+                  {/* 3. MAIN BOOKING BOX (Booking.com Dates, Primary CTA, Directions & Utilities) */}
+                  <div
+                    ref={actions.actionCardRef}
+                    id="stay-main-booking-card"
+                    className={cn(
+                      'bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5 min-w-0',
+                      showRatingsCard && 'lg:col-start-1 lg:row-start-2'
                     )}
-                    <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
-                  </button>
+                  >
+                    {actions.actionHeaderNode}
+
+                    {actions.affiliateAction && (() => {
+                      const isBookingCom = actions.affiliateAction.href.toLowerCase().includes('booking.com');
+                      return (
+                        <div className="space-y-2.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-2.5 items-stretch">
+                            <a
+                              href={actions.affiliateAction.href}
+                              target="_blank"
+                              rel="sponsored noopener noreferrer"
+                              onClick={actions.affiliateAction.onClick}
+                              title={actions.affiliateAction.title}
+                              id="listing-btn-check-availability"
+                              className={cn(
+                                'min-h-[50px] inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-white font-bold text-sm tracking-wide transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                actions.primaryAction
+                                  ? 'sm:col-span-2 xl:col-span-6'
+                                  : 'sm:col-span-1 xl:col-span-8',
+                                isBookingCom
+                                  ? 'bg-[#006CE4] hover:bg-[#0055B8] shadow-[0_6px_16px_-4px_rgba(0,108,228,0.45)] hover:shadow-[0_8px_20px_-4px_rgba(0,108,228,0.55)]'
+                                  : 'bg-[#C85A32] hover:bg-[#B24B26] shadow-sm hover:shadow-md'
+                              )}
+                            >
+                              {isBookingCom ? (
+                                <BookingComIcon className="w-6 h-6 shrink-0" withBorder />
+                              ) : (
+                                <CalendarCheck className="w-4 h-4 text-[#FFE8D6] shrink-0" />
+                              )}
+                              <span>{actions.affiliateAction.label}</span>
+                              <ExternalLink className="w-3.5 h-3.5 opacity-90 shrink-0" />
+                            </a>
+
+                            {actions.onDirectionsClick ? (
+                              <button
+                                type="button"
+                                onClick={actions.onDirectionsClick}
+                                id="listing-btn-get-directions"
+                                className={cn(
+                                  'min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                  actions.primaryAction ? 'xl:col-span-3' : 'xl:col-span-4'
+                                )}
+                              >
+                                <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
+                                <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                              </button>
+                            ) : (
+                              <a
+                                href={actions.directionsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                id="listing-btn-get-directions"
+                                className={cn(
+                                  'min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                  actions.primaryAction ? 'xl:col-span-3' : 'xl:col-span-4'
+                                )}
+                              >
+                                <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
+                                <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                              </a>
+                            )}
+
+                            {actions.primaryAction && (
+                              actions.primaryAction.href ? (
+                                <a
+                                  href={actions.primaryAction.href}
+                                  target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
+                                  rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
+                                  title={actions.primaryAction.title}
+                                  className={cn(
+                                    'xl:col-span-3 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                    actions.primaryAction.variant === 'whatsapp'
+                                      ? 'bg-[#126E5B] hover:bg-[#0D5949] text-white'
+                                      : 'bg-[#173042] hover:bg-[#0F2230] text-white'
+                                  )}
+                                >
+                                  {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
+                                  <span>{actions.primaryAction.label}</span>
+                                </a>
+                              ) : actions.primaryAction.onClick ? (
+                                <button
+                                  type="button"
+                                  onClick={actions.primaryAction.onClick}
+                                  title={actions.primaryAction.title}
+                                  className="xl:col-span-3 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap bg-[#173042] hover:bg-[#0F2230] text-white"
+                                >
+                                  {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
+                                  <span>{actions.primaryAction.label}</span>
+                                </button>
+                              ) : null
+                            )}
+                          </div>
+
+                          {(actions.bookingReassurance || isBookingCom) && (
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#1F5A3B] leading-snug">
+                              {isBookingCom && <BookingComWordmark />}
+                              {actions.bookingReassurance && <span>{actions.bookingReassurance}</span>}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+
+                    {utilityInlineStrip}
+
+                    {actions.affiliateAction?.disclosure && (
+                      <p className="text-[11px] leading-snug text-[#6B6156] pt-0.5">
+                        {actions.affiliateAction.disclosure}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
+              ) : (
+                /* STANDARD HERO ARCHITECTURE (Eat / Shop / Things — Preserved Unchanged) */
+                <>
+                  <div className="mb-6">
+                    {heroHeadingBlock}
+                  </div>
 
-              {/* RIGHT SIDE: Website & Instagram */}
-              {(actions.websiteUrl || actions.instagramUrl) && (
-                <div className="flex flex-row sm:flex-col items-center sm:items-end justify-start sm:justify-center gap-2 pt-2.5 border-t border-[#E5D9C5] sm:pt-0 sm:border-t-0 sm:border-l sm:pl-3.5 shrink-0">
-                  {actions.websiteUrl && (
-                    <a
-                      href={actions.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#173042] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                      title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
-                    >
-                      <Globe className="w-3.5 h-3.5 text-[#173042] shrink-0" />
-                      <span>{ui.hero.website}</span>
-                    </a>
-                  )}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div className="lg:col-span-7 flex flex-col gap-4">
+                      {showRatingsCard && (
+                        <div
+                          className="bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-2xs"
+                          id={`listing-hero-ratings-${category}`}
+                        >
+                          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+                            <div className="flex items-center gap-3 shrink-0">
+                              <div className="flex flex-col items-start">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-3xl sm:text-[34px] leading-none font-extrabold text-[#142333] tabular-nums tracking-tight">
+                                    {displayRating.toFixed(1)}
+                                  </span>
+                                  <motion.img
+                                    whileHover={reduceMotion ? undefined : { rotate: [-4, 6, -3, 0], scale: 1.08 }}
+                                    transition={{ duration: 0.4 }}
+                                    src={logoImg}
+                                    alt={ui.hero.moroccanMateRating}
+                                    className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_4px_rgba(201,168,76,0.35)] select-none"
+                                  />
+                                </div>
+                                {compactTotal && (
+                                  <span className="mt-1 text-xs font-medium text-[#5C5348] tabular-nums">
+                                    ({compactTotal} {ui.hero.reviewsWord})
+                                  </span>
+                                )}
+                              </div>
+                            </div>
 
-                  {actions.instagramUrl && (
-                    <a
-                      href={actions.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50/70 text-[#9F1D48] border border-[#EED3DD] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                      title={ui.hero.openInstagramTitle}
+                            {sources.length > 0 && (
+                              <>
+                                <div className="h-10 w-px bg-[#DFD2BC] hidden sm:block shrink-0" aria-hidden="true" />
+                                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 flex-1">
+                                  {sources.map((s) => {
+                                    const isSelected = activeReviewSource === s.source;
+                                    const compactCount = formatCompactCount(s.reviewCount);
+                                    const scoreText =
+                                      s.maxRating && s.maxRating !== 5
+                                        ? `${s.rating}/${s.maxRating}`
+                                        : s.rating.toFixed(1);
+
+                                    return (
+                                      <button
+                                        key={s.source}
+                                        type="button"
+                                        onClick={() => handlePlatformClick(s.source)}
+                                        title={ui.hero.viewSourceReviews(s.source)}
+                                        className={cn(
+                                          'group inline-flex items-center gap-2 px-2 py-1 rounded-xl transition-all cursor-pointer text-left',
+                                          isSelected
+                                            ? 'bg-white ring-2 ring-[#173042] shadow-2xs'
+                                            : 'hover:bg-white/75'
+                                        )}
+                                      >
+                                        <PlatformIcon
+                                          source={s.source}
+                                          size="sm"
+                                          className="w-7 h-7 group-hover:scale-105 transition-transform"
+                                        />
+                                        <div className="leading-tight">
+                                          <div className="text-xs sm:text-sm font-bold text-[#142333] tabular-nums">
+                                            {scoreText}
+                                          </div>
+                                          {compactCount && (
+                                            <div className="text-[11px] text-[#6B6156] tabular-nums">
+                                              ({compactCount})
+                                            </div>
+                                          )}
+                                        </div>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </>
+                            )}
+
+                            {resolvedHighlightBadge && (
+                              <>
+                                <div className="h-10 w-px bg-[#DFD2BC] hidden xl:block shrink-0" aria-hidden="true" />
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F5E3C8] border border-[#E6CA9F] text-[#7D4B16] text-xs font-bold whitespace-nowrap shrink-0">
+                                  <Trophy className="w-3.5 h-3.5 text-[#C87A28]" />
+                                  <span>{resolvedHighlightBadge}</span>
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {featureChipsBlock}
+
+                      {servedFor.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5" id="eat-meal-types-row">
+                          <span className="text-[11px] font-bold text-[#6F6559] uppercase tracking-wider mr-1">
+                            {resolvedServedForLabel}:
+                          </span>
+                          {servedFor.map((itemLabel, idx) => (
+                            <span
+                              key={`${itemLabel}-${idx}`}
+                              className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 text-[#2D261E] text-xs font-semibold capitalize border border-[#E4D9C7] shadow-2xs"
+                            >
+                              {localizeMealType(itemLabel, lang)}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {extraLeftNode}
+                    </div>
+
+                    <div
+                      ref={actions.actionCardRef}
+                      className="lg:col-span-5 bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5"
                     >
-                      <Instagram className="w-3.5 h-3.5 text-[#E1306C] shrink-0" />
-                      <span>{ui.hero.instagram}</span>
-                    </a>
-                  )}
+                      {actions.actionHeaderNode}
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {actions.onDirectionsClick ? (
+                          <button
+                            type="button"
+                            onClick={actions.onDirectionsClick}
+                            id="listing-btn-get-directions"
+                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
+                          >
+                            <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
+                            <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                          </button>
+                        ) : (
+                          <a
+                            href={actions.directionsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            id="listing-btn-get-directions"
+                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
+                          >
+                            <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
+                            <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                          </a>
+                        )}
+
+                        {actions.primaryAction ? (
+                          actions.primaryAction.variant === 'muted' ? (
+                            <div className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-stone-200/75 text-stone-500 font-bold text-xs sm:text-sm border border-stone-300/60 select-none whitespace-nowrap">
+                              {actions.primaryAction.icon}
+                              <span>{actions.primaryAction.label}</span>
+                            </div>
+                          ) : actions.primaryAction.href ? (
+                            <a
+                              href={actions.primaryAction.href}
+                              target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
+                              rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
+                              title={actions.primaryAction.title}
+                              className={cn(
+                                'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                actions.primaryAction.variant === 'whatsapp'
+                                  ? 'bg-[#25D366] hover:bg-[#20BA59] text-white'
+                                  : actions.primaryAction.variant === 'dark'
+                                    ? 'bg-[#173042] hover:bg-[#0F2230] text-white'
+                                    : 'bg-[#C85A32] hover:bg-[#B24B26] text-white'
+                              )}
+                            >
+                              {actions.primaryAction.icon || <CalendarCheck className="w-4 h-4 shrink-0" />}
+                              <span>{actions.primaryAction.label}</span>
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={actions.primaryAction.onClick}
+                              title={actions.primaryAction.title}
+                              className={cn(
+                                'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                actions.primaryAction.variant === 'whatsapp'
+                                  ? 'bg-[#25D366] hover:bg-[#20BA59] text-white'
+                                  : actions.primaryAction.variant === 'dark'
+                                    ? 'bg-[#173042] hover:bg-[#0F2230] text-white'
+                                    : 'bg-[#C85A32] hover:bg-[#B24B26] text-white'
+                              )}
+                            >
+                              {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
+                              <span>{actions.primaryAction.label}</span>
+                            </button>
+                          )
+                        ) : actions.affiliateAction ? (
+                          <a
+                            href={actions.affiliateAction.href}
+                            target="_blank"
+                            rel="sponsored noopener noreferrer"
+                            onClick={actions.affiliateAction.onClick}
+                            title={actions.affiliateAction.title}
+                            id="listing-btn-check-availability"
+                            className={cn(
+                              'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                              actions.affiliateAction.href.toLowerCase().includes('booking.com')
+                                ? 'bg-[#006CE4] hover:bg-[#0055B8]'
+                                : 'bg-[#173042] hover:bg-[#0F2230]'
+                            )}
+                          >
+                            {actions.affiliateAction.href.toLowerCase().includes('booking.com') ? (
+                              <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
+                            ) : (
+                              <CalendarCheck className="w-4 h-4 text-[#C9A84C] shrink-0" />
+                            )}
+                            <span>{actions.affiliateAction.label}</span>
+                            <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                          </a>
+                        ) : null}
+                      </div>
+
+                      {actions.primaryAction && actions.affiliateAction && (
+                        <a
+                          href={actions.affiliateAction.href}
+                          target="_blank"
+                          rel="sponsored noopener noreferrer"
+                          onClick={actions.affiliateAction.onClick}
+                          title={actions.affiliateAction.title}
+                          id="listing-btn-check-availability"
+                          className={cn(
+                            'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                            actions.affiliateAction.href.toLowerCase().includes('booking.com')
+                              ? 'bg-[#006CE4] hover:bg-[#0055B8]'
+                              : 'bg-[#173042] hover:bg-[#0F2230]'
+                          )}
+                        >
+                          {actions.affiliateAction.href.toLowerCase().includes('booking.com') ? (
+                            <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
+                          ) : (
+                            <CalendarCheck className="w-4 h-4 text-[#C9A84C] shrink-0" />
+                          )}
+                          <span>{actions.affiliateAction.label}</span>
+                          <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                        </a>
+                      )}
+
+                      {utilityInlineStrip}
+
+                      {actions.affiliateAction?.disclosure && (
+                        <p className="text-[11px] leading-snug text-[#6B6156] pt-0.5">
+                          {actions.affiliateAction.disclosure}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {bottomHeroNode && (
+                <div className="mt-6">
+                  {bottomHeroNode}
                 </div>
               )}
             </div>
-
-            {actions.affiliateAction?.disclosure && (
-              <p className="text-[11px] leading-snug text-[#6B6156] pt-0.5">
-                {actions.affiliateAction.disclosure}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {bottomHeroNode && (
-          <div className="mt-6">
-            {bottomHeroNode}
-          </div>
-        )}
-        </div>
+          );
+        })()}
       </div>
     </section>
   );

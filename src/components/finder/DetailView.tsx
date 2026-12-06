@@ -14,7 +14,7 @@ import ShopDetailView from './ShopDetailView';
 import ActivityDetailView from './ActivityDetailView';
 import { getEatPriceMetrics } from '../../utils/eatPrice';
 import { getStayPriceMad } from '../../engine/stayAdapter';
-import camelInsiderPointerImg from '../../assets/images/camel_insider_pointer.png';
+import camelInsiderPointerImg from '../../assets/images/camel_insider_pointer.webp';
 import { prefersReducedMotion } from '../../utils/playfulFeedback';
 import { useAppLanguage } from '../../utils/localeRouting';
 import { localizeListing } from '../../listings/translations';

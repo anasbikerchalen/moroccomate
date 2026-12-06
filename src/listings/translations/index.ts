@@ -32,6 +32,11 @@ import { casablancaSleepEs } from './sleep/casablanca.sleep.es';
 import { casablancaSleepDe } from './sleep/casablanca.sleep.de';
 import { casablancaSleepAr } from './sleep/casablanca.sleep.ar';
 
+import { chefchaouenSleepFr } from './sleep/chefchaouen.sleep.fr';
+import { chefchaouenSleepEs } from './sleep/chefchaouen.sleep.es';
+import { chefchaouenSleepDe } from './sleep/chefchaouen.sleep.de';
+import { chefchaouenSleepAr } from './sleep/chefchaouen.sleep.ar';
+
 export type {
   NonDefaultListingLang,
   TranslatableWorryOverride,
@@ -91,6 +96,13 @@ registerCityCategory({
   es: casablancaSleepEs,
   de: casablancaSleepDe,
   ar: casablancaSleepAr,
+});
+
+registerCityCategory({
+  fr: chefchaouenSleepFr,
+  es: chefchaouenSleepEs,
+  de: chefchaouenSleepDe,
+  ar: chefchaouenSleepAr,
 });
 
 function hasSubstantiveCopy(override: ListingLocaleOverride | undefined): boolean {

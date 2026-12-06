@@ -138,7 +138,8 @@
     "blog": "Blog",
     "blogTitle": "Leer el blog de Moroccan Mate",
     "independentGuide": "Guía independiente de Marruecos",
-    "chooseLanguage": "Idioma"
+    "chooseLanguage": "Idioma",
+    "clear": "Borrar búsqueda"
   },
   "home": {
     "brandTagline": "Lugares reales. Vibra local.",
@@ -223,7 +224,8 @@
           "body": "Recorre medinas imperiales, playas de surf y oasis del Sáhara con tiempos reales a pie."
         }
       ]
-    }
+    },
+    "pickCityForCategory": "Ahora elige una ciudad para {{category}}"
   },
   "finder": {
     "title": "Buscador",
@@ -285,7 +287,34 @@
     "fallbackTypeFood": "Restaurante",
     "fallbackTypeSleep": "Alojamiento",
     "fallbackTypeShopping": "Tienda artesanal",
-    "fallbackTypeThings": "Atracción"
+    "fallbackTypeThings": "Atracción",
+    "sortBestMatch": "Mejor coincidencia",
+    "editQuiz": "Editar quiz",
+    "resetProfile": "Restablecer",
+    "exactSummary": "{{exact}} de {{total}} coincidencias exactas",
+    "closestMatchesHeading": "Mostrando tus opciones más cercanas",
+    "relaxedNotice": "Flexibilizamos «{{label}}» primero para mostrarte las mejores opciones ordenadas por %.",
+    "removeConstraint": "Quitar «{{label}}»",
+    "matchPercentLabel": "{{pct}}% afinidad",
+    "tierStrong": "Alta",
+    "tierGood": "Buena",
+    "tierClose": "Cercana",
+    "distanceGpsTooltip": "Distancia en línea recta desde tu ubicación",
+    "distanceCenterTooltip": "Distancia en línea recta desde el centro",
+    "removeFilterAria": "Quitar {{label}}",
+    "filterChips": {
+      "vegetarian": "Vegetariano",
+      "halal": "Halal",
+      "servesAlcohol": "Sirve alcohol",
+      "pool": "Piscina",
+      "ac": "Aire acondicionado",
+      "verified": "Verificado",
+      "fixedPrice": "Precio fijo",
+      "lowPressure": "Sin presión",
+      "kidFriendly": "Apto para niños",
+      "accessible": "Accesible",
+      "openNow": "Abierto ahora"
+    }
   },
   "quiz": {
     "loadingSteps": "Cargando preguntas...",
@@ -317,7 +346,14 @@
       "betterSub": "Te encantarán",
       "privateTitle": "Privado y seguro",
       "privateSub": "Tus datos están protegidos"
-    }
+    },
+    "liveMatchCount": "{{count}} coincidencias",
+    "zeroMatchNotice": "Aún no hay coincidencia exacta: ordenaremos tus opciones más cercanas.",
+    "narrowMatchNotice": "Solo {{count}} coincidencias exactas: también mostraremos las más cercanas.",
+    "singleSelectAutoHint": "Toca una opción para continuar automáticamente",
+    "skipStep": "Saltar",
+    "continueSelected": "Continuar ({{count}})",
+    "seeClosestMatches": "Ver más cercanas"
   },
   "subcategory": {
     "backToFinder": "Volver al buscador",
@@ -442,7 +478,7 @@
     "exploreShopping": "Explorar compras",
     "discoverMore": "Descubre más",
     "moreInCategory": "Más {{category}} en {{city}}",
-    "viewAllInCity": "Ver todo en {{city}}",
+    "viewAllInCity": "Ver todo ({{category}}) en {{city}}",
     "exploreByCategory": "Explorar {{city}} por categoría y filtro",
     "foodIn": "Comer en {{city}}",
     "staysIn": "Dormir en {{city}}",
@@ -471,5 +507,12 @@
     "heading": "Esta página tomó un desvío",
     "description": "La página que buscas no existe, pero tu próximo rincón favorito en Marruecos te espera.",
     "backToHome": "Volver al inicio"
+  },
+  "errorBoundary": {
+    "unavailable": "{{name}} no disponible",
+    "title": "Algo salió mal",
+    "description": "Ocurrió un error inesperado al cargar esta sección. Puedes intentarlo de nuevo o volver al inicio.",
+    "tryAgain": "Reintentar",
+    "returnHome": "Volver al inicio"
   }
 }

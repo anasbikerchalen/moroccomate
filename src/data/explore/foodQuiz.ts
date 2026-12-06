@@ -14,26 +14,26 @@
 
 import type { QuizQuestion } from './questions';
 
-import foodBranchEatMeal from '../../assets/images/food_branch_eat_meal_1794952688400.jpg';
-import foodBranchCoffeeTea from '../../assets/images/food_branch_coffee_tea_1794952688189.jpg';
-import foodBranchBarsNightlife from '../../assets/images/food_branch_bars_nightlife_1794952688562.jpg';
-import foodCoffeeJuices from '../../assets/images/food_coffee_juices_1794952689697.jpg';
-import foodCoffeeWifi from '../../assets/images/food_coffee_wifi_1794952689884.jpg';
-import foodBarsCocktails from '../../assets/images/food_bars_cocktails_1794952689402.jpg';
-import foodBarsLiveMusic from '../../assets/images/food_bars_live_music_1794953254849.jpg';
-import foodBarsCasualSocial from '../../assets/images/food_bars_casual_social_1794953255915.jpg';
+import foodBranchEatMeal from '../../assets/images/food_branch_eat_meal_1794952688400.webp';
+import foodBranchCoffeeTea from '../../assets/images/food_branch_coffee_tea_1794952688189.webp';
+import foodBranchBarsNightlife from '../../assets/images/food_branch_bars_nightlife_1794952688562.webp';
+import foodCoffeeJuices from '../../assets/images/food_coffee_juices_1794952689697.webp';
+import foodCoffeeWifi from '../../assets/images/food_coffee_wifi_1794952689884.webp';
+import foodBarsCocktails from '../../assets/images/food_bars_cocktails_1794952689402.webp';
+import foodBarsLiveMusic from '../../assets/images/food_bars_live_music_1794953254849.webp';
+import foodBarsCasualSocial from '../../assets/images/food_bars_casual_social_1794953255915.webp';
 
-import eatQuizCuisineCafePastry from '../../assets/images/quizzes/eat/eat_quiz_cuisine_cafe_pastry.jpg';
-import eatQuizCafesTea from '../../assets/images/quizzes/eat/eat_quiz_cafes_tea_1786297431722.jpg';
-import eatQuizSnacks from '../../assets/images/quizzes/eat/eat_quiz_snacks.jpg';
-import eatQuizRooftop from '../../assets/images/quizzes/eat/eat_quiz_rooftop.jpg';
-import eatQuizDrinks from '../../assets/images/quizzes/eat/eat_quiz_drinks.jpg';
-import eatQuizFine from '../../assets/images/quizzes/eat/eat_quiz_fine.jpg';
-import eatQuizFineDining from '../../assets/images/quizzes/eat/eat_quiz_fine_dining_1786297418437.jpg';
-import eatLifestyleLean from '../../assets/images/quizzes/eat/eat_lifestyle_lean_1787150666212.jpg';
-import eatLifestyleBalanced from '../../assets/images/quizzes/eat/eat_lifestyle_balanced_1787150679681.jpg';
-import eatLifestylePremium from '../../assets/images/quizzes/eat/eat_lifestyle_premium_1787150690000.jpg';
-import gardenCourtyardDining from '../../assets/images/garden_courtyard_dining_1791664460105.jpg';
+import eatQuizCuisineCafePastry from '../../assets/images/quizzes/eat/eat_quiz_cuisine_cafe_pastry.webp';
+import eatQuizCafesTea from '../../assets/images/quizzes/eat/eat_quiz_cafes_tea_1786297431722.webp';
+import eatQuizSnacks from '../../assets/images/quizzes/eat/eat_quiz_snacks.webp';
+import eatQuizRooftop from '../../assets/images/quizzes/eat/eat_quiz_rooftop.webp';
+import eatQuizDrinks from '../../assets/images/quizzes/eat/eat_quiz_drinks.webp';
+import eatQuizFine from '../../assets/images/quizzes/eat/eat_quiz_fine.webp';
+import eatQuizFineDining from '../../assets/images/quizzes/eat/eat_quiz_fine_dining_1786297418437.webp';
+import eatLifestyleLean from '../../assets/images/quizzes/eat/eat_lifestyle_lean_1787150666212.webp';
+import eatLifestyleBalanced from '../../assets/images/quizzes/eat/eat_lifestyle_balanced_1787150679681.webp';
+import eatLifestylePremium from '../../assets/images/quizzes/eat/eat_lifestyle_premium_1787150690000.webp';
+import gardenCourtyardDining from '../../assets/images/garden_courtyard_dining_1791664460105.webp';
 
 export const FOOD_TREE_ROOT_ID = 'food-intent';
 

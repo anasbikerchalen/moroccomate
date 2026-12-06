@@ -12,6 +12,7 @@ import { LANG_META, type AppLanguage } from '../../../utils/localeRouting';
 import { StayFitBubbleStep } from './StayFitBubbleStep';
 import { StayFitQuizStep } from './StayFitQuizStep';
 import { StayFitResultStep } from './StayFitResultStep';
+import { trackEvent } from '../../../utils/analytics';
 
 export type StayFitModalStep = 1 | 2 | 3;
 
@@ -62,8 +63,13 @@ export const StayFitModal: React.FC<StayFitModalProps> = ({
     if (isOpen) {
       setStep(initialStep);
       setScreenIndex(0);
+      trackEvent('stay_fit_open', {
+        city: cityLabel,
+        stay_name: stayName,
+        initial_step: initialStep,
+      });
     }
-  }, [isOpen, initialStep]);
+  }, [isOpen, initialStep, cityLabel, stayName]);
 
   // Body scroll lock & Escape handler
   useEffect(() => {
@@ -107,6 +113,13 @@ export const StayFitModal: React.FC<StayFitModalProps> = ({
   const handleFinishQuiz = () => {
     markCompleted();
     setStep(3);
+    trackEvent('stay_fit_complete', {
+      city: cityLabel,
+      stay_name: stayName,
+      quick_mode: quickCheckMode,
+      bubbles_count: selectedBubbles.length,
+      answered_count: Object.keys(answers).length,
+    });
   };
 
   const handleStartOver = () => {

@@ -1,9 +1,10 @@
 import React from 'react';
 import type { ReviewSource } from '../../types/reviews';
 import { cn } from '../../utils/cn';
-import theForkLogo from '../../assets/images/reviews/the_fork_logo.png';
-import wanderlogLogo from '../../assets/images/reviews/wanderlog_logo.jpg';
-import restaurantGuruLogo from '../../assets/images/reviews/restaurantguru_logo.png';
+import theForkLogo from '../../assets/images/reviews/the_fork_logo.webp';
+import wanderlogLogo from '../../assets/images/reviews/wanderlog_logo.webp';
+import restaurantGuruLogo from '../../assets/images/reviews/restaurantguru_logo.webp';
+import { BookingComIcon } from '../finder/BookingComLogo';
 
 interface PlatformIconProps {
   source: ReviewSource;
@@ -152,17 +153,10 @@ export const PlatformIcon: React.FC<PlatformIconProps> = ({
 
     case 'Booking.com':
       return (
-        <span
-          className={cn(
-            'inline-flex items-center justify-center rounded-full bg-[#003580] text-white font-extrabold shrink-0 shadow-2xs',
-            sizeClass,
-            size === 'xs' || size === 'sm' ? 'text-[9px]' : 'text-sm',
-            className
-          )}
-          aria-hidden="true"
-        >
-          B<span className="text-[#009FE3]">.</span>
-        </span>
+        <BookingComIcon
+          rounded="full"
+          className={cn(sizeClass, className)}
+        />
       );
 
     case 'Hotels.com':

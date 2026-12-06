@@ -1855,7 +1855,7 @@ export function buildBlogIndexSeo(lang: AppLanguage): SeoBundle {
   const c = copy[lang];
   const canonical = '/blog';
   const fullUrl = `${BASE_URL}${localizePath(canonical, lang)}`;
-  const image = `${BASE_URL}/images/blog/marrakech-courtyard.jpg`;
+  const image = `${BASE_URL}/images/blog/marrakech-courtyard.webp`;
 
   const schemaData = {
     name: c.h1,

@@ -1,6 +1,6 @@
 // src/utils/imageUtils.ts
 
-export const DEFAULT_PLACEHOLDER_IMAGE = '/assets/home/backgrounds/homepage_default_image.jpg';
+export const DEFAULT_PLACEHOLDER_IMAGE = '/assets/home/backgrounds/homepage_default_image.webp';
 
 export * from './imageResolver';
 

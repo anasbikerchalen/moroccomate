@@ -231,6 +231,12 @@ export default function PlaceListingPage() {
   // Record visit in Passport on listing load
   useEffect(() => {
     if (!listing || !category || !slug) return;
+    try {
+      const prevVisits = Number(window.sessionStorage.getItem('mm_session_places') || '0');
+      window.sessionStorage.setItem('mm_session_places', String(prevVisits + 1));
+    } catch {
+      // Ignore storage access errors
+    }
     const r = getListingRating(listing);
     recordVisit({
       id: String(listing.id || slug),
@@ -246,7 +252,7 @@ export default function PlaceListingPage() {
     setToastOpen(false);
   }, [listing, category, slug, cityKey, cityLabel, placeName, recordVisit]);
 
-  // Unlock Zellige Stamp when visitor scrolls down to the discovery section
+  // Unlock Zellige Stamp when visitor scrolls down to the discovery section (suppress toast on 1st search landing)
   useEffect(() => {
     if (!listing || !category || !slug) return;
     const target = discoveryZoneRef.current;
@@ -267,7 +273,13 @@ export default function PlaceListingPage() {
             rating: r?.averageRating,
             url: `/place/${cityKey}/${category}/${slug}`,
           });
-          if (newlyStamped) {
+          let sessionPlaces = 1;
+          try {
+            sessionPlaces = Number(window.sessionStorage.getItem('mm_session_places') || '1');
+          } catch {
+            sessionPlaces = 1;
+          }
+          if (newlyStamped && sessionPlaces > 1) {
             playTactileSound('stamp');
             setToastOpen(true);
           }

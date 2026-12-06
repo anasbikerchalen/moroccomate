@@ -27,13 +27,7 @@ export interface UnifiedAlert {
   }[];
 }
 
-const SCAM_IMAGES: Record<string, string> = {
-  'taxi-no-meter': '/assets/images/taxi_meter_trap_1786821275608.jpg',
-  'argan-oil-mix': '/assets/images/fake_argan_oil_1786821289973.jpg',
-  'henna-grab': '/assets/images/the_henna_grab_1786821300210.jpg',
-  'overpriced-souvenir': '/assets/images/overpriced_souvenir_1786821309919.jpg',
-  'fake-guide-closed-way': '/assets/images/closed_road_guide_1786821319616.jpg',
-};
+const SCAM_IMAGES: Record<string, string> = {};
 
 function mapSocialToUnified(post: SocialScamPost): UnifiedAlert {
   return {

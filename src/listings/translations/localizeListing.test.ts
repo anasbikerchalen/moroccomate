@@ -333,4 +333,64 @@ test('Casablanca sleep translations cover all 31 stays across fr/es/de/ar with f
   }
 });
 
+test('Chefchaouen sleep translations cover all 30 stays across fr/es/de/ar with full parity', () => {
+  const listings = listingsRegistry['chefchaouen-sleep'] || [];
+  assert.equal(listings.length, 30);
+
+  const translatedListings = listings.filter((item) => hasListingTranslations(String(item.id)));
+  assert.equal(
+    translatedListings.length,
+    30,
+    `Expected all 30 translated Chefchaouen stays, got ${translatedListings.length}`
+  );
+
+  for (const item of translatedListings) {
+    const id = String(item.id);
+    const enAdapted = adaptToStayListing(item, 'en');
+
+    for (const lang of NON_DEFAULT_LANGS) {
+      const tr = LISTING_TRANSLATIONS[id]?.[lang];
+      assert.ok(tr, `Missing ${lang} entry for ${id}`);
+      assert.ok(tr.description && tr.description.trim().length > 15, `Empty description for ${id} (${lang})`);
+      assert.ok(tr.tip && tr.tip.trim().length > 10, `Empty tip for ${id} (${lang})`);
+      assert.ok(tr.customStory && tr.customStory.trim().length > 15, `Empty customStory for ${id} (${lang})`);
+      assert.ok(tr.locationSummary && tr.locationSummary.trim().length > 2, `Empty locationSummary for ${id} (${lang})`);
+      assert.ok(tr.neighborhoodOverview && tr.neighborhoodOverview.trim().length > 10, `Empty neighborhoodOverview for ${id} (${lang})`);
+      assert.ok(tr.cancellationPolicy && tr.cancellationPolicy.trim().length > 5, `Empty cancellationPolicy for ${id} (${lang})`);
+      assert.ok(tr.childPolicy && tr.childPolicy.trim().length > 5, `Empty childPolicy for ${id} (${lang})`);
+      assert.ok(Array.isArray(tr.pros) && tr.pros.length > 0, `Missing pros for ${id} (${lang})`);
+      assert.ok(Array.isArray(tr.cons) && tr.cons.length > 0, `Missing cons for ${id} (${lang})`);
+      assert.ok(tr.logistics?.checkIn && tr.logistics?.checkOut, `Missing logistics checkIn/Out for ${id} (${lang})`);
+      if (item.logistics?.airportTransfer) {
+        assert.ok(tr.logistics?.airportTransfer && tr.logistics.airportTransfer.trim().length > 3, `Missing airportTransfer for ${id} (${lang})`);
+      }
+      assert.ok(tr.reviewHighlights && Object.keys(tr.reviewHighlights).length > 0, `Missing reviewHighlights for ${id} (${lang})`);
+
+      const origRooms = Array.isArray(item.roomTypes) ? item.roomTypes : [];
+      const trRooms = Array.isArray(tr.roomTypes) ? tr.roomTypes : [];
+      assert.equal(trRooms.length, origRooms.length, `roomTypes length mismatch for ${id} (${lang})`);
+
+      const origDistances = Array.isArray(item.neighborhoodDistances) ? item.neighborhoodDistances : [];
+      const trDistances = Array.isArray(tr.neighborhoodDistances) ? tr.neighborhoodDistances : [];
+      assert.equal(trDistances.length, origDistances.length, `neighborhoodDistances length mismatch for ${id} (${lang})`);
+
+      const localized = localizeListing(item, lang);
+      assert.equal(localized.name, item.name);
+      assert.equal(localized.address, item.address);
+      assert.equal(localized.neighborhood, item.neighborhood);
+      assert.equal(localized.pricePerNight, item.pricePerNight);
+
+      const adapted = adaptToStayListing(localized, lang);
+      assert.equal(
+        adapted.room_details.beds.length,
+        enAdapted.room_details.beds.length,
+        `Bed count mismatch for ${id} (${lang}): ${JSON.stringify(adapted.room_details.beds)} vs ${JSON.stringify(enAdapted.room_details.beds)}`
+      );
+      assert.ok(getStayOwnerAnswer(localized, lang).length > 10);
+      assert.ok(buildPlaceFaqs({ listing: localized, category: 'sleep', cityLabel: 'Chefchaouen', lang }).length > 0);
+    }
+  }
+});
+
+
 

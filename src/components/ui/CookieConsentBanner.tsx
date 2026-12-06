@@ -39,14 +39,14 @@ export const CookieConsentBanner: React.FC = () => {
         <aside
           role="region"
           aria-label={copy.bannerTitle}
-          className="fixed bottom-0 inset-x-0 z-50 px-3 pb-3 sm:px-6 sm:pb-4 pointer-events-none"
+          className="fixed bottom-0 inset-x-0 z-50 px-2.5 pb-2.5 sm:px-6 sm:pb-4 pointer-events-none"
         >
-          <div className="pointer-events-auto max-w-[1160px] mx-auto rounded-2xl border border-[#EADBCE] bg-[#FFFDF9]/98 backdrop-blur-md shadow-[0_12px_36px_rgba(41,35,31,0.14)] px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+          <div className="pointer-events-auto max-w-[1160px] mx-auto rounded-2xl border border-[#EADBCE] bg-[#FFFDF9]/98 backdrop-blur-md shadow-[0_12px_36px_rgba(41,35,31,0.14)] px-3.5 py-2.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
             <div className="min-w-0 flex-1">
-              <p className="font-sans text-xs font-semibold text-[#29231F] leading-snug">
+              <p className="font-sans text-[11px] sm:text-xs font-semibold text-[#29231F] leading-snug">
                 {copy.bannerTitle}
               </p>
-              <p className="font-sans text-[11px] sm:text-xs text-[#625950] leading-snug mt-0.5 line-clamp-2">
+              <p className="font-sans text-[11px] sm:text-xs text-[#625950] leading-snug mt-0.5 line-clamp-1 sm:line-clamp-2">
                 {copy.bannerBody}{' '}
                 <LocalizedLink
                   to="/privacy"
@@ -57,25 +57,25 @@ export const CookieConsentBanner: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 flex-nowrap">
               <button
                 type="button"
                 onClick={openPreferences}
-                className="px-3 py-2 text-xs font-medium text-[#625950] hover:text-[#29231F] underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-medium text-[#625950] hover:text-[#29231F] underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {copy.customize}
               </button>
               <button
                 type="button"
                 onClick={rejectNonEssential}
-                className="px-3.5 py-2 rounded-lg border border-[#EADBCE] bg-white hover:bg-[#FAF7F2] text-xs font-semibold text-[#29231F] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-[#EADBCE] bg-white hover:bg-[#FAF7F2] text-[11px] sm:text-xs font-semibold text-[#29231F] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {copy.essentialOnly}
               </button>
               <button
                 type="button"
                 onClick={acceptAll}
-                className="px-4 py-2 rounded-lg bg-[#29231F] hover:bg-[#C85A32] text-xs font-semibold text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#29231F] hover:bg-[#C85A32] text-[11px] sm:text-xs font-semibold text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {copy.acceptAll}
               </button>

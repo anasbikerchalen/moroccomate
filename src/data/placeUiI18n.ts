@@ -334,12 +334,14 @@ export interface PlaceUiCopy {
     nav: {
       fitCheck: string;
       fitPercent: (pct: number) => string;
+      overview: string;
       nearby: string;
       spaces: string;
       rooms: string;
       amenities: string;
       menu: string;
       policies: string;
+      trust: string;
       faq: string;
       reviews: string;
     };
@@ -372,6 +374,10 @@ export interface PlaceUiCopy {
       title: string;
       subtitle: string;
     };
+    spacesModern: {
+      title: string;
+      subtitle: string;
+    };
     rooms: {
       title: string;
       bedLabel: string;
@@ -384,8 +390,58 @@ export interface PlaceUiCopy {
       privateBathroom: string;
       sharedBathroom: string;
       noPrivateBathroom: string;
+      sizeSqm: (sqm: number) => string;
+      checkRate: string;
+      indicativePerNight: string;
       bedTypes: Record<string, string>;
       views: Record<string, string>;
+    };
+    booking: {
+      checkInDate: string;
+      checkOutDate: string;
+      guests: string;
+      guestOption: (n: number) => string;
+      estimatedNightly: string;
+      perNightTag: string;
+      selectDatesHint: string;
+      checkRatesForDates: (ci: string, co: string) => string;
+      reassuranceCompare: string;
+      endBannerTitle: string;
+      endBannerSubtitle: string;
+      stickyFitLabel: string;
+      stickyFitMatch: (pct: number) => string;
+      stickyBookCta: string;
+      atAGlanceTitle: string;
+      keyFactsTitle: string;
+    };
+    overview: {
+      aboutTitle: string;
+      storyTitle: string;
+      neighborhoodTitle: string;
+      insiderTipTitle: string;
+      taxesFeesTitle: string;
+      childPolicyTitle: string;
+      availabilityLabel: string;
+      trustScoresTitle: string;
+      outOfTen: string;
+      prosTitle: string;
+      consTitle: string;
+      travelerInsightsTitle: string;
+      dimensions: {
+        cleanliness: string;
+        safety: string;
+        staff: string;
+        value: string;
+        comfort: string;
+        location: string;
+      };
+      tabs: {
+        solo: string;
+        couples: string;
+        families: string;
+        business: string;
+        nomad: string;
+      };
     };
     amenities: {
       title: string;
@@ -775,12 +831,14 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       nav: {
         fitCheck: 'Fit Check',
         fitPercent: (pct) => `${pct}% Fit`,
+        overview: 'Overview',
         nearby: 'Nearby',
         spaces: 'Spaces',
         rooms: 'Rooms',
         amenities: 'Amenities',
         menu: 'Menu',
         policies: 'Policies',
+        trust: 'Scores & Pros',
         faq: 'FAQ',
         reviews: 'Reviews',
       },
@@ -813,8 +871,12 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         title: 'Traditional spaces',
         subtitle: 'The details that make this stay feel distinctly Moroccan.',
       },
+      spacesModern: {
+        title: 'Property spaces & facilities',
+        subtitle: 'On-site leisure areas, pools, wellness spaces, and guest facilities.',
+      },
       rooms: {
-        title: 'Room details',
+        title: 'Room types & rates',
         bedLabel: 'Bed',
         bathroomLabel: 'Bathroom',
         viewLabel: 'View',
@@ -825,6 +887,9 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         privateBathroom: 'Private bathroom',
         sharedBathroom: 'Shared bathroom',
         noPrivateBathroom: 'No private bathroom',
+        sizeSqm: (sqm) => `${sqm} m²`,
+        checkRate: 'Check live rate',
+        indicativePerNight: 'Indicative rate / night',
         bedTypes: {
           King: 'King',
           Queen: 'Queen',
@@ -843,6 +908,53 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
           pool: 'Pool view',
           city: 'City view',
           street: 'Street view',
+        },
+      },
+      booking: {
+        checkInDate: 'Check-in',
+        checkOutDate: 'Check-out',
+        guests: 'Guests',
+        guestOption: (n) => `${n} ${n === 1 ? 'guest' : 'guests'}`,
+        estimatedNightly: 'Typical nightly rate',
+        perNightTag: '/ night',
+        selectDatesHint: 'Pick dates for live partner rates',
+        checkRatesForDates: (ci, co) => `Check Rates (${ci} – ${co})`,
+        reassuranceCompare: 'Instant price comparison · No extra fees',
+        endBannerTitle: 'Ready to check live room availability?',
+        endBannerSubtitle: 'Compare real-time dates, room categories, and refundable rate options on Booking.com.',
+        stickyFitLabel: 'Stay Fit',
+        stickyFitMatch: (pct) => `${pct}% Fit`,
+        stickyBookCta: 'Check Rates',
+        atAGlanceTitle: 'Stay at a glance',
+        keyFactsTitle: 'Verified details & scores',
+      },
+      overview: {
+        aboutTitle: 'About this stay',
+        storyTitle: 'Property background',
+        neighborhoodTitle: 'Neighborhood vibe',
+        insiderTipTitle: 'Local Insider Tip',
+        taxesFeesTitle: 'Local taxes & fees',
+        childPolicyTitle: 'Child & family policy',
+        availabilityLabel: 'Availability snapshot',
+        trustScoresTitle: 'Verified property scores',
+        outOfTen: '/ 10',
+        prosTitle: 'What guests love',
+        consTitle: 'Worth noting',
+        travelerInsightsTitle: 'Best fit by traveler style',
+        dimensions: {
+          cleanliness: 'Cleanliness',
+          safety: 'Safety',
+          staff: 'Staff',
+          value: 'Value',
+          comfort: 'Comfort',
+          location: 'Location',
+        },
+        tabs: {
+          solo: 'Solo',
+          couples: 'Couples',
+          families: 'Families',
+          business: 'Business',
+          nomad: 'Remote Work',
         },
       },
       amenities: {
@@ -1231,12 +1343,14 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       nav: {
         fitCheck: 'Compatibilité',
         fitPercent: (pct) => `${pct}% adapté`,
+        overview: 'Aperçu',
         nearby: 'À proximité',
         spaces: 'Espaces',
         rooms: 'Chambres',
         amenities: 'Équipements',
         menu: 'Carte',
         policies: 'Conditions',
+        trust: 'Notes & Atouts',
         faq: 'FAQ',
         reviews: 'Avis',
       },
@@ -1269,8 +1383,12 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         title: 'Espaces & caractère',
         subtitle: 'Les détails architecturaux et de détente qui signent ce séjour marocain.',
       },
+      spacesModern: {
+        title: 'Espaces & installations',
+        subtitle: 'Piscines, bien-être, restauration et commodités disponibles sur place.',
+      },
       rooms: {
-        title: 'Détails de la chambre',
+        title: 'Chambres & tarifs indicatifs',
         bedLabel: 'Couchage',
         bathroomLabel: 'Salle de bain',
         viewLabel: 'Vue',
@@ -1281,6 +1399,9 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         privateBathroom: 'Salle de bain privative',
         sharedBathroom: 'Salle de bain partagée',
         noPrivateBathroom: 'Sans salle de bain privative',
+        sizeSqm: (sqm) => `${sqm} m²`,
+        checkRate: 'Voir le tarif',
+        indicativePerNight: 'Tarif indicatif / nuit',
         bedTypes: {
           King: 'King',
           Queen: 'Queen',
@@ -1299,6 +1420,53 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
           pool: 'Vue sur la piscine',
           city: 'Vue sur la ville',
           street: 'Vue sur la rue',
+        },
+      },
+      booking: {
+        checkInDate: 'Arrivée',
+        checkOutDate: 'Départ',
+        guests: 'Voyageurs',
+        guestOption: (n) => `${n} ${n === 1 ? 'voyageur' : 'voyageurs'}`,
+        estimatedNightly: 'Tarif moyen par nuit',
+        perNightTag: '/ nuit',
+        selectDatesHint: 'Choisissez vos dates pour voir les tarifs',
+        checkRatesForDates: (ci, co) => `Tarifs (${ci} – ${co})`,
+        reassuranceCompare: 'Comparaison directe · Sans frais ajoutés',
+        endBannerTitle: 'Prêt à vérifier les disponibilités en direct ?',
+        endBannerSubtitle: 'Comparez les dates disponibles, catégories de chambres et options annulables sur Booking.com.',
+        stickyFitLabel: 'Compatibilité',
+        stickyFitMatch: (pct) => `${pct}% adapté`,
+        stickyBookCta: 'Voir tarifs',
+        atAGlanceTitle: 'L’établissement en bref',
+        keyFactsTitle: 'Notes & infos clés',
+      },
+      overview: {
+        aboutTitle: 'À propos de cet hébergement',
+        storyTitle: 'Histoire & cadre',
+        neighborhoodTitle: 'Ambiance du quartier',
+        insiderTipTitle: 'Conseil d’initié local',
+        taxesFeesTitle: 'Taxes locales & frais',
+        childPolicyTitle: 'Enfants & familles',
+        availabilityLabel: 'Disponibilité constatée',
+        trustScoresTitle: 'Notes vérifiées par critère',
+        outOfTen: '/ 10',
+        prosTitle: 'Les points forts',
+        consTitle: 'À noter avant de réserver',
+        travelerInsightsTitle: 'Selon votre profil de voyageur',
+        dimensions: {
+          cleanliness: 'Propreté',
+          safety: 'Sécurité',
+          staff: 'Personnel',
+          value: 'Qualité / Prix',
+          comfort: 'Confort',
+          location: 'Emplacement',
+        },
+        tabs: {
+          solo: 'Solo',
+          couples: 'Couples',
+          families: 'Familles',
+          business: 'Affaires',
+          nomad: 'Télétravail',
         },
       },
       amenities: {
@@ -1687,12 +1855,14 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       nav: {
         fitCheck: 'Compatibilidad',
         fitPercent: (pct) => `${pct}% afinidad`,
+        overview: 'Resumen',
         nearby: 'Cercanías',
         spaces: 'Espacios',
         rooms: 'Habitaciones',
         amenities: 'Servicios',
         menu: 'Carta',
         policies: 'Políticas',
+        trust: 'Notas y Pros',
         faq: 'Preguntas',
         reviews: 'Reseñas',
       },
@@ -1725,8 +1895,12 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         title: 'Espacios y encanto local',
         subtitle: 'Los detalles que hacen que esta estancia se sienta auténticamente marroquí.',
       },
+      spacesModern: {
+        title: 'Espacios e instalaciones',
+        subtitle: 'Zonas de ocio, piscina, bienestar y servicios disponibles en el alojamiento.',
+      },
       rooms: {
-        title: 'Detalles de la habitación',
+        title: 'Habitaciones y tarifas orientativas',
         bedLabel: 'Cama',
         bathroomLabel: 'Baño',
         viewLabel: 'Vistas',
@@ -1737,6 +1911,9 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         privateBathroom: 'Baño privado',
         sharedBathroom: 'Baño compartido',
         noPrivateBathroom: 'Sin baño privado',
+        sizeSqm: (sqm) => `${sqm} m²`,
+        checkRate: 'Ver tarifa actual',
+        indicativePerNight: 'Tarifa orientativa / noche',
         bedTypes: {
           King: 'King',
           Queen: 'Queen',
@@ -1755,6 +1932,53 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
           pool: 'Vistas a la piscina',
           city: 'Vistas a la ciudad',
           street: 'Vistas a la calle',
+        },
+      },
+      booking: {
+        checkInDate: 'Entrada',
+        checkOutDate: 'Salida',
+        guests: 'Huéspedes',
+        guestOption: (n) => `${n} ${n === 1 ? 'huésped' : 'huéspedes'}`,
+        estimatedNightly: 'Tarifa media por noche',
+        perNightTag: '/ noche',
+        selectDatesHint: 'Elige fechas para ver precios reales',
+        checkRatesForDates: (ci, co) => `Ver precios (${ci} – ${co})`,
+        reassuranceCompare: 'Comparativa en tiempo real · Sin cargos ocultos',
+        endBannerTitle: '¿Listo para comprobar la disponibilidad en directo?',
+        endBannerSubtitle: 'Compara fechas disponibles, habitaciones y opciones con cancelación en Booking.com.',
+        stickyFitLabel: 'Compatibilidad',
+        stickyFitMatch: (pct) => `${pct}% afinidad`,
+        stickyBookCta: 'Ver precios',
+        atAGlanceTitle: 'El alojamiento en resumen',
+        keyFactsTitle: 'Puntuaciones y detalles',
+      },
+      overview: {
+        aboutTitle: 'Sobre este alojamiento',
+        storyTitle: 'Historia y estilo',
+        neighborhoodTitle: 'Ambiente del barrio',
+        insiderTipTitle: 'Consejo local',
+        taxesFeesTitle: 'Tasas e impuestos locales',
+        childPolicyTitle: 'Niños y familias',
+        availabilityLabel: 'Disponibilidad',
+        trustScoresTitle: 'Puntuaciones verificadas',
+        outOfTen: '/ 10',
+        prosTitle: 'Lo mejor de la estancia',
+        consTitle: 'Ten en cuenta',
+        travelerInsightsTitle: 'Ideal según tu tipo de viaje',
+        dimensions: {
+          cleanliness: 'Limpieza',
+          safety: 'Seguridad',
+          staff: 'Personal',
+          value: 'Calidad / Precio',
+          comfort: 'Confort',
+          location: 'Ubicación',
+        },
+        tabs: {
+          solo: 'Solo',
+          couples: 'Parejas',
+          families: 'Familias',
+          business: 'Negocios',
+          nomad: 'Nómadas',
         },
       },
       amenities: {
@@ -2143,12 +2367,14 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       nav: {
         fitCheck: 'Fit-Check',
         fitPercent: (pct) => `${pct}% Treffer`,
+        overview: 'Überblick',
         nearby: 'In der Nähe',
         spaces: 'Bereiche',
         rooms: 'Zimmer',
         amenities: 'Ausstattung',
         menu: 'Speisekarte',
         policies: 'Richtlinien',
+        trust: 'Bewertung & Pros',
         faq: 'FAQ',
         reviews: 'Bewertungen',
       },
@@ -2181,8 +2407,12 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         title: 'Traditionelle Bereiche',
         subtitle: 'Architektonische Details, die diesen Aufenthalt typisch marokkanisch machen.',
       },
+      spacesModern: {
+        title: 'Bereiche & Einrichtungen',
+        subtitle: 'Pools, Wellnessangebote, Gastronomie und Freizeitbereiche vor Ort.',
+      },
       rooms: {
-        title: 'Zimmerdetails',
+        title: 'Zimmerkategorien & Preise',
         bedLabel: 'Bett',
         bathroomLabel: 'Badezimmer',
         viewLabel: 'Ausblick',
@@ -2193,6 +2423,9 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         privateBathroom: 'Eigenes Badezimmer',
         sharedBathroom: 'Gemeinschaftsbad',
         noPrivateBathroom: 'Kein eigenes Bad',
+        sizeSqm: (sqm) => `${sqm} m²`,
+        checkRate: 'Live-Preis prüfen',
+        indicativePerNight: 'Richtpreis / Nacht',
         bedTypes: {
           King: 'King-Size',
           Queen: 'Queen-Size',
@@ -2211,6 +2444,53 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
           pool: 'Poolblick',
           city: 'Stadtblick',
           street: 'Straßenblick',
+        },
+      },
+      booking: {
+        checkInDate: 'Anreise',
+        checkOutDate: 'Abreise',
+        guests: 'Gäste',
+        guestOption: (n) => `${n} ${n === 1 ? 'Gast' : 'Gäste'}`,
+        estimatedNightly: 'Üblicher Nachtpreis',
+        perNightTag: '/ Nacht',
+        selectDatesHint: 'Reisedaten für Live-Preise wählen',
+        checkRatesForDates: (ci, co) => `Preise (${ci} – ${co})`,
+        reassuranceCompare: 'Direkter Preisvergleich · Keine Zusatzgebühren',
+        endBannerTitle: 'Aktuelle Zimmerpreise & Verfügbarkeit prüfen?',
+        endBannerSubtitle: 'Vergleiche Reisedaten, Zimmerkategorien und stornierbare Raten direkt auf Booking.com.',
+        stickyFitLabel: 'Stay-Fit',
+        stickyFitMatch: (pct) => `${pct}% Treffer`,
+        stickyBookCta: 'Preise prüfen',
+        atAGlanceTitle: 'Auf einen Blick',
+        keyFactsTitle: 'Top-Werte & Infos',
+      },
+      overview: {
+        aboutTitle: 'Über diese Unterkunft',
+        storyTitle: 'Hintergrund & Stil',
+        neighborhoodTitle: 'Lage & Umgebung',
+        insiderTipTitle: 'Lokaler Insidertipp',
+        taxesFeesTitle: 'Kurtaxe & Zusatzgebühren',
+        childPolicyTitle: 'Kinder & Familien',
+        availabilityLabel: 'Verfügbarkeitshinweis',
+        trustScoresTitle: 'Geprüfte Teilwertungen',
+        outOfTen: '/ 10',
+        prosTitle: 'Stärken der Unterkunft',
+        consTitle: 'Gut zu wissen',
+        travelerInsightsTitle: 'Passend für deinen Reisestil',
+        dimensions: {
+          cleanliness: 'Sauberkeit',
+          safety: 'Sicherheit',
+          staff: 'Personal',
+          value: 'Preis-Leistung',
+          comfort: 'Komfort',
+          location: 'Lage',
+        },
+        tabs: {
+          solo: 'Solo',
+          couples: 'Paare',
+          families: 'Familien',
+          business: 'Business',
+          nomad: 'Remote Work',
         },
       },
       amenities: {
@@ -2600,12 +2880,14 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       nav: {
         fitCheck: 'توافق الإقامة',
         fitPercent: (pct) => `توافق ${pct}%`,
+        overview: 'نظرة عامة',
         nearby: 'بالقرب منك',
         spaces: 'المساحات',
         rooms: 'الغرف',
         amenities: 'المرافق',
         menu: 'قائمة الطعام',
         policies: 'السياسات',
+        trust: 'النقاط والمزايا',
         faq: 'الأسئلة الشائعة',
         reviews: 'التقييمات',
       },
@@ -2638,8 +2920,12 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         title: 'فضاءات تقليدية',
         subtitle: 'تفاصيل معمارية وأجواء مغربية أصيلة تميز مكان الإقامة.',
       },
+      spacesModern: {
+        title: 'مرافق ومساحات الإقامة',
+        subtitle: 'المسابح، السبا، المطاعم ومناطق الاسترخاء المتوفرة في المكان.',
+      },
       rooms: {
-        title: 'تفاصيل الغرفة',
+        title: 'أنواع الغرف والأسعار التقديرية',
         bedLabel: 'السرير',
         bathroomLabel: 'الحمام',
         viewLabel: 'الإطلالة',
@@ -2650,6 +2936,9 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         privateBathroom: 'حمام خاص',
         sharedBathroom: 'حمام مشترك',
         noPrivateBathroom: 'بدون حمام خاص',
+        sizeSqm: (sqm) => `${sqm} م²`,
+        checkRate: 'عرض السعر المباشر',
+        indicativePerNight: 'السعر التقديري / ليلة',
         bedTypes: {
           King: 'كينغ',
           Queen: 'كوين',
@@ -2668,6 +2957,53 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
           pool: 'إطلالة على المسبح',
           city: 'إطلالة على المدينة',
           street: 'إطلالة على الشارع',
+        },
+      },
+      booking: {
+        checkInDate: 'الوصول',
+        checkOutDate: 'المغادرة',
+        guests: 'الضيوف',
+        guestOption: (n) => `${n} ${n === 1 ? 'ضيف' : 'ضيوف'}`,
+        estimatedNightly: 'متوسط السعر الليلي',
+        perNightTag: '/ ليلة',
+        selectDatesHint: 'اختر التواريخ لعرض الأسعار الفورية',
+        checkRatesForDates: (ci, co) => `عرض الأسعار (${ci} – ${co})`,
+        reassuranceCompare: 'مقارنة أسعار فورية · بدون أي رسوم إضافية',
+        endBannerTitle: 'هل أنت مستعد للتحقق من الغرف المتاحة الآن؟',
+        endBannerSubtitle: 'قارن الأسعار المباشرة وخيارات الإلغاء المجاني حسب تواريخ رحلتك على Booking.com.',
+        stickyFitLabel: 'توافق الإقامة',
+        stickyFitMatch: (pct) => `توافق ${pct}%`,
+        stickyBookCta: 'عرض الأسعار',
+        atAGlanceTitle: 'لمحة سريعة عن الإقامة',
+        keyFactsTitle: 'أبرز التقييمات والتفاصيل',
+      },
+      overview: {
+        aboutTitle: 'حول مكان الإقامة',
+        storyTitle: 'نبذة وتاريخ المكان',
+        neighborhoodTitle: 'أجواء الحي والموقع',
+        insiderTipTitle: 'نصيحة محلية خالصة',
+        taxesFeesTitle: 'الضرائب والرسوم المحلية',
+        childPolicyTitle: 'سياسة الأطفال والعائلات',
+        availabilityLabel: 'حالة التوفر',
+        trustScoresTitle: 'تقييمات موثقة حسب الفئة',
+        outOfTen: '/ 10',
+        prosTitle: 'أبرز المميزات',
+        consTitle: 'نقاط تستحق الملاحظة',
+        travelerInsightsTitle: 'مناسب حسب نوع المسافر',
+        dimensions: {
+          cleanliness: 'النظافة',
+          safety: 'الأمان',
+          staff: 'الطاقم',
+          value: 'القيمة',
+          comfort: 'الراحة',
+          location: 'الموقع',
+        },
+        tabs: {
+          solo: 'منفرد',
+          couples: 'الأزواج',
+          families: 'العائلات',
+          business: 'العمل',
+          nomad: 'العمل عن بُعد',
         },
       },
       amenities: {

@@ -94,35 +94,35 @@ const FEATURED_CITY_ORDER = [
 
 const CITY_VISUAL_MAP: Record<string, { src: string; alt: string }> = {
   agadir: {
-    src: '/images/blog/agadir-bay-dining.jpg',
+    src: '/images/blog/agadir-bay-dining.webp',
     alt: 'Agadir Atlantic bay promenade and coastal terrace',
   },
   marrakech: {
-    src: '/images/blog/marrakech-courtyard.jpg',
+    src: '/images/blog/marrakech-courtyard.webp',
     alt: 'Marrakech courtyard architecture and palm garden',
   },
   fes: {
-    src: '/images/blog/fes-craft.jpg',
+    src: '/images/blog/fes-craft.webp',
     alt: 'Fes medina traditional craft and zellij architecture',
   },
   essaouira: {
-    src: '/images/blog/essaouira-ramparts.jpg',
+    src: '/images/blog/essaouira-ramparts.webp',
     alt: 'Essaouira historic oceanfront ramparts',
   },
   chefchaouen: {
-    src: '/images/blog/chefchaouen-blue.jpg',
+    src: '/images/blog/chefchaouen-blue.webp',
     alt: 'Chefchaouen blue-washed medina alleyway',
   },
   merzouga: {
-    src: '/images/blog/sahara-dunes.jpg',
+    src: '/images/blog/sahara-dunes.webp',
     alt: 'Merzouga Erg Chebbi desert dunes',
   },
   zagora: {
-    src: '/images/blog/sahara-dunes.jpg',
+    src: '/images/blog/sahara-dunes.webp',
     alt: 'Draa Valley desert dunes near Zagora',
   },
   ouarzazate: {
-    src: '/images/blog/riad-courtyard.jpg',
+    src: '/images/blog/riad-courtyard.webp',
     alt: 'Southern Moroccan earthen riad courtyard',
   },
 };
@@ -160,7 +160,7 @@ export default function SitemapPage() {
         title: loc.title,
         cityLabel: loc.kickerCityLabel,
         readTime: article.readTimeMinutes,
-        imageSrc: imgAsset?.src || '/images/blog/riad-courtyard.jpg',
+        imageSrc: imgAsset?.src || '/images/blog/riad-courtyard.webp',
         imageAlt: imgAsset?.defaultAlt || loc.title,
         url: `/blog/${article.slug}`,
       };

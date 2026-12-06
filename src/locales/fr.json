@@ -46,7 +46,6 @@
     "letMeEdit": "Laissez-moi éditer"
   },
   "welcomeRouteArchitect": "Bienvenue dans l'Architecte de Route",
-  "welcomeRoutePlanner": "Bienvenue sur Planificateur d'itinéraire",
   "aiCompanionSubtitle": "Votre compagnon de planification de voyage assisté par IA",
   "homeTaglineLine1": "Votre guide honnête du Maroc",
   "homeTaglineLine2": "se réveiller",
@@ -92,8 +91,7 @@
       "activateRoute": "Activer la route",
       "estBudget": "Budget est.",
       "highlights": "Points forts :",
-      "back": "Retour aux approches",
-      "days": "Jours"
+      "back": "Retour aux approches"
     },
     "generator": {
       "title": "Générateur d'ambiance",
@@ -140,7 +138,8 @@
     "blog": "Blog",
     "blogTitle": "Lire le blog Moroccan Mate",
     "independentGuide": "Guide indépendant du Maroc",
-    "chooseLanguage": "Langue"
+    "chooseLanguage": "Langue",
+    "clear": "Effacer la recherche"
   },
   "home": {
     "brandTagline": "Lieux vrais. Ambiance locale.",
@@ -225,7 +224,8 @@
           "body": "Médinas impériales, spots de surf et portes du Sahara avec temps de marche réels vers les repères."
         }
       ]
-    }
+    },
+    "pickCityForCategory": "Choisissez maintenant une ville pour {{category}}"
   },
   "finder": {
     "title": "Explorateur",
@@ -287,7 +287,34 @@
     "fallbackTypeFood": "Restaurant",
     "fallbackTypeSleep": "Hébergement",
     "fallbackTypeShopping": "Boutique artisanale",
-    "fallbackTypeThings": "Activité"
+    "fallbackTypeThings": "Activité",
+    "sortBestMatch": "Meilleure correspondance",
+    "editQuiz": "Modifier le quiz",
+    "resetProfile": "Réinitialiser",
+    "exactSummary": "{{exact}} sur {{total}} résultats exacts",
+    "closestMatchesHeading": "Affichage des options les plus proches",
+    "relaxedNotice": "Critère « {{label}} » assoupli en premier pour afficher les meilleures options classées par %.",
+    "removeConstraint": "Retirer « {{label}} »",
+    "matchPercentLabel": "{{pct}}% compatible",
+    "tierStrong": "Fort",
+    "tierGood": "Bon",
+    "tierClose": "Proche",
+    "distanceGpsTooltip": "Distance à vol d’oiseau depuis votre position",
+    "distanceCenterTooltip": "Distance à vol d’oiseau depuis le centre-ville",
+    "removeFilterAria": "Retirer {{label}}",
+    "filterChips": {
+      "vegetarian": "Végétarien",
+      "halal": "Halal",
+      "servesAlcohol": "Sert de l’alcool",
+      "pool": "Piscine",
+      "ac": "Climatisation",
+      "verified": "Vérifié",
+      "fixedPrice": "Prix fixe",
+      "lowPressure": "Sans pression",
+      "kidFriendly": "Adapté aux enfants",
+      "accessible": "Accessible",
+      "openNow": "Ouvert maintenant"
+    }
   },
   "quiz": {
     "loadingSteps": "Chargement des questions...",
@@ -319,7 +346,14 @@
       "betterSub": "Sélection sur mesure",
       "privateTitle": "Privé & sécurisé",
       "privateSub": "Vos données sont protégées"
-    }
+    },
+    "liveMatchCount": "{{count}} résultats",
+    "zeroMatchNotice": "Aucun résultat exact pour l’instant — nous classerons vos meilleures alternatives.",
+    "narrowMatchNotice": "Seulement {{count}} résultats exacts — nous afficherons aussi les plus proches.",
+    "singleSelectAutoHint": "Appuyez sur une option pour continuer automatiquement",
+    "skipStep": "Passer",
+    "continueSelected": "Continuer ({{count}})",
+    "seeClosestMatches": "Voir les plus proches"
   },
   "subcategory": {
     "backToFinder": "Retour à l’explorateur",
@@ -444,7 +478,7 @@
     "exploreShopping": "Voir le shopping",
     "discoverMore": "Découvrir plus",
     "moreInCategory": "Plus de {{category}} à {{city}}",
-    "viewAllInCity": "Tout voir à {{city}}",
+    "viewAllInCity": "Voir tout ({{category}}) à {{city}}",
     "exploreByCategory": "Explorer {{city}} par catégorie et envie",
     "foodIn": "Manger à {{city}}",
     "staysIn": "Dormir à {{city}}",
@@ -473,5 +507,12 @@
     "heading": "Cette page a pris le mauvais chemin",
     "description": "La page demandée n'existe pas — mais votre prochaine adresse coup de cœur au Maroc vous attend.",
     "backToHome": "Retour à l'accueil"
+  },
+  "errorBoundary": {
+    "unavailable": "{{name}} indisponible",
+    "title": "Une erreur est survenue",
+    "description": "Une erreur inattendue s’est produite lors de l’affichage de cette section. Vous pouvez réessayer ou revenir à l’accueil.",
+    "tryAgain": "Réessayer",
+    "returnHome": "Retour à l’accueil"
   }
 }

@@ -2,33 +2,46 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, Search, Sparkles, Compass } from 'lucide-react';
 import { useExploreStore } from '../../state/exploreStore';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useEffect, useMemo, useRef } from 'react';
-import CategoryListing from './CategoryListing';
-import ResultPage from './ResultPage';
+import { useEffect, useMemo, useRef, useState, lazy, Suspense } from 'react';
 import { SEO } from '../ui/SEO';
 import { cityMap } from '../../data/cities';
 import { useParameterStore } from '../../state/parameterStore';
 import { getSubCategoryQuestions, CATEGORY_QUESTIONS } from '../../data/explore/questions';
 import { ExploreCategory, ThingsToDoSubCategory } from '../../types';
-import { getListings } from '../../listings';
-import { getListingUrl, getPlaceUrlById, normalizePlaceCategory } from '../../listings/placeRoutes';
-import { getActivityById } from '../../things-to-do';
+import { getCachedCityListings, loadCityListings } from '../../listings/asyncLoader';
+import { prefetchResultPage } from '../../utils/prefetch';
 import CategoryQuiz from './CategoryQuiz';
-import DetailView from './DetailView';
-import { listingsRegistry } from '../../listings';
-import SubCategorySplash from './SubCategorySplash';
-import SportDualPath from './SportDualPath';
-import EatCuratedView from './EatCuratedView';
-import SleepCuratedView from './SleepCuratedView';
-import ThingsCuratedView from './ThingsCuratedView';
-import ShoppingCategoryPage from './ShoppingCategoryPage';
-import FreeScrollView from './FreeScrollView';
 import type { ExploreView } from '../../state/exploreStore';
 import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../../utils/localeRouting';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { CATEGORY_LABELS_I18N, type BrowseSegment } from '../../data/seo/i18nSeo';
 import { buildBrowseSeo, buildFinderHubSeo } from '../../data/seo/seoEngine';
+
+// Lazy-load non-quiz sibling views so opening a quiz never downloads ResultPage, DetailView, or the 4.5 MB all-Morocco registry upfront
+const CategoryListing = lazy(() => import('./CategoryListing'));
+const ResultPage = lazy(() => import('./ResultPage'));
+const DetailView = lazy(() => import('./DetailView'));
+const SubCategorySplash = lazy(() => import('./SubCategorySplash'));
+const SportDualPath = lazy(() => import('./SportDualPath'));
+const EatCuratedView = lazy(() => import('./EatCuratedView'));
+const SleepCuratedView = lazy(() => import('./SleepCuratedView'));
+const ThingsCuratedView = lazy(() => import('./ThingsCuratedView'));
+const ShoppingCategoryPage = lazy(() => import('./ShoppingCategoryPage'));
+const FreeScrollView = lazy(() => import('./FreeScrollView'));
+
+function FinderViewSkeleton() {
+  return (
+    <div className="w-full max-w-6xl mx-auto py-8 px-4 space-y-4 animate-pulse" aria-busy="true">
+      <div className="h-10 w-56 rounded-2xl bg-[#EAE1D3]" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="h-44 rounded-2xl bg-[#EFE8DC]" />
+        <div className="h-44 rounded-2xl bg-[#EFE8DC]" />
+        <div className="h-44 rounded-2xl bg-[#EFE8DC] hidden lg:block" />
+      </div>
+    </div>
+  );
+}
 
 // Screens that can appear in the URL as ?view=... (shareable, refresh-safe, Back-friendly)
 const VIEW_PARAM_VALUES: string[] = [
@@ -106,6 +119,13 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
     // restore that exact screen instead of re-deriving it
     const viewParam = params.get('view');
     if (viewParam && VIEW_PARAM_VALUES.includes(viewParam)) {
+      // Sync city from URL on refresh / shared link (e.g., /finder/fes/sleep?view=quiz)
+      if (param1) {
+        const lowerCity = param1.toLowerCase();
+        if (cityMap[lowerCity] && useParameterStore.getState().city !== lowerCity) {
+          useParameterStore.getState().setCity(lowerCity);
+        }
+      }
       // Sync the category from the URL without wiping saved quiz answers
       const urlCategory = (param2 || param1 || '').toLowerCase();
       const mapped: any =
@@ -115,7 +135,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
         urlCategory === 'things' || urlCategory === 'things-to-do' ? 'things-to-do' :
         null;
       if (mapped && useExploreStore.getState().activeCategory !== mapped) {
-        useExploreStore.setState({ activeCategory: mapped });
+        useExploreStore.getState().setActiveCategory(mapped);
       }
       if (useExploreStore.getState().view !== viewParam) {
         setView(viewParam as any);
@@ -181,20 +201,31 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
               setActiveCategory(categoryId);
             }
             // Named place/things URLs are canonical — redirect old id-based
-            // links to the new pages so each place has exactly one URL
+            // links to the new pages (loaded dynamically so quiz route stays tiny)
             if (categoryId === 'things-to-do') {
-              const activitySlug = getActivityById(param2)?.slug || param2;
-              navigateLang(`/things/${param1.toLowerCase()}/${activitySlug}`, { replace: true });
-              return;
-            }
-            const placeCategory = normalizePlaceCategory(categoryId);
-            const placeUrl = placeCategory ? getPlaceUrlById(placeCategory, param2) : null;
-            if (placeUrl) {
-              navigateLang(placeUrl, { replace: true });
+              import('../../things-to-do')
+                .then(({ getActivityById }) => {
+                  const activitySlug = getActivityById(param2)?.slug || param2;
+                  navigateLang(`/things/${param1.toLowerCase()}/${activitySlug}`, { replace: true });
+                })
+                .catch(() => {
+                  navigateLang(`/things/${param1.toLowerCase()}/${param2}`, { replace: true });
+                });
               return;
             }
             setActiveItem(param2);
             setView('detail');
+            import('../../listings/placeRoutes')
+              .then(({ normalizePlaceCategory, getPlaceUrlById }) => {
+                const placeCategory = normalizePlaceCategory(categoryId);
+                const placeUrl = placeCategory ? getPlaceUrlById(placeCategory, param2) : null;
+                if (placeUrl) {
+                  navigateLang(placeUrl, { replace: true });
+                }
+              })
+              .catch(() => {
+                // Keep detail view fallback
+              });
           } else {
             const categoryId = param2.toLowerCase();
             if (categoryId === 'gems') {
@@ -353,27 +384,85 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
     'food': 'eat', 'things-to-do': 'things', 'experiences': 'things', 'sleep': 'sleep', 'cities': 'things', 'shopping': 'shopping'
   };
   const focusKey = focusMap[activeCategory || 'cities'] || 'things';
-  const realListings = useMemo(() => getListings(cityId || 'marrakech', focusKey), [cityId, focusKey]);
+  const targetCity = cityId || 'marrakech';
 
-  // Look up the active item across all listings for the detail view
-  const { activeItemId } = useExploreStore();
-  const activeItem = useMemo(() => {
-    if (!activeItemId) return null;
-    // Search across all listings
-    for (const listings of Object.values(listingsRegistry)) {
-      const found = listings.find((l: any) => l.id === activeItemId);
-      if (found) return found;
+  // Per-city async listings loader: only downloads the chosen city + category chunk (~40-120 KB)
+  const [realListings, setRealListings] = useState<any[]>(
+    () => getCachedCityListings(targetCity, focusKey) || []
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedCityListings(targetCity, focusKey);
+    if (cached) {
+      setRealListings(cached);
+      return;
     }
-    return null;
-  }, [activeItemId]);
+    loadCityListings(targetCity, focusKey).then((items) => {
+      if (!cancelled) setRealListings(items);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [targetCity, focusKey]);
+
+  // While the traveler answers quiz questions, quietly prefetch ResultPage in the background
+  useEffect(() => {
+    if (view !== 'quiz') return;
+    const win = window as any;
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => prefetchResultPage(), { timeout: 1500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const tId = window.setTimeout(() => prefetchResultPage(), 600);
+    return () => window.clearTimeout(tId);
+  }, [view]);
+
+  // Look up the active item ONLY when rendering legacy detail view
+  const { activeItemId } = useExploreStore();
+  const [activeItem, setActiveItemObj] = useState<any>(null);
+
+  useEffect(() => {
+    if (view !== 'detail' || !activeItemId) {
+      setActiveItemObj(null);
+      return;
+    }
+    const localHit = realListings.find((l: any) => l.id === activeItemId);
+    if (localHit) {
+      setActiveItemObj(localHit);
+      return;
+    }
+    let cancelled = false;
+    import('../../listings')
+      .then(({ listingsRegistry }) => {
+        if (cancelled) return;
+        for (const list of Object.values(listingsRegistry)) {
+          const found = list.find((l: any) => l.id === activeItemId);
+          if (found) {
+            setActiveItemObj(found);
+            return;
+          }
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [view, activeItemId, realListings]);
 
   // Things To Do uses the dedicated listing page (/things/:city/:slug).
   // Any flow that requests a things detail view is redirected there,
   // so every entry point (quiz results, shared URLs, ?attraction=...) lands on the new page.
   useEffect(() => {
     if (view === 'detail' && activeCategory === 'things-to-do' && activeItemId) {
-      const activitySlug = getActivityById(activeItemId)?.slug || activeItemId;
-      navigateLang(`/things/${cityId || 'marrakech'}/${activitySlug}`, { replace: true });
+      import('../../things-to-do')
+        .then(({ getActivityById }) => {
+          const activitySlug = getActivityById(activeItemId)?.slug || activeItemId;
+          navigateLang(`/things/${cityId || 'marrakech'}/${activitySlug}`, { replace: true });
+        })
+        .catch(() => {
+          navigateLang(`/things/${cityId || 'marrakech'}/${activeItemId}`, { replace: true });
+        });
     }
   }, [view, activeCategory, activeItemId, cityId, navigateLang]);
 
@@ -451,23 +540,28 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
 
   if (view === 'free-scroll') {
     return (
-      <FreeScrollView
-        initialCategory={activeCategory || 'stay'}
-        initialCity={cityId || 'marrakech'}
-        onSelectListing={(item) => {
-          // Every listing opens on its own name-based page
-          // (/place/:city/:category/:name or /things/:city/:name)
-          navigateLang(getListingUrl(item) || `/things/${item.city || cityId || 'marrakech'}/${item.id}`);
-        }}
-        onSwitchToQuiz={(cat) => {
-          setActiveCategory(cat as any);
-          setView('quiz');
-          navigateLang(`/finder/${cityId || 'marrakech'}/${cat}?start=quiz`);
-        }}
-        onClose={() => {
-          navigateLang(`/finder?city=${cityId || 'marrakech'}`);
-        }}
-      />
+      <Suspense fallback={<FinderViewSkeleton />}>
+        <FreeScrollView
+          initialCategory={activeCategory || 'stay'}
+          initialCity={cityId || 'marrakech'}
+          onSelectListing={async (item) => {
+            try {
+              const { getListingUrl } = await import('../../listings/placeRoutes');
+              navigateLang(getListingUrl(item) || `/things/${item.city || cityId || 'marrakech'}/${item.id}`);
+            } catch {
+              navigateLang(`/things/${item.city || cityId || 'marrakech'}/${item.id}`);
+            }
+          }}
+          onSwitchToQuiz={(cat) => {
+            setActiveCategory(cat as any);
+            setView('quiz');
+            navigateLang(`/finder/${cityId || 'marrakech'}/${cat}?start=quiz`);
+          }}
+          onClose={() => {
+            navigateLang(`/finder?city=${cityId || 'marrakech'}`);
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -494,7 +588,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
             title={t('finder.goBack')}
             aria-label={t('finder.goBack')}
           >
-            ←
+            <span className="inline-block rtl:rotate-180" aria-hidden="true">←</span>
           </button>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-stone-900 rounded-xl flex items-center justify-center text-white text-lg shadow-sm">
@@ -555,7 +649,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
           >
-            <>
+            <Suspense fallback={<FinderViewSkeleton />}>
               {effectiveView === 'subcategory' && (
                 <SubCategorySplash
                   city={cityId || 'marrakech'}
@@ -608,7 +702,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
                       setQuizAnswer('dish-filter', name);
                       changeView('results', true);
                     }}
-                    onSkipToQuiz={() => changeView('results', true)}
+                    onSkipToQuiz={() => changeView('quiz', true)}
                     onBack={handleBack}
                   />
                 </div>
@@ -622,7 +716,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
                       setQuizAnswer('stay-style', style);
                       changeView('results', true);
                     }}
-                    onSkipToQuiz={() => changeView('results', true)}
+                    onSkipToQuiz={() => changeView('quiz', true)}
                   />
                 </div>
               )}
@@ -635,7 +729,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
                       setQuizAnswer('interests', name);
                       changeView('results', true);
                     }}
-                    onSkipToQuiz={() => changeView('results', true)}
+                    onSkipToQuiz={() => changeView('quiz', true)}
                   />
                 </div>
               )}
@@ -651,7 +745,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
                       setQuizAnswer('shopping-category', tag);
                       changeView('results', true);
                     }}
-                    onSkipToQuiz={() => changeView('results', true)}
+                    onSkipToQuiz={() => changeView('quiz', true)}
                   />
                 </div>
               )}
@@ -668,12 +762,12 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
                     onBack={handleBack}
                     onComplete={(answers) => {
                       if (Object.keys(answers).length === 0) {
-                        // Skip clicked: clear all quiz answers and filters
-                        useExploreStore.setState({ quizAnswers: {} });
+                        // Skip clicked: clear category profile and manual filters
+                        useExploreStore.getState().clearCategoryProfile(effectiveCategory);
                         useExploreStore.getState().resetFilters();
                       } else {
-                        // Complete clicked: set the actual answers
-                        Object.entries(answers).forEach(([id, val]) => setQuizAnswer(id, val));
+                        // Complete clicked: persist answers into category profile
+                        useExploreStore.getState().saveCategoryProfile(effectiveCategory, answers);
                       }
                       // Go to results with a real URL + history entry (refresh-safe, Back-friendly)
                       changeView('results', true);
@@ -687,7 +781,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
               {effectiveView === 'listing' && <CategoryListing />}
 
               {effectiveView === 'detail' && <DetailView item={activeItem} onBack={handleBack} />}
-            </>
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

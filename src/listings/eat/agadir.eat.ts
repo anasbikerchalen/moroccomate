@@ -347,7 +347,7 @@ export const agadirEat: EatListing[] = [
         serviceChargeIncluded: true,
         menuPhotos: [
           {
-            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_1.jpg",
+            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_1.webp",
             pageNumber: 1,
             width: 1792,
             height: 2400,
@@ -356,7 +356,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 1: Cold and warm starters, salads, and breakfast selections."
           },
           {
-            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_2.jpg",
+            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_2.webp",
             pageNumber: 2,
             width: 1792,
             height: 2400,
@@ -365,7 +365,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 2: Premium steaks, dry-aged cuts, and grill specialties."
           },
           {
-            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_3.jpg",
+            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_3.webp",
             pageNumber: 3,
             width: 1792,
             height: 2400,
@@ -374,7 +374,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 3: Signature 24K gold presentations and Wagyu dishes."
           },
           {
-            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_4.jpg",
+            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_4.webp",
             pageNumber: 4,
             width: 1792,
             height: 2400,
@@ -383,7 +383,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 4: Burgers, pasta, and Dutch comfort food (Patatje Oorlog, Poffertjes)."
           },
           {
-            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_5.jpg",
+            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_5.webp",
             pageNumber: 5,
             width: 1792,
             height: 2400,
@@ -392,7 +392,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 5: Desserts, 24K gold chocolate, mocktails, and fresh juices."
           },
           {
-            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_6.jpg",
+            url: "/images/menus/amsterdam-luxury/amsterdam_menu_page_6.webp",
             pageNumber: 6,
             width: 1792,
             height: 2400,
@@ -5428,7 +5428,7 @@ export const agadirEat: EatListing[] = [
         serviceChargeIncluded: true,
         menuPhotos: [
           {
-            url: "/images/menus/restaurant-la-pastilla/page-1.jpg",
+            url: "/images/menus/restaurant-la-pastilla/page-1.webp",
             pageNumber: 1,
             width: 1792,
             height: 2400,
@@ -5437,7 +5437,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 1: Breakfast sets (08:00–13:00) and Moroccan Starters & Soups with MAD prices."
           },
           {
-            url: "/images/menus/restaurant-la-pastilla/page-2.jpg",
+            url: "/images/menus/restaurant-la-pastilla/page-2.webp",
             pageNumber: 2,
             width: 1792,
             height: 2400,
@@ -5446,7 +5446,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 2: Crispy Briouates, signature Chicken & Seafood Pastillas, Couscous, and Moroccan Tagines."
           },
           {
-            url: "/images/menus/restaurant-la-pastilla/page-3.jpg",
+            url: "/images/menus/restaurant-la-pastilla/page-3.webp",
             pageNumber: 3,
             width: 1792,
             height: 2400,
@@ -5455,7 +5455,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 3: Specialties made to order (Seffa Medfouna, Tanjia, Rfissa), Batbout sandwiches, and Kids Menu."
           },
           {
-            url: "/images/menus/restaurant-la-pastilla/page-4.jpg",
+            url: "/images/menus/restaurant-la-pastilla/page-4.webp",
             pageNumber: 4,
             width: 1792,
             height: 2400,
@@ -5464,7 +5464,7 @@ export const agadirEat: EatListing[] = [
             caption: "Page 4: Moroccan pastries, crêpes, mint tea & coffee, fresh juices, and zero-proof mocktails."
           },
           {
-            url: "/images/menus/restaurant-la-pastilla/page-5.jpg",
+            url: "/images/menus/restaurant-la-pastilla/page-5.webp",
             pageNumber: 5,
             width: 1792,
             height: 2400,
@@ -9923,7 +9923,7 @@ export const agadirEat: EatListing[] = [
       name: "The Blacksmith Agadir",
       neighborhood: "Talborjt",
       storefrontBanner: {
-        logoUrl: "/assets/aistudio/image_64090477.png",
+        logoUrl: "/assets/aistudio/image_64090477.webp",
         backgroundColor: "#000000",
         accentColor: "#E3C55E",
         alt: "The Blacksmith Coffee Restaurant storefront logo",

@@ -63,7 +63,7 @@ export function getListingRating(listing: any): ConsolidatedRating {
   };
 }
 
-const DEFAULT_FALLBACK_IMAGE = '/assets/home/backgrounds/homepage_default_image.png';
+const DEFAULT_FALLBACK_IMAGE = '/assets/home/backgrounds/homepage_default_image.webp';
 
 /**
  * LI-06: Localize external image URLs or fallback gracefully to local static assets.

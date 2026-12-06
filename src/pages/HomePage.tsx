@@ -1,4 +1,4 @@
-import { useState, useMemo, lazy, Suspense } from 'react';
+import { useState, useMemo, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, ShieldCheck, Receipt, MapPinned, BookOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -6,11 +6,12 @@ import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { useLangPath } from '../utils/localeRouting';
-import { HOME_SEO_I18N } from '../data/seo/i18nSeo';
 import { buildHomeSeo } from '../data/seo/seoEngine';
 import { useParameterStore } from '../state/parameterStore';
 import { useExploreStore } from '../state/exploreStore';
 import { useSavedStore } from '../state/savedStore';
+import { prefetchExplorePage } from '../utils/prefetch';
+import { prefetchCityListings } from '../listings/asyncLoader';
 import HomeSearchBar from '../components/home/HomeSearchBar';
 import { HomeBroadsheetSection } from '../components/blog/HomeBroadsheetSection';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -19,14 +20,14 @@ import { getPopularGuidesLocalized, orderTouristicCitiesByRecommendedId } from '
 const FavoritesDrawer = lazy(() => import('../components/finder/FavoritesDrawer'));
 import { cities } from '../data/cities';
 import { getCityTier } from '../data/touristicHierarchy';
-import heroIllustration from '../assets/images/finder/finder_hero_matte_1786297047661.jpg';
+import heroIllustration from '../assets/images/finder/finder_hero_matte_1786297047661.webp';
 import logoImg from '../assets/images/logo.png';
 // 🖼️ Home page circular category images (Gemini-generated, circle-safe centered subjects)
-import catFoodImg from '../assets/images/home/home_category_food_circle.jpg';
-import catStaysImg from '../assets/images/home/home_category_sleep_circle.jpg';
-import catThingsImg from '../assets/images/home/home_category_things_circle.jpg';
-import catShoppingImg from '../assets/images/home/home_category_shopping_circle.jpg';
-import camelRelaxGuideImg from '../assets/images/camel_relax_guide.png';
+import catFoodImg from '../assets/images/home/home_category_food_circle.webp';
+import catStaysImg from '../assets/images/home/home_category_sleep_circle.webp';
+import catThingsImg from '../assets/images/home/home_category_things_circle.webp';
+import catShoppingImg from '../assets/images/home/home_category_shopping_circle.webp';
+import camelRelaxGuideImg from '../assets/images/camel_relax_guide.webp';
 
 // Regional classification and tags for all 31 Touristic destinations
 const CITY_DESTINATIONS_META: Record<string, { region: 'imperial' | 'coast' | 'sahara' | 'atlas'; vibeLabel: string; icon: string }> = {
@@ -83,6 +84,7 @@ export default function HomePage() {
   const { lang, lp, navigateLang } = useLangPath();
   const [selectedCity, setLocalCity] = useState<string>('');
   const [selectedCategory, setLocalCategory] = useState<string | null>(null);
+  const [cityPromptPulse, setCityPromptPulse] = useState(0);
   const [showAllCities, setShowAllCities] = useState(false);
   const [citySearchQuery, setCitySearchQuery] = useState('');
   const [selectedRegion, setSelectedRegion] = useState<'all' | 'imperial' | 'coast' | 'sahara' | 'atlas'>('all');
@@ -94,7 +96,7 @@ export default function HomePage() {
   const setActiveCategory = useExploreStore((state) => state.setActiveCategory);
   const setExploreView = useExploreStore((state) => state.setView);
 
-  const homeSeo = HOME_SEO_I18N[lang];
+  const cityBarRef = useRef<HTMLDivElement | null>(null);
 
   // 31 Master Touristic Destinations (Rule 7) — matched by ID so accented Fès stays in top 7
   const touristicCities = useMemo(() => {
@@ -136,7 +138,9 @@ export default function HomePage() {
 
   const handleCitySelect = (cityId: string) => {
     setLocalCity(cityId);
+    prefetchExplorePage();
     if (selectedCategory) {
+      prefetchCityListings(cityId, selectedCategory);
       goFinder(cityId, selectedCategory);
     }
   };
@@ -145,8 +149,21 @@ export default function HomePage() {
     const isSame = selectedCategory === categoryId;
     const nextCategory = isSame ? null : categoryId;
     setLocalCategory(nextCategory);
+    if (!isSame) {
+      prefetchExplorePage();
+    }
     if (!isSame && selectedCity) {
+      prefetchCityListings(selectedCity, categoryId);
       goFinder(selectedCity, categoryId);
+    } else if (!isSame && !selectedCity) {
+      setCityPromptPulse((n) => n + 1);
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      cityBarRef.current?.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'center',
+      });
     }
   };
 
@@ -266,10 +283,51 @@ export default function HomePage() {
             transition={{ duration: 0.5, delay: 0.22, ease: 'easeOut' }}
             className="mt-3 sm:mt-3.5 w-full max-w-[980px] relative z-30"
           >
+            {/* Contextual inline cue when a category was tapped before picking a city */}
+            <div aria-live="polite" className="min-h-0">
+              <AnimatePresence>
+                {isAwaitingCity && selectedCategory && (
+                  <motion.div
+                    key={`city-cue-${cityPromptPulse}`}
+                    initial={{ opacity: 0, y: -4, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.22 }}
+                    className="mb-2 mx-auto w-fit max-w-full inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#29231F] text-[#FFFDF9] text-xs font-sans font-semibold shadow-md"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                    <span className="truncate">
+                      {t('home.pickCityForCategory', {
+                        category: t(`home.categories.${selectedCategory}.title`),
+                        defaultValue: `Now pick a city for ${t(`home.categories.${selectedCategory}.title`)}`,
+                      })}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLocalCategory(null)}
+                      aria-label={t('common.clear', { defaultValue: 'Clear' })}
+                      className="ms-0.5 p-0.5 rounded-full text-stone-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             {/* Compact Destination Quick Bar */}
-            <div className={`bg-[#FFFDF9]/95 backdrop-blur-sm border rounded-2xl lg:rounded-full lg:w-fit lg:mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap lg:flex-nowrap transition-all duration-300 ${
+            <motion.div
+              ref={cityBarRef}
+              key={cityPromptPulse > 0 && isAwaitingCity ? `bar-pulse-${cityPromptPulse}` : 'bar-idle'}
+              animate={
+                isAwaitingCity && cityPromptPulse > 0
+                  ? { scale: [1, 1.025, 1, 1.015, 1] }
+                  : { scale: 1 }
+              }
+              transition={{ duration: 0.55, ease: 'easeInOut' }}
+              className={`bg-[#FFFDF9]/95 backdrop-blur-sm border rounded-2xl lg:rounded-full lg:w-fit lg:mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap lg:flex-nowrap transition-all duration-300 ${
               isAwaitingCity
-                ? 'gold-breathe border-[#C9A84C] ring-2 ring-[#C9A84C]/35 shadow-[0_8px_32px_rgba(201,168,76,0.22)]'
+                ? 'gold-breathe border-[#C9A84C] ring-4 ring-[#C9A84C]/35 shadow-[0_10px_36px_rgba(201,168,76,0.28)]'
                 : 'border-[#E9D8C8] shadow-[0_4px_20px_rgba(80,55,35,0.06)]'
             }`}>
               <MapPin className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isAwaitingCity ? 'text-[#C9A84C] scale-110' : 'text-[#C9A84C]'}`} />
@@ -291,6 +349,14 @@ export default function HomePage() {
                   <a
                     key={c.id}
                     href={lp(`/finder/${c.id.toLowerCase()}/${selectedCategory || 'food'}`)}
+                    onMouseEnter={() => {
+                      prefetchExplorePage();
+                      if (selectedCategory) prefetchCityListings(c.id, selectedCategory);
+                    }}
+                    onFocus={() => {
+                      prefetchExplorePage();
+                      if (selectedCategory) prefetchCityListings(c.id, selectedCategory);
+                    }}
                     onClick={(e) => {
                       e.preventDefault();
                       handleCitySelect(c.id);
@@ -322,7 +388,7 @@ export default function HomePage() {
                 <span>{showAllCities ? t('home.closeCities') : t('home.moreCities')}</span>
                 {showAllCities ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 text-[#C9A84C] shrink-0" />}
               </button>
-            </div>
+            </motion.div>
 
             {/* Fresh, Modern Expanded Destination Explorer */}
             <AnimatePresence>
@@ -352,19 +418,20 @@ export default function HomePage() {
 
                     <div className="flex items-center gap-2">
                       <div className="relative">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#71685F]" />
+                        <Search className="w-3.5 h-3.5 absolute start-3 top-1/2 -translate-y-1/2 text-[#71685F]" />
                         <input
                           type="text"
                           placeholder={t('home.searchCityPlaceholder')}
                           value={citySearchQuery}
                           onChange={(e) => setCitySearchQuery(e.target.value)}
-                          className="pl-8 pr-7 py-1.5 text-xs bg-white border border-[#EADBCE] rounded-full focus:outline-none focus:border-[#C9A84C] w-[150px] sm:w-[190px] font-sans text-[#29231F] placeholder:text-[#A89F91]"
+                          className="ps-8 pe-7 py-1.5 text-xs bg-white border border-[#EADBCE] rounded-full focus:outline-none focus:border-[#C9A84C] w-[150px] sm:w-[190px] font-sans text-[#29231F] placeholder:text-[#A89F91]"
                         />
                         {citySearchQuery && (
                           <button
                             type="button"
                             onClick={() => setCitySearchQuery('')}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#71685F] hover:text-[#29231F]"
+                            aria-label={t('common.clear', { defaultValue: 'Clear search' })}
+                            className="absolute end-2.5 top-1/2 -translate-y-1/2 text-[#71685F] hover:text-[#29231F] cursor-pointer"
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -517,6 +584,14 @@ export default function HomePage() {
                     transition={{ duration: 0.45, delay: 0.35 + i * 0.07, ease: 'easeOut' }}
                     whileHover={{ y: active ? -4 : -3 }}
                     whileTap={{ scale: 0.98 }}
+                    onMouseEnter={() => {
+                      prefetchExplorePage();
+                      if (selectedCity) prefetchCityListings(selectedCity, cat.id);
+                    }}
+                    onFocus={() => {
+                      prefetchExplorePage();
+                      if (selectedCity) prefetchCityListings(selectedCity, cat.id);
+                    }}
                     onClick={(e) => {
                       e.preventDefault();
                       handleCategoryClick(cat.id);
@@ -537,7 +612,7 @@ export default function HomePage() {
                     <img
                       src={cat.image}
                       alt={catTitle}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       className={`w-[76px] h-[76px] sm:w-[120px] sm:h-[120px] md:w-[134px] md:h-[134px] lg:w-[144px] lg:h-[144px] sm:mx-auto object-cover rounded-full shrink-0 transition-transform duration-300 ${
                         active ? 'scale-[1.03] ring-2 ring-[#C9A84C]/40' : 'group-hover:scale-[1.02]'

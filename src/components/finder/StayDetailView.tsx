@@ -1,7 +1,36 @@
 // src/components/finder/StayDetailView.tsx
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
-import { MapPin, Home, ExternalLink, Phone, Wifi, Wind, Coffee, Waves, ShieldCheck, Clock, Sun, Accessibility, Sparkles, Footprints, BedDouble, ScrollText, HelpCircle, MessageSquareText, UtensilsCrossed, Compass } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  MapPin,
+  Home,
+  ExternalLink,
+  Phone,
+  Wifi,
+  Wind,
+  Coffee,
+  Waves,
+  ShieldCheck,
+  Clock,
+  Sun,
+  Accessibility,
+  Sparkles,
+  Footprints,
+  BedDouble,
+  ScrollText,
+  HelpCircle,
+  MessageSquareText,
+  UtensilsCrossed,
+  Compass,
+  Calendar,
+  CalendarCheck,
+  Users,
+  BookOpen,
+  Award,
+  Check,
+} from 'lucide-react';
+import { cn } from '../../utils/cn';
+import { BookingComIcon, BookingComWordmark } from './BookingComLogo';
 import { adaptToStayListing, getStayPrice, getStayPriceMad, getStayLifestyle, getStayOwnerAnswer } from '../../engine/stayAdapter';
 import { useSavedStore } from '../../state/savedStore';
 import { WalkingDistanceSection } from './stay/WalkingDistanceSection';
@@ -9,6 +38,7 @@ import { TraditionalSpacesSection } from './stay/TraditionalSpacesSection';
 import { RoomDetailsSection } from './stay/RoomDetailsSection';
 import { AmenitiesSection } from './stay/AmenitiesSection';
 import { PoliciesSection } from './stay/PoliciesSection';
+import { StayOverviewSection, StayTrustAndTravelersSection } from './stay/StayEditorialInsights';
 import InteractiveRestaurantMenu from '../menu/InteractiveRestaurantMenu';
 import PlaceFAQSection from '../common/PlaceFAQSection';
 import { buildPlaceFaqs } from '../../data/seo/faqEngine';
@@ -21,6 +51,7 @@ import { hasVerifiedReviews } from './listingNavUtils';
 import type { ReviewSource } from '../../types/reviews';
 import { getPlaceUiCopy, localizeCityName } from '../../data/placeUiI18n';
 import {
+  formatStayDualPrice,
   getStayAffiliateBookingUrl,
   isOtaBookingUrl,
   trackStayAffiliateClick,
@@ -34,12 +65,32 @@ import {
   useStayFitStore,
 } from '../../state/stayFitStore';
 import type { StayFitAlternative, StayFitBubbleId } from '../../types/stayFit';
-import { StayFitFloatingDock, StayFitTriggerCard } from './stay/StayFitTriggerCard';
+import { StayFitTriggerCard } from './stay/StayFitTriggerCard';
 import { StayFitModal, type StayFitModalStep } from './stay/StayFitModal';
+import { useConsentStore } from '../../state/consentStore';
 
 interface StayDetailViewProps {
   item: any;
   onBack: () => void;
+}
+
+function addDaysIso(isoDate: string, days: number): string {
+  try {
+    const dt = new Date(`${isoDate}T00:00:00`);
+    dt.setDate(dt.getDate() + days);
+    return dt.toISOString().split('T')[0];
+  } catch {
+    return '';
+  }
+}
+
+function formatShortDate(isoDate: string, lang: string): string {
+  try {
+    const dt = new Date(`${isoDate}T00:00:00`);
+    return new Intl.DateTimeFormat(lang || 'en', { month: 'short', day: 'numeric' }).format(dt);
+  } catch {
+    return isoDate;
+  }
 }
 
 export default function StayDetailView({ item }: StayDetailViewProps) {
@@ -47,12 +98,20 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
   const ui = useMemo(() => getPlaceUiCopy(lang), [lang]);
   const fitCopy = useMemo(() => getStayFitUiCopy(lang), [lang]);
   const { toggleBookmark, isBookmarked } = useSavedStore();
+  const consentStatus = useConsentStore((s) => s.status);
   const [selectedReviewSource, setSelectedReviewSource] = useState<ReviewSource | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [fitModalOpen, setFitModalOpen] = useState(false);
   const [fitModalStep, setFitModalStep] = useState<StayFitModalStep>(1);
-  const [isHeroFitVisible, setIsHeroFitVisible] = useState(true);
+  const [isHeroActionVisible, setIsHeroActionVisible] = useState(true);
+  const actionCardRef = useRef<HTMLDivElement | null>(null);
   const fitHeroRef = useRef<HTMLDivElement | null>(null);
+
+  const [checkIn, setCheckIn] = useState('');
+  const [checkOut, setCheckOut] = useState('');
+  const [guests, setGuests] = useState(2);
+
+  const todayIso = useMemo(() => new Date().toISOString().split('T')[0], []);
 
   const {
     selectedBubbles,
@@ -63,9 +122,19 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
     setQuickCheckMode,
   } = useStayFitStore();
 
-  // Bridge: collected sleep listing → new modular stay template schema
+  // Bridge: collected sleep listing → modular stay template schema
   const stay = useMemo(() => adaptToStayListing(item, lang), [item, lang]);
-  const affiliateBookingUrl = useMemo(() => getStayAffiliateBookingUrl(item, stay), [item, stay]);
+  const affiliateBookingUrl = useMemo(
+    () =>
+      getStayAffiliateBookingUrl(item, stay, {
+        checkin: checkIn || undefined,
+        checkout: checkOut || undefined,
+        adults: guests,
+        rooms: 1,
+      }),
+    [item, stay, checkIn, checkOut, guests]
+  );
+
   const localizedCityLabel = useMemo(
     () => localizeCityName(String(item?.city || ''), stay.location.city, lang),
     [item?.city, stay.location.city, lang]
@@ -85,6 +154,10 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
 
   const price = getStayPrice(item);
   const priceMad = getStayPriceMad(price);
+  const { primaryMad: dualMad, secondaryEur: dualEur } = useMemo(
+    () => formatStayDualPrice(price, priceMad),
+    [price, priceMad]
+  );
   const lifestyle = getStayLifestyle(item);
   const lifestyleKey = (lifestyle === 'lean' || lifestyle === 'balanced' || lifestyle === 'premium'
     ? lifestyle
@@ -94,12 +167,15 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
 
   useEffect(() => {
     setFitModalOpen(false);
+    setCheckIn('');
+    setCheckOut('');
+    setGuests(2);
   }, [idString]);
 
   useEffect(() => {
-    const el = fitHeroRef.current;
+    const el = actionCardRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
-      const onScroll = () => setIsHeroFitVisible(window.scrollY < 320);
+      const onScroll = () => setIsHeroActionVisible(window.scrollY < 360);
       window.addEventListener('scroll', onScroll, { passive: true });
       return () => window.removeEventListener('scroll', onScroll);
     }
@@ -108,7 +184,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
       (entries) => {
         const entry = entries[0];
         if (entry) {
-          setIsHeroFitVisible(entry.isIntersecting);
+          setIsHeroActionVisible(entry.isIntersecting);
         }
       },
       { threshold: 0.08 }
@@ -139,6 +215,14 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
       }
     );
   }, [hasFitProfile, fitModalOpen, item, selectedBubbles, quickCheckMode, answers, citySleepListings]);
+
+  const handleCheckInChange = (nextCheckIn: string) => {
+    setCheckIn(nextCheckIn);
+    if (!nextCheckIn) return;
+    if (!checkOut || checkOut <= nextCheckIn) {
+      setCheckOut(addDaysIso(nextCheckIn, 2));
+    }
+  };
 
   const handleOpenStartQuiz = () => {
     setFitModalStep(1);
@@ -205,6 +289,27 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
       ? stay.type.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
       : ui.stay.defaultStayType);
 
+  const isModernProperty = ['hotel', 'resort', 'apartment', 'hostel'].includes(rawTypeKey);
+  const spacesTitle = isModernProperty ? ui.stay.spacesModern.title : ui.stay.spaces.title;
+  const spacesSubtitle = isModernProperty ? ui.stay.spacesModern.subtitle : ui.stay.spaces.subtitle;
+
+  const hasOverviewData = Boolean(
+    item?.description ||
+      item?.customStory ||
+      item?.neighborhoodOverview ||
+      item?.tip ||
+      item?.hiddenFeesNotice ||
+      item?.childPolicy ||
+      item?.availabilityText
+  );
+
+  const hasTrustData = Boolean(
+    (item?.trustScores && Object.values(item.trustScores).some((v) => Number(v) > 0)) ||
+      (Array.isArray(item?.pros) && item.pros.length > 0) ||
+      (Array.isArray(item?.cons) && item.cons.length > 0) ||
+      (item?.reviewHighlights && Object.values(item.reviewHighlights).some(Boolean))
+  );
+
   const stayMetadata: HeroMetadataItem[] = [
     {
       id: 'location',
@@ -215,7 +320,10 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
     {
       id: 'type-price',
       icon: <Home className="w-4 h-4 text-[#C85A32] shrink-0" />,
-      label: priceMad > 0 ? `~${priceMad.toLocaleString('en-US')} MAD${ui.stay.perNightSuffix}` : stayTypeLabel,
+      label:
+        dualMad
+          ? `${dualMad}${dualEur ? ` (${dualEur})` : ''}${ui.stay.perNightSuffix}`
+          : stayTypeLabel,
       sublabel: `· ${ui.stay.lifestyleLabels[lifestyleKey] || lifestyle}`,
       tone: 'accent',
     },
@@ -267,7 +375,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         label: ui.stay.directBooking,
         href: stay.booking_url,
         icon: <ExternalLink className="w-4 h-4 shrink-0" />,
-        variant: 'terracotta' as const,
+        variant: 'dark' as const,
         title: ui.stay.directBookingTitle,
       }
     : cleanWhatsapp
@@ -287,13 +395,119 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           }
         : undefined;
 
+  const ctaLabel =
+    checkIn && checkOut
+      ? ui.stay.booking.checkRatesForDates(formatShortDate(checkIn, lang), formatShortDate(checkOut, lang))
+      : ui.hero.checkRatesAvailability;
+
+  const bookingReassuranceText = [
+    ui.stay.booking.reassuranceCompare,
+    item?.freeCancellation ? ui.stay.chips.freeCancellation : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  const heroBookingHeaderNode = (
+    <div className="space-y-3 border-b border-[#E5D9C5] pb-3.5">
+      {/* Nightly Price Summary + Availability */}
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          {dualMad ? (
+            <div className="flex flex-wrap items-baseline gap-1.5">
+              <span className="text-xl sm:text-2xl font-extrabold text-[#142333] tabular-nums tracking-tight">
+                {dualMad}
+              </span>
+              {dualEur && (
+                <span className="text-xs sm:text-sm font-semibold text-[#6B6156] tabular-nums">
+                  ({dualEur})
+                </span>
+              )}
+              <span className="text-xs font-medium text-[#6B6156]">
+                {ui.stay.booking.perNightTag}
+              </span>
+            </div>
+          ) : (
+            <div className="text-sm font-bold text-[#142333]">
+              {ui.stay.booking.selectDatesHint}
+            </div>
+          )}
+          <div className="text-[11px] font-medium text-[#6B6156]">
+            {dualMad ? ui.stay.booking.estimatedNightly : stayTypeLabel}
+          </div>
+        </div>
+
+        {item?.availabilityText && (
+          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-900">
+            <Check className="w-3 h-3 text-emerald-700 shrink-0" />
+            <span>{item.availabilityText}</span>
+          </span>
+        )}
+      </div>
+
+      {/* Date & Guest Picker for Stay22 Booking.com Deep Link */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <label className="flex flex-col rounded-xl border border-[#DFD2BC] bg-white px-2.5 py-1.5 text-start focus-within:border-[#C85A32]">
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#716558]">
+            <Calendar className="w-3 h-3 text-[#C85A32]" />
+            {ui.stay.booking.checkInDate}
+          </span>
+          <input
+            type="date"
+            value={checkIn}
+            min={todayIso}
+            aria-label={ui.stay.booking.checkInDate}
+            onChange={(e) => handleCheckInChange(e.target.value)}
+            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#142333] focus:outline-none tabular-nums"
+          />
+        </label>
+
+        <label className="flex flex-col rounded-xl border border-[#DFD2BC] bg-white px-2.5 py-1.5 text-start focus-within:border-[#C85A32]">
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#716558]">
+            <Calendar className="w-3 h-3 text-[#C85A32]" />
+            {ui.stay.booking.checkOutDate}
+          </span>
+          <input
+            type="date"
+            value={checkOut}
+            min={checkIn || todayIso}
+            aria-label={ui.stay.booking.checkOutDate}
+            onChange={(e) => setCheckOut(e.target.value)}
+            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#142333] focus:outline-none tabular-nums"
+          />
+        </label>
+
+        <label className="col-span-2 sm:col-span-1 flex flex-col rounded-xl border border-[#DFD2BC] bg-white px-2.5 py-1.5 text-start focus-within:border-[#C85A32]">
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#716558]">
+            <Users className="w-3 h-3 text-[#C85A32]" />
+            {ui.stay.booking.guests}
+          </span>
+          <select
+            value={guests}
+            aria-label={ui.stay.booking.guests}
+            onChange={(e) => setGuests(Number(e.target.value) || 2)}
+            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#142333] focus:outline-none cursor-pointer"
+          >
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <option key={n} value={n}>
+                {ui.stay.booking.guestOption(n)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </div>
+  );
+
+  const isBookingComAffiliate = affiliateBookingUrl.toLowerCase().includes('booking.com');
+  const isFitCompleted = Boolean(hasFitProfile && fitEvaluation && fitEvaluation.answeredCount > 0);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 15 }}
       transition={{ duration: 0.3 }}
-      className="w-full pb-16 font-sans text-stone-900"
+      className="w-full pb-24 font-sans text-stone-900"
     >
       {/* 1. UNIFIED UPPER HERO SECTION */}
       <ListingHeroHeader
@@ -309,11 +523,15 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         features={stayFeatures}
         highlightBadge={item?.isVerified ? ui.stay.verifiedStay : undefined}
         actions={{
+          prioritizeAffiliateCta: true,
+          actionCardRef,
+          actionHeaderNode: heroBookingHeaderNode,
+          bookingReassurance: bookingReassuranceText,
           directionsUrl,
           directionsLabel: ui.hero.getDirections,
           primaryAction: stayPrimaryAction,
           affiliateAction: {
-            label: ui.hero.checkRatesAvailability,
+            label: ctaLabel,
             href: affiliateBookingUrl,
             title: ui.hero.checkRatesAvailabilityTitle,
             disclosure: ui.hero.affiliateDisclosure,
@@ -337,7 +555,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
               type: 'sleep',
               name: stay.name,
               city: stay.location.city,
-              category: 'sleep'
+              category: 'sleep',
             }),
           onShare: handleShare,
           copiedLink,
@@ -376,6 +594,20 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             available: true,
           },
           {
+            id: 'overview',
+            label: ui.stay.nav.overview,
+            targetId: 'stay-overview-section',
+            icon: <BookOpen className="w-4 h-4" />,
+            available: hasOverviewData,
+          },
+          {
+            id: 'rooms',
+            label: ui.stay.nav.rooms,
+            targetId: 'stay-rooms-section',
+            icon: <BedDouble className="w-4 h-4" />,
+            available: stay.visibility.show_room_details !== false && Boolean(stay.room_details),
+          },
+          {
             id: 'nearby',
             label: ui.stay.nav.nearby,
             targetId: 'stay-nearby-section',
@@ -388,13 +620,6 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             targetId: 'stay-spaces-section',
             icon: <Home className="w-4 h-4" />,
             available: stay.visibility.show_traditional_spaces !== false && Array.isArray(stay.traditional_spaces) && stay.traditional_spaces.length > 0,
-          },
-          {
-            id: 'rooms',
-            label: ui.stay.nav.rooms,
-            targetId: 'stay-rooms-section',
-            icon: <BedDouble className="w-4 h-4" />,
-            available: stay.visibility.show_room_details !== false && Boolean(stay.room_details),
           },
           {
             id: 'amenities',
@@ -418,6 +643,13 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             available: stay.visibility.show_policies !== false && Boolean(stay.policies),
           },
           {
+            id: 'trust',
+            label: ui.stay.nav.trust,
+            targetId: 'stay-trust-section',
+            icon: <Award className="w-4 h-4" />,
+            available: hasTrustData,
+          },
+          {
             id: 'faq',
             label: ui.stay.nav.faq,
             targetId: 'stay-faq-section',
@@ -438,25 +670,51 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           2. BODY CONTENT (WARM, WELL-SPACED SECTIONS)
       ───────────────────────────────────────────────────────────── */}
       <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8 space-y-10">
-        
-        {/* Walking distance radar map + what's nearby (the minimap) */}
+        {/* Property Overview, Neighborhood Vibe, Taxes/Fees & Insider Tip */}
+        {hasOverviewData && (
+          <div id="stay-overview-section">
+            <StayOverviewSection
+              description={item?.description}
+              customStory={item?.customStory}
+              neighborhoodOverview={item?.neighborhoodOverview}
+              tip={item?.tip}
+              hiddenFeesNotice={item?.hiddenFeesNotice}
+              childPolicy={item?.childPolicy}
+              availabilityText={item?.availabilityText}
+            />
+          </div>
+        )}
+
+        {/* Room categories & indicative rates */}
+        {stay.visibility.show_room_details !== false && Boolean(stay.room_details) && (
+          <div id="stay-rooms-section">
+            <RoomDetailsSection
+              room={stay.room_details}
+              rooms={stay.room_types}
+              affiliateBookingUrl={affiliateBookingUrl}
+              stayId={idString || stay.id}
+              stayName={stay.name}
+              city={stay.location.city}
+              fallbackPriceEur={price}
+            />
+          </div>
+        )}
+
+        {/* Walking distance radar map + what's nearby */}
         {stay.visibility.show_walking_distance !== false && Array.isArray(stay.walking_distance) && stay.walking_distance.length > 0 && (
           <div id="stay-nearby-section">
             <WalkingDistanceSection propertyName={stay.name} nearbyPlaces={stay.walking_distance} />
           </div>
         )}
 
-        {/* Traditional spaces / property features */}
+        {/* Traditional spaces / Modern property facilities */}
         {stay.visibility.show_traditional_spaces !== false && Array.isArray(stay.traditional_spaces) && stay.traditional_spaces.length > 0 && (
           <div id="stay-spaces-section">
-            <TraditionalSpacesSection spaces={stay.traditional_spaces} />
-          </div>
-        )}
-
-        {/* Room configuration */}
-        {stay.visibility.show_room_details !== false && Boolean(stay.room_details) && (
-          <div id="stay-rooms-section">
-            <RoomDetailsSection room={stay.room_details} />
+            <TraditionalSpacesSection
+              spaces={stay.traditional_spaces}
+              title={spacesTitle}
+              subtitle={spacesSubtitle}
+            />
           </div>
         )}
 
@@ -467,7 +725,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           </div>
         )}
 
-        {/* Hotel Dining, Bar & Room-Service Menu (same interactive design as Eat listings) */}
+        {/* Hotel Dining, Bar & Room-Service Menu */}
         {hasStayMenu && (
           <InteractiveRestaurantMenu
             menu={stayMenu}
@@ -490,6 +748,18 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         {stay.visibility.show_policies !== false && Boolean(stay.policies) && (
           <div id="stay-policies-section">
             <PoliciesSection policies={stay.policies} />
+          </div>
+        )}
+
+        {/* Trust scores breakdown, pros/cons & traveler type highlights */}
+        {hasTrustData && (
+          <div id="stay-trust-section">
+            <StayTrustAndTravelersSection
+              trustScores={item?.trustScores}
+              pros={item?.pros}
+              cons={item?.cons}
+              reviewHighlights={item?.reviewHighlights}
+            />
           </div>
         )}
 
@@ -517,24 +787,141 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           </div>
         )}
 
+        {/* End-of-Page Stay22 Conversion Banner */}
+        <section
+          aria-label={ui.stay.booking.endBannerTitle}
+          className="rounded-2xl border border-[#DFCFAF] bg-gradient-to-br from-[#FBF6EA] to-[#F3E8D2] p-5 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5"
+        >
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A4722]">
+                {stay.name} · {localizedCityLabel}
+              </p>
+              {isBookingComAffiliate && <BookingComWordmark />}
+            </div>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#142333] leading-snug">
+              {ui.stay.booking.endBannerTitle}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4F4438] max-w-2xl">
+              {ui.stay.booking.endBannerSubtitle}
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            {dualMad && (
+              <div className="text-start sm:text-end px-1">
+                <div className="text-lg font-extrabold text-[#142333] tabular-nums leading-tight">
+                  {dualMad}{' '}
+                  {dualEur && (
+                    <span className="text-xs font-semibold text-[#6B6156] tabular-nums">
+                      ({dualEur})
+                    </span>
+                  )}
+                </div>
+                <div className="text-[11px] text-[#6B6156]">{ui.stay.booking.estimatedNightly}</div>
+              </div>
+            )}
+
+            <a
+              href={affiliateBookingUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              onClick={() =>
+                trackStayAffiliateClick({
+                  stayId: idString || stay.id,
+                  stayName: stay.name,
+                  city: stay.location.city,
+                  placement: 'stay_end_banner',
+                  url: affiliateBookingUrl,
+                })
+              }
+              className={cn(
+                'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm transition-all active:scale-98 whitespace-nowrap',
+                isBookingComAffiliate
+                  ? 'bg-[#006CE4] hover:bg-[#0055B8]'
+                  : 'bg-[#C85A32] hover:bg-[#B24B26]'
+              )}
+            >
+              {isBookingComAffiliate ? (
+                <BookingComIcon className="w-6 h-6 shrink-0" withBorder />
+              ) : (
+                <CalendarCheck className="w-4 h-4 text-[#FFE8D6] shrink-0" />
+              )}
+              <span>{ctaLabel}</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-90 shrink-0" />
+            </a>
+          </div>
+        </section>
+
         {/* Exact location bottom bar */}
         {stay.visibility.show_exact_location !== false && (
           <LocationBottomBar location={stay.location} propertyName={stay.name} />
         )}
       </div>
 
-      {/* Always-visible floating dock when scrolled past the Hero Fit Card */}
-      <StayFitFloatingDock
-        visible={!isHeroFitVisible && !fitModalOpen}
-        stayName={stay.name}
-        lang={lang}
-        copy={fitCopy}
-        hasProfile={hasFitProfile}
-        evaluation={fitEvaluation}
-        onStartQuiz={handleOpenStartQuiz}
-        onOpenResults={handleOpenResults}
-        onEditPriorities={handleOpenEditPriorities}
-      />
+      {/* Unified Compact Bottom Booking & StayFit Dock (appears when hero booking card scrolls out of view & cookie banner is dismissed) */}
+      <AnimatePresence>
+        {!isHeroActionVisible && !fitModalOpen && consentStatus !== 'unset' && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-30 sm:w-[calc(100%-32px)] max-w-2xl pointer-events-none"
+          >
+            <div className="pointer-events-auto flex items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-[#C9A84C]/55 bg-[#142333]/96 px-3 py-2 sm:px-4 sm:py-2.5 text-white shadow-[0_18px_40px_-10px_rgba(14,25,36,0.65)] backdrop-blur-md">
+              <button
+                type="button"
+                onClick={isFitCompleted ? handleOpenResults : handleOpenStartQuiz}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 px-2.5 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer shrink-0 tabular-nums whitespace-nowrap"
+              >
+                <Compass className="w-3.5 h-3.5 text-[#F5D782] shrink-0" />
+                <span>
+                  {isFitCompleted && fitEvaluation && fitEvaluation.confirmedCount > 0
+                    ? ui.stay.booking.stickyFitMatch(fitEvaluation.matchPercent)
+                    : ui.stay.booking.stickyFitLabel}
+                </span>
+              </button>
+
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-xs font-bold text-white">
+                  {stay.name}
+                </div>
+                {dualMad && (
+                  <div className="truncate text-[11px] font-semibold text-[#E8DAAA] tabular-nums">
+                    {dualMad} {dualEur ? `(${dualEur})` : ''} {ui.stay.booking.perNightTag}
+                  </div>
+                )}
+              </div>
+
+              <a
+                href={affiliateBookingUrl}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                onClick={() =>
+                  trackStayAffiliateClick({
+                    stayId: idString || stay.id,
+                    stayName: stay.name,
+                    city: stay.location.city,
+                    placement: 'stay_sticky_dock',
+                    url: affiliateBookingUrl,
+                  })
+                }
+                className={cn(
+                  'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap shrink-0',
+                  isBookingComAffiliate
+                    ? 'bg-[#006CE4] hover:bg-[#0055B8]'
+                    : 'bg-[#C85A32] hover:bg-[#B24B26]'
+                )}
+              >
+                {isBookingComAffiliate && <BookingComIcon className="w-5 h-5 shrink-0" withBorder />}
+                <span>{ui.stay.booking.stickyBookCta}</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-90 shrink-0" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Full-screen mobile / 88% centered theater window on desktop */}
       <StayFitModal

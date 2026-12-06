@@ -91,8 +91,7 @@
       "activateRoute": "تفعيل المسار",
       "estBudget": "الميزانية المتوقعة",
       "highlights": "المميزات:",
-      "back": "العودة إلى الأساليب",
-      "days": "أيام"
+      "back": "العودة إلى الأساليب"
     },
     "generator": {
       "title": "مولد الأجواء",
@@ -139,7 +138,8 @@
     "blog": "المدونة",
     "blogTitle": "اقرأ مدونة Moroccan Mate",
     "independentGuide": "دليل المغرب المستقل",
-    "chooseLanguage": "اللغة"
+    "chooseLanguage": "اللغة",
+    "clear": "مسح البحث"
   },
   "home": {
     "brandTagline": "أماكن حقيقية. أجواء محلية.",
@@ -224,7 +224,8 @@
           "body": "اكتشف المدن العتيقة والسواحل والصحراء مع مسافات مشي حقيقية لأبرز المعالم القريبة."
         }
       ]
-    }
+    },
+    "pickCityForCategory": "اختر الآن مدينة لـ {{category}}"
   },
   "finder": {
     "title": "المستكشف",
@@ -286,7 +287,34 @@
     "fallbackTypeFood": "مطعم",
     "fallbackTypeSleep": "إقامة",
     "fallbackTypeShopping": "متجر تقليدي",
-    "fallbackTypeThings": "معلم سياحي"
+    "fallbackTypeThings": "معلم سياحي",
+    "sortBestMatch": "الأكثر ملاءمة",
+    "editQuiz": "تعديل الاختبار",
+    "resetProfile": "إعادة ضبط",
+    "exactSummary": "{{exact}} من {{total}} نتائج مطابقة تماماً",
+    "closestMatchesHeading": "عرض أقرب الخيارات لك",
+    "relaxedNotice": "تم تخفيف شرط «{{label}}» أولاً لتظهر لك أفضل الخيارات مرتبة حسب نسبة التطابق.",
+    "removeConstraint": "إزالة «{{label}}»",
+    "matchPercentLabel": "تطابق {{pct}}%",
+    "tierStrong": "قوي",
+    "tierGood": "جيد",
+    "tierClose": "قريب",
+    "distanceGpsTooltip": "المسافة المباشرة من موقعك",
+    "distanceCenterTooltip": "المسافة المباشرة من وسط المدينة",
+    "removeFilterAria": "إزالة {{label}}",
+    "filterChips": {
+      "vegetarian": "نباتي",
+      "halal": "حلال",
+      "servesAlcohol": "يقدم الكحول",
+      "pool": "مسبح",
+      "ac": "تكييف",
+      "verified": "موثّق",
+      "fixedPrice": "سعر ثابت",
+      "lowPressure": "بدون إلحاح",
+      "kidFriendly": "مناسب للأطفال",
+      "accessible": "سهل الوصول",
+      "openNow": "مفتوح الآن"
+    }
   },
   "quiz": {
     "loadingSteps": "جاري تحميل خطوات الاختبار...",
@@ -318,7 +346,14 @@
       "betterSub": "ستنال إعجابك",
       "privateTitle": "خاص وآمن",
       "privateSub": "بياناتك محفوظة"
-    }
+    },
+    "liveMatchCount": "{{count}} نتيجة",
+    "zeroMatchNotice": "لا توجد نتيجة مطابقة تماماً بعد — سنرتب لك أقرب الخيارات تلقائياً.",
+    "narrowMatchNotice": "{{count}} نتائج مطابقة تماماً فقط — سنعرض لك أيضاً أقرب الخيارات.",
+    "singleSelectAutoHint": "اضغط على خيار للمتابعة تلقائياً",
+    "skipStep": "تخطي",
+    "continueSelected": "متابعة ({{count}})",
+    "seeClosestMatches": "عرض أقرب الخيارات"
   },
   "subcategory": {
     "backToFinder": "العودة للمستكشف",
@@ -443,7 +478,7 @@
     "exploreShopping": "استكشف التسوق",
     "discoverMore": "اكتشف المزيد",
     "moreInCategory": "المزيد من {{category}} في {{city}}",
-    "viewAllInCity": "عرض الكل في {{city}}",
+    "viewAllInCity": "عرض كل {{category}} في {{city}}",
     "exploreByCategory": "استكشف {{city}} حسب الفئة",
     "foodIn": "مطاعم {{city}}",
     "staysIn": "إقامات {{city}}",
@@ -462,7 +497,7 @@
   "favorites": {
     "title": "الأماكن المحفوظة",
     "none": "لا توجد أماكن محفوظة",
-    "count_one": "تم حفظ مكان واحد",
+    "count_one": "{{count}} مكان محفوظ",
     "count_other": "تم حفظ {{count}} أماكن",
     "emptyTitle": "قائمتك فارغة",
     "emptyDesc": "اضغط على أيقونة القلب في أي مطعم أو رياض أو نشاط أو متجر لبناء قائمتك المفضلة في المغرب."
@@ -472,5 +507,12 @@
     "heading": "هذه الصفحة غير متوفرة",
     "description": "الصفحة التي تبحث عنها غير موجودة — لكن وجهتك المفضلة القادمة في المغرب بانتظارك.",
     "backToHome": "العودة للرئيسية"
+  },
+  "errorBoundary": {
+    "unavailable": "{{name}} غير متاح حالياً",
+    "title": "حدث خطأ غير متوقع",
+    "description": "تعذّر عرض هذا القسم بسبب خطأ غير متوقع. يمكنك المحاولة مرة أخرى أو العودة إلى الصفحة الرئيسية.",
+    "tryAgain": "إعادة المحاولة",
+    "returnHome": "العودة للرئيسية"
   }
 }

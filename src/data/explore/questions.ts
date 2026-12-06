@@ -2,6 +2,8 @@ import { JourneyType, ExploreCategory, ThingsToDoSubCategory, SportIntent } from
 import type { AppLanguage } from '../../utils/localeRouting';
 import { THINGS_TREE_ROOT_QUESTION, THINGS_TREE_ALL_QUESTIONS } from './thingsQuiz';
 import { FOOD_TREE_ROOT_QUESTION, FOOD_TREE_ALL_QUESTIONS } from './foodQuiz';
+import { SLEEP_TREE_ROOT_QUESTION, SLEEP_TREE_ALL_QUESTIONS } from './sleepQuiz';
+import { SHOP_TREE_ROOT_QUESTION, SHOP_TREE_ALL_QUESTIONS } from './shopQuiz';
 import { translateQuizOptionLabel } from './quizTranslations';
 
 export interface QuizOption {
@@ -82,63 +84,16 @@ export const CATEGORY_QUESTIONS: Record<Exclude<ExploreCategory, 'photos'>, Quiz
   // and CategoryQuiz appends the matching branch questions live.
   // ==================================================================
   'food': [FOOD_TREE_ROOT_QUESTION],
-  'sleep': [
-    ...BASE_QUESTIONS,
-    {
-      id: 'sleep-type',
-      question: "Where do you want to wake up?",
-      weight: 'strong', // Strong preference, not an absolute dealbreaker
-      options: [
-        { id: 'riad', label: 'Heritage Riad', tag: 'riad', icon: '🏺', sub: 'Traditional medina palace' },
-        { id: 'hotel', label: 'Modern Boutique', tag: 'hotel', icon: '🏨', sub: 'Contemporary comfort' },
-        { id: 'desert-camp', label: 'Desert Escape', tag: 'desert-camp', icon: '🏜️', sub: 'Under the stars' },
-        { id: 'kasbah', label: 'Ancient Kasbah', tag: 'kasbah', icon: '🏰', sub: 'Fortified desert stone' }
-      ]
-    },
-    {
-      id: 'sleep-location',
-      question: "Where should your stay be?",
-      weight: 'strong', // Location matters a lot for where you sleep
-      options: [
-        { id: 'medina-heart', label: 'Heart of the Medina', tag: 'medina-heart', icon: '🏘️', sub: 'Inside the historic walls, steps from the action' },
-        { id: 'ville-nouvelle', label: 'Modern City District', tag: 'ville-nouvelle', icon: '🌆', sub: 'Wide streets, familiar comfort, easy parking' },
-        { id: 'countryside', label: 'Countryside & Nature', tag: 'countryside', icon: '🌿', sub: 'Peaceful, surrounded by palms or mountains' }
-      ]
-    },
-    {
-      id: 'sleep-priority',
-      question: "What's your non-negotiable?",
-      multiSelect: true,
-      options: [
-        { id: 'pool', label: 'Swimming Pool', tag: 'pool', icon: '🏊' },
-        { id: 'ac', label: 'Cold A/C', tag: 'ac', icon: '❄️' },
-        { id: 'rooftop', label: 'Rooftop Terrace', tag: 'rooftop', icon: '🌇' },
-        { id: 'quiet', label: 'Peace & Quiet', tag: 'quiet', icon: '🤫' }
-      ]
-    }
-  ],
-  'shopping': [
-    ...BASE_QUESTIONS,
-    {
-      id: 'shop-target',
-      question: "What are you hunting for?",
-      options: [
-        { id: 'souvenirs', label: 'Souvenirs & Gifts', tag: 'souvenirs', icon: '🎁' },
-        { id: 'leather', label: 'Leather & Textiles', tag: 'leather', icon: '👜' },
-        { id: 'ceramics', label: 'Ceramics & Decor', tag: 'ceramics', icon: '🏺' },
-        { id: 'spices', label: 'Spices & Oils', tag: 'spices', icon: '🌶️' }
-      ]
-    },
-    {
-      id: 'shop-style',
-      question: "What kind of shopping do you enjoy?",
-      options: [
-        { id: 'live-workshop', label: 'Watch Artisans Work', tag: 'live-workshop', icon: '🔨', sub: 'Live craft workshops' },
-        { id: 'fixed-price', label: 'Relaxed Fixed Prices', tag: 'fixed-price', icon: '🏷️', sub: 'No haggling needed' },
-        { id: 'local-favorite', label: 'Local Favorites', tag: 'local-favorite', icon: '❤️', sub: 'Where locals actually shop' }
-      ]
-    }
-  ],
+  // ==================================================================
+  // QUIZ ARRAYS - STAYS / SLEEP DECISION TREE (data/explore/sleepQuiz.ts)
+  // Question 1 ('sleep-intent') picks Riad / Boutique Hotel / Budget / Escape
+  // ==================================================================
+  'sleep': [SLEEP_TREE_ROOT_QUESTION],
+  // ==================================================================
+  // QUIZ ARRAYS - SHOPPING DECISION TREE (data/explore/shopQuiz.ts)
+  // Question 1 ('shop-intent') picks Crafts / Gifts / Fashion / Workshops
+  // ==================================================================
+  'shopping': [SHOP_TREE_ROOT_QUESTION],
   'experiences': [
     ...BASE_QUESTIONS,
     {
@@ -868,6 +823,8 @@ export const getQuizWeightForQuestionId = (questionId: string): 'hard' | 'strong
     ...BASE_QUESTIONS,
     ...FOOD_TREE_ALL_QUESTIONS,
     ...THINGS_TREE_ALL_QUESTIONS,
+    ...SLEEP_TREE_ALL_QUESTIONS,
+    ...SHOP_TREE_ALL_QUESTIONS,
     ...THINGS_TO_DO_LEGACY_QUESTIONS,
     ...PRACTICAL_SPORT_QUESTIONS,
     ...EXPERIENCE_SPORT_QUESTIONS,
@@ -886,6 +843,8 @@ export const getAllQuizQuestions = (): QuizQuestion[] => [
   ...BASE_QUESTIONS,
   ...FOOD_TREE_ALL_QUESTIONS,
   ...THINGS_TREE_ALL_QUESTIONS,
+  ...SLEEP_TREE_ALL_QUESTIONS,
+  ...SHOP_TREE_ALL_QUESTIONS,
   ...THINGS_TO_DO_LEGACY_QUESTIONS,
   ...PRACTICAL_SPORT_QUESTIONS,
   ...EXPERIENCE_SPORT_QUESTIONS,

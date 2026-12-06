@@ -27,14 +27,64 @@ export function isAffiliateReviewSource(source: ReviewSource): boolean {
   );
 }
 
+export interface StayBookingParams {
+  checkin?: string;
+  checkout?: string;
+  adults?: number;
+  rooms?: number;
+}
+
+export function appendBookingSearchParams(baseUrl: string, params?: StayBookingParams): string {
+  if (!baseUrl || !params) return baseUrl;
+  const { checkin, checkout, adults, rooms } = params;
+  if (!checkin && !checkout && !adults && !rooms) return baseUrl;
+
+  try {
+    const parsed = new URL(baseUrl);
+    const host = parsed.hostname.toLowerCase();
+
+    if (host.includes('booking.com')) {
+      if (checkin) parsed.searchParams.set('checkin', checkin);
+      if (checkout) parsed.searchParams.set('checkout', checkout);
+      if (adults && adults > 0) parsed.searchParams.set('group_adults', String(adults));
+      if (rooms && rooms > 0) parsed.searchParams.set('no_rooms', String(rooms));
+    } else if (host.includes('expedia.com') || host.includes('hotels.com')) {
+      if (checkin) parsed.searchParams.set('chkin', checkin);
+      if (checkout) parsed.searchParams.set('chkout', checkout);
+      if (adults && adults > 0) parsed.searchParams.set('adults', String(adults));
+    }
+
+    return parsed.toString();
+  } catch {
+    return baseUrl;
+  }
+}
+
+export function formatStayDualPrice(
+  eur: number,
+  mad: number
+): { primaryMad: string; secondaryEur: string } {
+  const cleanMad = Number.isFinite(mad) && mad > 0 ? Math.round(mad) : 0;
+  const cleanEur = Number.isFinite(eur) && eur > 0 ? Math.round(eur) : 0;
+  return {
+    primaryMad: cleanMad > 0 ? `~${cleanMad.toLocaleString('en-US')} MAD` : '',
+    secondaryEur: cleanEur > 0 ? `~€${cleanEur.toLocaleString('en-US')}` : '',
+  };
+}
+
 /**
  * Builds a valid Booking.com property search deep-link for a stay listing.
  * Stay22's Let Me Allez script automatically converts outgoing Booking.com
  * and other OTA URLs on the page into tracked Stay22 affiliate links.
  */
-export function buildBookingComSearchUrl(stayName: string, cityName: string): string {
+export function buildBookingComSearchUrl(
+  stayName: string,
+  cityName: string,
+  params?: StayBookingParams
+): string {
   const query = [stayName, cityName, 'Morocco'].filter(Boolean).join(', ');
-  return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}`;
+  const base = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(query)}`;
+  return appendBookingSearchParams(base, params);
 }
 
 /**
@@ -44,7 +94,11 @@ export function buildBookingComSearchUrl(stayName: string, cityName: string): st
  * 3. Specific OTA property URL from reviewsData.sources (Booking.com / Hotels.com / Expedia)
  * 4. Clean Booking.com property + city search URL (automatically monetized by Stay22)
  */
-export function getStayAffiliateBookingUrl(item: any, stay: StayListing): string {
+export function getStayAffiliateBookingUrl(
+  item: any,
+  stay: StayListing,
+  params?: StayBookingParams
+): string {
   const explicitLinks = item?.affiliateLinks || stay.affiliate_links;
   if (explicitLinks) {
     const preferred =
@@ -54,12 +108,12 @@ export function getStayAffiliateBookingUrl(item: any, stay: StayListing): string
       explicitLinks.hostelworld ||
       explicitLinks.agoda;
     if (preferred && typeof preferred === 'string') {
-      return preferred;
+      return appendBookingSearchParams(preferred, params);
     }
   }
 
   if (isOtaBookingUrl(item?.bookingUrl)) {
-    return item.bookingUrl;
+    return appendBookingSearchParams(item.bookingUrl, params);
   }
 
   const sources = stay.reviewsData?.sources || item?.reviewsData?.sources;
@@ -71,12 +125,12 @@ export function getStayAffiliateBookingUrl(item: any, stay: StayListing): string
           s?.source === targetSource && typeof s.url === 'string' && s.url.startsWith('http')
       );
       if (match?.url) {
-        return match.url;
+        return appendBookingSearchParams(match.url, params);
       }
     }
   }
 
-  return buildBookingComSearchUrl(stay.name, stay.location.city);
+  return buildBookingComSearchUrl(stay.name, stay.location.city, params);
 }
 
 /**

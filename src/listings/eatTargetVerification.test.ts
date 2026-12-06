@@ -195,7 +195,7 @@ test('public/sitemap.xml includes localized fr/es/de/ar URLs for Agadir Eat and 
       const block = blockByLoc.get(fullLoc);
       assert.ok(block, `Missing Amsterdam Luxury sitemap block for ${fullLoc}`);
       for (let page = 1; page <= 6; page++) {
-        const expectedImg = `https://www.moroccanmate.com/images/menus/amsterdam-luxury/amsterdam_menu_page_${page}.jpg`;
+        const expectedImg = `https://www.moroccanmate.com/images/menus/amsterdam-luxury/amsterdam_menu_page_${page}.webp`;
         assert.ok(
           block.includes(`<image:loc>${expectedImg}</image:loc>`),
           `Missing <image:loc>${expectedImg}</image:loc> on ${fullLoc}`

@@ -1,22 +1,31 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { QuizQuestion, QuizOption, getTagForOptionId, QUIZ_STOP_WORDS } from '../../data/explore/questions';
+import { QuizQuestion, QuizOption } from '../../data/explore/questions';
 import {
-  THINGS_TREE_ROOT_ID,
-  THINGS_ROAD_QUESTIONS,
   THINGS_QUIZ_OPTION_IMAGES,
   THINGS_TREE_OPTION_IDS,
-  THINGS_TREE_FOLLOW_UP_QUESTION_IDS,
-  matchesThingsQuizAnswer
 } from '../../data/explore/thingsQuiz';
 import {
-  FOOD_TREE_ROOT_ID,
-  FOOD_BRANCH_QUESTIONS,
   FOOD_QUIZ_OPTION_IMAGES,
   FOOD_TREE_OPTION_IDS,
-  FOOD_TREE_FOLLOW_UP_QUESTION_IDS,
-  matchesFoodQuizAnswer
 } from '../../data/explore/foodQuiz';
+import {
+  SLEEP_QUIZ_OPTION_IMAGES,
+  SLEEP_TREE_OPTION_IDS,
+} from '../../data/explore/sleepQuiz';
+import {
+  SHOP_QUIZ_OPTION_IMAGES,
+  SHOP_TREE_OPTION_IDS,
+} from '../../data/explore/shopQuiz';
+import {
+  BRANCH_ROOT_IDS,
+  getFollowUpIdsForRoot,
+  resolveEffectiveQuestions,
+  countExactQuizMatches,
+  buildStayFitSeedFromSleepQuiz,
+} from '../../engine/quizMatchEngine';
+import { useStayFitStore } from '../../state/stayFitStore';
+import { trackEvent } from '../../utils/analytics';
 import PreQuizShortcutBar from './PreQuizShortcutBar';
 import { getCityCategoryPicks, type CityCategoryPick } from '../../data/explore/cityCategoryPicks';
 import { useParameterStore } from '../../state/parameterStore';
@@ -62,222 +71,222 @@ import { translateQuizQuestion, translateQuizOption } from '../../data/explore/q
 // 🖼️ PENDING IMAGE: single placeholder (kept as a fallback pattern for future options)
 import quizPlaceholderPending from '../../assets/images/quizzes/shared/quiz_placeholder_pending.svg';
 // 🖼️ Quiz cuisine option images (Gemini-generated, prompts in IMAGE_TASKS.md)
-import eatQuizCuisineTraditionalMoroccan from '../../assets/images/quizzes/eat/eat_quiz_cuisine_traditional_moroccan.jpg';
-import eatQuizCuisineInternationalFusion from '../../assets/images/quizzes/eat/eat_quiz_cuisine_international_fusion.jpg';
-import eatQuizCuisineCafePastry from '../../assets/images/quizzes/eat/eat_quiz_cuisine_cafe_pastry.jpg';
-import eatQuizCuisineSeafood from '../../assets/images/quizzes/eat/eat_quiz_cuisine_seafood.jpg';
+import eatQuizCuisineTraditionalMoroccan from '../../assets/images/quizzes/eat/eat_quiz_cuisine_traditional_moroccan.webp';
+import eatQuizCuisineInternationalFusion from '../../assets/images/quizzes/eat/eat_quiz_cuisine_international_fusion.webp';
+import eatQuizCuisineCafePastry from '../../assets/images/quizzes/eat/eat_quiz_cuisine_cafe_pastry.webp';
+import eatQuizCuisineSeafood from '../../assets/images/quizzes/eat/eat_quiz_cuisine_seafood.webp';
 // 🖼️ Quiz sleep-location option images (Gemini-generated, prompts in IMAGE_TASKS.md)
-import sleepQuizLocationMedinaHeart from '../../assets/images/quizzes/sleep/sleep_quiz_location_medina_heart.jpg';
-import sleepQuizLocationVilleNouvelle from '../../assets/images/quizzes/sleep/sleep_quiz_location_ville_nouvelle.jpg';
-import sleepQuizLocationCountryside from '../../assets/images/quizzes/sleep/sleep_quiz_location_countryside.jpg';
+import sleepQuizLocationMedinaHeart from '../../assets/images/quizzes/sleep/sleep_quiz_location_medina_heart.webp';
+import sleepQuizLocationVilleNouvelle from '../../assets/images/quizzes/sleep/sleep_quiz_location_ville_nouvelle.webp';
+import sleepQuizLocationCountryside from '../../assets/images/quizzes/sleep/sleep_quiz_location_countryside.webp';
 
 // Smart skip (lite): premium-only options hidden when the traveler chose "Lean"
 const PREMIUM_ONLY_OPTION_TAGS = ['fine-dining'];
 
 // ðŸ–¼ï¸ Traditional: multi-generational family couscous Friday in Riad courtyard
-import eatQuizTraditional from '../../assets/images/quizzes/eat/eat_quiz_traditional_1786297388220.jpg';
+import eatQuizTraditional from '../../assets/images/quizzes/eat/eat_quiz_traditional_1786297388220.webp';
 // ðŸ–¼ï¸ Street food: night market grill â€” merguez, kefta, sardines, harissa, steam
-import eatQuizStreetFood from '../../assets/images/quizzes/eat/eat_quiz_street_food_1786297402997.jpg';
+import eatQuizStreetFood from '../../assets/images/quizzes/eat/eat_quiz_street_food_1786297402997.webp';
 // ðŸ–¼ï¸ Fine dining: white-tablecloth palace tasting menu, modern Moroccan, edible flowers
-import eatQuizFineDining from '../../assets/images/quizzes/eat/eat_quiz_fine_dining_1786297418437.jpg';
+import eatQuizFineDining from '../../assets/images/quizzes/eat/eat_quiz_fine_dining_1786297418437.webp';
 // ðŸ–¼ï¸ CafÃ©s & tea: sunlit terrace, thÃ© Ã  la menthe poured high, almond pastries
-import eatQuizCafesTea from '../../assets/images/quizzes/eat/eat_quiz_cafes_tea_1786297431722.jpg';
+import eatQuizCafesTea from '../../assets/images/quizzes/eat/eat_quiz_cafes_tea_1786297431722.webp';
 // ðŸ–¼ï¸ Breakfast: mint tea, harcha, msemmen, honey, olives, zellij table
-import eatQuizBreakfast from '../../assets/images/quizzes/eat/eat_quiz_breakfast.jpg';
+import eatQuizBreakfast from '../../assets/images/quizzes/eat/eat_quiz_breakfast.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Steaming clay tagine with chicken, preserved lemons, and green olives. Soft matte vector style on cream canvas.
-import eatQuizLunch from '../../assets/images/quizzes/eat/eat_quiz_lunch.jpg';
+import eatQuizLunch from '../../assets/images/quizzes/eat/eat_quiz_lunch.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Rooftop dining table under twilight stars overlooking lit minarets. Soft matte vector style on cream canvas.
-import eatQuizDinner from '../../assets/images/quizzes/eat/eat_quiz_dinner.jpg';
+import eatQuizDinner from '../../assets/images/quizzes/eat/eat_quiz_dinner.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Plate of gazelle horn pastries and chebakia next to a glass of mint tea. Soft matte vector style on cream canvas.
-import eatQuizSnacks from '../../assets/images/quizzes/eat/eat_quiz_snacks.jpg';
+import eatQuizSnacks from '../../assets/images/quizzes/eat/eat_quiz_snacks.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Freshly grilled kefta skewers with mint sprigs and spice bowls. Soft matte vector style on cream canvas.
-import eatQuizHalal from '../../assets/images/quizzes/eat/eat_quiz_halal.jpg';
+import eatQuizHalal from '../../assets/images/quizzes/eat/eat_quiz_halal.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Colorful Moroccan cooked salads (zaalouk, spiced carrots) in zellij bowls. Soft matte vector style on cream canvas.
-import eatQuizVeg from '../../assets/images/quizzes/eat/eat_quiz_veg.jpg';
+import eatQuizVeg from '../../assets/images/quizzes/eat/eat_quiz_veg.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Evening rooftop table with chilled drinks and olives facing a sunset sky. Soft matte vector style on cream canvas.
-import eatQuizDrinks from '../../assets/images/quizzes/eat/eat_quiz_drinks.jpg';
+import eatQuizDrinks from '../../assets/images/quizzes/eat/eat_quiz_drinks.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Panoramic medina rooftop lounge with plush floor cushions at sunset. Soft matte vector style on cream canvas.
-import eatQuizRooftop from '../../assets/images/quizzes/eat/eat_quiz_rooftop.jpg';
+import eatQuizRooftop from '../../assets/images/quizzes/eat/eat_quiz_rooftop.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Lively Jemaa el-Fnaa street food stall with soft grill smoke. Soft matte vector style on cream canvas.
-import eatQuizStreet from '../../assets/images/quizzes/eat/eat_quiz_street.jpg';
+import eatQuizStreet from '../../assets/images/quizzes/eat/eat_quiz_street.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Ornate Riad dining room with white linen, brass lamps, and candlelight. Soft matte vector style on cream canvas.
-import eatQuizFine from '../../assets/images/quizzes/eat/eat_quiz_fine.jpg';
+import eatQuizFine from '../../assets/images/quizzes/eat/eat_quiz_fine.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Quiet medina alley leading to a cozy doorway menu. Soft matte vector style on cream canvas.
-import eatQuizHiddenGem from '../../assets/images/quizzes/eat/eat_quiz_hidden_gem.jpg';
+import eatQuizHiddenGem from '../../assets/images/quizzes/eat/eat_quiz_hidden_gem.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Serene Riad courtyard with a marble fountain, rose petals, and horseshoe arches. Soft matte vector style on cream canvas.
-import sleepQuizRiad from '../../assets/images/quizzes/sleep/sleep_quiz_riad.jpg';
+import sleepQuizRiad from '../../assets/images/quizzes/sleep/sleep_quiz_riad.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Sunlit boutique hotel room with an arched alcove bed and Berber rug accents. Soft matte vector style on cream canvas.
-import sleepQuizHotel from '../../assets/images/quizzes/sleep/sleep_quiz_hotel.jpg';
+import sleepQuizHotel from '../../assets/images/quizzes/sleep/sleep_quiz_hotel.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Luxury canvas desert tent with carpets and lanterns under starry dunes. Soft matte vector style on cream canvas.
-import sleepQuizDesert from '../../assets/images/quizzes/sleep/sleep_quiz_desert.jpg';
+import sleepQuizDesert from '../../assets/images/quizzes/sleep/sleep_quiz_desert.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Ancient earthen Kasbah fortress nestled against palm trees and Atlas peaks. Soft matte vector style on cream canvas.
-import sleepQuizKasbah from '../../assets/images/quizzes/sleep/sleep_quiz_kasbah.jpg';
+import sleepQuizKasbah from '../../assets/images/quizzes/sleep/sleep_quiz_kasbah.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Turquoise swimming pool reflecting carved wooden Riad archways. Soft matte vector style on cream canvas.
-import sleepQuizPool from '../../assets/images/quizzes/sleep/sleep_quiz_pool.jpg';
+import sleepQuizPool from '../../assets/images/quizzes/sleep/sleep_quiz_pool.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Cool bedroom interior with airy white linen curtains blowing in a breeze. Soft matte vector style on cream canvas.
-import sleepQuizAc from '../../assets/images/quizzes/sleep/sleep_quiz_ac.jpg';
+import sleepQuizAc from '../../assets/images/quizzes/sleep/sleep_quiz_ac.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Rooftop lounge canopy facing panoramic city views. Soft matte vector style on cream canvas.
-import sleepQuizRooftop from '../../assets/images/quizzes/sleep/sleep_quiz_rooftop.jpg';
+import sleepQuizRooftop from '../../assets/images/quizzes/sleep/sleep_quiz_rooftop.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Tranquil courtyard garden with bougainvillea flowers and a stone fountain. Soft matte vector style on cream canvas.
-import sleepQuizQuiet from '../../assets/images/quizzes/sleep/sleep_quiz_quiet.jpg';
+import sleepQuizQuiet from '../../assets/images/quizzes/sleep/sleep_quiz_quiet.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Cozy daybed with plush pillows, tea tray, and soft warm lighting. Soft matte vector style on cream canvas.
-import sleepQuizRelax from '../../assets/images/quizzes/sleep/sleep_quiz_relax.jpg';
+import sleepQuizRelax from '../../assets/images/quizzes/sleep/sleep_quiz_relax.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Traveler backpack and hiking boots leaning against an old stone arch. Soft matte vector style on cream canvas.
-import sleepQuizAdventure from '../../assets/images/quizzes/sleep/sleep_quiz_adventure.jpg';
+import sleepQuizAdventure from '../../assets/images/quizzes/sleep/sleep_quiz_adventure.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Brass key beside an ancient carved wooden medina door. Soft matte vector style on cream canvas.
-import sleepQuizCulture from '../../assets/images/quizzes/sleep/sleep_quiz_culture.jpg';
+import sleepQuizCulture from '../../assets/images/quizzes/sleep/sleep_quiz_culture.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Vibrant hostel common lounge with floor cushions and a shared table. Soft matte vector style on cream canvas.
-import sleepQuizBudget from '../../assets/images/quizzes/sleep/sleep_quiz_budget.jpg';
-import quizCulture from '../../assets/images/quizzes/shared/quiz_culture_1786203267544.jpg';
-import quizAdventure from '../../assets/images/quizzes/shared/quiz_adventure_1786203282645.jpg';
-import quizRelaxed from '../../assets/images/quizzes/shared/quiz_relaxed_1786203315431.jpg';
-import quizFoodie from '../../assets/images/quizzes/shared/quiz_foodie_1786203300781.jpg';
+import sleepQuizBudget from '../../assets/images/quizzes/sleep/sleep_quiz_budget.webp';
+import quizCulture from '../../assets/images/quizzes/things/things_quiz_culture.webp';
+import quizAdventure from '../../assets/images/quizzes/things/things_quiz_adventure.webp';
+import quizRelaxed from '../../assets/images/quizzes/shared/quiz_relaxed_1786203315431.webp';
+import quizFoodie from '../../assets/images/quizzes/things/things_quiz_foodie.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Bustling local street food stall with sizzling skewers and fresh bread. Soft matte vector style.
-import eatLifestyleLean from '../../assets/images/quizzes/eat/eat_lifestyle_lean_1787150666212.jpg';
+import eatLifestyleLean from '../../assets/images/quizzes/eat/eat_lifestyle_lean_1787150666212.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Charming mid-range Riad courtyard cafe table set with a tagine and tea. Soft matte vector style.
-import eatLifestyleBalanced from '../../assets/images/quizzes/eat/eat_lifestyle_balanced_1787150679681.jpg';
+import eatLifestyleBalanced from '../../assets/images/quizzes/eat/eat_lifestyle_balanced_1787150679681.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Elegant fine-dining table in an ornate palace with crystal glasses and candlelight. Soft matte vector style.
-import eatLifestylePremium from '../../assets/images/quizzes/eat/eat_lifestyle_premium_1787150690000.jpg';
+import eatLifestylePremium from '../../assets/images/quizzes/eat/eat_lifestyle_premium_1787150690000.webp';
 
 // ðŸ–¼ï¸ IMAGE PROMPT: Cozy and vibrant backpacker hostel common room with floor cushions and a shared map. Soft matte vector style.
-import sleepLifestyleLean from '../../assets/images/quizzes/sleep/sleep_lifestyle_lean_1787150699512.jpg';
+import sleepLifestyleLean from '../../assets/images/quizzes/sleep/sleep_lifestyle_lean_1787150699512.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Beautiful boutique Riad bedroom with carved wooden headboard and soft linens. Soft matte vector style.
-import sleepLifestyleBalanced from '../../assets/images/quizzes/sleep/sleep_lifestyle_balanced_1787150709928.jpg';
+import sleepLifestyleBalanced from '../../assets/images/quizzes/sleep/sleep_lifestyle_balanced_1787150709928.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Ultra-luxury palace suite with a private plunge pool and sweeping arched views. Soft matte vector style.
-import sleepLifestylePremium from '../../assets/images/quizzes/sleep/sleep_lifestyle_premium_1787150719862.jpg';
+import sleepLifestylePremium from '../../assets/images/quizzes/sleep/sleep_lifestyle_premium_1787150719862.webp';
 
 // ðŸ–¼ï¸ IMAGE PROMPT: Energetic local flea market stall packed with colorful trinkets and a traveler haggling. Soft matte vector style.
-import shopLifestyleLean from '../../assets/images/quizzes/shop/shop_lifestyle_lean_1787150731727.jpg';
+import shopLifestyleLean from '../../assets/images/quizzes/shop/shopping_lifestyle_lean.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Curated artisan boutique displaying neatly organized ceramics and leather bags. Soft matte vector style.
-import shopLifestyleBalanced from '../../assets/images/quizzes/shop/shop_lifestyle_balanced_1787150742619.jpg';
+import shopLifestyleBalanced from '../../assets/images/quizzes/shop/shopping_lifestyle_balanced.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: High-end Moroccan designer showroom with exclusive fashion and bespoke carpets. Soft matte vector style.
-import shopLifestylePremium from '../../assets/images/quizzes/shop/shop_lifestyle_premium_1787150755619.jpg';
+import shopLifestylePremium from '../../assets/images/quizzes/shop/shopping_lifestyle_premium.webp';
 
 // ðŸ–¼ï¸ IMAGE PROMPT: Traveler happily walking through public medina streets with a camera and a free map. Soft matte vector style.
-import thingsLifestyleLean from '../../assets/images/quizzes/things/things_lifestyle_lean_1787150764964.jpg';
+import thingsLifestyleLean from '../../assets/images/quizzes/things/things_lifestyle_lean_1787150764964.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Small group tour exploring a historic monument with a local guide pointing at zellij tiles. Soft matte vector style.
-import thingsLifestyleBalanced from '../../assets/images/quizzes/things/things_lifestyle_balanced_1787150773724.jpg';
+import thingsLifestyleBalanced from '../../assets/images/quizzes/things/things_lifestyle_balanced_1787150773724.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Private VIP excursion in a luxury SUV or a serene hot air balloon ride over the Atlas mountains. Soft matte vector style.
-import thingsLifestylePremium from '../../assets/images/quizzes/things/things_lifestyle_premium_1787150784925.jpg';
+import thingsLifestylePremium from '../../assets/images/quizzes/things/things_lifestyle_premium_1787150784925.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Mosaic zellij courtyard with intricate carved cedar wood archways. Soft matte vector style.
-import thingsQuizCulture from '../../assets/images/quizzes/things/things_quiz_culture.jpg';
+import thingsQuizCulture from '../../assets/images/quizzes/things/things_quiz_culture.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Moroccan cooking class setup with tagines, spices, and fresh herbs. Soft matte vector style.
-import thingsQuizFoodie from '../../assets/images/quizzes/things/things_quiz_foodie.jpg';
+import thingsQuizFoodie from '../../assets/images/quizzes/things/things_quiz_foodie.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Quad bike riding dynamically across golden sand dunes. Soft matte vector style.
-import thingsQuizAdventure from '../../assets/images/quizzes/things/things_quiz_adventure.jpg';
+import thingsQuizAdventure from '../../assets/images/quizzes/things/things_quiz_adventure.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Traditional steam hammam with copper buckets, soap, and warm arch alcoves. Soft matte vector style.
-import thingsQuizWellness from '../../assets/images/quizzes/things/things_quiz_wellness.jpg';
+import thingsQuizWellness from '../../assets/images/quizzes/things/things_quiz_wellness.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Local artisan carving cedar wood in a quiet medina workshop. Soft matte vector style.
-import thingsQuizAuthentic from '../../assets/images/quizzes/things/things_quiz_authentic.jpg';
+import thingsQuizAuthentic from '../../assets/images/quizzes/things/things_quiz_local_genuine.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Picturesque blue-washed Chefchaouen alley with hanging flower pots. Soft matte vector style.
-import thingsQuizInstagrammable from '../../assets/images/quizzes/things/things_quiz_instagrammable.jpg';
+import thingsQuizInstagrammable from '../../assets/images/quizzes/things/things_quiz_photo_worthy.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Shaded courtyard cafe garden with orange trees and cold lemonade. Soft matte vector style.
-import thingsQuizRelaxed from '../../assets/images/quizzes/things/things_quiz_relaxed.jpg';
+import thingsQuizRelaxed from '../../assets/images/quizzes/things/things_quiz_easy_unhurried.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Secret wooden door framed by blooming bougainvillea vines. Soft matte vector style.
-import thingsQuizHiddenGems from '../../assets/images/quizzes/things/things_quiz_hidden_gems.jpg';
+import thingsQuizHiddenGems from '../../assets/images/quizzes/things/things_quiz_hidden_gems.webp';
 
 // NEW Things-to-Do images (updated questions)
-import thingsQuizHistoryHeritage from '../../assets/images/quizzes/things/things_quiz_history_heritage.jpg';
-import thingsQuizFoodCooking from '../../assets/images/quizzes/things/things_quiz_food_cooking.jpg';
-import thingsQuizAdventureOutdoors from '../../assets/images/quizzes/things/things_quiz_adventure_outdoors.jpg';
-import thingsQuizHammamWellness from '../../assets/images/quizzes/things/things_quiz_hammam_wellness.jpg';
-import thingsQuizZenChill from '../../assets/images/quizzes/things/things_quiz_zen_chill.jpg';
-import thingsQuizSteadyCurious from '../../assets/images/quizzes/things/things_quiz_steady_curious.jpg';
-import thingsQuizFullSend from '../../assets/images/quizzes/things/things_quiz_full_send.jpg';
-import thingsQuizLocalGenuine from '../../assets/images/quizzes/things/things_quiz_local_genuine.jpg';
-import thingsQuizPhotoWorthy from '../../assets/images/quizzes/things/things_quiz_photo_worthy.jpg';
-import thingsQuizEasyUnhurried from '../../assets/images/quizzes/things/things_quiz_easy_unhurried.jpg';
-import thingsQuizHiddenGemsNew from '../../assets/images/quizzes/things/things_quiz_hidden_gems.jpg';
+import thingsQuizHistoryHeritage from '../../assets/images/quizzes/things/things_quiz_history_heritage.webp';
+import thingsQuizFoodCooking from '../../assets/images/quizzes/things/things_quiz_food_cooking.webp';
+import thingsQuizAdventureOutdoors from '../../assets/images/quizzes/things/things_quiz_adventure_outdoors.webp';
+import thingsQuizHammamWellness from '../../assets/images/quizzes/things/things_quiz_hammam_wellness.webp';
+import thingsQuizZenChill from '../../assets/images/quizzes/things/things_quiz_zen_chill.webp';
+import thingsQuizSteadyCurious from '../../assets/images/quizzes/things/things_quiz_steady_curious.webp';
+import thingsQuizFullSend from '../../assets/images/quizzes/things/things_quiz_full_send.webp';
+import thingsQuizLocalGenuine from '../../assets/images/quizzes/things/things_quiz_local_genuine.webp';
+import thingsQuizPhotoWorthy from '../../assets/images/quizzes/things/things_quiz_photo_worthy.webp';
+import thingsQuizEasyUnhurried from '../../assets/images/quizzes/things/things_quiz_easy_unhurried.webp';
+import thingsQuizHiddenGemsNew from '../../assets/images/quizzes/things/things_quiz_hidden_gems.webp';
 
 // ðŸ–¼ï¸ IMAGE PROMPT: Peaceful courtyard fountain with subtle water ripples. Soft matte vector style.
-import thingsQuizZen from '../../assets/images/quizzes/things/things_quiz_zen.jpg';
+import thingsQuizZen from '../../assets/images/quizzes/things/things_quiz_zen_chill.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Explorers holding a map in a bustling artisan street. Soft matte vector style.
-import thingsQuizModerate from '../../assets/images/quizzes/things/things_quiz_moderate.jpg';
+import thingsQuizModerate from '../../assets/images/quizzes/things/things_quiz_steady_curious.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: High energy action illustration of a quad bike riding dynamically across golden Moroccan sand dunes at golden hour. Soft matte vector style.
-import thingsQuizHighEnergy from '../../assets/images/quizzes/things/things_quiz_adventure.jpg';
+import thingsQuizHighEnergy from '../../assets/images/quizzes/things/things_quiz_adventure.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Historic medina archways with colorful handwoven rugs on balconies. Soft matte vector style.
-import thingsQuizMedina from '../../assets/images/quizzes/things/things_quiz_medina.jpg';
+import thingsQuizMedina from '../../assets/images/quizzes/things/things_quiz_medina.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Terraced green mountain valley with earthen Berber villages. Soft matte vector style.
-import thingsQuizNature from '../../assets/images/quizzes/things/things_quiz_nature.jpg';
+import thingsQuizNature from '../../assets/images/quizzes/things/things_quiz_nature.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Rolling Sahara sand dunes under golden sunlight. Soft matte vector style.
-import thingsQuizDesert from '../../assets/images/quizzes/things/things_quiz_desert.jpg';
+import thingsQuizDesert from '../../assets/images/quizzes/things/things_quiz_desert.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Blue ocean waves breaking against sea ramparts with seagulls. Soft matte vector style.
-import thingsQuizCoastal from '../../assets/images/quizzes/things/things_quiz_coastal.jpg';
+import thingsQuizCoastal from '../../assets/images/quizzes/things/things_quiz_coastal.webp';
 
 // ðŸ–¼ï¸ IMAGE PROMPT: Royal palace gate (Bab Mansour) with grand arches and tilework. Soft matte vector style.
-import subCultureHistory from '../../assets/images/quizzes/sub/sub_culture_history.jpg';
+import subCultureHistory from '../../assets/images/quizzes/things/things_quiz_history_heritage.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Black soap bowl, kessa glove, and copper pail in a steam room. Soft matte vector style.
-import subWellnessHammam from '../../assets/images/quizzes/sub/sub_wellness_hammam.jpg';
+import subWellnessHammam from '../../assets/images/quizzes/things/things_quiz_hammam_wellness.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Camel caravan walking across golden Erg Chebbi dunes. Soft matte vector style.
-import subDesertCamel from '../../assets/images/quizzes/sub/sub_desert_camel.jpg';
+import subDesertCamel from '../../assets/images/quizzes/things/things_quiz_desert.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Camera lens focusing on geometric zellij tile patterns. Soft matte vector style.
-import subPhotoArchitecture from '../../assets/images/quizzes/sub/sub_photo_architecture.jpg';
+import subPhotoArchitecture from '../../assets/images/quizzes/things/things_quiz_photo_worthy.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Group of friends laughing over mint tea on a Riad terrace. Soft matte vector style.
-import subSocialRooftop from '../../assets/images/quizzes/sub/sub_social_rooftop.jpg';
+import subSocialRooftop from '../../assets/images/quizzes/eat/eat_quiz_rooftop.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Surfer catching a wave in Taghazout under sunny skies. Soft matte vector style.
-import subSportSurf from '../../assets/images/quizzes/sub/sub_sport_surf.jpg';
+import subSportSurf from '../../assets/images/quizzes/things/things_quiz_coastal.webp';
 
-import thingsQuizHistory from '../../assets/images/quizzes/things/things_quiz_history_1786305732379.jpg';
-import categoryFoodMatte from '../../assets/images/finder/category_food_matte_1786297062095.jpg';
-import categoryStaysMatte from '../../assets/images/finder/category_stays_matte_1786297074546.jpg';
+import thingsQuizHistory from '../../assets/images/quizzes/things/things_quiz_history_1786305732379.webp';
+import categoryFoodMatte from '../../assets/images/finder/category_food_matte_1786297062095.webp';
+import categoryStaysMatte from '../../assets/images/finder/category_stays_matte_1786297074546.webp';
 import categoryShopMatte from '../../assets/images/finder/category_shop_vector.svg';
 import categoryThingsMatte from '../../assets/images/finder/category_things_vector.svg';
 
 // Phase 2: Mismatched option vector image additions
 // ðŸ–¼ï¸ IMAGE PROMPT: Solo traveler with a backpack under a sunny Moroccan arch holding a map. Soft matte vector style on cream canvas.
-import quizGroupSolo from '../../assets/images/quizzes/shared/quiz_group_solo_1787149670138.jpg';
+import quizGroupSolo from '../../assets/images/quizzes/shared/quiz_group_solo_1787149670138.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Family with children enjoying a desert dune excursion together. Soft matte vector style on cream canvas.
-import quizGroupFamily from '../../assets/images/quizzes/shared/quiz_group_family_1787149690549.jpg';
+import quizGroupFamily from '../../assets/images/quizzes/shared/quiz_group_family_1787149690549.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Romantic couple walking through a lantern-lit medina alley at golden hour. Soft matte vector style on cream canvas.
-import quizGroupCouple from '../../assets/images/quizzes/shared/quiz_group_couple_1787149681192.jpg';
+import quizGroupCouple from '../../assets/images/quizzes/shared/quiz_group_couple_1787149681192.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Four friends sitting on a Riad rooftop sharing mint tea. Soft matte vector style on cream canvas.
-import quizGroupFriends from '../../assets/images/quizzes/shared/quiz_group_friends_1787149700805.jpg';
+import quizGroupFriends from '../../assets/images/quizzes/shared/quiz_group_friends_1787149700805.webp';
 
 // ðŸ–¼ï¸ IMAGE PROMPT: Solo explorer with a daypack standing at a Kasbah gateway, holding a sketchbook, looking out at desert horizons. Soft matte vector style on cream canvas.
-import thingsQuizGroupSolo from '../../assets/images/quizzes/things/things_quiz_group_solo.jpg';
+import thingsQuizGroupSolo from '../../assets/images/quizzes/things/things_quiz_group_solo.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Romantic couple on a sunset camel trek, silhouetted against golden Erg Chebbi dunes, sharing a thermos of mint tea. Soft matte vector style on cream canvas.
-import thingsQuizGroupCouple from '../../assets/images/quizzes/things/things_quiz_group_couple.jpg';
+import thingsQuizGroupCouple from '../../assets/images/quizzes/things/things_quiz_group_couple.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Family with children in a Berber mountain village, kids learning pottery from a local artisan, parents watching with tea. Warm togetherness. Soft matte vector style on cream canvas.
-import thingsQuizGroupFamily from '../../assets/images/quizzes/things/things_quiz_group_family.jpg';
+import thingsQuizGroupFamily from '../../assets/images/quizzes/things/things_quiz_group_family.webp';
 // ðŸ–¼ï¸ IMAGE PROMPT: Four friends laughing on a coastal cliff trail, wind in hair, ocean below, backpacks resting on rocks. Soft matte vector style on cream canvas.
-import thingsQuizGroupFriends from '../../assets/images/quizzes/things/things_quiz_group_friends.jpg';
+import thingsQuizGroupFriends from '../../assets/images/quizzes/things/things_quiz_group_friends.webp';
 
-import quizSettingCoastal from '../../assets/images/quizzes/shared/quiz_setting_coastal_1786373601008.jpg';
-import quizSettingNature from '../../assets/images/quizzes/shared/quiz_setting_nature_1786373613634.jpg';
-import quizVibeInstagrammable from '../../assets/images/quizzes/shared/quiz_vibe_instagrammable_1786373630760.jpg';
-import shopQuizCeramics from '../../assets/images/quizzes/shop/shop_quiz_ceramics_1787154903745.jpg';
-import shopQuizSpices from '../../assets/images/quizzes/shop/shop_quiz_spices_1787154924433.jpg';
-import quizEnergyModerate from '../../assets/images/quizzes/shared/quiz_energy_moderate_1786376049746.jpg';
-import quizSettingMedina from '../../assets/images/quizzes/shared/quiz_setting_medina_1786376080492.jpg';
-import shopQuizSouvenirs from '../../assets/images/quizzes/shop/shop_quiz_souvenirs_1787154837793.jpg';
-import shopQuizLeather from '../../assets/images/quizzes/shop/shop_quiz_leather_1787154876149.jpg';
+import quizSettingCoastal from '../../assets/images/quizzes/things/things_quiz_coastal.webp';
+import quizSettingNature from '../../assets/images/quizzes/things/things_quiz_nature.webp';
+import quizVibeInstagrammable from '../../assets/images/quizzes/things/things_quiz_photo_worthy.webp';
+import shopQuizCeramics from '../../assets/images/quizzes/shop/shopping_quiz_ceramics.webp';
+import shopQuizSpices from '../../assets/images/quizzes/shop/shopping_quiz_spices.webp';
+import quizEnergyModerate from '../../assets/images/quizzes/things/things_quiz_steady_curious.webp';
+import quizSettingMedina from '../../assets/images/quizzes/shared/quiz_setting_medina_1786376080492.webp';
+import shopQuizSouvenirs from '../../assets/images/quizzes/shop/shop_quiz_souvenirs_1787154837793.webp';
+import shopQuizLeather from '../../assets/images/quizzes/shop/shopping_quiz_leather.webp';
 
 // NEW Shopping images
-import shoppingLifestyleLean from '../../assets/images/quizzes/shop/shopping_lifestyle_lean.jpg';
-import shoppingLifestyleBalanced from '../../assets/images/quizzes/shop/shopping_lifestyle_balanced.jpg';
-import shoppingLifestylePremium from '../../assets/images/quizzes/shop/shopping_lifestyle_premium.jpg';
-import shoppingQuizGroupSolo from '../../assets/images/quizzes/shop/shopping_quiz_group_solo.jpg';
-import shoppingQuizGroupCouple from '../../assets/images/quizzes/shop/shopping_quiz_group_couple.jpg';
-import shoppingQuizGroupFamily from '../../assets/images/quizzes/shop/shopping_quiz_group_family.jpg';
-import shoppingQuizGroupFriends from '../../assets/images/quizzes/shop/shopping_quiz_group_friends.jpg';
-import shoppingQuizSouvenirsNew from '../../assets/images/quizzes/shop/shopping_quiz_souvenirs.jpg';
-import shoppingQuizLeatherNew from '../../assets/images/quizzes/shop/shopping_quiz_leather.jpg';
-import shoppingQuizCeramicsNew from '../../assets/images/quizzes/shop/shopping_quiz_ceramics.jpg';
-import shoppingQuizSpicesNew from '../../assets/images/quizzes/shop/shopping_quiz_spices.jpg';
-import shoppingCategoryFallback from '../../assets/images/quizzes/shop/shopping_category_fallback.jpg';
+import shoppingLifestyleLean from '../../assets/images/quizzes/shop/shopping_lifestyle_lean.webp';
+import shoppingLifestyleBalanced from '../../assets/images/quizzes/shop/shopping_lifestyle_balanced.webp';
+import shoppingLifestylePremium from '../../assets/images/quizzes/shop/shopping_lifestyle_premium.webp';
+import shoppingQuizGroupSolo from '../../assets/images/quizzes/shop/shopping_quiz_group_solo.webp';
+import shoppingQuizGroupCouple from '../../assets/images/quizzes/shop/shopping_quiz_group_couple.webp';
+import shoppingQuizGroupFamily from '../../assets/images/quizzes/shop/shopping_quiz_group_family.webp';
+import shoppingQuizGroupFriends from '../../assets/images/quizzes/shop/shopping_quiz_group_friends.webp';
+import shoppingQuizSouvenirsNew from '../../assets/images/quizzes/shop/shopping_quiz_souvenirs.webp';
+import shoppingQuizLeatherNew from '../../assets/images/quizzes/shop/shopping_quiz_leather.webp';
+import shoppingQuizCeramicsNew from '../../assets/images/quizzes/shop/shopping_quiz_ceramics.webp';
+import shoppingQuizSpicesNew from '../../assets/images/quizzes/shop/shopping_quiz_spices.webp';
+import shoppingCategoryFallback from '../../assets/images/quizzes/shop/shopping_category_fallback.webp';
 
 
 // Task 5: Cities & Path-Specific Quiz Images
-import citiesQuizCoastal from '../../assets/images/quizzes/cities/cities_quiz_coastal.jpg';
-import citiesQuizHeritage from '../../assets/images/quizzes/cities/cities_quiz_heritage.jpg';
-import citiesQuizWilderness from '../../assets/images/quizzes/cities/cities_quiz_wilderness.jpg';
-import citiesQuizSlowActive from '../../assets/images/quizzes/cities/cities_quiz_slow_active.jpg';
-import citiesQuizHighEnergy from '../../assets/images/quizzes/cities/cities_quiz_high_energy.jpg';
-import citiesQuizStructuredCalm from '../../assets/images/quizzes/cities/cities_quiz_structured_calm.jpg';
-import pathFtQuick from '../../assets/images/quizzes/path/path_ft_quick.jpg';
-import pathFtGrand from '../../assets/images/quizzes/path/path_ft_grand.jpg';
-import pathNomadWorkspace from '../../assets/images/quizzes/path/path_nomad_workspace.jpg';
-import pathLuxuryPalace from '../../assets/images/quizzes/path/path_luxury_palace.jpg';
+import citiesQuizCoastal from '../../assets/images/quizzes/things/things_quiz_coastal.webp';
+import citiesQuizHeritage from '../../assets/images/quizzes/things/things_quiz_history_heritage.webp';
+import citiesQuizWilderness from '../../assets/images/quizzes/things/things_quiz_nature.webp';
+import citiesQuizSlowActive from '../../assets/images/quizzes/things/things_quiz_steady_curious.webp';
+import citiesQuizHighEnergy from '../../assets/images/quizzes/things/things_quiz_full_send.webp';
+import citiesQuizStructuredCalm from '../../assets/images/quizzes/things/things_quiz_zen_chill.webp';
+import pathFtQuick from '../../assets/images/quizzes/things/things_quiz_medina.webp';
+import pathFtGrand from '../../assets/images/quizzes/things/things_quiz_desert.webp';
+import pathNomadWorkspace from '../../assets/images/quizzes/sleep/sleep_quiz_quiet.webp';
+import pathLuxuryPalace from '../../assets/images/quizzes/sleep/sleep_lifestyle_premium_1787150719862.webp';
 
 interface CategoryQuizProps {
   questions: QuizQuestion[];
@@ -301,6 +310,12 @@ const getOptionImage = (option: QuizOption, questionId: string, stepIndex: numbe
   }
   if (THINGS_TREE_OPTION_IDS.has(option.id)) {
     return THINGS_QUIZ_OPTION_IMAGES[option.id] || quizPlaceholderPending;
+  }
+  if (SLEEP_TREE_OPTION_IDS.has(option.id)) {
+    return SLEEP_QUIZ_OPTION_IMAGES[option.id] || getOptionFallback(categoryId, option.id);
+  }
+  if (SHOP_TREE_OPTION_IDS.has(option.id)) {
+    return SHOP_QUIZ_OPTION_IMAGES[option.id] || getOptionFallback(categoryId, option.id);
   }
 
   // 1. Shared Context Questions (MUST be at the absolute top so categoryId doesn't intercept them!)
@@ -612,129 +627,142 @@ const getOptionIcon = (option: QuizOption) => {
 };
 
 export default function CategoryQuiz({ questions, onComplete, onBack, listings = [], categoryId }: CategoryQuizProps) {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, any>>({});
-  const [skippedSteps, setSkippedSteps] = useState<Record<string, boolean>>({});
+  const catKey = categoryId || 'food';
+  const storedProfile = useExploreStore((s) => s.categoryProfiles[catKey]);
+  const storedDraftStep = useExploreStore((s) => s.draftSteps[catKey] ?? 0);
+  const saveCategoryProfile = useExploreStore((s) => s.saveCategoryProfile);
+  const setDraftStep = useExploreStore((s) => s.setDraftStep);
   const applyQuizAutoFilters = useExploreStore((s) => s.applyQuizAutoFilters);
   const parameterCity = useParameterStore((s) => s.city);
+  const activeCity = parameterCity || 'marrakech';
   const { t } = useTranslation();
   const { lang, dir } = useLangPath();
 
+  const [answers, setAnswers] = useState<Record<string, any>>(() =>
+    storedProfile?.answers ? { ...storedProfile.answers } : {}
+  );
+  const [skippedSteps, setSkippedSteps] = useState<Record<string, boolean>>(() => {
+    const map: Record<string, boolean> = {};
+    (storedProfile?.skippedIds || []).forEach((id) => { map[id] = true; });
+    return map;
+  });
+  const [currentStep, setCurrentStep] = useState<number>(() => Math.max(0, storedDraftStep));
+  const [pulsingOptionId, setPulsingOptionId] = useState<string | null>(null);
+  const autoAdvanceTimerRef = useRef<number | null>(null);
+  const quizTopRef = useRef<HTMLDivElement | null>(null);
+
+  // Track quiz start once per category mount
+  useEffect(() => {
+    trackEvent('quiz_start', { category: catKey, city: activeCity, lang });
+    return () => {
+      if (autoAdvanceTimerRef.current !== null) {
+        window.clearTimeout(autoAdvanceTimerRef.current);
+      }
+    };
+  }, [catKey, activeCity, lang]);
+
+  // Persist current draft step for refresh resilience
+  useEffect(() => {
+    setDraftStep(catKey, currentStep);
+  }, [catKey, currentStep, setDraftStep]);
+
+  const scrollQuizToTop = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (quizTopRef.current) {
+      quizTopRef.current.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+  }, []);
+
   // City-specific category quick picks (5 curated filters per city & category)
   const categoryPicks = useMemo(() => {
-    return getCityCategoryPicks(parameterCity || 'agadir', categoryId);
-  }, [parameterCity, categoryId]);
+    return getCityCategoryPicks(activeCity, categoryId);
+  }, [activeCity, categoryId]);
 
-  // Decision-tree branching (Things To Do & Food & Drink): Question 1 picks the
-  // traveler's Road/Branch and the matching follow-up questions are appended live.
-  const effectiveQuestions = useMemo(() => {
-    const isThingsTree = questions.length === 1 && questions[0].id === THINGS_TREE_ROOT_ID;
-    if (isThingsTree) {
-      const road = answers[THINGS_TREE_ROOT_ID];
-      return [questions[0], ...(road ? THINGS_ROAD_QUESTIONS[road] || [] : [])];
-    }
-    const isFoodTree = questions.length === 1 && questions[0].id === FOOD_TREE_ROOT_ID;
-    if (isFoodTree) {
-      const intent = answers[FOOD_TREE_ROOT_ID];
-      return [questions[0], ...(intent ? FOOD_BRANCH_QUESTIONS[intent] || [] : [])];
-    }
-    return questions;
-  }, [questions, answers]);
+  // Unified decision-tree resolution across all 4 categories (Food, Things, Sleep, Shopping)
+  const { questions: effectiveQuestions, estimatedTotal: displayTotalSteps, isPendingBranch } = useMemo(
+    () => resolveEffectiveQuestions(questions, answers),
+    [questions, answers]
+  );
 
   // Safe index: can never step past the currently built question path
-  const stepIndex = Math.min(currentStep, effectiveQuestions.length - 1);
+  const stepIndex = Math.min(currentStep, Math.max(0, effectiveQuestions.length - 1));
   const currentQuestion = effectiveQuestions[stepIndex];
 
-  // Single-answer matcher: does one quiz answer match one listing?
-  // Extracted from the live match counter so the full-quiz AND-counter and the
-  // quick-shortcut OR-counter share the exact same matching rules.
-  const answerMatchesListing = (item: any, questionId: string, ids: string[]): boolean => {
-    return ids.some(id => {
-      // Decision-tree options match via the structured FILTER ARRAYS in
-      // data/explore/thingsQuiz.ts and data/explore/foodQuiz.ts
-      if (FOOD_TREE_OPTION_IDS.has(id)) {
-        return matchesFoodQuizAnswer(item, id);
+  // Background-preload the next step's WebP option images so transitions feel instant on 4G
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const nextQuestion = effectiveQuestions[stepIndex + 1];
+    if (!nextQuestion) return;
+    const preloaded: HTMLImageElement[] = [];
+    nextQuestion.options.slice(0, 8).forEach((opt) => {
+      const src = getOptionImage(opt, nextQuestion.id, stepIndex + 1, categoryId);
+      if (src) {
+        const img = new window.Image();
+        img.decoding = 'async';
+        img.src = src;
+        preloaded.push(img);
       }
-      if (THINGS_TREE_OPTION_IDS.has(id)) {
-        return matchesThingsQuizAnswer(item, id);
-      }
-      if (questionId === 'base-lifestyle' || questionId === 'ft-style') {
-        const tag = getTagForOptionId(id);
-        // Shops: lifestyle maps to the structured priceLevel (canonical shop schema)
-        if ((item as any).priceLevel) {
-          const priceMap: Record<string, string[]> = {
-            'lean': ['budget'],
-            'balanced': ['mid-range'],
-            'premium': ['premium', 'luxury']
-          };
-          return priceMap[tag]?.includes((item as any).priceLevel) ?? false;
+    });
+    return () => {
+      preloaded.length = 0;
+    };
+  }, [effectiveQuestions, stepIndex, categoryId]);
+
+  const matchCount = useMemo(
+    () => countExactQuizMatches(listings, answers),
+    [listings, answers]
+  );
+
+  const hasAnyAnswers = useMemo(
+    () =>
+      Object.values(answers).some(
+        (v) => v !== null && v !== undefined && (!Array.isArray(v) || v.length > 0)
+      ),
+    [answers]
+  );
+
+  const finalizeQuiz = useCallback(
+    (finalAnswers: Record<string, any>, finalSkipped: Record<string, boolean> = skippedSteps) => {
+      const skippedIds = Object.keys(finalSkipped).filter((k) => finalSkipped[k]);
+      applyQuizAutoFilters(finalAnswers);
+      saveCategoryProfile(catKey, finalAnswers, skippedIds, activeCity);
+
+      // Bridge Sleep branching quiz into Stay Fit baseline seeds (non-destructive)
+      if (catKey === 'sleep' && Object.keys(finalAnswers).length > 0) {
+        const seed = buildStayFitSeedFromSleepQuiz(finalAnswers);
+        if (seed.bubbles.length > 0 || Object.keys(seed.answers).length > 0) {
+          useStayFitStore.getState().seedFromSleepQuiz(seed.bubbles, seed.answers);
         }
-        return item.lifestyle?.includes(tag as any);
-      }
-      if (questionId === 'base-group') {
-        const tag = getTagForOptionId(id);
-        return item.groupTypes?.includes(tag as any);
       }
 
-      const tagMap: Record<string, string> = {
-        'relaxed': 'relaxed-energy',
-        'moderate': 'moderate-energy',
-        'active': 'active-energy',
-      };
-      const answerTag = getTagForOptionId(id);
-      const targetTag = tagMap[answerTag] || answerTag;
-
-      if (item.tags?.includes(targetTag) || item.archetypeAffinity?.includes(targetTag)) {
-        return true;
-      }
-
-      const vibeTags = Array.isArray(item.vibeTags) ? item.vibeTags : [];
-      const tags = Array.isArray(item.tags) ? item.tags : [];
-      const archetypeAffinity = Array.isArray(item.archetypeAffinity) ? item.archetypeAffinity : [];
-      const foodStyles = Array.isArray((item as any).foodStyles) ? (item as any).foodStyles : [];
-      const experienceTypes = Array.isArray((item as any).experienceTypes) ? (item as any).experienceTypes : [];
-      const mealTypes = Array.isArray((item as any).mealTypes) ? (item as any).mealTypes : [];
-      const amenities = Array.isArray((item as any).amenities) ? (item as any).amenities : [];
-
-      const searchableText = [
-        item.name, item.title, item.description, item.type, item.category, (item as any).cuisine,
-        String((item as any).neighborhood || ''), String((item as any).locationSummary || ''),
-        ...vibeTags, ...tags, ...archetypeAffinity,
-        ...foodStyles, ...experienceTypes, ...mealTypes, ...amenities,
-        ...(Array.isArray((item as any).productCategories) ? (item as any).productCategories : [])
-      ].filter(Boolean).map((t: any) => t.toString().toLowerCase());
-
-      // Multi-part answer IDs: match on meaningful parts, skipping stop-words
-      // and tiny fragments (e.g. 'off' inside 'coffee') that create false matches
-      const parts = id.toLowerCase().split('-').filter((p: string) => p.length >= 4 && !QUIZ_STOP_WORDS.has(p));
-      return parts.length > 0
-        ? parts.some((part: string) => searchableText.some((text: string) => text.includes(part)))
-        : searchableText.some((text: string) => text.includes(id.toLowerCase()));
-    });
-  };
-
-  const matchCount = useMemo(() => {
-    if (!listings.length) return 0;
-
-    const filtered = listings.filter(item => {
-      return Object.entries(answers).every(([questionId, answerId]) => {
-        if (!answerId || (Array.isArray(answerId) && answerId.length === 0)) return true;
-        const ids = Array.isArray(answerId) ? answerId : [answerId];
-        return answerMatchesListing(item, questionId, ids);
+      const finalExactCount = countExactQuizMatches(listings, finalAnswers);
+      trackEvent('quiz_complete', {
+        category: catKey,
+        city: activeCity,
+        answered_count: Object.keys(finalAnswers).length,
+        exact_matches: finalExactCount,
+        relaxed: finalExactCount < 3,
       });
-    });
 
-    return filtered.length;
-  }, [listings, answers]);
+      onComplete(finalAnswers);
+    },
+    [activeCity, applyQuizAutoFilters, catKey, listings, onComplete, saveCategoryProfile, skippedSteps]
+  );
 
-
-  // Smart skip (lite): travelers who chose "Lean" never see premium-only options,
-  // keeping every quiz step relevant to their budget
+  // Smart skip (lite): travelers who chose "Lean" never see premium-only options
   const displayedOptions = useMemo(() => {
     if (!currentQuestion) return [];
-    const lifestyle = answers['base-lifestyle'];
-    if (lifestyle === 'lean') {
-      const filtered = currentQuestion.options.filter(o => !PREMIUM_ONLY_OPTION_TAGS.includes(o.tag || ''));
+    const lifestyle = answers['base-lifestyle'] || answers['sleep-budget'];
+    if (lifestyle === 'lean' || lifestyle === 'sleep-lean') {
+      const filtered = currentQuestion.options.filter(
+        (o) => !PREMIUM_ONLY_OPTION_TAGS.includes(o.tag || '')
+      );
       if (filtered.length >= 2) return filtered;
     }
     return currentQuestion.options;
@@ -745,6 +773,41 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
     [currentQuestion, lang]
   );
 
+  const isMultiSelect = !!currentQuestion?.multiSelect;
+  const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
+  const hasSelection = isMultiSelect
+    ? Array.isArray(currentAnswer) && currentAnswer.length > 0
+    : Boolean(currentAnswer);
+  const isSkippedCurrent = currentQuestion ? Boolean(skippedSteps[currentQuestion.id]) : false;
+  const canAdvance = hasSelection || isSkippedCurrent;
+  const isLastStep = !isPendingBranch && stepIndex >= effectiveQuestions.length - 1;
+
+  const handleNext = useCallback(() => {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    setPulsingOptionId(null);
+    if (stepIndex < effectiveQuestions.length - 1) {
+      setCurrentStep(stepIndex + 1);
+      scrollQuizToTop();
+    } else {
+      finalizeQuiz(answers);
+    }
+  }, [answers, effectiveQuestions.length, finalizeQuiz, scrollQuizToTop, stepIndex]);
+
+  // Keyboard navigation: Enter to advance on desktop when a selection exists
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' && canAdvance && document.activeElement?.tagName !== 'BUTTON') {
+        e.preventDefault();
+        handleNext();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [canAdvance, handleNext]);
+
   if (!currentQuestion || !localizedQuestion) {
     return (
       <div className="min-h-[400px] flex items-center justify-center text-stone-400 italic font-serif">
@@ -754,151 +817,162 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
   }
 
   const handleOptionSelect = (questionId: string, optionId: string) => {
-    setSkippedSteps(prev => {
-      if (!prev[questionId]) return prev;
-      const next = { ...prev };
-      delete next[questionId];
-      return next;
-    });
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+
+    const nextSkipped = { ...skippedSteps };
+    if (nextSkipped[questionId]) {
+      delete nextSkipped[questionId];
+      setSkippedSteps(nextSkipped);
+    }
 
     if (currentQuestion.multiSelect) {
       const currentAnswers = Array.isArray(answers[questionId]) ? answers[questionId] : [];
       const updated = currentAnswers.includes(optionId)
         ? currentAnswers.filter((id: string) => id !== optionId)
         : [...currentAnswers, optionId];
-      
       setAnswers({ ...answers, [questionId]: updated });
-    } else {
-      // Decision-tree: switching the Root Road/Branch resets follow-up answers
-      // so stale filters never leak across branches
-      if (questionId === THINGS_TREE_ROOT_ID && answers[questionId] && answers[questionId] !== optionId) {
-        const cleaned: Record<string, any> = { ...answers };
-        THINGS_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete cleaned[id]);
-        cleaned[questionId] = optionId;
-        setSkippedSteps(prev => {
-          const next = { ...prev };
-          THINGS_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete next[id]);
-          return next;
-        });
-        setAnswers(cleaned);
-        return;
-      }
-      if (questionId === FOOD_TREE_ROOT_ID && answers[questionId] && answers[questionId] !== optionId) {
-        const cleaned: Record<string, any> = { ...answers };
-        FOOD_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete cleaned[id]);
-        cleaned[questionId] = optionId;
-        setSkippedSteps(prev => {
-          const next = { ...prev };
-          FOOD_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete next[id]);
-          return next;
-        });
-        setAnswers(cleaned);
-        return;
-      }
-      const updatedAnswers = { ...answers, [questionId]: optionId };
-      setAnswers(updatedAnswers);
+      trackEvent('quiz_step_answer', {
+        category: catKey,
+        question_id: questionId,
+        option_id: optionId,
+        step: stepIndex + 1,
+        multi: true,
+      });
+      return;
     }
+
+    // Single-select: clear old branch follow-ups if switching a root branch
+    const updatedAnswers: Record<string, any> = { ...answers };
+    if (BRANCH_ROOT_IDS.has(questionId) && answers[questionId] && answers[questionId] !== optionId) {
+      const followUps = getFollowUpIdsForRoot(questionId);
+      followUps.forEach((id) => {
+        delete updatedAnswers[id];
+        delete nextSkipped[id];
+      });
+      setSkippedSteps(nextSkipped);
+    }
+    updatedAnswers[questionId] = optionId;
+    setAnswers(updatedAnswers);
+    setPulsingOptionId(optionId);
+
+    trackEvent('quiz_step_answer', {
+      category: catKey,
+      question_id: questionId,
+      option_id: optionId,
+      step: stepIndex + 1,
+      multi: false,
+    });
+
+    // Resolve the next question sequence immediately using the freshly picked answer
+    const nextResolved = resolveEffectiveQuestions(questions, updatedAnswers);
+    const hasNextStep = stepIndex < nextResolved.questions.length - 1;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const delayMs = prefersReduced ? 120 : 280;
+
+    autoAdvanceTimerRef.current = window.setTimeout(() => {
+      autoAdvanceTimerRef.current = null;
+      setPulsingOptionId(null);
+      if (hasNextStep) {
+        setCurrentStep(stepIndex + 1);
+        scrollQuizToTop();
+      } else {
+        finalizeQuiz(updatedAnswers, nextSkipped);
+      }
+    }, delayMs);
   };
 
   const handleSkipCurrentStep = () => {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    setPulsingOptionId(null);
     const qId = currentQuestion.id;
     const nextAnswers = { ...answers };
     delete nextAnswers[qId];
+    const nextSkipped = { ...skippedSteps, [qId]: true };
     setAnswers(nextAnswers);
-    setSkippedSteps(prev => ({ ...prev, [qId]: true }));
+    setSkippedSteps(nextSkipped);
+
+    trackEvent('quiz_step_skip', { category: catKey, question_id: qId, step: stepIndex + 1 });
 
     if (stepIndex < effectiveQuestions.length - 1) {
       setCurrentStep(stepIndex + 1);
+      scrollQuizToTop();
     } else {
-      applyQuizAutoFilters(nextAnswers);
-      useExploreStore.setState({ quizAnswers: nextAnswers });
-      onComplete(nextAnswers);
-    }
-  };
-
-  const handleNext = () => {
-    if (stepIndex < effectiveQuestions.length - 1) {
-      setCurrentStep(stepIndex + 1);
-    } else {
-      applyQuizAutoFilters(answers);
-      useExploreStore.setState({ quizAnswers: answers });
-      onComplete(answers);
+      finalizeQuiz(nextAnswers, nextSkipped);
     }
   };
 
   const handlePreviousStep = () => {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    setPulsingOptionId(null);
     if (currentStep > 0) {
-      setCurrentStep(prev => prev - 1);
+      setCurrentStep((prev) => prev - 1);
+      scrollQuizToTop();
     } else if (onBack) {
       onBack();
     }
   };
 
   const handleSurpriseMe = () => {
-    // If the traveler chooses to skip or surprise, do NOT fabricate answers for
-    // unanswered questions (prevents locking down unwanted filters).
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    trackEvent('quiz_surprise_me', { category: catKey, city: activeCity, step: stepIndex + 1 });
     useExploreStore.getState().resetFilters();
     if (Object.keys(answers).length > 0) {
-      applyQuizAutoFilters(answers);
-      useExploreStore.setState({ quizAnswers: answers });
+      finalizeQuiz(answers);
     } else {
-      useExploreStore.setState({ quizAnswers: {} });
+      useExploreStore.getState().clearCategoryProfile(catKey);
+      onComplete({});
     }
-    onComplete(answers);
   };
 
-  // ── Pre-Quiz City Category Picks handler ──
+  // Pre-Quiz City Category Picks handler
   const handleCategoryPickSelect = (pick: CityCategoryPick) => {
-    // 1. Apply filter vibes directly if defined
+    trackEvent('quiz_shortcut_pick', { category: catKey, city: activeCity, pick_id: pick.id });
     if (pick.filterVibes && pick.filterVibes.length > 0) {
       useExploreStore.getState().setFilter('vibes', pick.filterVibes);
     }
-    // 2. Set sub-category if defined (e.g. for things-to-do)
     if (pick.subCategory) {
       useExploreStore.getState().setActiveSubCategory(pick.subCategory as any);
     }
-    // 3. Build answers and update store
     const nextAnswers: Record<string, any> = {
       ...answers,
       'quick-category': pick.id,
       ...(pick.filterAnswers || {}),
     };
     setAnswers(nextAnswers);
-    applyQuizAutoFilters(nextAnswers);
-    useExploreStore.setState({ quizAnswers: { ...useExploreStore.getState().quizAnswers, ...nextAnswers } });
-
-    // 4. Directly route users to results page (no secondary quiz!)
-    onComplete(nextAnswers);
+    finalizeQuiz(nextAnswers);
   };
 
-  const isMultiSelect = !!currentQuestion.multiSelect;
-  const currentAnswer = answers[currentQuestion.id];
-  const hasSelection = isMultiSelect 
-    ? (Array.isArray(currentAnswer) && currentAnswer.length > 0)
-    : Boolean(currentAnswer);
-  const isSkippedCurrent = Boolean(skippedSteps[currentQuestion.id]);
-  const canAdvance = hasSelection || isSkippedCurrent;
-
-  const isBranchRoot = currentQuestion.id === THINGS_TREE_ROOT_ID || currentQuestion.id === FOOD_TREE_ROOT_ID;
-  const isThingsPending = questions.length === 1 && questions[0].id === THINGS_TREE_ROOT_ID && !answers[THINGS_TREE_ROOT_ID];
-  const isFoodPending = questions.length === 1 && questions[0].id === FOOD_TREE_ROOT_ID && !answers[FOOD_TREE_ROOT_ID];
-  const displayTotalSteps = isThingsPending ? 5 : isFoodPending ? 4 : effectiveQuestions.length;
-  const isLastStep = !isThingsPending && !isFoodPending && stepIndex >= effectiveQuestions.length - 1;
-
+  const isBranchRoot = BRANCH_ROOT_IDS.has(currentQuestion.id);
   const showAnyCard = !isBranchRoot;
   const totalCards = displayedOptions.length + (showAnyCard ? 1 : 0);
+  // Compact 2-column grid on mobile so all options scan rapidly with minimal scrolling
   const gridLayoutClass =
     totalCards === 2
-      ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto gap-5'
+      ? 'grid-cols-2 max-w-3xl mx-auto gap-3 sm:gap-5'
       : totalCards === 3
-        ? 'grid-cols-1 sm:grid-cols-3 max-w-5xl mx-auto gap-5'
+        ? 'grid-cols-2 sm:grid-cols-3 max-w-5xl mx-auto gap-3 sm:gap-5'
         : totalCards === 5
-          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4'
+          ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4'
           : totalCards === 6
-            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto gap-5'
-            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
+            ? 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto gap-3 sm:gap-5'
+            : 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5';
 
-  const progressPercentage = Math.round(((stepIndex + 1) / displayTotalSteps) * 100);
+  const progressPercentage = Math.round(((stepIndex + 1) / Math.max(1, displayTotalSteps)) * 100);
+  const selectedMultiCount = isMultiSelect && Array.isArray(currentAnswer) ? currentAnswer.length : 0;
 
   const stepLabels = [
     t('quiz.stepLabels.preferences'),
@@ -913,27 +987,30 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
   const NextArrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-3 py-1 px-1 sm:px-4 font-sans text-stone-900">
+    <div
+      ref={quizTopRef}
+      className="w-full max-w-6xl mx-auto space-y-3 py-1 px-1 sm:px-4 pb-24 sm:pb-1 font-sans text-stone-900 scroll-mt-4"
+    >
       
       {/* 0. Pre-Quiz Quick City Category Picks (Step 1 only) */}
-      {currentStep === 0 && categoryPicks.length > 0 && (
+      {stepIndex === 0 && categoryPicks.length > 0 && (
         <PreQuizShortcutBar
           picks={categoryPicks}
-          cityId={parameterCity || 'agadir'}
+          cityId={activeCity}
           categoryLabel={categoryId}
           onSelectCategory={handleCategoryPickSelect}
         />
       )}
 
-      {/* 1 & 2. Ultra-Thin Progress Bar Header */}
+      {/* 1 & 2. Slim Progress Bar Header with Live Match Counter (unboxed tabular metadata) */}
       <div className="bg-white rounded-[16px] sm:rounded-[20px] py-2 sm:py-2.5 px-3.5 sm:px-5 border border-stone-200/80 shadow-xs flex items-center justify-between gap-3 sm:gap-6">
         {/* Step indicator & label */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <span className="text-xs sm:text-sm font-bold text-stone-800 font-display whitespace-nowrap">
-            {t('quiz.stepOf', { current: currentStep + 1, total: displayTotalSteps })}
+          <span className="text-xs sm:text-sm font-bold text-stone-800 font-display whitespace-nowrap tabular-nums">
+            {t('quiz.stepOf', { current: stepIndex + 1, total: displayTotalSteps })}
           </span>
-          <span className="hidden sm:inline text-xs text-stone-400 font-medium">·</span>
-          <span className="hidden sm:inline text-xs text-stone-600 font-medium truncate max-w-[140px] md:max-w-[200px]">
+          <span className="hidden md:inline text-xs text-stone-300 font-medium" aria-hidden="true">·</span>
+          <span className="hidden md:inline text-xs text-stone-500 font-medium truncate max-w-[160px]">
             {currentStepLabel}
           </span>
         </div>
@@ -947,32 +1024,57 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
             >
               <div 
                 className={cn(
-                  "h-full transition-all duration-500 rounded-full",
-                  idx <= currentStep ? "bg-[#C86D51]" : "bg-transparent"
+                  "h-full transition-all duration-300 rounded-full",
+                  idx <= stepIndex ? "bg-[#C86D51]" : "bg-transparent"
                 )}
               />
             </div>
           ))}
         </div>
 
-        {/* Percentage Complete */}
-        <div className={cn("shrink-0", dir === 'rtl' ? 'text-left' : 'text-right')}>
-          <span className="text-[11px] sm:text-xs font-bold text-[#C86D51] whitespace-nowrap">
+        {/* Live Match Count & Percentage */}
+        <div className={cn("shrink-0 flex items-center gap-2 text-[11px] sm:text-xs tabular-nums", dir === 'rtl' ? 'text-left' : 'text-right')}>
+          {listings.length > 0 && (
+            <span className={cn(
+              "font-semibold whitespace-nowrap",
+              hasAnyAnswers && matchCount === 0 ? "text-amber-700" : "text-stone-600"
+            )}>
+              {t('quiz.liveMatchCount', { count: matchCount, defaultValue: `${matchCount} matches` })}
+            </span>
+          )}
+          <span className="hidden sm:inline text-stone-300" aria-hidden="true">·</span>
+          <span className="hidden sm:inline font-bold text-[#C86D51] whitespace-nowrap">
             {t('quiz.percentComplete', { percent: progressPercentage })}
           </span>
         </div>
       </div>
 
+      {/* Calm Smart-Relaxation Notice when strict selections drop exact matches low */}
+      {hasAnyAnswers && listings.length > 0 && matchCount < 3 && (
+        <p className="text-center text-xs text-stone-600 px-3 py-1.5 bg-[#FAF3EA]/90 border border-[#E9D8C8] rounded-xl">
+          {matchCount === 0
+            ? t('quiz.zeroMatchNotice', {
+                defaultValue: "No exact match yet — finish the quiz and we'll rank your closest alternatives automatically.",
+              })
+            : t('quiz.narrowMatchNotice', {
+                count: matchCount,
+                defaultValue: `${matchCount} exact match${matchCount === 1 ? '' : 'es'} so far · we'll also include closest alternatives.`,
+              })}
+        </p>
+      )}
+
       {/* 3. Main Question Container */}
-      <div className="bg-[#FAF8F5] sm:bg-white rounded-[24px] p-4 sm:p-5 border border-stone-200/80 shadow-sm space-y-4">
+      <div className="bg-[#FAF8F5] sm:bg-white rounded-[24px] p-3.5 sm:p-5 border border-stone-200/80 shadow-sm space-y-4">
         
         {/* Question Title & Subtitle */}
         <div className="text-center space-y-1 max-w-2xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-display font-serif font-semibold text-stone-900 leading-snug text-balance">
+          <h2 className="text-xl sm:text-3xl font-display font-serif font-semibold text-stone-900 leading-snug text-balance">
             {localizedQuestion.question}
           </h2>
           <p className="text-stone-500 text-xs sm:text-sm">
-            {isMultiSelect ? t('quiz.multiSelectHint') : t('quiz.singleSelectHint')}
+            {isMultiSelect
+              ? t('quiz.multiSelectHint')
+              : t('quiz.singleSelectAutoHint', { defaultValue: t('quiz.singleSelectHint') })}
           </p>
         </div>
 
@@ -980,18 +1082,19 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
         <AnimatePresence mode="wait">
           <motion.div
             key={currentQuestion.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className={cn("grid", gridLayoutClass)}
           >
             {displayedOptions.map((option) => {
               const isSelected = isMultiSelect 
                 ? (Array.isArray(answers[currentQuestion.id]) && answers[currentQuestion.id].includes(option.id))
                 : answers[currentQuestion.id] === option.id;
+              const isPulsing = pulsingOptionId === option.id;
 
-              const cardImg = getOptionImage(option, currentQuestion.id, currentStep, categoryId);
+              const cardImg = getOptionImage(option, currentQuestion.id, stepIndex, categoryId);
               const translatedOption = translateQuizOption(currentQuestion.id, option, lang);
 
               return (
@@ -1000,18 +1103,19 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
                   key={option.id}
                   onClick={() => handleOptionSelect(currentQuestion.id, option.id)}
                   className={cn(
-                    "group relative flex flex-col rounded-[24px] border overflow-hidden transition-all duration-300 cursor-pointer text-start h-full min-h-[44px]",
+                    "group relative flex flex-col rounded-[20px] sm:rounded-[24px] border overflow-hidden transition-all duration-200 cursor-pointer text-start h-full min-h-[44px] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C86D51] focus-visible:ring-offset-2",
                     isSelected 
-                      ? "bg-[#FAF3F0] border-2 border-[#C86D51] shadow-lg shadow-[#C86D51]/10 -translate-y-1 ring-2 ring-[#C86D51] ring-offset-2"
-                      : "bg-white border-stone-200/80 hover:border-stone-300 hover:shadow-md hover:-translate-y-0.5"
+                      ? "bg-[#FAF3F0] border-2 border-[#C86D51] shadow-lg shadow-[#C86D51]/15 -translate-y-0.5 ring-2 ring-[#C86D51] ring-offset-2"
+                      : "bg-white border-stone-200/80 hover:border-stone-300 hover:shadow-md hover:-translate-y-0.5",
+                    isPulsing && "scale-[1.02]"
                   )}
                 >
                   {/* Top Image Banner */}
-                  <div className="relative aspect-[4/3] sm:aspect-[16/9] w-full bg-stone-100 overflow-hidden">
+                  <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-[#F2EAE0] overflow-hidden">
                     <img 
                       src={cardImg} 
                       alt={translatedOption.label}
-                      loading="lazy"
+                      loading={stepIndex === 0 ? "eager" : "lazy"}
                       decoding="async"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
@@ -1062,13 +1166,14 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
                 type="button"
                 onClick={handleSkipCurrentStep}
                 className={cn(
-                  "group relative flex flex-col rounded-[24px] border overflow-hidden transition-all duration-300 cursor-pointer text-start h-full min-h-[44px]",
+                  "group relative flex flex-col rounded-[20px] sm:rounded-[24px] border overflow-hidden transition-all duration-200 cursor-pointer text-start h-full min-h-[44px] active:scale-[0.98]",
                   isSkippedCurrent
-                    ? "bg-[#FAF3F0] border-2 border-[#C86D51] shadow-lg shadow-[#C86D51]/10 -translate-y-1 ring-2 ring-[#C86D51] ring-offset-2"
-                    : "bg-[#FCFAF7] border-dashed border-stone-300 hover:border-[#C86D51]/60 hover:bg-[#FAF3F0]/50 hover:shadow-md hover:-translate-y-0.5"
+                    ? "bg-[#FAF3F0] border-2 border-[#C86D51] shadow-lg shadow-[#C86D51]/10 -translate-y-0.5 ring-2 ring-[#C86D51] ring-offset-2"
+                    : "bg-[#FCFAF7] border-dashed border-stone-300 hover:border-[#C86D51]/60 hover:bg-[#FAF3F0]/50 hover:shadow-md hover:-translate-y-0.5",
+                  totalCards % 2 === 1 && "col-span-2 sm:col-span-1"
                 )}
               >
-                <div className="relative aspect-[4/3] sm:aspect-[16/9] w-full bg-gradient-to-br from-[#FAF3EA] via-[#F6EBDC] to-[#EFE0CD] overflow-hidden flex items-center justify-center">
+                <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-gradient-to-br from-[#FAF3EA] via-[#F6EBDC] to-[#EFE0CD] overflow-hidden flex items-center justify-center">
                   <div className="absolute inset-0 bg-[radial-gradient(#C86D51_0.6px,transparent_0.6px)] [background-size:16px_16px] opacity-15 pointer-events-none" />
                   <div className="w-12 h-12 rounded-2xl bg-white/90 border border-[#E5D3BE] shadow-xs flex items-center justify-center text-[#C86D51] group-hover:scale-105 transition-transform">
                     <Shuffle className="w-6 h-6" />
@@ -1100,8 +1205,8 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
           </motion.div>
         </AnimatePresence>
 
-        {/* Navigation Action Buttons Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mt-6 pt-4 border-t border-stone-200/60">
+        {/* Desktop Navigation Action Buttons Bar (mobile uses fixed thumb-zone bar below) */}
+        <div className="hidden sm:flex flex-row items-center justify-between gap-4 mt-6 pt-4 border-t border-stone-200/60">
           <button
             type="button"
             onClick={handlePreviousStep}
@@ -1139,7 +1244,9 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
                 </>
               ) : (
                 <>
-                  {t('quiz.seeMatches', { count: matchCount })}
+                  {matchCount === 0
+                    ? t('quiz.seeClosestMatches', { defaultValue: 'See closest matches' })
+                    : t('quiz.seeMatches', { count: matchCount })}
                   <Sparkles className="w-4 h-4" />
                 </>
               )}
@@ -1190,6 +1297,87 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
             <div className="text-[11px] text-stone-500 leading-snug">{t('quiz.trust.privateSub')}</div>
           </div>
         </div>
+      </div>
+
+      {/* Universal Compact Sticky Mobile Action Bar (all steps, <= 15% viewport height cap) */}
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-[#FFFDF9]/95 backdrop-blur-md border-t border-[#E9D8C8] shadow-[0_-6px_20px_rgba(41,35,31,0.08)] flex items-center gap-2">
+        <button
+          type="button"
+          onClick={handlePreviousStep}
+          aria-label={t('quiz.back')}
+          className={cn(
+            "min-h-[44px] min-w-[44px] rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 active:scale-[0.98] transition-colors",
+            isMultiSelect ? "px-3" : "px-3.5"
+          )}
+        >
+          <BackArrow className="w-4 h-4 shrink-0" />
+          {!isMultiSelect && <span>{t('quiz.back')}</span>}
+        </button>
+
+        {isMultiSelect ? (
+          <>
+            {showAnyCard && (
+              <button
+                type="button"
+                onClick={handleSkipCurrentStep}
+                className="min-h-[44px] px-3.5 rounded-xl bg-stone-100 text-stone-700 font-semibold text-xs whitespace-nowrap shrink-0 active:scale-[0.98]"
+              >
+                {t('quiz.skipStep', { defaultValue: 'Skip' })}
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={!canAdvance}
+              onClick={handleNext}
+              className={cn(
+                "flex-1 min-h-[44px] px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap transition-all tabular-nums",
+                canAdvance
+                  ? "bg-[#C86D51] text-white shadow-sm active:scale-[0.98]"
+                  : "bg-stone-200 text-stone-400 cursor-not-allowed"
+              )}
+            >
+              {!isLastStep ? (
+                <>
+                  <span>
+                    {selectedMultiCount > 0
+                      ? t('quiz.continueSelected', { count: selectedMultiCount, defaultValue: `Continue (${selectedMultiCount})` })
+                      : t('quiz.nextQuestion')}
+                  </span>
+                  <NextArrow className="w-3.5 h-3.5 shrink-0" />
+                </>
+              ) : (
+                <>
+                  <span>
+                    {matchCount > 0
+                      ? t('quiz.seeMatches', { count: matchCount })
+                      : t('quiz.seeClosestMatches', { defaultValue: 'See closest matches' })}
+                  </span>
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                </>
+              )}
+            </button>
+          </>
+        ) : (
+          <>
+            {showAnyCard && (
+              <button
+                type="button"
+                onClick={handleSkipCurrentStep}
+                className="min-h-[44px] px-3.5 rounded-xl bg-stone-100 text-stone-700 font-semibold text-xs whitespace-nowrap shrink-0 active:scale-[0.98]"
+              >
+                {t('quiz.skipStep', { defaultValue: 'Skip' })}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleSurpriseMe}
+              className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-[#C86D51]/45 bg-[#FAF3F0] text-[#A85237] font-semibold text-xs flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-[0.98] transition-colors"
+            >
+              <Wand2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{t('quiz.surpriseMe')}</span>
+            </button>
+          </>
+        )}
       </div>
 
     </div>

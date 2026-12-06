@@ -33,7 +33,7 @@ import {
 import { adaptToStayListing } from './stayAdapter';
 import { getStayAffiliateBookingUrl } from '../utils/stayAffiliate';
 import { slugify } from '../utils/slugify';
-import { buildPlaceUrl, getPlaceSlugById } from '../listings/placeRoutes';
+import { buildCitySlugMap, buildPlaceUrl } from '../listings/placeConstants';
 
 interface QuestionEvalResult {
   questionId: string;
@@ -1650,12 +1650,13 @@ export function rankCityAlternativesForFit(
   });
 
   const compareDims = baseEval.dimensionScores.slice(0, 4);
+  const slugMap = buildCitySlugMap(cityListings, String(currentListing?.city || '').toLowerCase());
 
   return pool.slice(0, limit).map(({ listing, evalResult, rating, reviewCount }) => {
     const cityKey = String(listing?.city || currentListing?.city || '').toLowerCase();
     const idStr = String(listing?.id || '');
     const resolvedSlug =
-      (cityKey && idStr ? getPlaceSlugById(cityKey, 'sleep', idStr) : undefined) ||
+      (idStr ? slugMap.get(idStr)?.slug : undefined) ||
       slugify(String(listing?.name || idStr));
     const placeUrl = buildPlaceUrl(cityKey, 'sleep', resolvedSlug);
 

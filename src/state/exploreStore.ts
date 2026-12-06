@@ -4,13 +4,20 @@ import { ExploreCategory, ArchetypeId, ThingsToDoSubCategory, SportIntent, Sport
 
 export type ExploreView = 'hub' | 'decision' | 'quiz' | 'results' | 'listing' | 'detail' | 'gallery' | 'subcategory' | 'sport-path' | 'curated-eat' | 'curated-sleep' | 'curated-things' | 'shopping-categories' | 'free-scroll';
 
+export interface CategoryQuizProfile {
+  answers: Record<string, any>;
+  skippedIds: string[];
+  completedAt: number | null;
+  cityId?: string;
+}
+
 export interface FilterState {
   search: string;
   types: string[];
   cities: string[];
   priceRange: [number, number];
   rating: number;
-  sortBy: 'popular' | 'rating' | 'price' | 'distance';
+  sortBy: 'match' | 'popular' | 'rating' | 'price' | 'distance';
   hasPool?: boolean;
   hasAC?: boolean;
   vibes: string[];
@@ -46,6 +53,8 @@ interface ExploreState {
   omitGoogleImage: boolean;
   modalOpen: boolean;
   quizAnswers: Record<string, any>;
+  categoryProfiles: Record<string, CategoryQuizProfile>;
+  draftSteps: Record<string, number>;
   archetype: ArchetypeId | null;
   secondaryArchetype: ArchetypeId | null;
   filters: FilterState;
@@ -63,6 +72,9 @@ interface ExploreState {
   setOmitGoogleImage: (omit: boolean) => void;
   setModalOpen: (open: boolean) => void;
   setQuizAnswer: (questionId: string, answer: any) => void;
+  saveCategoryProfile: (category: string, answers: Record<string, any>, skippedIds?: string[], cityId?: string) => void;
+  clearCategoryProfile: (category?: string | null) => void;
+  setDraftStep: (category: string, step: number) => void;
   setArchetype: (archetype: ArchetypeId | null) => void;
   setFilter: (key: keyof FilterState, value: any) => void;
   setFilters: (filters: Partial<FilterState>) => void;
@@ -103,6 +115,8 @@ export const useExploreStore = create<ExploreState>()(
       omitGoogleImage: false,
       modalOpen: false,
       quizAnswers: {},
+      categoryProfiles: {},
+      draftSteps: {},
       archetype: null,
       secondaryArchetype: null,
       filters: initialFilters,
@@ -133,16 +147,27 @@ export const useExploreStore = create<ExploreState>()(
         }
         return updates;
       }),
-      setActiveCategory: (activeCategory) => set({ 
-        activeCategory, 
-        activeItemId: null, 
-        quizAnswers: {}, 
-        filters: initialFilters,
-        activeSubCategory: null,
-        sportIntent: null,
-        sportFacilityType: null,
-        sportExperienceType: null
-      }),
+      setActiveCategory: (activeCategory) =>
+        set((state) => {
+          // Restore this category's previously saved quiz answers instead of wiping them
+          const restored =
+            activeCategory && state.categoryProfiles[activeCategory]?.answers
+              ? { ...state.categoryProfiles[activeCategory].answers }
+              : {};
+          return {
+            activeCategory,
+            activeItemId: null,
+            quizAnswers: restored,
+            filters: {
+              ...initialFilters,
+              sortBy: Object.keys(restored).length > 0 ? 'match' : 'popular',
+            },
+            activeSubCategory: null,
+            sportIntent: null,
+            sportFacilityType: null,
+            sportExperienceType: null,
+          };
+        }),
       setActiveSubCategory: (activeSubCategory) => set({ activeSubCategory }),
       setSportIntent: (sportIntent) => set({ sportIntent }),
       setSportFacilityType: (sportFacilityType) => set({ sportFacilityType }),
@@ -150,7 +175,86 @@ export const useExploreStore = create<ExploreState>()(
       setActiveItem: (activeItemId) => set({ activeItemId }),
       setOmitGoogleImage: (omitGoogleImage) => set({ omitGoogleImage }),
       setModalOpen: (modalOpen) => set({ modalOpen }),
-      setQuizAnswer: (questionId, answer) => set((state) => ({ quizAnswers: { ...state.quizAnswers, [questionId]: answer } })),
+      setQuizAnswer: (questionId, answer) =>
+        set((state) => {
+          const nextAnswers = { ...state.quizAnswers };
+          if (answer === null || answer === undefined || (Array.isArray(answer) && answer.length === 0)) {
+            delete nextAnswers[questionId];
+          } else {
+            nextAnswers[questionId] = answer;
+          }
+          const cat = state.activeCategory;
+          const nextProfiles = cat
+            ? {
+                ...state.categoryProfiles,
+                [cat]: {
+                  answers: nextAnswers,
+                  skippedIds: state.categoryProfiles[cat]?.skippedIds || [],
+                  completedAt: state.categoryProfiles[cat]?.completedAt ?? null,
+                  cityId: state.categoryProfiles[cat]?.cityId,
+                },
+              }
+            : state.categoryProfiles;
+          return {
+            quizAnswers: nextAnswers,
+            categoryProfiles: nextProfiles,
+          };
+        }),
+      saveCategoryProfile: (category, answers, skippedIds = [], cityId) =>
+        set((state) => {
+          const cleaned: Record<string, any> = {};
+          for (const [k, v] of Object.entries(answers)) {
+            if (v !== null && v !== undefined && (!Array.isArray(v) || v.length > 0)) {
+              cleaned[k] = v;
+            }
+          }
+          const hasAny = Object.keys(cleaned).length > 0;
+          const nextProfiles = { ...state.categoryProfiles };
+          if (hasAny) {
+            nextProfiles[category] = {
+              answers: cleaned,
+              skippedIds,
+              completedAt: Date.now(),
+              cityId,
+            };
+          } else {
+            delete nextProfiles[category];
+          }
+          const nextDrafts = { ...state.draftSteps };
+          delete nextDrafts[category];
+          return {
+            quizAnswers: cleaned,
+            categoryProfiles: nextProfiles,
+            draftSteps: nextDrafts,
+            filters: {
+              ...state.filters,
+              sortBy: hasAny ? 'match' : state.filters.sortBy,
+            },
+          };
+        }),
+      clearCategoryProfile: (category) =>
+        set((state) => {
+          const target = category ?? state.activeCategory;
+          const nextProfiles = { ...state.categoryProfiles };
+          const nextDrafts = { ...state.draftSteps };
+          if (target) {
+            delete nextProfiles[target];
+            delete nextDrafts[target];
+          }
+          return {
+            quizAnswers: target === state.activeCategory ? {} : state.quizAnswers,
+            categoryProfiles: nextProfiles,
+            draftSteps: nextDrafts,
+            filters: {
+              ...state.filters,
+              sortBy: state.filters.sortBy === 'match' ? 'popular' : state.filters.sortBy,
+            },
+          };
+        }),
+      setDraftStep: (category, step) =>
+        set((state) => ({
+          draftSteps: { ...state.draftSteps, [category]: step },
+        })),
       setArchetype: (archetype) => set({ archetype }),
       setFilter: (key, value) => set((state) => ({ filters: { ...state.filters, [key]: value } })),
       setFilters: (newFilters) => set((state) => ({ filters: { ...state.filters, ...newFilters } })),
@@ -196,6 +300,8 @@ export const useExploreStore = create<ExploreState>()(
       partialize: (state) => ({
         context: state.context,
         quizAnswers: state.quizAnswers,
+        categoryProfiles: state.categoryProfiles,
+        draftSteps: state.draftSteps,
         archetype: state.archetype,
         secondaryArchetype: state.secondaryArchetype,
         exploredCategories: state.exploredCategories,

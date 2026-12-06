@@ -649,115 +649,152 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          2. FILTER BAR: SENTIMENT TOGGLE + DYNAMIC TOPIC TAGS + FLOW CONTROL
+          2. FILTER BAR: ONLY WHEN VERIFIED QUOTE REVIEWS EXIST
          ───────────────────────────────────────────────────────────── */}
-      <div className="relative z-10 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Good / Bad / All Sentiment Filter */}
-          <div className="inline-flex items-center gap-1 p-1 bg-[#f3ece0] rounded-xl border border-[#e4d9c7]">
-            <button
-              type="button"
-              onClick={() => setSelectedSentiment('all')}
-              className={cn(
-                'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
-                selectedSentiment === 'all'
-                  ? 'bg-white text-[#142333] shadow-2xs border border-[#ded2be]'
-                  : 'text-[#6c6155] hover:text-[#142333]'
-              )}
-            >
-              {ui.reviews.all(rawReviews.length)}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSentiment('good')}
-              className={cn(
-                'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
-                selectedSentiment === 'good'
-                  ? 'bg-[#eaf6ec] text-[#1f5c35] shadow-2xs border border-[#cbe6cf]'
-                  : 'text-[#6c6155] hover:text-[#1f5c35]'
-              )}
-            >
-              {ui.reviews.good(goodCount)}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSentiment('bad')}
-              className={cn(
-                'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
-                selectedSentiment === 'bad'
-                  ? 'bg-[#fdecec] text-[#9b2c2c] shadow-2xs border border-[#f5cbcb]'
-                  : 'text-[#6c6155] hover:text-[#9b2c2c]'
-              )}
-            >
-              {ui.reviews.bad(badCount)}
-            </button>
+      {rawReviews.length > 0 && (
+        <div className="relative z-10 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Good / Bad / All Sentiment Filter */}
+            <div className="inline-flex items-center gap-1 p-1 bg-[#f3ece0] rounded-xl border border-[#e4d9c7]">
+              <button
+                type="button"
+                onClick={() => setSelectedSentiment('all')}
+                className={cn(
+                  'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
+                  selectedSentiment === 'all'
+                    ? 'bg-white text-[#142333] shadow-2xs border border-[#ded2be]'
+                    : 'text-[#6c6155] hover:text-[#142333]'
+                )}
+              >
+                {ui.reviews.all(rawReviews.length)}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedSentiment('good')}
+                className={cn(
+                  'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
+                  selectedSentiment === 'good'
+                    ? 'bg-[#eaf6ec] text-[#1f5c35] shadow-2xs border border-[#cbe6cf]'
+                    : 'text-[#6c6155] hover:text-[#1f5c35]'
+                )}
+              >
+                {ui.reviews.good(goodCount)}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedSentiment('bad')}
+                className={cn(
+                  'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
+                  selectedSentiment === 'bad'
+                    ? 'bg-[#fdecec] text-[#9b2c2c] shadow-2xs border border-[#f5cbcb]'
+                    : 'text-[#6c6155] hover:text-[#9b2c2c]'
+                )}
+              >
+                {ui.reviews.bad(badCount)}
+              </button>
+            </div>
+
+            {/* Dynamic place-specific topic tags */}
+            {availableTags.length > 0 && (
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full">
+                {availableTags.map(({ tag }) => {
+                  const isTagActive = selectedTag === tag;
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => setSelectedTag(isTagActive ? null : tag)}
+                      className={cn(
+                        'px-2.5 py-1 rounded-lg text-xs font-medium transition-all shrink-0 border cursor-pointer',
+                        isTagActive
+                          ? 'bg-[#142333] text-white border-[#142333]'
+                          : 'bg-white/80 text-[#5c554c] border-[#e5dcce] hover:border-[#c9b99c] hover:text-[#142333]'
+                      )}
+                    >
+                      #{tag}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
-          {/* Dynamic place-specific topic tags */}
-          {availableTags.length > 0 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full">
-              {availableTags.map(({ tag }) => {
-                const isTagActive = selectedTag === tag;
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => setSelectedTag(isTagActive ? null : tag)}
-                    className={cn(
-                      'px-2.5 py-1 rounded-lg text-xs font-medium transition-all shrink-0 border cursor-pointer',
-                      isTagActive
-                        ? 'bg-[#142333] text-white border-[#142333]'
-                        : 'bg-white/80 text-[#5c554c] border-[#e5dcce] hover:border-[#c9b99c] hover:text-[#142333]'
-                    )}
-                  >
-                    #{tag}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
+          <div className="flex items-center gap-2.5 shrink-0">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#8c6d37] hover:text-[#5a431c] cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>{ui.reviews.reset}</span>
+              </button>
+            )}
 
-        <div className="flex items-center gap-2.5 shrink-0">
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#8c6d37] hover:text-[#5a431c] cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>{ui.reviews.reset}</span>
-            </button>
-          )}
-
-          {filteredReviews.length >= 3 && (
-            <button
-              type="button"
-              onClick={() => setGlobalPaused((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#e5dcce] bg-white/85 text-xs font-medium text-[#5c554c] hover:text-[#142333] hover:bg-white transition-colors cursor-pointer"
-              title={globalPaused ? ui.reviews.resumeFlowTitle : ui.reviews.pauseFlowTitle}
-            >
-              {globalPaused ? (
-                <>
-                  <Play className="w-3 h-3" />
-                  <span>{ui.reviews.resumeFlow}</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3 h-3" />
-                  <span>{ui.reviews.pauseFlow}</span>
-                </>
-              )}
-            </button>
-          )}
+            {filteredReviews.length >= 3 && (
+              <button
+                type="button"
+                onClick={() => setGlobalPaused((p) => !p)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#e5dcce] bg-white/85 text-xs font-medium text-[#5c554c] hover:text-[#142333] hover:bg-white transition-colors cursor-pointer"
+                title={globalPaused ? ui.reviews.resumeFlowTitle : ui.reviews.pauseFlowTitle}
+              >
+                {globalPaused ? (
+                  <>
+                    <Play className="w-3 h-3" />
+                    <span>{ui.reviews.resumeFlow}</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause className="w-3 h-3" />
+                    <span>{ui.reviews.pauseFlow}</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ─────────────────────────────────────────────────────────────
-          3. FLOWING REVIEW BUBBLES (DUAL INDEPENDENT COLUMNS ON DESKTOP)
+          3. FLOWING REVIEW BUBBLES OR VERIFIED PLATFORM SUMMARY CARDS
          ───────────────────────────────────────────────────────────── */}
       <div className="relative z-10">
-        {filteredReviews.length > 0 ? (
+        {rawReviews.length === 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            {rawSources.map((s) => {
+              const sourceUrl = s.url || getSourceSearchUrl(s.source, placeName);
+              const isAff = isAffiliateReviewSource(s.source);
+              const scoreText = s.maxRating && s.maxRating !== 5 ? `${s.rating} / ${s.maxRating}` : `${s.rating.toFixed(1)} / 5`;
+              const countStr = formatCompactCount(s.reviewCount);
+              return (
+                <a
+                  key={`card-${s.source}`}
+                  href={sourceUrl}
+                  target="_blank"
+                  rel={isAff ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+                  className={cn(
+                    'flex items-center justify-between gap-3 rounded-2xl border bg-white p-4 transition-all hover:border-[#C9A84C] hover:shadow-xs',
+                    selectedSource === s.source ? 'border-[#142333] ring-1 ring-[#142333]' : 'border-[#e5dcce]'
+                  )}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <PlatformIcon source={s.source} size="md" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[#142333] truncate">{s.source}</div>
+                      <div className="text-xs text-[#6f685f] tabular-nums">
+                        {countStr ? `${countStr} ${ui.reviews.reviewsWord}` : ui.reviews.source}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="text-base font-extrabold text-[#142333] tabular-nums">{scoreText}</div>
+                    <div className="text-[11px] font-semibold text-[#C85A32]">→</div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        ) : filteredReviews.length > 0 ? (
           isDesktop ? (
             /* Desktop: Two independent flowing vertical columns (hovering one stops ONLY that column) */
             <div

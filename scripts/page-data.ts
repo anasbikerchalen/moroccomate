@@ -16,7 +16,7 @@ import {
 import { getAllActivities } from '../src/things-to-do';
 import { getListingRating } from '../src/listings/utils';
 import { cityMap } from '../src/data/cities';
-import { getStayOwnerAnswer } from '../src/engine/stayAdapter';
+import { getStayOwnerAnswer, getStayPriceMad } from '../src/engine/stayAdapter';
 import { CITY_SEARCH_INTENTS, getSearchIntent, doesListingMatchIntent } from '../src/data/seo/searchIntents';
 import { SUPPORTED_LANGS, localizePath, type AppLanguage } from '../src/utils/localeRouting';
 import { CATEGORY_LABELS_I18N, type BrowseSegment } from '../src/data/seo/i18nSeo';
@@ -38,7 +38,7 @@ import {
   type FaqItem,
   type TrustPageKey,
 } from '../src/data/seo/seoEngine';
-import { getAllBlogArticles, getLocalizedArticleContent } from '../src/data/blog';
+import { getAllBlogArticles, getLocalizedArticleContent, type ArticleBlock } from '../src/data/blog';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
 import { getEatPriceMetrics } from '../src/utils/eatPrice';
 import { getWalkingDistancePlaces, formatNearbyTravelLabel } from '../src/engine/proximityEngine';
@@ -87,6 +87,16 @@ export interface IndexablePage {
     bestDishes?: string[];
     pros?: string[];
     cons?: string[];
+    worries?: Array<{ title: string; tag?: string; description: string }>;
+    customStory?: string;
+    neighborhoodOverview?: string;
+    locationSummary?: string;
+    hiddenFeesNotice?: string;
+    roomTypes?: Array<{ name: string; view?: string; priceMad?: number; beds?: string; size?: string }>;
+    reviewHighlights?: Array<{ audience: string; text: string }>;
+    practicalDetails?: Array<{ label: string; value: string }>;
+    productCategories?: string[];
+    navSteps?: string[];
     tip?: string;
     openingHours?: string;
     seasonalHoursNote?: string;
@@ -120,7 +130,42 @@ export interface IndexablePage {
       height?: number;
     }>;
     matchedPlaces?: Array<{ name: string; url: string; rating?: number; price?: number; neighborhood?: string }>;
+    trustPageKey?: TrustPageKey;
+    blogIndexArticles?: Array<{
+      slug: string;
+      title: string;
+      deck: string;
+      cityLabel: string;
+      publishedAt: string;
+      readTimeMinutes: number;
+      url: string;
+    }>;
+    blogArticle?: {
+      authorName: string;
+      authorRole: string;
+      publishedAt: string;
+      readTimeMinutes: number;
+      kickerCityLabel: string;
+      heroImageUrl: string;
+      heroCaption: string;
+      blocks: ArticleBlock[];
+    };
   };
+}
+
+/** Human-readable token formatter for snake_case / kebab-case listing attributes */
+function formatToken(raw: unknown): string {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (s.includes(' ')) return s;
+  return s
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function formatTokenList(arr: unknown): string {
+  if (!Array.isArray(arr) || arr.length === 0) return '';
+  return arr.map(formatToken).filter(Boolean).join(', ');
 }
 
 /** Pretty city label with graceful fallback for every data city id */
@@ -151,7 +196,7 @@ export function collectPlacePages(): IndexablePage[] {
     const isEat = category === 'food';
     const eatMetrics = isEat ? getEatPriceMetrics(listing) : null;
     const price = isSleep
-      ? Number(listing.pricePerNight ?? 0)
+      ? getStayPriceMad(Number(listing.pricePerNight ?? 0))
       : isEat
         ? (eatMetrics?.avgPersonMad ?? 0)
         : Number(listing.pricePerPerson ?? listing.filter?.pricePerPerson ?? 0);
@@ -307,8 +352,93 @@ export function collectPlacePages(): IndexablePage[] {
               ? localizedListing.ui.bestDishes
               : undefined,
           tip: localizedListing.tip || localizedListing.ui?.tip,
-          pros: Array.isArray(localizedListing.pros) ? localizedListing.pros : undefined,
-          cons: Array.isArray(localizedListing.cons) ? localizedListing.cons : undefined,
+          pros: Array.isArray(localizedListing.pros || localizedListing.ui?.pros)
+            ? (localizedListing.pros || localizedListing.ui?.pros).filter(Boolean).map(String)
+            : undefined,
+          cons: Array.isArray(localizedListing.cons || localizedListing.ui?.cons)
+            ? (localizedListing.cons || localizedListing.ui?.cons).filter(Boolean).map(String)
+            : undefined,
+          worries: Array.isArray(localizedListing.worries || localizedListing.ui?.worries)
+            ? (localizedListing.worries || localizedListing.ui?.worries)
+                .map((w: any) =>
+                  typeof w === 'string'
+                    ? { title: 'Note', description: w }
+                    : w?.description
+                      ? {
+                          title: String(w.title || 'Traveler Check'),
+                          tag: w.tag ? String(w.tag) : undefined,
+                          description: String(w.description),
+                        }
+                      : null
+                )
+                .filter(Boolean)
+            : undefined,
+          customStory: localizedListing.customStory ? String(localizedListing.customStory).trim() : undefined,
+          neighborhoodOverview: localizedListing.neighborhoodOverview
+            ? String(localizedListing.neighborhoodOverview).trim()
+            : undefined,
+          locationSummary: localizedListing.locationSummary
+            ? String(localizedListing.locationSummary).trim()
+            : undefined,
+          hiddenFeesNotice: localizedListing.hiddenFeesNotice
+            ? String(localizedListing.hiddenFeesNotice).trim()
+            : undefined,
+          roomTypes: Array.isArray(localizedListing.roomTypes) && localizedListing.roomTypes.length > 0
+            ? localizedListing.roomTypes
+                .filter((r: any) => r?.name)
+                .map((r: any) => ({
+                  name: String(r.name),
+                  view: r.view ? String(r.view) : undefined,
+                  priceMad: Number(r.price) > 0 ? getStayPriceMad(Number(r.price)) : undefined,
+                  beds: r.beds ? String(r.beds) : undefined,
+                  size: r.size ? String(r.size) : undefined,
+                }))
+            : undefined,
+          reviewHighlights:
+            localizedListing.reviewHighlights && typeof localizedListing.reviewHighlights === 'object'
+              ? Object.entries(localizedListing.reviewHighlights)
+                  .filter(([, v]) => typeof v === 'string' && v.trim().length > 0)
+                  .map(([k, v]) => ({ audience: formatToken(k), text: String(v).trim() }))
+              : undefined,
+          productCategories:
+            Array.isArray(localizedListing.productCategories) && localizedListing.productCategories.length > 0
+              ? localizedListing.productCategories.map(String).filter(Boolean)
+              : undefined,
+          navSteps:
+            Array.isArray(localizedListing.navSteps) && localizedListing.navSteps.length > 0
+              ? localizedListing.navSteps.map(String).filter(Boolean)
+              : undefined,
+          practicalDetails: (() => {
+            const rows: Array<{ label: string; value: string }> = [];
+            const add = (label: string, val: string) => {
+              if (val && val.trim().length > 0) rows.push({ label, value: val.trim() });
+            };
+            if (isEat) {
+              if (localizedListing.halalStatus) add('Halal', formatToken(localizedListing.halalStatus));
+              if (localizedListing.alcoholPolicy) add('Alcohol', formatToken(localizedListing.alcoholPolicy));
+              if (localizedListing.ramadanFriendly) add('Ramadan', formatToken(localizedListing.ramadanFriendly));
+              add('Seating', formatTokenList(localizedListing.seatingTypes));
+              add('Reservations', formatTokenList(localizedListing.reservationMethod));
+              add('Closed', formatTokenList(localizedListing.closedDays));
+              add('Payment', formatTokenList(localizedListing.paymentMethods));
+            } else if (isSleep) {
+              if (localizedListing.cancellationPolicy) add('Cancellation', String(localizedListing.cancellationPolicy));
+              if (localizedListing.childPolicy) add('Children', String(localizedListing.childPolicy));
+              if (localizedListing.coupleIdPolicy && localizedListing.coupleIdPolicy !== 'check-directly') {
+                add('Couple ID Policy', formatToken(localizedListing.coupleIdPolicy));
+              }
+              add('Dietary', formatTokenList(localizedListing.dietaryOptions));
+              add('Languages', formatTokenList(localizedListing.languagesSpoken));
+              add('Payment', formatTokenList(localizedListing.paymentMethods));
+            } else {
+              if (localizedListing.pricingModel) add('Pricing', formatToken(localizedListing.pricingModel));
+              if (localizedListing.landmark) add('Landmark', String(localizedListing.landmark));
+              add('Authenticity', formatTokenList(localizedListing.authenticitySeals));
+              add('Languages', formatTokenList(localizedListing.languagesSpoken));
+              add('Payment', formatTokenList(localizedListing.paymentMethods));
+            }
+            return rows.length > 0 ? rows : undefined;
+          })(),
           fullDescription:
             localizedListing.description ||
             localizedListing.ui?.description ||
@@ -501,6 +631,9 @@ export function collectStaticPages(): IndexablePage[] {
         jsonLd: trustSeo.jsonLd,
         breadcrumbs: trustSeo.breadcrumbs,
         h1: trustSeo.h1,
+        meta: {
+          trustPageKey: key,
+        },
       });
     }
 
@@ -543,7 +676,7 @@ export function collectStaticPages(): IndexablePage[] {
             const r = getListingRating(l);
             const isSleep = normCat === 'sleep';
             const price = isSleep
-              ? (l.pricePerNight ?? 0)
+              ? getStayPriceMad(Number(l.pricePerNight ?? 0))
               : normCat === 'food'
                 ? getEatPriceMetrics(l).avgPersonMad
                 : 0;
@@ -621,7 +754,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
               const r = getListingRating(l);
               const price =
                 normCat === 'sleep'
-                  ? (l.pricePerNight ?? 0)
+                  ? getStayPriceMad(Number(l.pricePerNight ?? 0))
                   : normCat === 'food'
                     ? getEatPriceMetrics(l).avgPersonMad
                     : 0;
@@ -686,8 +819,22 @@ export function collectSearchIntentPages(): IndexablePage[] {
 export function collectBlogPages(): IndexablePage[] {
   const pages: IndexablePage[] = [];
 
+  const allArticles = getAllBlogArticles();
+
   for (const lang of SUPPORTED_LANGS) {
     const indexSeo = buildBlogIndexSeo(lang);
+    const blogIndexArticles = allArticles.map((art) => {
+      const loc = getLocalizedArticleContent(art, lang);
+      return {
+        slug: art.slug,
+        title: loc.title,
+        deck: loc.deck,
+        cityLabel: loc.kickerCityLabel,
+        publishedAt: art.publishedAt,
+        readTimeMinutes: art.readTimeMinutes,
+        url: localizePath(`/blog/${art.slug}`, lang),
+      };
+    });
     pages.push({
       path: localizePath('/blog', lang),
       basePath: '/blog',
@@ -700,6 +847,9 @@ export function collectBlogPages(): IndexablePage[] {
       jsonLd: indexSeo.jsonLd,
       breadcrumbs: indexSeo.breadcrumbs,
       h1: indexSeo.h1,
+      meta: {
+        blogIndexArticles,
+      },
     });
   }
 
@@ -769,6 +919,16 @@ export function collectBlogPages(): IndexablePage[] {
           citySlug: article.cityId,
           fullDescription: loc.deck,
           matchedPlaces: localizedPlaces,
+          blogArticle: {
+            authorName: loc.authorName,
+            authorRole: loc.authorRole,
+            publishedAt: article.publishedAt,
+            readTimeMinutes: article.readTimeMinutes,
+            kickerCityLabel: loc.kickerCityLabel,
+            heroImageUrl: `/images/blog/${article.heroImageKey}.jpg`,
+            heroCaption: loc.heroCaption,
+            blocks: loc.blocks,
+          },
         },
       });
     }

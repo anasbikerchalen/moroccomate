@@ -73,17 +73,24 @@ export const PoliciesSection: React.FC<PoliciesSectionProps> = ({ policies }) =>
             </h3>
           </div>
           <div className="space-y-1 text-xs text-[#483d31]">
-            <div className="flex items-center gap-1.5">
-              <Check className="w-3 h-3 text-[#3e572a] shrink-0" />
-              <span>{ui.stay.policies.creditCardsAccepted}</span>
-            </div>
+            {payment.methods.includes('credit_card') ? (
+              <div className="flex items-center gap-1.5">
+                <Check className="w-3 h-3 text-[#3e572a] shrink-0" />
+                <span>{ui.stay.policies.creditCardsAccepted}</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <Check className="w-3 h-3 text-[#3e572a] shrink-0" />
+                <span>{ui.stay.policies.cashPreferred}</span>
+              </div>
+            )}
             <div className="flex items-center gap-1.5">
               <Check className="w-3 h-3 text-[#3e572a] shrink-0" />
               <span>
                 {payment.currencies.includes('MAD') ? ui.stay.policies.moroccanDirham : payment.currencies.join(', ')}
               </span>
             </div>
-            {payment.cash_preferred && (
+            {payment.cash_preferred && payment.methods.includes('credit_card') && (
               <p className="pt-1 text-[11px] font-medium text-[#7a6b5a]">
                 {ui.stay.policies.cashPreferred}
               </p>

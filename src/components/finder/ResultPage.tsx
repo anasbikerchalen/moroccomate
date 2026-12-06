@@ -3,9 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useExploreStore } from '../../state/exploreStore';
 import { useParameterStore } from '../../state/parameterStore';
 import { useSavedStore } from '../../state/savedStore';
-import { getListings } from '../../listings';
-import { getPlaceUrlById, normalizePlaceCategory } from '../../listings/placeRoutes';
-import { getActivityById } from '../../things-to-do';
+import { getCachedCityListings, loadCityListings } from '../../listings/asyncLoader';
+import { buildCitySlugMap, buildPlaceUrl, normalizePlaceCategory } from '../../listings/placeConstants';
 import {
   Star,
   Check,
@@ -31,13 +30,26 @@ import { getListingLiveStatus } from '../../utils/timeEngine';
 import FilterPanel from './modals/FilterPanel';
 import { ARCHETYPE_METADATA } from '../../data/explore/archetypes';
 import { getTagForOptionId, getQuizWeightForQuestionId, QUIZ_STOP_WORDS, getAllQuizQuestions, getQuizOptionLabel, type QuizQuestion } from '../../data/explore/questions';
-import { THINGS_QUIZ_FILTERS, evaluateThingsQuizAnswer, THINGS_TREE_ROOT_ID, THINGS_TREE_FOLLOW_UP_QUESTION_IDS } from '../../data/explore/thingsQuiz';
+import { THINGS_QUIZ_FILTERS, evaluateThingsQuizAnswer } from '../../data/explore/thingsQuiz';
 import {
-  FOOD_TREE_ROOT_ID,
-  FOOD_TREE_FOLLOW_UP_QUESTION_IDS,
   FOOD_TREE_OPTION_IDS,
   evaluateFoodQuizAnswer
 } from '../../data/explore/foodQuiz';
+import {
+  SLEEP_TREE_OPTION_IDS,
+  matchesSleepQuizAnswer
+} from '../../data/explore/sleepQuiz';
+import {
+  SHOP_TREE_OPTION_IDS,
+  matchesShopQuizAnswer
+} from '../../data/explore/shopQuiz';
+import {
+  BRANCH_ROOT_IDS,
+  getFollowUpIdsForRoot,
+  getTierForScore,
+  partitionWithSmartRelaxation
+} from '../../engine/quizMatchEngine';
+import { trackEvent } from '../../utils/analytics';
 import { cn } from '../../utils/cn';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { SEO } from '../ui/SEO';
@@ -50,11 +62,11 @@ import { cityMap } from '../../data/cities';
 import LocationPicker from './LocationPicker';
 import { getAreasByCityBase } from '../../data/tourismAreas';
 import { haversineM, extractListingCoords } from '../../engine/proximityEngine';
-import foodHeroBg from '../../assets/images/botanical_food_flat_1791668271591.jpg';
-import shopHeroBg from '../../assets/images/finder/category_shop_matte_1786297097622.jpg';
-import stayHeroBg from '../../assets/images/finder/category_stays_matte_1786297074546.jpg';
-import thingsHeroBg from '../../assets/images/finder/category_things_matte_1786297086778.jpg';
-import defaultHeroBg from '../../assets/images/finder/finder_hero_matte_1786297047661.jpg';
+import foodHeroBg from '../../assets/images/botanical_food_flat_1791668271591.webp';
+import shopHeroBg from '../../assets/images/finder/category_shop_matte_1786297097622.webp';
+import stayHeroBg from '../../assets/images/finder/category_stays_matte_1786297074546.webp';
+import thingsHeroBg from '../../assets/images/finder/category_things_matte_1786297086778.webp';
+import defaultHeroBg from '../../assets/images/finder/finder_hero_matte_1786297047661.webp';
 import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../../utils/localeRouting';
 import { translateQuizQuestion } from '../../data/explore/quizTranslations';
@@ -65,6 +77,9 @@ import {
   hasActiveStayFitProfile,
   useStayFitStore,
 } from '../../state/stayFitStore';
+import { getStayPrice, getStayPriceMad } from '../../engine/stayAdapter';
+import { formatStayDualPrice } from '../../utils/stayAffiliate';
+import { getPlaceUiCopy } from '../../data/placeUiI18n';
 
 const getHeroImage = (cat: string | null) => {
   if (cat === 'food' || cat === 'eat') return foodHeroBg;
@@ -110,7 +125,7 @@ const isItemOpenNow = (item: any): boolean => {
 };
 
 export default function ResultPage() {
-  const { setView, pushView, activeCategory, setActiveItem, setOmitGoogleImage, setModalOpen, addExploredCategory, filters, setFilter, quizAnswers, archetype, secondaryArchetype, activeSubCategory, sportIntent, setQuizAnswer, context } = useExploreStore();
+  const { setView, pushView, activeCategory, setActiveItem, setOmitGoogleImage, setModalOpen, addExploredCategory, filters, setFilter, quizAnswers, archetype, secondaryArchetype, activeSubCategory, sportIntent, setQuizAnswer, clearCategoryProfile, context } = useExploreStore();
   const { city, neighborhood, setCity } = useParameterStore();
   
   const { param1, param2, param3 } = useParams<{ param1?: string; param2?: string; param3?: string }>();
@@ -180,8 +195,18 @@ export default function ResultPage() {
   const [visibleCount, setVisibleCount] = useState(5);
   const [showFilters, setShowFilters] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
-  const [sortBy, setSortBy] = useState<'smart' | 'rating' | 'verified' | 'price_low' | 'price_high' | 'distance'>(() => {
-    return filters.sortBy === 'distance' ? 'distance' : 'smart';
+  const hasActiveQuizAnswers = useMemo(
+    () =>
+      Object.values(quizAnswers).some((val) =>
+        Array.isArray(val) ? val.length > 0 : Boolean(val)
+      ),
+    [quizAnswers]
+  );
+
+  const [sortBy, setSortBy] = useState<'match' | 'smart' | 'rating' | 'verified' | 'price_low' | 'price_high' | 'distance'>(() => {
+    if (filters.sortBy === 'distance') return 'distance';
+    if (hasActiveQuizAnswers || hasStayFitProfile) return 'match';
+    return 'smart';
   });
   const [expandedWhyId, setExpandedWhyId] = useState<string | null>(null);
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
@@ -190,8 +215,12 @@ export default function ResultPage() {
   useEffect(() => {
     if (filters.sortBy === 'distance') {
       setSortBy('distance');
+    } else if ((hasActiveQuizAnswers || hasStayFitProfile) && sortBy === 'smart') {
+      setSortBy('match');
+    } else if (!hasActiveQuizAnswers && !hasStayFitProfile && sortBy === 'match') {
+      setSortBy('smart');
     }
-  }, [filters.sortBy]);
+  }, [filters.sortBy, hasActiveQuizAnswers, hasStayFitProfile]);
 
   // Hide the header close icon while any popup is open — only ONE close icon visible at a time
   useEffect(() => {
@@ -228,9 +257,49 @@ export default function ResultPage() {
     'food': 'eat', 'things-to-do': 'things', 'experiences': 'things', 'sleep': 'sleep', 'cities': 'things', 'shopping': 'shopping'
   };
   const focusKey = focusMap[activeCategory || 'cities'] || 'things';
-  
+  const targetCityKey = (city || 'marrakech').toLowerCase();
+
+  const [loadedCityListings, setLoadedCityListings] = useState<any[]>(
+    () => getCachedCityListings(targetCityKey, focusKey) ?? []
+  );
+  const [isLoadingListings, setIsLoadingListings] = useState<boolean>(
+    () => getCachedCityListings(targetCityKey, focusKey) === null
+  );
+
+  useEffect(() => {
+    const cached = getCachedCityListings(targetCityKey, focusKey);
+    if (cached !== null) {
+      setLoadedCityListings(cached);
+      setIsLoadingListings(false);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingListings(true);
+    loadCityListings(targetCityKey, focusKey)
+      .then((items) => {
+        if (!cancelled) {
+          setLoadedCityListings(items);
+          setIsLoadingListings(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadedCityListings([]);
+          setIsLoadingListings(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [targetCityKey, focusKey]);
+
+  const citySlugMap = useMemo(
+    () => buildCitySlugMap(loadedCityListings, targetCityKey),
+    [loadedCityListings, targetCityKey]
+  );
+
   const realListings = useMemo(() => {
-    let listings = getListings(city || 'marrakech', focusKey);
+    let listings = loadedCityListings;
 
     if (neighborhood) {
       const selectedHood = String(neighborhood).toLowerCase().trim();
@@ -291,7 +360,7 @@ export default function ResultPage() {
     }
 
     return listings;
-  }, [city, neighborhood, focusKey, activeCategory, activeSubCategory, sportIntent, nonTouristicAreas, activeSearchIntent]);
+  }, [loadedCityListings, neighborhood, activeCategory, activeSubCategory, sportIntent, nonTouristicAreas, activeSearchIntent]);
 
   const recommendations = useMemo(() => {
     // Minimum Rating (hard filter) — hides places below the chosen rating,
@@ -436,6 +505,26 @@ export default function ResultPage() {
               } else {
                 // Neutral: the listing data cannot confirm or deny - not counted
                 totalCriteria -= weightGain;
+              }
+              return;
+            }
+            if (SLEEP_TREE_OPTION_IDS.has(String(answerId))) {
+              if (matchesSleepQuizAnswer(item, String(answerId))) {
+                matchScore += weightGain;
+                matchedTags.push(getQuizOptionLabel(questionId, answerId, lang));
+              } else {
+                matchScore += missPenalty;
+                missedTags.push(getQuizOptionLabel(questionId, answerId, lang));
+              }
+              return;
+            }
+            if (SHOP_TREE_OPTION_IDS.has(String(answerId))) {
+              if (matchesShopQuizAnswer(item, String(answerId))) {
+                matchScore += weightGain;
+                matchedTags.push(getQuizOptionLabel(questionId, answerId, lang));
+              } else {
+                matchScore += missPenalty;
+                missedTags.push(getQuizOptionLabel(questionId, answerId, lang));
               }
               return;
             }
@@ -666,7 +755,20 @@ export default function ResultPage() {
       };
     });
 
-    if (sortBy === 'distance') {
+    if (sortBy === 'match') {
+      return [...scoredWithDistance].sort((a: any, b: any) => {
+        if (activeCategory === 'sleep' && hasStayFitProfile) {
+          const fitA = evaluateStayFit(a, stayFitProfileInput, { includeAlternatives: false });
+          const fitB = evaluateStayFit(b, stayFitProfileInput, { includeAlternatives: false });
+          const scoreA = fitA.confirmedCount > 0 ? fitA.matchPercent : (a.matchPercentage ?? 0);
+          const scoreB = fitB.confirmedCount > 0 ? fitB.matchPercent : (b.matchPercentage ?? 0);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+        }
+        const pctDiff = (b.matchPercentage ?? 0) - (a.matchPercentage ?? 0);
+        if (pctDiff !== 0) return pctDiff;
+        return b.sortedScore - a.sortedScore;
+      });
+    } else if (sortBy === 'distance') {
       return [...scoredWithDistance].sort((a: any, b: any) => {
         if (a.distanceM !== null && b.distanceM !== null) return a.distanceM - b.distanceM;
         if (a.distanceM !== null) return -1;
@@ -692,7 +794,32 @@ export default function ResultPage() {
     }
 
     return scoredWithDistance.sort((a, b) => b.sortedScore - a.sortedScore);
-  }, [realListings, filters, quizAnswers, archetype, secondaryArchetype, sortBy, context, city, lang]);
+  }, [realListings, filters, quizAnswers, archetype, secondaryArchetype, sortBy, context, city, lang, activeCategory, hasStayFitProfile, stayFitProfileInput]);
+
+  // Smart closest-match relaxation when strict quiz answers yield < 3 exact matches
+  const relaxationInfo = useMemo(() => {
+    if (!hasActiveQuizAnswers || recommendations.length === 0) return null;
+    return partitionWithSmartRelaxation(recommendations, quizAnswers, lang, 3);
+  }, [hasActiveQuizAnswers, recommendations, quizAnswers, lang]);
+
+  useEffect(() => {
+    if (relaxationInfo?.shouldShowClosest && relaxationInfo.relaxedCriterion) {
+      trackEvent('zero_match_relaxed', {
+        category: activeCategory || 'unknown',
+        city: city || 'marrakech',
+        exact_count: relaxationInfo.exact.length,
+        closest_count: relaxationInfo.closest.length,
+        relaxed_question_id: relaxationInfo.relaxedCriterion.questionId,
+      });
+    }
+  }, [
+    relaxationInfo?.shouldShowClosest,
+    relaxationInfo?.exact.length,
+    relaxationInfo?.closest.length,
+    relaxationInfo?.relaxedCriterion?.questionId,
+    activeCategory,
+    city,
+  ]);
 
   // Per-answer quick edit: every quiz answer as an editable pill, so adjusting
   // one answer never requires retaking the whole quiz
@@ -711,17 +838,18 @@ export default function ResultPage() {
         label: labels,
         question,
         onRemove: () => {
-          // Decision-tree: removing the Root answer also drops old branch follow-ups
-          if (questionId === THINGS_TREE_ROOT_ID) {
+          // Decision-tree: removing a Root answer also drops old branch follow-ups
+          if (BRANCH_ROOT_IDS.has(questionId)) {
             const cleaned = { ...quizAnswers };
-            THINGS_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete cleaned[id]);
-            useExploreStore.setState({ quizAnswers: cleaned });
-          } else if (questionId === FOOD_TREE_ROOT_ID) {
-            const cleaned = { ...quizAnswers };
-            FOOD_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete cleaned[id]);
+            getFollowUpIdsForRoot(questionId).forEach(id => delete cleaned[id]);
             useExploreStore.setState({ quizAnswers: cleaned });
           }
           setQuizAnswer(questionId, Array.isArray(answerValue) ? [] : null);
+          trackEvent('quiz_quick_edit', {
+            category: activeCategory || 'unknown',
+            question_id: questionId,
+            action: 'remove',
+          });
           // Also clear auto-filters that came from this answer
           if (questionId === 'base-group') setFilter('isKidFriendly', false);
           if (questionId === 'food-diet') setFilter('isHalal', false);
@@ -729,22 +857,33 @@ export default function ResultPage() {
       });
     });
     return pills;
-  }, [quizAnswers, setQuizAnswer, setFilter, lang]);
+  }, [quizAnswers, setQuizAnswer, setFilter, lang, activeCategory]);
 
-  const handleViewDetails = (itemId: string, itemIdx?: number) => {
+  const handleViewDetails = async (itemId: string, itemIdx?: number) => {
     setOmitGoogleImage((itemIdx !== undefined ? itemIdx : 0) >= 5);
     setActiveItem(itemId);
     // Things To Do opens the dedicated named page (/things/:city/:slug)
     if (activeCategory === 'things-to-do') {
-      const activitySlug = getActivityById(itemId)?.slug || itemId;
-      navigateLang(`/things/${(city || 'marrakech').toLowerCase()}/${activitySlug}`);
+      const loadedItem = loadedCityListings.find((entry) => String(entry?.id) === String(itemId));
+      let activitySlug = loadedItem?.slug;
+      if (!activitySlug) {
+        const mod = await import('../../things-to-do');
+        activitySlug = mod.getActivityById(itemId)?.slug || itemId;
+      }
+      navigateLang(`/things/${targetCityKey}/${activitySlug}`);
       return;
     }
     // Eat / Sleep / Shopping open their own name-based place page
     // (/place/:city/:category/:place-name) — shareable + indexable
     const placeCategory = normalizePlaceCategory(activeCategory);
     if (placeCategory) {
-      const placeUrl = getPlaceUrlById(placeCategory, itemId);
+      const slugEntry = citySlugMap.get(String(itemId));
+      if (slugEntry) {
+        navigateLang(buildPlaceUrl(slugEntry.city || targetCityKey, placeCategory, slugEntry.slug));
+        return;
+      }
+      const mod = await import('../../listings/placeRoutes');
+      const placeUrl = mod.getPlaceUrlById(placeCategory, itemId);
       if (placeUrl) {
         navigateLang(placeUrl);
         return;
@@ -752,24 +891,24 @@ export default function ResultPage() {
     }
     // Fallback: legacy in-app detail view
     pushView('detail');
-    navigateLang(`/finder/${(city || 'marrakech').toLowerCase()}/${itemId}`);
+    navigateLang(`/finder/${targetCityKey}/${itemId}`);
   };
 
   // Every active filter as a removable pill — powers the tile preview AND the pill row,
   // so no active filter can ever be invisible once the filter window closes
   const activeFilterPills = useMemo(() => {
     const pills: { key: string; label: string; onRemove: () => void }[] = [];
-    if (filters.isVegetarian) pills.push({ key: 'isVegetarian', label: '🥗 Vegetarian', onRemove: () => setFilter('isVegetarian', false) });
-    if (filters.isHalal) pills.push({ key: 'isHalal', label: '🌙 Halal', onRemove: () => setFilter('isHalal', false) });
-    if (filters.servesAlcohol) pills.push({ key: 'servesAlcohol', label: '🍷 Serves Alcohol', onRemove: () => setFilter('servesAlcohol', false) });
-    if (filters.hasPool) pills.push({ key: 'hasPool', label: '🏊 Pool', onRemove: () => setFilter('hasPool', false) });
-    if (filters.hasAC) pills.push({ key: 'hasAC', label: '❄️ A/C', onRemove: () => setFilter('hasAC', false) });
-    if (filters.isVerified) pills.push({ key: 'isVerified', label: '🛡️ Verified', onRemove: () => setFilter('isVerified', false) });
-    if (filters.isFixedPrice) pills.push({ key: 'isFixedPrice', label: '🏷️ Fixed Price', onRemove: () => setFilter('isFixedPrice', false) });
-    if (filters.isNoHassle) pills.push({ key: 'isNoHassle', label: '😌 Low Pressure', onRemove: () => setFilter('isNoHassle', false) });
-    if (filters.isKidFriendly) pills.push({ key: 'isKidFriendly', label: '👶 Kid Friendly', onRemove: () => setFilter('isKidFriendly', false) });
-    if (filters.isWheelchairAccessible) pills.push({ key: 'isWheelchairAccessible', label: '♿ Accessible', onRemove: () => setFilter('isWheelchairAccessible', false) });
-    if (filters.isOpenNow) pills.push({ key: 'isOpenNow', label: `🕐 Open Now`, onRemove: () => setFilter('isOpenNow', false) });
+    if (filters.isVegetarian) pills.push({ key: 'isVegetarian', label: `🥗 ${t('results.filterChips.vegetarian', { defaultValue: 'Vegetarian' })}`, onRemove: () => setFilter('isVegetarian', false) });
+    if (filters.isHalal) pills.push({ key: 'isHalal', label: `🌙 ${t('results.filterChips.halal', { defaultValue: 'Halal' })}`, onRemove: () => setFilter('isHalal', false) });
+    if (filters.servesAlcohol) pills.push({ key: 'servesAlcohol', label: `🍷 ${t('results.filterChips.servesAlcohol', { defaultValue: 'Serves Alcohol' })}`, onRemove: () => setFilter('servesAlcohol', false) });
+    if (filters.hasPool) pills.push({ key: 'hasPool', label: `🏊 ${t('results.filterChips.pool', { defaultValue: 'Pool' })}`, onRemove: () => setFilter('hasPool', false) });
+    if (filters.hasAC) pills.push({ key: 'hasAC', label: `❄️ ${t('results.filterChips.ac', { defaultValue: 'A/C' })}`, onRemove: () => setFilter('hasAC', false) });
+    if (filters.isVerified) pills.push({ key: 'isVerified', label: `🛡️ ${t('results.filterChips.verified', { defaultValue: 'Verified' })}`, onRemove: () => setFilter('isVerified', false) });
+    if (filters.isFixedPrice) pills.push({ key: 'isFixedPrice', label: `🏷️ ${t('results.filterChips.fixedPrice', { defaultValue: 'Fixed Price' })}`, onRemove: () => setFilter('isFixedPrice', false) });
+    if (filters.isNoHassle) pills.push({ key: 'isNoHassle', label: `😌 ${t('results.filterChips.lowPressure', { defaultValue: 'Low Pressure' })}`, onRemove: () => setFilter('isNoHassle', false) });
+    if (filters.isKidFriendly) pills.push({ key: 'isKidFriendly', label: `👶 ${t('results.filterChips.kidFriendly', { defaultValue: 'Kid Friendly' })}`, onRemove: () => setFilter('isKidFriendly', false) });
+    if (filters.isWheelchairAccessible) pills.push({ key: 'isWheelchairAccessible', label: `♿ ${t('results.filterChips.accessible', { defaultValue: 'Accessible' })}`, onRemove: () => setFilter('isWheelchairAccessible', false) });
+    if (filters.isOpenNow) pills.push({ key: 'isOpenNow', label: `🕐 ${t('results.filterChips.openNow', { defaultValue: 'Open Now' })}`, onRemove: () => setFilter('isOpenNow', false) });
     if (filters.rating > 0) pills.push({ key: 'rating', label: `⭐ ${filters.rating}★+`, onRemove: () => setFilter('rating', 0) });
     (filters.vibes || []).forEach((vibe: string) => {
       const tagInfo = TAG_REGISTRY[vibe];
@@ -780,7 +919,7 @@ export default function ResultPage() {
       });
     });
     return pills;
-  }, [filters, setFilter]);
+  }, [filters, setFilter, t]);
 
   const clearAllFilters = () => {
     setFilter('isOpenNow', false);
@@ -796,8 +935,27 @@ export default function ResultPage() {
     setFilter('isNoHassle', false);
     setFilter('isKidFriendly', false);
     setFilter('isWheelchairAccessible', false);
-    useExploreStore.setState({ quizAnswers: {} });
+    if (activeCategory) {
+      clearCategoryProfile(activeCategory);
+      trackEvent('quiz_profile_reset', { category: activeCategory, city: city || 'marrakech' });
+    } else {
+      useExploreStore.setState({ quizAnswers: {} });
+    }
   };
+
+  if (isLoadingListings) return (
+    <div className="py-12 px-4 sm:px-6 max-w-5xl mx-auto space-y-6 animate-pulse">
+      <div className="h-36 rounded-3xl bg-[#F2E9DA]/80 border border-[#E9E1D4]" />
+      <div className="space-y-4">
+        {[0, 1, 2].map((skeletonIdx) => (
+          <div
+            key={skeletonIdx}
+            className="h-48 rounded-2xl bg-[#FAF6EE] border border-[#E9E1D4]"
+          />
+        ))}
+      </div>
+    </div>
+  );
 
   const isCityDataEmpty = realListings.length === 0 && !filters.hasPool && !filters.isVegetarian && !filters.isHalal && !filters.isVerified;
 
@@ -999,6 +1157,9 @@ export default function ResultPage() {
                 onChange={(e) => setSortBy(e.target.value as any)}
                 className="font-bold text-stone-900 bg-transparent outline-none cursor-pointer"
               >
+                {(hasActiveQuizAnswers || hasStayFitProfile) && (
+                  <option value="match">{t('results.sortBestMatch', { defaultValue: 'Best Match' })}</option>
+                )}
                 <option value="smart">{t('results.sortSmart')}</option>
                 <option value="distance">{t('results.sortDistance')}</option>
                 <option value="rating">{t('results.sortRating')}</option>
@@ -1009,14 +1170,199 @@ export default function ResultPage() {
             </div>
           </div>
 
-        {/* Compact Collapsible Active Filters Bar (Only when active filters or quiz answers exist) */}
-        {(activeFilterPills.length > 0 || quizAnswerPills.length > 0) && (
-          <div className="mx-4 md:mx-8 -mt-3 mb-5">
+        {/* Inline Persistent Profile Quick-Edit Bar (visible whenever quiz answers exist) */}
+        {quizAnswerPills.length > 0 && (
+          <div className="mx-4 md:mx-8 -mt-3 mb-4 bg-white/95 backdrop-blur-sm border border-[#E5D7C6] rounded-2xl p-3 sm:p-3.5 shadow-2xs space-y-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
+              <div className="flex items-center gap-2 text-stone-700">
+                <Sparkles className="w-3.5 h-3.5 text-[#C2613C] shrink-0" />
+                <span className="font-bold text-stone-900 tabular-nums">
+                  {t('results.exactSummary', {
+                    exact: relaxationInfo ? relaxationInfo.exact.length : recommendations.length,
+                    total: recommendations.length,
+                    defaultValue: `${relaxationInfo ? relaxationInfo.exact.length : recommendations.length} of ${recommendations.length} exact matches`,
+                  })}
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleEditVibe()}
+                  className="font-bold text-[#C2613C] hover:text-[#A84926] transition-colors cursor-pointer min-h-[32px] px-1.5"
+                >
+                  {t('results.editQuiz', { defaultValue: 'Edit quiz' })}
+                </button>
+                <span className="text-stone-300" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeCategory) {
+                      clearCategoryProfile(activeCategory);
+                      trackEvent('quiz_profile_reset', { category: activeCategory, city: city || 'marrakech' });
+                    } else {
+                      useExploreStore.setState({ quizAnswers: {} });
+                    }
+                    setEditingQuestionId(null);
+                  }}
+                  className="font-semibold text-stone-500 hover:text-[#C2613C] transition-colors cursor-pointer min-h-[32px] px-1"
+                >
+                  {t('results.resetProfile', { defaultValue: 'Reset' })}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {quizAnswerPills.map((pill) => (
+                <div key={pill.questionId} className="relative">
+                  <div
+                    onClick={() => setEditingQuestionId(editingQuestionId === pill.questionId ? null : pill.questionId)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setEditingQuestionId(editingQuestionId === pill.questionId ? null : pill.questionId);
+                      }
+                    }}
+                    className={cn(
+                      "px-3 py-1.5 bg-[#FAF3EA] border rounded-full text-xs font-bold text-stone-800 inline-flex items-center gap-1.5 cursor-pointer transition-all min-h-[36px]",
+                      editingQuestionId === pill.questionId
+                        ? "border-[#C2613C] ring-1 ring-[#C2613C]/30"
+                        : "border-[#D9CCA8] hover:border-[#C2613C]"
+                    )}
+                    title={t('results.clickToEditAnswer')}
+                  >
+                    <span>{pill.label}</span>
+                    <ChevronDown className={cn("w-3 h-3 text-stone-400 transition-transform", editingQuestionId === pill.questionId && "rotate-180")} />
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); pill.onRemove(); }}
+                      className="hover:text-[#C2613C] p-0.5 cursor-pointer text-stone-400 ms-0.5"
+                      aria-label={`Remove ${pill.label}`}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+
+                  {/* Mini-selector: switch this answer and instantly re-score */}
+                  <AnimatePresence>
+                    {editingQuestionId === pill.questionId && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        onClick={(e) => e.stopPropagation()}
+                        className="absolute top-full start-0 mt-1.5 z-40 bg-white rounded-xl shadow-xl border border-[#E7DFD3] p-2 min-w-[230px] max-w-[290px] space-y-1"
+                      >
+                        <div className="text-[10px] font-black uppercase tracking-wider text-stone-400 px-2 pb-1">{pill.question.question}</div>
+                        {pill.question.options.map(opt => {
+                          const currentValue = quizAnswers[pill.questionId];
+                          const currentIds = Array.isArray(currentValue) ? currentValue : [currentValue];
+                          const isSelected = pill.question.multiSelect
+                            ? (currentIds || []).includes(opt.id)
+                            : currentValue === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (pill.question.multiSelect) {
+                                  const arr = Array.isArray(currentValue) ? [...currentValue] : [];
+                                  const next = arr.includes(opt.id) ? arr.filter(v => v !== opt.id) : [...arr, opt.id];
+                                  setQuizAnswer(pill.questionId, next);
+                                } else {
+                                  // Decision-tree: switching a Root drops old branch answers
+                                  if (BRANCH_ROOT_IDS.has(pill.questionId) && quizAnswers[pill.questionId] !== opt.id) {
+                                    const cleaned = { ...quizAnswers };
+                                    getFollowUpIdsForRoot(pill.questionId).forEach(id => delete cleaned[id]);
+                                    useExploreStore.setState({ quizAnswers: cleaned });
+                                  }
+                                  setQuizAnswer(pill.questionId, opt.id);
+                                  setEditingQuestionId(null);
+                                }
+                                trackEvent('quiz_quick_edit', {
+                                  category: activeCategory || 'unknown',
+                                  question_id: pill.questionId,
+                                  action: 'change',
+                                  option_id: opt.id,
+                                });
+                              }}
+                              className={cn(
+                                "w-full text-start px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer",
+                                isSelected ? "bg-[#C2613C] text-white" : "text-stone-700 hover:bg-[#FAF3EA]"
+                              )}
+                            >
+                              {opt.icon && <span>{opt.icon}</span>}
+                              <span className="flex-1">{opt.label}</span>
+                              {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Smart Closest-Match Relaxation Banner when strict answers yield < 3 exact matches */}
+        {relaxationInfo?.shouldShowClosest && relaxationInfo.relaxedCriterion && (
+          <div className="mx-4 md:mx-8 mb-5 px-4 py-3 bg-[#FAF5EC] border border-[#E5D4BA] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-700">
+            <div className="space-y-0.5 min-w-0">
+              <div className="font-bold text-stone-900">
+                {t('results.closestMatchesHeading', {
+                  exact: relaxationInfo.exact.length,
+                  defaultValue:
+                    relaxationInfo.exact.length === 0
+                      ? 'Showing your closest matches'
+                      : `Showing ${relaxationInfo.exact.length} exact + closest matches`,
+                })}
+              </div>
+              <p className="text-stone-600 leading-snug">
+                {t('results.relaxedNotice', {
+                  label: relaxationInfo.relaxedCriterion.label,
+                  defaultValue: `Relaxed “${relaxationInfo.relaxedCriterion.label}” first so you still see strong options ranked by % match.`,
+                })}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const targetId = relaxationInfo.relaxedCriterion!.questionId;
+                const val = quizAnswers[targetId];
+                if (BRANCH_ROOT_IDS.has(targetId)) {
+                  const cleaned = { ...quizAnswers };
+                  getFollowUpIdsForRoot(targetId).forEach(id => delete cleaned[id]);
+                  useExploreStore.setState({ quizAnswers: cleaned });
+                }
+                setQuizAnswer(targetId, Array.isArray(val) ? [] : null);
+                trackEvent('quiz_quick_edit', {
+                  category: activeCategory || 'unknown',
+                  question_id: targetId,
+                  action: 'relax_remove',
+                });
+              }}
+              className="shrink-0 min-h-[38px] px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF3F0] border border-[#D8C3A5] hover:border-[#C2613C] text-stone-800 hover:text-[#C2613C] font-bold text-xs transition-colors cursor-pointer self-start sm:self-center"
+            >
+              {t('results.removeConstraint', {
+                label: relaxationInfo.relaxedCriterion.label,
+                defaultValue: `Remove “${relaxationInfo.relaxedCriterion.label}”`,
+              })}
+            </button>
+          </div>
+        )}
+
+        {/* Compact Collapsible Manual Filters Bar (Only when manual filters exist) */}
+        {activeFilterPills.length > 0 && (
+          <div className="mx-4 md:mx-8 -mt-1 mb-5">
             <div className="flex items-center justify-between text-xs px-3.5 py-2 bg-white/90 backdrop-blur-sm border border-[#E7DFD3] rounded-xl text-stone-600 shadow-2xs">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 font-bold text-stone-800">
                   <Filter className="w-3.5 h-3.5 text-[#C2613C]" />
-                  <span>{t('results.activeCriteriaApplied', { count: activeFilterPills.length + quizAnswerPills.length })}</span>
+                  <span>{t('results.activeCriteriaApplied', { count: activeFilterPills.length })}</span>
                 </span>
                 <span className="text-stone-300 hidden sm:inline">·</span>
                 <button
@@ -1032,13 +1378,12 @@ export default function ResultPage() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="font-bold text-stone-400 hover:text-[#C2613C] transition-colors cursor-pointer text-[11px] shrink-0 ml-2"
+                className="font-bold text-stone-400 hover:text-[#C2613C] transition-colors cursor-pointer text-[11px] shrink-0 ms-2"
               >
                 {t('results.clearAll')}
               </button>
             </div>
 
-            {/* Collapsible tags drawer */}
             <AnimatePresence>
               {showActiveDetails && (
                 <motion.div
@@ -1049,83 +1394,6 @@ export default function ResultPage() {
                   className="overflow-hidden mt-2"
                 >
                   <div className="flex flex-wrap items-center gap-2 p-3 bg-white/95 backdrop-blur-sm rounded-2xl border border-[#EADBCE] shadow-2xs">
-                    {/* Quiz Answer Pills */}
-                    {quizAnswerPills.map((pill) => (
-                      <div key={pill.questionId} className="relative">
-                        <span
-                          onClick={() => setEditingQuestionId(editingQuestionId === pill.questionId ? null : pill.questionId)}
-                          className="px-2.5 py-1 bg-[#FAF3EA] border border-[#D9CCA8] rounded-full text-xs font-bold text-stone-800 flex items-center gap-1.5 cursor-pointer hover:border-[#C2613C] transition-all"
-                          title={t('results.clickToEditAnswer')}
-                        >
-                          <span>{pill.label}</span>
-                          <button
-                            onClick={(e) => { e.stopPropagation(); pill.onRemove(); }}
-                            className="hover:text-[#C2613C] p-0.5 cursor-pointer text-stone-400"
-                            aria-label={`Remove ${pill.label}`}
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        </span>
-
-                        {/* Mini-selector: switch this answer and instantly re-score */}
-                        <AnimatePresence>
-                          {editingQuestionId === pill.questionId && (
-                            <motion.div
-                              initial={{ opacity: 0, y: -4 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -4 }}
-                              onClick={(e) => e.stopPropagation()}
-                              className="absolute top-full left-0 mt-1 z-40 bg-white rounded-xl shadow-xl border border-[#E7DFD3] p-2 min-w-[230px] space-y-1"
-                            >
-                              <div className="text-[10px] font-black uppercase tracking-wider text-stone-400 px-2 pb-1">{pill.question.question}</div>
-                              {pill.question.options.map(opt => {
-                                const currentValue = quizAnswers[pill.questionId];
-                                const currentIds = Array.isArray(currentValue) ? currentValue : [currentValue];
-                                const isSelected = pill.question.multiSelect
-                                  ? (currentIds || []).includes(opt.id)
-                                  : currentValue === opt.id;
-                                return (
-                                  <button
-                                    key={opt.id}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      if (pill.question.multiSelect) {
-                                        const arr = Array.isArray(currentValue) ? [...currentValue] : [];
-                                        const next = arr.includes(opt.id) ? arr.filter(v => v !== opt.id) : [...arr, opt.id];
-                                        setQuizAnswer(pill.questionId, next);
-                                      } else {
-                                        // Decision-tree: switching the Root drops old branch answers
-                                        if (pill.questionId === THINGS_TREE_ROOT_ID && quizAnswers[pill.questionId] !== opt.id) {
-                                          const cleaned = { ...quizAnswers };
-                                          THINGS_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete cleaned[id]);
-                                          useExploreStore.setState({ quizAnswers: cleaned });
-                                        } else if (pill.questionId === FOOD_TREE_ROOT_ID && quizAnswers[pill.questionId] !== opt.id) {
-                                          const cleaned = { ...quizAnswers };
-                                          FOOD_TREE_FOLLOW_UP_QUESTION_IDS.forEach(id => delete cleaned[id]);
-                                          useExploreStore.setState({ quizAnswers: cleaned });
-                                        }
-                                        setQuizAnswer(pill.questionId, opt.id);
-                                        setEditingQuestionId(null);
-                                      }
-                                    }}
-                                    className={cn(
-                                      "w-full text-left px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer",
-                                      isSelected ? "bg-[#C9A84C] text-white" : "text-stone-600 hover:bg-[#FAF3EA]"
-                                    )}
-                                  >
-                                    {opt.icon && <span>{opt.icon}</span>}
-                                    <span>{opt.label}</span>
-                                    {isSelected && <Check className="w-3 h-3 ml-auto" />}
-                                  </button>
-                                );
-                              })}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    ))}
-
-                    {/* Manual Active Filter Pills */}
                     {activeFilterPills.map((pill) => (
                       <span
                         key={pill.key}
@@ -1133,6 +1401,7 @@ export default function ResultPage() {
                       >
                         <span>{pill.label}</span>
                         <button
+                          type="button"
                           onClick={pill.onRemove}
                           className="hover:text-[#C2613C] p-0.5 cursor-pointer text-stone-400"
                           aria-label={`Remove ${pill.label}`}
@@ -1161,14 +1430,27 @@ export default function ResultPage() {
               liveStatus = null;
             }
 
-            // Match quality badge (95-100 Perfect, 75-94 Great, 50-74 Good, below 50 none)
+            // Clean numeric % Match badge — ONLY shown when the user has an active quiz profile
             const matchPct = (item as any).matchPercentage as number | undefined;
-            const matchBadge = typeof matchPct === 'number' && matchPct >= 50
-              ? matchPct >= 95
-                ? { label: t('results.perfectMatch'), emoji: '🟢', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
-                : matchPct >= 75
-                  ? { label: t('results.greatMatch'), emoji: '🟡', cls: 'bg-[#C9A84C]/10 text-[#8A6D1F] border-[#C9A84C]/30' }
-                  : { label: t('results.goodMatch'), emoji: '🟠', cls: 'bg-amber-50 text-amber-700 border-amber-200' }
+            const matchTier = typeof matchPct === 'number' ? getTierForScore(matchPct) : 'low';
+            const matchBadge = hasActiveQuizAnswers && typeof matchPct === 'number' && matchPct >= 45
+              ? matchTier === 'strong'
+                ? {
+                    pct: matchPct,
+                    tierLabel: t('results.tierStrong', { defaultValue: 'Strong' }),
+                    cls: 'bg-[#1F5A3B]/10 text-[#1F5A3B] border-[#1F5A3B]/25',
+                  }
+                : matchTier === 'good'
+                  ? {
+                      pct: matchPct,
+                      tierLabel: t('results.tierGood', { defaultValue: 'Good' }),
+                      cls: 'bg-[#C9A84C]/12 text-[#7A5E14] border-[#C9A84C]/35',
+                    }
+                  : {
+                      pct: matchPct,
+                      tierLabel: t('results.tierClose', { defaultValue: 'Close' }),
+                      cls: 'bg-amber-50 text-amber-800 border-amber-200',
+                    }
               : null;
 
             const personalStayFit = hasStayFitProfile
@@ -1177,15 +1459,17 @@ export default function ResultPage() {
 
             const rawCardHref = (() => {
               if (activeCategory === 'things-to-do') {
-                const activitySlug = getActivityById(item.id)?.slug || item.id;
-                return `/things/${(city || 'marrakech').toLowerCase()}/${activitySlug}`;
+                const activitySlug = (item as any).slug || item.id;
+                return `/things/${targetCityKey}/${activitySlug}`;
               }
               const placeCategory = normalizePlaceCategory(activeCategory);
               if (placeCategory) {
-                const url = getPlaceUrlById(placeCategory, item.id);
-                if (url) return url;
+                const slugEntry = citySlugMap.get(String(item.id));
+                if (slugEntry) {
+                  return buildPlaceUrl(slugEntry.city || targetCityKey, placeCategory, slugEntry.slug);
+                }
               }
-              return `/finder/${(city || 'marrakech').toLowerCase()}/${item.id}`;
+              return `/finder/${targetCityKey}/${item.id}`;
             })();
             const cardHref = lp(rawCardHref);
 
@@ -1199,44 +1483,143 @@ export default function ResultPage() {
                 className="group bg-[#FAF6EE] hover:bg-white border border-[#E9E1D4] hover:border-[#D9CCA8] rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer overflow-hidden"
               >
                 <div className="flex flex-col md:flex-row gap-5 items-stretch">
-                  {/* Left Column: No-Image Slot — category icon + Google Maps photos link */}
-                  <div className="w-full md:w-[300px] lg:w-[320px] h-52 md:h-auto shrink-0 relative rounded-xl overflow-hidden
-                    bg-gradient-to-br from-[#F5EDE4] to-[#EDE0D0] border border-[#E2D4C2]
-                    flex flex-col items-center justify-center gap-3 p-5 text-center min-h-[190px]">
-
-                    {/* Subtle geometric texture */}
-                    <div className="absolute inset-0 bg-[radial-gradient(#C9A84C_0.5px,transparent_0.5px)] [background-size:18px_18px] opacity-10 pointer-events-none" />
-
-                    {/* Category Icon */}
-                    <div className="relative z-10 w-12 h-12 rounded-full bg-white/80 border border-[#D9C8B0] flex items-center justify-center shadow-sm">
-                      {activeCategory === 'food' ? (
-                        <Utensils className="w-5 h-5 text-[#C2613C]" />
-                      ) : activeCategory === 'sleep' ? (
-                        <Home className="w-5 h-5 text-[#D99A30]" />
-                      ) : activeCategory === 'shopping' ? (
-                        <ShoppingBag className="w-5 h-5 text-[#C9A84C]" />
-                      ) : (
-                        <MapPin className="w-5 h-5 text-[#C2613C]" />
-                      )}
-                    </div>
-
-                    {/* Neighborhood label */}
-                    <span className="relative z-10 text-[11px] font-bold text-[#8C7A6B] uppercase tracking-wider line-clamp-1">
-                      {item.neighborhood || (activeCategory === 'food' ? t('results.fallbackTypeFood') : activeCategory === 'sleep' ? t('results.fallbackTypeSleep') : activeCategory === 'shopping' ? t('results.fallbackTypeShopping') : t('results.fallbackTypeThings'))}
-                    </span>
-
-                    {/* See photos link */}
-                    <a
-                      href={item.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name || item.title} ${item.city || city || ''} Morocco`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#29231F] text-[11px] font-bold border border-[#D9C8B0] hover:bg-stone-900 hover:text-white hover:border-stone-900 transition-all duration-200 cursor-pointer"
+                  {/* Left Column: Architectural & Decision Snapshot Card (reserved slot for future Places photos) */}
+                  <div className="w-full md:w-[300px] lg:w-[320px] shrink-0 relative rounded-xl overflow-hidden bg-gradient-to-br from-[#F7F1E5] via-[#F2E9DA] to-[#EAE0CD] border border-[#E2D4C2] flex flex-col justify-between p-4 sm:p-5 min-h-[184px]">
+                    {/* Subtle Moroccan zellige dot grid & architectural arch motif */}
+                    <div className="absolute inset-0 bg-[radial-gradient(#C9A84C_0.55px,transparent_0.55px)] [background-size:18px_18px] opacity-15 pointer-events-none" />
+                    <svg
+                      viewBox="0 0 220 120"
+                      className="pointer-events-none absolute -bottom-2 right-0 w-40 h-24 opacity-[0.12] text-[#8C6A3B]"
+                      fill="none"
+                      aria-hidden="true"
                     >
-                      <MapPin className="w-3 h-3 text-[#C2613C]" />
-                      <span>{t('results.seePhotosMaps')}</span>
-                      <ExternalLink className="w-2.5 h-2.5 opacity-60" />
-                    </a>
+                      <path
+                        d="M35 120 V68 Q35 28 75 20 Q115 28 115 68 V120 M125 120 V74 Q125 44 155 38 Q185 44 185 74 V120"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                      />
+                    </svg>
+
+                    {(() => {
+                      const uiCopy = getPlaceUiCopy(lang);
+                      if (activeCategory === 'sleep') {
+                        const rawEur = getStayPrice(item);
+                        const cleanMad = rawEur > 0 ? getStayPriceMad(rawEur) : 0;
+                        const { primaryMad, secondaryEur } = formatStayDualPrice(rawEur, cleanMad);
+                        const typeKey = String(item.type || '').toLowerCase();
+                        const typeLabel = uiCopy.stay.propertyTypes[typeKey] || uiCopy.stay.defaultStayType;
+                        const snapshotPerks = [
+                          item.freeCancellation ? uiCopy.stay.chips.freeCancellation : null,
+                          item.hasBreakfast ? uiCopy.stay.chips.breakfastIncluded : null,
+                          item.hasPool ? uiCopy.stay.chips.swimmingPool : null,
+                          item.nearBeach ? uiCopy.stay.nearby.categories.beach : null,
+                        ].filter((x): x is string => Boolean(x)).slice(0, 3);
+
+                        return (
+                          <>
+                            <div className="relative z-10 flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/90 border border-[#DCCCB4] px-2.5 py-1 text-[11px] font-bold text-[#173042] shadow-2xs">
+                                <Home className="w-3.5 h-3.5 text-[#C85A32]" />
+                                <span>{typeLabel}</span>
+                              </span>
+                              {item.neighborhood && (
+                                <span className="text-[11px] font-semibold text-[#6F5E4D] truncate max-w-[140px]">
+                                  {item.neighborhood}
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="relative z-10 my-3">
+                              {primaryMad ? (
+                                <div>
+                                  <div className="flex items-baseline gap-1.5">
+                                    <span className="text-2xl font-extrabold text-[#142333] tabular-nums tracking-tight">
+                                      {primaryMad}
+                                    </span>
+                                    {secondaryEur && (
+                                      <span className="text-xs font-semibold text-[#6B5E50] tabular-nums">
+                                        ({secondaryEur})
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className="text-[11px] font-medium text-[#726252]">
+                                    {uiCopy.stay.booking.estimatedNightly}
+                                  </span>
+                                </div>
+                              ) : (
+                                <div className="text-sm font-bold text-[#142333]">
+                                  {typeLabel} · {item.neighborhood || currentCityName}
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="relative z-10 flex flex-wrap gap-1.5">
+                              {snapshotPerks.length > 0 ? (
+                                snapshotPerks.map((perk) => (
+                                  <span
+                                    key={perk}
+                                    className="inline-flex items-center gap-1 rounded-md bg-white/85 border border-[#DFD2BC] px-2 py-0.5 text-[11px] font-semibold text-[#2E4032]"
+                                  >
+                                    <Check className="w-3 h-3 text-[#1F5A3B]" />
+                                    <span>{perk}</span>
+                                  </span>
+                                ))
+                              ) : (
+                                <span className="inline-flex items-center gap-1 rounded-md bg-white/85 border border-[#DFD2BC] px-2 py-0.5 text-[11px] font-semibold text-[#5C4E3E]">
+                                  <MapPin className="w-3 h-3 text-[#C85A32]" />
+                                  <span>{item.neighborhood || currentCityName}</span>
+                                </span>
+                              )}
+                            </div>
+                          </>
+                        );
+                      }
+
+                      const fallbackLabel =
+                        activeCategory === 'food'
+                          ? t('results.fallbackTypeFood')
+                          : activeCategory === 'shopping'
+                            ? t('results.fallbackTypeShopping')
+                            : t('results.fallbackTypeThings');
+                      const typeDisplay = (item.type || item.primaryCuisine || fallbackLabel)
+                        .toString()
+                        .replace(/-/g, ' ');
+
+                      return (
+                        <>
+                          <div className="relative z-10 flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/90 border border-[#DCCCB4] px-2.5 py-1 text-[11px] font-bold text-[#173042] capitalize shadow-2xs">
+                              {activeCategory === 'food' ? (
+                                <Utensils className="w-3.5 h-3.5 text-[#C2613C]" />
+                              ) : activeCategory === 'shopping' ? (
+                                <ShoppingBag className="w-3.5 h-3.5 text-[#C9A84C]" />
+                              ) : (
+                                <MapPin className="w-3.5 h-3.5 text-[#C2613C]" />
+                              )}
+                              <span>{typeDisplay}</span>
+                            </span>
+                          </div>
+
+                          <div className="relative z-10 my-3">
+                            <span className="block text-[11px] font-bold text-[#7A6855] uppercase tracking-wider">
+                              {item.neighborhood || currentCityName}
+                            </span>
+                            {item.priceRange && (
+                              <span className="mt-1 block text-base font-bold text-[#142333] tabular-nums">
+                                {item.priceRange}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="relative z-10 flex items-center justify-between text-[11px] font-semibold text-[#5C4E3E]">
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="w-3 h-3 text-[#C85A32]" />
+                              <span>{currentCityName}</span>
+                            </span>
+                          </div>
+                        </>
+                      );
+                    })()}
                   </div>
 
                   {/* Right Column: Content */}
@@ -1315,9 +1698,12 @@ export default function ResultPage() {
                             {stayFitCopy.trigger.badgeMatch(personalStayFit.matchPercent)}
                           </span>
                         )}
-                        {matchBadge && (
-                          <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold normal-case tracking-normal border", matchBadge.cls)}>
-                            {matchBadge.emoji} {matchBadge.label}
+                        {!(personalStayFit && personalStayFit.confirmedCount > 0) && matchBadge && (
+                          <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold normal-case tracking-normal border tabular-nums", matchBadge.cls)}>
+                            {t('results.matchPercentLabel', {
+                              pct: matchBadge.pct,
+                              defaultValue: `${matchBadge.pct}% match`,
+                            })} · {matchBadge.tierLabel}
                           </span>
                         )}
                         <MapPin className="w-3.5 h-3.5 text-stone-400 shrink-0" />
@@ -1326,8 +1712,8 @@ export default function ResultPage() {
                           <span
                             title={
                               (item as any).distanceOrigin === 'gps'
-                                ? 'Straight-line distance from your location'
-                                : 'Straight-line distance from city center'
+                                ? t('results.distanceGpsTooltip', { defaultValue: 'Straight-line distance from your location' })
+                                : t('results.distanceCenterTooltip', { defaultValue: 'Straight-line distance from city center' })
                             }
                             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold normal-case tracking-normal border bg-[#FAF3F0] text-[#C86D51] border-[#C86D51]/30"
                           >
