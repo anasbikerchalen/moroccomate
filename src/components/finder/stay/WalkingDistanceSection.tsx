@@ -95,14 +95,14 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
             const hasDrive = nearbyPlaces.some((p) => p.travel_mode === 'drive' || (p.travel_time_minutes ?? p.walking_time_minutes) > 35);
             return (
               <div className="mb-4 flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#b45309]/10 text-[#a14006]">
-                  <Footprints className="w-5 h-5 text-[#a14006]" />
+                <div className="mm-icon-tile !w-9 !h-9 !rounded-xl shrink-0 bg-[#EEF2E6] border border-[#D4DEC2] text-[#5E6D3B]">
+                  <Footprints className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
+                  <h2 className="font-serif text-2xl font-bold tracking-tight text-[#1F241D]">
                     {hasDrive ? ui.stay.nearby.landmarksTitle : ui.stay.nearby.walkingTitle}
                   </h2>
-                  <p className="text-sm text-[#736554]">
+                  <p className="text-sm text-[#615B52]">
                     {hasDrive ? ui.stay.nearby.driveSubtitle : ui.stay.nearby.walkSubtitle}
                   </p>
                 </div>
@@ -121,11 +121,11 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
 
         {/* Right Column: "What's nearby" List */}
         <div className="flex flex-col justify-start lg:col-span-5 lg:pl-2">
-          <h3 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
+          <h3 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[#1F241D]">
             {ui.stay.nearby.whatsNearby}
           </h3>
 
-          <div className="divide-y divide-[#ece3d4] rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] shadow-xs">
+          <div className="mm-tactile-card !rounded-2xl divide-y divide-[#EFE7DA] overflow-hidden">
             {nearbyPlaces.map((place, idx) => {
               const theme = getCategoryTheme(place.category, idx);
               const isHovered = hoveredPlaceId === place.id;
@@ -136,13 +136,13 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
                   onMouseEnter={() => setHoveredPlaceId(place.id)}
                   onMouseLeave={() => setHoveredPlaceId(null)}
                   className={`flex items-center justify-between p-4 transition-all duration-200 cursor-pointer ${
-                    isHovered ? 'bg-[#f4ece0]' : 'hover:bg-[#f8f3eb]'
+                    isHovered ? 'bg-[#EEF2E6]/65' : 'hover:bg-[#FAF7F2]'
                   }`}
                 >
                   {/* Left: Avatar Icon + Name + Category */}
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full shadow-xs ${theme.bg} ${theme.text}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-xs ${theme.bg} ${theme.text}`}
                     >
                       <StayIcon
                         name={place.icon || place.category}
@@ -151,21 +151,21 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
                       />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-base font-semibold text-[#1c1917] truncate">
+                      <h4 className="text-base font-semibold text-[#1F241D] truncate">
                         {place.name}
                       </h4>
-                      <p className="text-xs text-[#786b5b] truncate">
+                      <p className="text-xs text-[#615B52] truncate">
                         {getLocalizedCategoryLabel(place.category)}
                       </p>
                     </div>
                   </div>
 
                   {/* Right: Walk or Drive Icon + Minutes */}
-                  <div className="flex shrink-0 items-center gap-1.5 pl-3 text-sm font-semibold text-[#302820] tabular-nums">
+                  <div className="flex shrink-0 items-center gap-1.5 pl-3 text-sm font-semibold text-[#1F241D] tabular-nums">
                     {(place.travel_mode === 'drive' || (place.travel_time_minutes ?? place.walking_time_minutes) > 35) ? (
-                      <Car className="w-4 h-4 text-[#8a7a69]" />
+                      <Car className="w-4 h-4 text-[#5E6D3B]" />
                     ) : (
-                      <Footprints className="w-4 h-4 text-[#8a7a69]" />
+                      <Footprints className="w-4 h-4 text-[#5E6D3B]" />
                     )}
                     <span>{formatNearbyTravelLabel(place, lang)}</span>
                   </div>

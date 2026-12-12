@@ -14,11 +14,20 @@
  * - locationFeel:     'medina-heart' | 'ville-nouvelle' | 'countryside'
  * - groupTypes:       'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
  * - safetyLevel:      1 | 2 | 3 | 4 | 5
- * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'bank_transfer'
- * - amenities:        'pool' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly'
- * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'fireplace' | 'courtyard-view' | 'mountain-view' | 'sea-view' | 'patio-access'
+ * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ * - dietaryOptions:   'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ * - coupleIdPolicy:   'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
  * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
  * - archetypeAffinity:'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury'
+ *
+ * FIT CHECK & STAY PAGE CONSISTENCY RULES:
+ * - neighborhood: use exact names from touristic_organization.md for this city.
+ * - locationFeel & nearMedina: set nearMedina: false when locationFeel is 'ville-nouvelle' or 'countryside'.
+ * - Stay-Fit booleans (hasHeatedPool, hasAirportTransfer, acceptsCmiCard, has24hReception, hasWorkspace):
+ *   use true/false ONLY when verified; leave as null (and coupleIdPolicy: 'check-directly') when unconfirmed.
+ * - Keep description, vibeTags, and roomTypes[].view descriptive even when normalizing array tokens.
  *
  * BLANK COPY-PASTE TEMPLATE FOR NEW ENTRIES:
  * {
@@ -27,12 +36,13 @@
  *   name: '',
  *   neighborhood: 'Medina',
  *   description: '',
- *   price: 850,
+ *   pricePerNight: 850,
  *   lifestyle: 'balanced',
  *   type: 'riad',
  *   locationFeel: 'medina-heart',
  *   safetyLevel: 5,
  *   groupTypes: ['solo', 'couple', 'friends'],
+ *   amenities: ['breakfast', 'ac', 'heating', 'wifi', 'rooftop', 'ensuite'],
  *   hasPool: false,
  *   hasBreakfast: true,
  *   hasAC: true,
@@ -41,11 +51,14 @@
  *   hasEnsuite: true,
  *   hasRestaurant: false,
  *   hasBar: false,
+ *   servesAlcohol: false,
  *   hasGym: false,
  *   hasElevator: false,
  *   hasLaundryService: true,
  *   hasRoomService: false,
  *   petFriendly: false,
+ *   isWheelchairAccessible: false,
+ *   accessibilityDetails: '',
  *   taxesIncluded: true,
  *   freeCancellation: true,
  *   kidsStayFree: false,
@@ -72,11 +85,21 @@
  *     airportTransfer: 'Available upon request',
  *     contact: ''
  *   },
- *   roomFeatures: ['courtyard-view'],
+ *   roomFeatures: ['courtyard-view', 'soundproof'],
  *   roomTypes: [{ name: 'Standard Double Room', view: 'Courtyard view', price: 850, beds: '1 Double bed', size: '20 sqm', available: true }],
  *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *   googleRating: 4.7,
- *   googleReviewCount: 200
+ *   googleReviewCount: 200,
+ *   // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ *   // Multi-platform reviews holder (hidden on UI until populated)
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  * =========================================================================
  */
@@ -86,20 +109,20 @@ import type { SleepListing } from '../types'
  * SLEEP LISTING DATA TEMPLATE (Copy this for your search agent)
  * -------------------------------------------------------------
  * {
- *   "id": "city-sleep-XX",
- *   "name": "",
- *   "type": "riad | hotel | villa | hostel | apartment | guesthouse",
- *   "neighborhood": "",
- *   "city": "[city]",
- *   "description": "",
- *   "pricePerNight": 0,
- *   "lifestyle": "lean | balanced | premium",
+ *   'id': 'city-sleep-XX',
+ *   'name': '',
+ *   'type': 'riad | dar | hotel | kasbah | desert-camp | guesthouse | hostel | resort | apartment | villa | lodge',
+ *   'neighborhood': '', // MUST match exact name from touristic_organization.md for this city
+ *   'city': '[city]',
+ *   'description': '', // Keep rich details (hammam, spa, garden, tours, pool) even when amenities use tokens
+ *   'pricePerNight': 0,
+ *   'lifestyle': 'lean | balanced | premium',
  *
  *   // ═══════════════════════════════════════════════════
  *   // IMAGES — now fetched from Google Places API via googlePlaceId
  *   // ═══════════════════════════════════════════════════
  *   // REMOVED: images: ['url1', 'url2', 'url3']
- *   // Instead, just add: // googlePlaceId: "ChIJ..."
+ *   // Instead, just add: // googlePlaceId: 'ChIJ...'
  *   // Frontend uses googlePlaceId to call Google Places API → gets photo_reference → builds <img> URLs
  *
  *   // ═══════════════════════════════════════════════════
@@ -119,7 +142,7 @@ import type { SleepListing } from '../types'
  *   hotelguruReviewCount: [number],
  *
  *   // ═══════════════════════════════════════════════════
- *   // BOOLEAN AMENITIES
+ *   // BOOLEAN AMENITIES & LOCATION
  *   // ═══════════════════════════════════════════════════
  *
  *   hasPool: true | false,
@@ -130,20 +153,38 @@ import type { SleepListing } from '../types'
  *   hasEnsuite: true | false,
  *   hasRestaurant: true | false,
  *   hasBar: true | false,
+ *   servesAlcohol: true | false, // Required by Fit Check dining filter (dry vs bar/alcohol)
  *   hasGym: true | false,
  *   hasElevator: true | false,
  *   hasLaundryService: true | false,
  *   hasRoomService: true | false,
  *   petFriendly: true | false,
  *   isWheelchairAccessible: true | false,
+ *   accessibilityDetails: '', // Optional step-free / ground-floor room notes for Fit Check
  *   taxesIncluded: true | false,
  *   freeCancellation: true | false,
  *   kidsStayFree: true | false,
+ *   isHiddenGem: false, // Optional true | false
  *
- *   nearMedina: true | false,
+ *   nearMedina: true | false, // Must be false if locationFeel is 'ville-nouvelle' or 'countryside'
  *   nearBeach: true | false,
  *   nearMosque: true | false,
+ *   locationFeel: 'medina-heart' | 'ville-nouvelle' | 'countryside',
  *   safetyLevel: 1 | 2 | 3 | 4 | 5,
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // STAY-FIT QUIZ FIELDS (Fit Check Tool)
+ *   // ═══════════════════════════════════════════════════
+ *   // Only set true/false/array values when verified; use null / [] / 'check-directly' when unconfirmed.
+ *   // IMPORTANT: Do NOT guess false when unknown — Fit Check treats false as a hard mismatch, while null prompts the guest.
+ *
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // Allowed: 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // Allowed: 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
  *
  *   // ═══════════════════════════════════════════════════
  *   // TRUST SCORES
@@ -160,17 +201,21 @@ import type { SleepListing } from '../types'
  *
  *   // ═══════════════════════════════════════════════════
  *
- *   amenities: ['wifi', 'pool', 'ac', 'breakfast', 'spa', 'restaurant', 'gym', 'kitchenette', 'parking', 'bar', 'laundry', 'elevator', 'room-service'],
+ *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ *   amenities: ['wifi', 'pool', 'heated-pool', 'ac', 'breakfast', 'rooftop', 'ensuite', 'restaurant', 'gym', 'airport-transfer', 'workspace', '24h-reception'],
  *   tip: '[Short insider tip]',
- *   vibeTags: ['Authentic', 'Quiet', 'Modern'],
- *   locationSummary: 'Beachfront | City Center | Medina | Airport Area | Residential | Tourist Zone',
+ *   vibeTags: ['Authentic', 'Quiet', 'Modern'], // Include Hammam, Spa, Garden if applicable
+ *   tags: ['riad', 'medina', 'breakfast', 'rooftop', 'ac', 'wifi'],
+ *   locationSummary: 'Beachfront | City Center | Medina | Countryside | Residential | Tourist Zone',
  *   availabilityText: 'Available tonight | Only 2 rooms left | Available on selected dates',
  *   googleMapsUrl: 'https://maps.google.com/?q=[Name]+[City]',
  *   address: '[Full street address, City, Postal Code, Morocco]',
+ *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *
- *   paymentMethods: ['card', 'cash'],
+ *   // Allowed paymentMethods: 'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ *   paymentMethods: ['credit_card', 'cash'],
  *   languagesSpoken: ['Arabic', 'French', 'English', 'Spanish', 'German'],
- *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly'],
+ *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly', 'nature-lover'],
  *
  *   // ═══════════════════════════════════════════════════
  *
@@ -189,6 +234,7 @@ import type { SleepListing } from '../types'
  *     checkOut: 'Before 11:00',
  *     luggageStorage: 'Free | Paid | None',
  *     parking: 'Free on-site | Nearby public | Valet',
+ *     airportTransfer: 'Available upon request | Not available',
  *     contact: '+212 XXXXXXXXX'
  *   },
  *
@@ -196,10 +242,12 @@ import type { SleepListing } from '../types'
  *   // ROOM FEATURES & TYPES
  *   // ═══════════════════════════════════════════════════
  *
- *   roomFeatures: ['soundproof', 'workspace', 'private-balcony', 'ac', 'heating', 'balcony', 'shower-ensuite', 'sea-view', 'garden-view', 'pool-view'],
+ *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
+ *   roomFeatures: ['soundproof', 'workspace', 'courtyard-view'],
  *   roomTypes: [
  *     {
  *       name: 'Double Room',
+ *       view: 'Courtyard view | Garden view | Pool view | City view | Mountain view | Sea view',
  *       price: 500,
  *       beds: '1 Queen',
  *       size: '20m2',
@@ -221,7 +269,7 @@ import type { SleepListing } from '../types'
  *   officialWebsite: 'https://...',
  *   instagramHandle: '@...',
  *
- *   // googlePlaceId: "PLACE_ID_HERE",
+ *   // googlePlaceId: 'PLACE_ID_HERE',
  *
  *   // ═══════════════════════════════════════════════════
  *   // REVIEW HIGHLIGHTS
@@ -233,7 +281,12 @@ import type { SleepListing } from '../types'
  *     families: 'Kid-friendly details...',
  *     business: 'Wi-Fi test details...',
  *     nomad: 'Remote work specific insight...'
- *   }
+ *   },
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // MULTI-PLATFORM REVIEWS HOLDER (hidden on UI until populated)
+ *   // ═══════════════════════════════════════════════════
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  */
 
@@ -247,7 +300,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A sophisticated urban oasis featuring Art Deco elegance and a lush garden setting in the prestigious Anfa district. Known for its glamorous pool scene and refined French-Moroccan atmosphere.',
     pricePerNight: 280,
     lifestyle: 'premium',
-    amenities: ['Lush Garden Pool', 'Art Deco Lounge', 'Gourmet Restaurant', 'Luxury Spa', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'airport-shuttle'],
+    amenities: ['Lush Garden Pool', 'Art Deco Lounge', 'Gourmet Restaurant', 'Luxury Spa', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'airport-shuttle', 'airport-transfer'],
     googleRating: 4.3,
     googleReviewCount: 1565,
     tripadvisorRating: 4.6,
@@ -351,7 +404,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'An intimate 1930s Art Deco mansion in the heart of Gauthier and the Art Deco district. A Relais & Châteaux property offering 16 individually styled rooms and suites, a panoramic rooftop restaurant, and Le Petit Spa with traditional hammam.',
     pricePerNight: 220,
     lifestyle: 'premium',
-    amenities: ['Art Deco Heritage Mansion', 'Rooftop Restaurant', 'Le Petit Spa & Hammam', 'Free Valet Parking', 'Wifi', 'AC', '5-star', 'spa', 'rooftop'],
+    amenities: ['Art Deco Heritage Mansion', 'Rooftop Restaurant', 'Le Petit Spa & Hammam', 'Free Valet Parking', 'Wifi', 'AC', '5-star', 'spa', 'rooftop', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.6,
     googleReviewCount: 469,
     tripadvisorRating: 4.6,
@@ -455,7 +508,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A contemporary oceanfront masterpiece perched above the Atlantic. This resort-style hotel offers unparalleled sunset views, a world-class spa, and the highest standard of luxury service in the city.',
     pricePerNight: 450,
     lifestyle: 'premium',
-    amenities: ['Outdoor Resort Pool', 'Guerlain Spa', 'Ocean-View Terraces', 'Fitness Center', 'Wifi', 'AC', '5-star', 'ocean-view', 'beachfront', 'pool', 'spa', 'airport-shuttle'],
+    amenities: ['Outdoor Resort Pool', 'Guerlain Spa', 'Ocean-View Terraces', 'Fitness Center', 'Wifi', 'AC', '5-star', 'ocean-view', 'beachfront', 'pool', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception'],
     googleRating: 4.5,
     googleReviewCount: 3905,
     tripadvisorRating: 4.4,
@@ -663,7 +716,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A stylish and contemporary urban escape in the heart of Casablanca. This high-design hotel features a rooftop pool, a sophisticated spa, and a rooftop lounge with views over the Art Deco district.',
     pricePerNight: 135,
     lifestyle: 'premium',
-    amenities: ['Rooftop Swimming Pool', 'Rooftop Bar & Grill', 'Full-Service Spa', 'Fitness Center', 'Wifi', 'AC', '5-star', 'pool', 'rooftop-bar', 'spa', 'airport-shuttle'],
+    amenities: ['Rooftop Swimming Pool', 'Rooftop Bar & Grill', 'Full-Service Spa', 'Fitness Center', 'Wifi', 'AC', '5-star', 'pool', 'rooftop-bar', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.3,
     googleReviewCount: 1437,
     tripadvisorRating: 4.4,
@@ -767,7 +820,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Iconic luxury hotel located in the heart of the city, perfectly situated for business and leisure. Known for its historical significance and elegant service.',
     pricePerNight: 200,
     lifestyle: 'premium',
-    amenities: ['pool', 'spa', 'bar', 'gym', 'business-center', 'wifi', '5-star', 'airport-shuttle'],
+    amenities: ['pool', 'spa', 'bar', 'gym', 'business-center', 'wifi', '5-star', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.3,
     googleReviewCount: 3544,
     tripadvisorRating: 4.3,
@@ -871,7 +924,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A striking skyscraper hotel where French "art de vivre" meets Moroccan hospitality. Located opposite the Medina, it offers breathtaking views of the city and the Hassan II Mosque from its contemporary rooms and its famous penthouse bar.',
     pricePerNight: 220,
     lifestyle: 'premium',
-    amenities: ['Panoramic Penthouse Bar', 'Luxury So SPA', 'Gourmet French-Moroccan Dining', 'Indoor Heated Pool', 'Wifi', 'AC', '5-star', 'ocean-view', 'indoor-pool', 'spa', 'rooftop-bar', 'airport-shuttle'],
+    amenities: ['Panoramic Penthouse Bar', 'Luxury So SPA', 'Gourmet French-Moroccan Dining', 'Indoor Heated Pool', 'Wifi', 'AC', '5-star', 'ocean-view', 'indoor-pool', 'spa', 'rooftop-bar', 'airport-shuttle', 'heated-pool', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.4,
     googleReviewCount: 3563,
     tripadvisorRating: 4.5,
@@ -975,7 +1028,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Located in one of the iconic Twin Center towers, this hotel defines the Casablanca skyline. It offers spacious, modern rooms with 360-degree views of the city and the ocean, featuring high-end business facilities and one of the city’s most famous panoramic restaurants.',
     pricePerNight: 160,
     lifestyle: 'balanced',
-    amenities: ['Sky-High Panoramic Restaurant', 'Luxury O-SPA', 'Fitness Center', 'Executive Lounge', 'Wifi', 'AC', '5-star', 'rooftop-bar', 'pool', 'spa', 'ocean-view', 'airport-shuttle'],
+    amenities: ['Sky-High Panoramic Restaurant', 'Luxury O-SPA', 'Fitness Center', 'Executive Lounge', 'Wifi', 'AC', '5-star', 'rooftop-bar', 'pool', 'spa', 'ocean-view', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.4,
     googleReviewCount: 3660,
     tripadvisorRating: 4.1,
@@ -1079,7 +1132,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A contemporary 5-star hotel that pays homage to Casablanca’s Art Deco heritage. Located on Boulevard d’Anfa, it features an outdoor swimming pool, a wellness center, Bloom Rooftop Bar, and sleek modern room designs.',
     pricePerNight: 130,
     lifestyle: 'balanced',
-    amenities: ['Outdoor Swimming Pool', 'Modern Fitness Center', 'B-Room Concept', 'Bloom Rooftop Bar', 'Wifi', 'AC', '5-star', 'rooftop-bar', 'pool', 'spa', 'ocean-view', 'airport-shuttle'],
+    amenities: ['Outdoor Swimming Pool', 'Modern Fitness Center', 'B-Room Concept', 'Bloom Rooftop Bar', 'Wifi', 'AC', '5-star', 'rooftop-bar', 'pool', 'spa', 'ocean-view', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.7,
     googleReviewCount: 3200,
     tripadvisorRating: 4.6,
@@ -1183,7 +1236,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A stylish and practical apartment-hotel located just steps away from the iconic Hassan II Mosque. It offers spacious, self-catering studios and apartments with modern amenities, making it the perfect choice for families or long-stay travelers who want to be near the city’s greatest landmark.',
     pricePerNight: 85,
     lifestyle: 'balanced',
-    amenities: ['Fully Equipped Kitchenettes', 'Panoramic Rooftop Terrace', 'Fitness Center', 'On-Site Restaurant', 'Wifi', 'AC'],
+    amenities: ['Fully Equipped Kitchenettes', 'Panoramic Rooftop Terrace', 'Fitness Center', 'On-Site Restaurant', 'Wifi', 'AC', '24h-reception', 'workspace'],
     googleRating: 4.0,
     googleReviewCount: 950,
     tripadvisorRating: 4.0,
@@ -1304,7 +1357,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A reliable, modern, and practical choice located right next to the Casa Port train station. It offers the signature Ibis "Sweet Bed" comfort and a perfect location for travelers in transit or those who want easy access to the business district and the old medina.',
     pricePerNight: 65,
     lifestyle: 'lean',
-    amenities: ['Sweet Bed by Ibis', 'Modern Bistro Restaurant', 'Vibrant Bar', 'Business Corner', 'Wifi', 'AC', 'airport-shuttle'],
+    amenities: ['Sweet Bed by Ibis', 'Modern Bistro Restaurant', 'Vibrant Bar', 'Business Corner', 'Wifi', 'AC', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.3,
     googleReviewCount: 4358,
     tripadvisorRating: 3.8,
@@ -1512,7 +1565,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'An upscale boutique all-suite hotel tucked into Casablanca’s chic Triangle d’Or (Racine) district. Features 42 spacious designer suites with private balconies or terraces, a full-service spa with hammam, a fitness center, and Le Gray Restaurant.',
     pricePerNight: 110,
     lifestyle: 'balanced',
-    amenities: ['Full-Service Spa & Hammam', 'Le Gray Restaurant', 'Fitness Center', 'Free Private Parking', 'Wifi', 'AC', 'spa', 'gym', 'parking'],
+    amenities: ['Full-Service Spa & Hammam', 'Le Gray Restaurant', 'Fitness Center', 'Free Private Parking', 'Wifi', 'AC', 'spa', 'gym', 'parking', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.4,
     googleReviewCount: 650,
     tripadvisorRating: 4.0,
@@ -1616,7 +1669,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A modern all-suite hotel located within the prestigious Anfa Place development. It offers spacious apartments with kitchenettes and direct access to the beachfront promenade, combining the comfort of a 4-star hotel with the independence of private living.',
     pricePerNight: 140,
     lifestyle: 'premium',
-    amenities: ['Direct Beach Access', 'Outdoor Swimming Pool', 'Fully Equipped Kitchenettes', 'Adjacent Luxury Mall', 'Wifi', 'AC', 'ocean-view', 'beachfront', 'pool', 'pet-friendly'],
+    amenities: ['Direct Beach Access', 'Outdoor Swimming Pool', 'Fully Equipped Kitchenettes', 'Adjacent Luxury Mall', 'Wifi', 'AC', 'ocean-view', 'beachfront', 'pool', 'pet-friendly', '24h-reception'],
     googleRating: 4.5,
     googleReviewCount: 1552,
     tripadvisorRating: 4.3,
@@ -1720,7 +1773,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'An eco-friendly boutique hotel combining modern luxury with a commitment to sustainability. Located in the heart of the artistic Gauthier district, it offers spacious suites with contemporary design, organic spa treatments, and Le Jame’s Rooftop.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['Eco-Certified Luxury Spa', 'Le Jame’s Rooftop', 'Organic Gourmet Restaurant', 'Fitness Center', 'Wifi', 'AC', 'rooftop-bar', 'spa', 'airport-shuttle'],
+    amenities: ['Eco-Certified Luxury Spa', 'Le Jame’s Rooftop', 'Organic Gourmet Restaurant', 'Fitness Center', 'Wifi', 'AC', 'rooftop-bar', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.1,
     googleReviewCount: 712,
     tripadvisorRating: 4.0,
@@ -1824,7 +1877,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A chic and artistic boutique hotel (also known as Hotel Odyssee Center) offering a creative alternative to Casablanca’s larger corporate hotels. Features eclectic interior design, a library lounge, and a refined central atmosphere near Casa Port.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['Artistic Library Lounge', 'Gourmet Bistro', 'Boutique Design', 'Personalized Concierge', 'Wifi', 'AC'],
+    amenities: ['Artistic Library Lounge', 'Gourmet Bistro', 'Boutique Design', 'Personalized Concierge', 'Wifi', 'AC', '24h-reception'],
     googleRating: 3.9,
     googleReviewCount: 694,
     tripadvisorRating: 3.9,
@@ -1928,7 +1981,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A traditional 4-star hotel conveniently situated on Avenue des F.A.R. near the ancient medina walls and Casa Port train station. It offers a blend of classic Moroccan hospitality and modern comforts, featuring an extensive spa and authentic Moroccan and international dining.',
     pricePerNight: 75,
     lifestyle: 'balanced',
-    amenities: ['Traditional Moroccan Spa', 'Authentic Fassi Restaurant', 'Central Business Location', 'Wifi', 'AC', 'spa', 'airport-shuttle'],
+    amenities: ['Traditional Moroccan Spa', 'Authentic Fassi Restaurant', 'Central Business Location', 'Wifi', 'AC', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 3.8,
     googleReviewCount: 1480,
     tripadvisorRating: 3.5,
@@ -2032,7 +2085,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A luxurious all-suite hotel overlooking the lush Parc de la Ligue Arabe. It offers some of the most spacious and modern accommodations in the city, with a focus on high-end business services and a quiet, prestigious atmosphere.',
     pricePerNight: 125,
     lifestyle: 'premium',
-    amenities: ['Panoramic Fitness Center', 'Executive Dining Room', 'Lush Park Views', 'Luxury Spa Treatments', 'Wifi', 'AC', '5-star', 'airport-shuttle'],
+    amenities: ['Panoramic Fitness Center', 'Executive Dining Room', 'Lush Park Views', 'Luxury Spa Treatments', 'Wifi', 'AC', '5-star', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.2,
     googleReviewCount: 752,
     tripadvisorRating: 4.3,
@@ -2136,7 +2189,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A vibrant and modern boutique experience in the shopping heart of Casablanca. It features stylish apartments with kitchenettes, sleek contemporary design, and a prime location for those who want to be in the middle of the city’s best fashion and dining scene.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['Stylish Kitchenettes', 'Modern Fitness Center', 'Maarif Shopping Access', 'High-Speed Wifi', 'AC'],
+    amenities: ['Stylish Kitchenettes', 'Modern Fitness Center', 'Maarif Shopping Access', 'High-Speed Wifi', 'AC', '24h-reception', 'workspace'],
     googleRating: 4.3,
     googleReviewCount: 147,
     tripadvisorRating: 4.2,
@@ -2240,7 +2293,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A no-frills budget hostel for backpackers and young travelers, located on Place Ahmed El Bidaoui right next to the Casa Port station and the Old Medina entrance.',
     pricePerNight: 18,
     lifestyle: 'lean',
-    amenities: ['Shared Terrace', 'Shared Communal Kitchen', 'Wifi', 'Locker storage'],
+    amenities: ['Shared Terrace', 'Shared Communal Kitchen', 'Wifi', 'Locker storage', '24h-reception'],
     googleRating: 3.5,
     googleReviewCount: 450,
     tripadvisorRating: 2.4,
@@ -2344,7 +2397,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A contemporary city-center hotel on Boulevard du 11 Janvier in downtown Casablanca. Features around 55 air-conditioned rooms and suites with city-view balconies, the White Orchid Spa, a 24-hour fitness center, an on-site restaurant and coffee shop, complimentary buffet breakfast, and free private parking near the Central Market.',
     pricePerNight: 55,
     lifestyle: 'balanced',
-    amenities: ['White Orchid Spa', '24-Hour Fitness Center', 'On-Site Restaurant & Cafe', 'Complimentary Buffet Breakfast', 'Free Private Parking', 'Wifi', 'AC', 'spa', 'gym', 'parking', 'pet-friendly'],
+    amenities: ['White Orchid Spa', '24-Hour Fitness Center', 'On-Site Restaurant & Cafe', 'Complimentary Buffet Breakfast', 'Free Private Parking', 'Wifi', 'AC', 'spa', 'gym', 'parking', 'pet-friendly', '24h-reception', 'workspace'],
     googleRating: 4.3,
     googleReviewCount: 1224,
     tripadvisorRating: 3.8,
@@ -2471,7 +2524,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A long-standing, budget-friendly downtown hotel on Avenue Lalla Yacout near Casablanca’s Central Market and Mohammed V Square. Offers around 99 air-conditioned guest rooms with private bathrooms, complimentary breakfast, an on-site halal restaurant and lounge bar, 24-hour room service, and free private parking.',
     pricePerNight: 28,
     lifestyle: 'lean',
-    amenities: ['On-Site Restaurant', 'Lounge Bar', 'Complimentary Breakfast', 'Free Private Parking', '24-Hour Room Service', 'Wifi', 'AC', 'parking'],
+    amenities: ['On-Site Restaurant', 'Lounge Bar', 'Complimentary Breakfast', 'Free Private Parking', '24-Hour Room Service', 'Wifi', 'AC', 'parking', '24h-reception', 'halal'],
     googleRating: 2.9,
     googleReviewCount: 1734,
     tripadvisorRating: 3.2,
@@ -2588,7 +2641,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A spacious 4-star coastal hotel set right along Boulevard de la Corniche in Aïn Diab. Features over 180 air-conditioned rooms and suites with private balconies, a seasonal outdoor swimming pool with snack bar, Anfa restaurant serving Moroccan and international dishes, an evening lounge bar, and free private parking.',
     pricePerNight: 65,
     lifestyle: 'balanced',
-    amenities: ['Seasonal Outdoor Swimming Pool', 'Anfa Restaurant', 'Lounge Bar', 'Poolside Snack Bar', 'Complimentary Buffet Breakfast', 'Free Private Parking', 'Meeting & Banquet Rooms', 'Wifi', 'AC', 'pool', 'parking'],
+    amenities: ['Seasonal Outdoor Swimming Pool', 'Anfa Restaurant', 'Lounge Bar', 'Poolside Snack Bar', 'Complimentary Buffet Breakfast', 'Free Private Parking', 'Meeting & Banquet Rooms', 'Wifi', 'AC', 'pool', 'parking', '24h-reception'],
     googleRating: 3.65,
     googleReviewCount: 1420,
     tripadvisorRating: 3.2,
@@ -2716,7 +2769,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A legendary 1953 Art Deco monument completely reborn in 2024 as Casablanca’s pinnacle ultra-luxury palace. Features 149 lavish rooms, suites, and private apartments, a two-floor 2,510 m² spa with counter-current plunge pool and hammams, and four signature restaurants including panoramic 23rd-floor dining.',
     pricePerNight: 700,
     lifestyle: 'premium',
-    amenities: ['2,510 m² Two-Floor Spa', '29°C Counter-Current Indoor Pool', 'Traditional Hammam', 'Four Signature Restaurants', '23rd-Floor Panoramic Rooftop', '24/7 Fitness Center', 'Free Valet Parking', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'gym', 'rooftop-bar', 'airport-shuttle', 'pet-friendly'],
+    amenities: ['2,510 m² Two-Floor Spa', '29°C Counter-Current Indoor Pool', 'Traditional Hammam', 'Four Signature Restaurants', '23rd-Floor Panoramic Rooftop', '24/7 Fitness Center', 'Free Valet Parking', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'gym', 'rooftop-bar', 'airport-shuttle', 'pet-friendly', 'heated-pool', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.6,
     googleReviewCount: 616,
     tripadvisorRating: 4.6,
@@ -2852,7 +2905,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'One of Casablanca’s top-rated 4-star lifestyle hotels, blending contemporary Moroccan design with an energetic urban vibe in Centre-Ville. Features over 110 modern rooms and apartments, a wellness center and pool, KAANTINE street-food restaurant, and the lively MISTI le Rooftop bar and dining terrace.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['MISTI le Rooftop Restaurant & Bar', 'KAANTINE Restaurant', 'Outdoor Pool', 'Fitness & Wellness Center', 'Free Self & Valet Parking', 'Meeting Rooms', 'Wifi', 'AC', 'pool', 'rooftop-bar', 'gym', 'parking'],
+    amenities: ['MISTI le Rooftop Restaurant & Bar', 'KAANTINE Restaurant', 'Outdoor Pool', 'Fitness & Wellness Center', 'Free Self & Valet Parking', 'Meeting Rooms', 'Wifi', 'AC', 'pool', 'rooftop-bar', 'gym', 'parking', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly', 'vegan-friendly'],
     googleRating: 4.7,
     googleReviewCount: 848,
     tripadvisorRating: 4.5,
@@ -2980,7 +3033,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A chic, newly opened (2025) 5-star Art Deco boutique hotel in the heart of Gauthier. Offers 60 refined rooms and suites—some with balconies and views toward Hassan II Mosque—alongside HÉDY restaurant, a rooftop dining terrace, a 24-hour fitness center, and a tranquil spa with Moroccan hammam.',
     pricePerNight: 160,
     lifestyle: 'premium',
-    amenities: ['HÉDY Restaurant & Rooftop Terrace', 'Spa & Moroccan Hammam', '24-Hour Fitness Center', 'Free Valet & On-Site Parking', '2 Bars / Lounges', 'Wifi', 'AC', '5-star', 'spa', 'gym', 'parking', 'airport-shuttle'],
+    amenities: ['HÉDY Restaurant & Rooftop Terrace', 'Spa & Moroccan Hammam', '24-Hour Fitness Center', 'Free Valet & On-Site Parking', '2 Bars / Lounges', 'Wifi', 'AC', '5-star', 'spa', 'gym', 'parking', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
     googleRating: 4.7,
     googleReviewCount: 172,
     tripadvisorRating: 4.6,
@@ -3108,7 +3161,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Barceló Hotel Group’s newly renovated 5-star luxury flagship on Avenue des F.A.R., blending timeless Moroccan art de vivre with contemporary design across 310 rooms and 14 suites. Features a year-round heated swimming pool, an extensive spa with traditional hammams and sauna, and six dining and lounge spaces.',
     pricePerNight: 170,
     lifestyle: 'premium',
-    amenities: ['Year-Round Heated Pool', 'Luxury Spa & Hammam', 'Six Dining & Lounge Spaces', 'Fitness Center', '3-Floor Underground Parking', 'Meeting & Event Halls', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'gym', 'rooftop-bar', 'airport-shuttle'],
+    amenities: ['Year-Round Heated Pool', 'Luxury Spa & Hammam', 'Six Dining & Lounge Spaces', 'Fitness Center', '3-Floor Underground Parking', 'Meeting & Event Halls', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'gym', 'rooftop-bar', 'airport-shuttle', 'heated-pool', 'airport-transfer', '24h-reception', 'workspace', 'halal'],
     googleRating: 4.9,
     googleReviewCount: 894,
     tripadvisorRating: 4.8,
@@ -3244,7 +3297,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'One of Casablanca’s top-rated family and long-stay aparthotels, tucked on a quiet street just minutes from Hassan II Mosque. Features spacious 1- and 2-bedroom soundproofed apartments with full kitchens, washing machines, private terraces or balconies, free underground parking, and included daily halal breakfast.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['Full Kitchens & Washing Machines', 'Complimentary Halal Breakfast', 'Free Underground Parking', 'Family-Sized Suites', 'Soundproof Rooms', 'Elevator', 'Wifi', 'AC', 'parking', 'airport-shuttle'],
+    amenities: ['Full Kitchens & Washing Machines', 'Complimentary Halal Breakfast', 'Free Underground Parking', 'Family-Sized Suites', 'Soundproof Rooms', 'Elevator', 'Wifi', 'AC', 'parking', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace', 'halal'],
     googleRating: 4.5,
     googleReviewCount: 363,
     tripadvisorRating: 4.5,
@@ -3364,7 +3417,7 @@ export const casablancaSleep: SleepListing[] = [
     description: "A classic 4-star coastal resort hotel perched right on the Val d’Anfa–Aïn Diab Corniche, steps from the Atlantic beach. Features 137 rooms and suites (many with private ocean-view balconies), a large outdoor swimming pool and kids’ pool, three restaurants, a fitness center, and a spa with traditional hammam.",
     pricePerNight: 105,
     lifestyle: 'balanced',
-    amenities: ['Outdoor Resort Pool & Kids Pool', 'Three On-Site Restaurants', 'Spa & Moroccan Hammam', 'Fitness Center', 'Private Beach Access Proximity', 'Free Valet & Self Parking', 'Wifi', 'AC', 'pool', 'beachfront', 'ocean-view', 'spa', 'gym', 'parking'],
+    amenities: ['Outdoor Resort Pool & Kids Pool', 'Three On-Site Restaurants', 'Spa & Moroccan Hammam', 'Fitness Center', 'Private Beach Access Proximity', 'Free Valet & Self Parking', 'Wifi', 'AC', 'pool', 'beachfront', 'ocean-view', 'spa', 'gym', 'parking', 'airport-transfer', '24h-reception', 'halal'],
     googleRating: 4.1,
     googleReviewCount: 2450,
     tripadvisorRating: 4.0,
@@ -3492,7 +3545,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Casablanca’s highest-reviewed budget transit hotel, built directly into the Tachfine Center complex just steps from Casa Voyageurs railway station. Offers bright, modern air-conditioned rooms, an on-site restaurant and cafe, 24-hour front desk, and seamless rail connections to Mohammed V Airport, Marrakech, Rabat, and Tangier.',
     pricePerNight: 55,
     lifestyle: 'lean',
-    amenities: ['Steps from Casa Voyageurs Station', 'Connected to Tachfine Mall', 'On-Site Restaurant & Cafe', '24-Hour Front Desk', 'Free Parking Nearby', 'Elevator', 'Wifi', 'AC', 'parking'],
+    amenities: ['Steps from Casa Voyageurs Station', 'Connected to Tachfine Mall', 'On-Site Restaurant & Cafe', '24-Hour Front Desk', 'Free Parking Nearby', 'Elevator', 'Wifi', 'AC', 'parking', '24h-reception', 'workspace', 'halal'],
     googleRating: 4.2,
     googleReviewCount: 2431,
     tripadvisorRating: 4.0,
@@ -3620,7 +3673,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A charming, historic budget hotel housed in a restored colonial-era building right inside the Old Medina at Place Ahmed El Bidaoui. Offers 32 private rooms and 5 suites with en-suite bathrooms, traditional Moroccan salon lounges, and a panoramic rooftop terrace overlooking the Medina, port, and Hassan II Mosque.',
     pricePerNight: 42,
     lifestyle: 'lean',
-    amenities: ['Panoramic Rooftop Terrace', 'Historic Colonial Architecture', 'Complimentary Moroccan Breakfast', '24-Hour Front Desk', 'En-Suite Private Rooms', 'Wifi', 'AC'],
+    amenities: ['Panoramic Rooftop Terrace', 'Historic Colonial Architecture', 'Complimentary Moroccan Breakfast', '24-Hour Front Desk', 'En-Suite Private Rooms', 'Wifi', 'AC', 'airport-transfer', '24h-reception', 'halal'],
     googleRating: 3.9,
     googleReviewCount: 350,
     tripadvisorRating: 3.5,

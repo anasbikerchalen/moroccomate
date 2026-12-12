@@ -14,11 +14,20 @@
  * - locationFeel:     'medina-heart' | 'ville-nouvelle' | 'countryside'
  * - groupTypes:       'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
  * - safetyLevel:      1 | 2 | 3 | 4 | 5
- * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'bank_transfer'
- * - amenities:        'pool' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly'
- * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'fireplace' | 'courtyard-view' | 'mountain-view' | 'sea-view' | 'patio-access'
+ * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ * - dietaryOptions:   'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ * - coupleIdPolicy:   'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
  * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
  * - archetypeAffinity:'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury'
+ *
+ * FIT CHECK & STAY PAGE CONSISTENCY RULES:
+ * - neighborhood: use exact names from touristic_organization.md for this city.
+ * - locationFeel & nearMedina: set nearMedina: false when locationFeel is 'ville-nouvelle' or 'countryside'.
+ * - Stay-Fit booleans (hasHeatedPool, hasAirportTransfer, acceptsCmiCard, has24hReception, hasWorkspace):
+ *   use true/false ONLY when verified; leave as null (and coupleIdPolicy: 'check-directly') when unconfirmed.
+ * - Keep description, vibeTags, and roomTypes[].view descriptive even when normalizing array tokens.
  *
  * BLANK COPY-PASTE TEMPLATE FOR NEW ENTRIES:
  * {
@@ -27,12 +36,13 @@
  *   name: '',
  *   neighborhood: 'Medina',
  *   description: '',
- *   price: 850,
+ *   pricePerNight: 850,
  *   lifestyle: 'balanced',
  *   type: 'riad',
  *   locationFeel: 'medina-heart',
  *   safetyLevel: 5,
  *   groupTypes: ['solo', 'couple', 'friends'],
+ *   amenities: ['breakfast', 'ac', 'heating', 'wifi', 'rooftop', 'ensuite'],
  *   hasPool: false,
  *   hasBreakfast: true,
  *   hasAC: true,
@@ -41,11 +51,14 @@
  *   hasEnsuite: true,
  *   hasRestaurant: false,
  *   hasBar: false,
+ *   servesAlcohol: false,
  *   hasGym: false,
  *   hasElevator: false,
  *   hasLaundryService: true,
  *   hasRoomService: false,
  *   petFriendly: false,
+ *   isWheelchairAccessible: false,
+ *   accessibilityDetails: '',
  *   taxesIncluded: true,
  *   freeCancellation: true,
  *   kidsStayFree: false,
@@ -72,11 +85,21 @@
  *     airportTransfer: 'Available upon request',
  *     contact: ''
  *   },
- *   roomFeatures: ['courtyard-view'],
+ *   roomFeatures: ['courtyard-view', 'soundproof'],
  *   roomTypes: [{ name: 'Standard Double Room', view: 'Courtyard view', price: 850, beds: '1 Double bed', size: '20 sqm', available: true }],
  *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *   googleRating: 4.7,
- *   googleReviewCount: 200
+ *   googleReviewCount: 200,
+ *   // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ *   // Multi-platform reviews holder (hidden on UI until populated)
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  * =========================================================================
  */
@@ -86,20 +109,20 @@ import type { SleepListing } from '../types'
  * SLEEP LISTING DATA TEMPLATE (Copy this for your search agent)
  * -------------------------------------------------------------
  * {
- *   "id": "city-sleep-XX",
- *   "name": "",
- *   "type": "riad | hotel | villa | hostel | apartment | guesthouse",
- *   "neighborhood": "",
- *   "city": "[city]",
- *   "description": "",
- *   "pricePerNight": 0,
- *   "lifestyle": "lean | balanced | premium",
+ *   'id': 'city-sleep-XX',
+ *   'name': '',
+ *   'type': 'riad | dar | hotel | kasbah | desert-camp | guesthouse | hostel | resort | apartment | villa | lodge',
+ *   'neighborhood': '', // MUST match exact name from touristic_organization.md for this city
+ *   'city': '[city]',
+ *   'description': '', // Keep rich details (hammam, spa, garden, tours, pool) even when amenities use tokens
+ *   'pricePerNight': 0,
+ *   'lifestyle': 'lean | balanced | premium',
  *
  *   // ═══════════════════════════════════════════════════
  *   // IMAGES — now fetched from Google Places API via googlePlaceId
  *   // ═══════════════════════════════════════════════════
  *   // REMOVED: images: ['url1', 'url2', 'url3']
- *   // Instead, just add: // googlePlaceId: "ChIJ..."
+ *   // Instead, just add: // googlePlaceId: 'ChIJ...'
  *   // Frontend uses googlePlaceId to call Google Places API → gets photo_reference → builds <img> URLs
  *
  *   // ═══════════════════════════════════════════════════
@@ -119,7 +142,7 @@ import type { SleepListing } from '../types'
  *   hotelguruReviewCount: [number],
  *
  *   // ═══════════════════════════════════════════════════
- *   // BOOLEAN AMENITIES
+ *   // BOOLEAN AMENITIES & LOCATION
  *   // ═══════════════════════════════════════════════════
  *
  *   hasPool: true | false,
@@ -130,20 +153,38 @@ import type { SleepListing } from '../types'
  *   hasEnsuite: true | false,
  *   hasRestaurant: true | false,
  *   hasBar: true | false,
+ *   servesAlcohol: true | false, // Required by Fit Check dining filter (dry vs bar/alcohol)
  *   hasGym: true | false,
  *   hasElevator: true | false,
  *   hasLaundryService: true | false,
  *   hasRoomService: true | false,
  *   petFriendly: true | false,
  *   isWheelchairAccessible: true | false,
+ *   accessibilityDetails: '', // Optional step-free / ground-floor room notes for Fit Check
  *   taxesIncluded: true | false,
  *   freeCancellation: true | false,
  *   kidsStayFree: true | false,
+ *   isHiddenGem: false, // Optional true | false
  *
- *   nearMedina: true | false,
+ *   nearMedina: true | false, // Must be false if locationFeel is 'ville-nouvelle' or 'countryside'
  *   nearBeach: true | false,
  *   nearMosque: true | false,
+ *   locationFeel: 'medina-heart' | 'ville-nouvelle' | 'countryside',
  *   safetyLevel: 1 | 2 | 3 | 4 | 5,
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // STAY-FIT QUIZ FIELDS (Fit Check Tool)
+ *   // ═══════════════════════════════════════════════════
+ *   // Only set true/false/array values when verified; use null / [] / 'check-directly' when unconfirmed.
+ *   // IMPORTANT: Do NOT guess false when unknown — Fit Check treats false as a hard mismatch, while null prompts the guest.
+ *
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // Allowed: 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // Allowed: 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
  *
  *   // ═══════════════════════════════════════════════════
  *   // TRUST SCORES
@@ -160,17 +201,21 @@ import type { SleepListing } from '../types'
  *
  *   // ═══════════════════════════════════════════════════
  *
- *   amenities: ['wifi', 'pool', 'ac', 'breakfast', 'spa', 'restaurant', 'gym', 'kitchenette', 'parking', 'bar', 'laundry', 'elevator', 'room-service'],
+ *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ *   amenities: ['wifi', 'pool', 'heated-pool', 'ac', 'breakfast', 'rooftop', 'ensuite', 'restaurant', 'gym', 'airport-transfer', 'workspace', '24h-reception'],
  *   tip: '[Short insider tip]',
- *   vibeTags: ['Authentic', 'Quiet', 'Modern'],
- *   locationSummary: 'Beachfront | City Center | Medina | Airport Area | Residential | Tourist Zone',
+ *   vibeTags: ['Authentic', 'Quiet', 'Modern'], // Include Hammam, Spa, Garden if applicable
+ *   tags: ['riad', 'medina', 'breakfast', 'rooftop', 'ac', 'wifi'],
+ *   locationSummary: 'Beachfront | City Center | Medina | Countryside | Residential | Tourist Zone',
  *   availabilityText: 'Available tonight | Only 2 rooms left | Available on selected dates',
  *   googleMapsUrl: 'https://maps.google.com/?q=[Name]+[City]',
  *   address: '[Full street address, City, Postal Code, Morocco]',
+ *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *
- *   paymentMethods: ['card', 'cash'],
+ *   // Allowed paymentMethods: 'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ *   paymentMethods: ['credit_card', 'cash'],
  *   languagesSpoken: ['Arabic', 'French', 'English', 'Spanish', 'German'],
- *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly'],
+ *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly', 'nature-lover'],
  *
  *   // ═══════════════════════════════════════════════════
  *
@@ -189,6 +234,7 @@ import type { SleepListing } from '../types'
  *     checkOut: 'Before 11:00',
  *     luggageStorage: 'Free | Paid | None',
  *     parking: 'Free on-site | Nearby public | Valet',
+ *     airportTransfer: 'Available upon request | Not available',
  *     contact: '+212 XXXXXXXXX'
  *   },
  *
@@ -196,10 +242,12 @@ import type { SleepListing } from '../types'
  *   // ROOM FEATURES & TYPES
  *   // ═══════════════════════════════════════════════════
  *
- *   roomFeatures: ['soundproof', 'workspace', 'private-balcony', 'ac', 'heating', 'balcony', 'shower-ensuite', 'sea-view', 'garden-view', 'pool-view'],
+ *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
+ *   roomFeatures: ['soundproof', 'workspace', 'courtyard-view'],
  *   roomTypes: [
  *     {
  *       name: 'Double Room',
+ *       view: 'Courtyard view | Garden view | Pool view | City view | Mountain view | Sea view',
  *       price: 500,
  *       beds: '1 Queen',
  *       size: '20m2',
@@ -221,7 +269,7 @@ import type { SleepListing } from '../types'
  *   officialWebsite: 'https://...',
  *   instagramHandle: '@...',
  *
- *   // googlePlaceId: "PLACE_ID_HERE",
+ *   // googlePlaceId: 'PLACE_ID_HERE',
  *
  *   // ═══════════════════════════════════════════════════
  *   // REVIEW HIGHLIGHTS
@@ -233,7 +281,12 @@ import type { SleepListing } from '../types'
  *     families: 'Kid-friendly details...',
  *     business: 'Wi-Fi test details...',
  *     nomad: 'Remote work specific insight...'
- *   }
+ *   },
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // MULTI-PLATFORM REVIEWS HOLDER (hidden on UI until populated)
+ *   // ═══════════════════════════════════════════════════
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  */
 
@@ -1109,7 +1162,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "A chic lifestyle hotel in modern Gueliz, integrated into Carré Eden shopping complex, with a large pool deck and contemporary western-style comfort.",
     pricePerNight: 210,
     lifestyle: "balanced",
-    amenities: ["Integrated Shopping Mall", "Large Pool Deck", "Fitness Center & Spa", "Tapas Bar & Restaurant", "Wifi", "AC"],
+    amenities: ["Integrated Shopping Mall", "Large Pool Deck", "Fitness Center & Spa", "Tapas Bar & Restaurant", "Wifi", "AC", "workspace"],
     googleRating: 4.5,
     googleReviewCount: 3200,
     tripadvisorRating: 4.5,
@@ -1236,7 +1289,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "A massive five-hectare resort next to Palais des Congrès with lush water gardens, expansive family amenities, pools, spa, and business facilities.",
     pricePerNight: 215,
     lifestyle: "balanced",
-    amenities: ["3 Large Swimming Pools", "Little Birds Kids Club", "Onyx Spa", "Direct Congress Center Access", "Wifi", "AC", "heated-pool", "kids-club"],
+    amenities: ["3 Large Swimming Pools", "Little Birds Kids Club", "Onyx Spa", "Direct Congress Center Access", "Wifi", "AC", "heated-pool", "kids-club", "workspace"],
     googleRating: 4.5,
     googleReviewCount: 4500,
     tripadvisorRating: 4.5,
@@ -1363,7 +1416,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "An organic bohemian riad with artist-residency energy, terracotta details, lush greenery, and a peaceful courtyard for silence and creative inspiration.",
     pricePerNight: 160,
     lifestyle: "balanced",
-    amenities: ["Vegetarian-Focused Dining", "Lush Organic Courtyard", "Bohemian Terraces", "Artist Studio Spaces", "Wifi", "AC"],
+    amenities: ["Vegetarian-Focused Dining", "Lush Organic Courtyard", "Bohemian Terraces", "Artist Studio Spaces", "Wifi", "AC", "vegetarian-friendly"],
     googleRating: 4.6,
     googleReviewCount: 420,
     tripadvisorRating: 4.5,
@@ -1619,7 +1672,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "A boutique spa hostel in a grand riad near Ben Youssef Madrasa, with a massive pool, hammam, rooftop restaurant, and social backpacker atmosphere.",
     pricePerNight: 47.5,
     lifestyle: "lean",
-    amenities: ["Massive Swimming Pool", "In-House Hammam & Spa", "Rooftop Restaurant", "Large Shared Kitchen", "Wifi", "AC"],
+    amenities: ["Massive Swimming Pool", "In-House Hammam & Spa", "Rooftop Restaurant", "Large Shared Kitchen", "Wifi", "AC", "airport-transfer"],
     googleRating: 4.5,
     googleReviewCount: 4200,
     tripadvisorRating: 4.5,
@@ -1998,7 +2051,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "A prestigious luxury resort outside the city center with an 18-hole golf course, expansive pools, and unobstructed Atlas Mountain views across lush grounds.",
     pricePerNight: 450,
     lifestyle: "premium",
-    amenities: ["18-hole Golf Course", "2,000m² Main Swimming Pool", "Luxury Spa & Fitness", "International Kids Club", "Wifi", "AC", "golf-course", "heated-pool", "private-pool", "kids-club"],
+    amenities: ["18-hole Golf Course", "2,000m² Main Swimming Pool", "Luxury Spa & Fitness", "International Kids Club", "Wifi", "AC", "golf-course", "heated-pool", "private-pool", "kids-club", "workspace"],
     googleRating: 4.7,
     googleReviewCount: 4200,
     tripadvisorRating: 4.7,
@@ -2254,7 +2307,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "A striking designer riad with Majorelle-blue walls, pop-art interiors, and a heated pool in quiet Sidi Mimoun near the Royal Palace.",
     pricePerNight: 120,
     lifestyle: "balanced",
-    amenities: ["Bold Designer Interiors", "Heated Patio Pool", "Panoramic Rooftop Terrace", "Art Collection", "Wifi", "AC"],
+    amenities: ["Bold Designer Interiors", "Heated Patio Pool", "Panoramic Rooftop Terrace", "Art Collection", "Wifi", "AC", "heated-pool"],
     googleRating: 4.5,
     googleReviewCount: 880,
     tripadvisorRating: 4.5,
@@ -2381,7 +2434,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "A stylish social design hostel in a traditional riad with pool, coworking spaces, and lively rooftop bar for digital nomads and flashpackers.",
     pricePerNight: 40,
     lifestyle: "lean",
-    amenities: ["Outdoor Pool", "Lively Rooftop Bar", "Dedicated Co-working Spaces", "On-Site Restaurant", "Organized Social Events", "Wifi", "AC"],
+    amenities: ["Outdoor Pool", "Lively Rooftop Bar", "Dedicated Co-working Spaces", "On-Site Restaurant", "Organized Social Events", "Wifi", "AC", "workspace"],
     googleRating: 4.6,
     googleReviewCount: 1540,
     tripadvisorRating: 4.6,
@@ -2635,7 +2688,7 @@ export const marrakechSleep: SleepListing[] = [
     description: "An ultra-luxury palace hotel by Jacques Garcia on a private estate south of the city, famous for an 80m pool and purebred Arabian horses.",
     pricePerNight: 650,
     lifestyle: "premium",
-    amenities: ["80-meter Central Swimming Pool", "Purebred Arabian Horse Stud", "Chenot Wellness Spa", "Gourmet Equestrian Brunch", "Jacques Garcia Designer Interiors", "Wifi", "AC", "heated-pool", "private-pool", "kids-club"],
+    amenities: ["80-meter Central Swimming Pool", "Purebred Arabian Horse Stud", "Chenot Wellness Spa", "Gourmet Equestrian Brunch", "Jacques Garcia Designer Interiors", "Wifi", "AC", "heated-pool", "private-pool", "kids-club", "workspace"],
     googleRating: 4.8,
     googleReviewCount: 1540,
     tripadvisorRating: 4.8,
@@ -3039,7 +3092,8 @@ export const marrakechSleep: SleepListing[] = [
       "pool",
       "rooftop-terrace",
       "in-medina",
-      "airport-shuttle"
+      "airport-shuttle",
+      "airport-transfer"
     ],
     googleRating: 4.9,
     googleReviewCount: 160,
@@ -3197,7 +3251,9 @@ export const marrakechSleep: SleepListing[] = [
       "pool",
       "gym",
       "parking",
-      "rooftop-terrace"
+      "rooftop-terrace",
+      "airport-transfer",
+      "workspace"
     ],
     googleRating: 3.8,
     googleReviewCount: 650,
@@ -3343,7 +3399,9 @@ export const marrakechSleep: SleepListing[] = [
       "Wifi",
       "AC",
       "pool",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "workspace"
     ],
     googleRating: 4.5,
     googleReviewCount: 320,
@@ -3490,7 +3548,9 @@ export const marrakechSleep: SleepListing[] = [
       "AC",
       "pool",
       "rooftop-terrace",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "workspace"
     ],
     googleRating: 4.0,
     googleReviewCount: 950,
@@ -3641,7 +3701,8 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "parking",
-      "kids-club"
+      "kids-club",
+      "airport-transfer"
     ],
     googleRating: 3.9,
     googleReviewCount: 1800,
@@ -3784,7 +3845,9 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "workspace"
     ],
     googleRating: 4.2,
     googleReviewCount: 1100,
@@ -3932,7 +3995,8 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "all-inclusive"
+      "all-inclusive",
+      "airport-transfer"
     ],
     googleRating: 4.5,
     googleReviewCount: 3800,
@@ -4080,7 +4144,8 @@ export const marrakechSleep: SleepListing[] = [
       "pool",
       "gym",
       "parking",
-      "all-inclusive"
+      "all-inclusive",
+      "airport-transfer"
     ],
     googleRating: 4.1,
     googleReviewCount: 2100,
@@ -4217,7 +4282,10 @@ export const marrakechSleep: SleepListing[] = [
       "AC",
       "pool",
       "spa",
-      "hammam"
+      "hammam",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.1,
     googleReviewCount: 780,
@@ -4367,7 +4435,9 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "workspace"
     ],
     googleRating: 4.1,
     googleReviewCount: 3200,
@@ -4520,7 +4590,9 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "all-inclusive",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "workspace"
     ],
     googleRating: 4.5,
     googleReviewCount: 2400,
@@ -4662,7 +4734,8 @@ export const marrakechSleep: SleepListing[] = [
       "Steps from Jemaa el-Fnaa",
       "Wifi",
       "rooftop-terrace",
-      "in-medina"
+      "in-medina",
+      "24h-reception"
     ],
     googleRating: 3.6,
     googleReviewCount: 540,
@@ -4803,7 +4876,8 @@ export const marrakechSleep: SleepListing[] = [
       "24-Hour Front Desk",
       "Wifi",
       "AC",
-      "pool"
+      "pool",
+      "24h-reception"
     ],
     googleRating: 3.6,
     googleReviewCount: 890,
@@ -4952,7 +5026,9 @@ export const marrakechSleep: SleepListing[] = [
       "rooftop-terrace",
       "spa",
       "hammam",
-      "gym"
+      "gym",
+      "airport-transfer",
+      "workspace"
     ],
     googleRating: 4.7,
     googleReviewCount: 920,
@@ -5109,7 +5185,10 @@ export const marrakechSleep: SleepListing[] = [
       "kids-club",
       "pet-friendly",
       "airport-shuttle",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.7,
     googleReviewCount: 893,
@@ -5263,7 +5342,10 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "kids-club",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.8,
     googleReviewCount: 852,
@@ -5418,7 +5500,13 @@ export const marrakechSleep: SleepListing[] = [
       "kids-club",
       "golf-course",
       "pet-friendly",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "halal",
+      "vegetarian-friendly",
+      "gluten-free"
     ],
     googleRating: 4.7,
     googleReviewCount: 384,
@@ -5573,7 +5661,10 @@ export const marrakechSleep: SleepListing[] = [
       "gym",
       "kids-club",
       "pet-friendly",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.6,
     googleReviewCount: 2275,
@@ -5728,7 +5819,10 @@ export const marrakechSleep: SleepListing[] = [
       "gym",
       "kids-club",
       "pet-friendly",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.5,
     googleReviewCount: 2800,
@@ -5876,7 +5970,10 @@ export const marrakechSleep: SleepListing[] = [
       "rooftop-terrace",
       "spa",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.5,
     googleReviewCount: 1894,
@@ -6028,7 +6125,10 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "kids-club",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.7,
     googleReviewCount: 10680,
@@ -6179,7 +6279,10 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.1,
     googleReviewCount: 4007,
@@ -6332,7 +6435,9 @@ export const marrakechSleep: SleepListing[] = [
       "gym",
       "rooftop-terrace",
       "in-medina",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.5,
     googleReviewCount: 2200,
@@ -6486,7 +6591,10 @@ export const marrakechSleep: SleepListing[] = [
       "gym",
       "kids-club",
       "pet-friendly",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.7,
     googleReviewCount: 996,
@@ -6639,7 +6747,9 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "kids-club",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.2,
     googleReviewCount: 3656,
@@ -6790,7 +6900,11 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "halal"
     ],
     googleRating: 4.1,
     googleReviewCount: 2913,
@@ -6936,7 +7050,10 @@ export const marrakechSleep: SleepListing[] = [
       "AC",
       "pool",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.1,
     googleReviewCount: 2924,
@@ -7084,7 +7201,10 @@ export const marrakechSleep: SleepListing[] = [
       "pool",
       "rooftop-terrace",
       "spa",
-      "hammam"
+      "hammam",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.4,
     googleReviewCount: 1475,
@@ -7233,7 +7353,9 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.1,
     googleReviewCount: 1090,
@@ -7385,7 +7507,12 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "in-medina",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "halal",
+      "vegetarian-friendly"
     ],
     googleRating: 4.5,
     googleReviewCount: 1574,
@@ -7533,7 +7660,11 @@ export const marrakechSleep: SleepListing[] = [
       "pool",
       "heated-pool",
       "spa",
-      "hammam"
+      "hammam",
+      "airport-transfer",
+      "vegetarian-friendly",
+      "vegan-friendly",
+      "gluten-free"
     ],
     googleRating: 4.9,
     googleReviewCount: 221,
@@ -7686,7 +7817,11 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "pet-friendly",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "vegetarian-friendly"
     ],
     googleRating: 4.7,
     googleReviewCount: 969,
@@ -7838,7 +7973,9 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "in-medina"
+      "in-medina",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.6,
     googleReviewCount: 820,
@@ -7989,7 +8126,12 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "rooftop-terrace",
-      "in-medina"
+      "in-medina",
+      "airport-transfer",
+      "24h-reception",
+      "vegetarian-friendly",
+      "vegan-friendly",
+      "gluten-free"
     ],
     googleRating: 4.8,
     googleReviewCount: 308,
@@ -8140,7 +8282,9 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "gym",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.7,
     googleReviewCount: 650,
@@ -8291,7 +8435,9 @@ export const marrakechSleep: SleepListing[] = [
       "spa",
       "hammam",
       "rooftop-terrace",
-      "in-medina"
+      "in-medina",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.9,
     googleReviewCount: 490,
@@ -8441,7 +8587,10 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "rooftop-terrace",
       "in-medina",
-      "pet-friendly"
+      "pet-friendly",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.8,
     googleReviewCount: 253,
@@ -8596,7 +8745,10 @@ export const marrakechSleep: SleepListing[] = [
       "kids-club",
       "all-inclusive",
       "family-favorite",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.2,
     googleReviewCount: 3950,
@@ -8747,7 +8899,9 @@ export const marrakechSleep: SleepListing[] = [
       "hammam",
       "gym",
       "all-inclusive",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.2,
     googleReviewCount: 2249,
@@ -8901,7 +9055,12 @@ export const marrakechSleep: SleepListing[] = [
       "kids-club",
       "all-inclusive",
       "family-favorite",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "vegetarian-friendly",
+      "vegan-friendly"
     ],
     googleRating: 4.7,
     googleReviewCount: 6148,
@@ -9054,7 +9213,10 @@ export const marrakechSleep: SleepListing[] = [
       "gym",
       "kids-club",
       "family-favorite",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.5,
     googleReviewCount: 4700,
@@ -9210,7 +9372,12 @@ export const marrakechSleep: SleepListing[] = [
       "kids-club",
       "all-inclusive",
       "family-favorite",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "halal",
+      "vegetarian-friendly"
     ],
     googleRating: 4.6,
     googleReviewCount: 5618,
@@ -9365,7 +9532,10 @@ export const marrakechSleep: SleepListing[] = [
       "kids-club",
       "all-inclusive",
       "pet-friendly",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.6,
     googleReviewCount: 4700,
@@ -9524,7 +9694,11 @@ export const marrakechSleep: SleepListing[] = [
       "all-inclusive",
       "family-favorite",
       "pet-friendly",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "halal"
     ],
     googleRating: 4.1,
     googleReviewCount: 4500,
@@ -9680,7 +9854,9 @@ export const marrakechSleep: SleepListing[] = [
       "kids-club",
       "all-inclusive",
       "family-favorite",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception"
     ],
     googleRating: 4.1,
     googleReviewCount: 7146,
@@ -9833,7 +10009,10 @@ export const marrakechSleep: SleepListing[] = [
       "gym",
       "rooftop-terrace",
       "all-inclusive",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace"
     ],
     googleRating: 4.3,
     googleReviewCount: 1643,
@@ -9987,7 +10166,13 @@ export const marrakechSleep: SleepListing[] = [
       "rooftop-terrace",
       "in-medina",
       "all-inclusive",
-      "parking"
+      "parking",
+      "airport-transfer",
+      "24h-reception",
+      "workspace",
+      "vegetarian-friendly",
+      "vegan-friendly",
+      "gluten-free"
     ],
     googleRating: 4.4,
     googleReviewCount: 1658,

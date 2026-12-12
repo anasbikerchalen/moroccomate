@@ -745,63 +745,65 @@ export default function BlogArticlePage() {
             )}
 
             {/* Mentioned Places Card */}
-            <div className="rounded-2xl border border-[#E9D8C8] bg-[#FFFDF9] p-5 shadow-[0_4px_20px_rgba(80,55,35,0.05)]">
-              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#C85A32] pb-3 border-b border-[#E9D8C8]/70">
-                {ui.mentionedHeading}
-              </h2>
-              <div className="divide-y divide-[#E9D8C8]/50">
-                {orderedSidebarPlaces.map((entry) =>
-                  entry.to ? (
-                    <LocalizedLink
-                      key={entry.key}
-                      to={entry.to}
-                      className="group py-2.5 flex items-start justify-between gap-3"
-                    >
-                      <div className="min-w-0">
+            {orderedSidebarPlaces.length > 0 && (
+              <div className="rounded-2xl border border-[#E9D8C8] bg-[#FFFDF9] p-5 shadow-[0_4px_20px_rgba(80,55,35,0.05)]">
+                <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#C85A32] pb-3 border-b border-[#E9D8C8]/70">
+                  {ui.mentionedHeading}
+                </h2>
+                <div className="divide-y divide-[#E9D8C8]/50">
+                  {orderedSidebarPlaces.map((entry) =>
+                    entry.to ? (
+                      <LocalizedLink
+                        key={entry.key}
+                        to={entry.to}
+                        className="group py-2.5 flex items-start justify-between gap-3"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
+                            {entry.subtitle}
+                          </span>
+                          <span className="font-sans text-sm font-semibold text-[#29231F] group-hover:text-[#C85A32] transition-colors block mt-0.5">
+                            {entry.name}
+                          </span>
+                        </div>
+                        <ArrowUpRight
+                          className="w-4 h-4 text-[#C9A84C] group-hover:text-[#C85A32] shrink-0 mt-1 rtl:-scale-x-100"
+                          aria-hidden="true"
+                        />
+                      </LocalizedLink>
+                    ) : entry.anchorId ? (
+                      <a
+                        key={entry.key}
+                        href={`#${entry.anchorId}`}
+                        className="group py-2.5 flex items-start justify-between gap-3"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
+                            {entry.subtitle}
+                          </span>
+                          <span className="font-sans text-sm font-semibold text-[#29231F] group-hover:text-[#C85A32] transition-colors block mt-0.5">
+                            {entry.name}
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 text-[#71685F] group-hover:text-[#C85A32] shrink-0 mt-1 rtl:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ) : (
+                      <div key={entry.key} className="py-2.5">
                         <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
                           {entry.subtitle}
                         </span>
-                        <span className="font-sans text-sm font-semibold text-[#29231F] group-hover:text-[#C85A32] transition-colors block mt-0.5">
+                        <span className="font-sans text-sm font-semibold text-[#29231F] block mt-0.5">
                           {entry.name}
                         </span>
                       </div>
-                      <ArrowUpRight
-                        className="w-4 h-4 text-[#C9A84C] group-hover:text-[#C85A32] shrink-0 mt-1 rtl:-scale-x-100"
-                        aria-hidden="true"
-                      />
-                    </LocalizedLink>
-                  ) : entry.anchorId ? (
-                    <a
-                      key={entry.key}
-                      href={`#${entry.anchorId}`}
-                      className="group py-2.5 flex items-start justify-between gap-3"
-                    >
-                      <div className="min-w-0">
-                        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
-                          {entry.subtitle}
-                        </span>
-                        <span className="font-sans text-sm font-semibold text-[#29231F] group-hover:text-[#C85A32] transition-colors block mt-0.5">
-                          {entry.name}
-                        </span>
-                      </div>
-                      <ArrowRight
-                        className="w-3.5 h-3.5 text-[#71685F] group-hover:text-[#C85A32] shrink-0 mt-1 rtl:rotate-180"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  ) : (
-                    <div key={entry.key} className="py-2.5">
-                      <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71685F] block">
-                        {entry.subtitle}
-                      </span>
-                      <span className="font-sans text-sm font-semibold text-[#29231F] block mt-0.5">
-                        {entry.name}
-                      </span>
-                    </div>
-                  )
-                )}
+                    )
+                  )}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Explore City Finder Card */}
             <div className="rounded-2xl border border-[#E9D8C8] bg-[#FAF3EA] p-5 shadow-[0_4px_20px_rgba(80,55,35,0.05)]">

@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
+import * as Tabs from '@radix-ui/react-tabs';
 import {
-  MapPin,
-  ReceiptText,
   Baby,
-  CheckCircle2,
-  AlertCircle,
-  CalendarClock,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+  CalendarCheck,
+  Check,
+  MapPinLine,
+  Receipt,
+  UsersThree,
+  WarningCircle,
+} from '@phosphor-icons/react';
 import camelInsiderPointerImg from '../../../assets/images/camel_insider_pointer.webp';
 import { useAppLanguage } from '../../../utils/localeRouting';
 import { getPlaceUiCopy } from '../../../data/placeUiI18n';
@@ -39,25 +39,34 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
   const ui = getPlaceUiCopy(lang);
   const copy = ui.stay.overview;
 
-  const hasNarrative = Boolean(description || customStory || neighborhoodOverview);
-  const hasPracticals = Boolean(hiddenFeesNotice || childPolicy || availabilityText);
+  const hasNarrative = Boolean(
+    description || customStory || neighborhoodOverview
+  );
+  const hasPracticals = Boolean(
+    hiddenFeesNotice || childPolicy || availabilityText
+  );
   const hasTip = Boolean(tip);
 
   if (!hasNarrative && !hasPracticals && !hasTip) return null;
 
+  const practicalCount = [availabilityText, hiddenFeesNotice, childPolicy].filter(
+    Boolean
+  ).length;
+
   return (
-    <section className="space-y-6 w-full">
+    <section className="space-y-8 w-full">
+      {/* 1. Asymmetric Unboxed Editorial Narrative + Neighborhood Spread */}
       {hasNarrative && (
-        <div>
-          <h2 className="mb-4 font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
+        <div className="border-t border-[#DFD2BC] pt-6 space-y-5">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#173042]">
             {copy.aboutTitle}
           </h2>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
             {(description || customStory) && (
               <div
                 className={cn(
-                  'rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] p-5 sm:p-6 shadow-xs space-y-3',
+                  'space-y-4',
                   neighborhoodOverview ? 'lg:col-span-7' : 'lg:col-span-12'
                 )}
               >
@@ -67,8 +76,8 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
                   </p>
                 )}
                 {customStory && customStory !== description && (
-                  <div className="pt-2 border-t border-[#ece4d6]">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#7e6f5e] mb-1.5">
+                  <div className="pt-4 border-t border-[#E5D9C5] space-y-1.5">
+                    <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E5B37]">
                       {copy.storyTitle}
                     </h3>
                     <p className="text-sm leading-relaxed text-[#4f4438]">
@@ -82,35 +91,48 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
             {neighborhoodOverview && (
               <div
                 className={cn(
-                  'rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] p-5 sm:p-6 shadow-xs flex flex-col justify-between',
-                  description || customStory ? 'lg:col-span-5' : 'lg:col-span-12'
+                  'space-y-2.5',
+                  description || customStory
+                    ? 'lg:col-span-5 lg:border-l lg:border-[#DFD2BC] lg:pl-7 pt-4 lg:pt-0 border-t lg:border-t-0 border-[#E5D9C5]'
+                    : 'lg:col-span-12'
                 )}
               >
-                <div>
-                  <div className="flex items-center gap-2 mb-2.5 text-[#3b2d1d]">
-                    <MapPin className="w-4 h-4 text-[#C85A32] shrink-0" />
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#7e6f5e]">
-                      {copy.neighborhoodTitle}
-                    </h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-[#3a3127]">
-                    {neighborhoodOverview}
-                  </p>
+                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E5B37]">
+                  <MapPinLine
+                    weight="duotone"
+                    className="w-4 h-4 text-[#C85A32] shrink-0"
+                  />
+                  <h3>{copy.neighborhoodTitle}</h3>
                 </div>
+                <p className="text-sm leading-relaxed text-[#3a3127]">
+                  {neighborhoodOverview}
+                </p>
               </div>
             )}
           </div>
         </div>
       )}
 
-      {/* Practical fees, child policy & availability callouts */}
+      {/* 2. Practical Availability, Taxes/Fees & Child Policy Hairline Matrix */}
       {hasPracticals && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={cn(
+            'border-y border-[#DFD2BC] grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-[#DFD2BC]',
+            practicalCount === 3
+              ? 'sm:grid-cols-3'
+              : practicalCount === 2
+                ? 'sm:grid-cols-2'
+                : 'sm:grid-cols-1'
+          )}
+        >
           {availabilityText && (
-            <div className="rounded-xl border border-[#d6e4d6] bg-[#f4f8f4] p-4 shadow-2xs flex items-start gap-3">
-              <CalendarClock className="w-4 h-4 text-[#1F5A3B] shrink-0 mt-0.5" />
+            <div className="py-4 sm:pr-5 flex items-start gap-3">
+              <CalendarCheck
+                weight="duotone"
+                className="w-5 h-5 text-[#1F4B34] shrink-0 mt-0.5"
+              />
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#1F5A3B]">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#1F4B34]">
                   {copy.availabilityLabel}
                 </span>
                 <p className="mt-1 text-xs sm:text-sm font-medium text-[#1c2b21] leading-snug">
@@ -121,10 +143,13 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
           )}
 
           {hiddenFeesNotice && (
-            <div className="rounded-xl border border-[#e5d8c2] bg-[#fbf6ec] p-4 shadow-2xs flex items-start gap-3">
-              <ReceiptText className="w-4 h-4 text-[#9A4722] shrink-0 mt-0.5" />
+            <div className="py-4 sm:px-5 first:sm:pl-0 flex items-start gap-3">
+              <Receipt
+                weight="duotone"
+                className="w-5 h-5 text-[#C85A32] shrink-0 mt-0.5"
+              />
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#805527]">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#8E5B37]">
                   {copy.taxesFeesTitle}
                 </span>
                 <p className="mt-1 text-xs sm:text-sm font-medium text-[#2d241b] leading-snug">
@@ -135,10 +160,13 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
           )}
 
           {childPolicy && (
-            <div className="rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] p-4 shadow-2xs flex items-start gap-3">
-              <Baby className="w-4 h-4 text-[#53412d] shrink-0 mt-0.5" />
+            <div className="py-4 sm:pl-5 first:sm:pl-0 flex items-start gap-3">
+              <Baby
+                weight="duotone"
+                className="w-5 h-5 text-[#173042] shrink-0 mt-0.5"
+              />
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#7e6f5e]">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#6A5E52]">
                   {copy.childPolicyTitle}
                 </span>
                 <p className="mt-1 text-xs sm:text-sm font-medium text-[#2c251d] leading-snug">
@@ -150,20 +178,21 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
         </div>
       )}
 
-      {/* Local Insider Tip */}
+      {/* 3. Unboxed Camel Insider Quote Strip */}
       {hasTip && (
-        <div className="flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-[#e3d3b7] bg-[#fbf5e7] p-5 shadow-xs">
+        <div className="flex flex-col sm:flex-row items-center gap-4 border-b border-[#DFD2BC] pb-6">
           <img
             src={camelInsiderPointerImg}
             alt={ui.insiderTip.camelAlt}
-            className="w-14 h-14 object-contain shrink-0 select-none"
+            referrerPolicy="no-referrer"
+            className="w-16 h-16 object-contain shrink-0 select-none"
           />
           <div className="min-w-0 text-center sm:text-start">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#805527]">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E5B37]">
               {copy.insiderTipTitle}
             </h3>
-            <p className="mt-1 text-sm sm:text-[15px] font-medium text-[#292017] leading-relaxed">
-              {tip}
+            <p className="mt-1 font-serif italic text-base sm:text-lg text-[#173042] leading-relaxed">
+              “{tip}”
             </p>
           </div>
         </div>
@@ -196,12 +225,9 @@ interface StayTrustAndTravelersSectionProps {
   reviewHighlights?: ReviewHighlightsInput;
 }
 
-export const StayTrustAndTravelersSection: React.FC<StayTrustAndTravelersSectionProps> = ({
-  trustScores,
-  pros,
-  cons,
-  reviewHighlights,
-}) => {
+export const StayTrustAndTravelersSection: React.FC<
+  StayTrustAndTravelersSectionProps
+> = ({ trustScores, pros, cons, reviewHighlights }) => {
   const lang = useAppLanguage();
   const ui = getPlaceUiCopy(lang);
   const copy = ui.stay.overview;
@@ -222,72 +248,95 @@ export const StayTrustAndTravelersSection: React.FC<StayTrustAndTravelersSection
         if (!Number.isFinite(val) || val <= 0) return null;
         return { key: k, label: copy.dimensions[k], value: val };
       })
-      .filter((x): x is { key: keyof TrustScoresInput; label: string; value: number } => Boolean(x));
+      .filter(
+        (x): x is { key: keyof TrustScoresInput; label: string; value: number } =>
+          Boolean(x)
+      );
   }, [trustScores, copy.dimensions]);
 
   const highlightTabs = useMemo(() => {
     if (!reviewHighlights) return [];
-    const order: TravelerTabKey[] = ['couples', 'families', 'solo', 'business', 'nomad'];
+    const order: TravelerTabKey[] = [
+      'couples',
+      'families',
+      'solo',
+      'business',
+      'nomad',
+    ];
     return order
       .map((k) => {
         const text = reviewHighlights[k];
         if (!text || typeof text !== 'string' || !text.trim()) return null;
         return { key: k, label: copy.tabs[k], text: text.trim() };
       })
-      .filter((x): x is { key: TravelerTabKey; label: string; text: string } => Boolean(x));
+      .filter(
+        (x): x is { key: TravelerTabKey; label: string; text: string } =>
+          Boolean(x)
+      );
   }, [reviewHighlights, copy.tabs]);
 
-  const [activeTab, setActiveTab] = useState<TravelerTabKey | null>(null);
-  const resolvedTab = useMemo(() => {
-    if (highlightTabs.length === 0) return null;
-    if (activeTab && highlightTabs.some((t) => t.key === activeTab)) {
-      return highlightTabs.find((t) => t.key === activeTab) || highlightTabs[0];
-    }
-    return highlightTabs[0];
-  }, [highlightTabs, activeTab]);
+  const [activeTab, setActiveTab] = useState<string>(
+    highlightTabs[0]?.key || 'couples'
+  );
+
+  const effectiveTabKey = highlightTabs.some((t) => t.key === activeTab)
+    ? activeTab
+    : highlightTabs[0]?.key || '';
 
   const cleanPros = Array.isArray(pros) ? pros.filter(Boolean) : [];
   const cleanCons = Array.isArray(cons) ? cons.filter(Boolean) : [];
 
-  if (scoreEntries.length === 0 && cleanPros.length === 0 && cleanCons.length === 0 && highlightTabs.length === 0) {
+  if (
+    scoreEntries.length === 0 &&
+    cleanPros.length === 0 &&
+    cleanCons.length === 0 &&
+    highlightTabs.length === 0
+  ) {
     return null;
   }
 
+  const hasProsOrCons = cleanPros.length > 0 || cleanCons.length > 0;
+
   return (
-    <section className="space-y-6 w-full">
-      {/* 1. Trust Scores + Pros / Cons */}
-      {(scoreEntries.length > 0 || cleanPros.length > 0 || cleanCons.length > 0) && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+    <section className="space-y-8 w-full">
+      {/* 1. Unboxed Trust Scores + Pros / Cons Broadsheet Split */}
+      {(scoreEntries.length > 0 || hasProsOrCons) && (
+        <div className="border-y border-[#DFD2BC] py-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {scoreEntries.length > 0 && (
             <div
               className={cn(
-                'rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] p-5 sm:p-6 shadow-xs',
-                cleanPros.length > 0 || cleanCons.length > 0 ? 'lg:col-span-6' : 'lg:col-span-12'
+                'space-y-4',
+                hasProsOrCons ? 'lg:col-span-6' : 'lg:col-span-12'
               )}
             >
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#1c1917]">
+              <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#E5D9C5]">
+                <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#173042]">
                   {copy.trustScoresTitle}
                 </h2>
-                <span className="text-xs font-semibold text-[#7e6f5e] tabular-nums">
+                <span className="text-xs font-semibold text-[#6A5E52] tabular-nums">
                   {copy.outOfTen}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-4">
                 {scoreEntries.map((item) => {
-                  const pct = Math.max(0, Math.min(100, (item.value / 10) * 100));
+                  const pct = Math.max(
+                    0,
+                    Math.min(100, (item.value / 10) * 100)
+                  );
                   return (
                     <div key={item.key} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs sm:text-sm">
-                        <span className="font-medium text-[#3b3126]">{item.label}</span>
-                        <span className="font-bold text-[#142333] tabular-nums">
+                      <div className="flex items-baseline justify-between text-xs sm:text-sm">
+                        <span className="font-semibold text-[#29231F]">
+                          {item.label}
+                        </span>
+                        <span className="font-display text-base font-bold text-[#173042] tabular-nums">
                           {item.value.toFixed(1)}
                         </span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-[#ebe2d2] overflow-hidden">
+                      <div className="h-[3px] w-full bg-[#E5D9C5] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#1F4B34]"
+                          className="h-full bg-[#1F4B34]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -298,24 +347,33 @@ export const StayTrustAndTravelersSection: React.FC<StayTrustAndTravelersSection
             </div>
           )}
 
-          {(cleanPros.length > 0 || cleanCons.length > 0) && (
+          {hasProsOrCons && (
             <div
               className={cn(
-                'grid grid-cols-1 gap-4',
-                cleanPros.length > 0 && cleanCons.length > 0 ? 'sm:grid-cols-2' : 'grid-cols-1',
-                scoreEntries.length > 0 ? 'lg:col-span-6' : 'lg:col-span-12'
+                'grid grid-cols-1 gap-6',
+                cleanPros.length > 0 && cleanCons.length > 0
+                  ? 'sm:grid-cols-2'
+                  : 'grid-cols-1',
+                scoreEntries.length > 0
+                  ? 'lg:col-span-6 lg:border-l lg:border-[#DFD2BC] lg:pl-8 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#E5D9C5]'
+                  : 'lg:col-span-12'
               )}
             >
               {cleanPros.length > 0 && (
-                <div className="rounded-xl border border-[#d6e4d6] bg-[#f7faf7] p-5 shadow-xs">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1F5A3B] mb-3 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#1F5A3B]" />
-                    <span>{copy.prosTitle}</span>
+                <div className="space-y-2.5">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F4B34] pb-2 border-b border-[#E5D9C5]">
+                    {copy.prosTitle}
                   </h3>
                   <ul className="space-y-2.5">
                     {cleanPros.map((pro, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#1c2b21] leading-snug">
-                        <CheckCircle2 className="w-4 h-4 text-[#1F5A3B] shrink-0 mt-0.5" />
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#1c2b21] leading-snug"
+                      >
+                        <Check
+                          weight="bold"
+                          className="w-4 h-4 text-[#1F4B34] shrink-0 mt-0.5"
+                        />
                         <span>{pro}</span>
                       </li>
                     ))}
@@ -324,15 +382,20 @@ export const StayTrustAndTravelersSection: React.FC<StayTrustAndTravelersSection
               )}
 
               {cleanCons.length > 0 && (
-                <div className="rounded-xl border border-[#e7d6c0] bg-[#fdf7ef] p-5 shadow-xs">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#8F4D26] mb-3 flex items-center gap-1.5">
-                    <AlertCircle className="w-3.5 h-3.5 text-[#C85A32]" />
-                    <span>{copy.consTitle}</span>
+                <div className="space-y-2.5">
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B4441F] pb-2 border-b border-[#E5D9C5]">
+                    {copy.consTitle}
                   </h3>
                   <ul className="space-y-2.5">
                     {cleanCons.map((con, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-[#3d2e22] leading-snug">
-                        <AlertCircle className="w-4 h-4 text-[#C85A32] shrink-0 mt-0.5" />
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 text-xs sm:text-sm text-[#3d2e22] leading-snug"
+                      >
+                        <WarningCircle
+                          weight="duotone"
+                          className="w-4 h-4 text-[#C85A32] shrink-0 mt-0.5"
+                        />
                         <span>{con}</span>
                       </li>
                     ))}
@@ -344,43 +407,52 @@ export const StayTrustAndTravelersSection: React.FC<StayTrustAndTravelersSection
         </div>
       )}
 
-      {/* 2. Review Highlights by Traveler Style */}
-      {highlightTabs.length > 0 && resolvedTab && (
-        <div className="rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] p-5 sm:p-6 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#C85A32] shrink-0" />
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1c1917]">
-                {copy.travelerInsightsTitle}
-              </h3>
-            </div>
+      {/* 2. Radix Tabs Traveler Insights Ledger */}
+      {highlightTabs.length > 0 && effectiveTabKey && (
+        <Tabs.Root
+          value={effectiveTabKey}
+          onValueChange={setActiveTab}
+          className="border-b border-[#DFD2BC] pb-6 space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-[#E5D9C5] pb-2">
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-[#173042] flex items-center gap-2">
+              <UsersThree
+                weight="duotone"
+                className="w-5 h-5 text-[#C85A32] shrink-0"
+              />
+              <span>{copy.travelerInsightsTitle}</span>
+            </h3>
 
-            <div className="flex flex-wrap gap-1.5">
-              {highlightTabs.map((tab) => {
-                const isActive = tab.key === resolvedTab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setActiveTab(tab.key)}
-                    className={cn(
-                      'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap',
-                      isActive
-                        ? 'bg-[#173042] text-white shadow-2xs'
-                        : 'bg-white text-[#4e4235] border border-[#e2d6c3] hover:border-[#c9b79c]'
-                    )}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+            <Tabs.List
+              aria-label="Traveler style insights"
+              className="flex flex-wrap items-center gap-x-5 gap-y-1"
+            >
+              {highlightTabs.map((tab) => (
+                <Tabs.Trigger
+                  key={tab.key}
+                  value={tab.key}
+                  className={cn(
+                    'min-h-[34px] py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border-b-2 focus:outline-none',
+                    'border-transparent text-[#625950] hover:text-[#173042]',
+                    'data-[state=active]:border-[#C85A32] data-[state=active]:text-[#173042] data-[state=active]:font-bold'
+                  )}
+                >
+                  {tab.label}
+                </Tabs.Trigger>
+              ))}
+            </Tabs.List>
           </div>
 
-          <p className="text-sm sm:text-[15px] leading-relaxed text-[#2c251d]">
-            {resolvedTab.text}
-          </p>
-        </div>
+          {highlightTabs.map((tab) => (
+            <Tabs.Content
+              key={tab.key}
+              value={tab.key}
+              className="focus:outline-none text-sm sm:text-[15px] leading-relaxed text-[#2c251d]"
+            >
+              {tab.text}
+            </Tabs.Content>
+          ))}
+        </Tabs.Root>
       )}
     </section>
   );

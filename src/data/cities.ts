@@ -62,7 +62,17 @@ const CITY_COORDINATES: Record<string, { lat: number; lon: number }> = {
   nador: { lat: 35.1681, lon: -2.9335 },
   sidi_ifni: { lat: 29.3797, lon: -10.173 },
   guelmim: { lat: 28.987, lon: -10.0574 },
-  layoune: { lat: 27.1536, lon: -13.2033 }
+  layoune: { lat: 27.1536, lon: -13.2033 },
+  imlil_toubkal: { lat: 31.1369, lon: -7.9197 },
+  ourika: { lat: 31.2266, lon: -7.6749 },
+  taghazout: { lat: 30.5453, lon: -9.7086 },
+  merzouga: { lat: 31.0802, lon: -4.0134 },
+  mhamid: { lat: 29.8266, lon: -5.7209 },
+  ouzoud: { lat: 32.0151, lon: -6.7186 },
+  ouirgane: { lat: 31.1753, lon: -8.0748 },
+  asni: { lat: 31.2496, lon: -7.9825 },
+  aourir: { lat: 30.4939, lon: -9.6356 },
+  tamri: { lat: 30.6967, lon: -9.8278 }
 };
 
 export const cities: CityData[] = Object.values(TOURISTIC_PROFILES).map((profile) => {
@@ -99,5 +109,6 @@ if (cityMap['tetouan']) cityMap['tetouan_martil'] = cityMap['tetouan'];
 if (cityMap['taroudant']) cityMap['taroudant_tafraoute'] = cityMap['taroudant'];
 if (cityMap['ifrane']) cityMap['ifrane_azrou'] = cityMap['ifrane'];
 if (cityMap['al_hoceima']) cityMap['al_hoceïma'] = cityMap['al_hoceima'];
+if (cityMap['tinghir']) cityMap['todra_dades'] = cityMap['tinghir'];
 
 export { TOURISTIC_REGIONS };

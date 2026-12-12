@@ -25,11 +25,11 @@ export const TraditionalSpacesSection: React.FC<TraditionalSpacesSectionProps> =
   return (
     <section className="mb-12 w-full">
       <div className="mb-5">
-        <h2 className="font-serif text-2xl font-bold tracking-tight text-[#1c1917]">
+        <h2 className="font-serif text-2xl font-bold tracking-tight text-[#1F241D]">
           {resolvedTitle}
         </h2>
         {resolvedSubtitle && (
-          <p className="mt-1 text-sm text-[#736554]">
+          <p className="mt-1 text-sm text-[#615B52]">
             {resolvedSubtitle}
           </p>
         )}
@@ -39,20 +39,20 @@ export const TraditionalSpacesSection: React.FC<TraditionalSpacesSectionProps> =
         {spaces.map((space) => (
           <div
             key={space.id}
-            className="flex flex-col justify-start rounded-xl border border-[#e8dfcf] bg-[#fdfbf7] p-5 shadow-xs transition-all hover:border-[#dbcbb3] hover:shadow-sm"
+            className="mm-tactile-card !rounded-2xl flex flex-col justify-start p-5 transition-all hover:border-[#D4DEC2]"
           >
             {/* Architectural Icon */}
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#3a4e2e]/10 text-[#2c3d23]">
-              <StayIcon name={space.icon} size={24} className="text-[#2c3d23]" />
+            <div className="mm-icon-tile !w-10 !h-10 !rounded-xl mb-4 bg-[#EEF2E6] border border-[#D4DEC2] text-[#5E6D3B]">
+              <StayIcon name={space.icon} size={24} className="text-[#5E6D3B]" />
             </div>
 
             {/* Feature Name */}
-            <h3 className="text-base font-bold text-[#1c1917]">
+            <h3 className="text-base font-bold text-[#1F241D]">
               {space.name}
             </h3>
 
             {/* Feature Description */}
-            <p className="mt-2 text-sm leading-relaxed text-[#685c4e]">
+            <p className="mt-2 text-sm leading-relaxed text-[#615B52]">
               {space.description}
             </p>
           </div>

@@ -25,6 +25,7 @@ import {
   Clock,
   ExternalLink,
   CalendarCheck,
+  Car,
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import type { PlaceReviewsData, ReviewSource } from '../../types/reviews';
@@ -113,6 +114,13 @@ export interface HeroActionConfig {
   bookingReassurance?: string;
   /** Optional ref attached to the Action Hub card for scroll visibility detection */
   actionCardRef?: React.Ref<HTMLDivElement>;
+  /** Optional interactive transport guide button (shown conditionally e.g. Jemaa el-Fna listings) */
+  moveAroundAction?: {
+    label: string;
+    onClick: () => void;
+    title?: string;
+    subtitle?: string;
+  };
 }
 
 export interface ListingHeroHeaderProps {
@@ -191,10 +199,10 @@ export const WhatsAppIcon: React.FC<{
 };
 
 const DEFAULT_CATEGORY_ICON: Record<ListingHeroCategory, React.ReactNode> = {
-  eat: <UtensilsCrossed className="w-3.5 h-3.5 text-[#C85A32]" />,
-  sleep: <Home className="w-3.5 h-3.5 text-[#C85A32]" />,
-  things: <Compass className="w-3.5 h-3.5 text-[#C85A32]" />,
-  shop: <ShoppingBag className="w-3.5 h-3.5 text-[#C85A32]" />,
+  eat: <UtensilsCrossed className="w-3.5 h-3.5 text-[#5E6D3B]" />,
+  sleep: <Home className="w-3.5 h-3.5 text-[#5E6D3B]" />,
+  things: <Compass className="w-3.5 h-3.5 text-[#5E6D3B]" />,
+  shop: <ShoppingBag className="w-3.5 h-3.5 text-[#5E6D3B]" />,
 };
 
 export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
@@ -347,7 +355,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
       className={cn(
-        'relative w-full overflow-x-clip border-b border-[#EAE2D5] bg-gradient-to-b from-[#FFFDF8] via-[#FAF6EC] to-[#F6EFE2] shadow-[0_10px_30px_-8px_rgba(28,21,16,0.05)] z-20',
+        'relative w-full overflow-x-clip border-b border-[#E6DCCB] bg-gradient-to-b from-[#FFFDF9] via-[#FAF7F2] to-[#F5EFE6] shadow-[0_12px_34px_-14px_rgba(31,36,29,0.06)] z-20',
         className
       )}
     >
@@ -408,7 +416,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
       <div className="relative w-full">
         {/* Interactive 3-Layer Moroccan Skyline, Atlas Ridge & Palm Silhouette Watermark */}
         <div
-          className="pointer-events-none select-none absolute inset-y-0 right-0 w-full md:w-[58%] overflow-hidden opacity-[0.13]"
+          className="pointer-events-none select-none absolute inset-y-0 right-0 w-full md:w-[56%] overflow-hidden opacity-[0.10]"
           aria-hidden="true"
         >
           <svg
@@ -469,27 +477,31 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
         {(() => {
           const heroHeadingBlock = (
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6E4CE]/90 border border-[#E9CFAF] text-[#9A4722] text-xs font-bold tracking-wide shadow-2xs">
-                {DEFAULT_CATEGORY_ICON[category]}
-                <span>{categoryBadge}</span>
+              {/* Editorial Category Kicker (Zero-Pill) */}
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5E6D3B]">
+                <span className="h-px w-5 bg-[#C9A84C] shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5">
+                  {DEFAULT_CATEGORY_ICON[category]}
+                  <span>{categoryBadge}</span>
+                </span>
               </div>
 
               <h1
-                className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#142333] tracking-tight leading-[1.12] max-w-4xl"
+                className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1F241D] tracking-[-0.02em] leading-[1.08] max-w-4xl"
                 style={{ textWrap: 'balance' }}
               >
                 {title}
               </h1>
 
               {subtitle && (
-                <p className="text-sm sm:text-base text-[#5E5448] max-w-2xl leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[#615B52] max-w-2xl leading-relaxed">
                   {subtitle}
                 </p>
               )}
 
               {/* Clean Inline Metadata Strip with Vertical Hairlines */}
               {metadata.length > 0 && (
-                <div className="flex flex-wrap items-center gap-y-2 gap-x-3 pt-0.5 text-sm text-[#3F372E]">
+                <div className="flex flex-wrap items-center gap-y-2 gap-x-3 pt-0.5 text-[13px] sm:text-sm text-[#3F372E]">
                   {metadata.map((item, index) => {
                     const isClickable = Boolean(item.onClick);
                     const textColorClass =
@@ -498,13 +510,13 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                         : item.tone === 'closed'
                           ? 'text-stone-600 font-medium'
                           : item.tone === 'accent'
-                            ? 'text-[#142333] font-bold'
+                            ? 'text-[#142333] font-semibold'
                             : 'text-[#2D261E] font-medium';
 
                     return (
                       <React.Fragment key={item.id}>
                         {index > 0 && (
-                          <span className="h-4 w-px bg-[#DFD3C1] hidden sm:inline-block" aria-hidden="true" />
+                          <span className="h-3.5 w-px bg-[#DFD3C1] hidden sm:inline-block" aria-hidden="true" />
                         )}
                         <div
                           className="relative inline-flex items-center"
@@ -516,7 +528,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                               onClick={item.onClick}
                               aria-expanded={item.isExpanded}
                               className={cn(
-                                'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -mx-2 -my-1 hover:bg-white/80 transition-colors cursor-pointer whitespace-nowrap',
+                                'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -mx-2 -my-1 hover:bg-white/75 transition-colors cursor-pointer whitespace-nowrap',
                                 textColorClass
                               )}
                               title={ui.hero.clickScheduleTitle}
@@ -524,11 +536,11 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                               {item.icon}
                               <span>{item.label}</span>
                               {item.sublabel && (
-                                <span className="text-stone-500 font-normal text-xs">{item.sublabel}</span>
+                                <span className="text-[#6B6156] font-normal text-xs">{item.sublabel}</span>
                               )}
                               <ChevronDown
                                 className={cn(
-                                  'w-3.5 h-3.5 text-stone-500 transition-transform duration-200',
+                                  'w-3.5 h-3.5 text-[#6B6156] transition-transform duration-200',
                                   item.isExpanded && 'rotate-180 text-[#1F5A3B]'
                                 )}
                               />
@@ -538,7 +550,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                               {item.icon}
                               <span>{item.label}</span>
                               {item.sublabel && (
-                                <span className="text-stone-500 font-normal text-xs">{item.sublabel}</span>
+                                <span className="text-[#6B6156] font-normal text-xs">{item.sublabel}</span>
                               )}
                             </span>
                           )}
@@ -556,38 +568,47 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
           );
 
           const featureChipsBlock = features.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-2" id="listing-hero-features-row">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5" id="listing-hero-features-row">
               {visibleFeatures.map((feat) => {
-                const toneClasses =
+                const iconBoxTone =
                   feat.tone === 'emerald'
-                    ? 'bg-emerald-50/90 text-emerald-900 border-emerald-200/80'
+                    ? 'bg-emerald-500/12 text-emerald-800'
                     : feat.tone === 'amber'
-                      ? 'bg-amber-50/90 text-amber-900 border-amber-200/80'
+                      ? 'bg-amber-500/15 text-amber-900'
                       : feat.tone === 'sky'
-                        ? 'bg-sky-50/90 text-sky-900 border-sky-200/80'
+                        ? 'bg-sky-500/12 text-sky-800'
                         : feat.tone === 'purple'
-                          ? 'bg-purple-50/90 text-purple-900 border-purple-200/80'
-                          : 'bg-white/95 text-[#2D261E] border-[#E4D9C7]';
+                          ? 'bg-purple-500/12 text-purple-800'
+                          : 'bg-[#142333]/[0.06] text-[#2D261E]';
 
-                const chipEl = (
+                const specEl = (
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border shadow-2xs transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap',
-                      toneClasses,
-                      feat.tooltip && 'cursor-help'
+                      'inline-flex items-center gap-1.5 text-xs font-medium text-[#2D261E] whitespace-nowrap transition-opacity duration-150',
+                      feat.tooltip && 'cursor-help underline decoration-dotted decoration-[#C9B99F] underline-offset-4 hover:text-[#142333]'
                     )}
                   >
-                    {feat.icon}
+                    {feat.icon && (
+                      <span
+                        className={cn(
+                          'inline-flex items-center justify-center w-5 h-5 rounded-md shrink-0',
+                          iconBoxTone
+                        )}
+                        aria-hidden="true"
+                      >
+                        {feat.icon}
+                      </span>
+                    )}
                     <span>{feat.label}</span>
                   </span>
                 );
 
                 return feat.tooltip ? (
                   <TagTooltip key={feat.id} content={feat.tooltip}>
-                    {chipEl}
+                    {specEl}
                   </TagTooltip>
                 ) : (
-                  <React.Fragment key={feat.id}>{chipEl}</React.Fragment>
+                  <React.Fragment key={feat.id}>{specEl}</React.Fragment>
                 );
               })}
 
@@ -595,12 +616,12 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAllFeatures((prev) => !prev)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/95 hover:bg-white text-[#2D261E] border border-[#E4D9C7] shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#9A4722] hover:text-[#142333] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>{showAllFeatures ? ui.hero.showLess : ui.hero.plusMore(hiddenFeatureCount)}</span>
                   <ChevronDown
                     className={cn(
-                      'w-3.5 h-3.5 text-stone-500 transition-transform duration-200',
+                      'w-3.5 h-3.5 transition-transform duration-200',
                       showAllFeatures && 'rotate-180'
                     )}
                   />
@@ -610,249 +631,120 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
           ) : null;
 
           const utilityInlineStrip = (
-            <div
-              className={cn(
-                actions.prioritizeAffiliateCta
-                  ? 'flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E5D9C5]'
-                  : 'flex flex-col sm:flex-row sm:items-stretch justify-between gap-3 pt-1'
-              )}
-            >
-              {actions.prioritizeAffiliateCta ? (
-                <>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {cleanPhoneForTel && (
-                      <>
-                        <a
-                          href={`tel:${cleanPhoneForTel}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#1F4B34] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                          title={ui.hero.callTargetTitle(actions.phone || '')}
-                        >
-                          <Phone className="w-3.5 h-3.5 shrink-0" />
-                          <span>{ui.hero.call}</span>
-                        </a>
-                        <button
-                          type="button"
-                          onClick={handleCopyPhoneClick}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
-                          title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
-                        >
-                          {isPhoneCopied ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                          )}
-                          <span>{isPhoneCopied ? ui.hero.copied : ui.hero.copy}</span>
-                        </button>
-                      </>
-                    )}
-
-                    {cleanWhatsApp && (
-                      <a
-                        href={`https://wa.me/${cleanWhatsApp}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-emerald-50/70 text-[#126E5B] border border-[#C8E2D4] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                        title={ui.hero.messageWhatsAppTitle}
-                      >
-                        <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                        <span>{ui.hero.whatsapp}</span>
-                      </a>
-                    )}
-
+            <div className="pt-3 border-t border-[#EAE0CF] flex flex-wrap items-center justify-between gap-2">
+              {/* Contact & External Links — quiet editorial ghost controls */}
+              <div className="flex flex-wrap items-center gap-1 min-w-0">
+                {cleanPhoneForTel && (
+                  <div className="inline-flex items-center h-9 rounded-lg bg-[#FAF6EE]/90 border border-[#E5D9C4] overflow-hidden shrink-0">
+                    <a
+                      href={`tel:${cleanPhoneForTel}`}
+                      className="inline-flex items-center gap-1.5 h-full px-2.5 hover:bg-[#142333]/[0.05] text-[#173D2A] text-xs font-semibold transition-colors whitespace-nowrap"
+                      title={ui.hero.callTargetTitle(actions.phone || '')}
+                    >
+                      <Phone className="w-3.5 h-3.5 shrink-0" />
+                      <span>{ui.hero.call}</span>
+                    </a>
+                    <span className="w-px h-4 bg-[#DFD2BC]" aria-hidden="true" />
                     <button
                       type="button"
-                      onClick={(e) => {
-                        const willBookmark = !actions.isBookmarked;
-                        actions.onToggleBookmark();
-                        if (willBookmark) {
-                          playTactileSound('sparkle');
-                          spawnSaffronSparks(e.currentTarget, 14);
-                        } else {
-                          playTactileSound('tick');
-                        }
-                      }}
-                      id="listing-btn-save-to-list"
-                      className={cn(
-                        'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap shrink-0',
-                        actions.isBookmarked
-                          ? 'bg-[#1F4B34] text-white border-[#1F4B34]'
-                          : 'bg-white hover:bg-emerald-50/70 text-[#1F4B34] border-[#C2DAC6]'
-                      )}
+                      onClick={handleCopyPhoneClick}
+                      aria-label={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
+                      title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
+                      className="inline-flex items-center justify-center w-8 h-full hover:bg-[#142333]/[0.05] text-[#5E5448] hover:text-[#142333] transition-colors cursor-pointer"
                     >
-                      <Heart className={cn('w-3.5 h-3.5 shrink-0 transition-transform duration-200', actions.isBookmarked && 'fill-current scale-110')} />
-                      <span>
-                        {actions.isBookmarked
-                          ? actions.savedLabel || ui.hero.savedFavorites
-                          : actions.saveLabel || ui.hero.saveFavorites}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleShareClick}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
-                      title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
-                    >
-                      {isLinkCopied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      {isPhoneCopied ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                       ) : (
-                        <Share2 className="w-3.5 h-3.5 text-stone-600 shrink-0" />
+                        <Copy className="w-3.5 h-3.5 shrink-0" />
                       )}
-                      <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
                     </button>
                   </div>
+                )}
 
-                  {(actions.websiteUrl || actions.instagramUrl) && (
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {actions.websiteUrl && (
-                        <a
-                          href={actions.websiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#173042] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                          title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
-                        >
-                          <Globe className="w-3.5 h-3.5 text-[#173042] shrink-0" />
-                          <span>{ui.hero.website}</span>
-                        </a>
-                      )}
-                      {actions.instagramUrl && (
-                        <a
-                          href={actions.instagramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50/70 text-[#9F1D48] border border-[#EED3DD] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                          title={ui.hero.openInstagramTitle}
-                        >
-                          <Instagram className="w-3.5 h-3.5 text-[#E1306C] shrink-0" />
-                          <span>{ui.hero.instagram}</span>
-                        </a>
-                      )}
-                    </div>
+                {cleanWhatsApp && (
+                  <a
+                    href={`https://wa.me/${cleanWhatsApp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-emerald-50/90 text-[#126E5B] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+                    title={ui.hero.messageWhatsAppTitle}
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{ui.hero.whatsapp}</span>
+                  </a>
+                )}
+
+                {actions.websiteUrl && (
+                  <a
+                    href={actions.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-[#142333]/[0.05] text-[#2D261E] hover:text-[#142333] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+                    title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
+                  >
+                    <Globe className="w-3.5 h-3.5 text-[#5E5448] shrink-0" />
+                    <span>{ui.hero.website}</span>
+                  </a>
+                )}
+
+                {actions.instagramUrl && (
+                  <a
+                    href={actions.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-rose-50/75 text-[#881B40] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
+                    title={ui.hero.openInstagramTitle}
+                  >
+                    <Instagram className="w-3.5 h-3.5 text-[#D62966] shrink-0" />
+                    <span>{ui.hero.instagram}</span>
+                  </a>
+                )}
+              </div>
+
+              {/* Personal Quick Actions — Save & Share */}
+              <div className="flex items-center gap-1.5 shrink-0 ms-auto">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    const willBookmark = !actions.isBookmarked;
+                    actions.onToggleBookmark();
+                    if (willBookmark) {
+                      playTactileSound('sparkle');
+                      spawnSaffronSparks(e.currentTarget, 14);
+                    } else {
+                      playTactileSound('tick');
+                    }
+                  }}
+                  id="listing-btn-save-to-list"
+                  className={cn(
+                    'inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold border transition-all duration-150 cursor-pointer active:scale-95 whitespace-nowrap shrink-0',
+                    actions.isBookmarked
+                      ? 'bg-[#5E6D3B] text-white border-[#5E6D3B] shadow-2xs'
+                      : 'bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border-[#E6DCCB]'
                   )}
-                </>
-              ) : (
-                <>
-                  <div className="flex flex-col gap-2 min-w-0">
-                    {(cleanPhoneForTel || cleanWhatsApp) && (
-                      <div className="flex flex-wrap items-center gap-2">
-                        {cleanPhoneForTel && (
-                          <>
-                            <a
-                              href={`tel:${cleanPhoneForTel}`}
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#1F4B34] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                              title={ui.hero.callTargetTitle(actions.phone || '')}
-                            >
-                              <Phone className="w-3.5 h-3.5 shrink-0" />
-                              <span>{ui.hero.call}</span>
-                            </a>
-                            <button
-                              type="button"
-                              onClick={handleCopyPhoneClick}
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
-                              title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
-                            >
-                              {isPhoneCopied ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                              ) : (
-                                <Copy className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                              )}
-                              <span>{isPhoneCopied ? ui.hero.copied : ui.hero.copy}</span>
-                            </button>
-                          </>
-                        )}
+                >
+                  <Heart className={cn('w-3.5 h-3.5 shrink-0 transition-transform duration-200', actions.isBookmarked && 'fill-current scale-110 text-[#F5D782]')} />
+                  <span>
+                    {actions.isBookmarked
+                      ? actions.savedLabel || ui.hero.savedFavorites
+                      : actions.saveLabel || ui.hero.saveFavorites}
+                  </span>
+                </button>
 
-                        {cleanWhatsApp && (
-                          <a
-                            href={`https://wa.me/${cleanWhatsApp}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-emerald-50/70 text-[#126E5B] border border-[#C8E2D4] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                            title={ui.hero.messageWhatsAppTitle}
-                          >
-                            <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                            <span>{ui.hero.whatsapp}</span>
-                          </a>
-                        )}
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          const willBookmark = !actions.isBookmarked;
-                          actions.onToggleBookmark();
-                          if (willBookmark) {
-                            playTactileSound('sparkle');
-                            spawnSaffronSparks(e.currentTarget, 14);
-                          } else {
-                            playTactileSound('tick');
-                          }
-                        }}
-                        id="listing-btn-save-to-list"
-                        className={cn(
-                          'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap shrink-0',
-                          actions.isBookmarked
-                            ? 'bg-[#1F4B34] text-white border-[#1F4B34]'
-                            : 'bg-white hover:bg-emerald-50/70 text-[#1F4B34] border-[#C2DAC6]'
-                        )}
-                      >
-                        <Heart className={cn('w-3.5 h-3.5 shrink-0 transition-transform duration-200', actions.isBookmarked && 'fill-current scale-110')} />
-                        <span>
-                          {actions.isBookmarked
-                            ? actions.savedLabel || ui.hero.savedFavorites
-                            : actions.saveLabel || ui.hero.saveFavorites}
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handleShareClick}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#2D261E] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 cursor-pointer whitespace-nowrap shrink-0"
-                        title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
-                      >
-                        {isLinkCopied ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        ) : (
-                          <Share2 className="w-3.5 h-3.5 text-stone-600 shrink-0" />
-                        )}
-                        <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {(actions.websiteUrl || actions.instagramUrl) && (
-                    <div className="flex flex-row sm:flex-col items-center sm:items-end justify-start sm:justify-center gap-2 pt-2.5 border-t border-[#E5D9C5] sm:pt-0 sm:border-t-0 sm:border-l sm:pl-3.5 shrink-0">
-                      {actions.websiteUrl && (
-                        <a
-                          href={actions.websiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#173042] border border-[#E2D6C3] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                          title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
-                        >
-                          <Globe className="w-3.5 h-3.5 text-[#173042] shrink-0" />
-                          <span>{ui.hero.website}</span>
-                        </a>
-                      )}
-
-                      {actions.instagramUrl && (
-                        <a
-                          href={actions.instagramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-rose-50/70 text-[#9F1D48] border border-[#EED3DD] text-xs font-semibold transition-all shadow-2xs active:scale-98 whitespace-nowrap shrink-0"
-                          title={ui.hero.openInstagramTitle}
-                        >
-                          <Instagram className="w-3.5 h-3.5 text-[#E1306C] shrink-0" />
-                          <span>{ui.hero.instagram}</span>
-                        </a>
-                      )}
-                    </div>
+                <button
+                  type="button"
+                  onClick={handleShareClick}
+                  className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-[#142333]/[0.05] text-[#2D261E] hover:text-[#142333] text-xs font-medium transition-colors active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
+                  title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
+                >
+                  {isLinkCopied ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                  ) : (
+                    <Share2 className="w-3.5 h-3.5 text-[#5E5448] shrink-0" />
                   )}
-                </>
-              )}
+                  <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
+                </button>
+              </div>
             </div>
           );
 
@@ -860,18 +752,18 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
             <div
               className={cn(
                 'relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-8 sm:pb-10',
-                storefrontBanner?.logoUrl ? 'pt-5 sm:pt-6' : 'pt-6 sm:pt-8'
+                storefrontBanner?.logoUrl ? 'pt-5 sm:pt-7' : 'pt-7 sm:pt-9'
               )}
             >
               {actions.prioritizeAffiliateCta ? (
-                /* STAY HERO ARCHITECTURE: Spacious Main Booking Box (Left) + Vertical Capsule Ratings Pill (Right) */
+                /* STAY HERO ARCHITECTURE: Spacious Concierge Booking Card + Architectural Trust Sidecar */
                 <div
                   className={cn(
-                    'grid grid-cols-1 gap-5 lg:gap-7 items-start',
-                    showRatingsCard && 'lg:grid-cols-[minmax(0,1fr)_228px]'
+                    'grid grid-cols-1 gap-6 lg:gap-8 items-start',
+                    showRatingsCard && 'lg:grid-cols-[minmax(0,1fr)_240px]'
                   )}
                 >
-                  {/* 1. TITLE + META + FEATURE CHIPS */}
+                  {/* 1. TITLE + META + AT-A-GLANCE SPECS */}
                   <div
                     className={cn(
                       'space-y-4 min-w-0',
@@ -883,23 +775,23 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                     {extraLeftNode}
                   </div>
 
-                  {/* 2. VERTICAL CAPSULE RATINGS PILL (Centered Right Sidecar on Desktop) */}
+                  {/* 2. ARCHITECTURAL TRUST SIDECAR (Right on Desktop) */}
                   {showRatingsCard && (
                     <aside
-                      className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center w-full lg:w-[228px] bg-[#F6EFE3]/95 border border-[#E5D9C5] lg:border-[#DFC99B] rounded-2xl lg:rounded-full p-4 sm:p-5 lg:px-4 lg:py-8 shadow-xs lg:shadow-[0_12px_30px_-10px_rgba(20,35,51,0.10)]"
+                      className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center w-full lg:w-[240px] mm-tactile-card !rounded-[22px] p-4 sm:p-5"
                       id={`listing-hero-ratings-${category}`}
                     >
                       <div className="flex lg:flex-col items-start lg:items-center justify-between lg:justify-center gap-3 lg:gap-2 lg:text-center">
                         {resolvedHighlightBadge && (
-                          <span className="order-2 lg:order-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5E3C8] border border-[#E6CA9F] text-[#7D4B16] text-[11px] font-bold whitespace-nowrap shrink-0">
-                            <Trophy className="w-3.5 h-3.5 text-[#C87A28]" />
+                          <span className="order-2 lg:order-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4E8D2] border border-[#E6DCCB] text-[#7D4B16] text-[11px] font-semibold whitespace-nowrap shrink-0">
+                            <Trophy className="w-3.5 h-3.5 text-[#B77431]" />
                             <span>{resolvedHighlightBadge}</span>
                           </span>
                         )}
 
                         <div className="order-1 lg:order-2 flex flex-col items-start lg:items-center">
                           <div className="flex items-center justify-center gap-2">
-                            <span className="text-3xl sm:text-[36px] lg:text-[38px] leading-none font-extrabold text-[#142333] tabular-nums tracking-tight">
+                            <span className="font-serif text-3xl sm:text-[36px] lg:text-[40px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
                               {displayRating.toFixed(1)}
                             </span>
                             <motion.img
@@ -911,15 +803,15 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                             />
                           </div>
                           {compactTotal && (
-                            <span className="mt-1.5 text-xs font-semibold text-[#5C5348] tabular-nums">
-                              ({compactTotal} {ui.hero.reviewsWord})
+                            <span className="mt-1.5 text-xs font-medium text-[#615B52] tabular-nums">
+                              {compactTotal} {ui.hero.reviewsWord}
                             </span>
                           )}
                         </div>
                       </div>
 
                       {sources.length > 0 && (
-                        <div className="mt-3.5 pt-3.5 lg:mt-4 lg:pt-4 border-t border-[#DFD2BC] flex flex-col md:grid md:grid-cols-3 lg:flex lg:flex-col gap-2">
+                        <div className="mt-4 pt-3.5 border-t border-[#EFE7DA] flex flex-col md:grid md:grid-cols-3 lg:flex lg:flex-col gap-1.5">
                           {sources.map((s) => {
                             const isSelected = activeReviewSource === s.source;
                             const compactCount = formatCompactCount(s.reviewCount);
@@ -935,29 +827,29 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                                 onClick={() => handlePlatformClick(s.source)}
                                 title={ui.hero.viewSourceReviews(s.source)}
                                 className={cn(
-                                  'group w-full flex items-center justify-between gap-2 px-3 py-2 lg:px-2.5 lg:py-2 rounded-xl lg:rounded-2xl border transition-all cursor-pointer text-start',
+                                  'group w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border transition-all duration-150 cursor-pointer text-start',
                                   isSelected
-                                    ? 'bg-white border-[#173042] ring-1 ring-[#173042] shadow-2xs'
-                                    : 'bg-white/80 border-[#EAE0CE] hover:bg-white hover:border-[#D6C5A9]'
+                                    ? 'bg-[#FFFDF9] border-[#5E6D3B] ring-1 ring-[#5E6D3B] shadow-2xs'
+                                    : 'bg-[#FAF7F2] border-transparent hover:bg-[#FFFDF9] hover:border-[#E6DCCB]'
                                 )}
                               >
                                 <div className="flex items-center gap-2 min-w-0">
                                   <PlatformIcon
                                     source={s.source}
                                     size="sm"
-                                    className="w-6 h-6 lg:w-[22px] lg:h-[22px] group-hover:scale-105 transition-transform"
+                                    className="w-5 h-5 group-hover:scale-105 transition-transform"
                                   />
-                                  <span className="text-xs lg:text-[11.5px] font-semibold text-[#142333] truncate">
+                                  <span className="text-xs font-medium text-[#1F241D] truncate">
                                     {s.source}
                                   </span>
                                 </div>
 
                                 <div className="flex items-baseline gap-1 shrink-0 tabular-nums">
-                                  <span className="text-xs lg:text-xs font-extrabold text-[#142333]">
+                                  <span className="text-xs font-bold text-[#1F241D]">
                                     {scoreText}
                                   </span>
                                   {compactCount && (
-                                    <span className="text-[11px] lg:text-[10.5px] text-[#6B6156]">
+                                    <span className="text-[11px] text-[#615B52]">
                                       ({compactCount})
                                     </span>
                                   )}
@@ -968,7 +860,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                         </div>
                       )}
 
-                      <div className="hidden lg:flex justify-center pt-3.5">
+                      <div className="hidden lg:flex justify-center pt-3">
                         <button
                           type="button"
                           onClick={() => {
@@ -977,7 +869,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                               reviewsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                             }
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-[#173042]/80 hover:text-[#173042] hover:bg-white/70 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#615B52] hover:text-[#5E6D3B] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
                         >
                           <span>{ui.nav.reviews}</span>
                           <ChevronDown className="w-3 h-3" />
@@ -986,12 +878,12 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                     </aside>
                   )}
 
-                  {/* 3. MAIN BOOKING BOX (Booking.com Dates, Primary CTA, Directions & Utilities) */}
+                  {/* 3. STAY CONCIERGE BOOKING DOCK */}
                   <div
                     ref={actions.actionCardRef}
                     id="stay-main-booking-card"
                     className={cn(
-                      'bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5 min-w-0',
+                      'mm-tactile-card !rounded-[22px] p-5 sm:p-6 space-y-4 min-w-0',
                       showRatingsCard && 'lg:col-start-1 lg:row-start-2'
                     )}
                   >
@@ -1002,6 +894,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                       return (
                         <div className="space-y-2.5">
                           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-2.5 items-stretch">
+                            {/* Dominant Primary Conversion CTA */}
                             <a
                               href={actions.affiliateAction.href}
                               target="_blank"
@@ -1010,35 +903,36 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                               title={actions.affiliateAction.title}
                               id="listing-btn-check-availability"
                               className={cn(
-                                'min-h-[50px] inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-white font-bold text-sm tracking-wide transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                'min-h-[48px] inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-white font-semibold text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.99] cursor-pointer whitespace-nowrap',
                                 actions.primaryAction
                                   ? 'sm:col-span-2 xl:col-span-6'
                                   : 'sm:col-span-1 xl:col-span-8',
                                 isBookingCom
-                                  ? 'bg-[#006CE4] hover:bg-[#0055B8] shadow-[0_6px_16px_-4px_rgba(0,108,228,0.45)] hover:shadow-[0_8px_20px_-4px_rgba(0,108,228,0.55)]'
-                                  : 'bg-[#C85A32] hover:bg-[#B24B26] shadow-sm hover:shadow-md'
+                                  ? 'bg-[#006CE4] hover:bg-[#0055B8] shadow-[0_12px_26px_-10px_rgba(0,108,228,0.48)]'
+                                  : 'mm-btn-olive'
                               )}
                             >
                               {isBookingCom ? (
-                                <BookingComIcon className="w-6 h-6 shrink-0" withBorder />
+                                <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
                               ) : (
-                                <CalendarCheck className="w-4 h-4 text-[#FFE8D6] shrink-0" />
+                                <CalendarCheck className="w-4 h-4 text-[#F5D782] shrink-0" />
                               )}
                               <span>{actions.affiliateAction.label}</span>
-                              <ExternalLink className="w-3.5 h-3.5 opacity-90 shrink-0" />
+                              <ExternalLink className="w-3.5 h-3.5 opacity-85 shrink-0" />
                             </a>
 
+                            {/* Architectural Secondary: Directions */}
                             {actions.onDirectionsClick ? (
                               <button
                                 type="button"
                                 onClick={actions.onDirectionsClick}
                                 id="listing-btn-get-directions"
                                 className={cn(
-                                  'min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                  'min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25 font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
                                   actions.primaryAction ? 'xl:col-span-3' : 'xl:col-span-4'
                                 )}
                               >
-                                <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
+                                <Navigation className="w-4 h-4 shrink-0" />
                                 <span>{actions.directionsLabel || ui.hero.getDirections}</span>
                               </button>
                             ) : (
@@ -1048,15 +942,16 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                                 rel="noopener noreferrer"
                                 id="listing-btn-get-directions"
                                 className={cn(
-                                  'min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                  'min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25 font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
                                   actions.primaryAction ? 'xl:col-span-3' : 'xl:col-span-4'
                                 )}
                               >
-                                <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
+                                <Navigation className="w-4 h-4 shrink-0" />
                                 <span>{actions.directionsLabel || ui.hero.getDirections}</span>
                               </a>
                             )}
 
+                            {/* Architectural Tertiary: Direct / WhatsApp */}
                             {actions.primaryAction && (
                               actions.primaryAction.href ? (
                                 <a
@@ -1065,10 +960,10 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                                   rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
                                   title={actions.primaryAction.title}
                                   className={cn(
-                                    'xl:col-span-3 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                                    'xl:col-span-3 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
                                     actions.primaryAction.variant === 'whatsapp'
-                                      ? 'bg-[#126E5B] hover:bg-[#0D5949] text-white'
-                                      : 'bg-[#173042] hover:bg-[#0F2230] text-white'
+                                      ? 'bg-[#126E5B]/[0.07] hover:bg-[#126E5B] text-[#0F5C4C] hover:text-white border-[#126E5B]/25'
+                                      : 'mm-btn-sand hover:border-[#5E6D3B]'
                                   )}
                                 >
                                   {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
@@ -1079,7 +974,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                                   type="button"
                                   onClick={actions.primaryAction.onClick}
                                   title={actions.primaryAction.title}
-                                  className="xl:col-span-3 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap bg-[#173042] hover:bg-[#0F2230] text-white"
+                                  className="xl:col-span-3 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl mm-btn-sand font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap"
                                 >
                                   {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
                                   <span>{actions.primaryAction.label}</span>
@@ -1089,7 +984,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                           </div>
 
                           {(actions.bookingReassurance || isBookingCom) && (
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#1F5A3B] leading-snug">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#4B582E] leading-snug">
                               {isBookingCom && <BookingComWordmark />}
                               {actions.bookingReassurance && <span>{actions.bookingReassurance}</span>}
                             </div>
@@ -1097,6 +992,26 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                         </div>
                       );
                     })()}
+
+                    {actions.moveAroundAction && (
+                      <button
+                        type="button"
+                        onClick={actions.moveAroundAction.onClick}
+                        title={actions.moveAroundAction.title}
+                        id="listing-btn-move-around"
+                        className="w-full min-h-[42px] inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border border-[#E6DCCB] font-semibold text-xs sm:text-[13px] transition-colors cursor-pointer active:scale-[0.99]"
+                      >
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                          <Car className="w-4 h-4 text-[#5E6D3B] shrink-0" />
+                          <span>{actions.moveAroundAction.label}</span>
+                        </span>
+                        {actions.moveAroundAction.subtitle && (
+                          <span className="text-[11px] font-medium text-[#615B52] truncate">
+                            {actions.moveAroundAction.subtitle}
+                          </span>
+                        )}
+                      </button>
+                    )}
 
                     {utilityInlineStrip}
 
@@ -1108,24 +1023,24 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                   </div>
                 </div>
               ) : (
-                /* STANDARD HERO ARCHITECTURE (Eat / Shop / Things — Preserved Unchanged) */
+                /* STANDARD EDITORIAL HERO ARCHITECTURE (Eat / Shop / Things) */
                 <>
-                  <div className="mb-6">
+                  <div className="mb-7">
                     {heroHeadingBlock}
                   </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                     <div className="lg:col-span-7 flex flex-col gap-4">
                       {showRatingsCard && (
                         <div
-                          className="bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-2xs"
+                          className="mm-tactile-card !rounded-[20px] px-5 py-4"
                           id={`listing-hero-ratings-${category}`}
                         >
                           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
                             <div className="flex items-center gap-3 shrink-0">
                               <div className="flex flex-col items-start">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-3xl sm:text-[34px] leading-none font-extrabold text-[#142333] tabular-nums tracking-tight">
+                                  <span className="font-serif text-3xl sm:text-[36px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
                                     {displayRating.toFixed(1)}
                                   </span>
                                   <motion.img
@@ -1137,8 +1052,8 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                                   />
                                 </div>
                                 {compactTotal && (
-                                  <span className="mt-1 text-xs font-medium text-[#5C5348] tabular-nums">
-                                    ({compactTotal} {ui.hero.reviewsWord})
+                                  <span className="mt-1 text-xs font-medium text-[#615B52] tabular-nums">
+                                    {compactTotal} {ui.hero.reviewsWord}
                                   </span>
                                 )}
                               </div>
@@ -1146,8 +1061,8 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
 
                             {sources.length > 0 && (
                               <>
-                                <div className="h-10 w-px bg-[#DFD2BC] hidden sm:block shrink-0" aria-hidden="true" />
-                                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 flex-1">
+                                <div className="h-9 w-px bg-[#E6DCCB] hidden sm:block shrink-0" aria-hidden="true" />
+                                <div className="flex flex-wrap items-center gap-2 flex-1">
                                   {sources.map((s) => {
                                     const isSelected = activeReviewSource === s.source;
                                     const compactCount = formatCompactCount(s.reviewCount);
@@ -1163,23 +1078,23 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                                         onClick={() => handlePlatformClick(s.source)}
                                         title={ui.hero.viewSourceReviews(s.source)}
                                         className={cn(
-                                          'group inline-flex items-center gap-2 px-2 py-1 rounded-xl transition-all cursor-pointer text-left',
+                                          'group inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border transition-all duration-150 cursor-pointer text-start',
                                           isSelected
-                                            ? 'bg-white ring-2 ring-[#173042] shadow-2xs'
-                                            : 'hover:bg-white/75'
+                                            ? 'bg-[#FFFDF9] border-[#5E6D3B] ring-1 ring-[#5E6D3B] shadow-2xs'
+                                            : 'border-transparent hover:bg-[#FAF7F2] hover:border-[#E6DCCB]'
                                         )}
                                       >
                                         <PlatformIcon
                                           source={s.source}
                                           size="sm"
-                                          className="w-7 h-7 group-hover:scale-105 transition-transform"
+                                          className="w-6 h-6 group-hover:scale-105 transition-transform"
                                         />
                                         <div className="leading-tight">
-                                          <div className="text-xs sm:text-sm font-bold text-[#142333] tabular-nums">
+                                          <div className="text-xs sm:text-[13px] font-bold text-[#1F241D] tabular-nums">
                                             {scoreText}
                                           </div>
                                           {compactCount && (
-                                            <div className="text-[11px] text-[#6B6156] tabular-nums">
+                                            <div className="text-[11px] text-[#615B52] tabular-nums">
                                               ({compactCount})
                                             </div>
                                           )}
@@ -1193,9 +1108,9 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
 
                             {resolvedHighlightBadge && (
                               <>
-                                <div className="h-10 w-px bg-[#DFD2BC] hidden xl:block shrink-0" aria-hidden="true" />
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F5E3C8] border border-[#E6CA9F] text-[#7D4B16] text-xs font-bold whitespace-nowrap shrink-0">
-                                  <Trophy className="w-3.5 h-3.5 text-[#C87A28]" />
+                                <div className="h-9 w-px bg-[#E6DCCB] hidden xl:block shrink-0" aria-hidden="true" />
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4E8D2] border border-[#E6DCCB] text-[#7D4B16] text-xs font-semibold whitespace-nowrap shrink-0">
+                                  <Trophy className="w-3.5 h-3.5 text-[#B77431]" />
                                   <span>{resolvedHighlightBadge}</span>
                                 </span>
                               </>
@@ -1207,121 +1122,144 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                       {featureChipsBlock}
 
                       {servedFor.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5" id="eat-meal-types-row">
-                          <span className="text-[11px] font-bold text-[#6F6559] uppercase tracking-wider mr-1">
-                            {resolvedServedForLabel}:
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-xs" id="eat-meal-types-row">
+                          <span className="text-[10.5px] font-semibold text-[#7A6F62] uppercase tracking-[0.14em] me-1">
+                            {resolvedServedForLabel}
                           </span>
-                          {servedFor.map((itemLabel, idx) => (
-                            <span
-                              key={`${itemLabel}-${idx}`}
-                              className="inline-flex items-center px-3 py-1 rounded-full bg-white/85 text-[#2D261E] text-xs font-semibold capitalize border border-[#E4D9C7] shadow-2xs"
-                            >
-                              {localizeMealType(itemLabel, lang)}
-                            </span>
-                          ))}
+                          <div className="flex flex-wrap items-center gap-x-2 text-[#1F241D] font-medium capitalize">
+                            {servedFor.map((itemLabel, idx) => (
+                              <React.Fragment key={`${itemLabel}-${idx}`}>
+                                {idx > 0 && (
+                                  <span className="text-[#C9B99F] select-none" aria-hidden="true">·</span>
+                                )}
+                                <span>{localizeMealType(itemLabel, lang)}</span>
+                              </React.Fragment>
+                            ))}
+                          </div>
                         </div>
                       )}
 
                       {extraLeftNode}
                     </div>
 
+                    {/* CONCIERGE ACTION DOCK (Right Column) */}
                     <div
                       ref={actions.actionCardRef}
-                      className="lg:col-span-5 bg-[#F6EFE3]/95 border border-[#E5D9C5] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5"
+                      className="lg:col-span-5 mm-tactile-card !rounded-[22px] p-5 sm:p-6 space-y-4"
                     >
                       {actions.actionHeaderNode}
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {actions.onDirectionsClick ? (
-                          <button
-                            type="button"
-                            onClick={actions.onDirectionsClick}
-                            id="listing-btn-get-directions"
-                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
-                          >
-                            <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
-                            <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                          </button>
-                        ) : (
-                          <a
-                            href={actions.directionsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            id="listing-btn-get-directions"
-                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1F4B34] hover:bg-[#173A28] text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap"
-                          >
-                            <Navigation className="w-4 h-4 text-emerald-200 shrink-0" />
-                            <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                          </a>
-                        )}
+                      {(() => {
+                        const isWalkInMuted = actions.primaryAction?.variant === 'muted';
+                        const hasDominantConversion = Boolean(
+                          (actions.primaryAction && !isWalkInMuted) ||
+                          (!actions.primaryAction && actions.affiliateAction)
+                        );
 
-                        {actions.primaryAction ? (
-                          actions.primaryAction.variant === 'muted' ? (
-                            <div className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-stone-200/75 text-stone-500 font-bold text-xs sm:text-sm border border-stone-300/60 select-none whitespace-nowrap">
-                              {actions.primaryAction.icon}
-                              <span>{actions.primaryAction.label}</span>
+                        const directionsClass = hasDominantConversion
+                          ? 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25 font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap'
+                          : 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl mm-btn-olive text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap';
+
+                        return (
+                          <div className="space-y-3">
+                            {isWalkInMuted && actions.primaryAction && (
+                              <div className="flex items-center gap-2 text-xs font-medium text-[#615B52] px-0.5">
+                                {actions.primaryAction.icon || <Clock className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" />}
+                                <span>{actions.primaryAction.label}</span>
+                              </div>
+                            )}
+
+                            <div className={cn('grid grid-cols-1 gap-2.5', hasDominantConversion && 'sm:grid-cols-2')}>
+                              {/* Dominant Conversion CTA comes first on mobile & visually leads on desktop */}
+                              {actions.primaryAction && !isWalkInMuted ? (
+                                actions.primaryAction.href ? (
+                                  <a
+                                    href={actions.primaryAction.href}
+                                    target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
+                                    rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
+                                    title={actions.primaryAction.title}
+                                    className={cn(
+                                      'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
+                                      actions.primaryAction.variant === 'whatsapp'
+                                        ? 'bg-[#168A53] hover:bg-[#117344] text-white shadow-[0_12px_26px_-10px_rgba(22,138,83,0.42)]'
+                                        : actions.primaryAction.variant === 'dark'
+                                          ? 'bg-[#1F241D] hover:bg-[#141812] text-white shadow-[0_12px_26px_-10px_rgba(31,36,29,0.36)]'
+                                          : 'mm-btn-olive'
+                                    )}
+                                  >
+                                    {actions.primaryAction.icon || <CalendarCheck className="w-4 h-4 shrink-0" />}
+                                    <span>{actions.primaryAction.label}</span>
+                                  </a>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={actions.primaryAction.onClick}
+                                    title={actions.primaryAction.title}
+                                    className={cn(
+                                      'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
+                                      actions.primaryAction.variant === 'whatsapp'
+                                        ? 'bg-[#168A53] hover:bg-[#117344] text-white shadow-[0_12px_26px_-10px_rgba(22,138,83,0.42)]'
+                                        : actions.primaryAction.variant === 'dark'
+                                          ? 'bg-[#1F241D] hover:bg-[#141812] text-white shadow-[0_12px_26px_-10px_rgba(31,36,29,0.36)]'
+                                          : 'mm-btn-olive'
+                                    )}
+                                  >
+                                    {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
+                                    <span>{actions.primaryAction.label}</span>
+                                  </button>
+                                )
+                              ) : !actions.primaryAction && actions.affiliateAction ? (
+                                <a
+                                  href={actions.affiliateAction.href}
+                                  target="_blank"
+                                  rel="sponsored noopener noreferrer"
+                                  onClick={actions.affiliateAction.onClick}
+                                  title={actions.affiliateAction.title}
+                                  id="listing-btn-check-availability"
+                                  className={cn(
+                                    'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white font-semibold text-xs sm:text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
+                                    actions.affiliateAction.href.toLowerCase().includes('booking.com')
+                                      ? 'bg-[#006CE4] hover:bg-[#0055B8] shadow-[0_12px_26px_-10px_rgba(0,108,228,0.48)]'
+                                      : 'mm-btn-olive'
+                                  )}
+                                >
+                                  {actions.affiliateAction.href.toLowerCase().includes('booking.com') ? (
+                                    <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
+                                  ) : (
+                                    <CalendarCheck className="w-4 h-4 text-[#F5D782] shrink-0" />
+                                  )}
+                                  <span>{actions.affiliateAction.label}</span>
+                                  <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                                </a>
+                              ) : null}
+
+                              {/* Architectural Secondary (or Dominant when Walk-in Only): Get Directions */}
+                              {actions.onDirectionsClick ? (
+                                <button
+                                  type="button"
+                                  onClick={actions.onDirectionsClick}
+                                  id="listing-btn-get-directions"
+                                  className={cn(directionsClass, hasDominantConversion && 'sm:order-1')}
+                                >
+                                  <Navigation className="w-4 h-4 shrink-0" />
+                                  <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                                </button>
+                              ) : (
+                                <a
+                                  href={actions.directionsUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  id="listing-btn-get-directions"
+                                  className={cn(directionsClass, hasDominantConversion && 'sm:order-1')}
+                                >
+                                  <Navigation className="w-4 h-4 shrink-0" />
+                                  <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                                </a>
+                              )}
                             </div>
-                          ) : actions.primaryAction.href ? (
-                            <a
-                              href={actions.primaryAction.href}
-                              target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
-                              rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
-                              title={actions.primaryAction.title}
-                              className={cn(
-                                'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
-                                actions.primaryAction.variant === 'whatsapp'
-                                  ? 'bg-[#25D366] hover:bg-[#20BA59] text-white'
-                                  : actions.primaryAction.variant === 'dark'
-                                    ? 'bg-[#173042] hover:bg-[#0F2230] text-white'
-                                    : 'bg-[#C85A32] hover:bg-[#B24B26] text-white'
-                              )}
-                            >
-                              {actions.primaryAction.icon || <CalendarCheck className="w-4 h-4 shrink-0" />}
-                              <span>{actions.primaryAction.label}</span>
-                            </a>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={actions.primaryAction.onClick}
-                              title={actions.primaryAction.title}
-                              className={cn(
-                                'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
-                                actions.primaryAction.variant === 'whatsapp'
-                                  ? 'bg-[#25D366] hover:bg-[#20BA59] text-white'
-                                  : actions.primaryAction.variant === 'dark'
-                                    ? 'bg-[#173042] hover:bg-[#0F2230] text-white'
-                                    : 'bg-[#C85A32] hover:bg-[#B24B26] text-white'
-                              )}
-                            >
-                              {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
-                              <span>{actions.primaryAction.label}</span>
-                            </button>
-                          )
-                        ) : actions.affiliateAction ? (
-                          <a
-                            href={actions.affiliateAction.href}
-                            target="_blank"
-                            rel="sponsored noopener noreferrer"
-                            onClick={actions.affiliateAction.onClick}
-                            title={actions.affiliateAction.title}
-                            id="listing-btn-check-availability"
-                            className={cn(
-                              'w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
-                              actions.affiliateAction.href.toLowerCase().includes('booking.com')
-                                ? 'bg-[#006CE4] hover:bg-[#0055B8]'
-                                : 'bg-[#173042] hover:bg-[#0F2230]'
-                            )}
-                          >
-                            {actions.affiliateAction.href.toLowerCase().includes('booking.com') ? (
-                              <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
-                            ) : (
-                              <CalendarCheck className="w-4 h-4 text-[#C9A84C] shrink-0" />
-                            )}
-                            <span>{actions.affiliateAction.label}</span>
-                            <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
-                          </a>
-                        ) : null}
-                      </div>
+                          </div>
+                        );
+                      })()}
 
                       {actions.primaryAction && actions.affiliateAction && (
                         <a
@@ -1332,20 +1270,40 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                           title={actions.affiliateAction.title}
                           id="listing-btn-check-availability"
                           className={cn(
-                            'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm tracking-wide shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98 whitespace-nowrap',
+                            'w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm border transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
                             actions.affiliateAction.href.toLowerCase().includes('booking.com')
-                              ? 'bg-[#006CE4] hover:bg-[#0055B8]'
-                              : 'bg-[#173042] hover:bg-[#0F2230]'
+                              ? 'bg-[#006CE4]/[0.07] hover:bg-[#006CE4] text-[#0055B8] hover:text-white border-[#006CE4]/25'
+                              : 'mm-btn-sand hover:border-[#5E6D3B]'
                           )}
                         >
                           {actions.affiliateAction.href.toLowerCase().includes('booking.com') ? (
-                            <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
+                            <BookingComIcon className="w-4 h-4 shrink-0" withBorder />
                           ) : (
-                            <CalendarCheck className="w-4 h-4 text-[#C9A84C] shrink-0" />
+                            <CalendarCheck className="w-4 h-4 shrink-0" />
                           )}
                           <span>{actions.affiliateAction.label}</span>
                           <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
                         </a>
+                      )}
+
+                      {actions.moveAroundAction && (
+                        <button
+                          type="button"
+                          onClick={actions.moveAroundAction.onClick}
+                          title={actions.moveAroundAction.title}
+                          id="listing-btn-move-around"
+                          className="w-full min-h-[42px] inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border border-[#E6DCCB] font-semibold text-xs sm:text-[13px] transition-colors cursor-pointer active:scale-[0.99]"
+                        >
+                          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                            <Car className="w-4 h-4 text-[#5E6D3B] shrink-0" />
+                            <span>{actions.moveAroundAction.label}</span>
+                          </span>
+                          {actions.moveAroundAction.subtitle && (
+                            <span className="text-[11px] font-medium text-[#615B52] truncate">
+                              {actions.moveAroundAction.subtitle}
+                            </span>
+                          )}
+                        </button>
                       )}
 
                       {utilityInlineStrip}

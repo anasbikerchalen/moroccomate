@@ -95,7 +95,7 @@ function WorryCard({ box, ui }: { box: WorryBoxData; ui: PlaceUiCopy }) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#ece4d5] bg-white shadow-xs transition-all hover:border-[#C9A84C]/70 hover:shadow-sm">
+    <article className="mm-tactile-card mm-tactile-card-interactive flex flex-col overflow-hidden !rounded-2xl">
       {/* 1:1 image area — fits the result (good/bad), or clean icon badge for verified icon-only categories */}
       {box.image && !imageError ? (
         <img
@@ -135,11 +135,11 @@ function WorryCard({ box, ui }: { box: WorryBoxData; ui: PlaceUiCopy }) {
 
       {/* Text content — tag bubble sits UNDER the title, ABOVE the description */}
       <div className="flex flex-1 flex-col gap-1.5 p-3">
-        <h3 className="text-sm font-bold leading-snug text-[#173042]">{box.title}</h3>
+        <h3 className="text-sm font-bold leading-snug text-[#1F241D]">{box.title}</h3>
         <div>
           <TagChip box={box} ui={ui} />
         </div>
-        <p className="text-xs leading-relaxed text-[#66757D]">
+        <p className="text-xs leading-relaxed text-[#615B52]">
           {box.description}
         </p>
       </div>
@@ -179,15 +179,15 @@ export default function WorriesSection({
 
   return (
     <section className={className} aria-labelledby="worries-section-title">
-      <div className="mb-4 flex items-center gap-2.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FAF3EA] text-[#C85A32]">
+      <div className="mb-4 flex items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2E6] border border-[#D4DEC2] text-[#5E6D3B] shadow-2xs">
           <HelpCircle className="h-4.5 w-4.5" />
         </span>
         <div>
-          <h2 id="worries-section-title" className="font-display text-xl font-bold text-[#173042] sm:text-2xl">
+          <h2 id="worries-section-title" className="font-display text-xl font-bold text-[#1F241D] sm:text-2xl">
             {resolvedTitle}
           </h2>
-          <p className="text-xs text-[#66757D]">
+          <p className="text-xs text-[#615B52]">
             {resolvedSubtitle}
           </p>
         </div>

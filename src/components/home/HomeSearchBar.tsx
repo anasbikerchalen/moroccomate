@@ -29,12 +29,12 @@ interface HomeSearchBarProps {
 }
 
 const KIND_ICON: Record<HomeSearchKind, React.ReactNode> = {
-  city: <MapPin className="w-4 h-4 text-[#C9A84C]" />,
-  food: <UtensilsCrossed className="w-4 h-4 text-[#C2613C]" />,
+  city: <MapPin className="w-4 h-4 text-[#5E6D3B]" />,
+  food: <UtensilsCrossed className="w-4 h-4 text-[#B77431]" />,
   sleep: <BedDouble className="w-4 h-4 text-[#8A6D1F]" />,
-  shopping: <ShoppingBag className="w-4 h-4 text-[#B84F18]" />,
-  things: <Compass className="w-4 h-4 text-[#234E35]" />,
-  guide: <BookOpen className="w-4 h-4 text-[#71685F]" />,
+  shopping: <ShoppingBag className="w-4 h-4 text-[#C2613C]" />,
+  things: <Compass className="w-4 h-4 text-[#5E6D3B]" />,
+  guide: <BookOpen className="w-4 h-4 text-[#615B52]" />,
 };
 
 export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) => {
@@ -133,8 +133,8 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
 
   return (
     <div ref={containerRef} className="relative w-full max-w-[680px] mx-auto z-30">
-      <div className="relative flex items-center bg-[#FFFDF9]/95 backdrop-blur-sm border border-[#E2D3C1] focus-within:border-[#C9A84C] focus-within:ring-2 focus-within:ring-[#C9A84C]/25 rounded-full shadow-[0_6px_24px_rgba(60,40,25,0.08)] transition-all">
-        <Search className="w-4 h-4 text-[#8C6D3F] ml-4 rtl:ml-0 rtl:mr-4 shrink-0" aria-hidden="true" />
+      <div className="relative flex items-center bg-[#FFFDF9] border border-[#E6DCCB] focus-within:border-[#5E6D3B] focus-within:ring-2 focus-within:ring-[#5E6D3B]/20 rounded-2xl sm:rounded-full shadow-[0_10px_28px_-8px_rgba(68,52,34,0.10),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all">
+        <Search className="w-4 h-4 text-[#5E6D3B] ml-4 rtl:ml-0 rtl:mr-4 shrink-0" aria-hidden="true" />
         <input
           ref={inputRef}
           type="text"
@@ -154,7 +154,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
           }}
           onKeyDown={handleKeyDown}
           data-testid="home-search-input"
-          className="w-full bg-transparent px-3 py-2.5 sm:py-3 text-sm font-sans text-[#29231F] placeholder:text-[#8A7F73] focus:outline-none min-w-0"
+          className="w-full bg-transparent px-3 py-2.5 sm:py-3 text-sm font-sans text-[#1F241D] placeholder:text-[#7E766B] focus:outline-none min-w-0"
         />
         {query && (
           <button
@@ -164,7 +164,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
               inputRef.current?.focus();
             }}
             aria-label={t('common.clear', 'Clear search')}
-            className="mr-3 rtl:mr-0 rtl:ml-3 p-1 rounded-full text-[#71685F] hover:text-[#29231F] hover:bg-[#F3ECE2] transition-colors cursor-pointer shrink-0"
+            className="mr-3 rtl:mr-0 rtl:ml-3 p-1.5 rounded-xl text-[#615B52] hover:text-[#1F241D] hover:bg-[#EFE7DA] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -175,18 +175,18 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
         <div
           role="listbox"
           data-testid="home-search-results"
-          className="absolute left-0 right-0 mt-2 rounded-2xl border border-[#E5DDD0] bg-[#FFFDF9] shadow-[0_18px_46px_rgba(41,35,31,0.16)] overflow-hidden text-left rtl:text-right z-50"
+          className="absolute left-0 right-0 mt-2.5 mm-tactile-card overflow-hidden text-left rtl:text-right z-50"
         >
           {!searchFn ? (
-            <div className="px-4 py-5 text-center text-xs text-[#71685F]">
+            <div className="px-4 py-5 text-center text-xs text-[#615B52]">
               {t('common.loading', 'Searching Morocco places...')}
             </div>
           ) : results.length === 0 ? (
-            <div className="px-4 py-5 text-center text-xs text-[#71685F]">
+            <div className="px-4 py-5 text-center text-xs text-[#615B52]">
               {t('home.searchEmpty', { query })}
             </div>
           ) : (
-            <ul className="divide-y divide-[#F0E8DB] max-h-[340px] overflow-y-auto">
+            <ul className="divide-y divide-[#EFE7DA] max-h-[340px] overflow-y-auto">
               {results.map((item, idx) => {
                 const isActive = idx === highlightedIdx;
                 return (
@@ -198,25 +198,25 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
                       onMouseEnter={() => setHighlightedIdx(idx)}
                       onClick={() => handleSelectResult(item)}
                       className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left rtl:text-right transition-colors cursor-pointer ${
-                        isActive ? 'bg-[#FAF3EA]' : 'hover:bg-[#FAF7F2]'
+                        isActive ? 'bg-[#EEF2E6]/80' : 'hover:bg-[#FAF7F2]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-8 h-8 rounded-full bg-white border border-[#EAE2D5] flex items-center justify-center shrink-0">
+                        <span className="w-9 h-9 rounded-xl bg-[#F5EFE6] border border-[#E6DCCB] flex items-center justify-center shrink-0 shadow-2xs">
                           {KIND_ICON[item.kind]}
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#29231F] truncate">
+                          <p className="text-sm font-semibold text-[#1F241D] truncate">
                             {item.title}
                           </p>
-                          <p className="text-xs text-[#71685F] truncate">
+                          <p className="text-xs text-[#615B52] truncate">
                             <span>{kindLabel(item.kind)}</span>
                             <span aria-hidden="true" className="mx-1.5">·</span>
                             <span>{item.subtitle}</span>
                           </p>
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-[#9A8F82] shrink-0" aria-hidden="true" />
+                      <ArrowUpRight className="w-4 h-4 text-[#5E6D3B] shrink-0" aria-hidden="true" />
                     </button>
                   </li>
                 );

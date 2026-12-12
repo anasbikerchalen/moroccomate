@@ -123,6 +123,113 @@ export const TOURISTIC_PROFILES: Record<string, CityTouristicProfile> = {
       "Cité Al Mostaqbal"
     ]
   },
+  "Imlil & Toubkal": {
+    "id": "imlil_toubkal",
+    "num": "1.X",
+    "name": "Imlil & Toubkal",
+    "region": "Marrakech-Safi",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Imlil Centre",
+      "Aroumd",
+      "Tamatert",
+      "Aït Souka",
+      "Targa Imoula",
+      "Mzik"
+    ],
+    "midNeighborhoods": [
+      "Taourirt",
+      "Sidi Chamharouch",
+      "Toubkal Refuge"
+    ],
+    "lowNeighborhoods": [
+      "Achain",
+      "Aguersioual"
+    ],
+    "neighborhoods": [
+      "Imlil Centre",
+      "Aroumd",
+      "Tamatert",
+      "Aït Souka",
+      "Targa Imoula",
+      "Mzik",
+      "Taourirt",
+      "Sidi Chamharouch",
+      "Toubkal Refuge",
+      "Achain",
+      "Aguersioual"
+    ]
+  },
+  "Ourika Valley": {
+    "id": "ourika",
+    "num": "1.X",
+    "name": "Ourika Valley",
+    "region": "Marrakech-Safi",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Setti Fatma",
+      "Aghbalou",
+      "Tafza",
+      "Tnine Ourika"
+    ],
+    "midNeighborhoods": [
+      "Dar Caïd Ouriki",
+      "Aghmat",
+      "Timichi"
+    ],
+    "lowNeighborhoods": [
+      "Sbiti",
+      "Talatast",
+      "Anfli"
+    ],
+    "neighborhoods": [
+      "Setti Fatma",
+      "Aghbalou",
+      "Tafza",
+      "Tnine Ourika",
+      "Dar Caïd Ouriki",
+      "Aghmat",
+      "Timichi",
+      "Sbiti",
+      "Talatast",
+      "Anfli"
+    ]
+  },
+  "Ouirgane": {
+    "id": "ouirgane",
+    "num": "1.X",
+    "name": "Ouirgane",
+    "region": "Marrakech-Safi",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Ouirgane Centre",
+      "Marigha",
+      "Tassa Ouirgane",
+      "Tizi Oussem"
+    ],
+    "midNeighborhoods": [
+      "Anraz",
+      "Torord",
+      "Azzaden Valley"
+    ],
+    "lowNeighborhoods": [
+      "El Bour",
+      "Tinzert",
+      "Tikhfist"
+    ],
+    "neighborhoods": [
+      "Ouirgane Centre",
+      "Marigha",
+      "Tassa Ouirgane",
+      "Tizi Oussem",
+      "Anraz",
+      "Torord",
+      "Azzaden Valley",
+      "El Bour",
+      "Tinzert",
+      "Tikhfist"
+    ]
+  },
   "Safi": {
     "id": "safi",
     "num": "1.3",
@@ -176,6 +283,35 @@ export const TOURISTIC_PROFILES: Record<string, CityTouristicProfile> = {
       "Centre-Ville",
       "Douar Bouzguen",
       "Hay Al Massira"
+    ]
+  },
+  "Asni": {
+    "id": "asni",
+    "num": "1.X",
+    "name": "Asni",
+    "region": "Marrakech-Safi",
+    "tier": "mid",
+    "touristicNeighborhoods": [
+      "Tacheddirt",
+      "Imnane Valley"
+    ],
+    "midNeighborhoods": [
+      "Asni Centre",
+      "Ikkiss",
+      "Ouanesekra"
+    ],
+    "lowNeighborhoods": [
+      "Tamguist",
+      "Tinerhourhine"
+    ],
+    "neighborhoods": [
+      "Tacheddirt",
+      "Imnane Valley",
+      "Asni Centre",
+      "Ikkiss",
+      "Ouanesekra",
+      "Tamguist",
+      "Tinerhourhine"
     ]
   },
   "Ben Guerir": {
@@ -1023,6 +1159,70 @@ export const TOURISTIC_PROFILES: Record<string, CityTouristicProfile> = {
       "Al Widadia"
     ]
   },
+  "Taghazout": {
+    "id": "taghazout",
+    "num": "4.X",
+    "name": "Taghazout",
+    "region": "Souss-Massa",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Taghazout Village",
+      "Taghazout Bay",
+      "Anchor Point",
+      "Hash Point",
+      "Panoramas"
+    ],
+    "midNeighborhoods": [
+      "Madraba",
+      "Tazegzout",
+      "Aït Bihi"
+    ],
+    "lowNeighborhoods": [
+      "Igourar",
+      "Ikouzza"
+    ],
+    "neighborhoods": [
+      "Taghazout Village",
+      "Taghazout Bay",
+      "Anchor Point",
+      "Hash Point",
+      "Panoramas",
+      "Madraba",
+      "Tazegzout",
+      "Aït Bihi",
+      "Igourar",
+      "Ikouzza"
+    ]
+  },
+  "Aourir": {
+    "id": "aourir",
+    "num": "4.X",
+    "name": "Aourir",
+    "region": "Souss-Massa",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Tamraght",
+      "Banana Beach",
+      "Imourane"
+    ],
+    "midNeighborhoods": [
+      "Aourir Centre",
+      "Assersif"
+    ],
+    "lowNeighborhoods": [
+      "Alma",
+      "Imi Miki"
+    ],
+    "neighborhoods": [
+      "Tamraght",
+      "Banana Beach",
+      "Imourane",
+      "Aourir Centre",
+      "Assersif",
+      "Alma",
+      "Imi Miki"
+    ]
+  },
   "Tata": {
     "id": "tata",
     "num": "4.5",
@@ -1043,6 +1243,39 @@ export const TOURISTIC_PROFILES: Record<string, CityTouristicProfile> = {
       "Centre-Ville",
       "Hay Al Massira",
       "Hay Al Wahda"
+    ]
+  },
+  "Tamri": {
+    "id": "tamri",
+    "num": "4.X",
+    "name": "Tamri",
+    "region": "Souss-Massa",
+    "tier": "mid",
+    "touristicNeighborhoods": [
+      "Imi Ouaddar",
+      "Cap Ghir",
+      "Aghroud",
+      "Plage de Tamri"
+    ],
+    "midNeighborhoods": [
+      "Tamri Centre",
+      "Tassila"
+    ],
+    "lowNeighborhoods": [
+      "Id Ouchen",
+      "Tazmourt",
+      "Akraz"
+    ],
+    "neighborhoods": [
+      "Imi Ouaddar",
+      "Cap Ghir",
+      "Aghroud",
+      "Plage de Tamri",
+      "Tamri Centre",
+      "Tassila",
+      "Id Ouchen",
+      "Tazmourt",
+      "Akraz"
     ]
   },
   "Inezgane": {
@@ -1956,6 +2189,80 @@ export const TOURISTIC_PROFILES: Record<string, CityTouristicProfile> = {
       "Hay Al Wahda"
     ]
   },
+  "Merzouga": {
+    "id": "merzouga",
+    "num": "7.X",
+    "name": "Merzouga",
+    "region": "Drâa-Tafilalet",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Erg Chebbi",
+      "Merzouga Centre",
+      "Hassilabied",
+      "Khamlia",
+      "Dayet Srij"
+    ],
+    "midNeighborhoods": [
+      "Ras El Erg",
+      "Tanamoust",
+      "Takoujt"
+    ],
+    "lowNeighborhoods": [
+      "Taouz",
+      "Tisserdmine",
+      "Mfis"
+    ],
+    "neighborhoods": [
+      "Erg Chebbi",
+      "Merzouga Centre",
+      "Hassilabied",
+      "Khamlia",
+      "Dayet Srij",
+      "Ras El Erg",
+      "Tanamoust",
+      "Takoujt",
+      "Taouz",
+      "Tisserdmine",
+      "Mfis"
+    ]
+  },
+  "M’Hamid El Ghizlane": {
+    "id": "mhamid",
+    "num": "7.X",
+    "name": "M’Hamid El Ghizlane",
+    "region": "Drâa-Tafilalet",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Erg Chigaga",
+      "Erg Lihoudi",
+      "Ksar Ouled Driss",
+      "Ksar Bounou",
+      "M'Hamid Center",
+      "M’Hamid Bali"
+    ],
+    "midNeighborhoods": [
+      "Palmeraie de M’Hamid",
+      "Oum Lâalag"
+    ],
+    "lowNeighborhoods": [
+      "Talha",
+      "Ouled Mhya",
+      "Rgabi Aït Hassou"
+    ],
+    "neighborhoods": [
+      "Erg Chigaga",
+      "Erg Lihoudi",
+      "Ksar Ouled Driss",
+      "Ksar Bounou",
+      "M'Hamid Center",
+      "M’Hamid Bali",
+      "Palmeraie de M’Hamid",
+      "Oum Lâalag",
+      "Talha",
+      "Ouled Mhya",
+      "Rgabi Aït Hassou"
+    ]
+  },
   "Midelt": {
     "id": "midelt",
     "num": "7.8",
@@ -2076,6 +2383,37 @@ export const TOURISTIC_PROFILES: Record<string, CityTouristicProfile> = {
       "Hay Al Massira",
       "Zone Postale",
       "Cité Frontalière El Guerguarat"
+    ]
+  },
+  "Ouzoud": {
+    "id": "ouzoud",
+    "num": "9.X",
+    "name": "Ouzoud",
+    "region": "Béni Mellal-Khénifra",
+    "tier": "touristic",
+    "touristicNeighborhoods": [
+      "Cascades d'Ouzoud",
+      "Ouzoud Centre",
+      "Tanaghmeilt"
+    ],
+    "midNeighborhoods": [
+      "Aït Taguella",
+      "Douar Amazir",
+      "Douar Tazrout"
+    ],
+    "lowNeighborhoods": [
+      "Tamoshkhatan",
+      "El Moudda"
+    ],
+    "neighborhoods": [
+      "Cascades d'Ouzoud",
+      "Ouzoud Centre",
+      "Tanaghmeilt",
+      "Aït Taguella",
+      "Douar Amazir",
+      "Douar Tazrout",
+      "Tamoshkhatan",
+      "El Moudda"
     ]
   },
   "Béni Mellal": {
@@ -3025,6 +3363,113 @@ export const TOURISTIC_REGIONS: RegionGroup[] = [
         ]
       },
       {
+        "id": "imlil_toubkal",
+        "num": "1.X",
+        "name": "Imlil & Toubkal",
+        "region": "Marrakech-Safi",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Imlil Centre",
+          "Aroumd",
+          "Tamatert",
+          "Aït Souka",
+          "Targa Imoula",
+          "Mzik"
+        ],
+        "midNeighborhoods": [
+          "Taourirt",
+          "Sidi Chamharouch",
+          "Toubkal Refuge"
+        ],
+        "lowNeighborhoods": [
+          "Achain",
+          "Aguersioual"
+        ],
+        "neighborhoods": [
+          "Imlil Centre",
+          "Aroumd",
+          "Tamatert",
+          "Aït Souka",
+          "Targa Imoula",
+          "Mzik",
+          "Taourirt",
+          "Sidi Chamharouch",
+          "Toubkal Refuge",
+          "Achain",
+          "Aguersioual"
+        ]
+      },
+      {
+        "id": "ourika",
+        "num": "1.X",
+        "name": "Ourika Valley",
+        "region": "Marrakech-Safi",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Setti Fatma",
+          "Aghbalou",
+          "Tafza",
+          "Tnine Ourika"
+        ],
+        "midNeighborhoods": [
+          "Dar Caïd Ouriki",
+          "Aghmat",
+          "Timichi"
+        ],
+        "lowNeighborhoods": [
+          "Sbiti",
+          "Talatast",
+          "Anfli"
+        ],
+        "neighborhoods": [
+          "Setti Fatma",
+          "Aghbalou",
+          "Tafza",
+          "Tnine Ourika",
+          "Dar Caïd Ouriki",
+          "Aghmat",
+          "Timichi",
+          "Sbiti",
+          "Talatast",
+          "Anfli"
+        ]
+      },
+      {
+        "id": "ouirgane",
+        "num": "1.X",
+        "name": "Ouirgane",
+        "region": "Marrakech-Safi",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Ouirgane Centre",
+          "Marigha",
+          "Tassa Ouirgane",
+          "Tizi Oussem"
+        ],
+        "midNeighborhoods": [
+          "Anraz",
+          "Torord",
+          "Azzaden Valley"
+        ],
+        "lowNeighborhoods": [
+          "El Bour",
+          "Tinzert",
+          "Tikhfist"
+        ],
+        "neighborhoods": [
+          "Ouirgane Centre",
+          "Marigha",
+          "Tassa Ouirgane",
+          "Tizi Oussem",
+          "Anraz",
+          "Torord",
+          "Azzaden Valley",
+          "El Bour",
+          "Tinzert",
+          "Tikhfist"
+        ]
+      },
+      {
         "id": "safi",
         "num": "1.3",
         "name": "Safi",
@@ -3077,6 +3522,35 @@ export const TOURISTIC_REGIONS: RegionGroup[] = [
           "Centre-Ville",
           "Douar Bouzguen",
           "Hay Al Massira"
+        ]
+      },
+      {
+        "id": "asni",
+        "num": "1.X",
+        "name": "Asni",
+        "region": "Marrakech-Safi",
+        "tier": "mid",
+        "touristicNeighborhoods": [
+          "Tacheddirt",
+          "Imnane Valley"
+        ],
+        "midNeighborhoods": [
+          "Asni Centre",
+          "Ikkiss",
+          "Ouanesekra"
+        ],
+        "lowNeighborhoods": [
+          "Tamguist",
+          "Tinerhourhine"
+        ],
+        "neighborhoods": [
+          "Tacheddirt",
+          "Imnane Valley",
+          "Asni Centre",
+          "Ikkiss",
+          "Ouanesekra",
+          "Tamguist",
+          "Tinerhourhine"
         ]
       },
       {
@@ -3940,6 +4414,70 @@ export const TOURISTIC_REGIONS: RegionGroup[] = [
         ]
       },
       {
+        "id": "taghazout",
+        "num": "4.X",
+        "name": "Taghazout",
+        "region": "Souss-Massa",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Taghazout Village",
+          "Taghazout Bay",
+          "Anchor Point",
+          "Hash Point",
+          "Panoramas"
+        ],
+        "midNeighborhoods": [
+          "Madraba",
+          "Tazegzout",
+          "Aït Bihi"
+        ],
+        "lowNeighborhoods": [
+          "Igourar",
+          "Ikouzza"
+        ],
+        "neighborhoods": [
+          "Taghazout Village",
+          "Taghazout Bay",
+          "Anchor Point",
+          "Hash Point",
+          "Panoramas",
+          "Madraba",
+          "Tazegzout",
+          "Aït Bihi",
+          "Igourar",
+          "Ikouzza"
+        ]
+      },
+      {
+        "id": "aourir",
+        "num": "4.X",
+        "name": "Aourir",
+        "region": "Souss-Massa",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Tamraght",
+          "Banana Beach",
+          "Imourane"
+        ],
+        "midNeighborhoods": [
+          "Aourir Centre",
+          "Assersif"
+        ],
+        "lowNeighborhoods": [
+          "Alma",
+          "Imi Miki"
+        ],
+        "neighborhoods": [
+          "Tamraght",
+          "Banana Beach",
+          "Imourane",
+          "Aourir Centre",
+          "Assersif",
+          "Alma",
+          "Imi Miki"
+        ]
+      },
+      {
         "id": "tata",
         "num": "4.5",
         "name": "Tata",
@@ -3959,6 +4497,39 @@ export const TOURISTIC_REGIONS: RegionGroup[] = [
           "Centre-Ville",
           "Hay Al Massira",
           "Hay Al Wahda"
+        ]
+      },
+      {
+        "id": "tamri",
+        "num": "4.X",
+        "name": "Tamri",
+        "region": "Souss-Massa",
+        "tier": "mid",
+        "touristicNeighborhoods": [
+          "Imi Ouaddar",
+          "Cap Ghir",
+          "Aghroud",
+          "Plage de Tamri"
+        ],
+        "midNeighborhoods": [
+          "Tamri Centre",
+          "Tassila"
+        ],
+        "lowNeighborhoods": [
+          "Id Ouchen",
+          "Tazmourt",
+          "Akraz"
+        ],
+        "neighborhoods": [
+          "Imi Ouaddar",
+          "Cap Ghir",
+          "Aghroud",
+          "Plage de Tamri",
+          "Tamri Centre",
+          "Tassila",
+          "Id Ouchen",
+          "Tazmourt",
+          "Akraz"
         ]
       },
       {
@@ -4888,6 +5459,80 @@ export const TOURISTIC_REGIONS: RegionGroup[] = [
         ]
       },
       {
+        "id": "merzouga",
+        "num": "7.X",
+        "name": "Merzouga",
+        "region": "Drâa-Tafilalet",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Erg Chebbi",
+          "Merzouga Centre",
+          "Hassilabied",
+          "Khamlia",
+          "Dayet Srij"
+        ],
+        "midNeighborhoods": [
+          "Ras El Erg",
+          "Tanamoust",
+          "Takoujt"
+        ],
+        "lowNeighborhoods": [
+          "Taouz",
+          "Tisserdmine",
+          "Mfis"
+        ],
+        "neighborhoods": [
+          "Erg Chebbi",
+          "Merzouga Centre",
+          "Hassilabied",
+          "Khamlia",
+          "Dayet Srij",
+          "Ras El Erg",
+          "Tanamoust",
+          "Takoujt",
+          "Taouz",
+          "Tisserdmine",
+          "Mfis"
+        ]
+      },
+      {
+        "id": "mhamid",
+        "num": "7.X",
+        "name": "M’Hamid El Ghizlane",
+        "region": "Drâa-Tafilalet",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Erg Chigaga",
+          "Erg Lihoudi",
+          "Ksar Ouled Driss",
+          "Ksar Bounou",
+          "M'Hamid Center",
+          "M’Hamid Bali"
+        ],
+        "midNeighborhoods": [
+          "Palmeraie de M’Hamid",
+          "Oum Lâalag"
+        ],
+        "lowNeighborhoods": [
+          "Talha",
+          "Ouled Mhya",
+          "Rgabi Aït Hassou"
+        ],
+        "neighborhoods": [
+          "Erg Chigaga",
+          "Erg Lihoudi",
+          "Ksar Ouled Driss",
+          "Ksar Bounou",
+          "M'Hamid Center",
+          "M’Hamid Bali",
+          "Palmeraie de M’Hamid",
+          "Oum Lâalag",
+          "Talha",
+          "Ouled Mhya",
+          "Rgabi Aït Hassou"
+        ]
+      },
+      {
         "id": "midelt",
         "num": "7.8",
         "name": "Midelt",
@@ -5019,6 +5664,37 @@ export const TOURISTIC_REGIONS: RegionGroup[] = [
   {
     "name": "Béni Mellal-Khénifra",
     "cities": [
+      {
+        "id": "ouzoud",
+        "num": "9.X",
+        "name": "Ouzoud",
+        "region": "Béni Mellal-Khénifra",
+        "tier": "touristic",
+        "touristicNeighborhoods": [
+          "Cascades d'Ouzoud",
+          "Ouzoud Centre",
+          "Tanaghmeilt"
+        ],
+        "midNeighborhoods": [
+          "Aït Taguella",
+          "Douar Amazir",
+          "Douar Tazrout"
+        ],
+        "lowNeighborhoods": [
+          "Tamoshkhatan",
+          "El Moudda"
+        ],
+        "neighborhoods": [
+          "Cascades d'Ouzoud",
+          "Ouzoud Centre",
+          "Tanaghmeilt",
+          "Aït Taguella",
+          "Douar Amazir",
+          "Douar Tazrout",
+          "Tamoshkhatan",
+          "El Moudda"
+        ]
+      },
       {
         "id": "beni_mellal",
         "num": "9.1",
@@ -5905,7 +6581,20 @@ export const CITY_TO_LISTING_KEY_MAP: Record<string, string> = {
   "ouarzazate": "ouarzazate",
   "dakhla": "dakhla",
   "saidia": "saidia",
-  "tiznit": "agadir"
+  "tiznit": "agadir",
+  "imlil_toubkal": "imlil_toubkal",
+  "ourika": "ourika",
+  "taghazout": "taghazout",
+  "merzouga": "merzouga",
+  "mhamid": "mhamid",
+  "ouzoud": "ouzoud",
+  "tinghir": "todra_dades",
+  "boumalne_dades": "todra_dades",
+  "todra_dades": "todra_dades",
+  "aourir": "taghazout",
+  "tamri": "taghazout",
+  "ouirgane": "imlil_toubkal",
+  "asni": "imlil_toubkal"
 };
 
 export const WEBSITE_CITY_TO_PROFILE_KEY: Record<string, string> = {
@@ -5939,7 +6628,17 @@ export const WEBSITE_CITY_TO_PROFILE_KEY: Record<string, string> = {
   azrou: 'Azrou',
   zagora: 'Zagora',
   safi: 'Safi',
-  tiznit: 'Tiznit'
+  tiznit: 'Tiznit',
+  imlil_toubkal: 'Imlil & Toubkal',
+  ourika: 'Ourika Valley',
+  ouirgane: 'Ouirgane',
+  asni: 'Asni',
+  taghazout: 'Taghazout',
+  aourir: 'Aourir',
+  tamri: 'Tamri',
+  merzouga: 'Merzouga',
+  mhamid: 'M’Hamid El Ghizlane',
+  ouzoud: 'Ouzoud'
 };
 
 /** Get the profile for a given website cityId */

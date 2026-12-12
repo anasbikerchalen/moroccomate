@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, BookOpen, MapPin, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../utils/localeRouting';
@@ -19,12 +20,20 @@ import { SiteFooter } from '../components/layout/SiteFooter';
 export default function BlogIndexPage() {
   const { t } = useTranslation();
   const { lang } = useLangPath();
+  const [searchParams] = useSearchParams();
   const ui = BLOG_UI_I18N[lang];
   const allArticles = useMemo(() => getAllBlogArticles(), []);
   const seoBundle = useMemo(() => buildBlogIndexSeo(lang), [lang]);
 
-  const [selectedDesk, setSelectedDesk] = useState<'all' | BlogDesk>('all');
-  const [selectedCity, setSelectedCity] = useState<string>('all');
+  const initialDeskParam = searchParams.get('desk');
+  const initialDesk: 'all' | BlogDesk =
+    initialDeskParam && BLOG_DESKS.includes(initialDeskParam as BlogDesk)
+      ? (initialDeskParam as BlogDesk)
+      : 'all';
+  const initialCity = searchParams.get('city') || 'all';
+
+  const [selectedDesk, setSelectedDesk] = useState<'all' | BlogDesk>(initialDesk);
+  const [selectedCity, setSelectedCity] = useState<string>(initialCity);
 
   const cityOptions = useMemo(() => {
     const seen = new Map<string, string>();

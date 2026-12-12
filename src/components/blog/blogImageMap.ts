@@ -10,6 +10,9 @@ import agadirBeachfrontTableImg from '../../assets/images/agadir_beachfront_tabl
 import agadirSeaviewSunsetImg from '../../assets/images/agadir_seaview_sunset_1795721805010.webp';
 import agadirTraditionalDiningImg from '../../assets/images/agadir_traditional_dining_1795892897518.webp';
 import agadirSeafoodDiningImg from '../../assets/images/agadir_seafood_dining_1795893585780.webp';
+import marrakechAirportTransportImg from '../../assets/images/marrakech_ville_nouvelle_1796852072073.jpg';
+import marrakechBus19Img from '../../assets/images/marrakech_city_bus_1796852071275.jpg';
+import marrakechAirportTaxiImg from '../../assets/images/marrakech_petit_taxi_1796852070397.jpg';
 import type { BlogImageKey } from '../../data/blog/types';
 
 export interface BlogImageAsset {
@@ -23,6 +26,21 @@ export const BLOG_IMAGE_MAP: Record<BlogImageKey, BlogImageAsset> = {
     src: marrakechCourtyardImg,
     publicPath: '/images/blog/marrakech-courtyard.webp',
     defaultAlt: 'Sunlit Marrakech medina courtyard restaurant table shaded by olive trees',
+  },
+  'marrakech-airport-transport': {
+    src: marrakechAirportTransportImg,
+    publicPath: '/images/blog/marrakech-airport-transport.jpg',
+    defaultAlt: 'Marrakech avenue lined with beige taxis heading toward the city center and Atlas Mountains',
+  },
+  'marrakech-bus-19': {
+    src: marrakechBus19Img,
+    publicPath: '/images/blog/marrakech-bus-19.jpg',
+    defaultAlt: 'Marrakech urban shuttle bus stopping along a palm-lined avenue near the Medina',
+  },
+  'marrakech-airport-taxi': {
+    src: marrakechAirportTaxiImg,
+    publicPath: '/images/blog/marrakech-airport-taxi.jpg',
+    defaultAlt: 'Beige Marrakech petit taxi driving past historic sandstone Medina walls',
   },
   'fes-craft': {
     src: fesCraftImg,

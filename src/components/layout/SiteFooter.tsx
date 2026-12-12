@@ -24,25 +24,25 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
   const year = new Date().getFullYear();
 
   const linkClass =
-    'text-[#625950] hover:text-[#C85A32] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-1';
+    'text-[#615B52] hover:text-[#5E6D3B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 py-1';
 
   if (variant === 'compact') {
     return (
-      <footer className={`border-t border-[#ece4d5] bg-white ${className}`}>
+      <footer className={`border-t border-[#E6DCCB] bg-[#FFFDF9] ${className}`}>
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8 space-y-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
             <LocalizedLink to="/" className="flex items-center gap-1.5">
               <img
                 src={logoImg}
                 alt="Moroccan Mate logo"
-                className="w-5 h-5 object-contain opacity-80"
+                className="w-5 h-5 object-contain opacity-85"
               />
-              <span className="font-display text-sm font-bold text-[#173042]">
+              <span className="font-display text-sm font-bold text-[#1F241D]">
                 Moroccan Mate
               </span>
             </LocalizedLink>
             {contextLabel && (
-              <span className="text-xs text-[#66757D] capitalize">
+              <span className="text-xs text-[#615B52] capitalize">
                 {contextLabel}
               </span>
             )}
@@ -50,7 +50,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
 
           <nav
             aria-label="Legal and site links"
-            className="pt-2.5 border-t border-[#ece4d5]/70 flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-1 text-xs text-[#71685F]"
+            className="pt-2.5 border-t border-[#E6DCCB]/75 flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-1 text-xs text-[#615B52]"
           >
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               <LocalizedLink to="/about" className={linkClass}>
@@ -74,6 +74,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               </button>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+              <LocalizedLink to="/move-around" className={linkClass}>
+                Move Around
+              </LocalizedLink>
               <LocalizedLink to="/blog" className={linkClass}>
                 {t('common.blog')}
               </LocalizedLink>
@@ -89,7 +92,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
 
   return (
     <footer
-      className={`mt-12 pt-6 border-t border-[#E9D8C8]/70 flex flex-col lg:flex-row items-center justify-between text-xs text-[#71685F] gap-4 ${className}`}
+      className={`mt-12 pt-6 border-t border-[#E6DCCB] flex flex-col lg:flex-row items-center justify-between text-xs text-[#615B52] gap-4 ${className}`}
     >
       <p className="text-center lg:text-start">
         © {year} Moroccan Mate · {t('common.independentGuide')}
@@ -121,6 +124,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         <span aria-hidden="true" className="text-[#D6CEBE] hidden sm:inline">
           ·
         </span>
+        <LocalizedLink to="/move-around" className={linkClass}>
+          Move Around
+        </LocalizedLink>
         <LocalizedLink to="/blog" className={linkClass}>
           {t('common.blog')}
         </LocalizedLink>

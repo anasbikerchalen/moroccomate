@@ -417,7 +417,7 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
     <section
       aria-labelledby="traveler-reviews-heading"
       className={cn(
-        'rounded-3xl border border-[#e8dfcf] bg-[#fdfbf7] px-5 pt-7 pb-10 sm:px-8 sm:pt-9 sm:pb-12 shadow-xs relative overflow-hidden',
+        'mm-tactile-card !rounded-3xl px-5 pt-7 pb-10 sm:px-8 sm:pt-9 sm:pb-12 relative overflow-hidden',
         className
       )}
     >
@@ -429,7 +429,7 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
         <div className="relative inline-flex items-start gap-2 mb-5">
           <svg
             viewBox="0 0 28 28"
-            className="w-6 h-6 text-[#de6b48] -ml-1 -mt-2 shrink-0"
+            className="w-6 h-6 text-[#5E6D3B] -ml-1 -mt-2 shrink-0"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.4"
@@ -442,14 +442,14 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
           </svg>
           <h2
             id="traveler-reviews-heading"
-            className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#142333] tracking-tight"
+            className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1F241D] tracking-tight"
           >
             {placeName && placeName !== 'this place' ? ui.reviews.headingForPlace(placeName) : ui.reviews.headingGeneric}
           </h2>
         </div>
 
         {/* DESKTOP HEADER ROW: Platform icons on left | Vertical Divider | Large Overall Score on right */}
-        <div className="hidden md:flex items-center justify-between gap-6 pb-6 border-b border-[#ece3d3]">
+        <div className="hidden md:flex items-center justify-between gap-6 pb-6 border-b border-[#EFE7DA]">
           {/* Clickable circular platform icon badges */}
           <div className="flex items-center flex-wrap gap-x-5 gap-y-3">
             {rawSources.map((s) => {
@@ -466,8 +466,8 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                   className={cn(
                     'group flex items-center gap-2.5 px-2.5 py-1.5 rounded-2xl transition-all cursor-pointer text-left',
                     isSelected
-                      ? 'bg-white ring-2 ring-[#173042] shadow-xs'
-                      : 'hover:bg-white/80'
+                      ? 'bg-[#FFFDF9] ring-2 ring-[#5E6D3B] shadow-xs'
+                      : 'hover:bg-[#FAF7F2]'
                   )}
                 >
                   <PlatformIcon source={s.source} size="md" className="group-hover:scale-105 transition-transform" />
@@ -563,9 +563,9 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
         {(ratingBreakdown.totalRated > 0 || availableTags.length > 0) && (
           <div className="mt-5 pt-5 border-t border-[#ece3d3] grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {ratingBreakdown.totalRated > 0 && (
-              <div className="lg:col-span-5 rounded-2xl border border-[#e5dcce] bg-white p-4">
+              <div className="lg:col-span-5 rounded-2xl border border-[#E6DCCB] bg-[#FAF7F2] p-4">
                 <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#5c554c]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#615B52]">
                     {ui.reviews.ratingBreakdown}
                   </span>
                   <span className="text-[11px] text-[#7a6f62] tabular-nums">
@@ -575,16 +575,16 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                 <div className="space-y-1.5">
                   {ratingBreakdown.tiers.map((tier) => (
                     <div key={tier.stars} className="flex items-center gap-2.5 text-xs">
-                      <span className="w-8 font-bold text-[#142333] tabular-nums shrink-0">
+                      <span className="w-8 font-bold text-[#1F241D] tabular-nums shrink-0">
                         {tier.stars}★
                       </span>
-                      <div className="flex-1 h-2 rounded-full bg-[#EFE8DB] overflow-hidden">
+                      <div className="flex-1 h-2 rounded-full bg-[#EFE7DA] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#C9A84C] transition-all duration-300"
+                          className="h-full rounded-full bg-[#5E6D3B] transition-all duration-300"
                           style={{ width: `${tier.pct}%` }}
                         />
                       </div>
-                      <span className="w-10 text-right font-medium text-[#5c554c] tabular-nums shrink-0">
+                      <span className="w-10 text-right font-medium text-[#615B52] tabular-nums shrink-0">
                         {tier.pct}%
                       </span>
                     </div>
@@ -596,19 +596,19 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
             {availableTags.length > 0 && (
               <div
                 className={cn(
-                  'rounded-2xl border border-[#e5dcce] bg-white p-4',
+                  'rounded-2xl border border-[#E6DCCB] bg-[#FAF7F2] p-4',
                   ratingBreakdown.totalRated > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
                 )}
               >
                 <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#5c554c]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#615B52]">
                     {ui.reviews.mostMentionedTopics}
                   </span>
                   {selectedTag && (
                     <button
                       type="button"
                       onClick={() => setSelectedTag(null)}
-                      className="text-[11px] font-semibold text-[#8c6d37] hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#5E6D3B] hover:underline cursor-pointer"
                     >
                       {ui.reviews.clearTopic}
                     </button>
@@ -625,15 +625,15 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                         className={cn(
                           'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer tabular-nums',
                           isTagActive
-                            ? 'bg-[#142333] text-white border-[#142333]'
-                            : 'bg-[#FAF7F2] text-[#29231F] border-[#E5DCCE] hover:border-[#C9A84C] hover:bg-white'
+                            ? 'bg-[#5E6D3B] text-white border-[#5E6D3B]'
+                            : 'bg-[#FFFDF9] text-[#1F241D] border-[#E6DCCB] hover:border-[#5E6D3B]'
                         )}
                       >
                         <span>{tag}</span>
                         <span
                           className={cn(
                             'text-[10px] font-bold px-1.5 py-0.5 rounded-md',
-                            isTagActive ? 'bg-white/15 text-white' : 'bg-white text-[#6B5D4D] border border-[#E8DFCF]'
+                            isTagActive ? 'bg-white/15 text-white' : 'bg-[#FAF7F2] text-[#615B52] border border-[#E6DCCB]'
                           )}
                         >
                           {count}
@@ -655,15 +655,15 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
         <div className="relative z-10 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Good / Bad / All Sentiment Filter */}
-            <div className="inline-flex items-center gap-1 p-1 bg-[#f3ece0] rounded-xl border border-[#e4d9c7]">
+            <div className="inline-flex items-center gap-1 p-1 bg-[#EFE7DA] rounded-xl border border-[#E6DCCB]">
               <button
                 type="button"
                 onClick={() => setSelectedSentiment('all')}
                 className={cn(
                   'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
                   selectedSentiment === 'all'
-                    ? 'bg-white text-[#142333] shadow-2xs border border-[#ded2be]'
-                    : 'text-[#6c6155] hover:text-[#142333]'
+                    ? 'bg-[#FFFDF9] text-[#1F241D] shadow-2xs border border-[#E6DCCB]'
+                    : 'text-[#615B52] hover:text-[#1F241D]'
                 )}
               >
                 {ui.reviews.all(rawReviews.length)}
@@ -674,8 +674,8 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                 className={cn(
                   'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
                   selectedSentiment === 'good'
-                    ? 'bg-[#eaf6ec] text-[#1f5c35] shadow-2xs border border-[#cbe6cf]'
-                    : 'text-[#6c6155] hover:text-[#1f5c35]'
+                    ? 'bg-[#EEF2E6] text-[#3E4A24] shadow-2xs border border-[#D4DEC2]'
+                    : 'text-[#615B52] hover:text-[#3E4A24]'
                 )}
               >
                 {ui.reviews.good(goodCount)}
@@ -687,7 +687,7 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                   'px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer',
                   selectedSentiment === 'bad'
                     ? 'bg-[#fdecec] text-[#9b2c2c] shadow-2xs border border-[#f5cbcb]'
-                    : 'text-[#6c6155] hover:text-[#9b2c2c]'
+                    : 'text-[#615B52] hover:text-[#9b2c2c]'
                 )}
               >
                 {ui.reviews.bad(badCount)}
@@ -707,8 +707,8 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                       className={cn(
                         'px-2.5 py-1 rounded-lg text-xs font-medium transition-all shrink-0 border cursor-pointer',
                         isTagActive
-                          ? 'bg-[#142333] text-white border-[#142333]'
-                          : 'bg-white/80 text-[#5c554c] border-[#e5dcce] hover:border-[#c9b99c] hover:text-[#142333]'
+                          ? 'bg-[#5E6D3B] text-white border-[#5E6D3B]'
+                          : 'bg-[#FFFDF9] text-[#615B52] border-[#E6DCCB] hover:border-[#5E6D3B] hover:text-[#1F241D]'
                       )}
                     >
                       #{tag}
@@ -773,22 +773,22 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                   target="_blank"
                   rel={isAff ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
                   className={cn(
-                    'flex items-center justify-between gap-3 rounded-2xl border bg-white p-4 transition-all hover:border-[#C9A84C] hover:shadow-xs',
-                    selectedSource === s.source ? 'border-[#142333] ring-1 ring-[#142333]' : 'border-[#e5dcce]'
+                    'mm-compact-row flex items-center justify-between gap-3 p-4',
+                    selectedSource === s.source ? '!border-[#5E6D3B] ring-1 ring-[#5E6D3B]' : ''
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <PlatformIcon source={s.source} size="md" />
                     <div className="min-w-0">
-                      <div className="text-sm font-bold text-[#142333] truncate">{s.source}</div>
-                      <div className="text-xs text-[#6f685f] tabular-nums">
+                      <div className="text-sm font-bold text-[#1F241D] truncate">{s.source}</div>
+                      <div className="text-xs text-[#615B52] tabular-nums">
                         {countStr ? `${countStr} ${ui.reviews.reviewsWord}` : ui.reviews.source}
                       </div>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-base font-extrabold text-[#142333] tabular-nums">{scoreText}</div>
-                    <div className="text-[11px] font-semibold text-[#C85A32]">→</div>
+                    <div className="text-base font-extrabold text-[#1F241D] tabular-nums">{scoreText}</div>
+                    <div className="text-[11px] font-semibold text-[#5E6D3B]">→</div>
                   </div>
                 </a>
               );
@@ -833,14 +833,14 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
             </div>
           )
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#d9ccb6] bg-[#faf6ee] p-8 text-center">
-            <p className="text-sm font-medium text-[#736554]">
+          <div className="rounded-2xl border border-dashed border-[#E6DCCB] bg-[#FAF7F2] p-8 text-center">
+            <p className="text-sm font-medium text-[#615B52]">
               {ui.reviews.noReviewsMatch}
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-3 text-xs font-semibold text-[#8c6d37] hover:underline cursor-pointer"
+              className="mt-3 text-xs font-semibold text-[#5E6D3B] hover:underline cursor-pointer"
             >
               {ui.reviews.showAllReviews}
             </button>
@@ -856,7 +856,7 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
           href={destinationUrl}
           target="_blank"
           rel={isAffiliateSource ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
-          className="inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full border border-[#d4cab7] bg-white text-[#142333] hover:bg-[#142333] hover:text-white hover:border-[#142333] font-bold text-sm transition-all shadow-2xs cursor-pointer group"
+          className="inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-xl mm-btn-olive text-sm cursor-pointer group"
         >
           <PlatformIcon source={ctaSource} size="sm" />
           <span>{ui.reviews.seeAllReviewsOn(ctaSource)}</span>

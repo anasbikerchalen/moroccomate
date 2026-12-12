@@ -26,14 +26,14 @@ export const ActivityExperiencesSection: React.FC<ActivityExperiencesSectionProp
         {experiences.map(exp => (
           <div
             key={exp.id}
-            className="flex flex-col items-center text-center gap-2 rounded-xl border border-[#ece4d5] bg-[#faf6ee] px-3 py-4 transition-all hover:border-[#DFAF4F] hover:bg-[#fbf3de]"
+            className="flex flex-col items-center text-center gap-2 rounded-xl border border-[#E6DCCB] bg-[#FAF7F2] px-3 py-4 transition-all hover:border-[#5E6D3B] hover:bg-[#EEF2E6]/60"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#ece4d5] text-[#607B5D] shadow-2xs">
+            <div className="mm-icon-tile !w-10 !h-10 !rounded-xl bg-[#FFFDF9] border border-[#E6DCCB] text-[#5E6D3B]">
               <ActivityIcon name={exp.icon || exp.name} className="w-5 h-5" />
             </div>
-            <span className="text-xs sm:text-sm font-semibold text-[#173042] leading-snug">{exp.name}</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#1F241D] leading-snug">{exp.name}</span>
             {exp.description && (
-              <span className="text-[11px] text-[#66757D] leading-snug">{exp.description}</span>
+              <span className="text-[11px] text-[#615B52] leading-snug">{exp.description}</span>
             )}
           </div>
         ))}

@@ -26,29 +26,29 @@ export const ActivityMeetingPointBanner: React.FC<ActivityMeetingPointBannerProp
     : activity.directions_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${activity.name}, ${point || activity.city}`)}`;
 
   return (
-    <section className="rounded-2xl border border-[#dfe5d5] bg-[#f2f5ee] p-6 sm:p-7 shadow-2xs">
+    <section className="rounded-2xl border border-[#D4DEC2] bg-[#EEF2E6] p-6 sm:p-7 shadow-2xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         {/* Left: title + meeting point */}
         <div className="flex items-start gap-3.5 min-w-0">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center text-[#173042]">
-            <MapPin className="w-6 h-6 stroke-[1.75]" />
+          <div className="mm-icon-tile !w-10 !h-10 !rounded-xl shrink-0 bg-[#FFFDF9] border border-[#D4DEC2] text-[#5E6D3B]">
+            <MapPin className="w-5 h-5 stroke-[1.75]" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#173042]">{title}</h2>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#1F241D]">{title}</h2>
               {coords ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#1b4332]/10 px-2.5 py-0.5 text-xs font-semibold text-[#1b4332]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#5E6D3B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#4B582E]">
                   GPS Verified
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#66757d]/10 px-2.5 py-0.5 text-xs font-medium text-[#66757d]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#615B52]/10 px-2.5 py-0.5 text-xs font-medium text-[#615B52]">
                   Neighborhood landmark
                 </span>
               )}
             </div>
-            <p className="text-sm text-[#66757D] font-medium mt-1 truncate">{displayPoint}</p>
+            <p className="text-sm text-[#4A433A] font-medium mt-1 truncate">{displayPoint}</p>
             {coords && (
-              <p className="text-xs text-[#8a99a1] font-mono mt-0.5">
+              <p className="text-xs text-[#615B52] font-mono mt-0.5">
                 {coords.lat.toFixed(5)}° N, {Math.abs(coords.lng).toFixed(5)}° W
               </p>
             )}
@@ -56,7 +56,7 @@ export const ActivityMeetingPointBanner: React.FC<ActivityMeetingPointBannerProp
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#b98a2e] hover:text-[#173042] transition-colors cursor-pointer"
+              className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-[#5E6D3B] hover:text-[#1F241D] transition-colors cursor-pointer"
             >
               View on map
               <ArrowRight className="w-4 h-4" />
@@ -69,7 +69,7 @@ export const ActivityMeetingPointBanner: React.FC<ActivityMeetingPointBannerProp
           href={mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#DFAF4F] px-6 py-3 text-sm font-bold text-[#173042] shadow-xs transition-all hover:bg-[#d09c39] active:scale-[0.98] cursor-pointer shrink-0"
+          className="mm-btn-olive px-6 py-3 rounded-xl text-sm active:scale-[0.98] cursor-pointer shrink-0"
         >
           {coords ? 'Open GPS pinpoint' : 'Open location'}
         </a>

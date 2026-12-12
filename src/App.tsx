@@ -6,6 +6,7 @@ import i18next from './i18n';
 import { useProfileStore } from './state/profileStore';
 import { extractLangFromPath, LANG_META, localizePath, NON_DEFAULT_LANGS } from './utils/localeRouting';
 import { CookieConsentBanner } from './components/ui/CookieConsentBanner';
+import { recordAppRoute } from './utils/backNavigation';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -94,6 +95,7 @@ const ContactPage = lazyWithRetry(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazyWithRetry(() => import('./pages/PrivacyPolicyPage'));
 const TermsPage = lazyWithRetry(() => import('./pages/TermsPage'));
 const SitemapPage = lazyWithRetry(() => import('./pages/SitemapPage'));
+const MoveAroundPage = lazyWithRetry(() => import('./pages/MoveAroundPage'));
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -133,6 +135,7 @@ function AppRoutes() {
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/terms-of-use" element={<Navigate to={localizePath('/terms', lang)} replace />} />
       <Route path="/sitemap" element={<SitemapPage />} />
+      <Route path="/move-around" element={<MoveAroundPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
@@ -163,9 +166,11 @@ export default function App() {
   const location = useLocation();
 
   useEffect(() => {
+    const fullPath = location.pathname + location.search;
+    recordAppRoute(fullPath);
     if (!location.pathname.includes('/near-me')) {
       try {
-        sessionStorage.setItem('mm_last_visited_page', location.pathname + location.search);
+        sessionStorage.setItem('mm_last_visited_page', fullPath);
       } catch {
         // ignore storage quota issues
       }

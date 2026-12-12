@@ -14,17 +14,13 @@ import { ActivityHeader } from './ActivityHeader';
 import { ActivityExperiencesSection } from './ActivityExperiencesSection';
 import { ActivityHighlightsSection } from './ActivityHighlightsSection';
 import { ActivityNearbySection } from './ActivityNearbySection';
-import { ActivityPricingCard } from './ActivityPricingCard';
-import { ActivityPaymentCard } from './ActivityPaymentCard';
-import { ActivityDurationCard } from './ActivityDurationCard';
-import { ActivityGroupSizeCard } from './ActivityGroupSizeCard';
-import { ActivityLanguagesCard } from './ActivityLanguagesCard';
+import {
+  ActivityPracticalSummary,
+  ActivityBookingAndScheduleStrip,
+} from './ActivityLogisticsBroadsheet';
 import { ActivityIncludedSection } from './ActivityIncludedSection';
 import { ActivityExcludedSection } from './ActivityExcludedSection';
 import { ActivityWhatToBringSection } from './ActivityWhatToBringSection';
-import { ActivityScheduleCard } from './ActivityScheduleCard';
-import { ActivityBookingCard } from './ActivityBookingCard';
-import { ActivityCancellationCard } from './ActivityCancellationCard';
 import { ActivityMeetingPointBanner } from './ActivityMeetingPointBanner';
 import { ActivityReviewsSection } from './ActivityReviewsSection';
 import PlaceReviewsSection from '../reviews/PlaceReviewsSection';
@@ -185,38 +181,29 @@ export const ActivityTemplateView: React.FC<ActivityTemplateViewProps> = ({ acti
         </div>
       </div>
 
-      {/* 3. Row 2: "Around the experience" (Left) + "Price & Payment" (Right) */}
+      {/* 3. Row 2: "Around the experience" (Left) + Unified "Logistics & Rates" Ledger (Right) */}
       <div id="activity-nearby-price-section" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <div className="lg:col-span-7">
-          {v.show_nearby !== false && (
-            <ActivityNearbySection
-              activityName={activity.name}
-              cityLabel={cityLabel}
-              nearbyPlaces={activity.nearby_places || []}
-            />
-          )}
-        </div>
-        <div className="lg:col-span-5 space-y-6">
-          {v.show_pricing !== false && <ActivityPricingCard pricing={activity.pricing} />}
-          {v.show_payment !== false && <ActivityPaymentCard payment={activity.payment} />}
-        </div>
-      </div>
-
-      {/* 4. Row 3: Practical info cards — Duration, Group size, Languages */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-        {v.show_duration !== false && <ActivityDurationCard durationMinutes={activity.duration_minutes} />}
-        {v.show_group_size !== false && (
-          <ActivityGroupSizeCard capacity={activity.capacity} suitability={activity.suitability} />
-        )}
-        {v.show_languages !== false && (
-          <ActivityLanguagesCard
-            languages={activity.languages}
-            note={activity.languages && activity.languages.length > 0 ? 'guide available' : undefined}
-          />
+        {v.show_nearby !== false && Array.isArray(activity.nearby_places) && activity.nearby_places.length > 0 ? (
+          <>
+            <div className="lg:col-span-7">
+              <ActivityNearbySection
+                activityName={activity.name}
+                cityLabel={cityLabel}
+                nearbyPlaces={activity.nearby_places}
+              />
+            </div>
+            <div className="lg:col-span-5">
+              <ActivityPracticalSummary activity={activity} />
+            </div>
+          </>
+        ) : (
+          <div className="lg:col-span-12">
+            <ActivityPracticalSummary activity={activity} />
+          </div>
         )}
       </div>
 
-      {/* 5. Row 4: Included / Not included / What to bring */}
+      {/* 4. Row 4: Included / Not included / What to bring */}
       {hasIncludedOrBring && (
         <div id="activity-included-section" className="space-y-7">
           {v.show_included !== false && <ActivityIncludedSection includedItems={activity.included_items} />}
@@ -225,14 +212,10 @@ export const ActivityTemplateView: React.FC<ActivityTemplateViewProps> = ({ acti
         </div>
       )}
 
-      {/* 6. Row 5: Schedule / Booking / Cancellation */}
+      {/* 5. Row 5: Unified Schedule / Booking / Cancellation Broadsheet Strip */}
       {(hasSchedule || hasBooking || hasCancellation) && (
-        <div id="activity-schedule-section" className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-start">
-          {v.show_schedule !== false && (
-            <ActivityScheduleCard schedule={activity.schedule} scheduleText={activity.schedule_text} />
-          )}
-          {v.show_booking !== false && <ActivityBookingCard booking={activity.booking} />}
-          {v.show_cancellation !== false && <ActivityCancellationCard cancellation={activity.cancellation} />}
+        <div id="activity-schedule-section">
+          <ActivityBookingAndScheduleStrip activity={activity} />
         </div>
       )}
 

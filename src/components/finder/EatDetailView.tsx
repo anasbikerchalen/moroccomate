@@ -9,6 +9,16 @@ import {
   Compass, Award, Share2, Phone, PhoneCall, Check, Copy, Lightbulb,
   CalendarCheck, Settings, Footprints, MessageSquareText, HelpCircle
 } from 'lucide-react';
+import {
+  Armchair as PhArmchair,
+  CheckCircle as PhCheckCircle,
+  Compass as PhCompass,
+  CurrencyDollar as PhCurrencyDollar,
+  ForkKnife as PhForkKnife,
+  Star as PhStar,
+  Translate as PhTranslate,
+  XCircle as PhXCircle,
+} from '@phosphor-icons/react';
 import { cn } from '../../utils/cn';
 import { useSavedStore } from '../../state/savedStore';
 import { useParameterStore } from '../../state/parameterStore';
@@ -44,6 +54,7 @@ import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSec
 import { hasVerifiedReviews, hasVerifiedWorries } from './listingNavUtils';
 import type { ReviewSource } from '../../types/reviews';
 import { useAppLanguage, useLangPath } from '../../utils/localeRouting';
+import { performSafeBack } from '../../utils/backNavigation';
 import LocalizedLink from '../ui/LocalizedLink';
 import {
   getPlaceUiCopy,
@@ -58,6 +69,8 @@ import {
   localizeDayName,
 } from '../../data/placeUiI18n';
 import { localizeListing } from '../../listings/translations';
+import { isJemaaElFnaListing } from '../../move-around';
+import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 
 interface EatDetailViewProps {
   item: any;
@@ -77,6 +90,7 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
   const [hoveredPlaceId, setHoveredPlaceId] = useState<string | null>(null);
   const [selectedReviewSource, setSelectedReviewSource] = useState<ReviewSource | null>(null);
+  const [moveAroundOpen, setMoveAroundOpen] = useState(false);
 
   // Resolve traveler worries (strictly null if unverified or empty so section is completely hidden)
   const resolvedWorries = useMemo(() => {
@@ -180,6 +194,11 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
   const cityKey = String(item?.city || city || 'marrakech').toLowerCase();
   const cityLabel = cityMap[cityKey]?.name || cityKey.charAt(0).toUpperCase() + cityKey.slice(1);
   const localizedCityLabel = localizeCityName(cityKey, cityLabel, lang);
+  const resolvedNeighborhood = String(neighborhood || item?.ui?.neighborhood || '');
+  const showJemaaTransportCta = useMemo(
+    () => isJemaaElFnaListing(cityKey, resolvedNeighborhood),
+    [cityKey, resolvedNeighborhood]
+  );
 
   // Price tier symbol ($ / $$ / $$$) & normalized MAD price metrics
   const priceTier = useMemo(() => {
@@ -256,10 +275,11 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
     e?.stopPropagation();
     if (onBack) {
       onBack();
-    } else if (window.history.state && typeof window.history.state.idx === 'number' && window.history.state.idx > 0) {
-      navigate(-1);
     } else {
-      navigateLang(`/finder/${cityKey}/food?view=results`);
+      performSafeBack({
+        fallbackPath: `/finder/${cityKey}/food?view=results`,
+        navigateLang,
+      });
     }
   };
 
@@ -667,6 +687,14 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
           copiedLink,
           saveLabel: ui.hero.saveFavorites,
           savedLabel: ui.hero.savedFavorites,
+          moveAroundAction: showJemaaTransportCta
+            ? {
+                label: 'How to Get Here',
+                subtitle: 'Taxis, Ride Apps & Prices',
+                title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+                onClick: () => setMoveAroundOpen(true),
+              }
+            : undefined,
         }}
       />
 
@@ -757,15 +785,15 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
               />
             </motion.div>
 
-            <div className="flex-1 min-w-0 bg-[#FAF7F2] border-l-4 border-l-[#C9A84C] border border-[#EDE4D5] rounded-3xl p-4 sm:p-7 pl-5 sm:pl-8 shadow-xs flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-500/15 flex items-center justify-center text-[#96700A] shrink-0 shadow-2xs">
-                <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 text-[#96700A]" />
+            <div className="flex-1 min-w-0 mm-sand-callout !rounded-3xl p-4 sm:p-7 pl-5 sm:pl-8 flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
+              <div className="w-10 h-10 rounded-2xl bg-[#F4E8D2] border border-[#DFCCA8] flex items-center justify-center text-[#8E5B1E] shrink-0 shadow-2xs">
+                <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 text-[#8E5B1E]" />
               </div>
               <div className="space-y-1 min-w-0">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#96700A] block">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#8E5B1E] block">
                   {ui.insiderTip.title}
                 </span>
-                <p className="text-stone-800 text-sm sm:text-base leading-relaxed font-serif italic">
+                <p className="text-[#1F241D] text-sm sm:text-base leading-relaxed font-serif italic">
                   "{tip}"
                 </p>
               </div>
@@ -774,128 +802,118 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
         )}
 
         {/* ───────────────────────────────────────────────────────────
-            2. "IS IT RIGHT FOR YOU?" (SOUL CARD - ZERO IMAGES)
+            2. "IS IT RIGHT FOR YOU?" (UNBOXED EDITORIAL VERDICT LEDGER)
         ─────────────────────────────────────────────────────────── */}
-        <div className="bg-[#FAF7F2] border border-[#EDE4D5] rounded-3xl p-6 sm:p-8 shadow-sm" id="eat-soul-card">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start lg:items-center">
-            
-            {/* Left Column: Title, "Best for" sub-section, and Aspect Ratings sub-section */}
-            <div className="space-y-4">
-              
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
-                {ui.soul.title}
-              </h2>
+        <section
+          className="border-y border-[#E6DCCB] py-7 sm:py-8 space-y-6"
+          id="eat-soul-card"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+            {/* Left Column: Title, "Best for" hairline row, and "Aspect ratings" table */}
+            <div className="space-y-6">
+              <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#E6DCCB]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F241D] tracking-tight">
+                  {ui.soul.title}
+                </h2>
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E6D3B]">
+                  {ui.soul.idealFit}
+                </span>
+              </div>
 
-              {/* Sub-Section 1: BEST FOR */}
-              <div className="bg-white/85 border border-[#E3D7C5] rounded-2xl p-4 sm:p-4.5 shadow-2xs space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-[11px] font-bold text-stone-500 uppercase tracking-wider">
-                    <Compass className="w-3.5 h-3.5 text-[#C9A84C]" />
-                    <span>{ui.soul.bestFor}</span>
-                  </span>
-                  <span className="text-[10px] font-semibold text-stone-400 bg-stone-100/80 px-2 py-0.5 rounded-md border border-stone-200/50">
-                    {ui.soul.idealFit}
-                  </span>
-                </div>
-                
+              {/* Sub-Section 1: BEST FOR (Clean inline editorial index, zero pill boxes) */}
+              <div className="space-y-2 pb-5 border-b border-[#E6DCCB]">
+                <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#615B52] uppercase tracking-[0.14em]">
+                  <PhCompass weight="duotone" className="w-4 h-4 text-[#5E6D3B]" />
+                  <span>{ui.soul.bestFor}</span>
+                </span>
+
                 {bestForList && bestForList.length > 0 ? (
-                  <div className="flex flex-wrap gap-2 pt-0.5">
-                    {bestForList.map((target: string, idx: number) => (
-                      <span
-                        key={idx}
-                        className="px-3.5 py-1.5 rounded-xl bg-white border border-[#DDD0BC] text-stone-800 text-xs font-semibold shadow-2xs hover:border-[#C9A84C] hover:bg-amber-50/30 transition-all cursor-default select-none"
-                      >
-                        {localizeGroupType(target, lang)}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="font-display text-lg sm:text-xl font-semibold text-[#1F241D] leading-snug">
+                    {bestForList.map((target: string) => localizeGroupType(target, lang)).join(' · ')}
+                  </p>
                 ) : (
-                  <p className="text-xs text-stone-500 italic">{ui.soul.bestForFallback}</p>
+                  <p className="text-xs text-[#615B52] italic">{ui.soul.bestForFallback}</p>
                 )}
               </div>
 
-              {/* Sub-Section 2: ASPECT RATINGS */}
-              <div className="bg-white/85 border border-[#E3D7C5] rounded-2xl p-4 sm:p-4.5 shadow-2xs space-y-3">
-                <div className="flex items-center justify-between pb-1 border-b border-[#F0E6D8]">
-                  <span className="flex items-center gap-2 text-[11px] font-bold text-stone-500 uppercase tracking-wider">
-                    <Award className="w-3.5 h-3.5 text-[#C9A84C]" />
+              {/* Sub-Section 2: ASPECT RATINGS (Hairline definition ledger) */}
+              <div className="space-y-2.5">
+                <div className="flex items-baseline justify-between">
+                  <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#6A5E52] uppercase tracking-[0.14em]">
+                    <PhStar weight="duotone" className="w-4 h-4 text-[#C9A84C]" />
                     <span>{ui.soul.aspectRatings}</span>
                   </span>
-                  <span className="text-[10px] font-semibold text-stone-400 bg-stone-100/80 px-2 py-0.5 rounded-md border border-stone-200/50">
+                  <span className="text-[11px] font-medium text-[#7A6F64] tabular-nums">
                     {ui.soul.fivePointScale}
                   </span>
                 </div>
 
-                <div className="space-y-2 pt-0.5 font-sans">
-                  
-                  <div className="flex items-center justify-between text-xs py-1 px-1.5 rounded-lg hover:bg-stone-50/80 transition-colors">
-                    <span className="flex items-center gap-2 text-stone-700 font-bold w-28">
-                      <UtensilsCrossed className="w-3.5 h-3.5 text-[#C9A84C]" /> {ui.soul.food}
-                    </span>
+                <dl className="divide-y divide-[#EFE7D9] border-t border-[#E5D9C5] font-sans">
+                  <div className="flex items-center justify-between text-xs py-2.5">
+                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                      <PhForkKnife weight="duotone" className="w-4 h-4 text-[#C85A32]" /> {ui.soul.food}
+                    </dt>
                     <CamelRating rating={parseFloat(aspectScores.food)} size="xs" showScore={false} />
-                    <span className="font-bold text-stone-900 text-xs w-12 text-right tabular-nums">
+                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
                       {aspectScores.food}/5
-                    </span>
+                    </dd>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs py-1 px-1.5 rounded-lg hover:bg-stone-50/80 transition-colors">
-                    <span className="flex items-center gap-2 text-stone-700 font-bold w-28">
-                      <Armchair className="w-3.5 h-3.5 text-[#C9A84C]" /> {ui.soul.atmosphere}
-                    </span>
+                  <div className="flex items-center justify-between text-xs py-2.5">
+                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                      <PhArmchair weight="duotone" className="w-4 h-4 text-[#8E5B37]" /> {ui.soul.atmosphere}
+                    </dt>
                     <CamelRating rating={parseFloat(aspectScores.atmosphere)} size="xs" showScore={false} />
-                    <span className="font-bold text-stone-900 text-xs w-12 text-right tabular-nums">
+                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
                       {aspectScores.atmosphere}/5
-                    </span>
+                    </dd>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs py-1 px-1.5 rounded-lg hover:bg-stone-50/80 transition-colors">
-                    <span className="flex items-center gap-2 text-stone-700 font-bold w-28">
-                      <Languages className="w-3.5 h-3.5 text-[#C9A84C]" /> {ui.soul.service}
-                    </span>
+                  <div className="flex items-center justify-between text-xs py-2.5">
+                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                      <PhTranslate weight="duotone" className="w-4 h-4 text-[#1F4B34]" /> {ui.soul.service}
+                    </dt>
                     <CamelRating rating={parseFloat(aspectScores.service)} size="xs" showScore={false} />
-                    <span className="font-bold text-stone-900 text-xs w-12 text-right tabular-nums">
+                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
                       {aspectScores.service}/5
-                    </span>
+                    </dd>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs py-1 px-1.5 rounded-lg hover:bg-stone-50/80 transition-colors">
-                    <span className="flex items-center gap-2 text-stone-700 font-bold w-28">
-                      <DollarSign className="w-3.5 h-3.5 text-[#C9A84C]" /> {ui.soul.value}
-                    </span>
+                  <div className="flex items-center justify-between text-xs py-2.5">
+                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                      <PhCurrencyDollar weight="duotone" className="w-4 h-4 text-[#C9A84C]" /> {ui.soul.value}
+                    </dt>
                     <CamelRating rating={parseFloat(aspectScores.value)} size="xs" showScore={false} />
-                    <span className="font-bold text-stone-900 text-xs w-12 text-right tabular-nums">
+                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
                       {aspectScores.value}/5
-                    </span>
+                    </dd>
                   </div>
-
-                </div>
+                </dl>
               </div>
-
             </div>
 
-            {/* Right Column: "The good" and "The not so good" summary card */}
+            {/* Right Column: Hairline "The good" vs "The not so good" summary ledger */}
             {(resolvedPros.length > 0 || resolvedCons.length > 0) && (
-              <div className="bg-[#F4ECE1] border border-[#E6D9C8] rounded-2xl p-5 sm:p-6 space-y-4 lg:self-center">
-                
+              <div className="space-y-6 lg:border-l lg:border-[#DFD2BC] lg:pl-8 pt-4 lg:pt-0 border-t lg:border-t-0 border-[#E5D9C5]">
                 {/* The good */}
                 {resolvedPros.length > 0 && (
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <div className="flex items-center gap-2 text-emerald-900 font-bold text-xs uppercase tracking-wide">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-700 fill-emerald-100" />
+                  <div className="space-y-3">
+                    <div className="flex items-baseline justify-between pb-2 border-b border-[#E5D9C5]">
+                      <div className="flex items-center gap-2 text-[#1F4B34] font-bold text-xs uppercase tracking-[0.14em]">
+                        <PhCheckCircle weight="duotone" className="w-4 h-4 text-[#1F4B34]" />
                         <span>{ui.soul.theGood}</span>
                       </div>
                       {isProsConsDerived && (
-                        <span className="text-[10px] text-stone-500 font-medium bg-white/70 px-2 py-0.5 rounded-md border border-[#E3D7C5]">
+                        <span className="text-[11px] text-[#6A5E52] font-medium">
                           {ui.soul.verifiedProfileFacts}
                         </span>
                       )}
                     </div>
-                    <ul className="space-y-2 pl-6 text-xs text-stone-800 font-medium list-disc marker:text-emerald-700">
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-[#29231F]">
                       {resolvedPros.map((point: string, idx: number) => (
-                        <li key={idx} className="leading-snug">
-                          {point}
+                        <li key={idx} className="flex items-start gap-2.5 leading-snug">
+                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#1F4B34] shrink-0" aria-hidden="true" />
+                          <span>{point}</span>
                         </li>
                       ))}
                     </ul>
@@ -904,58 +922,56 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
 
                 {/* The not so good */}
                 {resolvedCons.length > 0 && (
-                  <div className={cn(resolvedPros.length > 0 && "pt-3 border-t border-[#E2D4C2]")}>
-                    <div className="flex items-center gap-2 mb-2.5 text-rose-900 font-bold text-xs uppercase tracking-wide">
-                      <XCircle className="w-4 h-4 text-rose-700 fill-rose-100" />
+                  <div className={cn('space-y-3', resolvedPros.length > 0 && 'pt-5 border-t border-[#E5D9C5]')}>
+                    <div className="flex items-center gap-2 pb-2 border-b border-[#E5D9C5] text-[#B4441F] font-bold text-xs uppercase tracking-[0.14em]">
+                      <PhXCircle weight="duotone" className="w-4 h-4 text-[#C85A32]" />
                       <span>{ui.soul.theNotSoGood}</span>
                     </div>
-                    <ul className="space-y-2 pl-6 text-xs text-stone-800 font-medium list-disc marker:text-rose-700">
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-[#3F372E]">
                       {resolvedCons.map((point: string, idx: number) => (
-                        <li key={idx} className="leading-snug">
-                          {point}
+                        <li key={idx} className="flex items-start gap-2.5 leading-snug">
+                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#C85A32] shrink-0" aria-hidden="true" />
+                          <span>{point}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
-
               </div>
             )}
-
           </div>
-
-        </div>
+        </section>
 
 
         {/* ───────────────────────────────────────────────────────────
             3. ABOUT THE EXPERIENCE + EDITORIAL DINING GUIDE
         ─────────────────────────────────────────────────────────── */}
         {(description || editorialGuide.length > 0 || knowBeforeYouGo.length > 0) && (
-          <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="mm-tactile-card !rounded-3xl p-6 sm:p-8 space-y-6">
             <div>
               <div className="flex items-center gap-2.5 mb-4">
-                <span className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-[#D4863A]">
+                <span className="mm-icon-tile !w-9 !h-9 !rounded-xl bg-[#F4E8D2] border border-[#DFCCA8] flex items-center justify-center text-[#B77431]">
                   <Award className="w-4 h-4" />
                 </span>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-stone-900">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1F241D]">
                   {ui.about.title}
                 </h3>
               </div>
               {description && (
-                <p className="text-stone-700 text-base leading-relaxed max-w-4xl">
+                <p className="text-[#4A433A] text-base leading-relaxed max-w-4xl">
                   {description}
                 </p>
               )}
             </div>
 
             {editorialGuide.length > 0 && (
-              <div className="pt-5 border-t border-[#EDE4D5] grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="pt-5 border-t border-[#EFE7DA] grid grid-cols-1 md:grid-cols-2 gap-6">
                 {editorialGuide.map((part, idx) => (
                   <div key={`${part.heading || part.title || 'section'}-${idx}`} className="space-y-1.5">
-                    <h4 className="font-serif text-base sm:text-lg font-bold text-[#142333]">
+                    <h4 className="font-serif text-base sm:text-lg font-bold text-[#1F241D]">
                       {part.heading || part.title}
                     </h4>
-                    <p className="text-sm text-stone-700 leading-relaxed">
+                    <p className="text-sm text-[#4A433A] leading-relaxed">
                       {part.body}
                     </p>
                   </div>
@@ -964,15 +980,15 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
             )}
 
             {knowBeforeYouGo.length > 0 && (
-              <div className="pt-5 border-t border-[#EDE4D5]">
-                <div className="rounded-2xl border border-[#E8DFCF] bg-[#FAF7F2] p-5 space-y-3">
-                  <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8A6D1F]">
+              <div className="pt-5 border-t border-[#EFE7DA]">
+                <div className="mm-sand-callout !rounded-2xl p-5 space-y-3">
+                  <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8E5B1E]">
                     <Info className="w-4 h-4" /> {ui.about.knowBeforeYouGo}
                   </span>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-stone-800">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#1F241D]">
                     {knowBeforeYouGo.map((bullet, idx) => (
                       <li key={idx} className="flex items-start gap-2 leading-snug">
-                        <CheckCircle2 className="w-4 h-4 text-[#1F5A3B] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#5E6D3B] shrink-0 mt-0.5" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -1011,17 +1027,17 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
         <div id="eat-logistics-section" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           
           {/* Logistics Card */}
-          <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-            <div className="flex items-center gap-2.5 pb-2 border-b border-stone-100">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-800">
+          <div className="mm-tactile-card !rounded-3xl p-6 sm:p-7 space-y-4">
+            <div className="flex items-center gap-2.5 pb-2 border-b border-[#EFE7DA]">
+              <div className="mm-icon-tile !w-9 !h-9 !rounded-xl bg-[#EEF2E6] border border-[#D4DEC2] flex items-center justify-center text-[#5E6D3B]">
                 <Compass className="w-5 h-5" />
               </div>
-              <h3 className="font-display text-xl font-bold text-stone-900">
+              <h3 className="font-display text-xl font-bold text-[#1F241D]">
                 {ui.logistics.title}
               </h3>
             </div>
 
-            <div className="divide-y divide-stone-100 text-sm">
+            <div className="divide-y divide-[#EFE7DA] text-sm">
               {addressText && (
                 <div className="py-3.5 flex items-start justify-between gap-4">
                   <span className="flex items-center gap-2 text-sm font-bold text-stone-900 shrink-0">
@@ -1131,25 +1147,23 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
                         onMouseEnter={() => setHoveredPlaceId(place.id)}
                         onMouseLeave={() => setHoveredPlaceId(null)}
                         className={cn(
-                          'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition-colors',
-                          isHovered
-                            ? 'bg-[#FAF3EA] border-[#C9A84C]'
-                            : 'bg-[#FAF7F2]/70 border-[#EDE4D5]'
+                          'mm-compact-row justify-between gap-2 px-3 py-2 text-xs transition-colors',
+                          isHovered && 'border-[#5E6D3B] bg-[#EEF2E6]/60'
                         )}
                       >
                         <div className="min-w-0">
-                          <p className="font-semibold text-stone-900 truncate">{place.name}</p>
+                          <p className="font-semibold text-[#1F241D] truncate">{place.name}</p>
                           {typeof place.distance_km === 'number' && place.distance_km > 0 && (
-                            <p className="text-[10px] text-stone-500 tabular-nums">
+                            <p className="text-[10px] text-[#615B52] tabular-nums">
                               {place.distance_km} km
                             </p>
                           )}
                         </div>
-                        <span className="inline-flex items-center gap-1 font-bold text-stone-800 shrink-0 tabular-nums">
+                        <span className="inline-flex items-center gap-1 font-bold text-[#1F241D] shrink-0 tabular-nums">
                           {isDrive ? (
-                            <Car className="w-3.5 h-3.5 text-[#C85A32]" />
+                            <Car className="w-3.5 h-3.5 text-[#C2613C]" />
                           ) : (
-                            <Footprints className="w-3.5 h-3.5 text-emerald-700" />
+                            <Footprints className="w-3.5 h-3.5 text-[#5E6D3B]" />
                           )}
                           <span>{travelLabel}</span>
                         </span>
@@ -1162,17 +1176,17 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
           </div>
 
           {/* Operational Details Card */}
-          <div className="bg-white border border-stone-200/80 rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-            <div className="flex items-center gap-2.5 pb-2 border-b border-stone-100">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-800">
+          <div className="mm-tactile-card !rounded-3xl p-6 sm:p-7 space-y-4">
+            <div className="flex items-center gap-2.5 pb-2 border-b border-[#EFE7DA]">
+              <div className="mm-icon-tile !w-9 !h-9 !rounded-xl bg-[#F4E8D2] border border-[#DFCCA8] flex items-center justify-center text-[#B77431]">
                 <Settings className="w-5 h-5" />
               </div>
-              <h3 className="font-display text-xl font-bold text-stone-900">
+              <h3 className="font-display text-xl font-bold text-[#1F241D]">
                 {ui.logistics.operationalTitle}
               </h3>
             </div>
 
-            <div className="divide-y divide-stone-100 text-sm">
+            <div className="divide-y divide-[#EFE7DA] text-sm">
               {(eatPriceMetrics.perPersonRangeText || eatPriceMetrics.avgPersonText) && (
                 <div className="py-3.5 flex items-start justify-between gap-4">
                   <span className="flex items-center gap-2 text-sm font-bold text-stone-900">
@@ -1350,13 +1364,13 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
             6. EXPLORE PEER RESTAURANTS (CLEAN HORIZONTAL TEXT CARDS, ZERO IMAGES)
         ─────────────────────────────────────────────────────────── */}
         {peerListings.length > 0 && (
-          <div className="pt-8 border-t border-stone-200/80" id="eat-bottom-peer-restaurants">
+          <div className="pt-8 border-t border-[#E6DCCB]" id="eat-bottom-peer-restaurants">
             
             <div className="mb-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#234E35] block mb-1">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#5E6D3B] block mb-1">
                 {ui.peers.kicker}
               </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-stone-900">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1F241D]">
                 {ui.peers.heading(localizedCityLabel)}
               </h3>
             </div>
@@ -1380,31 +1394,31 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
                     onClick={() => {
                       useExploreStore.getState().setActiveItem(peer.id);
                     }}
-                    className="group bg-white rounded-2xl border border-stone-200/90 p-4 hover:shadow-md hover:border-[#234E35]/60 transition-all cursor-pointer flex flex-col justify-between space-y-3 no-underline text-inherit"
+                    className="group mm-tactile-card mm-tactile-card-interactive !rounded-2xl p-4 cursor-pointer flex flex-col justify-between space-y-3 no-underline text-inherit"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 text-[10px] font-bold uppercase tracking-wider truncate max-w-[120px]">
+                        <span className="px-2 py-0.5 rounded-md bg-[#EFE7DA] text-[#615B52] text-[10px] font-bold uppercase tracking-wider truncate max-w-[120px]">
                           {peerNeighborhood}
                         </span>
-                        <span className="text-[11px] text-stone-400 capitalize truncate">
+                        <span className="text-[11px] text-[#7A7165] capitalize truncate">
                           {localizeCuisineLabel(peerFoodStyle, lang)}
                         </span>
                       </div>
 
-                      <h4 className="font-bold text-stone-900 text-sm group-hover:text-[#234E35] transition-colors line-clamp-1">
+                      <h4 className="font-bold text-[#1F241D] text-sm group-hover:text-[#5E6D3B] transition-colors line-clamp-1">
                         {peerName}
                       </h4>
                       {peerMetrics.avgPersonMad ? (
-                        <p className="text-[11px] text-stone-500 mt-0.5 tabular-nums">
+                        <p className="text-[11px] text-[#615B52] mt-0.5 tabular-nums">
                           {ui.logistics.avgPersonApprox(peerMetrics.avgPersonMad)}
                         </p>
                       ) : null}
                     </div>
 
-                    <div className="pt-2 border-t border-stone-100 flex items-center justify-between">
+                    <div className="pt-2 border-t border-[#EFE7DA] flex items-center justify-between">
                       <CamelRating rating={peerRating.averageRating} size="xs" showScore={true} />
-                      <span className="text-xs font-bold text-[#234E35] group-hover:translate-x-1 transition-transform inline-flex items-center">
+                      <span className="text-xs font-bold text-[#5E6D3B] group-hover:translate-x-1 transition-transform inline-flex items-center">
                         <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                       </span>
                     </div>
@@ -1435,22 +1449,22 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative max-w-4xl w-full max-h-[90vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+              className="relative max-w-4xl w-full max-h-[90vh] mm-tactile-card !rounded-3xl overflow-hidden shadow-2xl flex flex-col"
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b border-stone-100 bg-white sticky top-0 z-10">
+              <div className="flex items-center justify-between p-6 border-b border-[#EFE7DA] bg-[#FFFDF9] sticky top-0 z-10">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center">
-                    <BookOpen className="w-5 h-5 text-[#D4863A]" />
+                  <div className="mm-icon-tile !w-10 !h-10 !rounded-2xl bg-[#F4E8D2] border border-[#DFCCA8] flex items-center justify-center">
+                    <BookOpen className="w-5 h-5 text-[#B77431]" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-bold text-stone-900">{ui.menuModal.menuTitle(name)}</h3>
-                    <p className="text-xs text-stone-500">{ui.menuModal.officialSelection}</p>
+                    <h3 className="font-display text-xl font-bold text-[#1F241D]">{ui.menuModal.menuTitle(name)}</h3>
+                    <p className="text-xs text-[#615B52]">{ui.menuModal.officialSelection}</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowMenuModal(false)}
-                  className="w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-500 transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-[#EFE7DA] hover:bg-[#E6DCCB] flex items-center justify-center text-[#615B52] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1466,22 +1480,22 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
                   />
                 ) : fullMenu?.type === 'text' && fullMenu.content ? (
                   <div className="p-4 prose prose-stone max-w-none">
-                    <pre className="whitespace-pre-wrap font-sans text-stone-800 text-sm leading-relaxed">
+                    <pre className="whitespace-pre-wrap font-sans text-[#1F241D] text-sm leading-relaxed">
                       {fullMenu.content}
                     </pre>
                   </div>
                 ) : (
                   <div className="py-12 text-center space-y-4">
-                    <BookOpen className="w-10 h-10 text-stone-300 mx-auto" />
-                    <p className="text-base font-bold text-stone-800">{ui.menuModal.verifiedDinerPhotos}</p>
-                    <p className="text-xs text-stone-500 max-w-md mx-auto leading-relaxed">
+                    <BookOpen className="w-10 h-10 text-[#B8AFA1] mx-auto" />
+                    <p className="text-base font-bold text-[#1F241D]">{ui.menuModal.verifiedDinerPhotos}</p>
+                    <p className="text-xs text-[#615B52] max-w-md mx-auto leading-relaxed">
                       {ui.menuModal.verifiedDinerPhotosDesc}
                     </p>
                     <a
                       href={directionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#234E35] hover:bg-[#1A3D29] text-white text-xs font-bold transition-all shadow-md cursor-pointer"
+                      className="mm-btn-olive px-6 py-3 rounded-full text-xs cursor-pointer"
                     >
                       <MapPin className="w-3.5 h-3.5" />
                       <span>{ui.menuModal.seePhotosOnMaps}</span>
@@ -1494,6 +1508,19 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {showJemaaTransportCta && (
+        <MoveAroundDrawer
+          isOpen={moveAroundOpen}
+          onClose={() => setMoveAroundOpen(false)}
+          placeName={name}
+          cityId="marrakech"
+          cityName="Marrakech"
+          neighborhood={resolvedNeighborhood || 'Jemaa el-Fna'}
+          category="eats"
+          ctaLabel="How to Get to This Place"
+        />
+      )}
 
     </div>
   );

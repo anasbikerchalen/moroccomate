@@ -9,25 +9,39 @@
  * Any new option MUST first be added to the canonical Bible in template.eat.ts.
  *
  * ALLOWED OPTIONS BIBLE:
- * - id:                 'e-[city]-[id]' | 'eat-[city]-[slug]' (e.g., 'e-agadir-1' or 'eat-agadir-restaurant')
- * - lifestyle:          'lean' | 'balanced' | 'premium'
- * - groupTypes:         'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
- * - mealTypes:          'breakfast' | 'lunch' | 'dinner' | 'late-night' | 'snack' | 'brunch' | 'drinks' | 'afternoon-tea' | 'flexible'
- * - experienceTypes:    'street-food' | 'fine-dining' | 'casual' | 'cafes-tea' | 'hidden-gem' | 'rooftop' | 'traditional' | 'market-stall'
- * - foodStyles:         'Moroccan' | 'Seafood' | 'Berber' | 'Tagine & Couscous' | 'French-Moroccan' | 'Italian' | 'Mediterranean' | 'Middle Eastern' | 'Cafe & Pastry' | 'Grill & BBQ' | 'Vegetarian/Vegan' | 'International'
- * - cuisineTags:        'moroccan-traditional' | 'international' | 'cafe-pastry' | 'seafood'
- * - paymentMethods:     'cash' | 'credit_card' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay'
- * - reservationMethod:  'whatsapp' | 'phone' | 'website' | 'walk-in' | 'email'
- * - closedDays:         'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
- * - seatingTypes:       'indoor' | 'outdoor' | 'rooftop' | 'terrace' | 'courtyard' | 'street-side'
- * - alcoholPolicy:      'serves-alcohol' | 'dry'
- * - halalStatus:        'likely-halal-food' | 'halal-certified' | 'unknown' | 'non-halal'
- * - verificationStatus: 'verified' | 'unverified' | 'possibly-closed' | 'wrong-city'
- * - isTemporarilyHidden: boolean (true when temporarily closed or unverified/wrong-city)
- * - ramadanFriendly:    'serves-lunch' | 'special-ftour' | 'closed'
- * - crowdLevel:         'quiet' | 'balanced' | 'bustling'
- * - badge:              'local' | 'splurge' | 'hidden-gem' | 'local-favorite' | 'tourist-trap'
- * - archetypeAffinity:  'luxury' | 'first-timer' | 'culture' | 'nomad' | 'adventure' | 'budget'
+ * - id:                  'e-[city]-[id]' | 'eat-[city]-[slug]' (e.g., 'e-agadir-1' or 'eat-agadir-restaurant')
+ * - lifestyle:           'lean' | 'balanced' | 'premium'
+ * - groupTypes:          'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'kids-friendly' | 'nature-lover'
+ * - mealTypes:           'breakfast' | 'lunch' | 'dinner' | 'late-night' | 'snack' | 'brunch' | 'drinks' | 'afternoon-tea' | 'flexible'
+ * - experienceTypes:     'street-food' | 'fine-dining' | 'casual' | 'cafes-tea' | 'hidden-gem' | 'rooftop' | 'traditional' | 'market-stall' | 'beach-club' | 'lounge' | 'romantic' | 'seafood' | 'bistro' | 'bakery'
+ * - foodStyles:          'Moroccan' | 'Seafood' | 'Berber' | 'Tagine & Couscous' | 'French-Moroccan' | 'Italian' | 'Mediterranean' | 'Middle Eastern' | 'Cafe & Pastry' | 'Grill & BBQ' | 'Vegetarian/Vegan' | 'International' (UI fallback/i18n also supports 'French' | 'Spanish' | 'European' | 'Asian' | 'Pizza' | 'Fusion' | 'Cafe' | 'Bakery' | 'Patisserie' | 'Healthy' | 'Steakhouse' | 'Grill' | 'Sushi' | 'Tapas' | 'Burger' | 'Dessert')
+ * - cuisineTags:         'moroccan-traditional' | 'international' | 'cafe-pastry' | 'seafood'
+ * - archetypeAffinity:   'modern-nomad' | 'history-weaver' | 'sensory-seeker' | 'quiet-mystic' | 'social-collector' | 'luxury-curator' | 'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury' | 'nomad'
+ * - vibeTags:            'authentic' | 'romantic' | 'intimate' | 'family-friendly' | 'step-free' | 'rooftop' | 'sunset-view' | 'live-music' | 'hidden-gem' | 'hole-in-wall' | 'quiet' | 'tranquil' | 'relaxed' | 'bustling' | 'local-favorite' | 'courtyard' | 'shaded'
+ * - crowdLevel:          'quiet' | 'balanced' | 'bustling'
+ * - paymentMethods:      'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'contactless'
+ * - reservationMethod:   'whatsapp' | 'phone' | 'website' | 'online' | 'walk-in' | 'email'
+ * - closedDays:          'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
+ * - seatingTypes:        'indoor' | 'outdoor' | 'rooftop' | 'terrace' | 'courtyard' | 'street-side' | 'garden' | 'beachfront'
+ * - viewType:            'ocean' | 'sea' | 'beach' | 'garden' | 'street' | 'city' | 'medina' | 'panoramic' | 'pool' | 'mountain' | 'marina' | 'courtyard' | 'rooftop' | 'interior' | 'none'
+ * - languagesSpoken:     'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Amazigh'
+ * - alcoholPolicy:       'serves-alcohol' | 'dry'
+ * - halalStatus:         'likely-halal-food' | 'halal-certified' | 'unknown' | 'non-halal'
+ * - ramadanFriendly:     'serves-lunch' | 'special-ftour' | 'closed'
+ * - badge:               'local' | 'splurge' | 'hidden-gem' | 'local-favorite' | 'tourist-trap'
+ * - verificationStatus:  'verified' | 'unverified' | 'possibly-closed' | 'wrong-city'
+ * - isTemporarilyHidden: boolean (true when temporarily closed, unverified, or under renovation)
+ * - tags:                'moroccan' | 'halal' | 'vegetarian' | 'vegan' | 'gluten-free' | 'alcohol' | 'dry' | 'breakfast' | 'brunch' | 'lunch' | 'dinner' | 'late-night' | 'afternoon-tea' | 'drinks' | 'snack' | 'seafood' | 'street-food' | 'fine-dining' | 'traditional' | 'cafes-tea' | 'cafe-pastry' | 'coffee' | 'tea' | 'juice' | 'cocktails' | 'steakhouse' | 'grill' | 'rooftop' | 'terrace' | 'courtyard' | 'sunset-view' | 'live-music' | 'wifi' | 'ac' | 'medina' | 'beach' | 'delivery' | 'parking' | 'family' | 'family-friendly' | 'couple' | 'friends' | 'wheelchair-accessible' | 'step-free' | 'budget' | 'fine' | 'price-budget' | 'price-mid' | 'price-premium' | 'hidden-gem' | 'hole-in-wall' | 'local-favorite' | 'authentic' | 'ramadan-friendly'
+ * - reviews.sources:     'Google Maps' | 'Tripadvisor' | 'Restaurant Guru' | 'TheFork' | 'Wanderlog' | 'Reddit'
+ *
+ * FIT CHECK & FOOD PAGE CONSISTENCY RULES:
+ * - neighborhood: use exact names from touristic_organization.md for this city.
+ * - pricePerPerson: internal 1..150 scale (<=10 $, 11..24 1042, >=25 1042$; UI multiplies x6..x12 for MAD). Put MAD prices in ui.menu only.
+ * - quiz.cuisineTags: ALWAYS populate ('moroccan-traditional' | 'international' | 'cafe-pastry' | 'seafood'); checked before foodStyles.
+ * - groupTypes & archetypes: use singular 'couple' / 'family' (+ 'kids-friendly'); include travel-style IDs ('modern-nomad', 'history-weaver', 'sensory-seeker', 'quiet-mystic', 'social-collector', 'luxury-curator').
+ * - booleans & policies: sync servesAlcohol <-> alcoholPolicy ('serves-alcohol'|'dry'), isHalal <-> halalStatus (avoid 'unknown'), and wiFi/airConditioning/wheelchairAccessible <-> tags ('wifi','ac','step-free').
+ * - coordinates & schedule: always set ui.exactAddressAndCoordinates ({ address, lat, lng }) and ui.weeklySchedule ({ day, openTime, closeTime, isClosed }); include 'online' or 'whatsapp' in reservationMethod when supported.
+ * - worries & reviewsData: place at listing root; keep worries as state:'pending' ('not available') and reviewsData empty until verified.
  *
  * 3-SECTION COPY-PASTE TEMPLATE (QUIZ, FILTER, UI):
  * {
@@ -42,7 +56,7 @@
  *     experienceTypes: ['casual', 'traditional'],
  *     foodStyles: ['Moroccan'],
  *     cuisineTags: ['moroccan-traditional'],
- *     archetypeAffinity: ['first-timer'],
+ *     archetypeAffinity: ['first-timer', 'history-weaver', 'sensory-seeker'],
  *     vibeTags: ['authentic'],
  *     crowdLevel: 'balanced'
  *   },
@@ -55,6 +69,9 @@
  *     isVegetarianFriendly: false,
  *     servesAlcohol: false,
  *     alcoholPolicy: 'dry',
+ *     wiFi: false,
+ *     airConditioning: false,
+ *     wheelchairAccessible: false,
  *     hasDelivery: false,
  *     hasParking: false,
  *     nearMedina: true,
@@ -66,22 +83,33 @@
  *     closedDays: [],
  *     seatingTypes: ['indoor'],
  *     paymentMethods: ['cash'],
- *     tags: ['moroccan', 'halal', 'lunch', 'dinner'],
+ *     tags: ['moroccan', 'halal', 'dry', 'lunch', 'dinner', 'medina'],
  *     isHiddenGem: false,
  *     isTemporarilyHidden: false,
  *     verificationStatus: 'verified'
  *   },
  *
- *   // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
+ *   // ── 3. UI (presentation, stories, schedules, location, menus & contacts) ──
  *   ui: {
  *     name: '',
  *     neighborhood: '',
  *     description: '',
+ *     customStory: '',
  *     tip: '',
  *     badge: 'local-favorite',
  *     bestDishes: [],
  *     pros: [],
  *     cons: [],
+ *     knowBeforeYouGo: [],
+ *     viewType: 'none',
+ *     languagesSpoken: ['Arabic', 'French', 'English'],
+ *     bestTimeToVisit: '',
+ *     averageWaitMinutes: 10,
+ *     exactAddressAndCoordinates: {
+ *       address: '',
+ *       lat: 0,
+ *       lng: 0
+ *     },
  *     googleRating: 4.5,
  *     googleReviewCount: 100,
  *     tripadvisorRating: 4.5,
@@ -92,21 +120,53 @@
  *     restaurantguruReviewCount: 100,
  *     openTime: '11:00',
  *     closeTime: '23:00',
+ *     weeklySchedule: [
+ *       { day: 'Monday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+ *       { day: 'Tuesday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+ *       { day: 'Wednesday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+ *       { day: 'Thursday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+ *       { day: 'Friday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+ *       { day: 'Saturday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+ *       { day: 'Sunday', openTime: '11:00', closeTime: '23:00', isClosed: false }
+ *     ],
+ *     seasonalHoursNote: '',
  *     googleMapsUrl: 'https://maps.google.com/?q=',
  *     reservationMethod: ['walk-in'],
  *     reservationContact: '',
  *     bookingUrl: '',
  *     whatsappNumber: '',
  *     website: 'not-available',
- *     instagram: 'not-available'
+ *     instagram: 'not-available',
+ *     menu: {
+ *       currency: 'MAD',
+ *       lastUpdated: '2026-01-01',
+ *       serviceChargeIncluded: true,
+ *       sections: []
+ *     }
+ *   },
+ *
+ *   // ── 4. WORRIES (kept hidden on UI until verified research; 5 canonical IDs) ──
+ *   worries: [
+ *     { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'not available', tagColor: 'money', tone: 'good', description: 'not available', state: 'pending' },
+ *     { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'not available', tagColor: 'water', tone: 'good', description: 'not available', state: 'pending' },
+ *     { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'not available', tagColor: 'food', tone: 'good', description: 'not available', state: 'pending' },
+ *     { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'not available', tagColor: 'safety', tone: 'good', description: 'not available', state: 'pending' },
+ *     { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'not available', tagColor: 'safety', tone: 'good', description: 'not available', state: 'pending' }
+ *   ],
+ *
+ *   // ── 5. REVIEWS (hidden on UI until populated; sources: Google Maps, Tripadvisor, Restaurant Guru, TheFork, Wanderlog, Reddit) ──
+ *   reviewsData: {
+ *     sources: [],
+ *     reviews: []
  *   }
  * }
  * =========================================================================
  */
 
 import type { EatListing } from '../types';
+import { AGADIR_VERIFIED_MENUS } from './agadirMenus';
 
-export const agadirEat: EatListing[] = [
+const rawAgadirEat: EatListing[] = [
  {
     id: "e-agadir-amsterdam-luxury",
     city: "agadir",
@@ -13451,3 +13511,17 @@ export const agadirEat: EatListing[] = [
     reviewsData: { sources: [], reviews: [] }
   }
 ];
+
+export const agadirEat: EatListing[] = rawAgadirEat.map((listing) => {
+  const verifiedMenu = AGADIR_VERIFIED_MENUS[listing.id];
+  if (!verifiedMenu || !listing.ui || (listing.ui.menu?.sections?.length ?? 0) > 0) {
+    return listing;
+  }
+  return {
+    ...listing,
+    ui: {
+      ...listing.ui,
+      menu: verifiedMenu,
+    },
+  };
+});

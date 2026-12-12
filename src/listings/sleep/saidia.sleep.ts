@@ -14,11 +14,20 @@
  * - locationFeel:     'medina-heart' | 'ville-nouvelle' | 'countryside'
  * - groupTypes:       'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
  * - safetyLevel:      1 | 2 | 3 | 4 | 5
- * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'bank_transfer'
- * - amenities:        'pool' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly'
- * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'fireplace' | 'courtyard-view' | 'mountain-view' | 'sea-view' | 'patio-access'
+ * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ * - dietaryOptions:   'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ * - coupleIdPolicy:   'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
  * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
  * - archetypeAffinity:'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury'
+ *
+ * FIT CHECK & STAY PAGE CONSISTENCY RULES:
+ * - neighborhood: use exact names from touristic_organization.md for this city.
+ * - locationFeel & nearMedina: set nearMedina: false when locationFeel is 'ville-nouvelle' or 'countryside'.
+ * - Stay-Fit booleans (hasHeatedPool, hasAirportTransfer, acceptsCmiCard, has24hReception, hasWorkspace):
+ *   use true/false ONLY when verified; leave as null (and coupleIdPolicy: 'check-directly') when unconfirmed.
+ * - Keep description, vibeTags, and roomTypes[].view descriptive even when normalizing array tokens.
  *
  * BLANK COPY-PASTE TEMPLATE FOR NEW ENTRIES:
  * {
@@ -27,12 +36,13 @@
  *   name: '',
  *   neighborhood: 'Medina',
  *   description: '',
- *   price: 850,
+ *   pricePerNight: 850,
  *   lifestyle: 'balanced',
  *   type: 'riad',
  *   locationFeel: 'medina-heart',
  *   safetyLevel: 5,
  *   groupTypes: ['solo', 'couple', 'friends'],
+ *   amenities: ['breakfast', 'ac', 'heating', 'wifi', 'rooftop', 'ensuite'],
  *   hasPool: false,
  *   hasBreakfast: true,
  *   hasAC: true,
@@ -41,11 +51,14 @@
  *   hasEnsuite: true,
  *   hasRestaurant: false,
  *   hasBar: false,
+ *   servesAlcohol: false,
  *   hasGym: false,
  *   hasElevator: false,
  *   hasLaundryService: true,
  *   hasRoomService: false,
  *   petFriendly: false,
+ *   isWheelchairAccessible: false,
+ *   accessibilityDetails: '',
  *   taxesIncluded: true,
  *   freeCancellation: true,
  *   kidsStayFree: false,
@@ -72,11 +85,21 @@
  *     airportTransfer: 'Available upon request',
  *     contact: ''
  *   },
- *   roomFeatures: ['courtyard-view'],
+ *   roomFeatures: ['courtyard-view', 'soundproof'],
  *   roomTypes: [{ name: 'Standard Double Room', view: 'Courtyard view', price: 850, beds: '1 Double bed', size: '20 sqm', available: true }],
  *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *   googleRating: 4.7,
- *   googleReviewCount: 200
+ *   googleReviewCount: 200,
+ *   // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ *   // Multi-platform reviews holder (hidden on UI until populated)
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  * =========================================================================
  */
@@ -86,20 +109,20 @@ import type { SleepListing } from '../types'
  * SLEEP LISTING DATA TEMPLATE (Copy this for your search agent)
  * -------------------------------------------------------------
  * {
- *   "id": "city-sleep-XX",
- *   "name": "",
- *   "type": "riad | hotel | villa | hostel | apartment | guesthouse",
- *   "neighborhood": "",
- *   "city": "[city]",
- *   "description": "",
- *   "pricePerNight": 0,
- *   "lifestyle": "lean | balanced | premium",
+ *   'id': 'city-sleep-XX',
+ *   'name': '',
+ *   'type': 'riad | dar | hotel | kasbah | desert-camp | guesthouse | hostel | resort | apartment | villa | lodge',
+ *   'neighborhood': '', // MUST match exact name from touristic_organization.md for this city
+ *   'city': '[city]',
+ *   'description': '', // Keep rich details (hammam, spa, garden, tours, pool) even when amenities use tokens
+ *   'pricePerNight': 0,
+ *   'lifestyle': 'lean | balanced | premium',
  *
  *   // ═══════════════════════════════════════════════════
  *   // IMAGES — now fetched from Google Places API via googlePlaceId
  *   // ═══════════════════════════════════════════════════
  *   // REMOVED: images: ['url1', 'url2', 'url3']
- *   // Instead, just add: // googlePlaceId: "ChIJ..."
+ *   // Instead, just add: // googlePlaceId: 'ChIJ...'
  *   // Frontend uses googlePlaceId to call Google Places API → gets photo_reference → builds <img> URLs
  *
  *   // ═══════════════════════════════════════════════════
@@ -119,7 +142,7 @@ import type { SleepListing } from '../types'
  *   hotelguruReviewCount: [number],
  *
  *   // ═══════════════════════════════════════════════════
- *   // BOOLEAN AMENITIES
+ *   // BOOLEAN AMENITIES & LOCATION
  *   // ═══════════════════════════════════════════════════
  *
  *   hasPool: true | false,
@@ -130,20 +153,38 @@ import type { SleepListing } from '../types'
  *   hasEnsuite: true | false,
  *   hasRestaurant: true | false,
  *   hasBar: true | false,
+ *   servesAlcohol: true | false, // Required by Fit Check dining filter (dry vs bar/alcohol)
  *   hasGym: true | false,
  *   hasElevator: true | false,
  *   hasLaundryService: true | false,
  *   hasRoomService: true | false,
  *   petFriendly: true | false,
  *   isWheelchairAccessible: true | false,
+ *   accessibilityDetails: '', // Optional step-free / ground-floor room notes for Fit Check
  *   taxesIncluded: true | false,
  *   freeCancellation: true | false,
  *   kidsStayFree: true | false,
+ *   isHiddenGem: false, // Optional true | false
  *
- *   nearMedina: true | false,
+ *   nearMedina: true | false, // Must be false if locationFeel is 'ville-nouvelle' or 'countryside'
  *   nearBeach: true | false,
  *   nearMosque: true | false,
+ *   locationFeel: 'medina-heart' | 'ville-nouvelle' | 'countryside',
  *   safetyLevel: 1 | 2 | 3 | 4 | 5,
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // STAY-FIT QUIZ FIELDS (Fit Check Tool)
+ *   // ═══════════════════════════════════════════════════
+ *   // Only set true/false/array values when verified; use null / [] / 'check-directly' when unconfirmed.
+ *   // IMPORTANT: Do NOT guess false when unknown — Fit Check treats false as a hard mismatch, while null prompts the guest.
+ *
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // Allowed: 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // Allowed: 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
  *
  *   // ═══════════════════════════════════════════════════
  *   // TRUST SCORES
@@ -160,17 +201,21 @@ import type { SleepListing } from '../types'
  *
  *   // ═══════════════════════════════════════════════════
  *
- *   amenities: ['wifi', 'pool', 'ac', 'breakfast', 'spa', 'restaurant', 'gym', 'kitchenette', 'parking', 'bar', 'laundry', 'elevator', 'room-service'],
+ *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ *   amenities: ['wifi', 'pool', 'heated-pool', 'ac', 'breakfast', 'rooftop', 'ensuite', 'restaurant', 'gym', 'airport-transfer', 'workspace', '24h-reception'],
  *   tip: '[Short insider tip]',
- *   vibeTags: ['Authentic', 'Quiet', 'Modern'],
- *   locationSummary: 'Beachfront | City Center | Medina | Airport Area | Residential | Tourist Zone',
+ *   vibeTags: ['Authentic', 'Quiet', 'Modern'], // Include Hammam, Spa, Garden if applicable
+ *   tags: ['riad', 'medina', 'breakfast', 'rooftop', 'ac', 'wifi'],
+ *   locationSummary: 'Beachfront | City Center | Medina | Countryside | Residential | Tourist Zone',
  *   availabilityText: 'Available tonight | Only 2 rooms left | Available on selected dates',
  *   googleMapsUrl: 'https://maps.google.com/?q=[Name]+[City]',
  *   address: '[Full street address, City, Postal Code, Morocco]',
+ *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *
- *   paymentMethods: ['card', 'cash'],
+ *   // Allowed paymentMethods: 'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ *   paymentMethods: ['credit_card', 'cash'],
  *   languagesSpoken: ['Arabic', 'French', 'English', 'Spanish', 'German'],
- *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly'],
+ *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly', 'nature-lover'],
  *
  *   // ═══════════════════════════════════════════════════
  *
@@ -187,9 +232,9 @@ import type { SleepListing } from '../types'
  *   logistics: {
  *     checkIn: '14:00 - 22:00',
  *     checkOut: 'Before 11:00',
- *     
  *     luggageStorage: 'Free | Paid | None',
  *     parking: 'Free on-site | Nearby public | Valet',
+ *     airportTransfer: 'Available upon request | Not available',
  *     contact: '+212 XXXXXXXXX'
  *   },
  *
@@ -197,14 +242,15 @@ import type { SleepListing } from '../types'
  *   // ROOM FEATURES & TYPES
  *   // ═══════════════════════════════════════════════════
  *
- *   roomFeatures: ['soundproof', 'workspace', 'private-balcony', 'ac', 'heating', 'balcony', 'shower-ensuite', 'sea-view', 'garden-view', 'pool-view'],
+ *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
+ *   roomFeatures: ['soundproof', 'workspace', 'courtyard-view'],
  *   roomTypes: [
  *     {
  *       name: 'Double Room',
+ *       view: 'Courtyard view | Garden view | Pool view | City view | Mountain view | Sea view',
  *       price: 500,
  *       beds: '1 Queen',
  *       size: '20m2',
- *       
  *     }
  *   ],
  *
@@ -223,7 +269,7 @@ import type { SleepListing } from '../types'
  *   officialWebsite: 'https://...',
  *   instagramHandle: '@...',
  *
- *   // googlePlaceId: "PLACE_ID_HERE",
+ *   // googlePlaceId: 'PLACE_ID_HERE',
  *
  *   // ═══════════════════════════════════════════════════
  *   // REVIEW HIGHLIGHTS
@@ -235,7 +281,12 @@ import type { SleepListing } from '../types'
  *     families: 'Kid-friendly details...',
  *     business: 'Wi-Fi test details...',
  *     nomad: 'Remote work specific insight...'
- *   }
+ *   },
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // MULTI-PLATFORM REVIEWS HOLDER (hidden on UI until populated)
+ *   // ═══════════════════════════════════════════════════
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  */
 
@@ -1411,7 +1462,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A traditional guesthouse offering an authentic Moroccan home experience near town center, with warm hospitality and home-cooked terrace breakfasts.",
     pricePerNight: 85,
     lifestyle: "balanced",
-    amenities: ["Authentic Moroccan Decor", "Sun Terrace", "Home-Cooked Breakfast", "Airport Shuttle Service"],
+    amenities: ["Authentic Moroccan Decor", "Sun Terrace", "Home-Cooked Breakfast", "Airport Shuttle Service", "airport-transfer"],
     googleRating: 4.4,
     googleReviewCount: 190,
     tripadvisorRating: 4.0,
@@ -2301,7 +2352,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A renovated beachside riad with lateral sea views, immediate public beach access, authentic styling, room service, and a cozy coffee shop.",
     pricePerNight: 78,
     lifestyle: "lean",
-    amenities: ["Beachfront Proximity", "Halal Breakfast Available", "On-site Coffee Shop", "Authentic Moroccan Styling"],
+    amenities: ["Beachfront Proximity", "Halal Breakfast Available", "On-site Coffee Shop", "Authentic Moroccan Styling", "halal"],
     googleRating: 4.3,
     googleReviewCount: 110,
     tripadvisorRating: 4.0,

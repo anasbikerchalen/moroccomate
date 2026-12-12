@@ -5,11 +5,13 @@ import { ARTICLES_AGADIR_PART_1 } from './articlesAgadirPart1';
 import { ARTICLES_AGADIR_PART_2 } from './articlesAgadirPart2';
 import { ARTICLES_AGADIR_PART_3 } from './articlesAgadirPart3';
 import { ARTICLES_AGADIR_PART_4 } from './articlesAgadirPart4';
+import { ARTICLES_MARRAKECH_TRANSPORT } from './articlesMarrakechTransport';
 import type { BlogArticle, BlogDesk, LocalizedArticleContent } from './types';
 
 export * from './types';
 
 const ALL_BLOG_ARTICLES: BlogArticle[] = [
+  ...ARTICLES_MARRAKECH_TRANSPORT,
   ...ARTICLES_PART_1,
   ...ARTICLES_PART_2,
   ...ARTICLES_AGADIR_PART_1,
@@ -64,4 +66,4 @@ export function getAdjacentBlogArticles(slug: string): {
   };
 }
 
-export const BLOG_DESKS: BlogDesk[] = ['food', 'stays', 'craft', 'routes', 'etiquette'];
+export const BLOG_DESKS: BlogDesk[] = ['food', 'stays', 'craft', 'routes', 'transport', 'etiquette'];

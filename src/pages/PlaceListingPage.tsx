@@ -1,13 +1,15 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, Heart, ChevronRight, MapPin, Compass, Stamp } from 'lucide-react';
+import { ArrowLeft, Heart, ChevronRight, MapPin, Compass, Stamp, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { useLangPath } from '../utils/localeRouting';
+import { performSafeBack } from '../utils/backNavigation';
+import { prefetchBackRoutes } from '../utils/prefetch';
 import { CATEGORY_LABELS_I18N } from '../data/seo/i18nSeo';
 import { buildPlaceSeo } from '../data/seo/seoEngine';
 import DetailView from '../components/finder/DetailView';
@@ -63,8 +65,10 @@ export default function PlaceListingPage() {
   const [passportOpen, setPassportOpen] = useState(false);
   const [peekPlace, setPeekPlace] = useState<DeckPlaceItem | null>(null);
   const [toastOpen, setToastOpen] = useState(false);
+  const [isGoingBack, setIsGoingBack] = useState(false);
   const discoveryZoneRef = useRef<HTMLElement | null>(null);
   const compassRef = useRef<HTMLDivElement | null>(null);
+  const backCleanupRef = useRef<(() => void) | null>(null);
 
   const bookmarks = useSavedStore((state) => state.bookmarks);
   const passportEntries = usePassportStore((s) => s.entries);
@@ -170,6 +174,26 @@ export default function PlaceListingPage() {
       navigateLang(redirectUrl, { replace: true });
     }
   }, [redirectUrl, navigateLang]);
+
+  // Warm lazy destination chunks while idle so Back responds immediately without Transition freeze
+  useEffect(() => {
+    const win = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => prefetchBackRoutes(), { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => prefetchBackRoutes(), 350);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      backCleanupRef.current?.();
+    };
+  }, []);
 
   // Sibling places in the same city for crawlable internal linking
   const sisterPlaces = useMemo(() => {
@@ -311,17 +335,17 @@ export default function PlaceListingPage() {
   // Not found fallback
   if (!listing) {
     return (
-      <div className="min-h-screen bg-[#FAF9F5] flex flex-col">
+      <div className="min-h-screen bg-[#F5EFE6] text-[#1F241D] flex flex-col">
         <SEO title={t('place.notFoundTitle')} noIndex />
         <div className="flex-1 flex flex-col items-center justify-center px-4 text-center">
-          <h1 className="font-display text-3xl font-bold text-[#173042]">{t('place.notFoundTitle')}</h1>
-          <p className="mt-2 text-sm text-[#66757D] max-w-sm">
+          <h1 className="font-display text-3xl font-bold text-[#1F241D]">{t('place.notFoundTitle')}</h1>
+          <p className="mt-2 text-sm text-[#615B52] max-w-sm">
             {t('place.notFoundDesc')}
           </p>
           <button
             type="button"
             onClick={() => navigateLang('/')}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#DFAF4F] px-6 py-3 text-sm font-bold text-[#173042] shadow-xs transition-all hover:bg-[#d09c39] cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl mm-btn-olive px-6 py-3 text-sm font-bold cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             {t('place.backToHome')}
@@ -348,17 +372,18 @@ export default function PlaceListingPage() {
   const handleBack = (e?: React.MouseEvent) => {
     e?.preventDefault();
     e?.stopPropagation();
-    if (window.history.state && typeof window.history.state.idx === 'number' && window.history.state.idx > 0) {
-      navigateLang(-1);
-    } else {
-      // Direct visit or refreshed — send to the clean city results browse page
-      const targetCategory = category || 'food';
-      navigateLang(`/finder/${cityKey}/${targetCategory}`);
-    }
+    if (isGoingBack) return;
+    backCleanupRef.current?.();
+    const targetCategory = category || 'food';
+    backCleanupRef.current = performSafeBack({
+      fallbackPath: `/finder/${cityKey}/${targetCategory}`,
+      navigateLang,
+      onPendingChange: setIsGoingBack,
+    });
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] flex flex-col">
+    <div className="min-h-screen bg-[#F5EFE6] text-[#1F241D] flex flex-col">
       <SEO
         title={seoBundle.title}
         description={seoBundle.description}
@@ -373,20 +398,25 @@ export default function PlaceListingPage() {
       />
 
       {/* Minimal header: back navigation + wordmark */}
-      <header className="sticky top-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-sm border-b border-[#ece4d5]">
-        <div className="mx-auto w-full max-w-6xl flex items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3.5 lg:px-8">
+      <header className="sticky top-0 z-40 bg-[#F5EFE6]/95 backdrop-blur-sm border-b border-[#E6DCCB]">
+        <div className="mx-auto w-full max-w-6xl flex items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3 lg:px-8">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white hover:bg-stone-50 border border-[#ece4d5] shadow-xs text-xs sm:text-sm font-bold text-[#173042] hover:border-[#C9A84C] transition-all cursor-pointer active:scale-95 shrink-0"
+            aria-busy={isGoingBack}
+            className="min-h-[40px] inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 mm-icon-tile !rounded-2xl text-xs sm:text-sm font-bold text-[#1F241D] hover:border-[#5E6D3B] cursor-pointer active:scale-95 shrink-0"
             title={t('place.backToListings')}
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#173042] rtl:rotate-180 shrink-0" />
+            {isGoingBack ? (
+              <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5E6D3B] animate-spin shrink-0" />
+            ) : (
+              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1F241D] rtl:rotate-180 shrink-0" />
+            )}
             <span>{t('common.back')}</span>
           </button>
           <LocalizedLink to="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
             <img src={logoImg} alt="Moroccan Mate logo" className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0" />
-            <span className="font-display text-sm sm:text-base font-bold text-[#173042] whitespace-nowrap">Moroccan Mate</span>
+            <span className="font-display text-sm sm:text-base font-bold text-[#1F241D] whitespace-nowrap">Moroccan Mate</span>
           </LocalizedLink>
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher compact />
@@ -396,14 +426,14 @@ export default function PlaceListingPage() {
                 playTactileSound('tick');
                 setPassportOpen(true);
               }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF3EA] border border-[#ece4d5] shadow-xs hover:border-[#C9A84C] transition-all cursor-pointer text-[#173042]"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 mm-icon-tile !rounded-2xl hover:border-[#5E6D3B] cursor-pointer text-[#1F241D]"
               aria-label={ui.play.openPassportAria}
               title={ui.play.openPassportAria}
             >
-              <Stamp className="w-3.5 h-3.5 text-[#C85A32]" />
+              <Stamp className="w-3.5 h-3.5 text-[#5E6D3B]" />
               <span className="font-sans text-xs font-semibold">{ui.play.passport}</span>
               {totalStampsCount > 0 && (
-                <span className="bg-[#173042] text-[#F5D782] text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
+                <span className="bg-[#1F241D] text-[#F5D782] text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
                   {totalStampsCount}
                 </span>
               )}
@@ -414,14 +444,14 @@ export default function PlaceListingPage() {
                 playTactileSound('tick');
                 setFavoritesOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF3EA] border border-[#ece4d5] shadow-xs hover:border-[#C9A84C] transition-all cursor-pointer text-[#29231F]"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 mm-icon-tile !rounded-2xl hover:border-[#5E6D3B] cursor-pointer text-[#1F241D]"
               aria-label={t('common.viewSaved')}
               title={t('common.viewSaved')}
             >
-              <Heart className={`w-3.5 h-3.5 ${bookmarks.length > 0 ? 'text-[#C85A32] fill-[#C85A32]' : 'text-[#71685F]'}`} />
+              <Heart className={`w-3.5 h-3.5 ${bookmarks.length > 0 ? 'text-[#5E6D3B] fill-[#5E6D3B]' : 'text-[#615B52]'}`} />
               <span className="font-sans text-xs font-semibold hidden sm:inline">{t('common.saved')}</span>
               {bookmarks.length > 0 && (
-                <span className="bg-[#C9A84C] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
+                <span className="bg-[#5E6D3B] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
                   {bookmarks.length}
                 </span>
               )}
@@ -431,14 +461,14 @@ export default function PlaceListingPage() {
       </header>
 
       {/* Crawlable Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8 text-xs text-[#71685F] flex items-center gap-1.5 flex-wrap">
-        <LocalizedLink to="/" className="hover:text-[#C9A84C] transition-colors">{t('common.home')}</LocalizedLink>
+      <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8 text-xs text-[#615B52] flex items-center gap-1.5 flex-wrap">
+        <LocalizedLink to="/" className="hover:text-[#5E6D3B] transition-colors">{t('common.home')}</LocalizedLink>
         <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180" />
-        <LocalizedLink to={`/finder/${cityKey}/${category}`} className="hover:text-[#C9A84C] transition-colors">
+        <LocalizedLink to={`/finder/${cityKey}/${category}`} className="hover:text-[#5E6D3B] transition-colors">
           {categoryLabel} · {cityLabel}
         </LocalizedLink>
         <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180" />
-        <span className="text-[#29231F] font-semibold truncate max-w-[240px] sm:max-w-none">{placeName}</span>
+        <span className="text-[#1F241D] font-semibold truncate max-w-[240px] sm:max-w-none">{placeName}</span>
       </nav>
 
       {/* Main content: the full place detail */}
@@ -455,7 +485,7 @@ export default function PlaceListingPage() {
         <section
           ref={discoveryZoneRef}
           id="listing-play-discovery-zone"
-          className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8 border-t border-[#ece4d5] mt-12 space-y-8"
+          className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8 border-t border-[#E6DCCB] mt-12 space-y-8"
         >
           {/* Mobile Traveler Passport Entry (kept out of crowded mobile top bar) */}
           <div className="sm:hidden">
@@ -465,23 +495,23 @@ export default function PlaceListingPage() {
                 playTactileSound('tick');
                 setPassportOpen(true);
               }}
-              className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white border border-[#E5D9C5] hover:border-[#C9A84C] shadow-2xs transition-all cursor-pointer text-start"
+              className="w-full flex items-center justify-between gap-3 px-4 py-3 mm-tactile-card mm-tactile-card-interactive !rounded-2xl cursor-pointer text-start"
               aria-label={ui.play.openPassportAria}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-9 h-9 rounded-xl bg-[#FAF3EA] border border-[#EADBCE] flex items-center justify-center shrink-0">
-                  <Stamp className="w-4 h-4 text-[#C85A32]" />
+                <span className="w-9 h-9 rounded-xl bg-[#EEF2E6] border border-[#D4DEC2] flex items-center justify-center shrink-0">
+                  <Stamp className="w-4 h-4 text-[#5E6D3B]" />
                 </span>
                 <div className="min-w-0">
-                  <span className="block font-serif text-sm font-bold text-[#173042]">{ui.play.travelerPassport}</span>
-                  <span className="block text-[11px] text-[#71685F] truncate">
+                  <span className="block font-serif text-sm font-bold text-[#1F241D]">{ui.play.travelerPassport}</span>
+                  <span className="block text-[11px] text-[#615B52] truncate">
                     {totalStampsCount > 0
                       ? ui.play.placesStamped(totalStampsCount)
                       : ui.play.collectStamps}
                   </span>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#173042] text-[#F5D782] text-[11px] font-bold shrink-0 tabular-nums">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#5E6D3B] text-white text-[11px] font-bold shrink-0 tabular-nums">
                 {totalStampsCount > 0 ? `${totalStampsCount} ★` : ui.play.openLabel}
               </span>
             </button>
@@ -515,14 +545,14 @@ export default function PlaceListingPage() {
             <div>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#C85A32]">{t('place.planYourTrip')}</p>
-                  <h2 className="font-serif text-2xl font-bold text-[#173042] mt-1">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#5E6D3B]">{t('place.planYourTrip')}</p>
+                  <h2 className="font-serif text-2xl font-bold text-[#1F241D] mt-1">
                     {t('place.completeJourney', { city: cityLabel })}
                   </h2>
                 </div>
                 <LocalizedLink
                   to={`/finder/${cityKey}/food`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C9A84C] hover:text-[#b38e34] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5E6D3B] hover:text-[#4B582E] transition-colors"
                 >
                   <span>{t('place.exploreAllDining', { city: cityLabel })}</span>
                   <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -541,18 +571,18 @@ export default function PlaceListingPage() {
                 >
                   <LocalizedLink
                     to={`/finder/${cityKey}/sleep`}
-                    className="h-full p-5 rounded-2xl bg-white border border-[#ece4d5] hover:border-[#C9A84C] hover:shadow-md transition-all flex flex-col justify-between group"
+                    className="h-full p-5 mm-tactile-card mm-tactile-card-interactive !rounded-2xl flex flex-col justify-between group"
                   >
                     <div>
                       <span className="text-2xl mb-2 block">🛏️</span>
-                      <h3 className="font-serif text-lg font-semibold text-[#173042] group-hover:text-[#C85A32] transition-colors">
+                      <h3 className="font-serif text-lg font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors">
                         {t('place.whereToStay')}
                       </h3>
-                      <p className="text-xs text-[#71685F] mt-1.5 leading-relaxed">
+                      <p className="text-xs text-[#615B52] mt-1.5 leading-relaxed">
                         {t('place.whereToStayDesc', { city: cityLabel })}
                       </p>
                     </div>
-                    <span className="mt-4 text-xs font-bold text-[#C9A84C] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                    <span className="mt-4 text-xs font-bold text-[#5E6D3B] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                       {t('place.exploreStays')} <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                     </span>
                   </LocalizedLink>
@@ -568,18 +598,18 @@ export default function PlaceListingPage() {
                 >
                   <LocalizedLink
                     to={`/finder/${cityKey}/things-to-do`}
-                    className="h-full p-5 rounded-2xl bg-white border border-[#ece4d5] hover:border-[#C9A84C] hover:shadow-md transition-all flex flex-col justify-between group"
+                    className="h-full p-5 mm-tactile-card mm-tactile-card-interactive !rounded-2xl flex flex-col justify-between group"
                   >
                     <div>
                       <span className="text-2xl mb-2 block">✨</span>
-                      <h3 className="font-serif text-lg font-semibold text-[#173042] group-hover:text-[#C85A32] transition-colors">
+                      <h3 className="font-serif text-lg font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors">
                         {t('place.thingsToDo')}
                       </h3>
-                      <p className="text-xs text-[#71685F] mt-1.5 leading-relaxed">
+                      <p className="text-xs text-[#615B52] mt-1.5 leading-relaxed">
                         {t('place.thingsToDoDesc', { city: cityLabel })}
                       </p>
                     </div>
-                    <span className="mt-4 text-xs font-bold text-[#C9A84C] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                    <span className="mt-4 text-xs font-bold text-[#5E6D3B] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                       {t('place.exploreActivities')} <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                     </span>
                   </LocalizedLink>
@@ -595,18 +625,18 @@ export default function PlaceListingPage() {
                 >
                   <LocalizedLink
                     to={`/finder/${cityKey}/shopping`}
-                    className="h-full p-5 rounded-2xl bg-white border border-[#ece4d5] hover:border-[#C9A84C] hover:shadow-md transition-all flex flex-col justify-between group"
+                    className="h-full p-5 mm-tactile-card mm-tactile-card-interactive !rounded-2xl flex flex-col justify-between group"
                   >
                     <div>
                       <span className="text-2xl mb-2 block">🛍️</span>
-                      <h3 className="font-serif text-lg font-semibold text-[#173042] group-hover:text-[#C85A32] transition-colors">
+                      <h3 className="font-serif text-lg font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors">
                         {t('place.artisanShopping')}
                       </h3>
-                      <p className="text-xs text-[#71685F] mt-1.5 leading-relaxed">
+                      <p className="text-xs text-[#615B52] mt-1.5 leading-relaxed">
                         {t('place.artisanShoppingDesc', { city: cityLabel })}
                       </p>
                     </div>
-                    <span className="mt-4 text-xs font-bold text-[#C9A84C] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                    <span className="mt-4 text-xs font-bold text-[#5E6D3B] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                       {t('place.exploreShopping')} <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                     </span>
                   </LocalizedLink>
@@ -617,14 +647,14 @@ export default function PlaceListingPage() {
             <div>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#C85A32]">{t('place.discoverMore')}</p>
-                  <h2 className="font-serif text-2xl font-bold text-[#173042] mt-1">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#5E6D3B]">{t('place.discoverMore')}</p>
+                  <h2 className="font-serif text-2xl font-bold text-[#1F241D] mt-1">
                     {t('place.moreInCategory', { category: categoryLabel, city: cityLabel })}
                   </h2>
                 </div>
                 <LocalizedLink
                   to={`/finder/${cityKey}/${category}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C9A84C] hover:text-[#b38e34] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5E6D3B] hover:text-[#4B582E] transition-colors"
                 >
                   <span>{t('place.viewAllInCity', { city: cityLabel, category: categoryLabel.toLowerCase() })}</span>
                   <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -637,7 +667,7 @@ export default function PlaceListingPage() {
                   {sisterPlaces.map((sibling) => (
                     <TiltPeekCard
                       key={sibling.slug}
-                      className="rounded-xl"
+                      className="rounded-2xl"
                       quickPeekLabel={ui.play.quickPeekAria(sibling.name)}
                       onQuickPeek={() => {
                         const full = category ? getDeckPlaceBySlug(cityKey, category, sibling.slug, lang) : null;
@@ -647,21 +677,21 @@ export default function PlaceListingPage() {
                       <LocalizedLink
                         to={`/place/${cityKey}/${category}/${sibling.slug}`}
                         onClick={() => playTactileSound('tick')}
-                        className="h-full p-4 rounded-xl bg-white border border-[#ece4d5] hover:border-[#C9A84C] hover:shadow-xs transition-all flex flex-col justify-between group"
+                        className="h-full p-4 mm-tactile-card mm-tactile-card-interactive !rounded-2xl flex flex-col justify-between group"
                       >
                         <div className="pr-14">
-                          <h3 className="font-serif text-base font-semibold text-[#173042] group-hover:text-[#C85A32] transition-colors line-clamp-1">
+                          <h3 className="font-serif text-base font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors line-clamp-1">
                             {sibling.name}
                           </h3>
                           {sibling.neighborhood && (
-                            <p className="text-xs text-[#71685F] mt-1 flex items-center gap-1">
-                              <MapPin className="w-3 h-3 text-[#C85A32]" />
+                            <p className="text-xs text-[#615B52] mt-1 flex items-center gap-1">
+                              <MapPin className="w-3 h-3 text-[#5E6D3B]" />
                               <span>{sibling.neighborhood}</span>
                             </p>
                           )}
                         </div>
                         {sibling.rating && (
-                          <div className="mt-3 text-xs font-bold text-amber-700 tabular-nums">
+                          <div className="mt-3 text-xs font-bold text-[#B77431] tabular-nums">
                             ★ {sibling.rating}
                           </div>
                         )}
@@ -674,29 +704,29 @@ export default function PlaceListingPage() {
           )}
 
           {/* City category & search intent cross-links */}
-          <div className="bg-white/80 rounded-2xl p-5 border border-[#ece4d5] space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#66757D] flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 text-[#C9A84C]" />
+          <div className="mm-tactile-card !rounded-2xl p-5 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#615B52] flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-[#5E6D3B]" />
               {t('place.exploreByCategory', { city: cityLabel })}
             </h3>
             <div className="flex flex-wrap gap-2 pt-1">
-              <LocalizedLink to={`/finder/${cityKey}/food`} className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#29231F] hover:bg-[#FAF3EA] hover:text-[#C85A32] border border-[#ece4d5] transition-colors">
+              <LocalizedLink to={`/finder/${cityKey}/food`} className="mm-btn-sand px-3 py-1.5 rounded-xl text-xs font-medium hover:text-[#5E6D3B]">
                 🍽️ {t('place.foodIn', { city: cityLabel })}
               </LocalizedLink>
-              <LocalizedLink to={`/finder/${cityKey}/sleep`} className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#29231F] hover:bg-[#FAF3EA] hover:text-[#C85A32] border border-[#ece4d5] transition-colors">
+              <LocalizedLink to={`/finder/${cityKey}/sleep`} className="mm-btn-sand px-3 py-1.5 rounded-xl text-xs font-medium hover:text-[#5E6D3B]">
                 🛏️ {t('place.staysIn', { city: cityLabel })}
               </LocalizedLink>
-              <LocalizedLink to={`/finder/${cityKey}/things-to-do`} className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#29231F] hover:bg-[#FAF3EA] hover:text-[#C85A32] border border-[#ece4d5] transition-colors">
+              <LocalizedLink to={`/finder/${cityKey}/things-to-do`} className="mm-btn-sand px-3 py-1.5 rounded-xl text-xs font-medium hover:text-[#5E6D3B]">
                 ✨ {t('place.thingsIn', { city: cityLabel })}
               </LocalizedLink>
-              <LocalizedLink to={`/finder/${cityKey}/shopping`} className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#29231F] hover:bg-[#FAF3EA] hover:text-[#C85A32] border border-[#ece4d5] transition-colors">
+              <LocalizedLink to={`/finder/${cityKey}/shopping`} className="mm-btn-sand px-3 py-1.5 rounded-xl text-xs font-medium hover:text-[#5E6D3B]">
                 🛍️ {t('place.shoppingIn', { city: cityLabel })}
               </LocalizedLink>
               {popularIntents.map((pi) => (
                 <LocalizedLink
                   key={pi.slug}
                   to={`/finder/${cityKey}/${category}/${pi.slug}`}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF3EA] text-[#8A6D1F] hover:bg-[#C9A84C] hover:text-white border border-[#E8DAAA] transition-colors"
+                  className="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#EEF2E6] text-[#3E4A24] hover:bg-[#5E6D3B] hover:text-white border border-[#D4DEC2] transition-colors"
                 >
                   {pi.icon} {pi.label} · {cityLabel}
                 </LocalizedLink>

@@ -7,27 +7,6 @@
  *
  * This file strictly adheres to the schema and values defined in template.eat.ts.
  * Any new option MUST first be added to the canonical Bible in template.eat.ts.
- *
- * ALLOWED OPTIONS BIBLE:
- * - id:                 'e-[city]-[id]' | 'eat-[city]-[slug]' (e.g., 'e-imlil_toubkal-1' or 'eat-imlil_toubkal-restaurant')
- * - lifestyle:          'lean' | 'balanced' | 'premium'
- * - groupTypes:         'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
- * - mealTypes:          'breakfast' | 'lunch' | 'dinner' | 'late-night' | 'snack' | 'brunch' | 'drinks' | 'afternoon-tea' | 'flexible'
- * - experienceTypes:    'street-food' | 'fine-dining' | 'casual' | 'cafes-tea' | 'hidden-gem' | 'rooftop' | 'traditional' | 'market-stall'
- * - foodStyles:         'Moroccan' | 'Seafood' | 'Berber' | 'Tagine & Couscous' | 'French-Moroccan' | 'Italian' | 'Mediterranean' | 'Middle Eastern' | 'Cafe & Pastry' | 'Grill & BBQ' | 'Vegetarian/Vegan' | 'International'
- * - cuisineTags:        'moroccan-traditional' | 'international' | 'cafe-pastry' | 'seafood'
- * - paymentMethods:     'cash' | 'credit_card' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay'
- * - reservationMethod:  'whatsapp' | 'phone' | 'website' | 'walk-in' | 'email'
- * - closedDays:         'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
- * - seatingTypes:       'indoor' | 'outdoor' | 'rooftop' | 'terrace' | 'courtyard' | 'street-side'
- * - alcoholPolicy:      'serves-alcohol' | 'dry'
- * - halalStatus:        'likely-halal-food' | 'halal-certified' | 'unknown' | 'non-halal'
- * - verificationStatus: 'verified' | 'unverified' | 'possibly-closed' | 'wrong-city'
- * - isTemporarilyHidden: boolean (true when temporarily closed or unverified/wrong-city)
- * - ramadanFriendly:    'serves-lunch' | 'special-ftour' | 'closed'
- * - crowdLevel:         'quiet' | 'balanced' | 'bustling'
- * - badge:              'local' | 'splurge' | 'hidden-gem' | 'local-favorite' | 'tourist-trap'
- * - archetypeAffinity:  'luxury' | 'first-timer' | 'culture' | 'nomad' | 'adventure' | 'budget'
  * =========================================================================
  */
 
@@ -46,8 +25,16 @@ export const imlil_toubkalEat: EatListing[] = [
       experienceTypes: ['fine-dining', 'traditional', 'rooftop'],
       foodStyles: ['Moroccan', 'Berber', 'Tagine & Couscous'],
       cuisineTags: ['moroccan-traditional'],
-      archetypeAffinity: ['luxury', 'culture', 'adventure'],
-      vibeTags: ['panoramic', 'tranquil', 'authentic'],
+      archetypeAffinity: [
+        'luxury-curator',
+        'history-weaver',
+        'sensory-seeker',
+        'quiet-mystic',
+        'luxury',
+        'culture',
+        'adventure'
+      ],
+      vibeTags: ['tranquil', 'authentic', 'quiet', 'rooftop', 'romantic'],
       crowdLevel: 'quiet'
     },
 
@@ -59,6 +46,9 @@ export const imlil_toubkalEat: EatListing[] = [
       isVegetarianFriendly: true,
       servesAlcohol: false,
       alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: false,
@@ -76,28 +66,31 @@ export const imlil_toubkalEat: EatListing[] = [
         'vegetarian',
         'dry',
         'fine',
+        'fine-dining',
+        'traditional',
         'lunch',
         'afternoon-tea',
         'rooftop',
         'terrace',
         'family',
         'couple',
-        'wifi'
+        'wifi',
+        'price-premium',
+        'authentic'
       ],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: 'verified',
-      wiFi: true,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
 
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
+    // ── 3. UI (presentation, stories, schedules, location, menus & contacts) ──
     ui: {
       name: 'Kasbah du Toubkal Restaurant',
-      neighborhood: 'High Imlil / Toubkal Trail',
+      neighborhood: 'Imlil Centre',
       description:
         'Perched above Imlil village at 1,820 meters inside the restored historic Kasbah du Toubkal eco-lodge, offering set multi-course Berber lunches with panoramic High Atlas terraces overlooking Jebel Toubkal.',
+      customStory:
+        'Restored in partnership with the local Amazigh community atop a former caid’s stronghold above Imlil Centre, Kasbah du Toubkal pairs multi-course traditional Berber hospitality with sweeping views across the Toubkal massif and valley.',
       tip: 'Non-residents must reserve lunch in advance (around 350 MAD per person); expect a steep 15-minute uphill walk from the Imlil village center.',
       badge: 'splurge',
       bestDishes: [
@@ -115,27 +108,42 @@ export const imlil_toubkalEat: EatListing[] = [
         'Advance reservation required for non-residents; steep uphill footpath from town',
         'No alcohol sold on site (BYOB allowed); set-menu price (~350 MAD) is premium for the valley'
       ],
+      knowBeforeYouGo: [
+        'Non-residents must book lunch in advance (walk-ins are not guaranteed).',
+        'No vehicle access to the Kasbah gate—allow 15 minutes uphill on foot from Imlil Centre.'
+      ],
+      viewType: 'mountain',
+      languagesSpoken: ['Arabic', 'French', 'English', 'Berber / Amazigh'],
+      bestTimeToVisit: 'Clear sunny midday lunch on the upper terrace',
+      averageWaitMinutes: 15,
+      exactAddressAndCoordinates: {
+        address: 'Kasbah du Toubkal, BP 31, Imlil Centre, Asni 42152, Morocco',
+        lat: 31.13697,
+        lng: -7.91256
+      },
       googleRating: 4.5,
       googleReviewCount: 450,
       tripadvisorRating: 4.5,
       tripadvisorReviewCount: 820,
       openTime: '12:00',
       closeTime: '15:30',
-      exactAddressAndCoordinates: {
-        address: 'Kasbah du Toubkal, BP 31, Imlil, Asni 42152, Morocco',
-        lat: 31.1375,
-        lng: -7.9172
-      },
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '15:30', isClosed: false },
+        { day: 'Tuesday', openTime: '12:00', closeTime: '15:30', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '15:30', isClosed: false },
+        { day: 'Thursday', openTime: '12:00', closeTime: '15:30', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '15:30', isClosed: false },
+        { day: 'Saturday', openTime: '12:00', closeTime: '15:30', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '15:30', isClosed: false }
+      ],
+      seasonalHoursNote: 'Non-resident dining is centered on midday lunch; breakfast and dinner are primarily for lodge guests.',
       googleMapsUrl: 'https://maps.google.com/?q=Kasbah+du+Toubkal+Imlil',
-      reservationMethod: ['phone', 'website', 'email'],
+      reservationMethod: ['phone', 'whatsapp', 'website', 'email'],
       reservationContact: '+212 524 485 611',
       bookingUrl: 'https://www.kasbahdutoubkal.com',
       whatsappNumber: '+212661918598',
       website: 'https://www.kasbahdutoubkal.com',
       instagram: 'https://instagram.com/kasbahdutoubkal',
-      viewType: 'mountain',
-      bestTimeToVisit: 'Clear sunny midday lunch on the upper terrace',
-      averageWaitMinutes: 15,
       menu: {
         currency: 'MAD',
         lastUpdated: '2026-11',
@@ -230,13 +238,13 @@ export const imlil_toubkalEat: EatListing[] = [
     // ── 1. QUIZ (personalization, mood & matching) ──
     quiz: {
       lifestyle: 'lean',
-      groupTypes: ['solo', 'couple', 'family', 'friends', 'large-groups', 'nature-lover'],
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'large-groups', 'kids-friendly', 'nature-lover'],
       mealTypes: ['breakfast', 'lunch', 'dinner', 'afternoon-tea'],
       experienceTypes: ['casual', 'traditional', 'cafes-tea'],
       foodStyles: ['Moroccan', 'Berber', 'Tagine & Couscous', 'Grill & BBQ'],
       cuisineTags: ['moroccan-traditional', 'cafe-pastry'],
-      archetypeAffinity: ['budget', 'adventure', 'first-timer'],
-      vibeTags: ['riverside', 'casual', 'authentic'],
+      archetypeAffinity: ['modern-nomad', 'sensory-seeker', 'history-weaver', 'budget', 'adventure', 'first-timer'],
+      vibeTags: ['authentic', 'relaxed', 'local-favorite', 'family-friendly'],
       crowdLevel: 'balanced'
     },
 
@@ -248,6 +256,9 @@ export const imlil_toubkalEat: EatListing[] = [
       isVegetarianFriendly: true,
       servesAlcohol: false,
       alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: true,
       nearMedina: false,
@@ -265,31 +276,35 @@ export const imlil_toubkalEat: EatListing[] = [
         'vegetarian',
         'dry',
         'budget',
+        'price-budget',
         'breakfast',
         'lunch',
         'dinner',
         'afternoon-tea',
+        'traditional',
+        'cafes-tea',
         'terrace',
         'parking',
         'family',
+        'family-friendly',
         'couple',
         'local-favorite',
+        'authentic',
         'wifi'
       ],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: 'verified',
-      wiFi: true,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
 
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
+    // ── 3. UI (presentation, stories, schedules, location, menus & contacts) ──
     ui: {
       name: 'Café Soleil Imlil',
-      neighborhood: 'Centre Imlil',
+      neighborhood: 'Imlil Centre',
       description:
         'Long-running riverside café and restaurant right beside Imlil’s main central parking area and trailhead, serving walk-in hikers and day-trippers with tagines, brochettes, couscous, and hearty breakfasts.',
+      customStory:
+        'Positioned right by the main taxi drop-off and mountain river at the gateway to the Toubkal trails, Café Soleil has welcomed trekkers and day visitors for decades with straightforward tagines, morning omelets, and steaming pots of mint tea.',
       tip: 'Ideal first or last stop when arriving in Imlil by grand taxi; carry Moroccan Dirhams in cash and allow 30–40 minutes if ordering a fresh tagine.',
       badge: 'local-favorite',
       bestDishes: [
@@ -307,15 +322,33 @@ export const imlil_toubkalEat: EatListing[] = [
         'Simple, rustic decor that can feel chilly during winter evenings',
         'Cash only for walk-in dining'
       ],
+      knowBeforeYouGo: [
+        'Cash only for walk-in dining; open daily 07:30–22:00.',
+        'Allow 30–40 minutes for freshly simmered tagines.'
+      ],
+      viewType: 'mountain',
+      languagesSpoken: ['Arabic', 'French', 'English', 'Berber / Amazigh'],
+      bestTimeToVisit: 'Morning before starting a valley trek or post-hike afternoon lunch',
+      averageWaitMinutes: 25,
+      exactAddressAndCoordinates: {
+        address: 'Imlil Centre, Main Parking & Riverside, Asni 42152, Morocco',
+        lat: 31.13558,
+        lng: -7.91933
+      },
       googleRating: 4.3,
       googleReviewCount: 160,
       openTime: '07:30',
       closeTime: '22:00',
-      exactAddressAndCoordinates: {
-        address: 'Centre Imlil, Main Parking & Riverside, Asni 42152, Morocco',
-        lat: 31.1360,
-        lng: -7.9180
-      },
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:30', closeTime: '22:00', isClosed: false },
+        { day: 'Tuesday', openTime: '07:30', closeTime: '22:00', isClosed: false },
+        { day: 'Wednesday', openTime: '07:30', closeTime: '22:00', isClosed: false },
+        { day: 'Thursday', openTime: '07:30', closeTime: '22:00', isClosed: false },
+        { day: 'Friday', openTime: '07:30', closeTime: '22:00', isClosed: false },
+        { day: 'Saturday', openTime: '07:30', closeTime: '22:00', isClosed: false },
+        { day: 'Sunday', openTime: '07:30', closeTime: '22:00', isClosed: false }
+      ],
+      seasonalHoursNote: 'Pack warm layers if dining on the riverside terrace in autumn or winter.',
       googleMapsUrl: 'https://maps.google.com/?q=Hotel+Cafe+Soleil+Imlil',
       reservationMethod: ['phone', 'walk-in'],
       reservationContact: '+212 524 485 622',
@@ -323,9 +356,12 @@ export const imlil_toubkalEat: EatListing[] = [
       whatsappNumber: '',
       website: 'not-available',
       instagram: 'not-available',
-      viewType: 'mountain',
-      bestTimeToVisit: 'Morning before starting a valley trek or post-hike afternoon lunch',
-      averageWaitMinutes: 25
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-01-01',
+        serviceChargeIncluded: true,
+        sections: []
+      }
     },
 
     // ── 4. WORRIES ("Things You're Worried About!") ──

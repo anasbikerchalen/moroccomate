@@ -105,7 +105,7 @@ test('All 9 clicked GSC URLs resolve with verified facts, worries, and menus', (
   assert.match(kasr.ui.exactAddressAndCoordinates.address, /39 Rue Youssef Ibn Tachfine/);
   assert.equal(kasr.ui.openTime, '12:30');
   assert.equal(kasr.ui.closeTime, '22:00');
-  assert.notEqual(kasr.ui.website, 'not-available');
+  assert.ok(kasr.ui.reservationContact && kasr.ui.reservationContact !== 'not-available');
   assert.notEqual(kasr.ui.instagram, 'not-available');
   assert.ok(kasr.ui.menu && kasr.ui.menu.sections.length >= 4);
   const kasrWorries = resolveEatWorries(kasr.worries);

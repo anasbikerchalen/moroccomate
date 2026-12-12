@@ -31,6 +31,8 @@ import ListingHeroHeader, { type HeroFeatureChip, type HeroMetadataItem } from '
 import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSectionNavigator';
 import { hasVerifiedReviews, hasVerifiedWorries } from './listingNavUtils';
 import type { ReviewSource } from '../../types/reviews';
+import { isJemaaElFnaListing } from '../../move-around';
+import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 
 interface ShopDetailViewProps {
   item: LegacyShopListing;
@@ -42,6 +44,7 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
   const { toggleBookmark, isBookmarked } = useSavedStore();
   const [selectedReviewSource, setSelectedReviewSource] = useState<ReviewSource | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [moveAroundOpen, setMoveAroundOpen] = useState(false);
 
   // Resolve through the canonical shop module backend (single source of truth)
   const legacyItem = useMemo<LegacyShopListing>(
@@ -51,6 +54,15 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
 
   // Bridge: collected shop data → modular template schema
   const shop = useMemo(() => adaptToTemplateShop(legacyItem), [legacyItem]);
+
+  const showJemaaTransportCta = useMemo(
+    () =>
+      isJemaaElFnaListing(
+        String(legacyItem?.city || shop.city || ''),
+        String(shop.neighborhood || legacyItem?.neighborhood || '')
+      ),
+    [legacyItem?.city, legacyItem?.neighborhood, shop.city, shop.neighborhood]
+  );
 
   const shopFaqs = useMemo(
     () => buildPlaceFaqs({ listing: legacyItem, category: 'shopping', cityLabel: shop.city, lang }),
@@ -268,6 +280,14 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
           copiedLink,
           saveLabel: 'Save to Favorites',
           savedLabel: 'Saved in Favorites',
+          moveAroundAction: showJemaaTransportCta
+            ? {
+                label: 'How to Get Here',
+                subtitle: 'Taxis, Buses & Souk Gates',
+                title: 'See taxi rates, ride apps & souk gates to Jemaa el-Fna',
+                onClick: () => setMoveAroundOpen(true),
+              }
+            : undefined,
         }}
       />
 
@@ -345,27 +365,40 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
         />
 
         {/* Location bottom bar */}
-        <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-[#e5dcce] bg-white p-5 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 mm-tactile-card !rounded-2xl p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F4EDE4] text-[#8C6218]">
+            <div className="mm-icon-tile !w-10 !h-10 !rounded-xl shrink-0 bg-[#EEF2E6] border border-[#D4DEC2] text-[#5E6D3B]">
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#1c1917]">Location</h3>
-              <p className="text-sm text-[#786b5b]">{shop.address}</p>
+              <h3 className="text-base font-bold text-[#1F241D]">Location</h3>
+              <p className="text-sm text-[#615B52]">{shop.address}</p>
             </div>
           </div>
           <button
             onClick={handleDirectionsClick}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#e5a84b] px-6 py-2.5 text-sm font-bold text-[#1c1917] shadow-2xs transition-all hover:bg-[#d99738] cursor-pointer active:scale-98 self-start sm:self-auto"
+            className="mm-btn-olive px-6 py-2.5 rounded-xl text-sm cursor-pointer active:scale-98 self-start sm:self-auto"
           >
             Open exact location
           </button>
         </div>
       </div>
+
+      {showJemaaTransportCta && (
+        <MoveAroundDrawer
+          isOpen={moveAroundOpen}
+          onClose={() => setMoveAroundOpen(false)}
+          placeName={shop.name}
+          cityId="marrakech"
+          cityName="Marrakech"
+          neighborhood={shop.neighborhood || 'Jemaa el-Fna'}
+          category="shops"
+          ctaLabel="How to Get to This Shop"
+        />
+      )}
     </motion.div>
   );
 }

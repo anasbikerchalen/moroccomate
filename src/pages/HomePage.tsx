@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, ShieldCheck, Receipt, MapPinned, BookOpen } from 'lucide-react';
+import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, ShieldCheck, Receipt, MapPinned, BookOpen, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
@@ -172,7 +172,7 @@ export default function HomePage() {
   const popularGuideItems = useMemo(() => getPopularGuidesLocalized(lang), [lang]);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#29231F]">
+    <div className="min-h-screen bg-[#F5EFE6] text-[#1F241D]">
       <SEO
         title={homeBundle.title}
         description={homeBundle.description}
@@ -183,16 +183,18 @@ export default function HomePage() {
 
       <header className="relative z-40 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 pt-4 md:pt-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
-          <img
-            src={logoImg}
-            alt="Moroccan Mate logo"
-            className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 object-contain"
-          />
+          <div className="mm-icon-tile w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center p-1.5 shrink-0">
+            <img
+              src={logoImg}
+              alt="Moroccan Mate logo"
+              className="w-full h-full object-contain"
+            />
+          </div>
           <div className="min-w-0">
-            <p className="font-display text-base sm:text-lg md:text-xl font-semibold leading-none text-[#29231F] whitespace-nowrap">
+            <p className="font-display text-base sm:text-lg md:text-xl font-semibold leading-none text-[#1F241D] whitespace-nowrap">
               Moroccan Mate
             </p>
-            <p className="hidden sm:block font-sans text-[9px] font-bold uppercase tracking-[0.22em] text-[#71685F] mt-1">
+            <p className="hidden sm:block font-sans text-[9px] font-bold uppercase tracking-[0.22em] text-[#615B52] mt-1">
               {t('home.brandTagline')}
             </p>
           </div>
@@ -200,7 +202,7 @@ export default function HomePage() {
 
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <div className="hidden lg:flex items-center gap-2 mr-1">
-            <span className="font-sans text-xs text-[#71685F]">{t('home.personalGuide')}</span>
+            <span className="font-sans text-xs text-[#615B52]">{t('home.personalGuide')}</span>
           </div>
 
           <LanguageSwitcher compact />
@@ -208,21 +210,31 @@ export default function HomePage() {
           {/* Blog Navigation Link */}
           <LocalizedLink
             to="/blog"
-            className="group relative flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#C9A84C]/50 transition-all duration-200 whitespace-nowrap shrink-0"
+            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
             title={t('common.blogTitle')}
           >
-            <BookOpen className="w-4 h-4 text-[#C9A84C] shrink-0" />
-            <span className="font-sans text-xs font-semibold text-[#29231F] hidden sm:inline">{t('common.blog')}</span>
+            <BookOpen className="w-4 h-4 text-[#B77431] shrink-0" />
+            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.blog')}</span>
           </LocalizedLink>
 
           {/* Near Me Navigation Link */}
           <LocalizedLink
             to={`/${selectedCategory === 'sleep' ? 'sleep' : selectedCategory === 'things-to-do' ? 'things' : selectedCategory === 'shopping' ? 'shop' : 'eat'}/${(selectedCity || 'marrakech').toLowerCase()}/near-me`}
-            className="group relative flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#EADBCE] transition-all duration-200 whitespace-nowrap shrink-0"
+            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
             title={t('common.nearMeTitle')}
           >
-            <Compass className="w-4 h-4 text-[#C2613C] transition-transform group-hover:rotate-45 shrink-0" />
-            <span className="font-sans text-xs font-semibold text-[#29231F] hidden sm:inline">{t('common.nearMe')}</span>
+            <Compass className="w-4 h-4 text-[#5E6D3B] transition-transform group-hover:rotate-45 shrink-0" />
+            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.nearMe')}</span>
+          </LocalizedLink>
+
+          {/* Move Around Transport Tool Link */}
+          <LocalizedLink
+            to="/move-around"
+            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
+            title="Move Around Marrakech — Taxi prices, ride apps & neighborhood routes"
+          >
+            <Navigation className="w-4 h-4 text-[#5E6D3B] shrink-0" />
+            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">Move Around</span>
           </LocalizedLink>
 
           <button
@@ -231,18 +243,18 @@ export default function HomePage() {
               setHasOpenedFavorites(true);
               setFavoritesOpen(true);
             }}
-            className="group relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#EADBCE] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+            className="mm-icon-tile group relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl cursor-pointer whitespace-nowrap shrink-0"
             aria-label={t('common.viewSaved')}
             title={t('common.viewSaved')}
           >
             <Heart
               className={`w-4 h-4 transition-transform group-hover:scale-110 shrink-0 ${
-                bookmarks.length > 0 ? 'text-[#C85A32] fill-[#C85A32]' : 'text-[#71685F] group-hover:text-[#C85A32]'
+                bookmarks.length > 0 ? 'text-[#C2613C] fill-[#C2613C]' : 'text-[#615B52] group-hover:text-[#C2613C]'
               }`}
             />
-            <span className="font-sans text-xs font-semibold text-[#29231F] hidden sm:inline">{t('common.saved')}</span>
+            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.saved')}</span>
             {bookmarks.length > 0 && (
-              <span className="bg-[#C9A84C] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full min-w-[18px] text-center leading-none tabular-nums">
+              <span className="bg-[#5E6D3B] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center leading-none tabular-nums">
                 {bookmarks.length}
               </span>
             )}
@@ -253,7 +265,7 @@ export default function HomePage() {
       <section className="relative overflow-x-clip">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <img src={heroIllustration} alt="" className="absolute inset-0 w-full h-full object-cover" loading="eager" {...({ fetchPriority: 'high' } as any)} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF7F2]/75 via-[#FAF7F2]/35 to-[#FAF7F2]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F5EFE6]/80 via-[#F5EFE6]/40 to-[#F5EFE6]" />
         </div>
 
         <div className="relative z-20 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 md:pt-7 pb-6 sm:pb-8 flex flex-col items-center justify-center text-center">
@@ -261,7 +273,8 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-            className="font-display font-medium text-[26px] leading-[1.08] sm:text-[34px] md:text-[40px] md:leading-[1.05] tracking-tight max-w-[680px] text-[#29231F]"
+            style={{ textWrap: 'balance' }}
+            className="font-display font-medium text-[26px] leading-[1.08] sm:text-[34px] md:text-[40px] md:leading-[1.05] tracking-tight max-w-[680px] text-[#1F241D]"
           >
             {t('home.heroTitleLine1')}
             <br className="hidden sm:block" /> {t('home.heroTitleLine2')}
@@ -293,9 +306,9 @@ export default function HomePage() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.22 }}
-                    className="mb-2 mx-auto w-fit max-w-full inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#29231F] text-[#FFFDF9] text-xs font-sans font-semibold shadow-md"
+                    className="mb-2 mx-auto w-fit max-w-full inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5E6D3B] text-white text-xs font-sans font-semibold shadow-md"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#F5DFAA] shrink-0" />
                     <span className="truncate">
                       {t('home.pickCityForCategory', {
                         category: t(`home.categories.${selectedCategory}.title`),
@@ -306,7 +319,7 @@ export default function HomePage() {
                       type="button"
                       onClick={() => setLocalCategory(null)}
                       aria-label={t('common.clear', { defaultValue: 'Clear' })}
-                      className="ms-0.5 p-0.5 rounded-full text-stone-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      className="ms-0.5 p-0.5 rounded-full text-white/80 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -315,7 +328,7 @@ export default function HomePage() {
               </AnimatePresence>
             </div>
 
-            {/* Compact Destination Quick Bar */}
+            {/* Tactile Destination Quick Bar */}
             <motion.div
               ref={cityBarRef}
               key={cityPromptPulse > 0 && isAwaitingCity ? `bar-pulse-${cityPromptPulse}` : 'bar-idle'}
@@ -325,24 +338,24 @@ export default function HomePage() {
                   : { scale: 1 }
               }
               transition={{ duration: 0.55, ease: 'easeInOut' }}
-              className={`bg-[#FFFDF9]/95 backdrop-blur-sm border rounded-2xl lg:rounded-full lg:w-fit lg:mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap lg:flex-nowrap transition-all duration-300 ${
+              className={`bg-[#FFFDF9] border rounded-2xl lg:rounded-full lg:w-fit lg:mx-auto px-3 sm:px-4 py-1.5 sm:py-2 flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap lg:flex-nowrap transition-all duration-300 ${
               isAwaitingCity
-                ? 'gold-breathe border-[#C9A84C] ring-4 ring-[#C9A84C]/35 shadow-[0_10px_36px_rgba(201,168,76,0.28)]'
-                : 'border-[#E9D8C8] shadow-[0_4px_20px_rgba(80,55,35,0.06)]'
+                ? 'gold-breathe border-[#5E6D3B] ring-4 ring-[#5E6D3B]/25 shadow-[0_12px_32px_rgba(94,109,59,0.22)]'
+                : 'border-[#E6DCCB] shadow-[0_10px_28px_-8px_rgba(68,52,34,0.09),inset_0_1px_0_rgba(255,255,255,0.9)]'
             }`}>
-              <MapPin className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isAwaitingCity ? 'text-[#C9A84C] scale-110' : 'text-[#C9A84C]'}`} />
+              <MapPin className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isAwaitingCity ? 'text-[#5E6D3B] scale-110' : 'text-[#5E6D3B]'}`} />
 
               {isAwaitingCity ? (
-                <span className="inline-flex items-center gap-1 bg-[#C9A84C] text-white text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs whitespace-nowrap shrink-0">
+                <span className="inline-flex items-center gap-1 bg-[#5E6D3B] text-white text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs whitespace-nowrap shrink-0">
                   {t('home.step2PickCity')}
                 </span>
               ) : (
-                <span className="font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#71685F] mr-0.5 sm:mr-1 whitespace-nowrap shrink-0">
+                <span className="font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#615B52] mr-0.5 sm:mr-1 whitespace-nowrap shrink-0">
                   {t('home.destinationLabel')}
                 </span>
               )}
 
-              {/* Popular Destinations Quick Pills */}
+              {/* Popular Destinations Quick Buttons */}
               {quickBarCities.map((c: any) => {
                 const isSelected = selectedCity === c.id;
                 return (
@@ -361,12 +374,12 @@ export default function HomePage() {
                       e.preventDefault();
                       handleCitySelect(c.id);
                     }}
-                    className={`px-2.5 py-1 sm:px-3 sm:py-1 rounded-full text-xs font-sans transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 py-1 sm:px-3 sm:py-1 rounded-xl sm:rounded-full text-xs font-sans transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                       isSelected
-                        ? 'bg-[#C9A84C] text-white shadow-xs font-semibold'
+                        ? 'bg-[#5E6D3B] text-white shadow-xs font-semibold'
                         : isAwaitingCity
-                          ? 'bg-[#FAF3E0] text-[#29231F] border border-[#C9A84C]/50 hover:bg-[#C9A84C] hover:text-white font-medium'
-                          : 'text-[#29231F] hover:bg-[#F5EBE1] hover:text-[#C9A84C] font-medium'
+                          ? 'bg-[#F4E8D2] text-[#1F241D] border border-[#C9A84C]/55 hover:bg-[#5E6D3B] hover:text-white hover:border-[#5E6D3B] font-medium'
+                          : 'text-[#1F241D] hover:bg-[#EEF2E6] hover:text-[#4B582E] font-medium'
                     }`}
                   >
                     {c.name}
@@ -378,19 +391,19 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowAllCities(!showAllCities)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full text-xs font-sans font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-xl sm:rounded-full text-xs font-sans font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   showAllCities
-                    ? 'bg-[#C9A84C] text-white shadow-xs'
-                    : 'bg-[#F5EBE1] hover:bg-[#EADBCE] text-[#71685F] hover:text-[#29231F] border border-[#EADBCE]'
+                    ? 'bg-[#5E6D3B] text-white shadow-xs'
+                    : 'bg-[#EFE7DA] hover:bg-[#E6DCCB] text-[#1F241D] border border-[#E6DCCB]'
                 }`}
                 aria-label={showAllCities ? t('home.closeCities') : t('home.chooseDestinations')}
               >
                 <span>{showAllCities ? t('home.closeCities') : t('home.moreCities')}</span>
-                {showAllCities ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 text-[#C9A84C] shrink-0" />}
+                {showAllCities ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" />}
               </button>
             </motion.div>
 
-            {/* Fresh, Modern Expanded Destination Explorer */}
+            {/* Tactile Expanded Destination Explorer */}
             <AnimatePresence>
               {showAllCities && (
                 <motion.div
@@ -398,40 +411,40 @@ export default function HomePage() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.98 }}
                   transition={{ duration: 0.22, ease: 'easeOut' }}
-                  className="mt-3.5 w-full bg-[#FFFDF9]/98 backdrop-blur-xl border border-[#EADBCE] rounded-[24px] sm:rounded-[28px] p-4 sm:p-5 md:p-6 shadow-[0_20px_50px_rgba(60,40,25,0.14)] text-left rtl:text-right"
+                  className="mt-3.5 w-full mm-tactile-card p-4 sm:p-5 md:p-6 text-left rtl:text-right"
                 >
                   {/* Top Bar: Title, Search & Close */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#EADBCE]/60">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#E6DCCB]">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-display text-base sm:text-lg font-semibold text-[#29231F]">
+                        <span className="font-display text-base sm:text-lg font-semibold text-[#1F241D]">
                           {t('home.chooseDestinations')}
                         </span>
-                        <span className="bg-[#FAF3E0] text-[#C9A84C] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#C9A84C]/30 hidden sm:inline-block">
-                          {t('home.curatedHubs')}
+                        <span className="text-[11px] font-semibold text-[#5E6D3B] hidden sm:inline-block">
+                          · {t('home.curatedHubs')}
                         </span>
                       </div>
-                      <p className="font-sans text-[11px] text-[#71685F] mt-0.5">
+                      <p className="font-sans text-[11px] text-[#615B52] mt-0.5">
                         {t('home.explorerSubtitle')}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <div className="relative">
-                        <Search className="w-3.5 h-3.5 absolute start-3 top-1/2 -translate-y-1/2 text-[#71685F]" />
+                        <Search className="w-3.5 h-3.5 absolute start-3 top-1/2 -translate-y-1/2 text-[#5E6D3B]" />
                         <input
                           type="text"
                           placeholder={t('home.searchCityPlaceholder')}
                           value={citySearchQuery}
                           onChange={(e) => setCitySearchQuery(e.target.value)}
-                          className="ps-8 pe-7 py-1.5 text-xs bg-white border border-[#EADBCE] rounded-full focus:outline-none focus:border-[#C9A84C] w-[150px] sm:w-[190px] font-sans text-[#29231F] placeholder:text-[#A89F91]"
+                          className="ps-8 pe-7 py-1.5 text-xs bg-[#FAF7F2] border border-[#E6DCCB] rounded-xl focus:outline-none focus:border-[#5E6D3B] w-[150px] sm:w-[190px] font-sans text-[#1F241D] placeholder:text-[#7E766B]"
                         />
                         {citySearchQuery && (
                           <button
                             type="button"
                             onClick={() => setCitySearchQuery('')}
                             aria-label={t('common.clear', { defaultValue: 'Clear search' })}
-                            className="absolute end-2.5 top-1/2 -translate-y-1/2 text-[#71685F] hover:text-[#29231F] cursor-pointer"
+                            className="absolute end-2.5 top-1/2 -translate-y-1/2 text-[#615B52] hover:text-[#1F241D] cursor-pointer"
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -441,7 +454,7 @@ export default function HomePage() {
                       <button
                         type="button"
                         onClick={() => setShowAllCities(false)}
-                        className="w-8 h-8 rounded-full bg-white border border-[#EADBCE] hover:bg-[#F5EBE1] flex items-center justify-center text-[#71685F] hover:text-[#29231F] transition-all cursor-pointer shrink-0"
+                        className="mm-icon-tile w-8 h-8 rounded-xl flex items-center justify-center text-[#615B52] hover:text-[#1F241D] cursor-pointer shrink-0"
                         title={t('home.closeCities')}
                       >
                         <X className="w-3.5 h-3.5" />
@@ -458,15 +471,15 @@ export default function HomePage() {
                           key={tab.id}
                           type="button"
                           onClick={() => setSelectedRegion(tab.id as any)}
-                          className={`px-3 py-1 rounded-full text-xs font-sans whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                          className={`px-3 py-1.5 rounded-xl text-xs font-sans whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                             isActive
-                              ? 'bg-[#C9A84C] text-white font-semibold shadow-xs'
-                              : 'bg-white/80 hover:bg-white text-[#71685F] hover:text-[#29231F] border border-[#EADBCE]/80'
+                              ? 'bg-[#5E6D3B] text-white font-semibold shadow-xs'
+                              : 'bg-[#FAF7F2] hover:bg-[#EEF2E6] text-[#615B52] hover:text-[#1F241D] border border-[#E6DCCB]'
                           }`}
                         >
                           <span>{t(tab.key)}</span>
-                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                            isActive ? 'bg-white/25 text-white' : 'bg-[#F5EBE1] text-[#71685F]'
+                          <span className={`text-[10px] font-semibold tabular-nums ${
+                            isActive ? 'text-white/85' : 'text-[#615B52]'
                           }`}>
                             {tab.count}
                           </span>
@@ -475,7 +488,7 @@ export default function HomePage() {
                     })}
                   </div>
 
-                  {/* Fresh Destination Cards Grid */}
+                  {/* Tactile Destination Cards Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-2.5 max-h-[290px] overflow-y-auto pr-1 pt-1">
                     {filteredExplorerCities.map((c: any) => {
                       const meta = CITY_DESTINATIONS_META[c.id] || { vibeLabel: 'Morocco Hub', icon: '📍' };
@@ -489,20 +502,20 @@ export default function HomePage() {
                             handleCitySelect(c.id);
                             setShowAllCities(false);
                           }}
-                          className={`group flex items-center justify-between p-2.5 rounded-[14px] border transition-all duration-150 cursor-pointer ${
+                          className={`group flex items-center justify-between p-2.5 rounded-2xl border transition-all duration-150 cursor-pointer ${
                             isSelected
-                              ? 'bg-[#C9A84C] text-white border-[#C9A84C] shadow-sm'
-                              : 'bg-white hover:bg-[#FAF7F2] border-[#EADBCE]/80 hover:border-[#C9A84C]/60 hover:shadow-xs'
+                              ? 'bg-[#5E6D3B] text-white border-[#5E6D3B] shadow-sm'
+                              : 'bg-[#FAF7F2] hover:bg-[#FFFDF9] border-[#E6DCCB] hover:border-[#5E6D3B]/50 hover:shadow-xs'
                           }`}
                         >
                           <div className="min-w-0 pr-1.5">
                             <p className={`font-sans text-xs font-semibold truncate ${
-                              isSelected ? 'text-white' : 'text-[#29231F] group-hover:text-[#C9A84C]'
+                              isSelected ? 'text-white' : 'text-[#1F241D] group-hover:text-[#5E6D3B]'
                             }`}>
                               {c.name}
                             </p>
                             <p className={`font-sans text-[10px] truncate ${
-                              isSelected ? 'text-white/85' : 'text-[#71685F]'
+                              isSelected ? 'text-white/85' : 'text-[#615B52]'
                             }`}>
                               {meta.vibeLabel}
                             </p>
@@ -516,7 +529,7 @@ export default function HomePage() {
                   </div>
 
                   {filteredExplorerCities.length === 0 && (
-                    <div className="text-center py-6 text-xs text-[#71685F]">
+                    <div className="text-center py-6 text-xs text-[#615B52]">
                       {t('home.noCitiesMatch', { query: citySearchQuery })}
                     </div>
                   )}
@@ -525,7 +538,7 @@ export default function HomePage() {
             </AnimatePresence>
           </motion.div>
 
-          {/* Category Cards */}
+          {/* Category Explorer Pass Cards */}
           <div className="relative mt-3 sm:mt-4 min-[1180px]:mt-6 w-full max-w-[1200px]">
             {/* Relaxing Kid Camel Guide: compact horizontal strip on mobile/tablet (<1180px), zero-push far-right overlay on desktop (>=1180px) */}
             {!showAllCities && (
@@ -539,20 +552,20 @@ export default function HomePage() {
                   <motion.div
                     animate={{ y: [0, -3, 0] }}
                     transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                    className="relative max-w-[185px] sm:max-w-[230px] min-[1180px]:max-w-[205px] rounded-2xl border-2 border-[#C9A84C] bg-[#FFFBF2]/95 backdrop-blur-xs px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-start shadow-[0_8px_20px_-6px_rgba(80,55,35,0.22)]"
+                    className="relative max-w-[185px] sm:max-w-[230px] min-[1180px]:max-w-[205px] rounded-2xl border-2 border-[#C9A84C] bg-[#FFFDF9]/95 px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-start shadow-[0_8px_20px_-6px_rgba(68,52,34,0.20)]"
                   >
-                    <p className="font-sans text-[11px] sm:text-xs font-semibold leading-snug text-[#29231F]">
+                    <p className="font-sans text-[11px] sm:text-xs font-semibold leading-snug text-[#1F241D]">
                       {isAwaitingCity ? t('home.camelGuidePickCity') : t('home.camelGuideDefault')}
                     </p>
                     {/* Side tail pointing at camel on mobile/tablet */}
                     <span
                       aria-hidden="true"
-                      className="min-[1180px]:hidden absolute end-[-6px] top-1/2 -translate-y-1/2 h-2.5 w-2.5 rotate-45 border-t-2 border-r-2 rtl:border-t-0 rtl:border-r-0 rtl:border-b-2 rtl:border-l-2 border-[#C9A84C] bg-[#FFFBF2]"
+                      className="min-[1180px]:hidden absolute end-[-6px] top-1/2 -translate-y-1/2 h-2.5 w-2.5 rotate-45 border-t-2 border-r-2 rtl:border-t-0 rtl:border-r-0 rtl:border-b-2 rtl:border-l-2 border-[#C9A84C] bg-[#FFFDF9]"
                     />
                     {/* Downward tail pointing at camel's head on desktop */}
                     <span
                       aria-hidden="true"
-                      className="hidden min-[1180px]:block absolute -bottom-[7px] start-9 h-3 w-3 rotate-45 border-b-2 border-r-2 border-[#C9A84C] bg-[#FFFBF2]"
+                      className="hidden min-[1180px]:block absolute -bottom-[7px] start-9 h-3 w-3 rotate-45 border-b-2 border-r-2 border-[#C9A84C] bg-[#FFFDF9]"
                     />
                   </motion.div>
 
@@ -561,7 +574,7 @@ export default function HomePage() {
                     alt=""
                     aria-hidden="true"
                     referrerPolicy="no-referrer"
-                    className="w-[96px] sm:w-[118px] min-[1180px]:w-[162px] xl:w-[178px] h-auto shrink-0 object-contain select-none drop-shadow-[0_6px_14px_rgba(80,55,35,0.14)] rtl:-scale-x-100"
+                    className="w-[96px] sm:w-[118px] min-[1180px]:w-[162px] xl:w-[178px] h-auto shrink-0 object-contain select-none drop-shadow-[0_6px_14px_rgba(68,52,34,0.14)] rtl:-scale-x-100"
                   />
                 </div>
               </motion.div>
@@ -583,7 +596,7 @@ export default function HomePage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, delay: 0.35 + i * 0.07, ease: 'easeOut' }}
                     whileHover={{ y: active ? -4 : -3 }}
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={{ scale: 0.985 }}
                     onMouseEnter={() => {
                       prefetchExplorePage();
                       if (selectedCity) prefetchCityListings(selectedCity, cat.id);
@@ -596,43 +609,76 @@ export default function HomePage() {
                       e.preventDefault();
                       handleCategoryClick(cat.id);
                     }}
-                    className={`relative group text-left rtl:text-right rounded-[22px] sm:rounded-[24px] p-3.5 sm:p-4 md:p-4.5 flex sm:flex-col gap-3 sm:gap-3.5 border transition-all duration-300 cursor-pointer ${
+                    className={`mm-pass-card group text-left rtl:text-right flex flex-col justify-between cursor-pointer ${
                       active
-                        ? 'bg-white ring-2 ring-[#C9A84C] border-[#C9A84C] shadow-[0_14px_36px_rgba(201,168,76,0.22)] -translate-y-1'
-                        : 'bg-[#FFFDF9] border-[#E9D8C8]/70 shadow-[0_6px_24px_rgba(80,55,35,0.06)] hover:border-[#C9A84C]/40 hover:shadow-[0_10px_30px_rgba(80,55,35,0.12)]'
+                        ? 'ring-2 ring-[#5E6D3B] border-[#5E6D3B] shadow-[0_18px_38px_-10px_rgba(94,109,59,0.28)] -translate-y-1'
+                        : 'hover:border-[#5E6D3B]/45 hover:shadow-[0_18px_38px_-10px_rgba(68,52,34,0.14)]'
                     }`}
                   >
                     {active && (
-                      <span className="absolute top-3 right-3 rtl:right-auto rtl:left-3 inline-flex items-center gap-1 bg-[#C9A84C] text-white text-[10px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+                      <span className="absolute top-3 right-3 rtl:right-auto rtl:left-3 z-10 inline-flex items-center gap-1 bg-[#5E6D3B] text-white text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
                         <Check className="w-3 h-3 stroke-[2.5]" />
                         <span>{t('common.selected')}</span>
                       </span>
                     )}
 
-                    <img
-                      src={cat.image}
-                      alt={catTitle}
-                      loading="eager"
-                      decoding="async"
-                      className={`w-[76px] h-[76px] sm:w-[120px] sm:h-[120px] md:w-[134px] md:h-[134px] lg:w-[144px] lg:h-[144px] sm:mx-auto object-cover rounded-full shrink-0 transition-transform duration-300 ${
-                        active ? 'scale-[1.03] ring-2 ring-[#C9A84C]/40' : 'group-hover:scale-[1.02]'
-                      }`}
-                    />
-                    <div className="flex-1 min-w-0 sm:text-center">
-                      <p className="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#C85A32]">{catSmall}</p>
-                      <h3 className="font-display text-base sm:text-lg md:text-[19px] font-semibold text-[#29231F] mt-0.5">{catTitle}</h3>
-                      <p className="font-sans text-xs leading-snug text-[#71685F] mt-1 line-clamp-2">{catDesc}</p>
-                      <div className="mt-2 flex items-center sm:justify-center text-xs font-semibold">
-                        {active ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C9A84C]">
-                            {t('home.pickCityAbove')} <ArrowRight className="w-3 h-3 -rotate-90 stroke-[2.5]" />
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[#71685F] group-hover:text-[#C9A84C] transition-colors">
-                            {t('common.explore')} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                          </span>
-                        )}
+                    {/* Main Pass Body */}
+                    <div className="p-3.5 sm:p-4 md:p-5 flex sm:flex-col gap-3.5 sm:gap-3 items-center sm:items-stretch flex-1">
+                      <div className="relative shrink-0 sm:mx-auto">
+                        <img
+                          src={cat.image}
+                          alt={catTitle}
+                          loading="eager"
+                          decoding="async"
+                          className={`w-[74px] h-[74px] sm:w-[118px] sm:h-[118px] md:w-[132px] md:h-[132px] lg:w-[140px] lg:h-[140px] object-cover rounded-full ring-4 transition-transform duration-300 ${
+                            active
+                              ? 'scale-[1.03] ring-[#5E6D3B]/30'
+                              : 'ring-[#F5EFE6] group-hover:scale-[1.02] group-hover:ring-[#EEF2E6]'
+                          }`}
+                        />
                       </div>
+                      <div className="flex-1 min-w-0 sm:text-center">
+                        <p className="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#B77431]">
+                          {catSmall}
+                        </p>
+                        <h3 className="font-display text-base sm:text-lg md:text-[19px] font-semibold text-[#1F241D] mt-0.5 group-hover:text-[#5E6D3B] transition-colors">
+                          {catTitle}
+                        </h3>
+                        <p className="font-sans text-xs leading-snug text-[#615B52] mt-1 line-clamp-2">
+                          {catDesc}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Notched Ticket Stub Footer Strip (pure CSS) */}
+                    <div
+                      className={`relative px-4 py-2.5 border-t border-dashed flex items-center justify-between text-xs font-semibold transition-colors ${
+                        active
+                          ? 'bg-[#5E6D3B] border-white/25 text-white'
+                          : 'bg-[#FAF4E9]/85 border-[#E6DCCB] text-[#5E6D3B] group-hover:bg-[#EEF2E6]'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-2 -top-2 w-4 h-4 rounded-full bg-[#F5EFE6] border-r border-[#E6DCCB]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-2 -top-2 w-4 h-4 rounded-full bg-[#F5EFE6] border-l border-[#E6DCCB]"
+                      />
+                      <span className="mx-auto inline-flex items-center gap-1.5 whitespace-nowrap">
+                        {active ? (
+                          <>
+                            <span>{t('home.pickCityAbove')}</span>
+                            <ArrowRight className="w-3.5 h-3.5 -rotate-90 stroke-[2.5]" />
+                          </>
+                        ) : (
+                          <>
+                            <span>{t('common.explore')}</span>
+                            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 transition-transform group-hover:translate-x-0.5" />
+                          </>
+                        )}
+                      </span>
                     </div>
                   </motion.a>
                 );
@@ -643,107 +689,123 @@ export default function HomePage() {
       </section>
 
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 pb-10">
-        {/* Why Travelers Check Moroccan Mate First — Verified Value Strip */}
+        {/* Why Travelers Check Moroccan Mate First — Tactile Olive & Sand Bento Strip */}
         <section
           aria-labelledby="home-trust-heading"
           data-testid="home-trust-strip"
-          className="pt-8 pb-8 border-t border-[#E9D8C8]/60"
+          className="pt-8 pb-8 border-t border-[#E6DCCB]"
         >
           <h2
             id="home-trust-heading"
-            className="font-display text-lg sm:text-xl font-semibold text-[#29231F] mb-5"
+            className="font-display text-lg sm:text-xl font-semibold text-[#1F241D] mb-5"
           >
             {t('home.trustStrip.heading')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {[
-              {
-                idx: 0,
-                icon: <ShieldCheck className="w-5 h-5 text-[#C2613C]" aria-hidden="true" />,
-                kickerColor: 'text-[#C2613C]',
-              },
-              {
-                idx: 1,
-                icon: <Receipt className="w-5 h-5 text-[#8A6D1F]" aria-hidden="true" />,
-                kickerColor: 'text-[#8A6D1F]',
-              },
-              {
-                idx: 2,
-                icon: <MapPinned className="w-5 h-5 text-[#234E35]" aria-hidden="true" />,
-                kickerColor: 'text-[#234E35]',
-              },
-            ].map(({ idx, icon, kickerColor }) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-[#E9D8C8] bg-[#FFFDF9] p-5 flex flex-col gap-2"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-xl bg-[#FAF3EA] border border-[#E9D8C8]/80 flex items-center justify-center shrink-0">
-                    {icon}
-                  </span>
-                  <span className={`font-sans text-xs font-bold uppercase tracking-wider ${kickerColor}`}>
-                    {t(`home.trustStrip.items.${idx}.kicker`)}
-                  </span>
-                </div>
-                <h3 className="font-display text-base font-semibold text-[#29231F] mt-1">
-                  {t(`home.trustStrip.items.${idx}.title`)}
-                </h3>
-                <p className="font-sans text-sm leading-relaxed text-[#625950]">
-                  {t(`home.trustStrip.items.${idx}.body`)}
-                </p>
+            {/* Card 0: Tactile Ivory Card */}
+            <div className="mm-tactile-card p-5 flex flex-col gap-2.5">
+              <div className="flex items-center gap-3">
+                <span className="mm-icon-tile w-10 h-10 rounded-xl bg-[#EEF2E6] border-[#DCE4CC] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-5 h-5 text-[#5E6D3B]" aria-hidden="true" />
+                </span>
+                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E6D3B]">
+                  {t('home.trustStrip.items.0.kicker')}
+                </span>
               </div>
-            ))}
+              <h3 className="font-display text-base font-semibold text-[#1F241D] mt-0.5">
+                {t('home.trustStrip.items.0.title')}
+              </h3>
+              <p className="font-sans text-sm leading-relaxed text-[#615B52]">
+                {t('home.trustStrip.items.0.body')}
+              </p>
+            </div>
+
+            {/* Card 1: Signature Olive Sage Widget */}
+            <div className="mm-olive-widget p-5 flex flex-col gap-2.5">
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                  <Receipt className="w-5 h-5 text-[#F5DFAA]" aria-hidden="true" />
+                </span>
+                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5DFAA]">
+                  {t('home.trustStrip.items.1.kicker')}
+                </span>
+              </div>
+              <h3 className="font-display text-base font-semibold text-white mt-0.5">
+                {t('home.trustStrip.items.1.title')}
+              </h3>
+              <p className="font-sans text-sm leading-relaxed text-white/90">
+                {t('home.trustStrip.items.1.body')}
+              </p>
+            </div>
+
+            {/* Card 2: Signature Warm Sand Callout */}
+            <div className="mm-sand-callout p-5 flex flex-col gap-2.5">
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-xl bg-[#FFFDF9] border border-[#E3CDAA] flex items-center justify-center shrink-0 shadow-2xs">
+                  <MapPinned className="w-5 h-5 text-[#B77431]" aria-hidden="true" />
+                </span>
+                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A5A1F]">
+                  {t('home.trustStrip.items.2.kicker')}
+                </span>
+              </div>
+              <h3 className="font-display text-base font-semibold text-[#1F241D] mt-0.5">
+                {t('home.trustStrip.items.2.title')}
+              </h3>
+              <p className="font-sans text-sm leading-relaxed text-[#4C453C]">
+                {t('home.trustStrip.items.2.body')}
+              </p>
+            </div>
           </div>
         </section>
 
         <HomeBroadsheetSection />
 
-        <div className="pt-8 border-t border-[#E9D8C8]/60 mt-8">
-          <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#71685F] mb-4">
+        <div className="pt-8 border-t border-[#E6DCCB] mt-8">
+          <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#615B52] mb-4">
             {t('home.featuredHeading')}
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C2613C] block">{t('home.whereToEat')}</span>
-              <ul className="space-y-1.5 text-xs">
-                <li><LocalizedLink to="/place/marrakech/food/al-fassia" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Al Fassia (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/marrakech/food/le-jardin" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Le Jardin (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/casablanca/food/ricks-cafe" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Rick's Café (Casablanca)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/food/dar-roumana" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Dar Roumana (Fès)</LocalizedLink></li>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#B77431] block">{t('home.whereToEat')}</span>
+              <ul className="space-y-2 text-xs">
+                <li><LocalizedLink to="/place/marrakech/food/al-fassia" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Al Fassia (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/marrakech/food/le-jardin" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Le Jardin (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/casablanca/food/ricks-cafe" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Rick's Café (Casablanca)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/fes/food/dar-roumana" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Dar Roumana (Fès)</LocalizedLink></li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#D99A30] block">{t('home.whereToStay')}</span>
-              <ul className="space-y-1.5 text-xs">
-                <li><LocalizedLink to="/place/marrakech/sleep/la-mamounia" className="text-[#29231F] hover:text-[#C85A32] transition-colors">La Mamounia (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/sleep/riad-fes-relais-chateaux" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Riad Fès (Fès)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/chefchaouen/sleep/lina-ryad-spa" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Lina Ryad & Spa (Chefchaouen)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/sleep/hotel-sahrai" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Hotel Sahrai (Fès)</LocalizedLink></li>
+            <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5E6D3B] block">{t('home.whereToStay')}</span>
+              <ul className="space-y-2 text-xs">
+                <li><LocalizedLink to="/place/marrakech/sleep/la-mamounia" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">La Mamounia (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/fes/sleep/riad-fes-relais-chateaux" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Riad Fès (Fès)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/chefchaouen/sleep/lina-ryad-spa" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Lina Ryad & Spa (Chefchaouen)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/fes/sleep/hotel-sahrai" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Hotel Sahrai (Fès)</LocalizedLink></li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C9A84C] block">{t('home.localShopping')}</span>
-              <ul className="space-y-1.5 text-xs">
-                <li><LocalizedLink to="/place/marrakech/shopping/ensemble-artisanal" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Ensemble Artisanal (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/shopping/art-naji-fes-zellige-ceramics" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Art Naji Ceramics (Fès)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/shopping/terrasse-tannerie-chouara-leather-shops" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Chouara Leather (Fès)</LocalizedLink></li>
-                <li><LocalizedLink to="/finder/marrakech/shopping" className="text-[#29231F] hover:text-[#C85A32] transition-colors">{t('home.exploreAllShops')}</LocalizedLink></li>
+            <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6D1F] block">{t('home.localShopping')}</span>
+              <ul className="space-y-2 text-xs">
+                <li><LocalizedLink to="/place/marrakech/shopping/ensemble-artisanal" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Ensemble Artisanal (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/fes/shopping/art-naji-fes-zellige-ceramics" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Art Naji Ceramics (Fès)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/fes/shopping/terrasse-tannerie-chouara-leather-shops" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Chouara Leather (Fès)</LocalizedLink></li>
+                <li><LocalizedLink to="/finder/marrakech/shopping" className="text-[#5E6D3B] hover:text-[#4B582E] font-semibold transition-colors">{t('home.exploreAllShops')}</LocalizedLink></li>
               </ul>
             </div>
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6D1F] block">{t('home.thingsToDo')}</span>
-              <ul className="space-y-1.5 text-xs">
-                <li><LocalizedLink to="/things/marrakech/bahia-palace" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Bahia Palace (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/things/marrakech/jardin-majorelle" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Jardin Majorelle (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/things/casablanca/hassan-ii-mosque" className="text-[#29231F] hover:text-[#C85A32] transition-colors">Hassan II Mosque (Casablanca)</LocalizedLink></li>
-                <li><LocalizedLink to="/finder/marrakech/things-to-do" className="text-[#29231F] hover:text-[#C85A32] transition-colors">{t('home.exploreAllActivities')}</LocalizedLink></li>
+            <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5E6D3B] block">{t('home.thingsToDo')}</span>
+              <ul className="space-y-2 text-xs">
+                <li><LocalizedLink to="/things/marrakech/bahia-palace" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Bahia Palace (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/things/marrakech/jardin-majorelle" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Jardin Majorelle (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/things/casablanca/hassan-ii-mosque" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Hassan II Mosque (Casablanca)</LocalizedLink></li>
+                <li><LocalizedLink to="/finder/marrakech/things-to-do" className="text-[#5E6D3B] hover:text-[#4B582E] font-semibold transition-colors">{t('home.exploreAllActivities')}</LocalizedLink></li>
               </ul>
             </div>
           </div>
 
-          <hr className="border-t border-[#E9D8C8] my-8" />
+          <hr className="border-t border-[#E6DCCB] my-8" />
 
-          <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#71685F] mb-4">
+          <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#615B52] mb-4">
             {t('home.popularGuidesHeading')}
           </h3>
           <div className="flex flex-wrap gap-2.5">
@@ -751,7 +813,7 @@ export default function HomePage() {
               <LocalizedLink
                 key={linkItem.url}
                 to={linkItem.url}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#29231F] hover:bg-[#FAF3EA] hover:text-[#C85A32] border border-[#E9D8C8] transition-colors"
+                className="mm-btn-sand px-3.5 py-2 rounded-2xl text-xs font-medium whitespace-nowrap"
               >
                 {linkItem.title}
               </LocalizedLink>

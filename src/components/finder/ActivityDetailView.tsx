@@ -20,6 +20,8 @@ import PlaceFAQSection from '../common/PlaceFAQSection';
 import { buildPlaceFaqs } from '../../data/seo/faqEngine';
 import { useAppLanguage } from '../../utils/localeRouting';
 import type { ReviewSource } from '../../types/reviews';
+import { isJemaaElFnaListing } from '../../move-around';
+import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 
 const cityYoutubeMap: Record<string, string> = {
   marrakech: "0T2QZfUvF3I",   // Marrakech Medina 4K walking tour
@@ -47,6 +49,7 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
   const [tabSyncId, setTabSyncId] = useState<string | undefined>(undefined);
   const [selectedReviewSource, setSelectedReviewSource] = useState<ReviewSource | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [moveAroundOpen, setMoveAroundOpen] = useState(false);
 
   // FAQ state
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -139,6 +142,10 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
     }
   }, [id, name]);
   const resolvedCityName = cityMap[city]?.name || (city ? city.charAt(0).toUpperCase() + city.slice(1) : '');
+  const showJemaaTransportCta = useMemo(
+    () => isJemaaElFnaListing(String(city || ''), String(neighborhood || '')),
+    [city, neighborhood]
+  );
 
   const handleShare = () => {
     if (navigator.share) {
@@ -408,6 +415,14 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           copiedLink,
           saveLabel: 'Save to Favorites',
           savedLabel: 'Saved in Favorites',
+          moveAroundAction: showJemaaTransportCta
+            ? {
+                label: 'How to Go There',
+                subtitle: 'Taxis, Ride Apps & Prices',
+                title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+                onClick: () => setMoveAroundOpen(true),
+              }
+            : undefined,
         }}
       />
 
@@ -1005,6 +1020,19 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
         </div>
       )}
       </div>
+
+      {showJemaaTransportCta && (
+        <MoveAroundDrawer
+          isOpen={moveAroundOpen}
+          onClose={() => setMoveAroundOpen(false)}
+          placeName={name}
+          cityId="marrakech"
+          cityName="Marrakech"
+          neighborhood={neighborhood || 'Jemaa el-Fna'}
+          category="things-to-do"
+          ctaLabel="How to Go There"
+        />
+      )}
     </motion.div>
   );
 }

@@ -17,6 +17,8 @@ import { formatDuration, formatPrice, formatGroupLabel, getCityLabel } from '../
 import { useSavedStore } from '../../state/savedStore';
 import ListingHeroHeader, { type HeroFeatureChip, type HeroMetadataItem } from '../finder/ListingHeroHeader';
 import type { ReviewSource } from '../../types/reviews';
+import { isJemaaElFnaListing } from '../../move-around';
+import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 
 interface ActivityHeaderProps {
   activity: ActivityListing;
@@ -35,8 +37,18 @@ export const ActivityHeader: React.FC<ActivityHeaderProps> = ({
 }) => {
   const { toggleBookmark, isBookmarked } = useSavedStore();
   const [copiedLink, setCopiedLink] = useState(false);
+  const [moveAroundOpen, setMoveAroundOpen] = useState(false);
 
   const bookmarked = isBookmarked(activity.id);
+
+  const showJemaaTransportCta = useMemo(
+    () =>
+      isJemaaElFnaListing(
+        String(activity.city || ''),
+        String(activity.neighborhood || '')
+      ),
+    [activity.city, activity.neighborhood]
+  );
 
   const cityLabel = getCityLabel(activity.city);
   const directionsUrl =
@@ -181,6 +193,7 @@ export const ActivityHeader: React.FC<ActivityHeaderProps> = ({
         };
 
   return (
+    <>
     <ListingHeroHeader
       category="things"
       categoryBadge={activity.activity_type || activity.category || 'Experience'}
@@ -210,7 +223,29 @@ export const ActivityHeader: React.FC<ActivityHeaderProps> = ({
         copiedLink,
         saveLabel: 'Save to Favorites',
         savedLabel: 'Saved in Favorites',
+        moveAroundAction: showJemaaTransportCta
+          ? {
+              label: 'How to Go There',
+              subtitle: 'Taxis, Ride Apps & Prices',
+              title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+              onClick: () => setMoveAroundOpen(true),
+            }
+          : undefined,
       }}
     />
+
+    {showJemaaTransportCta && (
+      <MoveAroundDrawer
+        isOpen={moveAroundOpen}
+        onClose={() => setMoveAroundOpen(false)}
+        placeName={activity.name}
+        cityId="marrakech"
+        cityName="Marrakech"
+        neighborhood={activity.neighborhood || 'Jemaa el-Fna'}
+        category="things-to-do"
+        ctaLabel="How to Go There"
+      />
+    )}
+    </>
   );
 };

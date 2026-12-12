@@ -2,19 +2,197 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* ─── Tactile Olive & Sand Design Tokens ────────────────── */
+:root {
+  --mm-canvas: #F5EFE6;
+  --mm-canvas-soft: #FAF7F2;
+  --mm-card: #FFFDF9;
+  --mm-well: #EFE7DA;
+  --mm-sand-tint: #F4E8D2;
+  --mm-ink: #1F241D;
+  --mm-ink-muted: #615B52;
+  --mm-border: #E6DCCB;
+  --mm-olive: #5E6D3B;
+  --mm-olive-hover: #4B582E;
+  --mm-olive-soft: #EEF2E6;
+  --mm-gold: #C9A84C;
+  --mm-ochre: #C2833E;
+  --mm-terracotta: #C2613C;
+}
+
 /* ─── Base ──────────────────────────────────────────────── */
 body {
-  background-color: #FAF7F2;
-  color: #1C1510;
+  background-color: var(--mm-canvas);
+  color: var(--mm-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Inter', system-ui, sans-serif;
 }
 html[lang="ar"] body {
-  font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+  font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 .font-display {
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ─── Pure-CSS Tactile Bento Primitives (0 KB JS overhead) ─ */
+.mm-tactile-card {
+  background-color: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 24px;
+  box-shadow:
+    0 12px 30px -8px rgba(68, 52, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+.mm-tactile-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(94, 109, 59, 0.48);
+  box-shadow:
+    0 18px 38px -10px rgba(68, 52, 34, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.mm-olive-widget {
+  background: linear-gradient(145deg, #687843 0%, #536133 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  box-shadow:
+    0 16px 34px -10px rgba(42, 54, 22, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.mm-sand-callout {
+  background: linear-gradient(135deg, #F7ECDA 0%, #EFE1C5 100%);
+  border: 1px solid #E3CDAA;
+  border-radius: 22px;
+  box-shadow:
+    0 10px 26px -10px rgba(96, 68, 30, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.mm-ochre-stub {
+  background: linear-gradient(155deg, #D59B56 0%, #B77431 100%);
+  color: #FFFFFF;
+}
+
+.mm-pass-card {
+  position: relative;
+  background-color: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 24px;
+  box-shadow:
+    0 14px 32px -10px rgba(68, 52, 34, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.mm-icon-tile {
+  background-color: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 16px -4px rgba(68, 52, 34, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.mm-icon-tile:hover {
+  transform: translateY(-1px);
+  border-color: rgba(94, 109, 59, 0.42);
+  box-shadow:
+    0 10px 22px -6px rgba(68, 52, 34, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.mm-compact-row {
+  background-color: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 18px;
+  box-shadow:
+    0 6px 18px -6px rgba(68, 52, 34, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.mm-compact-row:hover {
+  transform: translateY(-1px);
+  border-color: rgba(94, 109, 59, 0.45);
+  box-shadow:
+    0 12px 24px -8px rgba(68, 52, 34, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mm-btn-olive {
+  background: linear-gradient(180deg, #657540 0%, #556434 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 24px -8px rgba(64, 79, 34, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+.mm-btn-olive:hover {
+  background: linear-gradient(180deg, #596837 0%, #48562B 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 28px -8px rgba(64, 79, 34, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.mm-btn-olive:active {
+  transform: scale(0.985);
+}
+
+.mm-btn-sand {
+  background-color: var(--mm-card);
+  color: var(--mm-ink);
+  border: 1px solid var(--mm-border);
+  box-shadow:
+    0 6px 16px -6px rgba(68, 52, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+.mm-btn-sand:hover {
+  background-color: #FAF4E9;
+  border-color: rgba(94, 109, 59, 0.45);
+  color: #3E4A24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-tactile-card,
+  .mm-pass-card,
+  .mm-icon-tile,
+  .mm-compact-row,
+  .mm-btn-olive,
+  .mm-btn-sand {
+    transition: none;
+  }
+  .mm-tactile-card-interactive:hover,
+  .mm-icon-tile:hover,
+  .mm-compact-row:hover,
+  .mm-btn-olive:hover {
+    transform: none;
+  }
 }
 
 /* ─── Dashboard Section (vertical centering) ────────────── */

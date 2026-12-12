@@ -23,13 +23,13 @@ export const ActivityHighlightsSection: React.FC<ActivityHighlightsSectionProps>
       <div className="flex flex-col gap-4">
         {highlights.map(hl => (
           <div key={hl.id} className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#faf6ee] border border-[#ece4d5] text-[#DFAF4F]">
+            <div className="mm-icon-tile !w-9 !h-9 !rounded-xl shrink-0 bg-[#F4E8D2] border border-[#DFCCA8] text-[#8E5B1E]">
               <ActivityIcon name={hl.icon || hl.name} className="w-4.5 h-4.5" />
             </div>
             <div className="min-w-0">
-              <span className="block text-sm font-semibold text-[#173042] leading-snug">{hl.name}</span>
+              <span className="block text-sm font-semibold text-[#1F241D] leading-snug">{hl.name}</span>
               {hl.description && (
-                <span className="block text-xs text-[#66757D] leading-snug mt-0.5">{hl.description}</span>
+                <span className="block text-xs text-[#615B52] leading-snug mt-0.5">{hl.description}</span>
               )}
             </div>
           </div>

@@ -1,9 +1,12 @@
 import type { AppLanguage } from '../../utils/localeRouting';
 
-export type BlogDesk = 'food' | 'stays' | 'craft' | 'routes' | 'etiquette';
+export type BlogDesk = 'food' | 'stays' | 'craft' | 'routes' | 'transport' | 'etiquette';
 
 export type BlogImageKey =
   | 'marrakech-courtyard'
+  | 'marrakech-airport-transport'
+  | 'marrakech-bus-19'
+  | 'marrakech-airport-taxi'
   | 'fes-craft'
   | 'riad-courtyard'
   | 'essaouira-ramparts'

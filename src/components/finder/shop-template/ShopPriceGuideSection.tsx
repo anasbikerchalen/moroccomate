@@ -1,5 +1,5 @@
 import React from 'react';
-import { Receipt } from 'lucide-react';
+import { Receipt } from '@phosphor-icons/react';
 import type { ShopPriceGuideItem } from '../../../types/shop';
 
 interface ShopPriceGuideSectionProps {
@@ -16,41 +16,36 @@ export const ShopPriceGuideSection: React.FC<ShopPriceGuideSectionProps> = ({
   if (!Array.isArray(items) || items.length === 0) return null;
 
   return (
-    <section className="rounded-2xl border border-[#ece4d5] bg-white p-6 sm:p-7 shadow-2xs">
-      <div className="flex items-start gap-3.5 mb-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg text-[#1c1917]">
-          <Receipt className="w-6 h-6 stroke-[1.75]" />
-        </div>
-        <div>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1c1917]">
+    <section className="border-y border-[#DFD2BC] py-6 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <Receipt weight="duotone" className="w-5 h-5 text-[#C85A32] shrink-0" />
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#173042]">
             {title}
           </h2>
-          {subtitle && (
-            <p className="text-xs sm:text-sm text-[#786b5b] mt-0.5">
-              {subtitle}
-            </p>
-          )}
         </div>
+        {subtitle && (
+          <p className="text-xs text-[#6A5E52]">{subtitle}</p>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      {/* Unboxed 2-Column Editorial Price Ledger */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-[#E5D9C5] divide-y divide-[#EFE7D9]">
         {items.map((entry, idx) => (
           <div
             key={`${entry.item}-${idx}`}
-            className="flex items-center justify-between gap-4 rounded-xl border border-[#ebdccb] bg-[#FAF7F2] px-4 py-3.5"
+            className="flex items-baseline justify-between gap-4 py-3"
           >
             <div className="min-w-0">
-              <p className="text-sm font-bold text-[#1c1917] leading-snug">
+              <p className="text-sm font-bold text-[#173042] leading-snug">
                 {entry.item}
               </p>
               {entry.range && (
-                <p className="text-xs text-[#786b5b] mt-0.5">
-                  {entry.range}
-                </p>
+                <p className="text-xs text-[#625950] mt-0.5">{entry.range}</p>
               )}
             </div>
             {entry.priceEstimate && (
-              <span className="shrink-0 rounded-lg border border-[#e0d1bb] bg-white px-3 py-1 text-xs font-bold text-[#8C6218] tabular-nums">
+              <span className="shrink-0 font-display text-base font-bold text-[#8E5B37] tabular-nums whitespace-nowrap">
                 {entry.priceEstimate}
               </span>
             )}

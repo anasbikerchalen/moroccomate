@@ -80,7 +80,7 @@ export const CityDeckNavigator: React.FC<CityDeckNavigatorProps> = ({
           navigateLang(deck.next.url);
         }
       }}
-      className="rounded-2xl bg-white border border-[#E5D9C5] p-3.5 sm:p-4 shadow-2xs select-none cursor-grab active:cursor-grabbing"
+      className="mm-tactile-card !rounded-2xl p-3.5 sm:p-4 select-none cursor-grab active:cursor-grabbing"
     >
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Previous Place */}
@@ -89,16 +89,16 @@ export const CityDeckNavigator: React.FC<CityDeckNavigatorProps> = ({
             <LocalizedLink
               to={deck.prev.url}
               onClick={() => playTactileSound('tick')}
-              className="flex-1 min-w-0 flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3ECE2] border border-[#EAE2D5] hover:border-[#C9A84C] transition-all group"
+              className="flex-1 min-w-0 flex items-center gap-2.5 p-2.5 mm-compact-row group"
             >
-              <span className="w-8 h-8 rounded-lg bg-white border border-[#E5D9C5] flex items-center justify-center shrink-0 text-[#173042] group-hover:-translate-x-0.5 transition-transform">
+              <span className="w-8 h-8 rounded-lg bg-[#FAF7F2] border border-[#E6DCCB] flex items-center justify-center shrink-0 text-[#1F241D] group-hover:-translate-x-0.5 transition-transform">
                 <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6B6156]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#615B52]">
                   {ui.play.previous}
                 </span>
-                <span className="block text-xs sm:text-sm font-serif font-bold text-[#142333] group-hover:text-[#C85A32] truncate">
+                <span className="block text-xs sm:text-sm font-serif font-bold text-[#1F241D] group-hover:text-[#5E6D3B] truncate">
                   {deck.prev.name}
                 </span>
               </span>
@@ -112,7 +112,7 @@ export const CityDeckNavigator: React.FC<CityDeckNavigatorProps> = ({
                 }}
                 title={ui.play.quickPeekAria(deck.prev.name)}
                 aria-label={ui.play.quickPeekAria(deck.prev.name)}
-                className="p-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#173042] text-[#5E5448] hover:text-white border border-[#EAE2D5] transition-colors cursor-pointer shrink-0"
+                className="p-2.5 mm-icon-tile !rounded-xl hover:bg-[#5E6D3B] text-[#615B52] hover:text-white cursor-pointer shrink-0"
               >
                 <Eye className="w-4 h-4" />
               </button>
@@ -124,13 +124,13 @@ export const CityDeckNavigator: React.FC<CityDeckNavigatorProps> = ({
 
         {/* Center Deck Indicator */}
         <div className="flex sm:flex-col items-center justify-center gap-1.5 px-2 text-center shrink-0">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#173042] tabular-nums">
-            <BookOpen className="w-3.5 h-3.5 text-[#C85A32]" />
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1F241D] tabular-nums">
+            <BookOpen className="w-3.5 h-3.5 text-[#5E6D3B]" />
             <span>
               {ui.play.ofTotal(deck.index + 1, deck.total)}
             </span>
           </span>
-          <span className="text-[10px] text-[#6B6156] whitespace-nowrap">
+          <span className="text-[10px] text-[#615B52] whitespace-nowrap">
             {categoryLabel} · {cityLabel}
           </span>
           <span className="hidden md:inline text-[10px] text-[#8E8274]">
@@ -150,7 +150,7 @@ export const CityDeckNavigator: React.FC<CityDeckNavigatorProps> = ({
                 }}
                 title={ui.play.quickPeekAria(deck.next.name)}
                 aria-label={ui.play.quickPeekAria(deck.next.name)}
-                className="p-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#173042] text-[#5E5448] hover:text-white border border-[#EAE2D5] transition-colors cursor-pointer shrink-0"
+                className="p-2.5 mm-icon-tile !rounded-xl hover:bg-[#5E6D3B] text-[#615B52] hover:text-white cursor-pointer shrink-0"
               >
                 <Eye className="w-4 h-4" />
               </button>
@@ -158,17 +158,17 @@ export const CityDeckNavigator: React.FC<CityDeckNavigatorProps> = ({
             <LocalizedLink
               to={deck.next.url}
               onClick={() => playTactileSound('tick')}
-              className="flex-1 min-w-0 flex items-center justify-end gap-2.5 p-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3ECE2] border border-[#EAE2D5] hover:border-[#C9A84C] transition-all group text-end"
+              className="flex-1 min-w-0 flex items-center justify-end gap-2.5 p-2.5 mm-compact-row group text-end"
             >
               <span className="min-w-0">
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6B6156]">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#615B52]">
                   {ui.play.nextGem}
                 </span>
-                <span className="block text-xs sm:text-sm font-serif font-bold text-[#142333] group-hover:text-[#C85A32] truncate">
+                <span className="block text-xs sm:text-sm font-serif font-bold text-[#1F241D] group-hover:text-[#5E6D3B] truncate">
                   {deck.next.name}
                 </span>
               </span>
-              <span className="w-8 h-8 rounded-lg bg-white border border-[#E5D9C5] flex items-center justify-center shrink-0 text-[#173042] group-hover:translate-x-0.5 transition-transform">
+              <span className="w-8 h-8 rounded-lg bg-[#FAF7F2] border border-[#E6DCCB] flex items-center justify-center shrink-0 text-[#1F241D] group-hover:translate-x-0.5 transition-transform">
                 <ChevronRight className="w-4 h-4 rtl:rotate-180" />
               </span>
             </LocalizedLink>

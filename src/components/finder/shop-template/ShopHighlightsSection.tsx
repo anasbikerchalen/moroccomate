@@ -15,13 +15,13 @@ export const ShopHighlightsSection: React.FC<ShopHighlightsSectionProps> = ({
   if (!Array.isArray(highlights) || highlights.length === 0) return null;
 
   return (
-    <section className="rounded-2xl border border-[#ece4d5] bg-white p-6 sm:p-7 shadow-2xs flex flex-col justify-between h-full">
+    <section className="mm-tactile-card !rounded-2xl p-6 sm:p-7 flex flex-col justify-between h-full">
       {/* Section Header */}
       <div className="flex items-center gap-3 mb-6">
-        <div className="flex h-8 w-8 items-center justify-center text-[#1c1917]">
-          <Star className="w-6 h-6 stroke-[1.75]" />
+        <div className="mm-icon-tile !w-9 !h-9 !rounded-xl bg-[#F4E8D2] border border-[#DFCCA8] text-[#B77431] shrink-0">
+          <Star className="w-5 h-5 stroke-[1.75]" />
         </div>
-        <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1c1917]">
+        <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1F241D]">
           {title}
         </h2>
       </div>
@@ -37,10 +37,10 @@ export const ShopHighlightsSection: React.FC<ShopHighlightsSectionProps> = ({
 
             {/* Text content */}
             <div className="pt-0.5">
-              <h3 className="text-sm sm:text-base font-bold text-[#1c1917]">
+              <h3 className="text-sm sm:text-base font-bold text-[#1F241D]">
                 {item.name}
               </h3>
-              <p className="text-xs sm:text-sm text-[#6f6050] mt-0.5">
+              <p className="text-xs sm:text-sm text-[#615B52] mt-0.5">
                 {item.description}
               </p>
             </div>

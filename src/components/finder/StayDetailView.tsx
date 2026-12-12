@@ -68,6 +68,8 @@ import type { StayFitAlternative, StayFitBubbleId } from '../../types/stayFit';
 import { StayFitTriggerCard } from './stay/StayFitTriggerCard';
 import { StayFitModal, type StayFitModalStep } from './stay/StayFitModal';
 import { useConsentStore } from '../../state/consentStore';
+import { isJemaaElFnaListing } from '../../move-around';
+import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 
 interface StayDetailViewProps {
   item: any;
@@ -103,6 +105,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
   const [copiedLink, setCopiedLink] = useState(false);
   const [fitModalOpen, setFitModalOpen] = useState(false);
   const [fitModalStep, setFitModalStep] = useState<StayFitModalStep>(1);
+  const [moveAroundOpen, setMoveAroundOpen] = useState(false);
   const [isHeroActionVisible, setIsHeroActionVisible] = useState(true);
   const actionCardRef = useRef<HTMLDivElement | null>(null);
   const fitHeroRef = useRef<HTMLDivElement | null>(null);
@@ -138,6 +141,15 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
   const localizedCityLabel = useMemo(
     () => localizeCityName(String(item?.city || ''), stay.location.city, lang),
     [item?.city, stay.location.city, lang]
+  );
+
+  const showJemaaTransportCta = useMemo(
+    () =>
+      isJemaaElFnaListing(
+        String(item?.city || stay.location.city || ''),
+        String(stay.location.neighborhood || item?.neighborhood || '')
+      ),
+    [item?.city, item?.neighborhood, stay.location.city, stay.location.neighborhood]
   );
 
   const stayFaqs = useMemo(
@@ -408,47 +420,47 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
     .join(' · ');
 
   const heroBookingHeaderNode = (
-    <div className="space-y-3 border-b border-[#E5D9C5] pb-3.5">
+    <div className="space-y-3.5 border-b border-[#EFE7DA] pb-4">
       {/* Nightly Price Summary + Availability */}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           {dualMad ? (
             <div className="flex flex-wrap items-baseline gap-1.5">
-              <span className="text-xl sm:text-2xl font-extrabold text-[#142333] tabular-nums tracking-tight">
+              <span className="font-serif text-2xl sm:text-[26px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
                 {dualMad}
               </span>
               {dualEur && (
-                <span className="text-xs sm:text-sm font-semibold text-[#6B6156] tabular-nums">
+                <span className="text-xs sm:text-sm font-medium text-[#615B52] tabular-nums">
                   ({dualEur})
                 </span>
               )}
-              <span className="text-xs font-medium text-[#6B6156]">
+              <span className="text-xs font-medium text-[#615B52]">
                 {ui.stay.booking.perNightTag}
               </span>
             </div>
           ) : (
-            <div className="text-sm font-bold text-[#142333]">
+            <div className="text-sm font-semibold text-[#1F241D]">
               {ui.stay.booking.selectDatesHint}
             </div>
           )}
-          <div className="text-[11px] font-medium text-[#6B6156]">
+          <div className="mt-1 text-[11px] font-medium text-[#615B52]">
             {dualMad ? ui.stay.booking.estimatedNightly : stayTypeLabel}
           </div>
         </div>
 
         {item?.availabilityText && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-900">
-            <Check className="w-3 h-3 text-emerald-700 shrink-0" />
+          <span className="inline-flex items-center gap-1 rounded-md border border-[#D4DEC2] bg-[#EEF2E6] px-2 py-0.5 text-[11px] font-semibold text-[#3F4B25]">
+            <Check className="w-3 h-3 text-[#5E6D3B] shrink-0" />
             <span>{item.availabilityText}</span>
           </span>
         )}
       </div>
 
-      {/* Date & Guest Picker for Stay22 Booking.com Deep Link */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-        <label className="flex flex-col rounded-xl border border-[#DFD2BC] bg-white px-2.5 py-1.5 text-start focus-within:border-[#C85A32]">
-          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#716558]">
-            <Calendar className="w-3 h-3 text-[#C85A32]" />
+      {/* Unified Segmented Architectural Date & Guest Bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 rounded-xl border border-[#E6DCCB] bg-[#FAF7F2]/85 divide-y sm:divide-y-0 sm:divide-x divide-[#E6DCCB] overflow-hidden">
+        <label className="flex flex-col px-3 py-2 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80">
+          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
+            <Calendar className="w-3 h-3 text-[#5E6D3B]" />
             {ui.stay.booking.checkInDate}
           </span>
           <input
@@ -457,13 +469,13 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             min={todayIso}
             aria-label={ui.stay.booking.checkInDate}
             onChange={(e) => handleCheckInChange(e.target.value)}
-            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#142333] focus:outline-none tabular-nums"
+            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#1F241D] focus:outline-none tabular-nums"
           />
         </label>
 
-        <label className="flex flex-col rounded-xl border border-[#DFD2BC] bg-white px-2.5 py-1.5 text-start focus-within:border-[#C85A32]">
-          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#716558]">
-            <Calendar className="w-3 h-3 text-[#C85A32]" />
+        <label className="flex flex-col px-3 py-2 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80 border-s border-[#E6DCCB] sm:border-s-0">
+          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
+            <Calendar className="w-3 h-3 text-[#5E6D3B]" />
             {ui.stay.booking.checkOutDate}
           </span>
           <input
@@ -472,20 +484,20 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             min={checkIn || todayIso}
             aria-label={ui.stay.booking.checkOutDate}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#142333] focus:outline-none tabular-nums"
+            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#1F241D] focus:outline-none tabular-nums"
           />
         </label>
 
-        <label className="col-span-2 sm:col-span-1 flex flex-col rounded-xl border border-[#DFD2BC] bg-white px-2.5 py-1.5 text-start focus-within:border-[#C85A32]">
-          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#716558]">
-            <Users className="w-3 h-3 text-[#C85A32]" />
+        <label className="col-span-2 sm:col-span-1 flex flex-col px-3 py-2 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80">
+          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
+            <Users className="w-3 h-3 text-[#5E6D3B]" />
             {ui.stay.booking.guests}
           </span>
           <select
             value={guests}
             aria-label={ui.stay.booking.guests}
             onChange={(e) => setGuests(Number(e.target.value) || 2)}
-            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#142333] focus:outline-none cursor-pointer"
+            className="mt-0.5 w-full bg-transparent text-xs font-semibold text-[#1F241D] focus:outline-none cursor-pointer"
           >
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <option key={n} value={n}>
@@ -561,6 +573,14 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           copiedLink,
           saveLabel: ui.hero.saveFavorites,
           savedLabel: ui.hero.savedFavorites,
+          moveAroundAction: showJemaaTransportCta
+            ? {
+                label: 'How to Get Here',
+                subtitle: 'Taxis, Ride Apps & Prices',
+                title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+                onClick: () => setMoveAroundOpen(true),
+              }
+            : undefined,
         }}
         bottomHeroNode={
           <div id="stay-fit-hero" ref={fitHeroRef}>
@@ -790,19 +810,19 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         {/* End-of-Page Stay22 Conversion Banner */}
         <section
           aria-label={ui.stay.booking.endBannerTitle}
-          className="rounded-2xl border border-[#DFCFAF] bg-gradient-to-br from-[#FBF6EA] to-[#F3E8D2] p-5 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5"
+          className="mm-sand-callout !rounded-2xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5"
         >
           <div className="space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A4722]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#5E6D3B]">
                 {stay.name} · {localizedCityLabel}
               </p>
               {isBookingComAffiliate && <BookingComWordmark />}
             </div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#142333] leading-snug">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1F241D] leading-snug">
               {ui.stay.booking.endBannerTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-[#4F4438] max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#4A433A] max-w-2xl">
               {ui.stay.booking.endBannerSubtitle}
             </p>
           </div>
@@ -810,15 +830,15 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             {dualMad && (
               <div className="text-start sm:text-end px-1">
-                <div className="text-lg font-extrabold text-[#142333] tabular-nums leading-tight">
+                <div className="text-lg font-extrabold text-[#1F241D] tabular-nums leading-tight">
                   {dualMad}{' '}
                   {dualEur && (
-                    <span className="text-xs font-semibold text-[#6B6156] tabular-nums">
+                    <span className="text-xs font-semibold text-[#615B52] tabular-nums">
                       ({dualEur})
                     </span>
                   )}
                 </div>
-                <div className="text-[11px] text-[#6B6156]">{ui.stay.booking.estimatedNightly}</div>
+                <div className="text-[11px] text-[#615B52]">{ui.stay.booking.estimatedNightly}</div>
               </div>
             )}
 
@@ -839,13 +859,13 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
                 'inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm transition-all active:scale-98 whitespace-nowrap',
                 isBookingComAffiliate
                   ? 'bg-[#006CE4] hover:bg-[#0055B8]'
-                  : 'bg-[#C85A32] hover:bg-[#B24B26]'
+                  : 'bg-[#5E6D3B] hover:bg-[#4B582E]'
               )}
             >
               {isBookingComAffiliate ? (
                 <BookingComIcon className="w-6 h-6 shrink-0" withBorder />
               ) : (
-                <CalendarCheck className="w-4 h-4 text-[#FFE8D6] shrink-0" />
+                <CalendarCheck className="w-4 h-4 text-[#EEF2E6] shrink-0" />
               )}
               <span>{ctaLabel}</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-90 shrink-0" />
@@ -869,7 +889,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="fixed bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-30 sm:w-[calc(100%-32px)] max-w-2xl pointer-events-none"
           >
-            <div className="pointer-events-auto flex items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-[#C9A84C]/55 bg-[#142333]/96 px-3 py-2 sm:px-4 sm:py-2.5 text-white shadow-[0_18px_40px_-10px_rgba(14,25,36,0.65)] backdrop-blur-md">
+            <div className="pointer-events-auto flex items-center justify-between gap-2 sm:gap-3 rounded-2xl border border-[#C9A84C]/55 bg-[#1F241D]/96 px-3 py-2 sm:px-4 sm:py-2.5 text-white shadow-[0_18px_40px_-10px_rgba(20,25,18,0.65)] backdrop-blur-md">
               <button
                 type="button"
                 onClick={isFitCompleted ? handleOpenResults : handleOpenStartQuiz}
@@ -911,7 +931,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
                   'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors whitespace-nowrap shrink-0',
                   isBookingComAffiliate
                     ? 'bg-[#006CE4] hover:bg-[#0055B8]'
-                    : 'bg-[#C85A32] hover:bg-[#B24B26]'
+                    : 'bg-[#5E6D3B] hover:bg-[#4B582E]'
                 )}
               >
                 {isBookingComAffiliate && <BookingComIcon className="w-5 h-5 shrink-0" withBorder />}
@@ -935,6 +955,19 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         evaluation={fitEvaluation}
         onNavigateAlternative={handleNavigateAlternative}
       />
+
+      {showJemaaTransportCta && (
+        <MoveAroundDrawer
+          isOpen={moveAroundOpen}
+          onClose={() => setMoveAroundOpen(false)}
+          placeName={stay.name}
+          cityId="marrakech"
+          cityName="Marrakech"
+          neighborhood={stay.location.neighborhood || 'Jemaa el-Fna'}
+          category="stays"
+          ctaLabel="How to Get to This Stay"
+        />
+      )}
     </motion.div>
   );
 }

@@ -8,6 +8,15 @@
  *
  * Use this file as the master reference when feeding data to external AI models
  * or human contributors for web research and listing creation.
+ *
+ * FIT CHECK & STAY PAGE CONSISTENCY RULES:
+ * 1. `neighborhood` must use exact names from `touristic_organization.md` for that city.
+ * 2. Keep `locationFeel` synced with `nearMedina` (`nearMedina: false` if `ville-nouvelle` or `countryside`).
+ * 3. Only set `hasHeatedPool`, `hasAirportTransfer`, `acceptsCmiCard`, `has24hReception`, `hasWorkspace`
+ *    to `true` or `false` when genuinely verified; leave as `null` (and `coupleIdPolicy: 'check-directly'`)
+ *    when unconfirmed so Fit Check prompts the guest instead of penalizing the stay.
+ * 4. Keep `description`, `vibeTags`, and `roomTypes[].view` rich with real features even after
+ *    normalizing `amenities` / `roomFeatures` to canonical tokens.
  */
 
 import type { SleepListing, CityId, GroupType, AccommodationType } from '../types';
@@ -55,6 +64,10 @@ export const SLEEP_ALLOWED_OPTIONS = {
   amenities: [
     'pool',
     'heated-pool',
+    'indoor-pool',
+    'hammam',
+    'spa',
+    'garden',
     'breakfast',
     'ac',
     'heating',
@@ -71,6 +84,8 @@ export const SLEEP_ALLOWED_OPTIONS = {
     'airport-transfer',
     'workspace',
     '24h-reception',
+    'concierge',
+    'tour-desk',
     'halal',
     'vegetarian-friendly',
     'vegan-friendly',
@@ -86,10 +101,15 @@ export const SLEEP_ALLOWED_OPTIONS = {
     'soundproof',
     'workspace',
     'balcony',
+    'terrace',
     'fireplace',
     'courtyard-view',
+    'garden-view',
+    'pool-view',
+    'city-view',
     'mountain-view',
     'sea-view',
+    'desert-view',
     'patio-access'
   ] as const,
   languagesSpoken: [
@@ -143,6 +163,7 @@ export const EMPTY_SLEEP_TEMPLATE: SleepListing = {
   hasLaundryService: true, // Boolean
   hasRoomService: false, // Boolean
   petFriendly: false, // Boolean
+  isWheelchairAccessible: false, // Boolean
   taxesIncluded: true, // Boolean
   freeCancellation: true, // Boolean
   kidsStayFree: false, // Boolean
@@ -201,10 +222,10 @@ export const EMPTY_SLEEP_TEMPLATE: SleepListing = {
 
   // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
   hasHeatedPool: null, // true | false | null
-  hasAirportTransfer: true, // true | false | null
+  hasAirportTransfer: null, // true | false | null
   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
-  has24hReception: false, // true | false | null
-  hasWorkspace: false, // true | false | null
+  has24hReception: null, // true | false | null
+  hasWorkspace: null, // true | false | null
   dietaryOptions: [], // Options from SLEEP_ALLOWED_OPTIONS.dietaryOptions
   coupleIdPolicy: 'check-directly', // Options from SLEEP_ALLOWED_OPTIONS.coupleIdPolicy
 

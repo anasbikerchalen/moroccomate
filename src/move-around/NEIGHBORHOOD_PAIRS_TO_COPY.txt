@@ -1,0 +1,3698 @@
+ALL NEIGHBORHOOD-TO-NEIGHBORHOOD PAIRS BY CITY
+Copy any city section below and paste it into your AI researcher prompt.
+======================================================================
+
+=== Marrakech (cityId: marrakech) | 24 neighborhoods | 276 pairs ===
+1. Jemaa el-Fna <-> Mouassine
+2. Jemaa el-Fna <-> Mellah
+3. Jemaa el-Fna <-> Kasbah
+4. Jemaa el-Fna <-> Bab Doukkala
+5. Jemaa el-Fna <-> Riad Laarous
+6. Jemaa el-Fna <-> Kaat Benahid
+7. Jemaa el-Fna <-> Guéliz
+8. Jemaa el-Fna <-> Hivernage
+9. Jemaa el-Fna <-> Majorelle
+10. Jemaa el-Fna <-> Palmeraie
+11. Jemaa el-Fna <-> Semlalia
+12. Jemaa el-Fna <-> Victor Hugo
+13. Jemaa el-Fna <-> Targa
+14. Jemaa el-Fna <-> Sidi Youssef Ben Ali
+15. Jemaa el-Fna <-> Bab Aylen
+16. Jemaa el-Fna <-> Daoudiate
+17. Jemaa el-Fna <-> Mabrouka
+18. Jemaa el-Fna <-> Massira (1-3)
+19. Jemaa el-Fna <-> Hay Hassani
+20. Jemaa el-Fna <-> M’hamid
+21. Jemaa el-Fna <-> Socoma
+22. Jemaa el-Fna <-> Iziki
+23. Jemaa el-Fna <-> Azli
+24. Mouassine <-> Mellah
+25. Mouassine <-> Kasbah
+26. Mouassine <-> Bab Doukkala
+27. Mouassine <-> Riad Laarous
+28. Mouassine <-> Kaat Benahid
+29. Mouassine <-> Guéliz
+30. Mouassine <-> Hivernage
+31. Mouassine <-> Majorelle
+32. Mouassine <-> Palmeraie
+33. Mouassine <-> Semlalia
+34. Mouassine <-> Victor Hugo
+35. Mouassine <-> Targa
+36. Mouassine <-> Sidi Youssef Ben Ali
+37. Mouassine <-> Bab Aylen
+38. Mouassine <-> Daoudiate
+39. Mouassine <-> Mabrouka
+40. Mouassine <-> Massira (1-3)
+41. Mouassine <-> Hay Hassani
+42. Mouassine <-> M’hamid
+43. Mouassine <-> Socoma
+44. Mouassine <-> Iziki
+45. Mouassine <-> Azli
+46. Mellah <-> Kasbah
+47. Mellah <-> Bab Doukkala
+48. Mellah <-> Riad Laarous
+49. Mellah <-> Kaat Benahid
+50. Mellah <-> Guéliz
+51. Mellah <-> Hivernage
+52. Mellah <-> Majorelle
+53. Mellah <-> Palmeraie
+54. Mellah <-> Semlalia
+55. Mellah <-> Victor Hugo
+56. Mellah <-> Targa
+57. Mellah <-> Sidi Youssef Ben Ali
+58. Mellah <-> Bab Aylen
+59. Mellah <-> Daoudiate
+60. Mellah <-> Mabrouka
+61. Mellah <-> Massira (1-3)
+62. Mellah <-> Hay Hassani
+63. Mellah <-> M’hamid
+64. Mellah <-> Socoma
+65. Mellah <-> Iziki
+66. Mellah <-> Azli
+67. Kasbah <-> Bab Doukkala
+68. Kasbah <-> Riad Laarous
+69. Kasbah <-> Kaat Benahid
+70. Kasbah <-> Guéliz
+71. Kasbah <-> Hivernage
+72. Kasbah <-> Majorelle
+73. Kasbah <-> Palmeraie
+74. Kasbah <-> Semlalia
+75. Kasbah <-> Victor Hugo
+76. Kasbah <-> Targa
+77. Kasbah <-> Sidi Youssef Ben Ali
+78. Kasbah <-> Bab Aylen
+79. Kasbah <-> Daoudiate
+80. Kasbah <-> Mabrouka
+81. Kasbah <-> Massira (1-3)
+82. Kasbah <-> Hay Hassani
+83. Kasbah <-> M’hamid
+84. Kasbah <-> Socoma
+85. Kasbah <-> Iziki
+86. Kasbah <-> Azli
+87. Bab Doukkala <-> Riad Laarous
+88. Bab Doukkala <-> Kaat Benahid
+89. Bab Doukkala <-> Guéliz
+90. Bab Doukkala <-> Hivernage
+91. Bab Doukkala <-> Majorelle
+92. Bab Doukkala <-> Palmeraie
+93. Bab Doukkala <-> Semlalia
+94. Bab Doukkala <-> Victor Hugo
+95. Bab Doukkala <-> Targa
+96. Bab Doukkala <-> Sidi Youssef Ben Ali
+97. Bab Doukkala <-> Bab Aylen
+98. Bab Doukkala <-> Daoudiate
+99. Bab Doukkala <-> Mabrouka
+100. Bab Doukkala <-> Massira (1-3)
+101. Bab Doukkala <-> Hay Hassani
+102. Bab Doukkala <-> M’hamid
+103. Bab Doukkala <-> Socoma
+104. Bab Doukkala <-> Iziki
+105. Bab Doukkala <-> Azli
+106. Riad Laarous <-> Kaat Benahid
+107. Riad Laarous <-> Guéliz
+108. Riad Laarous <-> Hivernage
+109. Riad Laarous <-> Majorelle
+110. Riad Laarous <-> Palmeraie
+111. Riad Laarous <-> Semlalia
+112. Riad Laarous <-> Victor Hugo
+113. Riad Laarous <-> Targa
+114. Riad Laarous <-> Sidi Youssef Ben Ali
+115. Riad Laarous <-> Bab Aylen
+116. Riad Laarous <-> Daoudiate
+117. Riad Laarous <-> Mabrouka
+118. Riad Laarous <-> Massira (1-3)
+119. Riad Laarous <-> Hay Hassani
+120. Riad Laarous <-> M’hamid
+121. Riad Laarous <-> Socoma
+122. Riad Laarous <-> Iziki
+123. Riad Laarous <-> Azli
+124. Kaat Benahid <-> Guéliz
+125. Kaat Benahid <-> Hivernage
+126. Kaat Benahid <-> Majorelle
+127. Kaat Benahid <-> Palmeraie
+128. Kaat Benahid <-> Semlalia
+129. Kaat Benahid <-> Victor Hugo
+130. Kaat Benahid <-> Targa
+131. Kaat Benahid <-> Sidi Youssef Ben Ali
+132. Kaat Benahid <-> Bab Aylen
+133. Kaat Benahid <-> Daoudiate
+134. Kaat Benahid <-> Mabrouka
+135. Kaat Benahid <-> Massira (1-3)
+136. Kaat Benahid <-> Hay Hassani
+137. Kaat Benahid <-> M’hamid
+138. Kaat Benahid <-> Socoma
+139. Kaat Benahid <-> Iziki
+140. Kaat Benahid <-> Azli
+141. Guéliz <-> Hivernage
+142. Guéliz <-> Majorelle
+143. Guéliz <-> Palmeraie
+144. Guéliz <-> Semlalia
+145. Guéliz <-> Victor Hugo
+146. Guéliz <-> Targa
+147. Guéliz <-> Sidi Youssef Ben Ali
+148. Guéliz <-> Bab Aylen
+149. Guéliz <-> Daoudiate
+150. Guéliz <-> Mabrouka
+151. Guéliz <-> Massira (1-3)
+152. Guéliz <-> Hay Hassani
+153. Guéliz <-> M’hamid
+154. Guéliz <-> Socoma
+155. Guéliz <-> Iziki
+156. Guéliz <-> Azli
+157. Hivernage <-> Majorelle
+158. Hivernage <-> Palmeraie
+159. Hivernage <-> Semlalia
+160. Hivernage <-> Victor Hugo
+161. Hivernage <-> Targa
+162. Hivernage <-> Sidi Youssef Ben Ali
+163. Hivernage <-> Bab Aylen
+164. Hivernage <-> Daoudiate
+165. Hivernage <-> Mabrouka
+166. Hivernage <-> Massira (1-3)
+167. Hivernage <-> Hay Hassani
+168. Hivernage <-> M’hamid
+169. Hivernage <-> Socoma
+170. Hivernage <-> Iziki
+171. Hivernage <-> Azli
+172. Majorelle <-> Palmeraie
+173. Majorelle <-> Semlalia
+174. Majorelle <-> Victor Hugo
+175. Majorelle <-> Targa
+176. Majorelle <-> Sidi Youssef Ben Ali
+177. Majorelle <-> Bab Aylen
+178. Majorelle <-> Daoudiate
+179. Majorelle <-> Mabrouka
+180. Majorelle <-> Massira (1-3)
+181. Majorelle <-> Hay Hassani
+182. Majorelle <-> M’hamid
+183. Majorelle <-> Socoma
+184. Majorelle <-> Iziki
+185. Majorelle <-> Azli
+186. Palmeraie <-> Semlalia
+187. Palmeraie <-> Victor Hugo
+188. Palmeraie <-> Targa
+189. Palmeraie <-> Sidi Youssef Ben Ali
+190. Palmeraie <-> Bab Aylen
+191. Palmeraie <-> Daoudiate
+192. Palmeraie <-> Mabrouka
+193. Palmeraie <-> Massira (1-3)
+194. Palmeraie <-> Hay Hassani
+195. Palmeraie <-> M’hamid
+196. Palmeraie <-> Socoma
+197. Palmeraie <-> Iziki
+198. Palmeraie <-> Azli
+199. Semlalia <-> Victor Hugo
+200. Semlalia <-> Targa
+201. Semlalia <-> Sidi Youssef Ben Ali
+202. Semlalia <-> Bab Aylen
+203. Semlalia <-> Daoudiate
+204. Semlalia <-> Mabrouka
+205. Semlalia <-> Massira (1-3)
+206. Semlalia <-> Hay Hassani
+207. Semlalia <-> M’hamid
+208. Semlalia <-> Socoma
+209. Semlalia <-> Iziki
+210. Semlalia <-> Azli
+211. Victor Hugo <-> Targa
+212. Victor Hugo <-> Sidi Youssef Ben Ali
+213. Victor Hugo <-> Bab Aylen
+214. Victor Hugo <-> Daoudiate
+215. Victor Hugo <-> Mabrouka
+216. Victor Hugo <-> Massira (1-3)
+217. Victor Hugo <-> Hay Hassani
+218. Victor Hugo <-> M’hamid
+219. Victor Hugo <-> Socoma
+220. Victor Hugo <-> Iziki
+221. Victor Hugo <-> Azli
+222. Targa <-> Sidi Youssef Ben Ali
+223. Targa <-> Bab Aylen
+224. Targa <-> Daoudiate
+225. Targa <-> Mabrouka
+226. Targa <-> Massira (1-3)
+227. Targa <-> Hay Hassani
+228. Targa <-> M’hamid
+229. Targa <-> Socoma
+230. Targa <-> Iziki
+231. Targa <-> Azli
+232. Sidi Youssef Ben Ali <-> Bab Aylen
+233. Sidi Youssef Ben Ali <-> Daoudiate
+234. Sidi Youssef Ben Ali <-> Mabrouka
+235. Sidi Youssef Ben Ali <-> Massira (1-3)
+236. Sidi Youssef Ben Ali <-> Hay Hassani
+237. Sidi Youssef Ben Ali <-> M’hamid
+238. Sidi Youssef Ben Ali <-> Socoma
+239. Sidi Youssef Ben Ali <-> Iziki
+240. Sidi Youssef Ben Ali <-> Azli
+241. Bab Aylen <-> Daoudiate
+242. Bab Aylen <-> Mabrouka
+243. Bab Aylen <-> Massira (1-3)
+244. Bab Aylen <-> Hay Hassani
+245. Bab Aylen <-> M’hamid
+246. Bab Aylen <-> Socoma
+247. Bab Aylen <-> Iziki
+248. Bab Aylen <-> Azli
+249. Daoudiate <-> Mabrouka
+250. Daoudiate <-> Massira (1-3)
+251. Daoudiate <-> Hay Hassani
+252. Daoudiate <-> M’hamid
+253. Daoudiate <-> Socoma
+254. Daoudiate <-> Iziki
+255. Daoudiate <-> Azli
+256. Mabrouka <-> Massira (1-3)
+257. Mabrouka <-> Hay Hassani
+258. Mabrouka <-> M’hamid
+259. Mabrouka <-> Socoma
+260. Mabrouka <-> Iziki
+261. Mabrouka <-> Azli
+262. Massira (1-3) <-> Hay Hassani
+263. Massira (1-3) <-> M’hamid
+264. Massira (1-3) <-> Socoma
+265. Massira (1-3) <-> Iziki
+266. Massira (1-3) <-> Azli
+267. Hay Hassani <-> M’hamid
+268. Hay Hassani <-> Socoma
+269. Hay Hassani <-> Iziki
+270. Hay Hassani <-> Azli
+271. M’hamid <-> Socoma
+272. M’hamid <-> Iziki
+273. M’hamid <-> Azli
+274. Socoma <-> Iziki
+275. Socoma <-> Azli
+276. Iziki <-> Azli
+
+=== Essaouira (cityId: essaouira) | 10 neighborhoods | 45 pairs ===
+1. Médina Ancienne <-> Mellah
+2. Médina Ancienne <-> Bab Doukkala
+3. Médina Ancienne <-> Skala
+4. Médina Ancienne <-> Borj
+5. Médina Ancienne <-> Dunes
+6. Médina Ancienne <-> Diabat
+7. Médina Ancienne <-> Lagune
+8. Médina Ancienne <-> Ghazoua
+9. Médina Ancienne <-> Cité Al Mostaqbal
+10. Mellah <-> Bab Doukkala
+11. Mellah <-> Skala
+12. Mellah <-> Borj
+13. Mellah <-> Dunes
+14. Mellah <-> Diabat
+15. Mellah <-> Lagune
+16. Mellah <-> Ghazoua
+17. Mellah <-> Cité Al Mostaqbal
+18. Bab Doukkala <-> Skala
+19. Bab Doukkala <-> Borj
+20. Bab Doukkala <-> Dunes
+21. Bab Doukkala <-> Diabat
+22. Bab Doukkala <-> Lagune
+23. Bab Doukkala <-> Ghazoua
+24. Bab Doukkala <-> Cité Al Mostaqbal
+25. Skala <-> Borj
+26. Skala <-> Dunes
+27. Skala <-> Diabat
+28. Skala <-> Lagune
+29. Skala <-> Ghazoua
+30. Skala <-> Cité Al Mostaqbal
+31. Borj <-> Dunes
+32. Borj <-> Diabat
+33. Borj <-> Lagune
+34. Borj <-> Ghazoua
+35. Borj <-> Cité Al Mostaqbal
+36. Dunes <-> Diabat
+37. Dunes <-> Lagune
+38. Dunes <-> Ghazoua
+39. Dunes <-> Cité Al Mostaqbal
+40. Diabat <-> Lagune
+41. Diabat <-> Ghazoua
+42. Diabat <-> Cité Al Mostaqbal
+43. Lagune <-> Ghazoua
+44. Lagune <-> Cité Al Mostaqbal
+45. Ghazoua <-> Cité Al Mostaqbal
+
+=== Safi (cityId: safi) | 9 neighborhoods | 36 pairs ===
+1. Médina Ancienne <-> Sidi Bouzid
+2. Médina Ancienne <-> Port de Safi (Pottery Quarter)
+3. Médina Ancienne <-> Plateau
+4. Médina Ancienne <-> Biada
+5. Médina Ancienne <-> Jrifat
+6. Médina Ancienne <-> Hay Anas
+7. Médina Ancienne <-> Kawki
+8. Médina Ancienne <-> Hay Al Massira
+9. Sidi Bouzid <-> Port de Safi (Pottery Quarter)
+10. Sidi Bouzid <-> Plateau
+11. Sidi Bouzid <-> Biada
+12. Sidi Bouzid <-> Jrifat
+13. Sidi Bouzid <-> Hay Anas
+14. Sidi Bouzid <-> Kawki
+15. Sidi Bouzid <-> Hay Al Massira
+16. Port de Safi (Pottery Quarter) <-> Plateau
+17. Port de Safi (Pottery Quarter) <-> Biada
+18. Port de Safi (Pottery Quarter) <-> Jrifat
+19. Port de Safi (Pottery Quarter) <-> Hay Anas
+20. Port de Safi (Pottery Quarter) <-> Kawki
+21. Port de Safi (Pottery Quarter) <-> Hay Al Massira
+22. Plateau <-> Biada
+23. Plateau <-> Jrifat
+24. Plateau <-> Hay Anas
+25. Plateau <-> Kawki
+26. Plateau <-> Hay Al Massira
+27. Biada <-> Jrifat
+28. Biada <-> Hay Anas
+29. Biada <-> Kawki
+30. Biada <-> Hay Al Massira
+31. Jrifat <-> Hay Anas
+32. Jrifat <-> Kawki
+33. Jrifat <-> Hay Al Massira
+34. Hay Anas <-> Kawki
+35. Hay Anas <-> Hay Al Massira
+36. Kawki <-> Hay Al Massira
+
+=== Tahannaout (cityId: tahannaout) | 4 neighborhoods | 6 pairs ===
+1. Douar El Ghezoua (High Atlas ecotourism & lodges) <-> Centre-Ville
+2. Douar El Ghezoua (High Atlas ecotourism & lodges) <-> Douar Bouzguen
+3. Douar El Ghezoua (High Atlas ecotourism & lodges) <-> Hay Al Massira
+4. Centre-Ville <-> Douar Bouzguen
+5. Centre-Ville <-> Hay Al Massira
+6. Douar Bouzguen <-> Hay Al Massira
+
+=== Ben Guerir (cityId: ben_guerir) | 5 neighborhoods | 10 pairs ===
+1. Ville Verte Mohammed VI (UM6P) <-> Centre-Ville
+2. Ville Verte Mohammed VI (UM6P) <-> Hay Al Wahda
+3. Ville Verte Mohammed VI (UM6P) <-> Hay Al Qods
+4. Ville Verte Mohammed VI (UM6P) <-> Hay Al Amal
+5. Centre-Ville <-> Hay Al Wahda
+6. Centre-Ville <-> Hay Al Qods
+7. Centre-Ville <-> Hay Al Amal
+8. Hay Al Wahda <-> Hay Al Qods
+9. Hay Al Wahda <-> Hay Al Amal
+10. Hay Al Qods <-> Hay Al Amal
+
+=== El Kelâa des Sraghna (cityId: el_kelaa_des_sraghna) | 6 neighborhoods | 15 pairs ===
+1. Centre-Ville <-> Hay Al Qods
+2. Centre-Ville <-> Hay Al Massira
+3. Centre-Ville <-> Bouâm
+4. Centre-Ville <-> Hay Al Amal
+5. Centre-Ville <-> Hay Al Hanaa
+6. Hay Al Qods <-> Hay Al Massira
+7. Hay Al Qods <-> Bouâm
+8. Hay Al Qods <-> Hay Al Amal
+9. Hay Al Qods <-> Hay Al Hanaa
+10. Hay Al Massira <-> Bouâm
+11. Hay Al Massira <-> Hay Al Amal
+12. Hay Al Massira <-> Hay Al Hanaa
+13. Bouâm <-> Hay Al Amal
+14. Bouâm <-> Hay Al Hanaa
+15. Hay Al Amal <-> Hay Al Hanaa
+
+=== Youssoufia (cityId: youssoufia) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Hay OCP
+2. Centre-Ville <-> Hay Al Amal
+3. Centre-Ville <-> Hay Al Massira
+4. Centre-Ville <-> Hay Al Qods
+5. Hay OCP <-> Hay Al Amal
+6. Hay OCP <-> Hay Al Massira
+7. Hay OCP <-> Hay Al Qods
+8. Hay Al Amal <-> Hay Al Massira
+9. Hay Al Amal <-> Hay Al Qods
+10. Hay Al Massira <-> Hay Al Qods
+
+=== Chichaoua (cityId: chichaoua) | 4 neighborhoods | 6 pairs ===
+1. Centre-Ville <-> Hay Al Massira
+2. Centre-Ville <-> Hay Al Wahda
+3. Centre-Ville <-> Hay Al Khair
+4. Hay Al Massira <-> Hay Al Wahda
+5. Hay Al Massira <-> Hay Al Khair
+6. Hay Al Wahda <-> Hay Al Khair
+
+=== Tanger (cityId: tanger) | 20 neighborhoods | 190 pairs ===
+1. Grand Socco <-> Petit Socco
+2. Grand Socco <-> Marshan
+3. Grand Socco <-> Kasbah
+4. Grand Socco <-> Malabata
+5. Grand Socco <-> Achakkar
+6. Grand Socco <-> Iberia
+7. Grand Socco <-> Centre-Ville
+8. Grand Socco <-> Tanja Balia
+9. Grand Socco <-> Val Fleuri
+10. Grand Socco <-> Drissia
+11. Grand Socco <-> Souani
+12. Grand Socco <-> Bir Chifa
+13. Grand Socco <-> Hay El Majd
+14. Grand Socco <-> Benkirane
+15. Grand Socco <-> Mghogha
+16. Grand Socco <-> Casabarata
+17. Grand Socco <-> Branès
+18. Grand Socco <-> Mesnana
+19. Grand Socco <-> Boukhalef
+20. Petit Socco <-> Marshan
+21. Petit Socco <-> Kasbah
+22. Petit Socco <-> Malabata
+23. Petit Socco <-> Achakkar
+24. Petit Socco <-> Iberia
+25. Petit Socco <-> Centre-Ville
+26. Petit Socco <-> Tanja Balia
+27. Petit Socco <-> Val Fleuri
+28. Petit Socco <-> Drissia
+29. Petit Socco <-> Souani
+30. Petit Socco <-> Bir Chifa
+31. Petit Socco <-> Hay El Majd
+32. Petit Socco <-> Benkirane
+33. Petit Socco <-> Mghogha
+34. Petit Socco <-> Casabarata
+35. Petit Socco <-> Branès
+36. Petit Socco <-> Mesnana
+37. Petit Socco <-> Boukhalef
+38. Marshan <-> Kasbah
+39. Marshan <-> Malabata
+40. Marshan <-> Achakkar
+41. Marshan <-> Iberia
+42. Marshan <-> Centre-Ville
+43. Marshan <-> Tanja Balia
+44. Marshan <-> Val Fleuri
+45. Marshan <-> Drissia
+46. Marshan <-> Souani
+47. Marshan <-> Bir Chifa
+48. Marshan <-> Hay El Majd
+49. Marshan <-> Benkirane
+50. Marshan <-> Mghogha
+51. Marshan <-> Casabarata
+52. Marshan <-> Branès
+53. Marshan <-> Mesnana
+54. Marshan <-> Boukhalef
+55. Kasbah <-> Malabata
+56. Kasbah <-> Achakkar
+57. Kasbah <-> Iberia
+58. Kasbah <-> Centre-Ville
+59. Kasbah <-> Tanja Balia
+60. Kasbah <-> Val Fleuri
+61. Kasbah <-> Drissia
+62. Kasbah <-> Souani
+63. Kasbah <-> Bir Chifa
+64. Kasbah <-> Hay El Majd
+65. Kasbah <-> Benkirane
+66. Kasbah <-> Mghogha
+67. Kasbah <-> Casabarata
+68. Kasbah <-> Branès
+69. Kasbah <-> Mesnana
+70. Kasbah <-> Boukhalef
+71. Malabata <-> Achakkar
+72. Malabata <-> Iberia
+73. Malabata <-> Centre-Ville
+74. Malabata <-> Tanja Balia
+75. Malabata <-> Val Fleuri
+76. Malabata <-> Drissia
+77. Malabata <-> Souani
+78. Malabata <-> Bir Chifa
+79. Malabata <-> Hay El Majd
+80. Malabata <-> Benkirane
+81. Malabata <-> Mghogha
+82. Malabata <-> Casabarata
+83. Malabata <-> Branès
+84. Malabata <-> Mesnana
+85. Malabata <-> Boukhalef
+86. Achakkar <-> Iberia
+87. Achakkar <-> Centre-Ville
+88. Achakkar <-> Tanja Balia
+89. Achakkar <-> Val Fleuri
+90. Achakkar <-> Drissia
+91. Achakkar <-> Souani
+92. Achakkar <-> Bir Chifa
+93. Achakkar <-> Hay El Majd
+94. Achakkar <-> Benkirane
+95. Achakkar <-> Mghogha
+96. Achakkar <-> Casabarata
+97. Achakkar <-> Branès
+98. Achakkar <-> Mesnana
+99. Achakkar <-> Boukhalef
+100. Iberia <-> Centre-Ville
+101. Iberia <-> Tanja Balia
+102. Iberia <-> Val Fleuri
+103. Iberia <-> Drissia
+104. Iberia <-> Souani
+105. Iberia <-> Bir Chifa
+106. Iberia <-> Hay El Majd
+107. Iberia <-> Benkirane
+108. Iberia <-> Mghogha
+109. Iberia <-> Casabarata
+110. Iberia <-> Branès
+111. Iberia <-> Mesnana
+112. Iberia <-> Boukhalef
+113. Centre-Ville <-> Tanja Balia
+114. Centre-Ville <-> Val Fleuri
+115. Centre-Ville <-> Drissia
+116. Centre-Ville <-> Souani
+117. Centre-Ville <-> Bir Chifa
+118. Centre-Ville <-> Hay El Majd
+119. Centre-Ville <-> Benkirane
+120. Centre-Ville <-> Mghogha
+121. Centre-Ville <-> Casabarata
+122. Centre-Ville <-> Branès
+123. Centre-Ville <-> Mesnana
+124. Centre-Ville <-> Boukhalef
+125. Tanja Balia <-> Val Fleuri
+126. Tanja Balia <-> Drissia
+127. Tanja Balia <-> Souani
+128. Tanja Balia <-> Bir Chifa
+129. Tanja Balia <-> Hay El Majd
+130. Tanja Balia <-> Benkirane
+131. Tanja Balia <-> Mghogha
+132. Tanja Balia <-> Casabarata
+133. Tanja Balia <-> Branès
+134. Tanja Balia <-> Mesnana
+135. Tanja Balia <-> Boukhalef
+136. Val Fleuri <-> Drissia
+137. Val Fleuri <-> Souani
+138. Val Fleuri <-> Bir Chifa
+139. Val Fleuri <-> Hay El Majd
+140. Val Fleuri <-> Benkirane
+141. Val Fleuri <-> Mghogha
+142. Val Fleuri <-> Casabarata
+143. Val Fleuri <-> Branès
+144. Val Fleuri <-> Mesnana
+145. Val Fleuri <-> Boukhalef
+146. Drissia <-> Souani
+147. Drissia <-> Bir Chifa
+148. Drissia <-> Hay El Majd
+149. Drissia <-> Benkirane
+150. Drissia <-> Mghogha
+151. Drissia <-> Casabarata
+152. Drissia <-> Branès
+153. Drissia <-> Mesnana
+154. Drissia <-> Boukhalef
+155. Souani <-> Bir Chifa
+156. Souani <-> Hay El Majd
+157. Souani <-> Benkirane
+158. Souani <-> Mghogha
+159. Souani <-> Casabarata
+160. Souani <-> Branès
+161. Souani <-> Mesnana
+162. Souani <-> Boukhalef
+163. Bir Chifa <-> Hay El Majd
+164. Bir Chifa <-> Benkirane
+165. Bir Chifa <-> Mghogha
+166. Bir Chifa <-> Casabarata
+167. Bir Chifa <-> Branès
+168. Bir Chifa <-> Mesnana
+169. Bir Chifa <-> Boukhalef
+170. Hay El Majd <-> Benkirane
+171. Hay El Majd <-> Mghogha
+172. Hay El Majd <-> Casabarata
+173. Hay El Majd <-> Branès
+174. Hay El Majd <-> Mesnana
+175. Hay El Majd <-> Boukhalef
+176. Benkirane <-> Mghogha
+177. Benkirane <-> Casabarata
+178. Benkirane <-> Branès
+179. Benkirane <-> Mesnana
+180. Benkirane <-> Boukhalef
+181. Mghogha <-> Casabarata
+182. Mghogha <-> Branès
+183. Mghogha <-> Mesnana
+184. Mghogha <-> Boukhalef
+185. Casabarata <-> Branès
+186. Casabarata <-> Mesnana
+187. Casabarata <-> Boukhalef
+188. Branès <-> Mesnana
+189. Branès <-> Boukhalef
+190. Mesnana <-> Boukhalef
+
+=== Chefchaouen (cityId: chefchaouen) | 7 neighborhoods | 21 pairs ===
+1. Outa El Hammam <-> Souika
+2. Outa El Hammam <-> El Ayoun
+3. Outa El Hammam <-> Al Kharrazine
+4. Outa El Hammam <-> Bab Souq
+5. Outa El Hammam <-> Ain Haouzi
+6. Outa El Hammam <-> Hassan I
+7. Souika <-> El Ayoun
+8. Souika <-> Al Kharrazine
+9. Souika <-> Bab Souq
+10. Souika <-> Ain Haouzi
+11. Souika <-> Hassan I
+12. El Ayoun <-> Al Kharrazine
+13. El Ayoun <-> Bab Souq
+14. El Ayoun <-> Ain Haouzi
+15. El Ayoun <-> Hassan I
+16. Al Kharrazine <-> Bab Souq
+17. Al Kharrazine <-> Ain Haouzi
+18. Al Kharrazine <-> Hassan I
+19. Bab Souq <-> Ain Haouzi
+20. Bab Souq <-> Hassan I
+21. Ain Haouzi <-> Hassan I
+
+=== Tétouan (cityId: tetouan) | 10 neighborhoods | 45 pairs ===
+1. Médina Ancienne <-> Ensanche
+2. Médina Ancienne <-> Wilaya
+3. Médina Ancienne <-> Saniat Rmel
+4. Médina Ancienne <-> Kitane
+5. Médina Ancienne <-> Touabel
+6. Médina Ancienne <-> Coelma
+7. Médina Ancienne <-> M’hannech I & II
+8. Médina Ancienne <-> Somal
+9. Médina Ancienne <-> Safir
+10. Ensanche <-> Wilaya
+11. Ensanche <-> Saniat Rmel
+12. Ensanche <-> Kitane
+13. Ensanche <-> Touabel
+14. Ensanche <-> Coelma
+15. Ensanche <-> M’hannech I & II
+16. Ensanche <-> Somal
+17. Ensanche <-> Safir
+18. Wilaya <-> Saniat Rmel
+19. Wilaya <-> Kitane
+20. Wilaya <-> Touabel
+21. Wilaya <-> Coelma
+22. Wilaya <-> M’hannech I & II
+23. Wilaya <-> Somal
+24. Wilaya <-> Safir
+25. Saniat Rmel <-> Kitane
+26. Saniat Rmel <-> Touabel
+27. Saniat Rmel <-> Coelma
+28. Saniat Rmel <-> M’hannech I & II
+29. Saniat Rmel <-> Somal
+30. Saniat Rmel <-> Safir
+31. Kitane <-> Touabel
+32. Kitane <-> Coelma
+33. Kitane <-> M’hannech I & II
+34. Kitane <-> Somal
+35. Kitane <-> Safir
+36. Touabel <-> Coelma
+37. Touabel <-> M’hannech I & II
+38. Touabel <-> Somal
+39. Touabel <-> Safir
+40. Coelma <-> M’hannech I & II
+41. Coelma <-> Somal
+42. Coelma <-> Safir
+43. M’hannech I & II <-> Somal
+44. M’hannech I & II <-> Safir
+45. Somal <-> Safir
+
+=== Assilah (cityId: assilah) | 5 neighborhoods | 10 pairs ===
+1. Médina Historique <-> Lalla Rahma
+2. Médina Historique <-> Al Bassatine
+3. Médina Historique <-> Zillil
+4. Médina Historique <-> Hay Al Massira
+5. Lalla Rahma <-> Al Bassatine
+6. Lalla Rahma <-> Zillil
+7. Lalla Rahma <-> Hay Al Massira
+8. Al Bassatine <-> Zillil
+9. Al Bassatine <-> Hay Al Massira
+10. Zillil <-> Hay Al Massira
+
+=== M’diq (cityId: m_diq) | 6 neighborhoods | 15 pairs ===
+1. Port <-> Plage Miramar
+2. Port <-> Rincón
+3. Port <-> Centre-Ville
+4. Port <-> Hay Al Amal
+5. Port <-> Cité Militaire
+6. Plage Miramar <-> Rincón
+7. Plage Miramar <-> Centre-Ville
+8. Plage Miramar <-> Hay Al Amal
+9. Plage Miramar <-> Cité Militaire
+10. Rincón <-> Centre-Ville
+11. Rincón <-> Hay Al Amal
+12. Rincón <-> Cité Militaire
+13. Centre-Ville <-> Hay Al Amal
+14. Centre-Ville <-> Cité Militaire
+15. Hay Al Amal <-> Cité Militaire
+
+=== Al Hoceïma (cityId: al_hoceima) | 8 neighborhoods | 28 pairs ===
+1. Calabonita <-> Moroviejo
+2. Calabonita <-> Tala Youssef
+3. Calabonita <-> Mirador
+4. Calabonita <-> Port
+5. Calabonita <-> Bario Brirro
+6. Calabonita <-> Hay Menzeh
+7. Calabonita <-> Hay Romman
+8. Moroviejo <-> Tala Youssef
+9. Moroviejo <-> Mirador
+10. Moroviejo <-> Port
+11. Moroviejo <-> Bario Brirro
+12. Moroviejo <-> Hay Menzeh
+13. Moroviejo <-> Hay Romman
+14. Tala Youssef <-> Mirador
+15. Tala Youssef <-> Port
+16. Tala Youssef <-> Bario Brirro
+17. Tala Youssef <-> Hay Menzeh
+18. Tala Youssef <-> Hay Romman
+19. Mirador <-> Port
+20. Mirador <-> Bario Brirro
+21. Mirador <-> Hay Menzeh
+22. Mirador <-> Hay Romman
+23. Port <-> Bario Brirro
+24. Port <-> Hay Menzeh
+25. Port <-> Hay Romman
+26. Bario Brirro <-> Hay Menzeh
+27. Bario Brirro <-> Hay Romman
+28. Hay Menzeh <-> Hay Romman
+
+=== Martil (cityId: martil) | 6 neighborhoods | 15 pairs ===
+1. Miramar <-> Front de Mer
+2. Miramar <-> Chbar
+3. Miramar <-> Oum Kalthoum
+4. Miramar <-> Hay Kora
+5. Miramar <-> Cité Universitaire
+6. Front de Mer <-> Chbar
+7. Front de Mer <-> Oum Kalthoum
+8. Front de Mer <-> Hay Kora
+9. Front de Mer <-> Cité Universitaire
+10. Chbar <-> Oum Kalthoum
+11. Chbar <-> Hay Kora
+12. Chbar <-> Cité Universitaire
+13. Oum Kalthoum <-> Hay Kora
+14. Oum Kalthoum <-> Cité Universitaire
+15. Hay Kora <-> Cité Universitaire
+
+=== Fnideq (cityId: fnideq) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Bab Sebta (Border market)
+2. Centre-Ville <-> Hay Al Wahda
+3. Centre-Ville <-> Hay El Andalous
+4. Centre-Ville <-> Hay Al Matar
+5. Bab Sebta (Border market) <-> Hay Al Wahda
+6. Bab Sebta (Border market) <-> Hay El Andalous
+7. Bab Sebta (Border market) <-> Hay Al Matar
+8. Hay Al Wahda <-> Hay El Andalous
+9. Hay Al Wahda <-> Hay Al Matar
+10. Hay El Andalous <-> Hay Al Matar
+
+=== Larache (cityId: larache) | 9 neighborhoods | 36 pairs ===
+1. Médina <-> Port
+2. Médina <-> Balcon Atlantico
+3. Médina <-> Centre-Ville
+4. Médina <-> Al Manar
+5. Médina <-> Hay Salam
+6. Médina <-> Maghreb Al Jadid
+7. Médina <-> Hay Chaâbi
+8. Médina <-> Oulad Hmid
+9. Port <-> Balcon Atlantico
+10. Port <-> Centre-Ville
+11. Port <-> Al Manar
+12. Port <-> Hay Salam
+13. Port <-> Maghreb Al Jadid
+14. Port <-> Hay Chaâbi
+15. Port <-> Oulad Hmid
+16. Balcon Atlantico <-> Centre-Ville
+17. Balcon Atlantico <-> Al Manar
+18. Balcon Atlantico <-> Hay Salam
+19. Balcon Atlantico <-> Maghreb Al Jadid
+20. Balcon Atlantico <-> Hay Chaâbi
+21. Balcon Atlantico <-> Oulad Hmid
+22. Centre-Ville <-> Al Manar
+23. Centre-Ville <-> Hay Salam
+24. Centre-Ville <-> Maghreb Al Jadid
+25. Centre-Ville <-> Hay Chaâbi
+26. Centre-Ville <-> Oulad Hmid
+27. Al Manar <-> Hay Salam
+28. Al Manar <-> Maghreb Al Jadid
+29. Al Manar <-> Hay Chaâbi
+30. Al Manar <-> Oulad Hmid
+31. Hay Salam <-> Maghreb Al Jadid
+32. Hay Salam <-> Hay Chaâbi
+33. Hay Salam <-> Oulad Hmid
+34. Maghreb Al Jadid <-> Hay Chaâbi
+35. Maghreb Al Jadid <-> Oulad Hmid
+36. Hay Chaâbi <-> Oulad Hmid
+
+=== Ouezzane (cityId: ouezzane) | 5 neighborhoods | 10 pairs ===
+1. Dar Dmana <-> Hay Zaouia
+2. Dar Dmana <-> Médina Ancienne
+3. Dar Dmana <-> Hay Al Massira
+4. Dar Dmana <-> Bab Fès
+5. Hay Zaouia <-> Médina Ancienne
+6. Hay Zaouia <-> Hay Al Massira
+7. Hay Zaouia <-> Bab Fès
+8. Médina Ancienne <-> Hay Al Massira
+9. Médina Ancienne <-> Bab Fès
+10. Hay Al Massira <-> Bab Fès
+
+=== Ksar El Kébir (cityId: ksar_el_kebir) | 6 neighborhoods | 15 pairs ===
+1. Médina Ancienne <-> Bab El Oued
+2. Médina Ancienne <-> Hay Al Qods
+3. Médina Ancienne <-> Oulad Hmid
+4. Médina Ancienne <-> Hay Salam
+5. Médina Ancienne <-> Chariâ
+6. Bab El Oued <-> Hay Al Qods
+7. Bab El Oued <-> Oulad Hmid
+8. Bab El Oued <-> Hay Salam
+9. Bab El Oued <-> Chariâ
+10. Hay Al Qods <-> Oulad Hmid
+11. Hay Al Qods <-> Hay Salam
+12. Hay Al Qods <-> Chariâ
+13. Oulad Hmid <-> Hay Salam
+14. Oulad Hmid <-> Chariâ
+15. Hay Salam <-> Chariâ
+
+=== Fès (cityId: fes) | 19 neighborhoods | 171 pairs ===
+1. Fès El Bali <-> R’cif
+2. Fès El Bali <-> Batha
+3. Fès El Bali <-> Bab Bou Jeloud
+4. Fès El Bali <-> Mellah
+5. Fès El Bali <-> Fès Jdid
+6. Fès El Bali <-> Ville Nouvelle
+7. Fès El Bali <-> Agdal
+8. Fès El Bali <-> Atlas
+9. Fès El Bali <-> Champs de Course
+10. Fès El Bali <-> Narjiss
+11. Fès El Bali <-> Mont Fleuri
+12. Fès El Bali <-> Saïss
+13. Fès El Bali <-> Bab Ftouh
+14. Fès El Bali <-> Sidi Boujida
+15. Fès El Bali <-> Zouagha
+16. Fès El Bali <-> Bensouda
+17. Fès El Bali <-> Ain Kadous
+18. Fès El Bali <-> Dhar Mehraz
+19. R’cif <-> Batha
+20. R’cif <-> Bab Bou Jeloud
+21. R’cif <-> Mellah
+22. R’cif <-> Fès Jdid
+23. R’cif <-> Ville Nouvelle
+24. R’cif <-> Agdal
+25. R’cif <-> Atlas
+26. R’cif <-> Champs de Course
+27. R’cif <-> Narjiss
+28. R’cif <-> Mont Fleuri
+29. R’cif <-> Saïss
+30. R’cif <-> Bab Ftouh
+31. R’cif <-> Sidi Boujida
+32. R’cif <-> Zouagha
+33. R’cif <-> Bensouda
+34. R’cif <-> Ain Kadous
+35. R’cif <-> Dhar Mehraz
+36. Batha <-> Bab Bou Jeloud
+37. Batha <-> Mellah
+38. Batha <-> Fès Jdid
+39. Batha <-> Ville Nouvelle
+40. Batha <-> Agdal
+41. Batha <-> Atlas
+42. Batha <-> Champs de Course
+43. Batha <-> Narjiss
+44. Batha <-> Mont Fleuri
+45. Batha <-> Saïss
+46. Batha <-> Bab Ftouh
+47. Batha <-> Sidi Boujida
+48. Batha <-> Zouagha
+49. Batha <-> Bensouda
+50. Batha <-> Ain Kadous
+51. Batha <-> Dhar Mehraz
+52. Bab Bou Jeloud <-> Mellah
+53. Bab Bou Jeloud <-> Fès Jdid
+54. Bab Bou Jeloud <-> Ville Nouvelle
+55. Bab Bou Jeloud <-> Agdal
+56. Bab Bou Jeloud <-> Atlas
+57. Bab Bou Jeloud <-> Champs de Course
+58. Bab Bou Jeloud <-> Narjiss
+59. Bab Bou Jeloud <-> Mont Fleuri
+60. Bab Bou Jeloud <-> Saïss
+61. Bab Bou Jeloud <-> Bab Ftouh
+62. Bab Bou Jeloud <-> Sidi Boujida
+63. Bab Bou Jeloud <-> Zouagha
+64. Bab Bou Jeloud <-> Bensouda
+65. Bab Bou Jeloud <-> Ain Kadous
+66. Bab Bou Jeloud <-> Dhar Mehraz
+67. Mellah <-> Fès Jdid
+68. Mellah <-> Ville Nouvelle
+69. Mellah <-> Agdal
+70. Mellah <-> Atlas
+71. Mellah <-> Champs de Course
+72. Mellah <-> Narjiss
+73. Mellah <-> Mont Fleuri
+74. Mellah <-> Saïss
+75. Mellah <-> Bab Ftouh
+76. Mellah <-> Sidi Boujida
+77. Mellah <-> Zouagha
+78. Mellah <-> Bensouda
+79. Mellah <-> Ain Kadous
+80. Mellah <-> Dhar Mehraz
+81. Fès Jdid <-> Ville Nouvelle
+82. Fès Jdid <-> Agdal
+83. Fès Jdid <-> Atlas
+84. Fès Jdid <-> Champs de Course
+85. Fès Jdid <-> Narjiss
+86. Fès Jdid <-> Mont Fleuri
+87. Fès Jdid <-> Saïss
+88. Fès Jdid <-> Bab Ftouh
+89. Fès Jdid <-> Sidi Boujida
+90. Fès Jdid <-> Zouagha
+91. Fès Jdid <-> Bensouda
+92. Fès Jdid <-> Ain Kadous
+93. Fès Jdid <-> Dhar Mehraz
+94. Ville Nouvelle <-> Agdal
+95. Ville Nouvelle <-> Atlas
+96. Ville Nouvelle <-> Champs de Course
+97. Ville Nouvelle <-> Narjiss
+98. Ville Nouvelle <-> Mont Fleuri
+99. Ville Nouvelle <-> Saïss
+100. Ville Nouvelle <-> Bab Ftouh
+101. Ville Nouvelle <-> Sidi Boujida
+102. Ville Nouvelle <-> Zouagha
+103. Ville Nouvelle <-> Bensouda
+104. Ville Nouvelle <-> Ain Kadous
+105. Ville Nouvelle <-> Dhar Mehraz
+106. Agdal <-> Atlas
+107. Agdal <-> Champs de Course
+108. Agdal <-> Narjiss
+109. Agdal <-> Mont Fleuri
+110. Agdal <-> Saïss
+111. Agdal <-> Bab Ftouh
+112. Agdal <-> Sidi Boujida
+113. Agdal <-> Zouagha
+114. Agdal <-> Bensouda
+115. Agdal <-> Ain Kadous
+116. Agdal <-> Dhar Mehraz
+117. Atlas <-> Champs de Course
+118. Atlas <-> Narjiss
+119. Atlas <-> Mont Fleuri
+120. Atlas <-> Saïss
+121. Atlas <-> Bab Ftouh
+122. Atlas <-> Sidi Boujida
+123. Atlas <-> Zouagha
+124. Atlas <-> Bensouda
+125. Atlas <-> Ain Kadous
+126. Atlas <-> Dhar Mehraz
+127. Champs de Course <-> Narjiss
+128. Champs de Course <-> Mont Fleuri
+129. Champs de Course <-> Saïss
+130. Champs de Course <-> Bab Ftouh
+131. Champs de Course <-> Sidi Boujida
+132. Champs de Course <-> Zouagha
+133. Champs de Course <-> Bensouda
+134. Champs de Course <-> Ain Kadous
+135. Champs de Course <-> Dhar Mehraz
+136. Narjiss <-> Mont Fleuri
+137. Narjiss <-> Saïss
+138. Narjiss <-> Bab Ftouh
+139. Narjiss <-> Sidi Boujida
+140. Narjiss <-> Zouagha
+141. Narjiss <-> Bensouda
+142. Narjiss <-> Ain Kadous
+143. Narjiss <-> Dhar Mehraz
+144. Mont Fleuri <-> Saïss
+145. Mont Fleuri <-> Bab Ftouh
+146. Mont Fleuri <-> Sidi Boujida
+147. Mont Fleuri <-> Zouagha
+148. Mont Fleuri <-> Bensouda
+149. Mont Fleuri <-> Ain Kadous
+150. Mont Fleuri <-> Dhar Mehraz
+151. Saïss <-> Bab Ftouh
+152. Saïss <-> Sidi Boujida
+153. Saïss <-> Zouagha
+154. Saïss <-> Bensouda
+155. Saïss <-> Ain Kadous
+156. Saïss <-> Dhar Mehraz
+157. Bab Ftouh <-> Sidi Boujida
+158. Bab Ftouh <-> Zouagha
+159. Bab Ftouh <-> Bensouda
+160. Bab Ftouh <-> Ain Kadous
+161. Bab Ftouh <-> Dhar Mehraz
+162. Sidi Boujida <-> Zouagha
+163. Sidi Boujida <-> Bensouda
+164. Sidi Boujida <-> Ain Kadous
+165. Sidi Boujida <-> Dhar Mehraz
+166. Zouagha <-> Bensouda
+167. Zouagha <-> Ain Kadous
+168. Zouagha <-> Dhar Mehraz
+169. Bensouda <-> Ain Kadous
+170. Bensouda <-> Dhar Mehraz
+171. Ain Kadous <-> Dhar Mehraz
+
+=== Meknès (cityId: meknes) | 14 neighborhoods | 91 pairs ===
+1. Médina Ancienne <-> Rouamzine
+2. Médina Ancienne <-> Agdal
+3. Médina Ancienne <-> Hamria
+4. Médina Ancienne <-> Belle-Vue
+5. Médina Ancienne <-> Marjane
+6. Médina Ancienne <-> Plaisance
+7. Médina Ancienne <-> Mansour
+8. Médina Ancienne <-> Bassatine
+9. Médina Ancienne <-> Sidi Bouzekri
+10. Médina Ancienne <-> Kamilia
+11. Médina Ancienne <-> Toulal
+12. Médina Ancienne <-> Ouislane
+13. Médina Ancienne <-> Wjeh Arouss
+14. Rouamzine <-> Agdal
+15. Rouamzine <-> Hamria
+16. Rouamzine <-> Belle-Vue
+17. Rouamzine <-> Marjane
+18. Rouamzine <-> Plaisance
+19. Rouamzine <-> Mansour
+20. Rouamzine <-> Bassatine
+21. Rouamzine <-> Sidi Bouzekri
+22. Rouamzine <-> Kamilia
+23. Rouamzine <-> Toulal
+24. Rouamzine <-> Ouislane
+25. Rouamzine <-> Wjeh Arouss
+26. Agdal <-> Hamria
+27. Agdal <-> Belle-Vue
+28. Agdal <-> Marjane
+29. Agdal <-> Plaisance
+30. Agdal <-> Mansour
+31. Agdal <-> Bassatine
+32. Agdal <-> Sidi Bouzekri
+33. Agdal <-> Kamilia
+34. Agdal <-> Toulal
+35. Agdal <-> Ouislane
+36. Agdal <-> Wjeh Arouss
+37. Hamria <-> Belle-Vue
+38. Hamria <-> Marjane
+39. Hamria <-> Plaisance
+40. Hamria <-> Mansour
+41. Hamria <-> Bassatine
+42. Hamria <-> Sidi Bouzekri
+43. Hamria <-> Kamilia
+44. Hamria <-> Toulal
+45. Hamria <-> Ouislane
+46. Hamria <-> Wjeh Arouss
+47. Belle-Vue <-> Marjane
+48. Belle-Vue <-> Plaisance
+49. Belle-Vue <-> Mansour
+50. Belle-Vue <-> Bassatine
+51. Belle-Vue <-> Sidi Bouzekri
+52. Belle-Vue <-> Kamilia
+53. Belle-Vue <-> Toulal
+54. Belle-Vue <-> Ouislane
+55. Belle-Vue <-> Wjeh Arouss
+56. Marjane <-> Plaisance
+57. Marjane <-> Mansour
+58. Marjane <-> Bassatine
+59. Marjane <-> Sidi Bouzekri
+60. Marjane <-> Kamilia
+61. Marjane <-> Toulal
+62. Marjane <-> Ouislane
+63. Marjane <-> Wjeh Arouss
+64. Plaisance <-> Mansour
+65. Plaisance <-> Bassatine
+66. Plaisance <-> Sidi Bouzekri
+67. Plaisance <-> Kamilia
+68. Plaisance <-> Toulal
+69. Plaisance <-> Ouislane
+70. Plaisance <-> Wjeh Arouss
+71. Mansour <-> Bassatine
+72. Mansour <-> Sidi Bouzekri
+73. Mansour <-> Kamilia
+74. Mansour <-> Toulal
+75. Mansour <-> Ouislane
+76. Mansour <-> Wjeh Arouss
+77. Bassatine <-> Sidi Bouzekri
+78. Bassatine <-> Kamilia
+79. Bassatine <-> Toulal
+80. Bassatine <-> Ouislane
+81. Bassatine <-> Wjeh Arouss
+82. Sidi Bouzekri <-> Kamilia
+83. Sidi Bouzekri <-> Toulal
+84. Sidi Bouzekri <-> Ouislane
+85. Sidi Bouzekri <-> Wjeh Arouss
+86. Kamilia <-> Toulal
+87. Kamilia <-> Ouislane
+88. Kamilia <-> Wjeh Arouss
+89. Toulal <-> Ouislane
+90. Toulal <-> Wjeh Arouss
+91. Ouislane <-> Wjeh Arouss
+
+=== Ifrane (cityId: ifrane) | 6 neighborhoods | 15 pairs ===
+1. Centre-Ville (Chalet) <-> Michlifen
+2. Centre-Ville (Chalet) <-> Ain Vittel
+3. Centre-Ville (Chalet) <-> Hay Riad
+4. Centre-Ville (Chalet) <-> Résidence Royale
+5. Centre-Ville (Chalet) <-> Hay Atlas
+6. Michlifen <-> Ain Vittel
+7. Michlifen <-> Hay Riad
+8. Michlifen <-> Résidence Royale
+9. Michlifen <-> Hay Atlas
+10. Ain Vittel <-> Hay Riad
+11. Ain Vittel <-> Résidence Royale
+12. Ain Vittel <-> Hay Atlas
+13. Hay Riad <-> Résidence Royale
+14. Hay Riad <-> Hay Atlas
+15. Résidence Royale <-> Hay Atlas
+
+=== Azrou (cityId: azrou) | 6 neighborhoods | 15 pairs ===
+1. Médina Ancienne <-> Ahadaf (Cedar forest gateway)
+2. Médina Ancienne <-> Tizi
+3. Médina Ancienne <-> Hay Al Massira
+4. Médina Ancienne <-> Tiqnit
+5. Médina Ancienne <-> Hay Salam
+6. Ahadaf (Cedar forest gateway) <-> Tizi
+7. Ahadaf (Cedar forest gateway) <-> Hay Al Massira
+8. Ahadaf (Cedar forest gateway) <-> Tiqnit
+9. Ahadaf (Cedar forest gateway) <-> Hay Salam
+10. Tizi <-> Hay Al Massira
+11. Tizi <-> Tiqnit
+12. Tizi <-> Hay Salam
+13. Hay Al Massira <-> Tiqnit
+14. Hay Al Massira <-> Hay Salam
+15. Tiqnit <-> Hay Salam
+
+=== Moulay Yacoub (cityId: moulay_yacoub) | 3 neighborhoods | 3 pairs ===
+1. Centre Thermal <-> Quartier Kasbah
+2. Centre Thermal <-> Hay Al Amal
+3. Quartier Kasbah <-> Hay Al Amal
+
+=== Sefrou (cityId: sefrou) | 8 neighborhoods | 28 pairs ===
+1. Médina Ancienne <-> Cascades
+2. Médina Ancienne <-> Habouna
+3. Médina Ancienne <-> Ben Sfam
+4. Médina Ancienne <-> Zoubida
+5. Médina Ancienne <-> Hay Al Qods
+6. Médina Ancienne <-> Lalla Meryem
+7. Médina Ancienne <-> Bhalil Road
+8. Cascades <-> Habouna
+9. Cascades <-> Ben Sfam
+10. Cascades <-> Zoubida
+11. Cascades <-> Hay Al Qods
+12. Cascades <-> Lalla Meryem
+13. Cascades <-> Bhalil Road
+14. Habouna <-> Ben Sfam
+15. Habouna <-> Zoubida
+16. Habouna <-> Hay Al Qods
+17. Habouna <-> Lalla Meryem
+18. Habouna <-> Bhalil Road
+19. Ben Sfam <-> Zoubida
+20. Ben Sfam <-> Hay Al Qods
+21. Ben Sfam <-> Lalla Meryem
+22. Ben Sfam <-> Bhalil Road
+23. Zoubida <-> Hay Al Qods
+24. Zoubida <-> Lalla Meryem
+25. Zoubida <-> Bhalil Road
+26. Hay Al Qods <-> Lalla Meryem
+27. Hay Al Qods <-> Bhalil Road
+28. Lalla Meryem <-> Bhalil Road
+
+=== Taza (cityId: taza) | 7 neighborhoods | 21 pairs ===
+1. Taza Haut (Bab Rih) <-> Taza Bas
+2. Taza Haut (Bab Rih) <-> Al Massira
+3. Taza Haut (Bab Rih) <-> Biti
+4. Taza Haut (Bab Rih) <-> Hay Al Qods
+5. Taza Haut (Bab Rih) <-> Douar Mssila
+6. Taza Haut (Bab Rih) <-> Hay Al Wifaq
+7. Taza Bas <-> Al Massira
+8. Taza Bas <-> Biti
+9. Taza Bas <-> Hay Al Qods
+10. Taza Bas <-> Douar Mssila
+11. Taza Bas <-> Hay Al Wifaq
+12. Al Massira <-> Biti
+13. Al Massira <-> Hay Al Qods
+14. Al Massira <-> Douar Mssila
+15. Al Massira <-> Hay Al Wifaq
+16. Biti <-> Hay Al Qods
+17. Biti <-> Douar Mssila
+18. Biti <-> Hay Al Wifaq
+19. Hay Al Qods <-> Douar Mssila
+20. Hay Al Qods <-> Hay Al Wifaq
+21. Douar Mssila <-> Hay Al Wifaq
+
+=== El Hajeb (cityId: el_hajeb) | 5 neighborhoods | 10 pairs ===
+1. Ain Khadem <-> Centre
+2. Ain Khadem <-> Cantina
+3. Ain Khadem <-> Hay Al Amal
+4. Ain Khadem <-> Hay Chahid
+5. Centre <-> Cantina
+6. Centre <-> Hay Al Amal
+7. Centre <-> Hay Chahid
+8. Cantina <-> Hay Al Amal
+9. Cantina <-> Hay Chahid
+10. Hay Al Amal <-> Hay Chahid
+
+=== Taounate (cityId: taounate) | 5 neighborhoods | 10 pairs ===
+1. Centre <-> Hay Al Wahda
+2. Centre <-> Ras El Karia
+3. Centre <-> Hay Al Massira
+4. Centre <-> Bouhouda Road
+5. Hay Al Wahda <-> Ras El Karia
+6. Hay Al Wahda <-> Hay Al Massira
+7. Hay Al Wahda <-> Bouhouda Road
+8. Ras El Karia <-> Hay Al Massira
+9. Ras El Karia <-> Bouhouda Road
+10. Hay Al Massira <-> Bouhouda Road
+
+=== Missour (cityId: missour) | 4 neighborhoods | 6 pairs ===
+1. Centre <-> Hay Al Massira
+2. Centre <-> Hay Salam
+3. Centre <-> Hay Al Wahda
+4. Hay Al Massira <-> Hay Salam
+5. Hay Al Massira <-> Hay Al Wahda
+6. Hay Salam <-> Hay Al Wahda
+
+=== Agadir (cityId: agadir) | 16 neighborhoods | 120 pairs ===
+1. Secteur Balnéaire <-> Marina Agadir
+2. Secteur Balnéaire <-> Founty (Baie des Palmiers)
+3. Secteur Balnéaire <-> Secteur Résidentiel (Suisse)
+4. Secteur Balnéaire <-> Nouveau Talborjt
+5. Secteur Balnéaire <-> Talborjt
+6. Secteur Balnéaire <-> Charaf
+7. Secteur Balnéaire <-> Anza Plage
+8. Secteur Balnéaire <-> Bensergao
+9. Secteur Balnéaire <-> Dakhla
+10. Secteur Balnéaire <-> Salam
+11. Secteur Balnéaire <-> Al Houda
+12. Secteur Balnéaire <-> Tilila
+13. Secteur Balnéaire <-> Hay Mohammadi
+14. Secteur Balnéaire <-> Al Wifaq
+15. Secteur Balnéaire <-> Tikiouine
+16. Marina Agadir <-> Founty (Baie des Palmiers)
+17. Marina Agadir <-> Secteur Résidentiel (Suisse)
+18. Marina Agadir <-> Nouveau Talborjt
+19. Marina Agadir <-> Talborjt
+20. Marina Agadir <-> Charaf
+21. Marina Agadir <-> Anza Plage
+22. Marina Agadir <-> Bensergao
+23. Marina Agadir <-> Dakhla
+24. Marina Agadir <-> Salam
+25. Marina Agadir <-> Al Houda
+26. Marina Agadir <-> Tilila
+27. Marina Agadir <-> Hay Mohammadi
+28. Marina Agadir <-> Al Wifaq
+29. Marina Agadir <-> Tikiouine
+30. Founty (Baie des Palmiers) <-> Secteur Résidentiel (Suisse)
+31. Founty (Baie des Palmiers) <-> Nouveau Talborjt
+32. Founty (Baie des Palmiers) <-> Talborjt
+33. Founty (Baie des Palmiers) <-> Charaf
+34. Founty (Baie des Palmiers) <-> Anza Plage
+35. Founty (Baie des Palmiers) <-> Bensergao
+36. Founty (Baie des Palmiers) <-> Dakhla
+37. Founty (Baie des Palmiers) <-> Salam
+38. Founty (Baie des Palmiers) <-> Al Houda
+39. Founty (Baie des Palmiers) <-> Tilila
+40. Founty (Baie des Palmiers) <-> Hay Mohammadi
+41. Founty (Baie des Palmiers) <-> Al Wifaq
+42. Founty (Baie des Palmiers) <-> Tikiouine
+43. Secteur Résidentiel (Suisse) <-> Nouveau Talborjt
+44. Secteur Résidentiel (Suisse) <-> Talborjt
+45. Secteur Résidentiel (Suisse) <-> Charaf
+46. Secteur Résidentiel (Suisse) <-> Anza Plage
+47. Secteur Résidentiel (Suisse) <-> Bensergao
+48. Secteur Résidentiel (Suisse) <-> Dakhla
+49. Secteur Résidentiel (Suisse) <-> Salam
+50. Secteur Résidentiel (Suisse) <-> Al Houda
+51. Secteur Résidentiel (Suisse) <-> Tilila
+52. Secteur Résidentiel (Suisse) <-> Hay Mohammadi
+53. Secteur Résidentiel (Suisse) <-> Al Wifaq
+54. Secteur Résidentiel (Suisse) <-> Tikiouine
+55. Nouveau Talborjt <-> Talborjt
+56. Nouveau Talborjt <-> Charaf
+57. Nouveau Talborjt <-> Anza Plage
+58. Nouveau Talborjt <-> Bensergao
+59. Nouveau Talborjt <-> Dakhla
+60. Nouveau Talborjt <-> Salam
+61. Nouveau Talborjt <-> Al Houda
+62. Nouveau Talborjt <-> Tilila
+63. Nouveau Talborjt <-> Hay Mohammadi
+64. Nouveau Talborjt <-> Al Wifaq
+65. Nouveau Talborjt <-> Tikiouine
+66. Talborjt <-> Charaf
+67. Talborjt <-> Anza Plage
+68. Talborjt <-> Bensergao
+69. Talborjt <-> Dakhla
+70. Talborjt <-> Salam
+71. Talborjt <-> Al Houda
+72. Talborjt <-> Tilila
+73. Talborjt <-> Hay Mohammadi
+74. Talborjt <-> Al Wifaq
+75. Talborjt <-> Tikiouine
+76. Charaf <-> Anza Plage
+77. Charaf <-> Bensergao
+78. Charaf <-> Dakhla
+79. Charaf <-> Salam
+80. Charaf <-> Al Houda
+81. Charaf <-> Tilila
+82. Charaf <-> Hay Mohammadi
+83. Charaf <-> Al Wifaq
+84. Charaf <-> Tikiouine
+85. Anza Plage <-> Bensergao
+86. Anza Plage <-> Dakhla
+87. Anza Plage <-> Salam
+88. Anza Plage <-> Al Houda
+89. Anza Plage <-> Tilila
+90. Anza Plage <-> Hay Mohammadi
+91. Anza Plage <-> Al Wifaq
+92. Anza Plage <-> Tikiouine
+93. Bensergao <-> Dakhla
+94. Bensergao <-> Salam
+95. Bensergao <-> Al Houda
+96. Bensergao <-> Tilila
+97. Bensergao <-> Hay Mohammadi
+98. Bensergao <-> Al Wifaq
+99. Bensergao <-> Tikiouine
+100. Dakhla <-> Salam
+101. Dakhla <-> Al Houda
+102. Dakhla <-> Tilila
+103. Dakhla <-> Hay Mohammadi
+104. Dakhla <-> Al Wifaq
+105. Dakhla <-> Tikiouine
+106. Salam <-> Al Houda
+107. Salam <-> Tilila
+108. Salam <-> Hay Mohammadi
+109. Salam <-> Al Wifaq
+110. Salam <-> Tikiouine
+111. Al Houda <-> Tilila
+112. Al Houda <-> Hay Mohammadi
+113. Al Houda <-> Al Wifaq
+114. Al Houda <-> Tikiouine
+115. Tilila <-> Hay Mohammadi
+116. Tilila <-> Al Wifaq
+117. Tilila <-> Tikiouine
+118. Hay Mohammadi <-> Al Wifaq
+119. Hay Mohammadi <-> Tikiouine
+120. Al Wifaq <-> Tikiouine
+
+=== Taroudant (cityId: taroudant) | 7 neighborhoods | 21 pairs ===
+1. Médina (Derb Jdid <-> Kasbah)
+2. Médina (Derb Jdid <-> Bab Zorgan
+3. Médina (Derb Jdid <-> Bab Targhount
+4. Médina (Derb Jdid <-> Lasstah
+5. Médina (Derb Jdid <-> Ouled Bounouna
+6. Médina (Derb Jdid <-> Hay Al Mohammadi
+7. Kasbah) <-> Bab Zorgan
+8. Kasbah) <-> Bab Targhount
+9. Kasbah) <-> Lasstah
+10. Kasbah) <-> Ouled Bounouna
+11. Kasbah) <-> Hay Al Mohammadi
+12. Bab Zorgan <-> Bab Targhount
+13. Bab Zorgan <-> Lasstah
+14. Bab Zorgan <-> Ouled Bounouna
+15. Bab Zorgan <-> Hay Al Mohammadi
+16. Bab Targhount <-> Lasstah
+17. Bab Targhount <-> Ouled Bounouna
+18. Bab Targhount <-> Hay Al Mohammadi
+19. Lasstah <-> Ouled Bounouna
+20. Lasstah <-> Hay Al Mohammadi
+21. Ouled Bounouna <-> Hay Al Mohammadi
+
+=== Tafraout (cityId: tafraout) | 4 neighborhoods | 6 pairs ===
+1. Centre-Ville <-> Ammeln
+2. Centre-Ville <-> Aday
+3. Centre-Ville <-> Hay Al Massira
+4. Ammeln <-> Aday
+5. Ammeln <-> Hay Al Massira
+6. Aday <-> Hay Al Massira
+
+=== Tiznit (cityId: tiznit) | 7 neighborhoods | 21 pairs ===
+1. Médina Ancienne <-> Afrak
+2. Médina Ancienne <-> Bab Aglou
+3. Médina Ancienne <-> Hay Al Massira
+4. Médina Ancienne <-> Hay Id Zikri
+5. Médina Ancienne <-> Hay Al Boustane
+6. Médina Ancienne <-> Al Widadia
+7. Afrak <-> Bab Aglou
+8. Afrak <-> Hay Al Massira
+9. Afrak <-> Hay Id Zikri
+10. Afrak <-> Hay Al Boustane
+11. Afrak <-> Al Widadia
+12. Bab Aglou <-> Hay Al Massira
+13. Bab Aglou <-> Hay Id Zikri
+14. Bab Aglou <-> Hay Al Boustane
+15. Bab Aglou <-> Al Widadia
+16. Hay Al Massira <-> Hay Id Zikri
+17. Hay Al Massira <-> Hay Al Boustane
+18. Hay Al Massira <-> Al Widadia
+19. Hay Id Zikri <-> Hay Al Boustane
+20. Hay Id Zikri <-> Al Widadia
+21. Hay Al Boustane <-> Al Widadia
+
+=== Tata (cityId: tata) | 4 neighborhoods | 6 pairs ===
+1. Agadir Lehna (Ksour & Oasis) <-> Centre-Ville
+2. Agadir Lehna (Ksour & Oasis) <-> Hay Al Massira
+3. Agadir Lehna (Ksour & Oasis) <-> Hay Al Wahda
+4. Centre-Ville <-> Hay Al Massira
+5. Centre-Ville <-> Hay Al Wahda
+6. Hay Al Massira <-> Hay Al Wahda
+
+=== Inezgane (cityId: inezgane) | 6 neighborhoods | 15 pairs ===
+1. Grand Marché <-> Centre-Ville
+2. Grand Marché <-> Hay El Jorf
+3. Grand Marché <-> Tarrast
+4. Grand Marché <-> Lhassania
+5. Grand Marché <-> Cité Al Amal
+6. Centre-Ville <-> Hay El Jorf
+7. Centre-Ville <-> Tarrast
+8. Centre-Ville <-> Lhassania
+9. Centre-Ville <-> Cité Al Amal
+10. Hay El Jorf <-> Tarrast
+11. Hay El Jorf <-> Lhassania
+12. Hay El Jorf <-> Cité Al Amal
+13. Tarrast <-> Lhassania
+14. Tarrast <-> Cité Al Amal
+15. Lhassania <-> Cité Al Amal
+
+=== Aït Melloul (cityId: ait_melloul) | 6 neighborhoods | 15 pairs ===
+1. Centre-Ville <-> Azrou
+2. Centre-Ville <-> Kasbah
+3. Centre-Ville <-> Cité Universitaire
+4. Centre-Ville <-> Hay Al Amal
+5. Centre-Ville <-> Hay Al Houria
+6. Azrou <-> Kasbah
+7. Azrou <-> Cité Universitaire
+8. Azrou <-> Hay Al Amal
+9. Azrou <-> Hay Al Houria
+10. Kasbah <-> Cité Universitaire
+11. Kasbah <-> Hay Al Amal
+12. Kasbah <-> Hay Al Houria
+13. Cité Universitaire <-> Hay Al Amal
+14. Cité Universitaire <-> Hay Al Houria
+15. Hay Al Amal <-> Hay Al Houria
+
+=== Dcheira El Jihadia (cityId: dcheira_el_jihadia) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Hay Lhouda
+2. Centre-Ville <-> Hay Al Boustane
+3. Centre-Ville <-> Hay Tarik
+4. Centre-Ville <-> Hay Al Massira
+5. Hay Lhouda <-> Hay Al Boustane
+6. Hay Lhouda <-> Hay Tarik
+7. Hay Lhouda <-> Hay Al Massira
+8. Hay Al Boustane <-> Hay Tarik
+9. Hay Al Boustane <-> Hay Al Massira
+10. Hay Tarik <-> Hay Al Massira
+
+=== Oulad Teïma (cityId: oulad_teima) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Hay Al Amal
+2. Centre-Ville <-> Hay Mohammadi
+3. Centre-Ville <-> Hay Chahid
+4. Centre-Ville <-> Hay Al Nahda
+5. Hay Al Amal <-> Hay Mohammadi
+6. Hay Al Amal <-> Hay Chahid
+7. Hay Al Amal <-> Hay Al Nahda
+8. Hay Mohammadi <-> Hay Chahid
+9. Hay Mohammadi <-> Hay Al Nahda
+10. Hay Chahid <-> Hay Al Nahda
+
+=== Biougra (cityId: biougra) | 4 neighborhoods | 6 pairs ===
+1. Centre-Ville <-> Hay Al Amal
+2. Centre-Ville <-> Hay Al Massira
+3. Centre-Ville <-> Hay Al Wifaq
+4. Hay Al Amal <-> Hay Al Massira
+5. Hay Al Amal <-> Hay Al Wifaq
+6. Hay Al Massira <-> Hay Al Wifaq
+
+=== Casablanca (cityId: casablanca) | 34 neighborhoods | 561 pairs ===
+1. Ain Diab <-> Anfa Supérieur
+2. Ain Diab <-> Val d'Anfa
+3. Ain Diab <-> Sour Jdid (Hassan II Mosque)
+4. Ain Diab <-> Ancienne Médina
+5. Ain Diab <-> Centre-Ville
+6. Ain Diab <-> Gauthier
+7. Ain Diab <-> Maârif
+8. Ain Diab <-> Racine
+9. Ain Diab <-> Palmier
+10. Ain Diab <-> Les Hôpitaux
+11. Ain Diab <-> Longchamp
+12. Ain Diab <-> California
+13. Ain Diab <-> Sidi Maârouf
+14. Ain Diab <-> Roches Noires
+15. Ain Diab <-> Belvédère
+16. Ain Diab <-> Derb Sultan
+17. Ain Diab <-> Mers Sultan
+18. Ain Diab <-> 2 Mars
+19. Ain Diab <-> Ain Chock
+20. Ain Diab <-> Casanearshore
+21. Ain Diab <-> Inara
+22. Ain Diab <-> Mandarona
+23. Ain Diab <-> Aïn Sebaâ
+24. Ain Diab <-> Hay Mohammadi
+25. Ain Diab <-> Sbata
+26. Ain Diab <-> Moulay Rachid
+27. Ain Diab <-> Sidi Othmane
+28. Ain Diab <-> Sidi Bernoussi
+29. Ain Diab <-> Sidi Moumen
+30. Ain Diab <-> Hay Hassani
+31. Ain Diab <-> Oulfa
+32. Ain Diab <-> Lissasfa
+33. Ain Diab <-> Derb Ghallef
+34. Anfa Supérieur <-> Val d'Anfa
+35. Anfa Supérieur <-> Sour Jdid (Hassan II Mosque)
+36. Anfa Supérieur <-> Ancienne Médina
+37. Anfa Supérieur <-> Centre-Ville
+38. Anfa Supérieur <-> Gauthier
+39. Anfa Supérieur <-> Maârif
+40. Anfa Supérieur <-> Racine
+41. Anfa Supérieur <-> Palmier
+42. Anfa Supérieur <-> Les Hôpitaux
+43. Anfa Supérieur <-> Longchamp
+44. Anfa Supérieur <-> California
+45. Anfa Supérieur <-> Sidi Maârouf
+46. Anfa Supérieur <-> Roches Noires
+47. Anfa Supérieur <-> Belvédère
+48. Anfa Supérieur <-> Derb Sultan
+49. Anfa Supérieur <-> Mers Sultan
+50. Anfa Supérieur <-> 2 Mars
+51. Anfa Supérieur <-> Ain Chock
+52. Anfa Supérieur <-> Casanearshore
+53. Anfa Supérieur <-> Inara
+54. Anfa Supérieur <-> Mandarona
+55. Anfa Supérieur <-> Aïn Sebaâ
+56. Anfa Supérieur <-> Hay Mohammadi
+57. Anfa Supérieur <-> Sbata
+58. Anfa Supérieur <-> Moulay Rachid
+59. Anfa Supérieur <-> Sidi Othmane
+60. Anfa Supérieur <-> Sidi Bernoussi
+61. Anfa Supérieur <-> Sidi Moumen
+62. Anfa Supérieur <-> Hay Hassani
+63. Anfa Supérieur <-> Oulfa
+64. Anfa Supérieur <-> Lissasfa
+65. Anfa Supérieur <-> Derb Ghallef
+66. Val d'Anfa <-> Sour Jdid (Hassan II Mosque)
+67. Val d'Anfa <-> Ancienne Médina
+68. Val d'Anfa <-> Centre-Ville
+69. Val d'Anfa <-> Gauthier
+70. Val d'Anfa <-> Maârif
+71. Val d'Anfa <-> Racine
+72. Val d'Anfa <-> Palmier
+73. Val d'Anfa <-> Les Hôpitaux
+74. Val d'Anfa <-> Longchamp
+75. Val d'Anfa <-> California
+76. Val d'Anfa <-> Sidi Maârouf
+77. Val d'Anfa <-> Roches Noires
+78. Val d'Anfa <-> Belvédère
+79. Val d'Anfa <-> Derb Sultan
+80. Val d'Anfa <-> Mers Sultan
+81. Val d'Anfa <-> 2 Mars
+82. Val d'Anfa <-> Ain Chock
+83. Val d'Anfa <-> Casanearshore
+84. Val d'Anfa <-> Inara
+85. Val d'Anfa <-> Mandarona
+86. Val d'Anfa <-> Aïn Sebaâ
+87. Val d'Anfa <-> Hay Mohammadi
+88. Val d'Anfa <-> Sbata
+89. Val d'Anfa <-> Moulay Rachid
+90. Val d'Anfa <-> Sidi Othmane
+91. Val d'Anfa <-> Sidi Bernoussi
+92. Val d'Anfa <-> Sidi Moumen
+93. Val d'Anfa <-> Hay Hassani
+94. Val d'Anfa <-> Oulfa
+95. Val d'Anfa <-> Lissasfa
+96. Val d'Anfa <-> Derb Ghallef
+97. Sour Jdid (Hassan II Mosque) <-> Ancienne Médina
+98. Sour Jdid (Hassan II Mosque) <-> Centre-Ville
+99. Sour Jdid (Hassan II Mosque) <-> Gauthier
+100. Sour Jdid (Hassan II Mosque) <-> Maârif
+101. Sour Jdid (Hassan II Mosque) <-> Racine
+102. Sour Jdid (Hassan II Mosque) <-> Palmier
+103. Sour Jdid (Hassan II Mosque) <-> Les Hôpitaux
+104. Sour Jdid (Hassan II Mosque) <-> Longchamp
+105. Sour Jdid (Hassan II Mosque) <-> California
+106. Sour Jdid (Hassan II Mosque) <-> Sidi Maârouf
+107. Sour Jdid (Hassan II Mosque) <-> Roches Noires
+108. Sour Jdid (Hassan II Mosque) <-> Belvédère
+109. Sour Jdid (Hassan II Mosque) <-> Derb Sultan
+110. Sour Jdid (Hassan II Mosque) <-> Mers Sultan
+111. Sour Jdid (Hassan II Mosque) <-> 2 Mars
+112. Sour Jdid (Hassan II Mosque) <-> Ain Chock
+113. Sour Jdid (Hassan II Mosque) <-> Casanearshore
+114. Sour Jdid (Hassan II Mosque) <-> Inara
+115. Sour Jdid (Hassan II Mosque) <-> Mandarona
+116. Sour Jdid (Hassan II Mosque) <-> Aïn Sebaâ
+117. Sour Jdid (Hassan II Mosque) <-> Hay Mohammadi
+118. Sour Jdid (Hassan II Mosque) <-> Sbata
+119. Sour Jdid (Hassan II Mosque) <-> Moulay Rachid
+120. Sour Jdid (Hassan II Mosque) <-> Sidi Othmane
+121. Sour Jdid (Hassan II Mosque) <-> Sidi Bernoussi
+122. Sour Jdid (Hassan II Mosque) <-> Sidi Moumen
+123. Sour Jdid (Hassan II Mosque) <-> Hay Hassani
+124. Sour Jdid (Hassan II Mosque) <-> Oulfa
+125. Sour Jdid (Hassan II Mosque) <-> Lissasfa
+126. Sour Jdid (Hassan II Mosque) <-> Derb Ghallef
+127. Ancienne Médina <-> Centre-Ville
+128. Ancienne Médina <-> Gauthier
+129. Ancienne Médina <-> Maârif
+130. Ancienne Médina <-> Racine
+131. Ancienne Médina <-> Palmier
+132. Ancienne Médina <-> Les Hôpitaux
+133. Ancienne Médina <-> Longchamp
+134. Ancienne Médina <-> California
+135. Ancienne Médina <-> Sidi Maârouf
+136. Ancienne Médina <-> Roches Noires
+137. Ancienne Médina <-> Belvédère
+138. Ancienne Médina <-> Derb Sultan
+139. Ancienne Médina <-> Mers Sultan
+140. Ancienne Médina <-> 2 Mars
+141. Ancienne Médina <-> Ain Chock
+142. Ancienne Médina <-> Casanearshore
+143. Ancienne Médina <-> Inara
+144. Ancienne Médina <-> Mandarona
+145. Ancienne Médina <-> Aïn Sebaâ
+146. Ancienne Médina <-> Hay Mohammadi
+147. Ancienne Médina <-> Sbata
+148. Ancienne Médina <-> Moulay Rachid
+149. Ancienne Médina <-> Sidi Othmane
+150. Ancienne Médina <-> Sidi Bernoussi
+151. Ancienne Médina <-> Sidi Moumen
+152. Ancienne Médina <-> Hay Hassani
+153. Ancienne Médina <-> Oulfa
+154. Ancienne Médina <-> Lissasfa
+155. Ancienne Médina <-> Derb Ghallef
+156. Centre-Ville <-> Gauthier
+157. Centre-Ville <-> Maârif
+158. Centre-Ville <-> Racine
+159. Centre-Ville <-> Palmier
+160. Centre-Ville <-> Les Hôpitaux
+161. Centre-Ville <-> Longchamp
+162. Centre-Ville <-> California
+163. Centre-Ville <-> Sidi Maârouf
+164. Centre-Ville <-> Roches Noires
+165. Centre-Ville <-> Belvédère
+166. Centre-Ville <-> Derb Sultan
+167. Centre-Ville <-> Mers Sultan
+168. Centre-Ville <-> 2 Mars
+169. Centre-Ville <-> Ain Chock
+170. Centre-Ville <-> Casanearshore
+171. Centre-Ville <-> Inara
+172. Centre-Ville <-> Mandarona
+173. Centre-Ville <-> Aïn Sebaâ
+174. Centre-Ville <-> Hay Mohammadi
+175. Centre-Ville <-> Sbata
+176. Centre-Ville <-> Moulay Rachid
+177. Centre-Ville <-> Sidi Othmane
+178. Centre-Ville <-> Sidi Bernoussi
+179. Centre-Ville <-> Sidi Moumen
+180. Centre-Ville <-> Hay Hassani
+181. Centre-Ville <-> Oulfa
+182. Centre-Ville <-> Lissasfa
+183. Centre-Ville <-> Derb Ghallef
+184. Gauthier <-> Maârif
+185. Gauthier <-> Racine
+186. Gauthier <-> Palmier
+187. Gauthier <-> Les Hôpitaux
+188. Gauthier <-> Longchamp
+189. Gauthier <-> California
+190. Gauthier <-> Sidi Maârouf
+191. Gauthier <-> Roches Noires
+192. Gauthier <-> Belvédère
+193. Gauthier <-> Derb Sultan
+194. Gauthier <-> Mers Sultan
+195. Gauthier <-> 2 Mars
+196. Gauthier <-> Ain Chock
+197. Gauthier <-> Casanearshore
+198. Gauthier <-> Inara
+199. Gauthier <-> Mandarona
+200. Gauthier <-> Aïn Sebaâ
+201. Gauthier <-> Hay Mohammadi
+202. Gauthier <-> Sbata
+203. Gauthier <-> Moulay Rachid
+204. Gauthier <-> Sidi Othmane
+205. Gauthier <-> Sidi Bernoussi
+206. Gauthier <-> Sidi Moumen
+207. Gauthier <-> Hay Hassani
+208. Gauthier <-> Oulfa
+209. Gauthier <-> Lissasfa
+210. Gauthier <-> Derb Ghallef
+211. Maârif <-> Racine
+212. Maârif <-> Palmier
+213. Maârif <-> Les Hôpitaux
+214. Maârif <-> Longchamp
+215. Maârif <-> California
+216. Maârif <-> Sidi Maârouf
+217. Maârif <-> Roches Noires
+218. Maârif <-> Belvédère
+219. Maârif <-> Derb Sultan
+220. Maârif <-> Mers Sultan
+221. Maârif <-> 2 Mars
+222. Maârif <-> Ain Chock
+223. Maârif <-> Casanearshore
+224. Maârif <-> Inara
+225. Maârif <-> Mandarona
+226. Maârif <-> Aïn Sebaâ
+227. Maârif <-> Hay Mohammadi
+228. Maârif <-> Sbata
+229. Maârif <-> Moulay Rachid
+230. Maârif <-> Sidi Othmane
+231. Maârif <-> Sidi Bernoussi
+232. Maârif <-> Sidi Moumen
+233. Maârif <-> Hay Hassani
+234. Maârif <-> Oulfa
+235. Maârif <-> Lissasfa
+236. Maârif <-> Derb Ghallef
+237. Racine <-> Palmier
+238. Racine <-> Les Hôpitaux
+239. Racine <-> Longchamp
+240. Racine <-> California
+241. Racine <-> Sidi Maârouf
+242. Racine <-> Roches Noires
+243. Racine <-> Belvédère
+244. Racine <-> Derb Sultan
+245. Racine <-> Mers Sultan
+246. Racine <-> 2 Mars
+247. Racine <-> Ain Chock
+248. Racine <-> Casanearshore
+249. Racine <-> Inara
+250. Racine <-> Mandarona
+251. Racine <-> Aïn Sebaâ
+252. Racine <-> Hay Mohammadi
+253. Racine <-> Sbata
+254. Racine <-> Moulay Rachid
+255. Racine <-> Sidi Othmane
+256. Racine <-> Sidi Bernoussi
+257. Racine <-> Sidi Moumen
+258. Racine <-> Hay Hassani
+259. Racine <-> Oulfa
+260. Racine <-> Lissasfa
+261. Racine <-> Derb Ghallef
+262. Palmier <-> Les Hôpitaux
+263. Palmier <-> Longchamp
+264. Palmier <-> California
+265. Palmier <-> Sidi Maârouf
+266. Palmier <-> Roches Noires
+267. Palmier <-> Belvédère
+268. Palmier <-> Derb Sultan
+269. Palmier <-> Mers Sultan
+270. Palmier <-> 2 Mars
+271. Palmier <-> Ain Chock
+272. Palmier <-> Casanearshore
+273. Palmier <-> Inara
+274. Palmier <-> Mandarona
+275. Palmier <-> Aïn Sebaâ
+276. Palmier <-> Hay Mohammadi
+277. Palmier <-> Sbata
+278. Palmier <-> Moulay Rachid
+279. Palmier <-> Sidi Othmane
+280. Palmier <-> Sidi Bernoussi
+281. Palmier <-> Sidi Moumen
+282. Palmier <-> Hay Hassani
+283. Palmier <-> Oulfa
+284. Palmier <-> Lissasfa
+285. Palmier <-> Derb Ghallef
+286. Les Hôpitaux <-> Longchamp
+287. Les Hôpitaux <-> California
+288. Les Hôpitaux <-> Sidi Maârouf
+289. Les Hôpitaux <-> Roches Noires
+290. Les Hôpitaux <-> Belvédère
+291. Les Hôpitaux <-> Derb Sultan
+292. Les Hôpitaux <-> Mers Sultan
+293. Les Hôpitaux <-> 2 Mars
+294. Les Hôpitaux <-> Ain Chock
+295. Les Hôpitaux <-> Casanearshore
+296. Les Hôpitaux <-> Inara
+297. Les Hôpitaux <-> Mandarona
+298. Les Hôpitaux <-> Aïn Sebaâ
+299. Les Hôpitaux <-> Hay Mohammadi
+300. Les Hôpitaux <-> Sbata
+301. Les Hôpitaux <-> Moulay Rachid
+302. Les Hôpitaux <-> Sidi Othmane
+303. Les Hôpitaux <-> Sidi Bernoussi
+304. Les Hôpitaux <-> Sidi Moumen
+305. Les Hôpitaux <-> Hay Hassani
+306. Les Hôpitaux <-> Oulfa
+307. Les Hôpitaux <-> Lissasfa
+308. Les Hôpitaux <-> Derb Ghallef
+309. Longchamp <-> California
+310. Longchamp <-> Sidi Maârouf
+311. Longchamp <-> Roches Noires
+312. Longchamp <-> Belvédère
+313. Longchamp <-> Derb Sultan
+314. Longchamp <-> Mers Sultan
+315. Longchamp <-> 2 Mars
+316. Longchamp <-> Ain Chock
+317. Longchamp <-> Casanearshore
+318. Longchamp <-> Inara
+319. Longchamp <-> Mandarona
+320. Longchamp <-> Aïn Sebaâ
+321. Longchamp <-> Hay Mohammadi
+322. Longchamp <-> Sbata
+323. Longchamp <-> Moulay Rachid
+324. Longchamp <-> Sidi Othmane
+325. Longchamp <-> Sidi Bernoussi
+326. Longchamp <-> Sidi Moumen
+327. Longchamp <-> Hay Hassani
+328. Longchamp <-> Oulfa
+329. Longchamp <-> Lissasfa
+330. Longchamp <-> Derb Ghallef
+331. California <-> Sidi Maârouf
+332. California <-> Roches Noires
+333. California <-> Belvédère
+334. California <-> Derb Sultan
+335. California <-> Mers Sultan
+336. California <-> 2 Mars
+337. California <-> Ain Chock
+338. California <-> Casanearshore
+339. California <-> Inara
+340. California <-> Mandarona
+341. California <-> Aïn Sebaâ
+342. California <-> Hay Mohammadi
+343. California <-> Sbata
+344. California <-> Moulay Rachid
+345. California <-> Sidi Othmane
+346. California <-> Sidi Bernoussi
+347. California <-> Sidi Moumen
+348. California <-> Hay Hassani
+349. California <-> Oulfa
+350. California <-> Lissasfa
+351. California <-> Derb Ghallef
+352. Sidi Maârouf <-> Roches Noires
+353. Sidi Maârouf <-> Belvédère
+354. Sidi Maârouf <-> Derb Sultan
+355. Sidi Maârouf <-> Mers Sultan
+356. Sidi Maârouf <-> 2 Mars
+357. Sidi Maârouf <-> Ain Chock
+358. Sidi Maârouf <-> Casanearshore
+359. Sidi Maârouf <-> Inara
+360. Sidi Maârouf <-> Mandarona
+361. Sidi Maârouf <-> Aïn Sebaâ
+362. Sidi Maârouf <-> Hay Mohammadi
+363. Sidi Maârouf <-> Sbata
+364. Sidi Maârouf <-> Moulay Rachid
+365. Sidi Maârouf <-> Sidi Othmane
+366. Sidi Maârouf <-> Sidi Bernoussi
+367. Sidi Maârouf <-> Sidi Moumen
+368. Sidi Maârouf <-> Hay Hassani
+369. Sidi Maârouf <-> Oulfa
+370. Sidi Maârouf <-> Lissasfa
+371. Sidi Maârouf <-> Derb Ghallef
+372. Roches Noires <-> Belvédère
+373. Roches Noires <-> Derb Sultan
+374. Roches Noires <-> Mers Sultan
+375. Roches Noires <-> 2 Mars
+376. Roches Noires <-> Ain Chock
+377. Roches Noires <-> Casanearshore
+378. Roches Noires <-> Inara
+379. Roches Noires <-> Mandarona
+380. Roches Noires <-> Aïn Sebaâ
+381. Roches Noires <-> Hay Mohammadi
+382. Roches Noires <-> Sbata
+383. Roches Noires <-> Moulay Rachid
+384. Roches Noires <-> Sidi Othmane
+385. Roches Noires <-> Sidi Bernoussi
+386. Roches Noires <-> Sidi Moumen
+387. Roches Noires <-> Hay Hassani
+388. Roches Noires <-> Oulfa
+389. Roches Noires <-> Lissasfa
+390. Roches Noires <-> Derb Ghallef
+391. Belvédère <-> Derb Sultan
+392. Belvédère <-> Mers Sultan
+393. Belvédère <-> 2 Mars
+394. Belvédère <-> Ain Chock
+395. Belvédère <-> Casanearshore
+396. Belvédère <-> Inara
+397. Belvédère <-> Mandarona
+398. Belvédère <-> Aïn Sebaâ
+399. Belvédère <-> Hay Mohammadi
+400. Belvédère <-> Sbata
+401. Belvédère <-> Moulay Rachid
+402. Belvédère <-> Sidi Othmane
+403. Belvédère <-> Sidi Bernoussi
+404. Belvédère <-> Sidi Moumen
+405. Belvédère <-> Hay Hassani
+406. Belvédère <-> Oulfa
+407. Belvédère <-> Lissasfa
+408. Belvédère <-> Derb Ghallef
+409. Derb Sultan <-> Mers Sultan
+410. Derb Sultan <-> 2 Mars
+411. Derb Sultan <-> Ain Chock
+412. Derb Sultan <-> Casanearshore
+413. Derb Sultan <-> Inara
+414. Derb Sultan <-> Mandarona
+415. Derb Sultan <-> Aïn Sebaâ
+416. Derb Sultan <-> Hay Mohammadi
+417. Derb Sultan <-> Sbata
+418. Derb Sultan <-> Moulay Rachid
+419. Derb Sultan <-> Sidi Othmane
+420. Derb Sultan <-> Sidi Bernoussi
+421. Derb Sultan <-> Sidi Moumen
+422. Derb Sultan <-> Hay Hassani
+423. Derb Sultan <-> Oulfa
+424. Derb Sultan <-> Lissasfa
+425. Derb Sultan <-> Derb Ghallef
+426. Mers Sultan <-> 2 Mars
+427. Mers Sultan <-> Ain Chock
+428. Mers Sultan <-> Casanearshore
+429. Mers Sultan <-> Inara
+430. Mers Sultan <-> Mandarona
+431. Mers Sultan <-> Aïn Sebaâ
+432. Mers Sultan <-> Hay Mohammadi
+433. Mers Sultan <-> Sbata
+434. Mers Sultan <-> Moulay Rachid
+435. Mers Sultan <-> Sidi Othmane
+436. Mers Sultan <-> Sidi Bernoussi
+437. Mers Sultan <-> Sidi Moumen
+438. Mers Sultan <-> Hay Hassani
+439. Mers Sultan <-> Oulfa
+440. Mers Sultan <-> Lissasfa
+441. Mers Sultan <-> Derb Ghallef
+442. 2 Mars <-> Ain Chock
+443. 2 Mars <-> Casanearshore
+444. 2 Mars <-> Inara
+445. 2 Mars <-> Mandarona
+446. 2 Mars <-> Aïn Sebaâ
+447. 2 Mars <-> Hay Mohammadi
+448. 2 Mars <-> Sbata
+449. 2 Mars <-> Moulay Rachid
+450. 2 Mars <-> Sidi Othmane
+451. 2 Mars <-> Sidi Bernoussi
+452. 2 Mars <-> Sidi Moumen
+453. 2 Mars <-> Hay Hassani
+454. 2 Mars <-> Oulfa
+455. 2 Mars <-> Lissasfa
+456. 2 Mars <-> Derb Ghallef
+457. Ain Chock <-> Casanearshore
+458. Ain Chock <-> Inara
+459. Ain Chock <-> Mandarona
+460. Ain Chock <-> Aïn Sebaâ
+461. Ain Chock <-> Hay Mohammadi
+462. Ain Chock <-> Sbata
+463. Ain Chock <-> Moulay Rachid
+464. Ain Chock <-> Sidi Othmane
+465. Ain Chock <-> Sidi Bernoussi
+466. Ain Chock <-> Sidi Moumen
+467. Ain Chock <-> Hay Hassani
+468. Ain Chock <-> Oulfa
+469. Ain Chock <-> Lissasfa
+470. Ain Chock <-> Derb Ghallef
+471. Casanearshore <-> Inara
+472. Casanearshore <-> Mandarona
+473. Casanearshore <-> Aïn Sebaâ
+474. Casanearshore <-> Hay Mohammadi
+475. Casanearshore <-> Sbata
+476. Casanearshore <-> Moulay Rachid
+477. Casanearshore <-> Sidi Othmane
+478. Casanearshore <-> Sidi Bernoussi
+479. Casanearshore <-> Sidi Moumen
+480. Casanearshore <-> Hay Hassani
+481. Casanearshore <-> Oulfa
+482. Casanearshore <-> Lissasfa
+483. Casanearshore <-> Derb Ghallef
+484. Inara <-> Mandarona
+485. Inara <-> Aïn Sebaâ
+486. Inara <-> Hay Mohammadi
+487. Inara <-> Sbata
+488. Inara <-> Moulay Rachid
+489. Inara <-> Sidi Othmane
+490. Inara <-> Sidi Bernoussi
+491. Inara <-> Sidi Moumen
+492. Inara <-> Hay Hassani
+493. Inara <-> Oulfa
+494. Inara <-> Lissasfa
+495. Inara <-> Derb Ghallef
+496. Mandarona <-> Aïn Sebaâ
+497. Mandarona <-> Hay Mohammadi
+498. Mandarona <-> Sbata
+499. Mandarona <-> Moulay Rachid
+500. Mandarona <-> Sidi Othmane
+501. Mandarona <-> Sidi Bernoussi
+502. Mandarona <-> Sidi Moumen
+503. Mandarona <-> Hay Hassani
+504. Mandarona <-> Oulfa
+505. Mandarona <-> Lissasfa
+506. Mandarona <-> Derb Ghallef
+507. Aïn Sebaâ <-> Hay Mohammadi
+508. Aïn Sebaâ <-> Sbata
+509. Aïn Sebaâ <-> Moulay Rachid
+510. Aïn Sebaâ <-> Sidi Othmane
+511. Aïn Sebaâ <-> Sidi Bernoussi
+512. Aïn Sebaâ <-> Sidi Moumen
+513. Aïn Sebaâ <-> Hay Hassani
+514. Aïn Sebaâ <-> Oulfa
+515. Aïn Sebaâ <-> Lissasfa
+516. Aïn Sebaâ <-> Derb Ghallef
+517. Hay Mohammadi <-> Sbata
+518. Hay Mohammadi <-> Moulay Rachid
+519. Hay Mohammadi <-> Sidi Othmane
+520. Hay Mohammadi <-> Sidi Bernoussi
+521. Hay Mohammadi <-> Sidi Moumen
+522. Hay Mohammadi <-> Hay Hassani
+523. Hay Mohammadi <-> Oulfa
+524. Hay Mohammadi <-> Lissasfa
+525. Hay Mohammadi <-> Derb Ghallef
+526. Sbata <-> Moulay Rachid
+527. Sbata <-> Sidi Othmane
+528. Sbata <-> Sidi Bernoussi
+529. Sbata <-> Sidi Moumen
+530. Sbata <-> Hay Hassani
+531. Sbata <-> Oulfa
+532. Sbata <-> Lissasfa
+533. Sbata <-> Derb Ghallef
+534. Moulay Rachid <-> Sidi Othmane
+535. Moulay Rachid <-> Sidi Bernoussi
+536. Moulay Rachid <-> Sidi Moumen
+537. Moulay Rachid <-> Hay Hassani
+538. Moulay Rachid <-> Oulfa
+539. Moulay Rachid <-> Lissasfa
+540. Moulay Rachid <-> Derb Ghallef
+541. Sidi Othmane <-> Sidi Bernoussi
+542. Sidi Othmane <-> Sidi Moumen
+543. Sidi Othmane <-> Hay Hassani
+544. Sidi Othmane <-> Oulfa
+545. Sidi Othmane <-> Lissasfa
+546. Sidi Othmane <-> Derb Ghallef
+547. Sidi Bernoussi <-> Sidi Moumen
+548. Sidi Bernoussi <-> Hay Hassani
+549. Sidi Bernoussi <-> Oulfa
+550. Sidi Bernoussi <-> Lissasfa
+551. Sidi Bernoussi <-> Derb Ghallef
+552. Sidi Moumen <-> Hay Hassani
+553. Sidi Moumen <-> Oulfa
+554. Sidi Moumen <-> Lissasfa
+555. Sidi Moumen <-> Derb Ghallef
+556. Hay Hassani <-> Oulfa
+557. Hay Hassani <-> Lissasfa
+558. Hay Hassani <-> Derb Ghallef
+559. Oulfa <-> Lissasfa
+560. Oulfa <-> Derb Ghallef
+561. Lissasfa <-> Derb Ghallef
+
+=== El Jadida (cityId: el_jadida) | 8 neighborhoods | 28 pairs ===
+1. Cité Portugaise <-> Mazagan
+2. Cité Portugaise <-> Sidi Bouzid
+3. Cité Portugaise <-> Plateau
+4. Cité Portugaise <-> Cité de l'Air
+5. Cité Portugaise <-> Al Qods
+6. Cité Portugaise <-> Najmat Al Janoub
+7. Cité Portugaise <-> Hay Salam
+8. Mazagan <-> Sidi Bouzid
+9. Mazagan <-> Plateau
+10. Mazagan <-> Cité de l'Air
+11. Mazagan <-> Al Qods
+12. Mazagan <-> Najmat Al Janoub
+13. Mazagan <-> Hay Salam
+14. Sidi Bouzid <-> Plateau
+15. Sidi Bouzid <-> Cité de l'Air
+16. Sidi Bouzid <-> Al Qods
+17. Sidi Bouzid <-> Najmat Al Janoub
+18. Sidi Bouzid <-> Hay Salam
+19. Plateau <-> Cité de l'Air
+20. Plateau <-> Al Qods
+21. Plateau <-> Najmat Al Janoub
+22. Plateau <-> Hay Salam
+23. Cité de l'Air <-> Al Qods
+24. Cité de l'Air <-> Najmat Al Janoub
+25. Cité de l'Air <-> Hay Salam
+26. Al Qods <-> Najmat Al Janoub
+27. Al Qods <-> Hay Salam
+28. Najmat Al Janoub <-> Hay Salam
+
+=== Mohammédia (cityId: mohammedia) | 9 neighborhoods | 36 pairs ===
+1. Quartier du Parc <-> Miramar
+2. Quartier du Parc <-> Monica
+3. Quartier du Parc <-> Kasbah
+4. Quartier du Parc <-> El Alia
+5. Quartier du Parc <-> Rachidia
+6. Quartier du Parc <-> Les Crêtes
+7. Quartier du Parc <-> Yasmina
+8. Quartier du Parc <-> Hay Al Wafa
+9. Miramar <-> Monica
+10. Miramar <-> Kasbah
+11. Miramar <-> El Alia
+12. Miramar <-> Rachidia
+13. Miramar <-> Les Crêtes
+14. Miramar <-> Yasmina
+15. Miramar <-> Hay Al Wafa
+16. Monica <-> Kasbah
+17. Monica <-> El Alia
+18. Monica <-> Rachidia
+19. Monica <-> Les Crêtes
+20. Monica <-> Yasmina
+21. Monica <-> Hay Al Wafa
+22. Kasbah <-> El Alia
+23. Kasbah <-> Rachidia
+24. Kasbah <-> Les Crêtes
+25. Kasbah <-> Yasmina
+26. Kasbah <-> Hay Al Wafa
+27. El Alia <-> Rachidia
+28. El Alia <-> Les Crêtes
+29. El Alia <-> Yasmina
+30. El Alia <-> Hay Al Wafa
+31. Rachidia <-> Les Crêtes
+32. Rachidia <-> Yasmina
+33. Rachidia <-> Hay Al Wafa
+34. Les Crêtes <-> Yasmina
+35. Les Crêtes <-> Hay Al Wafa
+36. Yasmina <-> Hay Al Wafa
+
+=== Bouznika (cityId: bouznika) | 5 neighborhoods | 10 pairs ===
+1. Bouznika Plage <-> Kasbah
+2. Bouznika Plage <-> Centre-Ville
+3. Bouznika Plage <-> Hay Al Massira
+4. Bouznika Plage <-> Hay Al Amal
+5. Kasbah <-> Centre-Ville
+6. Kasbah <-> Hay Al Massira
+7. Kasbah <-> Hay Al Amal
+8. Centre-Ville <-> Hay Al Massira
+9. Centre-Ville <-> Hay Al Amal
+10. Hay Al Massira <-> Hay Al Amal
+
+=== Dar Bouazza (cityId: dar_bouazza) | 5 neighborhoods | 10 pairs ===
+1. Tamaris <-> Jack Beach
+2. Tamaris <-> Miramar Plage
+3. Tamaris <-> Oulad Ahmed
+4. Tamaris <-> Dar Koba
+5. Jack Beach <-> Miramar Plage
+6. Jack Beach <-> Oulad Ahmed
+7. Jack Beach <-> Dar Koba
+8. Miramar Plage <-> Oulad Ahmed
+9. Miramar Plage <-> Dar Koba
+10. Oulad Ahmed <-> Dar Koba
+
+=== Azemmour (cityId: azemmour) | 5 neighborhoods | 10 pairs ===
+1. Médina Ancienne <-> Kasbah
+2. Médina Ancienne <-> Oued Oum Er-Rbia
+3. Médina Ancienne <-> Hay Al Massira
+4. Médina Ancienne <-> Derb Chbika
+5. Kasbah <-> Oued Oum Er-Rbia
+6. Kasbah <-> Hay Al Massira
+7. Kasbah <-> Derb Chbika
+8. Oued Oum Er-Rbia <-> Hay Al Massira
+9. Oued Oum Er-Rbia <-> Derb Chbika
+10. Hay Al Massira <-> Derb Chbika
+
+=== Bouskoura (cityId: bouskoura) | 5 neighborhoods | 10 pairs ===
+1. Ville Verte <-> Bouskoura Centre
+2. Ville Verte <-> Victoria City
+3. Ville Verte <-> Zone Industrielle
+4. Ville Verte <-> Cité Salama
+5. Bouskoura Centre <-> Victoria City
+6. Bouskoura Centre <-> Zone Industrielle
+7. Bouskoura Centre <-> Cité Salama
+8. Victoria City <-> Zone Industrielle
+9. Victoria City <-> Cité Salama
+10. Zone Industrielle <-> Cité Salama
+
+=== Settat (cityId: settat) | 7 neighborhoods | 21 pairs ===
+1. Centre-Ville <-> Hay Salam
+2. Centre-Ville <-> Hay El Khair
+3. Centre-Ville <-> Mzinda
+4. Centre-Ville <-> Hay Al Farah
+5. Centre-Ville <-> Complexe Universitaire
+6. Centre-Ville <-> Hay Souani
+7. Hay Salam <-> Hay El Khair
+8. Hay Salam <-> Mzinda
+9. Hay Salam <-> Hay Al Farah
+10. Hay Salam <-> Complexe Universitaire
+11. Hay Salam <-> Hay Souani
+12. Hay El Khair <-> Mzinda
+13. Hay El Khair <-> Hay Al Farah
+14. Hay El Khair <-> Complexe Universitaire
+15. Hay El Khair <-> Hay Souani
+16. Mzinda <-> Hay Al Farah
+17. Mzinda <-> Complexe Universitaire
+18. Mzinda <-> Hay Souani
+19. Hay Al Farah <-> Complexe Universitaire
+20. Hay Al Farah <-> Hay Souani
+21. Complexe Universitaire <-> Hay Souani
+
+=== Berrechid (cityId: berrechid) | 6 neighborhoods | 15 pairs ===
+1. Al Omrane <-> Hay Hassani
+2. Al Omrane <-> Hay Riad
+3. Al Omrane <-> Zone Industrielle
+4. Al Omrane <-> Al Bassatine
+5. Al Omrane <-> Hay Al Massira
+6. Hay Hassani <-> Hay Riad
+7. Hay Hassani <-> Zone Industrielle
+8. Hay Hassani <-> Al Bassatine
+9. Hay Hassani <-> Hay Al Massira
+10. Hay Riad <-> Zone Industrielle
+11. Hay Riad <-> Al Bassatine
+12. Hay Riad <-> Hay Al Massira
+13. Zone Industrielle <-> Al Bassatine
+14. Zone Industrielle <-> Hay Al Massira
+15. Al Bassatine <-> Hay Al Massira
+
+=== Benslimane (cityId: benslimane) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Hay Al Farah
+2. Centre-Ville <-> Hay Al Qods
+3. Centre-Ville <-> Hay Lalla Meryem
+4. Centre-Ville <-> Hay Al Massira
+5. Hay Al Farah <-> Hay Al Qods
+6. Hay Al Farah <-> Hay Lalla Meryem
+7. Hay Al Farah <-> Hay Al Massira
+8. Hay Al Qods <-> Hay Lalla Meryem
+9. Hay Al Qods <-> Hay Al Massira
+10. Hay Lalla Meryem <-> Hay Al Massira
+
+=== Sidi Bennour (cityId: sidi_bennour) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Hay Al Massira
+2. Centre-Ville <-> Hay Al Qods
+3. Centre-Ville <-> Hay Al Amal
+4. Centre-Ville <-> Hay Al Wahda
+5. Hay Al Massira <-> Hay Al Qods
+6. Hay Al Massira <-> Hay Al Amal
+7. Hay Al Massira <-> Hay Al Wahda
+8. Hay Al Qods <-> Hay Al Amal
+9. Hay Al Qods <-> Hay Al Wahda
+10. Hay Al Amal <-> Hay Al Wahda
+
+=== Rabat (cityId: rabat) | 18 neighborhoods | 153 pairs ===
+1. Kasbah des Oudaïas <-> Médina Ancienne
+2. Kasbah des Oudaïas <-> Tour Hassan / Hassan
+3. Kasbah des Oudaïas <-> Centre-Ville
+4. Kasbah des Oudaïas <-> Agdal
+5. Kasbah des Oudaïas <-> Souissi
+6. Kasbah des Oudaïas <-> Touarga
+7. Kasbah des Oudaïas <-> Les Orangers
+8. Kasbah des Oudaïas <-> Aviation
+9. Kasbah des Oudaïas <-> Haut Agdal
+10. Kasbah des Oudaïas <-> Hay Riad
+11. Kasbah des Oudaïas <-> Bir Kacem
+12. Kasbah des Oudaïas <-> Dar Essalam
+13. Kasbah des Oudaïas <-> Guich Loudaya
+14. Kasbah des Oudaïas <-> Yacoub El Mansour
+15. Kasbah des Oudaïas <-> Akkari
+16. Kasbah des Oudaïas <-> Hay Al Fath
+17. Kasbah des Oudaïas <-> Diour Jamaa
+18. Médina Ancienne <-> Tour Hassan / Hassan
+19. Médina Ancienne <-> Centre-Ville
+20. Médina Ancienne <-> Agdal
+21. Médina Ancienne <-> Souissi
+22. Médina Ancienne <-> Touarga
+23. Médina Ancienne <-> Les Orangers
+24. Médina Ancienne <-> Aviation
+25. Médina Ancienne <-> Haut Agdal
+26. Médina Ancienne <-> Hay Riad
+27. Médina Ancienne <-> Bir Kacem
+28. Médina Ancienne <-> Dar Essalam
+29. Médina Ancienne <-> Guich Loudaya
+30. Médina Ancienne <-> Yacoub El Mansour
+31. Médina Ancienne <-> Akkari
+32. Médina Ancienne <-> Hay Al Fath
+33. Médina Ancienne <-> Diour Jamaa
+34. Tour Hassan / Hassan <-> Centre-Ville
+35. Tour Hassan / Hassan <-> Agdal
+36. Tour Hassan / Hassan <-> Souissi
+37. Tour Hassan / Hassan <-> Touarga
+38. Tour Hassan / Hassan <-> Les Orangers
+39. Tour Hassan / Hassan <-> Aviation
+40. Tour Hassan / Hassan <-> Haut Agdal
+41. Tour Hassan / Hassan <-> Hay Riad
+42. Tour Hassan / Hassan <-> Bir Kacem
+43. Tour Hassan / Hassan <-> Dar Essalam
+44. Tour Hassan / Hassan <-> Guich Loudaya
+45. Tour Hassan / Hassan <-> Yacoub El Mansour
+46. Tour Hassan / Hassan <-> Akkari
+47. Tour Hassan / Hassan <-> Hay Al Fath
+48. Tour Hassan / Hassan <-> Diour Jamaa
+49. Centre-Ville <-> Agdal
+50. Centre-Ville <-> Souissi
+51. Centre-Ville <-> Touarga
+52. Centre-Ville <-> Les Orangers
+53. Centre-Ville <-> Aviation
+54. Centre-Ville <-> Haut Agdal
+55. Centre-Ville <-> Hay Riad
+56. Centre-Ville <-> Bir Kacem
+57. Centre-Ville <-> Dar Essalam
+58. Centre-Ville <-> Guich Loudaya
+59. Centre-Ville <-> Yacoub El Mansour
+60. Centre-Ville <-> Akkari
+61. Centre-Ville <-> Hay Al Fath
+62. Centre-Ville <-> Diour Jamaa
+63. Agdal <-> Souissi
+64. Agdal <-> Touarga
+65. Agdal <-> Les Orangers
+66. Agdal <-> Aviation
+67. Agdal <-> Haut Agdal
+68. Agdal <-> Hay Riad
+69. Agdal <-> Bir Kacem
+70. Agdal <-> Dar Essalam
+71. Agdal <-> Guich Loudaya
+72. Agdal <-> Yacoub El Mansour
+73. Agdal <-> Akkari
+74. Agdal <-> Hay Al Fath
+75. Agdal <-> Diour Jamaa
+76. Souissi <-> Touarga
+77. Souissi <-> Les Orangers
+78. Souissi <-> Aviation
+79. Souissi <-> Haut Agdal
+80. Souissi <-> Hay Riad
+81. Souissi <-> Bir Kacem
+82. Souissi <-> Dar Essalam
+83. Souissi <-> Guich Loudaya
+84. Souissi <-> Yacoub El Mansour
+85. Souissi <-> Akkari
+86. Souissi <-> Hay Al Fath
+87. Souissi <-> Diour Jamaa
+88. Touarga <-> Les Orangers
+89. Touarga <-> Aviation
+90. Touarga <-> Haut Agdal
+91. Touarga <-> Hay Riad
+92. Touarga <-> Bir Kacem
+93. Touarga <-> Dar Essalam
+94. Touarga <-> Guich Loudaya
+95. Touarga <-> Yacoub El Mansour
+96. Touarga <-> Akkari
+97. Touarga <-> Hay Al Fath
+98. Touarga <-> Diour Jamaa
+99. Les Orangers <-> Aviation
+100. Les Orangers <-> Haut Agdal
+101. Les Orangers <-> Hay Riad
+102. Les Orangers <-> Bir Kacem
+103. Les Orangers <-> Dar Essalam
+104. Les Orangers <-> Guich Loudaya
+105. Les Orangers <-> Yacoub El Mansour
+106. Les Orangers <-> Akkari
+107. Les Orangers <-> Hay Al Fath
+108. Les Orangers <-> Diour Jamaa
+109. Aviation <-> Haut Agdal
+110. Aviation <-> Hay Riad
+111. Aviation <-> Bir Kacem
+112. Aviation <-> Dar Essalam
+113. Aviation <-> Guich Loudaya
+114. Aviation <-> Yacoub El Mansour
+115. Aviation <-> Akkari
+116. Aviation <-> Hay Al Fath
+117. Aviation <-> Diour Jamaa
+118. Haut Agdal <-> Hay Riad
+119. Haut Agdal <-> Bir Kacem
+120. Haut Agdal <-> Dar Essalam
+121. Haut Agdal <-> Guich Loudaya
+122. Haut Agdal <-> Yacoub El Mansour
+123. Haut Agdal <-> Akkari
+124. Haut Agdal <-> Hay Al Fath
+125. Haut Agdal <-> Diour Jamaa
+126. Hay Riad <-> Bir Kacem
+127. Hay Riad <-> Dar Essalam
+128. Hay Riad <-> Guich Loudaya
+129. Hay Riad <-> Yacoub El Mansour
+130. Hay Riad <-> Akkari
+131. Hay Riad <-> Hay Al Fath
+132. Hay Riad <-> Diour Jamaa
+133. Bir Kacem <-> Dar Essalam
+134. Bir Kacem <-> Guich Loudaya
+135. Bir Kacem <-> Yacoub El Mansour
+136. Bir Kacem <-> Akkari
+137. Bir Kacem <-> Hay Al Fath
+138. Bir Kacem <-> Diour Jamaa
+139. Dar Essalam <-> Guich Loudaya
+140. Dar Essalam <-> Yacoub El Mansour
+141. Dar Essalam <-> Akkari
+142. Dar Essalam <-> Hay Al Fath
+143. Dar Essalam <-> Diour Jamaa
+144. Guich Loudaya <-> Yacoub El Mansour
+145. Guich Loudaya <-> Akkari
+146. Guich Loudaya <-> Hay Al Fath
+147. Guich Loudaya <-> Diour Jamaa
+148. Yacoub El Mansour <-> Akkari
+149. Yacoub El Mansour <-> Hay Al Fath
+150. Yacoub El Mansour <-> Diour Jamaa
+151. Akkari <-> Hay Al Fath
+152. Akkari <-> Diour Jamaa
+153. Hay Al Fath <-> Diour Jamaa
+
+=== Salé (cityId: sale) | 13 neighborhoods | 78 pairs ===
+1. Médina Ancienne <-> Marina Bouregreg
+2. Médina Ancienne <-> Bettana
+3. Médina Ancienne <-> Sala Al Jadida
+4. Médina Ancienne <-> Sidi Moussa
+5. Médina Ancienne <-> Rmel
+6. Médina Ancienne <-> Technopolis
+7. Médina Ancienne <-> Layayda
+8. Médina Ancienne <-> Tabriquet
+9. Médina Ancienne <-> Hay Salam
+10. Médina Ancienne <-> Hay Rahma
+11. Médina Ancienne <-> Hay Al Inbiat
+12. Médina Ancienne <-> Karia
+13. Marina Bouregreg <-> Bettana
+14. Marina Bouregreg <-> Sala Al Jadida
+15. Marina Bouregreg <-> Sidi Moussa
+16. Marina Bouregreg <-> Rmel
+17. Marina Bouregreg <-> Technopolis
+18. Marina Bouregreg <-> Layayda
+19. Marina Bouregreg <-> Tabriquet
+20. Marina Bouregreg <-> Hay Salam
+21. Marina Bouregreg <-> Hay Rahma
+22. Marina Bouregreg <-> Hay Al Inbiat
+23. Marina Bouregreg <-> Karia
+24. Bettana <-> Sala Al Jadida
+25. Bettana <-> Sidi Moussa
+26. Bettana <-> Rmel
+27. Bettana <-> Technopolis
+28. Bettana <-> Layayda
+29. Bettana <-> Tabriquet
+30. Bettana <-> Hay Salam
+31. Bettana <-> Hay Rahma
+32. Bettana <-> Hay Al Inbiat
+33. Bettana <-> Karia
+34. Sala Al Jadida <-> Sidi Moussa
+35. Sala Al Jadida <-> Rmel
+36. Sala Al Jadida <-> Technopolis
+37. Sala Al Jadida <-> Layayda
+38. Sala Al Jadida <-> Tabriquet
+39. Sala Al Jadida <-> Hay Salam
+40. Sala Al Jadida <-> Hay Rahma
+41. Sala Al Jadida <-> Hay Al Inbiat
+42. Sala Al Jadida <-> Karia
+43. Sidi Moussa <-> Rmel
+44. Sidi Moussa <-> Technopolis
+45. Sidi Moussa <-> Layayda
+46. Sidi Moussa <-> Tabriquet
+47. Sidi Moussa <-> Hay Salam
+48. Sidi Moussa <-> Hay Rahma
+49. Sidi Moussa <-> Hay Al Inbiat
+50. Sidi Moussa <-> Karia
+51. Rmel <-> Technopolis
+52. Rmel <-> Layayda
+53. Rmel <-> Tabriquet
+54. Rmel <-> Hay Salam
+55. Rmel <-> Hay Rahma
+56. Rmel <-> Hay Al Inbiat
+57. Rmel <-> Karia
+58. Technopolis <-> Layayda
+59. Technopolis <-> Tabriquet
+60. Technopolis <-> Hay Salam
+61. Technopolis <-> Hay Rahma
+62. Technopolis <-> Hay Al Inbiat
+63. Technopolis <-> Karia
+64. Layayda <-> Tabriquet
+65. Layayda <-> Hay Salam
+66. Layayda <-> Hay Rahma
+67. Layayda <-> Hay Al Inbiat
+68. Layayda <-> Karia
+69. Tabriquet <-> Hay Salam
+70. Tabriquet <-> Hay Rahma
+71. Tabriquet <-> Hay Al Inbiat
+72. Tabriquet <-> Karia
+73. Hay Salam <-> Hay Rahma
+74. Hay Salam <-> Hay Al Inbiat
+75. Hay Salam <-> Karia
+76. Hay Rahma <-> Hay Al Inbiat
+77. Hay Rahma <-> Karia
+78. Hay Al Inbiat <-> Karia
+
+=== Témara (cityId: temara) | 9 neighborhoods | 36 pairs ===
+1. Harhoura <-> Sid El Abed
+2. Harhoura <-> Val d'Or
+3. Harhoura <-> Wifaq
+4. Harhoura <-> Massira 1 & 2
+5. Harhoura <-> Al Maghreb Al Arabi
+6. Harhoura <-> Fouarat
+7. Harhoura <-> Ennasr
+8. Harhoura <-> Mansour Dahbi
+9. Sid El Abed <-> Val d'Or
+10. Sid El Abed <-> Wifaq
+11. Sid El Abed <-> Massira 1 & 2
+12. Sid El Abed <-> Al Maghreb Al Arabi
+13. Sid El Abed <-> Fouarat
+14. Sid El Abed <-> Ennasr
+15. Sid El Abed <-> Mansour Dahbi
+16. Val d'Or <-> Wifaq
+17. Val d'Or <-> Massira 1 & 2
+18. Val d'Or <-> Al Maghreb Al Arabi
+19. Val d'Or <-> Fouarat
+20. Val d'Or <-> Ennasr
+21. Val d'Or <-> Mansour Dahbi
+22. Wifaq <-> Massira 1 & 2
+23. Wifaq <-> Al Maghreb Al Arabi
+24. Wifaq <-> Fouarat
+25. Wifaq <-> Ennasr
+26. Wifaq <-> Mansour Dahbi
+27. Massira 1 & 2 <-> Al Maghreb Al Arabi
+28. Massira 1 & 2 <-> Fouarat
+29. Massira 1 & 2 <-> Ennasr
+30. Massira 1 & 2 <-> Mansour Dahbi
+31. Al Maghreb Al Arabi <-> Fouarat
+32. Al Maghreb Al Arabi <-> Ennasr
+33. Al Maghreb Al Arabi <-> Mansour Dahbi
+34. Fouarat <-> Ennasr
+35. Fouarat <-> Mansour Dahbi
+36. Ennasr <-> Mansour Dahbi
+
+=== Skhirate (cityId: skhirate) | 5 neighborhoods | 10 pairs ===
+1. Skhirate Plage <-> Kasbah
+2. Skhirate Plage <-> Centre-Ville
+3. Skhirate Plage <-> Hay Al Fath
+4. Skhirate Plage <-> Zone Industrielle
+5. Kasbah <-> Centre-Ville
+6. Kasbah <-> Hay Al Fath
+7. Kasbah <-> Zone Industrielle
+8. Centre-Ville <-> Hay Al Fath
+9. Centre-Ville <-> Zone Industrielle
+10. Hay Al Fath <-> Zone Industrielle
+
+=== Kénitra (cityId: kenitra) | 11 neighborhoods | 55 pairs ===
+1. Centre-Ville <-> Val Fleuri
+2. Centre-Ville <-> Maâmora
+3. Centre-Ville <-> Bir Rami
+4. Centre-Ville <-> Saknia
+5. Centre-Ville <-> Ouled Oujih
+6. Centre-Ville <-> Pam
+7. Centre-Ville <-> Alliance Darna
+8. Centre-Ville <-> Fouarat
+9. Centre-Ville <-> Cité Universitaire
+10. Centre-Ville <-> Maghreb Arabe
+11. Val Fleuri <-> Maâmora
+12. Val Fleuri <-> Bir Rami
+13. Val Fleuri <-> Saknia
+14. Val Fleuri <-> Ouled Oujih
+15. Val Fleuri <-> Pam
+16. Val Fleuri <-> Alliance Darna
+17. Val Fleuri <-> Fouarat
+18. Val Fleuri <-> Cité Universitaire
+19. Val Fleuri <-> Maghreb Arabe
+20. Maâmora <-> Bir Rami
+21. Maâmora <-> Saknia
+22. Maâmora <-> Ouled Oujih
+23. Maâmora <-> Pam
+24. Maâmora <-> Alliance Darna
+25. Maâmora <-> Fouarat
+26. Maâmora <-> Cité Universitaire
+27. Maâmora <-> Maghreb Arabe
+28. Bir Rami <-> Saknia
+29. Bir Rami <-> Ouled Oujih
+30. Bir Rami <-> Pam
+31. Bir Rami <-> Alliance Darna
+32. Bir Rami <-> Fouarat
+33. Bir Rami <-> Cité Universitaire
+34. Bir Rami <-> Maghreb Arabe
+35. Saknia <-> Ouled Oujih
+36. Saknia <-> Pam
+37. Saknia <-> Alliance Darna
+38. Saknia <-> Fouarat
+39. Saknia <-> Cité Universitaire
+40. Saknia <-> Maghreb Arabe
+41. Ouled Oujih <-> Pam
+42. Ouled Oujih <-> Alliance Darna
+43. Ouled Oujih <-> Fouarat
+44. Ouled Oujih <-> Cité Universitaire
+45. Ouled Oujih <-> Maghreb Arabe
+46. Pam <-> Alliance Darna
+47. Pam <-> Fouarat
+48. Pam <-> Cité Universitaire
+49. Pam <-> Maghreb Arabe
+50. Alliance Darna <-> Fouarat
+51. Alliance Darna <-> Cité Universitaire
+52. Alliance Darna <-> Maghreb Arabe
+53. Fouarat <-> Cité Universitaire
+54. Fouarat <-> Maghreb Arabe
+55. Cité Universitaire <-> Maghreb Arabe
+
+=== Sidi Slimane (cityId: sidi_slimane) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Hay Pam
+2. Centre-Ville <-> Hay Al Massira
+3. Centre-Ville <-> Hay Oulad Ziane
+4. Centre-Ville <-> Hay Al Qods
+5. Hay Pam <-> Hay Al Massira
+6. Hay Pam <-> Hay Oulad Ziane
+7. Hay Pam <-> Hay Al Qods
+8. Hay Al Massira <-> Hay Oulad Ziane
+9. Hay Al Massira <-> Hay Al Qods
+10. Hay Oulad Ziane <-> Hay Al Qods
+
+=== Sidi Kacem (cityId: sidi_kacem) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville <-> Hay Zirara
+2. Centre-Ville <-> Hay Al Khadra
+3. Centre-Ville <-> Sahrij
+4. Centre-Ville <-> Hay Al Massira
+5. Hay Zirara <-> Hay Al Khadra
+6. Hay Zirara <-> Sahrij
+7. Hay Zirara <-> Hay Al Massira
+8. Hay Al Khadra <-> Sahrij
+9. Hay Al Khadra <-> Hay Al Massira
+10. Sahrij <-> Hay Al Massira
+
+=== Khémisset (cityId: khemisset) | 6 neighborhoods | 15 pairs ===
+1. Centre <-> Hay Essalam
+2. Centre <-> Hay Farah
+3. Centre <-> Hay Yasmine
+4. Centre <-> Hay Tounsi
+5. Centre <-> Hay Sahraoui
+6. Hay Essalam <-> Hay Farah
+7. Hay Essalam <-> Hay Yasmine
+8. Hay Essalam <-> Hay Tounsi
+9. Hay Essalam <-> Hay Sahraoui
+10. Hay Farah <-> Hay Yasmine
+11. Hay Farah <-> Hay Tounsi
+12. Hay Farah <-> Hay Sahraoui
+13. Hay Yasmine <-> Hay Tounsi
+14. Hay Yasmine <-> Hay Sahraoui
+15. Hay Tounsi <-> Hay Sahraoui
+
+=== Tiflet (cityId: tiflet) | 6 neighborhoods | 15 pairs ===
+1. Médina <-> Hay Salam
+2. Médina <-> Hay Andalus
+3. Médina <-> Hay Al Farah
+4. Médina <-> Al Amal
+5. Médina <-> Zoubida
+6. Hay Salam <-> Hay Andalus
+7. Hay Salam <-> Hay Al Farah
+8. Hay Salam <-> Al Amal
+9. Hay Salam <-> Zoubida
+10. Hay Andalus <-> Hay Al Farah
+11. Hay Andalus <-> Al Amal
+12. Hay Andalus <-> Zoubida
+13. Hay Al Farah <-> Al Amal
+14. Hay Al Farah <-> Zoubida
+15. Al Amal <-> Zoubida
+
+=== Ouarzazate (cityId: ouarzazate) | 9 neighborhoods | 36 pairs ===
+1. Kasbah Taourirt <-> Centre-Ville
+2. Kasbah Taourirt <-> Cinema Studios
+3. Kasbah Taourirt <-> Tabount
+4. Kasbah Taourirt <-> Fedraghou
+5. Kasbah Taourirt <-> Al Mouahidine
+6. Kasbah Taourirt <-> Hay Al Mansour
+7. Kasbah Taourirt <-> Al Wahda
+8. Kasbah Taourirt <-> Tassoumaat
+9. Centre-Ville <-> Cinema Studios
+10. Centre-Ville <-> Tabount
+11. Centre-Ville <-> Fedraghou
+12. Centre-Ville <-> Al Mouahidine
+13. Centre-Ville <-> Hay Al Mansour
+14. Centre-Ville <-> Al Wahda
+15. Centre-Ville <-> Tassoumaat
+16. Cinema Studios <-> Tabount
+17. Cinema Studios <-> Fedraghou
+18. Cinema Studios <-> Al Mouahidine
+19. Cinema Studios <-> Hay Al Mansour
+20. Cinema Studios <-> Al Wahda
+21. Cinema Studios <-> Tassoumaat
+22. Tabount <-> Fedraghou
+23. Tabount <-> Al Mouahidine
+24. Tabount <-> Hay Al Mansour
+25. Tabount <-> Al Wahda
+26. Tabount <-> Tassoumaat
+27. Fedraghou <-> Al Mouahidine
+28. Fedraghou <-> Hay Al Mansour
+29. Fedraghou <-> Al Wahda
+30. Fedraghou <-> Tassoumaat
+31. Al Mouahidine <-> Hay Al Mansour
+32. Al Mouahidine <-> Al Wahda
+33. Al Mouahidine <-> Tassoumaat
+34. Hay Al Mansour <-> Al Wahda
+35. Hay Al Mansour <-> Tassoumaat
+36. Al Wahda <-> Tassoumaat
+
+=== Tinghir (cityId: tinghir) | 6 neighborhoods | 15 pairs ===
+1. Todgha (Todgha Gorges) <-> Mellah Ancien
+2. Todgha (Todgha Gorges) <-> Centre-Ville
+3. Todgha (Todgha Gorges) <-> Hay Al Wifaq
+4. Todgha (Todgha Gorges) <-> Afanour
+5. Todgha (Todgha Gorges) <-> Hay Al Massira
+6. Mellah Ancien <-> Centre-Ville
+7. Mellah Ancien <-> Hay Al Wifaq
+8. Mellah Ancien <-> Afanour
+9. Mellah Ancien <-> Hay Al Massira
+10. Centre-Ville <-> Hay Al Wifaq
+11. Centre-Ville <-> Afanour
+12. Centre-Ville <-> Hay Al Massira
+13. Hay Al Wifaq <-> Afanour
+14. Hay Al Wifaq <-> Hay Al Massira
+15. Afanour <-> Hay Al Massira
+
+=== Zagora (cityId: zagora) | 5 neighborhoods | 10 pairs ===
+1. Amazraou / Amezrou <-> Centre-Ville
+2. Amazraou / Amezrou <-> Hay Al Qods
+3. Amazraou / Amezrou <-> Hay Al Wahda
+4. Amazraou / Amezrou <-> Zaouit El Baraka
+5. Centre-Ville <-> Hay Al Qods
+6. Centre-Ville <-> Hay Al Wahda
+7. Centre-Ville <-> Zaouit El Baraka
+8. Hay Al Qods <-> Hay Al Wahda
+9. Hay Al Qods <-> Zaouit El Baraka
+10. Hay Al Wahda <-> Zaouit El Baraka
+
+=== Erfoud (cityId: erfoud) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville (Fossil & desert gateway) <-> Hay Salam
+2. Centre-Ville (Fossil & desert gateway) <-> Hay Al Qods
+3. Centre-Ville (Fossil & desert gateway) <-> Hay Al Massira
+4. Centre-Ville (Fossil & desert gateway) <-> Hay Al Wahda
+5. Hay Salam <-> Hay Al Qods
+6. Hay Salam <-> Hay Al Massira
+7. Hay Salam <-> Hay Al Wahda
+8. Hay Al Qods <-> Hay Al Massira
+9. Hay Al Qods <-> Hay Al Wahda
+10. Hay Al Massira <-> Hay Al Wahda
+
+=== Rissani (cityId: rissani) | 4 neighborhoods | 6 pairs ===
+1. Ksar Souk <-> Moulay Ali Cherif
+2. Ksar Souk <-> Centre-Ville
+3. Ksar Souk <-> Hay Al Amal
+4. Moulay Ali Cherif <-> Centre-Ville
+5. Moulay Ali Cherif <-> Hay Al Amal
+6. Centre-Ville <-> Hay Al Amal
+
+=== Boumalne Dadès (cityId: boumalne_dades) | 4 neighborhoods | 6 pairs ===
+1. Vallée de Dadès <-> Aït Boulmane
+2. Vallée de Dadès <-> Centre-Ville
+3. Vallée de Dadès <-> Hay Al Massira
+4. Aït Boulmane <-> Centre-Ville
+5. Aït Boulmane <-> Hay Al Massira
+6. Centre-Ville <-> Hay Al Massira
+
+=== Kelaat M’Gouna (cityId: kelaat_m_gouna) | 4 neighborhoods | 6 pairs ===
+1. Vallée des Roses <-> Centre-Ville
+2. Vallée des Roses <-> Hay Al Massira
+3. Vallée des Roses <-> Hay Al Wahda
+4. Centre-Ville <-> Hay Al Massira
+5. Centre-Ville <-> Hay Al Wahda
+6. Hay Al Massira <-> Hay Al Wahda
+
+=== Merzouga (cityId: merzouga) | 11 neighborhoods | 55 pairs ===
+1. Erg Chebbi (Desert Camps) <-> Merzouga Centre
+2. Erg Chebbi (Desert Camps) <-> Hassilabied
+3. Erg Chebbi (Desert Camps) <-> Khamlia
+4. Erg Chebbi (Desert Camps) <-> Dayet Srij
+5. Erg Chebbi (Desert Camps) <-> Ras El Erg
+6. Erg Chebbi (Desert Camps) <-> Tanamoust
+7. Erg Chebbi (Desert Camps) <-> Takoujt
+8. Erg Chebbi (Desert Camps) <-> Taouz
+9. Erg Chebbi (Desert Camps) <-> Tisserdmine
+10. Erg Chebbi (Desert Camps) <-> Mfis
+11. Merzouga Centre <-> Hassilabied
+12. Merzouga Centre <-> Khamlia
+13. Merzouga Centre <-> Dayet Srij
+14. Merzouga Centre <-> Ras El Erg
+15. Merzouga Centre <-> Tanamoust
+16. Merzouga Centre <-> Takoujt
+17. Merzouga Centre <-> Taouz
+18. Merzouga Centre <-> Tisserdmine
+19. Merzouga Centre <-> Mfis
+20. Hassilabied <-> Khamlia
+21. Hassilabied <-> Dayet Srij
+22. Hassilabied <-> Ras El Erg
+23. Hassilabied <-> Tanamoust
+24. Hassilabied <-> Takoujt
+25. Hassilabied <-> Taouz
+26. Hassilabied <-> Tisserdmine
+27. Hassilabied <-> Mfis
+28. Khamlia <-> Dayet Srij
+29. Khamlia <-> Ras El Erg
+30. Khamlia <-> Tanamoust
+31. Khamlia <-> Takoujt
+32. Khamlia <-> Taouz
+33. Khamlia <-> Tisserdmine
+34. Khamlia <-> Mfis
+35. Dayet Srij <-> Ras El Erg
+36. Dayet Srij <-> Tanamoust
+37. Dayet Srij <-> Takoujt
+38. Dayet Srij <-> Taouz
+39. Dayet Srij <-> Tisserdmine
+40. Dayet Srij <-> Mfis
+41. Ras El Erg <-> Tanamoust
+42. Ras El Erg <-> Takoujt
+43. Ras El Erg <-> Taouz
+44. Ras El Erg <-> Tisserdmine
+45. Ras El Erg <-> Mfis
+46. Tanamoust <-> Takoujt
+47. Tanamoust <-> Taouz
+48. Tanamoust <-> Tisserdmine
+49. Tanamoust <-> Mfis
+50. Takoujt <-> Taouz
+51. Takoujt <-> Tisserdmine
+52. Takoujt <-> Mfis
+53. Taouz <-> Tisserdmine
+54. Taouz <-> Mfis
+55. Tisserdmine <-> Mfis
+
+=== M’Hamid El Ghizlane (cityId: mhamid) | 11 neighborhoods | 55 pairs ===
+1. Erg Chigaga (Desert Camps) <-> Erg Lihoudi
+2. Erg Chigaga (Desert Camps) <-> Ksar Ouled Driss
+3. Erg Chigaga (Desert Camps) <-> Ksar Bounou
+4. Erg Chigaga (Desert Camps) <-> M’Hamid Jdid (Centre)
+5. Erg Chigaga (Desert Camps) <-> M’Hamid Bali (Old Ksar)
+6. Erg Chigaga (Desert Camps) <-> Palmeraie de M’Hamid
+7. Erg Chigaga (Desert Camps) <-> Oum Lâalag (Sacred Oasis)
+8. Erg Chigaga (Desert Camps) <-> Talha (Talhat El Chorfa)
+9. Erg Chigaga (Desert Camps) <-> Ouled Mhya
+10. Erg Chigaga (Desert Camps) <-> Rgabi Aït Hassou
+11. Erg Lihoudi <-> Ksar Ouled Driss
+12. Erg Lihoudi <-> Ksar Bounou
+13. Erg Lihoudi <-> M’Hamid Jdid (Centre)
+14. Erg Lihoudi <-> M’Hamid Bali (Old Ksar)
+15. Erg Lihoudi <-> Palmeraie de M’Hamid
+16. Erg Lihoudi <-> Oum Lâalag (Sacred Oasis)
+17. Erg Lihoudi <-> Talha (Talhat El Chorfa)
+18. Erg Lihoudi <-> Ouled Mhya
+19. Erg Lihoudi <-> Rgabi Aït Hassou
+20. Ksar Ouled Driss <-> Ksar Bounou
+21. Ksar Ouled Driss <-> M’Hamid Jdid (Centre)
+22. Ksar Ouled Driss <-> M’Hamid Bali (Old Ksar)
+23. Ksar Ouled Driss <-> Palmeraie de M’Hamid
+24. Ksar Ouled Driss <-> Oum Lâalag (Sacred Oasis)
+25. Ksar Ouled Driss <-> Talha (Talhat El Chorfa)
+26. Ksar Ouled Driss <-> Ouled Mhya
+27. Ksar Ouled Driss <-> Rgabi Aït Hassou
+28. Ksar Bounou <-> M’Hamid Jdid (Centre)
+29. Ksar Bounou <-> M’Hamid Bali (Old Ksar)
+30. Ksar Bounou <-> Palmeraie de M’Hamid
+31. Ksar Bounou <-> Oum Lâalag (Sacred Oasis)
+32. Ksar Bounou <-> Talha (Talhat El Chorfa)
+33. Ksar Bounou <-> Ouled Mhya
+34. Ksar Bounou <-> Rgabi Aït Hassou
+35. M’Hamid Jdid (Centre) <-> M’Hamid Bali (Old Ksar)
+36. M’Hamid Jdid (Centre) <-> Palmeraie de M’Hamid
+37. M’Hamid Jdid (Centre) <-> Oum Lâalag (Sacred Oasis)
+38. M’Hamid Jdid (Centre) <-> Talha (Talhat El Chorfa)
+39. M’Hamid Jdid (Centre) <-> Ouled Mhya
+40. M’Hamid Jdid (Centre) <-> Rgabi Aït Hassou
+41. M’Hamid Bali (Old Ksar) <-> Palmeraie de M’Hamid
+42. M’Hamid Bali (Old Ksar) <-> Oum Lâalag (Sacred Oasis)
+43. M’Hamid Bali (Old Ksar) <-> Talha (Talhat El Chorfa)
+44. M’Hamid Bali (Old Ksar) <-> Ouled Mhya
+45. M’Hamid Bali (Old Ksar) <-> Rgabi Aït Hassou
+46. Palmeraie de M’Hamid <-> Oum Lâalag (Sacred Oasis)
+47. Palmeraie de M’Hamid <-> Talha (Talhat El Chorfa)
+48. Palmeraie de M’Hamid <-> Ouled Mhya
+49. Palmeraie de M’Hamid <-> Rgabi Aït Hassou
+50. Oum Lâalag (Sacred Oasis) <-> Talha (Talhat El Chorfa)
+51. Oum Lâalag (Sacred Oasis) <-> Ouled Mhya
+52. Oum Lâalag (Sacred Oasis) <-> Rgabi Aït Hassou
+53. Talha (Talhat El Chorfa) <-> Ouled Mhya
+54. Talha (Talhat El Chorfa) <-> Rgabi Aït Hassou
+55. Ouled Mhya <-> Rgabi Aït Hassou
+
+=== Midelt (cityId: midelt) | 6 neighborhoods | 15 pairs ===
+1. Berrem <-> Souk El Qdim
+2. Berrem <-> Centre-Ville
+3. Berrem <-> Hay Al Massira
+4. Berrem <-> Tatiouine
+5. Berrem <-> Hay Moulay Ali Cherif
+6. Souk El Qdim <-> Centre-Ville
+7. Souk El Qdim <-> Hay Al Massira
+8. Souk El Qdim <-> Tatiouine
+9. Souk El Qdim <-> Hay Moulay Ali Cherif
+10. Centre-Ville <-> Hay Al Massira
+11. Centre-Ville <-> Tatiouine
+12. Centre-Ville <-> Hay Moulay Ali Cherif
+13. Hay Al Massira <-> Tatiouine
+14. Hay Al Massira <-> Hay Moulay Ali Cherif
+15. Tatiouine <-> Hay Moulay Ali Cherif
+
+=== Errachidia (cityId: errachidia) | 9 neighborhoods | 36 pairs ===
+1. L'Oasis <-> Centre-Ville
+2. L'Oasis <-> Boutalamine
+3. L'Oasis <-> Ain El Atti
+4. L'Oasis <-> Oulad El Haj
+5. L'Oasis <-> Targa
+6. L'Oasis <-> Hay Al Massira
+7. L'Oasis <-> Hay Moulay Rachid
+8. L'Oasis <-> Hay Al Qods
+9. Centre-Ville <-> Boutalamine
+10. Centre-Ville <-> Ain El Atti
+11. Centre-Ville <-> Oulad El Haj
+12. Centre-Ville <-> Targa
+13. Centre-Ville <-> Hay Al Massira
+14. Centre-Ville <-> Hay Moulay Rachid
+15. Centre-Ville <-> Hay Al Qods
+16. Boutalamine <-> Ain El Atti
+17. Boutalamine <-> Oulad El Haj
+18. Boutalamine <-> Targa
+19. Boutalamine <-> Hay Al Massira
+20. Boutalamine <-> Hay Moulay Rachid
+21. Boutalamine <-> Hay Al Qods
+22. Ain El Atti <-> Oulad El Haj
+23. Ain El Atti <-> Targa
+24. Ain El Atti <-> Hay Al Massira
+25. Ain El Atti <-> Hay Moulay Rachid
+26. Ain El Atti <-> Hay Al Qods
+27. Oulad El Haj <-> Targa
+28. Oulad El Haj <-> Hay Al Massira
+29. Oulad El Haj <-> Hay Moulay Rachid
+30. Oulad El Haj <-> Hay Al Qods
+31. Targa <-> Hay Al Massira
+32. Targa <-> Hay Moulay Rachid
+33. Targa <-> Hay Al Qods
+34. Hay Al Massira <-> Hay Moulay Rachid
+35. Hay Al Massira <-> Hay Al Qods
+36. Hay Moulay Rachid <-> Hay Al Qods
+
+=== Dakhla (cityId: dakhla) | 14 neighborhoods | 91 pairs ===
+1. Corniche Oued Ed-Dahab <-> Boulevard Mohammed V
+2. Corniche Oued Ed-Dahab <-> Centre-Ville
+3. Corniche Oued Ed-Dahab <-> Lagoon Kitesurf Strip
+4. Corniche Oued Ed-Dahab <-> Port de Dakhla
+5. Corniche Oued Ed-Dahab <-> Al Massira
+6. Corniche Oued Ed-Dahab <-> Hay Oum Tounsi
+7. Corniche Oued Ed-Dahab <-> Al Wahda
+8. Corniche Oued Ed-Dahab <-> Hay Al Qods
+9. Corniche Oued Ed-Dahab <-> Hay El Hassani
+10. Corniche Oued Ed-Dahab <-> Hay Salam
+11. Corniche Oued Ed-Dahab <-> Quartier Industriel
+12. Corniche Oued Ed-Dahab <-> Cité Militaire
+13. Corniche Oued Ed-Dahab <-> Hay Al Amal
+14. Boulevard Mohammed V <-> Centre-Ville
+15. Boulevard Mohammed V <-> Lagoon Kitesurf Strip
+16. Boulevard Mohammed V <-> Port de Dakhla
+17. Boulevard Mohammed V <-> Al Massira
+18. Boulevard Mohammed V <-> Hay Oum Tounsi
+19. Boulevard Mohammed V <-> Al Wahda
+20. Boulevard Mohammed V <-> Hay Al Qods
+21. Boulevard Mohammed V <-> Hay El Hassani
+22. Boulevard Mohammed V <-> Hay Salam
+23. Boulevard Mohammed V <-> Quartier Industriel
+24. Boulevard Mohammed V <-> Cité Militaire
+25. Boulevard Mohammed V <-> Hay Al Amal
+26. Centre-Ville <-> Lagoon Kitesurf Strip
+27. Centre-Ville <-> Port de Dakhla
+28. Centre-Ville <-> Al Massira
+29. Centre-Ville <-> Hay Oum Tounsi
+30. Centre-Ville <-> Al Wahda
+31. Centre-Ville <-> Hay Al Qods
+32. Centre-Ville <-> Hay El Hassani
+33. Centre-Ville <-> Hay Salam
+34. Centre-Ville <-> Quartier Industriel
+35. Centre-Ville <-> Cité Militaire
+36. Centre-Ville <-> Hay Al Amal
+37. Lagoon Kitesurf Strip <-> Port de Dakhla
+38. Lagoon Kitesurf Strip <-> Al Massira
+39. Lagoon Kitesurf Strip <-> Hay Oum Tounsi
+40. Lagoon Kitesurf Strip <-> Al Wahda
+41. Lagoon Kitesurf Strip <-> Hay Al Qods
+42. Lagoon Kitesurf Strip <-> Hay El Hassani
+43. Lagoon Kitesurf Strip <-> Hay Salam
+44. Lagoon Kitesurf Strip <-> Quartier Industriel
+45. Lagoon Kitesurf Strip <-> Cité Militaire
+46. Lagoon Kitesurf Strip <-> Hay Al Amal
+47. Port de Dakhla <-> Al Massira
+48. Port de Dakhla <-> Hay Oum Tounsi
+49. Port de Dakhla <-> Al Wahda
+50. Port de Dakhla <-> Hay Al Qods
+51. Port de Dakhla <-> Hay El Hassani
+52. Port de Dakhla <-> Hay Salam
+53. Port de Dakhla <-> Quartier Industriel
+54. Port de Dakhla <-> Cité Militaire
+55. Port de Dakhla <-> Hay Al Amal
+56. Al Massira <-> Hay Oum Tounsi
+57. Al Massira <-> Al Wahda
+58. Al Massira <-> Hay Al Qods
+59. Al Massira <-> Hay El Hassani
+60. Al Massira <-> Hay Salam
+61. Al Massira <-> Quartier Industriel
+62. Al Massira <-> Cité Militaire
+63. Al Massira <-> Hay Al Amal
+64. Hay Oum Tounsi <-> Al Wahda
+65. Hay Oum Tounsi <-> Hay Al Qods
+66. Hay Oum Tounsi <-> Hay El Hassani
+67. Hay Oum Tounsi <-> Hay Salam
+68. Hay Oum Tounsi <-> Quartier Industriel
+69. Hay Oum Tounsi <-> Cité Militaire
+70. Hay Oum Tounsi <-> Hay Al Amal
+71. Al Wahda <-> Hay Al Qods
+72. Al Wahda <-> Hay El Hassani
+73. Al Wahda <-> Hay Salam
+74. Al Wahda <-> Quartier Industriel
+75. Al Wahda <-> Cité Militaire
+76. Al Wahda <-> Hay Al Amal
+77. Hay Al Qods <-> Hay El Hassani
+78. Hay Al Qods <-> Hay Salam
+79. Hay Al Qods <-> Quartier Industriel
+80. Hay Al Qods <-> Cité Militaire
+81. Hay Al Qods <-> Hay Al Amal
+82. Hay El Hassani <-> Hay Salam
+83. Hay El Hassani <-> Quartier Industriel
+84. Hay El Hassani <-> Cité Militaire
+85. Hay El Hassani <-> Hay Al Amal
+86. Hay Salam <-> Quartier Industriel
+87. Hay Salam <-> Cité Militaire
+88. Hay Salam <-> Hay Al Amal
+89. Quartier Industriel <-> Cité Militaire
+90. Quartier Industriel <-> Hay Al Amal
+91. Cité Militaire <-> Hay Al Amal
+
+=== Aousserd / Bir Gandouz (cityId: aousserd_bir_gandouz) | 4 neighborhoods | 6 pairs ===
+1. Centre Administratif <-> Hay Al Massira
+2. Centre Administratif <-> Zone Postale
+3. Centre Administratif <-> Cité Frontalière El Guerguarat
+4. Hay Al Massira <-> Zone Postale
+5. Hay Al Massira <-> Cité Frontalière El Guerguarat
+6. Zone Postale <-> Cité Frontalière El Guerguarat
+
+=== Béni Mellal (cityId: beni_mellal) | 11 neighborhoods | 55 pairs ===
+1. Kasbah Ain Asserdoun <-> Atlas Foothills
+2. Kasbah Ain Asserdoun <-> Riad Salam
+3. Kasbah Ain Asserdoun <-> Centre
+4. Kasbah Ain Asserdoun <-> Al Qods
+5. Kasbah Ain Asserdoun <-> Ouled Hamdane
+6. Kasbah Ain Asserdoun <-> Zaouit Saoumaa
+7. Kasbah Ain Asserdoun <-> Hay Al Amal
+8. Kasbah Ain Asserdoun <-> Ghordifa
+9. Kasbah Ain Asserdoun <-> Oulad Drid
+10. Kasbah Ain Asserdoun <-> Safaa
+11. Atlas Foothills <-> Riad Salam
+12. Atlas Foothills <-> Centre
+13. Atlas Foothills <-> Al Qods
+14. Atlas Foothills <-> Ouled Hamdane
+15. Atlas Foothills <-> Zaouit Saoumaa
+16. Atlas Foothills <-> Hay Al Amal
+17. Atlas Foothills <-> Ghordifa
+18. Atlas Foothills <-> Oulad Drid
+19. Atlas Foothills <-> Safaa
+20. Riad Salam <-> Centre
+21. Riad Salam <-> Al Qods
+22. Riad Salam <-> Ouled Hamdane
+23. Riad Salam <-> Zaouit Saoumaa
+24. Riad Salam <-> Hay Al Amal
+25. Riad Salam <-> Ghordifa
+26. Riad Salam <-> Oulad Drid
+27. Riad Salam <-> Safaa
+28. Centre <-> Al Qods
+29. Centre <-> Ouled Hamdane
+30. Centre <-> Zaouit Saoumaa
+31. Centre <-> Hay Al Amal
+32. Centre <-> Ghordifa
+33. Centre <-> Oulad Drid
+34. Centre <-> Safaa
+35. Al Qods <-> Ouled Hamdane
+36. Al Qods <-> Zaouit Saoumaa
+37. Al Qods <-> Hay Al Amal
+38. Al Qods <-> Ghordifa
+39. Al Qods <-> Oulad Drid
+40. Al Qods <-> Safaa
+41. Ouled Hamdane <-> Zaouit Saoumaa
+42. Ouled Hamdane <-> Hay Al Amal
+43. Ouled Hamdane <-> Ghordifa
+44. Ouled Hamdane <-> Oulad Drid
+45. Ouled Hamdane <-> Safaa
+46. Zaouit Saoumaa <-> Hay Al Amal
+47. Zaouit Saoumaa <-> Ghordifa
+48. Zaouit Saoumaa <-> Oulad Drid
+49. Zaouit Saoumaa <-> Safaa
+50. Hay Al Amal <-> Ghordifa
+51. Hay Al Amal <-> Oulad Drid
+52. Hay Al Amal <-> Safaa
+53. Ghordifa <-> Oulad Drid
+54. Ghordifa <-> Safaa
+55. Oulad Drid <-> Safaa
+
+=== Azilal (cityId: azilal) | 5 neighborhoods | 10 pairs ===
+1. Centre-Ville (Ouzoud / M'Goun Geopark access) <-> Tanout
+2. Centre-Ville (Ouzoud / M'Goun Geopark access) <-> Tissili
+3. Centre-Ville (Ouzoud / M'Goun Geopark access) <-> Hay Al Massira
+4. Centre-Ville (Ouzoud / M'Goun Geopark access) <-> Hay Al Wahda
+5. Tanout <-> Tissili
+6. Tanout <-> Hay Al Massira
+7. Tanout <-> Hay Al Wahda
+8. Tissili <-> Hay Al Massira
+9. Tissili <-> Hay Al Wahda
+10. Hay Al Massira <-> Hay Al Wahda
+
+=== Demnate (cityId: demnate) | 5 neighborhoods | 10 pairs ===
+1. Imi n'Ifri Road (Natural Bridge) <-> Médina Ancienne
+2. Imi n'Ifri Road (Natural Bridge) <-> Centre-Ville
+3. Imi n'Ifri Road (Natural Bridge) <-> Hay Al Massira
+4. Imi n'Ifri Road (Natural Bridge) <-> Aglou
+5. Médina Ancienne <-> Centre-Ville
+6. Médina Ancienne <-> Hay Al Massira
+7. Médina Ancienne <-> Aglou
+8. Centre-Ville <-> Hay Al Massira
+9. Centre-Ville <-> Aglou
+10. Hay Al Massira <-> Aglou
+
+=== Khénifra (cityId: khenifra) | 8 neighborhoods | 28 pairs ===
+1. Hay Atlas (Oum Er-Rbia gateway) <-> Centre-Ville
+2. Hay Atlas (Oum Er-Rbia gateway) <-> Hay Amal
+3. Hay Atlas (Oum Er-Rbia gateway) <-> Amalou
+4. Hay Atlas (Oum Er-Rbia gateway) <-> Al Massira
+5. Hay Atlas (Oum Er-Rbia gateway) <-> Askeur
+6. Hay Atlas (Oum Er-Rbia gateway) <-> Hay Oulad Hmad
+7. Hay Atlas (Oum Er-Rbia gateway) <-> Pam
+8. Centre-Ville <-> Hay Amal
+9. Centre-Ville <-> Amalou
+10. Centre-Ville <-> Al Massira
+11. Centre-Ville <-> Askeur
+12. Centre-Ville <-> Hay Oulad Hmad
+13. Centre-Ville <-> Pam
+14. Hay Amal <-> Amalou
+15. Hay Amal <-> Al Massira
+16. Hay Amal <-> Askeur
+17. Hay Amal <-> Hay Oulad Hmad
+18. Hay Amal <-> Pam
+19. Amalou <-> Al Massira
+20. Amalou <-> Askeur
+21. Amalou <-> Hay Oulad Hmad
+22. Amalou <-> Pam
+23. Al Massira <-> Askeur
+24. Al Massira <-> Hay Oulad Hmad
+25. Al Massira <-> Pam
+26. Askeur <-> Hay Oulad Hmad
+27. Askeur <-> Pam
+28. Hay Oulad Hmad <-> Pam
+
+=== Kasba Tadla (cityId: kasba_tadla) | 5 neighborhoods | 10 pairs ===
+1. Kasbah Historique <-> Centre-Ville
+2. Kasbah Historique <-> Hay Al Massira
+3. Kasbah Historique <-> Hay Al Amal
+4. Kasbah Historique <-> Hay Salam
+5. Centre-Ville <-> Hay Al Massira
+6. Centre-Ville <-> Hay Al Amal
+7. Centre-Ville <-> Hay Salam
+8. Hay Al Massira <-> Hay Al Amal
+9. Hay Al Massira <-> Hay Salam
+10. Hay Al Amal <-> Hay Salam
+
+=== Khouribga (cityId: khouribga) | 8 neighborhoods | 28 pairs ===
+1. Al Qods <-> Nahda
+2. Al Qods <-> Al Firdaous
+3. Al Qods <-> Zitoune
+4. Al Qods <-> Village OCP
+5. Al Qods <-> Hay Al Massira
+6. Al Qods <-> Cité des Oliviers
+7. Al Qods <-> Hay Al Hanaa
+8. Nahda <-> Al Firdaous
+9. Nahda <-> Zitoune
+10. Nahda <-> Village OCP
+11. Nahda <-> Hay Al Massira
+12. Nahda <-> Cité des Oliviers
+13. Nahda <-> Hay Al Hanaa
+14. Al Firdaous <-> Zitoune
+15. Al Firdaous <-> Village OCP
+16. Al Firdaous <-> Hay Al Massira
+17. Al Firdaous <-> Cité des Oliviers
+18. Al Firdaous <-> Hay Al Hanaa
+19. Zitoune <-> Village OCP
+20. Zitoune <-> Hay Al Massira
+21. Zitoune <-> Cité des Oliviers
+22. Zitoune <-> Hay Al Hanaa
+23. Village OCP <-> Hay Al Massira
+24. Village OCP <-> Cité des Oliviers
+25. Village OCP <-> Hay Al Hanaa
+26. Hay Al Massira <-> Cité des Oliviers
+27. Hay Al Massira <-> Hay Al Hanaa
+28. Cité des Oliviers <-> Hay Al Hanaa
+
+=== Fquih Ben Salah (cityId: fquih_ben_salah) | 6 neighborhoods | 15 pairs ===
+1. Centre <-> Hay Al Taghadomt
+2. Centre <-> Hay Al Qods
+3. Centre <-> Hay Al Massira
+4. Centre <-> Hay Al Wifaq
+5. Centre <-> Hay Al Amal
+6. Hay Al Taghadomt <-> Hay Al Qods
+7. Hay Al Taghadomt <-> Hay Al Massira
+8. Hay Al Taghadomt <-> Hay Al Wifaq
+9. Hay Al Taghadomt <-> Hay Al Amal
+10. Hay Al Qods <-> Hay Al Massira
+11. Hay Al Qods <-> Hay Al Wifaq
+12. Hay Al Qods <-> Hay Al Amal
+13. Hay Al Massira <-> Hay Al Wifaq
+14. Hay Al Massira <-> Hay Al Amal
+15. Hay Al Wifaq <-> Hay Al Amal
+
+=== Oued Zem (cityId: oued_zem) | 5 neighborhoods | 10 pairs ===
+1. Centre <-> Hay Al Massira
+2. Centre <-> Hay El Wahda
+3. Centre <-> Hay Al Qods
+4. Centre <-> Hay Al Horria
+5. Hay Al Massira <-> Hay El Wahda
+6. Hay Al Massira <-> Hay Al Qods
+7. Hay Al Massira <-> Hay Al Horria
+8. Hay El Wahda <-> Hay Al Qods
+9. Hay El Wahda <-> Hay Al Horria
+10. Hay Al Qods <-> Hay Al Horria
+
+=== Saïdia (cityId: saidia) | 5 neighborhoods | 10 pairs ===
+1. Marina Saïdia <-> Boulevard Corniche
+2. Marina Saïdia <-> Plage Municipale
+3. Marina Saïdia <-> Médina
+4. Marina Saïdia <-> Hay Al Ahram
+5. Boulevard Corniche <-> Plage Municipale
+6. Boulevard Corniche <-> Médina
+7. Boulevard Corniche <-> Hay Al Ahram
+8. Plage Municipale <-> Médina
+9. Plage Municipale <-> Hay Al Ahram
+10. Médina <-> Hay Al Ahram
+
+=== Oujda (cityId: oujda) | 13 neighborhoods | 78 pairs ===
+1. Médina <-> Bd Mohammed V
+2. Médina <-> Sidi Yahya
+3. Médina <-> Centre-Ville
+4. Médina <-> Hay Andalous
+5. Médina <-> Lazaret
+6. Médina <-> Al Qods
+7. Médina <-> Mir Ali
+8. Médina <-> Hay Salam
+9. Médina <-> Hay El Hikma
+10. Médina <-> Village Kolli
+11. Médina <-> Al Bassatine
+12. Médina <-> Hay Al Mouahidine
+13. Bd Mohammed V <-> Sidi Yahya
+14. Bd Mohammed V <-> Centre-Ville
+15. Bd Mohammed V <-> Hay Andalous
+16. Bd Mohammed V <-> Lazaret
+17. Bd Mohammed V <-> Al Qods
+18. Bd Mohammed V <-> Mir Ali
+19. Bd Mohammed V <-> Hay Salam
+20. Bd Mohammed V <-> Hay El Hikma
+21. Bd Mohammed V <-> Village Kolli
+22. Bd Mohammed V <-> Al Bassatine
+23. Bd Mohammed V <-> Hay Al Mouahidine
+24. Sidi Yahya <-> Centre-Ville
+25. Sidi Yahya <-> Hay Andalous
+26. Sidi Yahya <-> Lazaret
+27. Sidi Yahya <-> Al Qods
+28. Sidi Yahya <-> Mir Ali
+29. Sidi Yahya <-> Hay Salam
+30. Sidi Yahya <-> Hay El Hikma
+31. Sidi Yahya <-> Village Kolli
+32. Sidi Yahya <-> Al Bassatine
+33. Sidi Yahya <-> Hay Al Mouahidine
+34. Centre-Ville <-> Hay Andalous
+35. Centre-Ville <-> Lazaret
+36. Centre-Ville <-> Al Qods
+37. Centre-Ville <-> Mir Ali
+38. Centre-Ville <-> Hay Salam
+39. Centre-Ville <-> Hay El Hikma
+40. Centre-Ville <-> Village Kolli
+41. Centre-Ville <-> Al Bassatine
+42. Centre-Ville <-> Hay Al Mouahidine
+43. Hay Andalous <-> Lazaret
+44. Hay Andalous <-> Al Qods
+45. Hay Andalous <-> Mir Ali
+46. Hay Andalous <-> Hay Salam
+47. Hay Andalous <-> Hay El Hikma
+48. Hay Andalous <-> Village Kolli
+49. Hay Andalous <-> Al Bassatine
+50. Hay Andalous <-> Hay Al Mouahidine
+51. Lazaret <-> Al Qods
+52. Lazaret <-> Mir Ali
+53. Lazaret <-> Hay Salam
+54. Lazaret <-> Hay El Hikma
+55. Lazaret <-> Village Kolli
+56. Lazaret <-> Al Bassatine
+57. Lazaret <-> Hay Al Mouahidine
+58. Al Qods <-> Mir Ali
+59. Al Qods <-> Hay Salam
+60. Al Qods <-> Hay El Hikma
+61. Al Qods <-> Village Kolli
+62. Al Qods <-> Al Bassatine
+63. Al Qods <-> Hay Al Mouahidine
+64. Mir Ali <-> Hay Salam
+65. Mir Ali <-> Hay El Hikma
+66. Mir Ali <-> Village Kolli
+67. Mir Ali <-> Al Bassatine
+68. Mir Ali <-> Hay Al Mouahidine
+69. Hay Salam <-> Hay El Hikma
+70. Hay Salam <-> Village Kolli
+71. Hay Salam <-> Al Bassatine
+72. Hay Salam <-> Hay Al Mouahidine
+73. Hay El Hikma <-> Village Kolli
+74. Hay El Hikma <-> Al Bassatine
+75. Hay El Hikma <-> Hay Al Mouahidine
+76. Village Kolli <-> Al Bassatine
+77. Village Kolli <-> Hay Al Mouahidine
+78. Al Bassatine <-> Hay Al Mouahidine
+
+=== Figuig (cityId: figuig) | 5 neighborhoods | 10 pairs ===
+1. Ksar Loudaghir <-> Ksar Zenaga
+2. Ksar Loudaghir <-> Ksar Ouled Slimane
+3. Ksar Loudaghir <-> Ksar Laabidat
+4. Ksar Loudaghir <-> Ksar Hamam
+5. Ksar Zenaga <-> Ksar Ouled Slimane
+6. Ksar Zenaga <-> Ksar Laabidat
+7. Ksar Zenaga <-> Ksar Hamam
+8. Ksar Ouled Slimane <-> Ksar Laabidat
+9. Ksar Ouled Slimane <-> Ksar Hamam
+10. Ksar Laabidat <-> Ksar Hamam
+
+=== Nador (cityId: nador) | 9 neighborhoods | 36 pairs ===
+1. Corniche (Marchica Lagoon) <-> Boustane
+2. Corniche (Marchica Lagoon) <-> Al Matar
+3. Corniche (Marchica Lagoon) <-> Ouled Mimoun
+4. Corniche (Marchica Lagoon) <-> Lâari Cheikh
+5. Corniche (Marchica Lagoon) <-> Hay Al Wahda
+6. Corniche (Marchica Lagoon) <-> Taouima
+7. Corniche (Marchica Lagoon) <-> Chaabi
+8. Corniche (Marchica Lagoon) <-> Iheddadene
+9. Boustane <-> Al Matar
+10. Boustane <-> Ouled Mimoun
+11. Boustane <-> Lâari Cheikh
+12. Boustane <-> Hay Al Wahda
+13. Boustane <-> Taouima
+14. Boustane <-> Chaabi
+15. Boustane <-> Iheddadene
+16. Al Matar <-> Ouled Mimoun
+17. Al Matar <-> Lâari Cheikh
+18. Al Matar <-> Hay Al Wahda
+19. Al Matar <-> Taouima
+20. Al Matar <-> Chaabi
+21. Al Matar <-> Iheddadene
+22. Ouled Mimoun <-> Lâari Cheikh
+23. Ouled Mimoun <-> Hay Al Wahda
+24. Ouled Mimoun <-> Taouima
+25. Ouled Mimoun <-> Chaabi
+26. Ouled Mimoun <-> Iheddadene
+27. Lâari Cheikh <-> Hay Al Wahda
+28. Lâari Cheikh <-> Taouima
+29. Lâari Cheikh <-> Chaabi
+30. Lâari Cheikh <-> Iheddadene
+31. Hay Al Wahda <-> Taouima
+32. Hay Al Wahda <-> Chaabi
+33. Hay Al Wahda <-> Iheddadene
+34. Taouima <-> Chaabi
+35. Taouima <-> Iheddadene
+36. Chaabi <-> Iheddadene
+
+=== Berkane (cityId: berkane) | 8 neighborhoods | 28 pairs ===
+1. Centre-Ville (Zegzel Valley access) <-> Bayo
+2. Centre-Ville (Zegzel Valley access) <-> Sidi Ali Ben Yakhlef
+3. Centre-Ville (Zegzel Valley access) <-> Tazaghine
+4. Centre-Ville (Zegzel Valley access) <-> Hay Salam
+5. Centre-Ville (Zegzel Valley access) <-> Bouhdila
+6. Centre-Ville (Zegzel Valley access) <-> Hay Al Qods
+7. Centre-Ville (Zegzel Valley access) <-> Al Majd
+8. Bayo <-> Sidi Ali Ben Yakhlef
+9. Bayo <-> Tazaghine
+10. Bayo <-> Hay Salam
+11. Bayo <-> Bouhdila
+12. Bayo <-> Hay Al Qods
+13. Bayo <-> Al Majd
+14. Sidi Ali Ben Yakhlef <-> Tazaghine
+15. Sidi Ali Ben Yakhlef <-> Hay Salam
+16. Sidi Ali Ben Yakhlef <-> Bouhdila
+17. Sidi Ali Ben Yakhlef <-> Hay Al Qods
+18. Sidi Ali Ben Yakhlef <-> Al Majd
+19. Tazaghine <-> Hay Salam
+20. Tazaghine <-> Bouhdila
+21. Tazaghine <-> Hay Al Qods
+22. Tazaghine <-> Al Majd
+23. Hay Salam <-> Bouhdila
+24. Hay Salam <-> Hay Al Qods
+25. Hay Salam <-> Al Majd
+26. Bouhdila <-> Hay Al Qods
+27. Bouhdila <-> Al Majd
+28. Hay Al Qods <-> Al Majd
+
+=== Taourirt (cityId: taourirt) | 6 neighborhoods | 15 pairs ===
+1. Médina <-> Hay Nahda
+2. Médina <-> Moulay Ali Cherif
+3. Médina <-> Hay 20 Août
+4. Médina <-> Hay Salam
+5. Médina <-> Hay Al Wahda
+6. Hay Nahda <-> Moulay Ali Cherif
+7. Hay Nahda <-> Hay 20 Août
+8. Hay Nahda <-> Hay Salam
+9. Hay Nahda <-> Hay Al Wahda
+10. Moulay Ali Cherif <-> Hay 20 Août
+11. Moulay Ali Cherif <-> Hay Salam
+12. Moulay Ali Cherif <-> Hay Al Wahda
+13. Hay 20 Août <-> Hay Salam
+14. Hay 20 Août <-> Hay Al Wahda
+15. Hay Salam <-> Hay Al Wahda
+
+=== Guercif (cityId: guercif) | 6 neighborhoods | 15 pairs ===
+1. Centre-Ville <-> Oulad Hamoussa
+2. Centre-Ville <-> Hay Al Houria
+3. Centre-Ville <-> Hay Ghiata
+4. Centre-Ville <-> Chobane
+5. Centre-Ville <-> Sidi Kacem
+6. Oulad Hamoussa <-> Hay Al Houria
+7. Oulad Hamoussa <-> Hay Ghiata
+8. Oulad Hamoussa <-> Chobane
+9. Oulad Hamoussa <-> Sidi Kacem
+10. Hay Al Houria <-> Hay Ghiata
+11. Hay Al Houria <-> Chobane
+12. Hay Al Houria <-> Sidi Kacem
+13. Hay Ghiata <-> Chobane
+14. Hay Ghiata <-> Sidi Kacem
+15. Chobane <-> Sidi Kacem
+
+=== Beni Enzar (cityId: beni_enzar) | 5 neighborhoods | 10 pairs ===
+1. Zone Portuaire <-> Abdouna
+2. Zone Portuaire <-> Ighzar
+3. Zone Portuaire <-> Boulevard Hassan II
+4. Zone Portuaire <-> Hay Al Baraka
+5. Abdouna <-> Ighzar
+6. Abdouna <-> Boulevard Hassan II
+7. Abdouna <-> Hay Al Baraka
+8. Ighzar <-> Boulevard Hassan II
+9. Ighzar <-> Hay Al Baraka
+10. Boulevard Hassan II <-> Hay Al Baraka
+
+=== Al Aaroui (cityId: al_aaroui) | 4 neighborhoods | 6 pairs ===
+1. Centre-Ville <-> Hay Salam
+2. Centre-Ville <-> Hay Al Massira
+3. Centre-Ville <-> Hay Al Matar
+4. Hay Salam <-> Hay Al Massira
+5. Hay Salam <-> Hay Al Matar
+6. Hay Al Massira <-> Hay Al Matar
+
+=== Zaio (cityId: zaio) | 4 neighborhoods | 6 pairs ===
+1. Hay Al Qods <-> Hay Al Amal
+2. Hay Al Qods <-> Hay Salam
+3. Hay Al Qods <-> Hay Al Massira
+4. Hay Al Amal <-> Hay Salam
+5. Hay Al Amal <-> Hay Al Massira
+6. Hay Salam <-> Hay Al Massira
+
+=== Jerada (cityId: jerada) | 5 neighborhoods | 10 pairs ===
+1. Al Amal <-> Hay Al Massira
+2. Al Amal <-> Hay OCP
+3. Al Amal <-> Al Bassatine
+4. Al Amal <-> Hay An-Nasr
+5. Hay Al Massira <-> Hay OCP
+6. Hay Al Massira <-> Al Bassatine
+7. Hay Al Massira <-> Hay An-Nasr
+8. Hay OCP <-> Al Bassatine
+9. Hay OCP <-> Hay An-Nasr
+10. Al Bassatine <-> Hay An-Nasr
+
+=== Driouch (cityId: driouch) | 4 neighborhoods | 6 pairs ===
+1. Centre <-> Hay Al Massira
+2. Centre <-> Hay Salam
+3. Centre <-> Hay Al Amal
+4. Hay Al Massira <-> Hay Salam
+5. Hay Al Massira <-> Hay Al Amal
+6. Hay Salam <-> Hay Al Amal
+
+=== Bouarfa (cityId: bouarfa) | 5 neighborhoods | 10 pairs ===
+1. Centre <-> Hay Salam
+2. Centre <-> Hay Al Massira
+3. Centre <-> Hay Al Wahda
+4. Centre <-> Hay Al Qods
+5. Hay Salam <-> Hay Al Massira
+6. Hay Salam <-> Hay Al Wahda
+7. Hay Salam <-> Hay Al Qods
+8. Hay Al Massira <-> Hay Al Wahda
+9. Hay Al Massira <-> Hay Al Qods
+10. Hay Al Wahda <-> Hay Al Qods
+
+=== Sidi Ifni (cityId: sidi_ifni) | 6 neighborhoods | 15 pairs ===
+1. Centre-Ville (Art Déco) <-> Plage
+2. Centre-Ville (Art Déco) <-> Barrio Colominas
+3. Centre-Ville (Art Déco) <-> Colline des Oiseaux
+4. Centre-Ville (Art Déco) <-> Hay Id Bella
+5. Centre-Ville (Art Déco) <-> Hay Al Massira
+6. Plage <-> Barrio Colominas
+7. Plage <-> Colline des Oiseaux
+8. Plage <-> Hay Id Bella
+9. Plage <-> Hay Al Massira
+10. Barrio Colominas <-> Colline des Oiseaux
+11. Barrio Colominas <-> Hay Id Bella
+12. Barrio Colominas <-> Hay Al Massira
+13. Colline des Oiseaux <-> Hay Id Bella
+14. Colline des Oiseaux <-> Hay Al Massira
+15. Hay Id Bella <-> Hay Al Massira
+
+=== Guelmim (cityId: guelmim) | 9 neighborhoods | 36 pairs ===
+1. Camel Market / Oum El Achar <-> Taghadirt
+2. Camel Market / Oum El Achar <-> Al Qods
+3. Camel Market / Oum El Achar <-> Al Amal
+4. Camel Market / Oum El Achar <-> Bir Anzarane
+5. Camel Market / Oum El Achar <-> Hay Al Massira
+6. Camel Market / Oum El Achar <-> Tichla
+7. Camel Market / Oum El Achar <-> Hay Al Wahda
+8. Camel Market / Oum El Achar <-> Hay Al Mouahidine
+9. Taghadirt <-> Al Qods
+10. Taghadirt <-> Al Amal
+11. Taghadirt <-> Bir Anzarane
+12. Taghadirt <-> Hay Al Massira
+13. Taghadirt <-> Tichla
+14. Taghadirt <-> Hay Al Wahda
+15. Taghadirt <-> Hay Al Mouahidine
+16. Al Qods <-> Al Amal
+17. Al Qods <-> Bir Anzarane
+18. Al Qods <-> Hay Al Massira
+19. Al Qods <-> Tichla
+20. Al Qods <-> Hay Al Wahda
+21. Al Qods <-> Hay Al Mouahidine
+22. Al Amal <-> Bir Anzarane
+23. Al Amal <-> Hay Al Massira
+24. Al Amal <-> Tichla
+25. Al Amal <-> Hay Al Wahda
+26. Al Amal <-> Hay Al Mouahidine
+27. Bir Anzarane <-> Hay Al Massira
+28. Bir Anzarane <-> Tichla
+29. Bir Anzarane <-> Hay Al Wahda
+30. Bir Anzarane <-> Hay Al Mouahidine
+31. Hay Al Massira <-> Tichla
+32. Hay Al Massira <-> Hay Al Wahda
+33. Hay Al Massira <-> Hay Al Mouahidine
+34. Tichla <-> Hay Al Wahda
+35. Tichla <-> Hay Al Mouahidine
+36. Hay Al Wahda <-> Hay Al Mouahidine
+
+=== El Ouatia (cityId: el_ouatia) | 6 neighborhoods | 15 pairs ===
+1. Corniche <-> Plage
+2. Corniche <-> Port de Pêche
+3. Corniche <-> Centre-Ville
+4. Corniche <-> Hay Al Amal
+5. Corniche <-> Hay Al Wahda
+6. Plage <-> Port de Pêche
+7. Plage <-> Centre-Ville
+8. Plage <-> Hay Al Amal
+9. Plage <-> Hay Al Wahda
+10. Port de Pêche <-> Centre-Ville
+11. Port de Pêche <-> Hay Al Amal
+12. Port de Pêche <-> Hay Al Wahda
+13. Centre-Ville <-> Hay Al Amal
+14. Centre-Ville <-> Hay Al Wahda
+15. Hay Al Amal <-> Hay Al Wahda
+
+=== Tan-Tan (cityId: tan_tan) | 6 neighborhoods | 15 pairs ===
+1. Centre-Ville <-> Hay Al Massira
+2. Centre-Ville <-> Hay Oubaha
+3. Centre-Ville <-> Hay Ain Rahma
+4. Centre-Ville <-> Hay Al Qods
+5. Centre-Ville <-> Hay Bir Anzarane
+6. Hay Al Massira <-> Hay Oubaha
+7. Hay Al Massira <-> Hay Ain Rahma
+8. Hay Al Massira <-> Hay Al Qods
+9. Hay Al Massira <-> Hay Bir Anzarane
+10. Hay Oubaha <-> Hay Ain Rahma
+11. Hay Oubaha <-> Hay Al Qods
+12. Hay Oubaha <-> Hay Bir Anzarane
+13. Hay Ain Rahma <-> Hay Al Qods
+14. Hay Ain Rahma <-> Hay Bir Anzarane
+15. Hay Al Qods <-> Hay Bir Anzarane
+
+=== Bouizakarne (cityId: bouizakarne) | 4 neighborhoods | 6 pairs ===
+1. Centre-Ville <-> Hay Al Massira
+2. Centre-Ville <-> Hay Al Amal
+3. Centre-Ville <-> Hay Al Wahda
+4. Hay Al Massira <-> Hay Al Amal
+5. Hay Al Massira <-> Hay Al Wahda
+6. Hay Al Amal <-> Hay Al Wahda
+
+=== Assa (cityId: assa) | 4 neighborhoods | 6 pairs ===
+1. Ksar Assa Historique <-> Centre-Ville
+2. Ksar Assa Historique <-> Al Massira
+3. Ksar Assa Historique <-> Hay Al Qods
+4. Centre-Ville <-> Al Massira
+5. Centre-Ville <-> Hay Al Qods
+6. Al Massira <-> Hay Al Qods
+
+=== Tarfaya (cityId: tarfaya) | 6 neighborhoods | 15 pairs ===
+1. Casamar (Fort Juby) <-> Plage
+2. Casamar (Fort Juby) <-> Port
+3. Casamar (Fort Juby) <-> Centre-Ville
+4. Casamar (Fort Juby) <-> Hay Al Massira
+5. Casamar (Fort Juby) <-> Hay Al Wahda
+6. Plage <-> Port
+7. Plage <-> Centre-Ville
+8. Plage <-> Hay Al Massira
+9. Plage <-> Hay Al Wahda
+10. Port <-> Centre-Ville
+11. Port <-> Hay Al Massira
+12. Port <-> Hay Al Wahda
+13. Centre-Ville <-> Hay Al Massira
+14. Centre-Ville <-> Hay Al Wahda
+15. Hay Al Massira <-> Hay Al Wahda
+
+=== Laâyoune (cityId: laayoune) | 13 neighborhoods | 78 pairs ===
+1. Place du Méchouar <-> Al Massira
+2. Place du Méchouar <-> Hay Moulay Rachid
+3. Place du Méchouar <-> Hay Al Qods
+4. Place du Méchouar <-> Al Wahda
+5. Place du Méchouar <-> Hay El Matar
+6. Place du Méchouar <-> Dcheira
+7. Place du Méchouar <-> 25 Mars
+8. Place du Méchouar <-> Colominas
+9. Place du Méchouar <-> Hay Al Aouda
+10. Place du Méchouar <-> Hay Al Amal
+11. Place du Méchouar <-> Cité Al Wifaq
+12. Place du Méchouar <-> Zone Industrielle
+13. Al Massira <-> Hay Moulay Rachid
+14. Al Massira <-> Hay Al Qods
+15. Al Massira <-> Al Wahda
+16. Al Massira <-> Hay El Matar
+17. Al Massira <-> Dcheira
+18. Al Massira <-> 25 Mars
+19. Al Massira <-> Colominas
+20. Al Massira <-> Hay Al Aouda
+21. Al Massira <-> Hay Al Amal
+22. Al Massira <-> Cité Al Wifaq
+23. Al Massira <-> Zone Industrielle
+24. Hay Moulay Rachid <-> Hay Al Qods
+25. Hay Moulay Rachid <-> Al Wahda
+26. Hay Moulay Rachid <-> Hay El Matar
+27. Hay Moulay Rachid <-> Dcheira
+28. Hay Moulay Rachid <-> 25 Mars
+29. Hay Moulay Rachid <-> Colominas
+30. Hay Moulay Rachid <-> Hay Al Aouda
+31. Hay Moulay Rachid <-> Hay Al Amal
+32. Hay Moulay Rachid <-> Cité Al Wifaq
+33. Hay Moulay Rachid <-> Zone Industrielle
+34. Hay Al Qods <-> Al Wahda
+35. Hay Al Qods <-> Hay El Matar
+36. Hay Al Qods <-> Dcheira
+37. Hay Al Qods <-> 25 Mars
+38. Hay Al Qods <-> Colominas
+39. Hay Al Qods <-> Hay Al Aouda
+40. Hay Al Qods <-> Hay Al Amal
+41. Hay Al Qods <-> Cité Al Wifaq
+42. Hay Al Qods <-> Zone Industrielle
+43. Al Wahda <-> Hay El Matar
+44. Al Wahda <-> Dcheira
+45. Al Wahda <-> 25 Mars
+46. Al Wahda <-> Colominas
+47. Al Wahda <-> Hay Al Aouda
+48. Al Wahda <-> Hay Al Amal
+49. Al Wahda <-> Cité Al Wifaq
+50. Al Wahda <-> Zone Industrielle
+51. Hay El Matar <-> Dcheira
+52. Hay El Matar <-> 25 Mars
+53. Hay El Matar <-> Colominas
+54. Hay El Matar <-> Hay Al Aouda
+55. Hay El Matar <-> Hay Al Amal
+56. Hay El Matar <-> Cité Al Wifaq
+57. Hay El Matar <-> Zone Industrielle
+58. Dcheira <-> 25 Mars
+59. Dcheira <-> Colominas
+60. Dcheira <-> Hay Al Aouda
+61. Dcheira <-> Hay Al Amal
+62. Dcheira <-> Cité Al Wifaq
+63. Dcheira <-> Zone Industrielle
+64. 25 Mars <-> Colominas
+65. 25 Mars <-> Hay Al Aouda
+66. 25 Mars <-> Hay Al Amal
+67. 25 Mars <-> Cité Al Wifaq
+68. 25 Mars <-> Zone Industrielle
+69. Colominas <-> Hay Al Aouda
+70. Colominas <-> Hay Al Amal
+71. Colominas <-> Cité Al Wifaq
+72. Colominas <-> Zone Industrielle
+73. Hay Al Aouda <-> Hay Al Amal
+74. Hay Al Aouda <-> Cité Al Wifaq
+75. Hay Al Aouda <-> Zone Industrielle
+76. Hay Al Amal <-> Cité Al Wifaq
+77. Hay Al Amal <-> Zone Industrielle
+78. Cité Al Wifaq <-> Zone Industrielle
+
+=== Boujdour (cityId: boujdour) | 7 neighborhoods | 21 pairs ===
+1. Corniche du Phare <-> Centre-Ville
+2. Corniche du Phare <-> Hay Al Aouda
+3. Corniche du Phare <-> Hay Al Wahda
+4. Corniche du Phare <-> Hay Al Massira
+5. Corniche du Phare <-> Hay Al Amane
+6. Corniche du Phare <-> Hay Al Amal
+7. Centre-Ville <-> Hay Al Aouda
+8. Centre-Ville <-> Hay Al Wahda
+9. Centre-Ville <-> Hay Al Massira
+10. Centre-Ville <-> Hay Al Amane
+11. Centre-Ville <-> Hay Al Amal
+12. Hay Al Aouda <-> Hay Al Wahda
+13. Hay Al Aouda <-> Hay Al Massira
+14. Hay Al Aouda <-> Hay Al Amane
+15. Hay Al Aouda <-> Hay Al Amal
+16. Hay Al Wahda <-> Hay Al Massira
+17. Hay Al Wahda <-> Hay Al Amane
+18. Hay Al Wahda <-> Hay Al Amal
+19. Hay Al Massira <-> Hay Al Amane
+20. Hay Al Massira <-> Hay Al Amal
+21. Hay Al Amane <-> Hay Al Amal
+
+=== Es-Semara (cityId: es_semara) | 6 neighborhoods | 15 pairs ===
+1. Centre-Ville <-> Hay Al Wahda
+2. Centre-Ville <-> Hay Al Massira
+3. Centre-Ville <-> Hay Al Gaâda
+4. Centre-Ville <-> Hay Tan-Tan
+5. Centre-Ville <-> Hay Al Amal
+6. Hay Al Wahda <-> Hay Al Massira
+7. Hay Al Wahda <-> Hay Al Gaâda
+8. Hay Al Wahda <-> Hay Tan-Tan
+9. Hay Al Wahda <-> Hay Al Amal
+10. Hay Al Massira <-> Hay Al Gaâda
+11. Hay Al Massira <-> Hay Tan-Tan
+12. Hay Al Massira <-> Hay Al Amal
+13. Hay Al Gaâda <-> Hay Tan-Tan
+14. Hay Al Gaâda <-> Hay Al Amal
+15. Hay Tan-Tan <-> Hay Al Amal
+
+=== El Marsa (cityId: el_marsa) | 5 neighborhoods | 10 pairs ===
+1. Port de Laâyoune <-> Zone Industrielle
+2. Port de Laâyoune <-> Corniche
+3. Port de Laâyoune <-> Hay Al Wahda
+4. Port de Laâyoune <-> Hay Al Amal
+5. Zone Industrielle <-> Corniche
+6. Zone Industrielle <-> Hay Al Wahda
+7. Zone Industrielle <-> Hay Al Amal
+8. Corniche <-> Hay Al Wahda
+9. Corniche <-> Hay Al Amal
+10. Hay Al Wahda <-> Hay Al Amal

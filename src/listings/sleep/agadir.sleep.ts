@@ -14,11 +14,20 @@
  * - locationFeel:     'medina-heart' | 'ville-nouvelle' | 'countryside'
  * - groupTypes:       'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
  * - safetyLevel:      1 | 2 | 3 | 4 | 5
- * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'bank_transfer'
- * - amenities:        'pool' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly'
- * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'fireplace' | 'courtyard-view' | 'mountain-view' | 'sea-view' | 'patio-access'
+ * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ * - dietaryOptions:   'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ * - coupleIdPolicy:   'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
  * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
  * - archetypeAffinity:'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury'
+ *
+ * FIT CHECK & STAY PAGE CONSISTENCY RULES:
+ * - neighborhood: use exact names from touristic_organization.md for this city.
+ * - locationFeel & nearMedina: set nearMedina: false when locationFeel is 'ville-nouvelle' or 'countryside'.
+ * - Stay-Fit booleans (hasHeatedPool, hasAirportTransfer, acceptsCmiCard, has24hReception, hasWorkspace):
+ *   use true/false ONLY when verified; leave as null (and coupleIdPolicy: 'check-directly') when unconfirmed.
+ * - Keep description, vibeTags, and roomTypes[].view descriptive even when normalizing array tokens.
  *
  * BLANK COPY-PASTE TEMPLATE FOR NEW ENTRIES:
  * {
@@ -27,12 +36,13 @@
  *   name: '',
  *   neighborhood: 'Medina',
  *   description: '',
- *   price: 850,
+ *   pricePerNight: 850,
  *   lifestyle: 'balanced',
  *   type: 'riad',
  *   locationFeel: 'medina-heart',
  *   safetyLevel: 5,
  *   groupTypes: ['solo', 'couple', 'friends'],
+ *   amenities: ['breakfast', 'ac', 'heating', 'wifi', 'rooftop', 'ensuite'],
  *   hasPool: false,
  *   hasBreakfast: true,
  *   hasAC: true,
@@ -41,11 +51,14 @@
  *   hasEnsuite: true,
  *   hasRestaurant: false,
  *   hasBar: false,
+ *   servesAlcohol: false,
  *   hasGym: false,
  *   hasElevator: false,
  *   hasLaundryService: true,
  *   hasRoomService: false,
  *   petFriendly: false,
+ *   isWheelchairAccessible: false,
+ *   accessibilityDetails: '',
  *   taxesIncluded: true,
  *   freeCancellation: true,
  *   kidsStayFree: false,
@@ -72,11 +85,21 @@
  *     airportTransfer: 'Available upon request',
  *     contact: ''
  *   },
- *   roomFeatures: ['courtyard-view'],
+ *   roomFeatures: ['courtyard-view', 'soundproof'],
  *   roomTypes: [{ name: 'Standard Double Room', view: 'Courtyard view', price: 850, beds: '1 Double bed', size: '20 sqm', available: true }],
  *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *   googleRating: 4.7,
- *   googleReviewCount: 200
+ *   googleReviewCount: 200,
+ *   // Stay-Fit Quiz fields (null / 'check-directly' = unconfirmed, ask host)
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
+ *   // Multi-platform reviews holder (hidden on UI until populated)
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  * =========================================================================
  */
@@ -86,20 +109,20 @@ import type { SleepListing } from '../types'
  * SLEEP LISTING DATA TEMPLATE (Copy this for your search agent)
  * -------------------------------------------------------------
  * {
- *   "id": "city-sleep-XX",
- *   "name": "",
- *   "type": "riad | hotel | villa | hostel | apartment | guesthouse",
- *   "neighborhood": "",
- *   "city": "[city]",
- *   "description": "",
- *   "pricePerNight": 0,
- *   "lifestyle": "lean | balanced | premium",
+ *   'id': 'city-sleep-XX',
+ *   'name': '',
+ *   'type': 'riad | dar | hotel | kasbah | desert-camp | guesthouse | hostel | resort | apartment | villa | lodge',
+ *   'neighborhood': '', // MUST match exact name from touristic_organization.md for this city
+ *   'city': '[city]',
+ *   'description': '', // Keep rich details (hammam, spa, garden, tours, pool) even when amenities use tokens
+ *   'pricePerNight': 0,
+ *   'lifestyle': 'lean | balanced | premium',
  *
  *   // ═══════════════════════════════════════════════════
  *   // IMAGES — now fetched from Google Places API via googlePlaceId
  *   // ═══════════════════════════════════════════════════
  *   // REMOVED: images: ['url1', 'url2', 'url3']
- *   // Instead, just add: // googlePlaceId: "ChIJ..."
+ *   // Instead, just add: // googlePlaceId: 'ChIJ...'
  *   // Frontend uses googlePlaceId to call Google Places API → gets photo_reference → builds <img> URLs
  *
  *   // ═══════════════════════════════════════════════════
@@ -119,7 +142,7 @@ import type { SleepListing } from '../types'
  *   hotelguruReviewCount: [number],
  *
  *   // ═══════════════════════════════════════════════════
- *   // BOOLEAN AMENITIES
+ *   // BOOLEAN AMENITIES & LOCATION
  *   // ═══════════════════════════════════════════════════
  *
  *   hasPool: true | false,
@@ -130,20 +153,38 @@ import type { SleepListing } from '../types'
  *   hasEnsuite: true | false,
  *   hasRestaurant: true | false,
  *   hasBar: true | false,
+ *   servesAlcohol: true | false, // Required by Fit Check dining filter (dry vs bar/alcohol)
  *   hasGym: true | false,
  *   hasElevator: true | false,
  *   hasLaundryService: true | false,
  *   hasRoomService: true | false,
  *   petFriendly: true | false,
  *   isWheelchairAccessible: true | false,
+ *   accessibilityDetails: '', // Optional step-free / ground-floor room notes for Fit Check
  *   taxesIncluded: true | false,
  *   freeCancellation: true | false,
  *   kidsStayFree: true | false,
+ *   isHiddenGem: false, // Optional true | false
  *
- *   nearMedina: true | false,
+ *   nearMedina: true | false, // Must be false if locationFeel is 'ville-nouvelle' or 'countryside'
  *   nearBeach: true | false,
  *   nearMosque: true | false,
+ *   locationFeel: 'medina-heart' | 'ville-nouvelle' | 'countryside',
  *   safetyLevel: 1 | 2 | 3 | 4 | 5,
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // STAY-FIT QUIZ FIELDS (Fit Check Tool)
+ *   // ═══════════════════════════════════════════════════
+ *   // Only set true/false/array values when verified; use null / [] / 'check-directly' when unconfirmed.
+ *   // IMPORTANT: Do NOT guess false when unknown — Fit Check treats false as a hard mismatch, while null prompts the guest.
+ *
+ *   hasHeatedPool: null, // true | false | null
+ *   hasAirportTransfer: null, // true | false | null
+ *   acceptsCmiCard: null, // true | false | null (Moroccan CMI local bank cards)
+ *   has24hReception: null, // true | false | null
+ *   hasWorkspace: null, // true | false | null
+ *   dietaryOptions: [], // Allowed: 'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
+ *   coupleIdPolicy: 'check-directly', // Allowed: 'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
  *
  *   // ═══════════════════════════════════════════════════
  *   // TRUST SCORES
@@ -160,17 +201,21 @@ import type { SleepListing } from '../types'
  *
  *   // ═══════════════════════════════════════════════════
  *
- *   amenities: ['wifi', 'pool', 'ac', 'breakfast', 'spa', 'restaurant', 'gym', 'kitchenette', 'parking', 'bar', 'laundry', 'elevator', 'room-service'],
+ *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ *   amenities: ['wifi', 'pool', 'heated-pool', 'ac', 'breakfast', 'rooftop', 'ensuite', 'restaurant', 'gym', 'airport-transfer', 'workspace', '24h-reception'],
  *   tip: '[Short insider tip]',
- *   vibeTags: ['Authentic', 'Quiet', 'Modern'],
- *   locationSummary: 'Beachfront | City Center | Medina | Airport Area | Residential | Tourist Zone',
+ *   vibeTags: ['Authentic', 'Quiet', 'Modern'], // Include Hammam, Spa, Garden if applicable
+ *   tags: ['riad', 'medina', 'breakfast', 'rooftop', 'ac', 'wifi'],
+ *   locationSummary: 'Beachfront | City Center | Medina | Countryside | Residential | Tourist Zone',
  *   availabilityText: 'Available tonight | Only 2 rooms left | Available on selected dates',
  *   googleMapsUrl: 'https://maps.google.com/?q=[Name]+[City]',
  *   address: '[Full street address, City, Postal Code, Morocco]',
+ *   coordinates: { lat: 31.6295, lng: -7.9811 },
  *
- *   paymentMethods: ['card', 'cash'],
+ *   // Allowed paymentMethods: 'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
+ *   paymentMethods: ['credit_card', 'cash'],
  *   languagesSpoken: ['Arabic', 'French', 'English', 'Spanish', 'German'],
- *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly'],
+ *   groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'large-groups', 'business-friendly', 'nature-lover'],
  *
  *   // ═══════════════════════════════════════════════════
  *
@@ -189,6 +234,7 @@ import type { SleepListing } from '../types'
  *     checkOut: 'Before 11:00',
  *     luggageStorage: 'Free | Paid | None',
  *     parking: 'Free on-site | Nearby public | Valet',
+ *     airportTransfer: 'Available upon request | Not available',
  *     contact: '+212 XXXXXXXXX'
  *   },
  *
@@ -196,10 +242,12 @@ import type { SleepListing } from '../types'
  *   // ROOM FEATURES & TYPES
  *   // ═══════════════════════════════════════════════════
  *
- *   roomFeatures: ['soundproof', 'workspace', 'private-balcony', 'ac', 'heating', 'balcony', 'shower-ensuite', 'sea-view', 'garden-view', 'pool-view'],
+ *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
+ *   roomFeatures: ['soundproof', 'workspace', 'courtyard-view'],
  *   roomTypes: [
  *     {
  *       name: 'Double Room',
+ *       view: 'Courtyard view | Garden view | Pool view | City view | Mountain view | Sea view',
  *       price: 500,
  *       beds: '1 Queen',
  *       size: '20m2',
@@ -221,7 +269,7 @@ import type { SleepListing } from '../types'
  *   officialWebsite: 'https://...',
  *   instagramHandle: '@...',
  *
- *   // googlePlaceId: "PLACE_ID_HERE",
+ *   // googlePlaceId: 'PLACE_ID_HERE',
  *
  *   // ═══════════════════════════════════════════════════
  *   // REVIEW HIGHLIGHTS
@@ -233,7 +281,12 @@ import type { SleepListing } from '../types'
  *     families: 'Kid-friendly details...',
  *     business: 'Wi-Fi test details...',
  *     nomad: 'Remote work specific insight...'
- *   }
+ *   },
+ *
+ *   // ═══════════════════════════════════════════════════
+ *   // MULTI-PLATFORM REVIEWS HOLDER (hidden on UI until populated)
+ *   // ═══════════════════════════════════════════════════
+ *   reviewsData: { sources: [], reviews: [] }
  * }
  */
 
@@ -247,7 +300,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'A haven of well-being where Berber hospitality meets French elegance, right beside a private beach. Features thalasso spa and co-working space.',
     pricePerNight: 245,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'breakfast', 'pet-friendly'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'breakfast', 'pet-friendly', 'heated-pool', '24h-reception', 'workspace'],
     // ── RATINGS ──
     googleRating: 4.5,
     googleReviewCount: 4504,
@@ -360,7 +413,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'A blend of modern design and Moroccan artistry. Beachfront property with a spacious pool and spa offering traditional argan oil treatments.',
     pricePerNight: 310,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'fitness', 'nightclub', 'private-beach', 'swim-up-rooms'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'fitness', 'nightclub', 'private-beach', 'swim-up-rooms', 'workspace'],
     googleRating: 4.4,
     googleReviewCount: 3250,
     tripadvisorRating: 4.1,
@@ -471,7 +524,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Luxurious resort set amidst 45 acres of landscaped gardens, offering a beach-chic aesthetic with modern amenities 9 miles north of Agadir.',
     pricePerNight: 425,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'surf', 'heated-pool', 'kids-club', 'swim-up-rooms'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'surf', 'heated-pool', 'kids-club', 'swim-up-rooms', '24h-reception', 'workspace'],
     googleRating: 4.6,
     googleReviewCount: 1120,
     tripadvisorRating: 4.6,
@@ -582,7 +635,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Contemporary luxury overlooking the Atlantic Ocean. Features six diverse restaurants and attracts a young, trendy crowd.',
     pricePerNight: 250,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'rooftop'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'rooftop', 'heated-pool', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly', 'vegan-friendly', 'gluten-free'],
     googleRating: 4.5,
     googleReviewCount: 1240,
     tripadvisorRating: 4.1,
@@ -808,7 +861,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Intimate and elegant boutique hotel blending traditional Moroccan elements with modern comforts, featuring a spa with Berber rituals.',
     pricePerNight: 230,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'gym', 'elevator', 'pet-friendly'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'gym', 'elevator', 'pet-friendly', 'heated-pool', '24h-reception'],
     googleRating: 4.5,
     googleReviewCount: 850,
     tripadvisorRating: 4.5,
@@ -917,7 +970,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Beachfront 24-hour all-inclusive resort with a promenade separating the hotel from the sand. Multiple dining options including Moroccan and Italian.',
     pricePerNight: 185,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'all-inclusive', 'restaurant', 'heated-pool', 'kids-club', 'private-beach'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'all-inclusive', 'restaurant', 'heated-pool', 'kids-club', 'private-beach', '24h-reception', 'halal', 'vegetarian-friendly', 'vegan-friendly'],
     googleRating: 4.4,
     googleReviewCount: 4500,
     tripadvisorRating: 4.2,
@@ -1314,7 +1367,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Comfortable and affordable 4-star hotel near the beach and city centre, perfect for access to nightlife and shopping.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'beach', 'waterslides', 'water-park', 'heated-pool', 'all-inclusive', 'kids-club', 'gym'],
+    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'beach', 'waterslides', 'water-park', 'heated-pool', 'all-inclusive', 'kids-club', 'gym', '24h-reception'],
     googleRating: 4.2,
     googleReviewCount: 2800,
     tripadvisorRating: 4.3,
@@ -1410,7 +1463,7 @@ export const agadirSleep: SleepListing[] = [
     hasHeatedPool: true,
     hasAirportTransfer: null,
     acceptsCmiCard: null,
-    has24hReception: null,
+    has24hReception: true,
     hasWorkspace: null,
     dietaryOptions: [],
     coupleIdPolicy: 'check-directly',
@@ -1753,7 +1806,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Boutique hotel with Art Deco and Berber influences, offering a peaceful retreat away from large resort crowds, featuring Restaurant Ayour, a poolside bar/lounge, and fitness center.',
     pricePerNight: 120,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'gym'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'gym', 'heated-pool', 'workspace'],
     googleRating: 4.5,
     googleReviewCount: 2100,
     tripadvisorRating: 4.6,
@@ -1863,7 +1916,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Vibrant hotel perfectly positioned near the beach and city center, offering extensive leisure facilities and gardens.',
     pricePerNight: 85,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'nightclub'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'nightclub', 'halal', 'vegetarian-friendly', 'vegan-friendly'],
     googleRating: 3.9,
     googleReviewCount: 4130,
     tripadvisorRating: 3.6,
@@ -2015,7 +2068,7 @@ export const agadirSleep: SleepListing[] = [
     acceptsCmiCard: null,
     has24hReception: null,
     hasWorkspace: null,
-    dietaryOptions: ['halal', 'vegan'],
+    dietaryOptions: ['halal', 'vegan', 'vegetarian'],
     coupleIdPolicy: 'check-directly',
   },
   {
@@ -2027,7 +2080,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Nestled in lush gardens, this hotel offers a serene oasis just steps away from Agadir\'s sandy beaches and shopping districts.',
     pricePerNight: 90,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', '24h-reception'],
     googleRating: 4.0,
     googleReviewCount: 3800,
     tripadvisorRating: 3.7,
@@ -2686,7 +2739,7 @@ export const agadirSleep: SleepListing[] = [
     description: '4-star adults-only boutique hotel and resort on Boulevard du 20 Août, roughly 600 meters from Agadir Beach, featuring 40 rooms and suites, an outdoor pool, shisha terrace, lounge bar, and international restaurant.',
     pricePerNight: 105,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'terrace', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'terrace', 'room-service', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.1,
     googleReviewCount: 480,
     bookingRating: 3.7,
@@ -2839,7 +2892,7 @@ export const agadirSleep: SleepListing[] = [
     description: '5-star luxury palace hotel in Agadir\'s Founty district near the Royal Palace, featuring 216 rooms and suites, fine dining at La Table Du Monde, Café Dominium, Les Terrasses Du Palace, and outdoor pools (spa listed as coming soon on official site).',
     pricePerNight: 145,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'parking', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'parking', 'room-service', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.4,
     googleReviewCount: 720,
     bookingRating: 4.4,
@@ -2991,7 +3044,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Boutique spa hotel in the heart of Agadir\'s Secteur Balnéaire (Parcelle 30B, Avenue des Dunes), just a 7-minute walk from the beach, with pool, spa, lounge, and à la carte Moroccan-international dining.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'room-service', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.4,
     googleReviewCount: 320,
     bookingRating: 3.9,
@@ -3141,7 +3194,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Established 4-star hotel on Rue Hubert Giraud offering ~116 air-conditioned rooms with balconies, a swimming pool, spa, ocean-facing terrace, and Moroccan-international restaurant close to the beach and Agadir cable car.',
     pricePerNight: 55,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'balcony', 'gym'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'balcony', 'gym', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.0,
     googleReviewCount: 1750,
     bookingRating: 4.1,
@@ -3291,7 +3344,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Expansive 4-star beachfront all-inclusive resort with 406 rooms across five 3-story buildings along Agadir Bay. Features three outdoor pools, a winter-heated indoor pool, children\'s pool, Spa & Wellness centre with hammam, private beach zone, sports courts, and four restaurants.',
     pricePerNight: 165,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.3,
     googleReviewCount: 4290,
     tripadvisorRating: 4.3,
@@ -3406,7 +3459,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Adults-Only (18+) 4-star beachfront all-inclusive resort with 251 remodeled rooms overlooking Agadir Bay. Offers a year-round outdoor pool, heated indoor pool, wellness spa, fitness centre, beauty salon, tennis courts, and beachfront dining.',
     pricePerNight: 175,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'private-beach', 'tennis', 'nightclub', 'elevator'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'private-beach', 'tennis', 'nightclub', 'elevator', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
     googleRating: 4.3,
     googleReviewCount: 2600,
     tripadvisorRating: 4.2,
@@ -3519,7 +3572,7 @@ export const agadirSleep: SleepListing[] = [
     description: '409-room 4-star beachfront resort on Chemin des Dunes featuring four swimming pools—including a 5-slide Aqua Club water park, kids\' water-games pool, and adults-only heated indoor spa pool—alongside a private beach area, Italian and Moroccan restaurants, and kids\' mini-club (ages 4–9).',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'water-park', 'waterslides', 'kids-club', 'private-beach', 'nightclub', 'elevator', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'water-park', 'waterslides', 'kids-club', 'private-beach', 'nightclub', 'elevator', 'room-service', 'airport-transfer', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.4,
     googleReviewCount: 8800,
     tripadvisorRating: 4.1,
@@ -3632,7 +3685,7 @@ export const agadirSleep: SleepListing[] = [
     description: '406-room 4-star beachfront family resort in the Secteur Balnéaire just 500 m from Agadir\'s centre. Features a private beach with nautical club, Aqua Park water slides, two outdoor pools (heated option), kids\' and teen villages, four restaurants, spa, and fitness centre.',
     pricePerNight: 110,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'water-park', 'waterslides', 'kids-club', 'private-beach', 'nightclub'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'water-park', 'waterslides', 'kids-club', 'private-beach', 'nightclub', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.4,
     googleReviewCount: 7685,
     tripadvisorRating: 4.1,
@@ -3745,7 +3798,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Sustainability-certified 4-star riad-inspired all-inclusive club resort next to the Royal Palace on Agadir\'s southern beachfront. Features a heated outdoor pool, WellFit Spa with indoor pool, hammam & sauna, 6 tennis courts, 2 padel courts, rooftop sundowner bar, live-cooking dining, and kids\' activities.',
     pricePerNight: 245,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'rooftop', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'rooftop', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly', 'vegan-friendly'],
     googleRating: 4.5,
     googleReviewCount: 2156,
     tripadvisorRating: 4.4,
@@ -3859,7 +3912,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Green Key-certified 321-room 4-star Barceló Hotel Group resort along Boulevard du 20 Août, a 5-to-8-minute walk across the street from Agadir Beach. Features a warm/heated outdoor pool, kids\' pool, Mini Club (ages 4–12), tennis, beach volleyball, 2 restaurants, 3 bars, and standout 9.6/10 guest Wi-Fi.',
     pricePerNight: 105,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'tennis', 'nightclub', 'elevator', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'tennis', 'nightclub', 'elevator', 'room-service', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
     googleRating: 4.5,
     googleReviewCount: 6100,
     tripadvisorRating: 4.1,
@@ -3973,7 +4026,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Budget-oriented 3-star village-style all-inclusive resort on Boulevard du 20 Août, roughly 300–600 m from Agadir Beach and its private beach section. Offers four outdoor pools, four tennis courts, gym, steam room/spa, daily animation, and kids\' club.',
     pricePerNight: 70,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'private-beach', 'tennis', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 3.4,
     googleReviewCount: 2131,
     tripadvisorRating: 3.1,
@@ -4085,7 +4138,7 @@ export const agadirSleep: SleepListing[] = [
     description: '404-room beachfront garden resort spanning 5 hectares on Boulevard Mohammed V near Agadir Marina. Historically offered private beach access, two outdoor pools, a 3-room hammam spa, fitness centre, and buffet dining—currently reported closed for extensive renovations through August 2027.',
     pricePerNight: 75,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'private-beach', 'kids-club', 'tennis', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'private-beach', 'kids-club', 'tennis', 'room-service', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 3.7,
     googleReviewCount: 3519,
     tripadvisorRating: 3.1,
@@ -4195,7 +4248,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Entry-level 3-star Moroccan-village resort on Boulevard du 20 Août, a 5-minute walk from Agadir Beach. Features four outdoor pools, tropical gardens, tennis, daily animation, and shared all-inclusive dining and leisure facilities with sister hotel Caribbean Village Agador.',
     pricePerNight: 60,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'tennis', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'heated-pool', 'kids-club', 'tennis', 'room-service', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 2.7,
     googleReviewCount: 286,
     tripadvisorRating: 2.9,
@@ -4307,7 +4360,7 @@ export const agadirSleep: SleepListing[] = [
     description: '4-star waterfront apart-resort directly on the quay of Agadir Marina with a private beach 150 m away. Features spacious two-bathroom apartments with balconies, microwaves, dishwashers, and kitchenettes across 3-to-4-story blocks, plus an indoor pool, gym, sauna, beach bar, poolside bar, and two restaurants.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'kitchenette', 'private-beach'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'beach', 'restaurant', 'bar', 'gym', 'breakfast', 'kitchenette', 'private-beach', 'heated-pool', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 4.2,
     googleReviewCount: 177,
     tripadvisorRating: 3.7,
@@ -4401,7 +4454,7 @@ export const agadirSleep: SleepListing[] = [
       'International Dinner Selection',
     ],
     reviewsData: { sources: [], reviews: [] },
-    hasHeatedPool: null,
+    hasHeatedPool: true,
     hasAirportTransfer: null,
     acceptsCmiCard: null,
     has24hReception: true,
@@ -4418,7 +4471,7 @@ export const agadirSleep: SleepListing[] = [
     description: '4-star contemporary complex across the street from Agadir Beach (280 m) and 1 minute from Shems Casino on Boulevard Mohammed V. Features an all-year outdoor pool, children\'s pool, memory-foam beds with private balconies, spa with sauna & steam room, Beldi Fusion Kitchen & buffet dining, and free parking.',
     pricePerNight: 75,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'elevator', 'room-service', 'parking'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'all-inclusive', 'elevator', 'room-service', 'parking', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
     googleRating: 3.6,
     googleReviewCount: 1600,
     tripadvisorRating: 4.0,
@@ -4532,7 +4585,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Top-rated 43-apartment boutique aparthotel (formerly Bo Hotel) in Sonaba/Founty, a 5-to-8-minute walk from Agadir Beach. Offers expansive 55–75 sqm studios and two-bedroom suites with Egyptian cotton sheets, full kitchens, outdoor & indoor plunge pools, Turkish hammam, sauna, gym, and OH MY BUN terrace dining.',
     pricePerNight: 105,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'gym', 'breakfast', 'kitchenette', 'parking', 'room-service'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'gym', 'breakfast', 'kitchenette', 'parking', 'room-service', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
     googleRating: 4.4,
     googleReviewCount: 387,
     tripadvisorRating: 3.7,
@@ -4645,7 +4698,7 @@ export const agadirSleep: SleepListing[] = [
     description: '105-suite 4-star apart-hotel in Founty\'s quiet Zone Touristique, roughly a 10-to-11-minute walk from Agadir Beach. Offers spacious self-catering suites for 1 to 6 guests with kitchenettes and terraces, an outdoor pool, children\'s pool, à la carte restaurant, mini-market, and conference room.',
     pricePerNight: 70,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'breakfast', 'kitchenette', 'elevator', 'parking'],
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'breakfast', 'kitchenette', 'elevator', 'parking', '24h-reception', 'halal', 'vegetarian-friendly'],
     googleRating: 3.9,
     googleReviewCount: 912,
     tripadvisorRating: 4.0,
@@ -4757,7 +4810,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Recently refreshed 152-room 4-star hotel on Rue Granada at Boulevard Mohammed V, just 200 m (5–8 minutes\' walk) from Agadir Beach and 10 minutes from the Marina and Valley of the Birds. Features an outdoor pool, children\'s pool, full-service spa, fitness centre, coffee shop/café, and garden terrace.',
     pricePerNight: 60,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'parking'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'parking', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
     googleRating: 3.5,
     googleReviewCount: 1900,
     tripadvisorRating: 3.2,
@@ -4868,7 +4921,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Ultra-budget 3-star central hotel on Rue des Administrations Publiques, roughly 400 m (7 minutes\' walk) from Agadir Beach and 3 minutes from Vallée des Oiseaux. Offers two outdoor pools, snack bar, cocktail bar, massage services, restaurant with live folk music, and an on-site nightclub.',
     pricePerNight: 30,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'nightclub', 'elevator', 'room-service', 'parking'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'nightclub', 'elevator', 'room-service', 'parking', 'airport-transfer', '24h-reception', 'halal'],
     googleRating: 3.2,
     googleReviewCount: 464,
     tripadvisorRating: 2.4,
@@ -4978,7 +5031,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Budget-priced hotel on Avenue Mohammed V in central Agadir, ~12 minutes\' walk from Agadir Beach and 6 minutes from the Museum of Amazigh Culture. Offers outdoor and indoor pools, kids\' pool, full-service hammam/mud-bath spa, Restaurant Girona, poolside bar, free parking, and an on-site nightclub.',
     pricePerNight: 45,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'heated-pool', 'nightclub', 'elevator', 'parking'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'gym', 'breakfast', 'heated-pool', 'nightclub', 'elevator', 'parking', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
     googleRating: 2.9,
     googleReviewCount: 1286,
     tripadvisorRating: 2.6,
@@ -5092,7 +5145,7 @@ export const agadirSleep: SleepListing[] = [
     description: 'Simple, unpretentious 3-star budget hotel tucked into Cité Founty, a 12-minute walk from Agadir Beach and 6 minutes from beach camel/horse riding. Offers an outdoor pool, restaurant, bar/lounge, meeting room, room service, laundry service, and free on-site parking.',
     pricePerNight: 35,
     lifestyle: 'lean',
-    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'elevator', 'parking', 'room-service', 'laundry'],
+    amenities: ['wifi', 'pool', 'ac', 'restaurant', 'bar', 'breakfast', 'elevator', 'parking', 'room-service', 'laundry', 'airport-transfer', '24h-reception', 'halal'],
     googleRating: 3.4,
     googleReviewCount: 797,
     tripadvisorRating: 3.5,

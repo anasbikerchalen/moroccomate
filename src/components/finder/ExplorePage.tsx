@@ -345,9 +345,13 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
     }
   }, [param1, param2, setActiveCategory, setActiveSubCategory, setSportIntent, setSportFacilityType, setSportExperienceType, setView, setQuizAnswer, setActiveItem, location.pathname, location.search, navigate, navigateLang]);
 
-  // Keep URL in sync if cityId in store changes while browsing /finder/:param1/:param2
+  // Keep URL in sync ONLY when the user actively changes cityId inside the UI
+  // (never bounce away when navigating/returning to a /finder/:city/... URL)
+  const prevStoreCityRef = useRef(cityId);
   useEffect(() => {
-    if (!cityId || !param1) return;
+    const prevStoreCity = prevStoreCityRef.current;
+    prevStoreCityRef.current = cityId;
+    if (!cityId || !param1 || prevStoreCity === cityId) return;
     const currentParamCity = param1.toLowerCase();
     const storeCity = cityId.toLowerCase();
     if (storeCity !== currentParamCity && cityMap[storeCity] && cityMap[currentParamCity]) {
@@ -641,13 +645,12 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
 
       {/* Content */}
       <main className="max-w-7xl mx-auto p-4 md:p-8 pt-4 md:pt-6 relative z-30">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence initial={false}>
           <motion.div
             key={effectiveView + (displayCategory || '')}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.14 }}
           >
             <Suspense fallback={<FinderViewSkeleton />}>
               {effectiveView === 'subcategory' && (

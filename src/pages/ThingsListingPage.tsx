@@ -1,13 +1,15 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, Heart, Compass, MapPin, Stamp, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Heart, Compass, MapPin, Stamp, ChevronRight, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { useLangPath } from '../utils/localeRouting';
+import { performSafeBack } from '../utils/backNavigation';
+import { prefetchBackRoutes } from '../utils/prefetch';
 import { buildThingsSeo } from '../data/seo/seoEngine';
 import { ActivityTemplateView } from '../components/things/ActivityTemplateView';
 import { getActivityByCityAndSlug, getCityLabel, formatDuration } from '../things-to-do';
@@ -41,8 +43,10 @@ export default function ThingsListingPage() {
   const [passportOpen, setPassportOpen] = useState(false);
   const [peekPlace, setPeekPlace] = useState<DeckPlaceItem | null>(null);
   const [toastOpen, setToastOpen] = useState(false);
+  const [isGoingBack, setIsGoingBack] = useState(false);
   const discoveryZoneRef = useRef<HTMLElement | null>(null);
   const compassRef = useRef<HTMLDivElement | null>(null);
+  const backCleanupRef = useRef<(() => void) | null>(null);
 
   const bookmarks = useSavedStore((state) => state.bookmarks);
   const passportEntries = usePassportStore((s) => s.entries);
@@ -133,6 +137,26 @@ export default function ThingsListingPage() {
     return () => window.clearTimeout(timer);
   }, [toastOpen]);
 
+  // Warm lazy destination chunks while idle so Back responds immediately
+  useEffect(() => {
+    const win = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => prefetchBackRoutes(), { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => prefetchBackRoutes(), 350);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      backCleanupRef.current?.();
+    };
+  }, []);
+
   // If URL was mistakenly routed with slug='near-me', redirect to near me immediately
   if (isNearMe) {
     return <Navigate to={lp(`/things/${city || 'marrakech'}/near-me`)} replace />;
@@ -142,15 +166,15 @@ export default function ThingsListingPage() {
   if (!activity) {
     const cityLabel = city ? (city.charAt(0).toUpperCase() + city.slice(1).replace('_', ' ')) : 'Morocco';
     return (
-      <div className="min-h-screen bg-[#FAF7F2] text-[#29231F] flex flex-col font-sans relative">
+      <div className="min-h-screen bg-[#F5EFE6] text-[#1F241D] flex flex-col font-sans relative">
         <SEO title={t('things.notFoundTitle')} noIndex />
         <div className="fixed inset-0 opacity-[0.03] pointer-events-none bg-[url('/textures/paper-grain.svg')] bg-repeat" />
         <div className="flex-1 flex flex-col items-center justify-center px-4 text-center relative z-10 py-12">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white border border-[#EADBCE] text-[#C2613C] mb-4 shadow-2xs">
+          <div className="flex h-14 w-14 items-center justify-center mm-icon-tile !rounded-2xl text-[#5E6D3B] mb-4">
             <Compass className="w-6 h-6 animate-pulse" />
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#29231F]">{t('things.notFoundTitle')}</h1>
-          <p className="mt-2 text-xs sm:text-sm text-[#71685F] max-w-sm">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F241D]">{t('things.notFoundTitle')}</h1>
+          <p className="mt-2 text-xs sm:text-sm text-[#615B52] max-w-sm">
             {t('things.notFoundDesc')}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
@@ -163,21 +187,21 @@ export default function ThingsListingPage() {
                   navigateLang(`/things/${city || 'marrakech'}/near-me`);
                 }
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#C2613C] hover:bg-[#A84E2B] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl mm-btn-olive px-4 py-2 text-xs font-bold cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
               {t('things.backToNearMe')}
             </button>
             <LocalizedLink
               to={`/things/${city || 'marrakech'}/near-me`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-stone-50 border border-[#EADBCE] px-4 py-2 text-xs font-semibold text-[#29231F] shadow-2xs transition-all"
+              className="inline-flex items-center gap-1.5 rounded-xl mm-btn-sand px-4 py-2 text-xs font-semibold"
             >
-              <MapPin className="w-3.5 h-3.5 text-[#C2613C]" />
+              <MapPin className="w-3.5 h-3.5 text-[#5E6D3B]" />
               {t('things.browseCityActivities', { city: cityLabel })}
             </LocalizedLink>
             <LocalizedLink
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-transparent px-3 py-2 text-xs font-semibold text-[#71685F] hover:text-[#29231F] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-transparent px-3 py-2 text-xs font-semibold text-[#615B52] hover:text-[#1F241D] transition-colors"
             >
               {t('place.backToHome')}
             </LocalizedLink>
@@ -195,8 +219,21 @@ export default function ThingsListingPage() {
     lang,
   });
 
+  const thingsCityKey = String(activity.city || city || 'marrakech').toLowerCase();
+  const handleBack = (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    e?.stopPropagation();
+    if (isGoingBack) return;
+    backCleanupRef.current?.();
+    backCleanupRef.current = performSafeBack({
+      fallbackPath: `/things/${thingsCityKey}/near-me`,
+      navigateLang,
+      onPendingChange: setIsGoingBack,
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-[#FAF9F5] flex flex-col">
+    <div className="min-h-screen bg-[#F5EFE6] text-[#1F241D] flex flex-col">
       <SEO
         title={seoBundle.title}
         description={seoBundle.description}
@@ -210,19 +247,25 @@ export default function ThingsListingPage() {
       />
 
       {/* Minimal header: back navigation + wordmark */}
-      <header className="sticky top-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-sm border-b border-[#ece4d5]">
-        <div className="mx-auto w-full max-w-6xl flex items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3.5 lg:px-8">
+      <header className="sticky top-0 z-40 bg-[#F5EFE6]/95 backdrop-blur-sm border-b border-[#E6DCCB]">
+        <div className="mx-auto w-full max-w-6xl flex items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3 lg:px-8">
           <button
             type="button"
-            onClick={() => navigateLang(-1)}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-white hover:bg-stone-50 border border-[#ece4d5] shadow-xs text-xs sm:text-sm font-bold text-[#173042] hover:border-[#C9A84C] transition-all cursor-pointer active:scale-95 shrink-0"
+            onClick={handleBack}
+            aria-busy={isGoingBack}
+            className="min-h-[40px] inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 mm-icon-tile !rounded-2xl text-xs sm:text-sm font-bold text-[#1F241D] hover:border-[#5E6D3B] cursor-pointer active:scale-95 shrink-0"
+            title={t('common.back')}
           >
-            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#173042] rtl:rotate-180 shrink-0" />
+            {isGoingBack ? (
+              <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5E6D3B] animate-spin shrink-0" />
+            ) : (
+              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1F241D] rtl:rotate-180 shrink-0" />
+            )}
             <span>{t('common.back')}</span>
           </button>
           <LocalizedLink to="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0 min-w-0">
             <img src={logoImg} alt="Moroccan Mate logo" className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0" />
-            <span className="font-display text-sm sm:text-base font-bold text-[#173042] whitespace-nowrap">Moroccan Mate</span>
+            <span className="font-display text-sm sm:text-base font-bold text-[#1F241D] whitespace-nowrap">Moroccan Mate</span>
           </LocalizedLink>
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher compact />
@@ -232,14 +275,14 @@ export default function ThingsListingPage() {
                 playTactileSound('tick');
                 setPassportOpen(true);
               }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF3EA] border border-[#ece4d5] shadow-xs hover:border-[#C9A84C] transition-all cursor-pointer text-[#173042]"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 mm-icon-tile !rounded-2xl hover:border-[#5E6D3B] cursor-pointer text-[#1F241D]"
               aria-label="Open Moroccan Mate Passport"
               title="Open Moroccan Mate Passport"
             >
-              <Stamp className="w-3.5 h-3.5 text-[#C85A32]" />
+              <Stamp className="w-3.5 h-3.5 text-[#5E6D3B]" />
               <span className="font-sans text-xs font-semibold">Passport</span>
               {totalStampsCount > 0 && (
-                <span className="bg-[#173042] text-[#F5D782] text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
+                <span className="bg-[#1F241D] text-[#F5D782] text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
                   {totalStampsCount}
                 </span>
               )}
@@ -250,14 +293,14 @@ export default function ThingsListingPage() {
                 playTactileSound('tick');
                 setFavoritesOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF3EA] border border-[#ece4d5] shadow-xs hover:border-[#C9A84C] transition-all cursor-pointer text-[#29231F]"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 mm-icon-tile !rounded-2xl hover:border-[#5E6D3B] cursor-pointer text-[#1F241D]"
               aria-label={t('common.viewSaved')}
               title={t('common.viewSaved')}
             >
-              <Heart className={`w-3.5 h-3.5 ${bookmarks.length > 0 ? 'text-[#C85A32] fill-[#C85A32]' : 'text-[#71685F]'}`} />
+              <Heart className={`w-3.5 h-3.5 ${bookmarks.length > 0 ? 'text-[#5E6D3B] fill-[#5E6D3B]' : 'text-[#615B52]'}`} />
               <span className="font-sans text-xs font-semibold hidden sm:inline">{t('common.saved')}</span>
               {bookmarks.length > 0 && (
-                <span className="bg-[#C9A84C] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
+                <span className="bg-[#5E6D3B] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
                   {bookmarks.length}
                 </span>
               )}
@@ -267,14 +310,14 @@ export default function ThingsListingPage() {
       </header>
 
       {/* Crawlable Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8 text-xs text-[#71685F] flex items-center gap-1.5 flex-wrap">
-        <LocalizedLink to="/" className="hover:text-[#C9A84C] transition-colors">{t('common.home')}</LocalizedLink>
+      <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8 text-xs text-[#615B52] flex items-center gap-1.5 flex-wrap">
+        <LocalizedLink to="/" className="hover:text-[#5E6D3B] transition-colors">{t('common.home')}</LocalizedLink>
         <span className="text-stone-400">/</span>
-        <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/things-to-do`} className="hover:text-[#C9A84C] transition-colors">
+        <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/things-to-do`} className="hover:text-[#5E6D3B] transition-colors">
           {t('things.thingsIn', { city: cityLabel })}
         </LocalizedLink>
         <span className="text-stone-400">/</span>
-        <span className="text-[#29231F] font-semibold truncate max-w-[240px] sm:max-w-none">{activity.name}</span>
+        <span className="text-[#1F241D] font-semibold truncate max-w-[240px] sm:max-w-none">{activity.name}</span>
       </nav>
 
       {/* Main content: the complete activity listing page */}
@@ -291,7 +334,7 @@ export default function ThingsListingPage() {
         <section
           ref={discoveryZoneRef}
           id="listing-play-discovery-zone"
-          className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#ece4d5] space-y-8"
+          className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-[#E6DCCB] space-y-8"
         >
           {/* Mobile Traveler Passport Entry (kept out of crowded mobile top bar) */}
           <div className="sm:hidden">
@@ -301,23 +344,23 @@ export default function ThingsListingPage() {
                 playTactileSound('tick');
                 setPassportOpen(true);
               }}
-              className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white border border-[#E5D9C5] hover:border-[#C9A84C] shadow-2xs transition-all cursor-pointer text-left"
+              className="w-full flex items-center justify-between gap-3 px-4 py-3 mm-tactile-card mm-tactile-card-interactive !rounded-2xl cursor-pointer text-left"
               aria-label="Open Moroccan Mate Passport"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-9 h-9 rounded-xl bg-[#FAF3EA] border border-[#EADBCE] flex items-center justify-center shrink-0">
-                  <Stamp className="w-4 h-4 text-[#C85A32]" />
+                <span className="w-9 h-9 rounded-xl bg-[#EEF2E6] border border-[#D4DEC2] flex items-center justify-center shrink-0">
+                  <Stamp className="w-4 h-4 text-[#5E6D3B]" />
                 </span>
                 <div className="min-w-0">
-                  <span className="block font-serif text-sm font-bold text-[#173042]">Traveler Passport</span>
-                  <span className="block text-[11px] text-[#71685F] truncate">
+                  <span className="block font-serif text-sm font-bold text-[#1F241D]">Traveler Passport</span>
+                  <span className="block text-[11px] text-[#615B52] truncate">
                     {totalStampsCount > 0
                       ? `${totalStampsCount} ${totalStampsCount === 1 ? 'place' : 'places'} stamped across Morocco`
                       : 'Collect zellige stamps as you explore'}
                   </span>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#173042] text-[#F5D782] text-[11px] font-bold shrink-0 tabular-nums">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#5E6D3B] text-white text-[11px] font-bold shrink-0 tabular-nums">
                 {totalStampsCount > 0 ? `${totalStampsCount} ★` : 'Open'}
               </span>
             </button>
@@ -348,16 +391,16 @@ export default function ThingsListingPage() {
             <div>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#C85A32]">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#5E6D3B]">
                     {t('place.discoverMore')}
                   </p>
-                  <h2 className="font-serif text-2xl font-bold text-[#173042] mt-1">
+                  <h2 className="font-serif text-2xl font-bold text-[#1F241D] mt-1">
                     {t('things.moreIn', { city: cityLabel })}
                   </h2>
                 </div>
                 <LocalizedLink
                   to={`/finder/${cityKey}/things-to-do`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C9A84C] hover:text-[#b38e34] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5E6D3B] hover:text-[#4B582E] transition-colors"
                 >
                   <span>{t('things.allThingsIn', { city: cityLabel })}</span>
                   <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -367,34 +410,34 @@ export default function ThingsListingPage() {
                 {sisterActivities.map((sibling) => (
                   <TiltPeekCard
                     key={sibling.slug}
-                    className="rounded-xl"
+                    className="rounded-2xl"
                     quickPeekLabel={`Quick peek ${sibling.name}`}
                     onQuickPeek={() => setPeekPlace(sibling)}
                   >
                     <LocalizedLink
                       to={sibling.url}
                       onClick={() => playTactileSound('tick')}
-                      className="h-full p-4 rounded-xl bg-white border border-[#ece4d5] hover:border-[#C9A84C] hover:shadow-xs transition-all flex flex-col justify-between group"
+                      className="h-full p-4 mm-tactile-card mm-tactile-card-interactive !rounded-2xl flex flex-col justify-between group"
                     >
                       <div className="pr-14">
-                        <h3 className="font-serif text-base font-semibold text-[#173042] group-hover:text-[#C85A32] transition-colors line-clamp-1">
+                        <h3 className="font-serif text-base font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors line-clamp-1">
                           {sibling.name}
                         </h3>
                         {sibling.neighborhood && (
-                          <p className="text-xs text-[#71685F] mt-1 flex items-center gap-1">
-                            <MapPin className="w-3 h-3 text-[#C85A32]" />
+                          <p className="text-xs text-[#615B52] mt-1 flex items-center gap-1">
+                            <MapPin className="w-3 h-3 text-[#5E6D3B]" />
                             <span>{sibling.neighborhood}</span>
                           </p>
                         )}
                       </div>
                       <div className="mt-3 flex items-center justify-between text-xs">
                         {sibling.rating ? (
-                          <span className="font-bold text-amber-700 tabular-nums">★ {sibling.rating}</span>
+                          <span className="font-bold text-[#B77431] tabular-nums">★ {sibling.rating}</span>
                         ) : (
-                          <span className="text-[#6B6156]">{sibling.reasonTag}</span>
+                          <span className="text-[#615B52]">{sibling.reasonTag}</span>
                         )}
                         {sibling.priceLabel && (
-                          <span className="font-semibold text-[#1F4B34]">{sibling.priceLabel}</span>
+                          <span className="font-semibold text-[#4B582E]">{sibling.priceLabel}</span>
                         )}
                       </div>
                     </LocalizedLink>
@@ -405,21 +448,21 @@ export default function ThingsListingPage() {
           )}
 
           {/* City category cross-links */}
-          <div className="bg-white/80 rounded-2xl p-5 border border-[#ece4d5]">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#66757D] mb-3">
+          <div className="mm-tactile-card !rounded-2xl p-5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#615B52] mb-3">
               {t('things.moreIn', { city: cityLabel })}
             </h3>
             <div className="flex flex-wrap gap-2">
-              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/things-to-do`} className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF3EA] text-[#8A6D1F] border border-[#E8DAAA] hover:bg-[#C9A84C] hover:text-white transition-colors">
+              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/things-to-do`} className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EEF2E6] text-[#3E4A24] border border-[#D4DEC2] hover:bg-[#5E6D3B] hover:text-white transition-colors">
                 ✨ {t('things.allThingsIn', { city: cityLabel })}
               </LocalizedLink>
-              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/food`} className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#29231F] border border-[#ece4d5] hover:border-[#C9A84C] transition-colors">
+              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/food`} className="mm-btn-sand px-3.5 py-1.5 rounded-xl text-xs font-semibold">
                 🍽️ {t('place.foodIn', { city: cityLabel })}
               </LocalizedLink>
-              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/sleep`} className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#29231F] border border-[#ece4d5] hover:border-[#C9A84C] transition-colors">
+              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/sleep`} className="mm-btn-sand px-3.5 py-1.5 rounded-xl text-xs font-semibold">
                 🛏️ {t('place.staysIn', { city: cityLabel })}
               </LocalizedLink>
-              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/shopping`} className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#29231F] border border-[#ece4d5] hover:border-[#C9A84C] transition-colors">
+              <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/shopping`} className="mm-btn-sand px-3.5 py-1.5 rounded-xl text-xs font-semibold">
                 🛍️ {t('place.shoppingIn', { city: cityLabel })}
               </LocalizedLink>
             </div>

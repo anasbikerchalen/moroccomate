@@ -1,0 +1,22 @@
+import type { NeighborhoodRoute, NeighborhoodZoneGroup } from '../schema';
+import { MARRAKECH_JEMAA_EL_FNA_ROUTES, MARRAKECH_ZONES } from './marrakech.jemaaElFna.data';
+
+/**
+ * NEIGHBORHOOD ZONES (OPTIONAL GROUPING)
+ * ---------------------------------------------------------------------------
+ * Groups neighborhoods that share car-free access or drop-off gates
+ * (e.g. Medina neighborhoods vs Ville Nouvelle).
+ */
+export const NEIGHBORHOOD_ZONES: NeighborhoodZoneGroup[] = [
+  ...MARRAKECH_ZONES,
+];
+
+/**
+ * NEIGHBORHOOD-TO-NEIGHBORHOOD ROUTES (INTRA-CITY)
+ * ---------------------------------------------------------------------------
+ * Defines how a tourist moves from one neighborhood to another inside a city,
+ * with transport options, prices, info, guides, and advices.
+ */
+export const NEIGHBORHOOD_ROUTES: NeighborhoodRoute[] = [
+  ...MARRAKECH_JEMAA_EL_FNA_ROUTES,
+];

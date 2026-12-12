@@ -5,11 +5,10 @@ import { ShopProductsSection } from './ShopProductsSection';
 import { ShopPriceGuideSection } from './ShopPriceGuideSection';
 import { ShopHighlightsSection } from './ShopHighlightsSection';
 import { ShopNearbySection } from './ShopNearbySection';
-import { ShopPricingCard } from './ShopPricingCard';
-import { ShopPaymentCard } from './ShopPaymentCard';
-import { ShopOpeningHoursCard } from './ShopOpeningHoursCard';
-import { ShopLanguagesCard } from './ShopLanguagesCard';
-import { ShopShippingBanner } from './ShopShippingBanner';
+import {
+  ShopHoursShippingStrip,
+  ShopPricingPaymentLedger,
+} from './ShopLogisticsBroadsheet';
 import PlaceReviewsSection from '../../reviews/PlaceReviewsSection';
 import WorriesSection from '../../worries/WorriesSection';
 import PlaceFAQSection from '../../common/PlaceFAQSection';
@@ -38,8 +37,13 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
       ? faqs
       : buildPlaceFaqs({ listing: shop, category: 'shopping', cityLabel: shop.city, lang });
 
+  const hasNearby =
+    v.show_nearby !== false &&
+    Array.isArray(shop.nearby_places) &&
+    shop.nearby_places.length > 0;
+
   return (
-    <div className="space-y-7 pb-10">
+    <div className="space-y-8 pb-10">
       {/* 1. "Things You're Worried About!" — strictly rendered when verified shop worries exist */}
       {v.show_worries !== false && hasVerifiedWorries(shop.worries) && shop.worries && (
         <div id="shop-worries-section">
@@ -65,47 +69,49 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
         </div>
       </div>
 
-      {/* 2b. Typical items & verified MAD price guide */}
+      {/* 2b. Typical items & verified MAD price guide (Unboxed Atelier Ledger) */}
       {v.show_price_guide !== false && shop.price_guide && shop.price_guide.length > 0 && (
         <div id="shop-price-guide-section">
           <ShopPriceGuideSection items={shop.price_guide} />
         </div>
       )}
 
-      {/* 3. Row 2: "Around the shop" (Left) + "Pricing & Payment" (Right) */}
+      {/* 3. Row 2: "Around the shop" (Left) + Unified "Pricing & Payment" Ledger (Right) */}
       <div id="shop-nearby-pay-section" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <div className="lg:col-span-7">
-          {v.show_nearby !== false && (
-            <ShopNearbySection
-              shopName={shop.name}
-              nearbyPlaces={shop.nearby_places}
+        {hasNearby ? (
+          <>
+            <div className="lg:col-span-7">
+              <ShopNearbySection
+                shopName={shop.name}
+                nearbyPlaces={shop.nearby_places}
+              />
+            </div>
+            <div className="lg:col-span-5">
+              <ShopPricingPaymentLedger
+                pricing={v.show_pricing !== false ? shop.pricing : undefined}
+                payment={v.show_payment !== false ? shop.payment : undefined}
+              />
+            </div>
+          </>
+        ) : (
+          <div className="lg:col-span-12">
+            <ShopPricingPaymentLedger
+              pricing={v.show_pricing !== false ? shop.pricing : undefined}
+              payment={v.show_payment !== false ? shop.payment : undefined}
             />
-          )}
-        </div>
-        <div className="lg:col-span-5 space-y-6">
-          {v.show_pricing !== false && <ShopPricingCard pricing={shop.pricing} />}
-          {v.show_payment !== false && <ShopPaymentCard payment={shop.payment} />}
-        </div>
+          </div>
+        )}
       </div>
 
-      {/* 4. Row 3: "Opening hours" (Left) + "Languages" (Right) */}
-      <div id="shop-hours-section" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-        <div className="lg:col-span-7">
-          {v.show_opening_hours !== false && (
-            <ShopOpeningHoursCard openingHours={shop.opening_hours} />
-          )}
-        </div>
-        <div className="lg:col-span-5">
-          {v.show_languages !== false && shop.languages && shop.languages.length > 0 && (
-            <ShopLanguagesCard languages={shop.languages} />
-          )}
-        </div>
-      </div>
-
-      {/* 5. Row 4: "Shipping" (Full width) */}
-      {v.show_shipping !== false && shop.shipping && shop.shipping.available && (
-        <ShopShippingBanner shipping={shop.shipping} />
-      )}
+      {/* 4. Row 3 & 4: Unified Opening Hours, Spoken Languages & Shipping Broadsheet */}
+      <ShopHoursShippingStrip
+        openingHours={shop.opening_hours}
+        languages={shop.languages}
+        shipping={shop.shipping}
+        showOpeningHours={v.show_opening_hours !== false}
+        showLanguages={v.show_languages !== false}
+        showShipping={v.show_shipping !== false}
+      />
 
       {/* 5b. Frequently Asked Questions */}
       {v.show_faq !== false && resolvedFaqs.length > 0 && (

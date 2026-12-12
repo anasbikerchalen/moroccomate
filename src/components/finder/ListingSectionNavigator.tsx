@@ -202,60 +202,56 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
       aria-label="Section navigator"
       style={{ top: `${stickyTopPx}px` }}
       className={cn(
-        'sticky z-[15] w-full border-b border-[#EAE2D5] bg-[#FAF8F4]/95 backdrop-blur-sm transition-shadow duration-200',
-        isStuck && 'shadow-[0_6px_18px_-8px_rgba(28,21,16,0.10)]',
+        'sticky z-[15] w-full border-b border-[#E6DCCB] bg-[#FFFDF9]/94 backdrop-blur-md transition-shadow duration-200',
+        isStuck && 'shadow-[0_8px_24px_-12px_rgba(31,36,29,0.12)]',
         className
       )}
       data-testid="listing-section-navigator"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 py-2.5 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12">
         <div
           ref={trackRef}
           role="tablist"
           aria-label="Jump to listing section"
-          className="inline-flex max-w-full items-center overflow-x-auto no-scrollbar rounded-full border border-[#E5DDD0] bg-[#FAF8F5] p-[3px] shadow-2xs"
+          className="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1"
         >
-          {visibleItems.map((item, idx) => {
+          {visibleItems.map((item) => {
             const isActive = activeId === item.id;
-            const prevActive = idx > 0 && visibleItems[idx - 1].id === activeId;
-            const showDivider = idx > 0 && !isActive && !prevActive;
 
             return (
-              <React.Fragment key={item.id}>
-                {showDivider && (
-                  <span
-                    className="h-4 w-px bg-[#E5DDD0] shrink-0 mx-0.5"
-                    aria-hidden="true"
-                  />
+              <button
+                key={item.id}
+                ref={(el) => {
+                  buttonRefs.current[item.id] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={item.targetId}
+                onClick={() => handleSelectItem(item)}
+                className={cn(
+                  'relative inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs sm:text-[13px] font-semibold leading-none whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E6D3B]',
+                  isActive
+                    ? 'text-[#1F241D]'
+                    : 'text-[#615B52] hover:text-[#1F241D] hover:bg-[#FAF7F2]'
                 )}
-                <button
-                  ref={(el) => {
-                    buttonRefs.current[item.id] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={item.targetId}
-                  onClick={() => handleSelectItem(item)}
+              >
+                <span
                   className={cn(
-                    'relative inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold leading-none whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B84F18]',
-                    isActive
-                      ? 'text-white'
-                      : 'text-[#29231F] hover:text-[#B84F18] hover:bg-[#F3ECE2]/65'
+                    'shrink-0 transition-colors',
+                    isActive ? 'text-[#5E6D3B]' : 'text-[#7A6F62]'
                   )}
                 >
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[#B84F18] shadow-xs"
-                    />
-                  )}
-                  <span className={cn('relative z-10 shrink-0', isActive ? 'text-white' : 'text-[#3F3329]')}>
-                    {item.icon}
-                  </span>
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              </React.Fragment>
+                  {item.icon}
+                </span>
+                <span>{item.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 inset-x-3 h-[2.5px] rounded-full bg-[#5E6D3B]"
+                  />
+                )}
+              </button>
             );
           })}
         </div>
@@ -264,10 +260,10 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
       {/* Camel Trail Scroll Progress Track */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[3px] bg-[#EAE2D5]/55 overflow-visible"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[3px] bg-[#EFE7DA] overflow-visible"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#C9A84C] via-[#C85A32] to-[#1F4B34] origin-left rtl:origin-right will-change-transform"
+          className="h-full bg-gradient-to-r from-[#5E6D3B] via-[#C9A84C] to-[#B77431] origin-left rtl:origin-right will-change-transform"
           style={{
             transform: `scaleX(${Math.max(0.02, scrollProgress)})`,
           }}
@@ -279,7 +275,7 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
             style={{
               insetInlineStart: `calc(${Math.min(97, Math.max(2, scrollProgress * 100))}% - 10px)`,
             }}
-            className="hidden sm:flex absolute -top-[14px] w-5 h-5 rounded-full bg-[#FFFDF8] border border-[#C9A84C] shadow-xs items-center justify-center transition-[inset-inline-start] duration-75"
+            className="hidden sm:flex absolute -top-[14px] w-5 h-5 rounded-full bg-[#FFFDF9] border border-[#C9A84C] shadow-xs items-center justify-center transition-[inset-inline-start] duration-75"
           >
             <img
               src={logoImg}

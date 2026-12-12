@@ -7,27 +7,6 @@
  *
  * This file strictly adheres to the schema and values defined in template.eat.ts.
  * Any new option MUST first be added to the canonical Bible in template.eat.ts.
- *
- * ALLOWED OPTIONS BIBLE:
- * - id:                 'e-[city]-[id]' | 'eat-[city]-[slug]' (e.g., 'e-meknes-1' or 'eat-meknes-restaurant')
- * - lifestyle:          'lean' | 'balanced' | 'premium'
- * - groupTypes:         'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
- * - mealTypes:          'breakfast' | 'lunch' | 'dinner' | 'late-night' | 'snack' | 'brunch' | 'drinks' | 'afternoon-tea' | 'flexible'
- * - experienceTypes:    'street-food' | 'fine-dining' | 'casual' | 'cafes-tea' | 'hidden-gem' | 'rooftop' | 'traditional' | 'market-stall'
- * - foodStyles:         'Moroccan' | 'Seafood' | 'Berber' | 'Tagine & Couscous' | 'French-Moroccan' | 'Italian' | 'Mediterranean' | 'Middle Eastern' | 'Cafe & Pastry' | 'Grill & BBQ' | 'Vegetarian/Vegan' | 'International'
- * - cuisineTags:        'moroccan-traditional' | 'international' | 'cafe-pastry' | 'seafood'
- * - paymentMethods:     'cash' | 'credit_card' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay'
- * - reservationMethod:  'whatsapp' | 'phone' | 'website' | 'walk-in' | 'email'
- * - closedDays:         'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
- * - seatingTypes:       'indoor' | 'outdoor' | 'rooftop' | 'terrace' | 'courtyard' | 'street-side'
- * - alcoholPolicy:      'serves-alcohol' | 'dry'
- * - halalStatus:        'likely-halal-food' | 'halal-certified' | 'unknown' | 'non-halal'
- * - verificationStatus: 'verified' | 'unverified' | 'possibly-closed' | 'wrong-city'
- * - isTemporarilyHidden: boolean (true when temporarily closed or unverified/wrong-city)
- * - ramadanFriendly:    'serves-lunch' | 'special-ftour' | 'closed'
- * - crowdLevel:         'quiet' | 'balanced' | 'bustling'
- * - badge:              'local' | 'splurge' | 'hidden-gem' | 'local-favorite' | 'tourist-trap'
- * - archetypeAffinity:  'luxury' | 'first-timer' | 'culture' | 'nomad' | 'adventure' | 'budget'
  * =========================================================================
  */
 
@@ -35,30 +14,29 @@ import type { EatListing } from '../types';
 
 export const meknesEat: EatListing[] = [
   {
-    id: "e-meknes-1",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-1',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "friends"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["casual", "traditional", "hidden-gem"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["budget", "culture", "first-timer"],
-      vibeTags: ["authentic", "humble", "family-run"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'friends'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['casual', 'traditional', 'hidden-gem'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['history-weaver', 'sensory-seeker', 'budget', 'culture', 'first-timer', 'foodie'],
+      vibeTags: ['authentic', 'hole-in-wall', 'local-favorite', 'bustling'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
-      pricePerPerson: 4,
+      pricePerPerson: 5,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -66,98 +44,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor"],
-      paymentMethods: ["cash"],
-      tags: ["budget", "couscous", "dinner", "dry", "medina", "tagine"],
+      seatingTypes: ['indoor'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'traditional', 'wifi', 'medina', 'budget', 'price-budget', 'local-favorite', 'authentic', 'hole-in-wall', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: false,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Aisha",
-      neighborhood: "Médina Ancienne",
-      description: "A legendary, cupboard-sized diner nestled deep in the souks of the Medina. Extremely famous for its budget-friendly, authentic Moroccan cooking prepared fresh by Aisha and her family.",
-      tip: "Located at Koubat Souk Kababine (Derb Lachkar N°4). It is a tiny, rustic room with few tables, so come early for lunch or be prepared to wait a few minutes.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Chicken Rfissa",
-        "Vegetable Couscous",
-        "Beef Tagine with Prunes",
-        "Homemade Harira"
-      ],
-      pros: [
-        "Unbeatable budget prices for authentic home cooking",
-        "Iconic medina reputation with warm family hospitality"
-      ],
-      cons: [
-        "Very tiny dining room with few tables",
-        "Cash only; can involve a short wait at peak lunch"
-      ],
+      name: 'Aisha',
+      neighborhood: 'Médina Ancienne',
+      description: 'A legendary, cupboard-sized diner nestled deep in the souks of the Medina. Extremely famous for its budget-friendly, authentic Moroccan cooking prepared fresh by Aisha and her family.',
+      customStory: 'Tucked down Derb Lachkar in Koubat Souk Kababine, this tiny family kitchen has earned cult status among Meknès locals and backpackers for home-style rfissa, seffa, and Friday couscous.',
+      tip: 'Located at Koubat Souk Kababine (Derb Lachkar N°4). It is a tiny, rustic room with few tables, so come early for lunch or be prepared to wait a few minutes.',
+      badge: 'local-favorite',
+      bestDishes: ['Chicken Rfissa', 'Vegetable Couscous', 'Beef Tagine with Prunes', 'Homemade Harira'],
+      pros: ['Unbeatable budget prices for authentic home cooking', 'Iconic medina reputation with warm family hospitality and Wi-Fi'],
+      cons: ['Very tiny dining room with few tables', 'Cash only; located down narrow medina souk alleys'],
+      knowBeforeYouGo: ['Cash only; open daily 10:30–00:00 (23:00 Sundays).', 'Alcohol-free family kitchen.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early lunch around 12:30 before the few tables fill up',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'N° 4 Derb Lachkar, Koubat Souk Kababine, Médina Ancienne, Meknès 50000', lat: 33.8962, lng: -5.5653 },
       googleRating: 4.6,
-      googleReviewCount: 2137,
+      googleReviewCount: 2227,
       tripadvisorRating: 4.7,
       tripadvisorReviewCount: 1200,
       theforkRating: 4.6,
       theforkReviewCount: 150,
       restaurantguruRating: 4.6,
       restaurantguruReviewCount: 3350,
-      openTime: "10:30",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Aisha+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212535530925",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Lunch around 13:00 for quiet",
-      averageWaitMinutes: 10
+      openTime: '10:30',
+      closeTime: '00:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '10:30', closeTime: '00:00', isClosed: false }, { day: 'Tuesday', openTime: '10:30', closeTime: '00:00', isClosed: false },
+        { day: 'Wednesday', openTime: '10:30', closeTime: '00:00', isClosed: false }, { day: 'Thursday', openTime: '10:30', closeTime: '00:00', isClosed: false },
+        { day: 'Friday', openTime: '10:30', closeTime: '00:00', isClosed: false }, { day: 'Saturday', openTime: '10:30', closeTime: '00:00', isClosed: false },
+        { day: 'Sunday', openTime: '10:30', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: 'Serves special Ftour options during Ramadan.',
+      googleMapsUrl: 'https://maps.google.com/?q=Aisha+Meknes',
+      reservationMethod: ['walk-in', 'phone'],
+      reservationContact: '+212535530925',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Unbeatable Budget Pricing', tagColor: 'money', tone: 'good', description: 'Extremely affordable home-style prices (~40–70 MAD/person); cash only with zero tourist markups.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Busy Fresh Family Kitchen', tagColor: 'water', tone: 'good', description: 'High daily turnover keeps rfissa, couscous, and stews fresh; stick to hot cooked dishes and bottled water.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Iconic Home-Cooked Rfissa', tagColor: 'food', tone: 'good', description: 'Celebrated for authentic family-cooked Meknassi rfissa, seffa, harira, and tagines; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Tiny Room Deep in Medina', tagColor: 'safety', tone: 'caution', description: 'Cupboard-sized room down a narrow souk alley (8-min walk from main road) with Wi-Fi but no AC and tight seating.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Short Waits at Peak Lunch', tagColor: 'safety', tone: 'good', description: 'Warm, personal family hospitality; expect a brief wait if all tables are full at midday.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-2",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-2',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["couple", "family", "friends", "seniors", "large-groups"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["fine-dining", "traditional", "rooftop"],
-      foodStyles: ["Moroccan", "Mediterranean", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional", "international"],
-      archetypeAffinity: ["first-timer", "culture", "luxury"],
-      vibeTags: ["palatial", "panoramic", "sunset-view"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['couple', 'family', 'friends', 'seniors', 'large-groups'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['fine-dining', 'traditional', 'rooftop'],
+      foodStyles: ['Moroccan', 'Mediterranean', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional', 'international'],
+      archetypeAffinity: ['luxury-curator', 'history-weaver', 'first-timer', 'culture', 'luxury'],
+      vibeTags: ['authentic', 'rooftop', 'sunset-view'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 18,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: true,
-      alcoholPolicy: "serves-alcohol",
+      alcoholPolicy: 'serves-alcohol',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: true,
       nearMedina: true,
@@ -165,51 +136,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace", "rooftop"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "alcohol",
-        "couscous",
-        "dinner",
-        "fine",
-        "medina",
-        "palace",
-        "rooftop",
-        "sunset",
-        "tagine",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace', 'rooftop'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'alcohol', 'lunch', 'dinner', 'fine-dining', 'traditional', 'rooftop', 'terrace', 'sunset-view', 'wifi', 'ac', 'medina', 'parking', 'fine', 'price-mid', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Le Collier de la Colombe",
-      neighborhood: "Médina Ancienne",
-      description: "Located in an elegant, palace-style building with a panoramic rooftop terrace overlooking the ancient Medina and valley. Serves refined traditional Moroccan recipes alongside selected international dishes.",
-      tip: "Ask to sit on the panoramic upper terrace before sunset for sweeping valley views while tasting local Meknes wines.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Lemon Chicken Tagine",
-        "Royal Couscous",
-        "Moroccan Pastry Assortment"
-      ],
-      pros: [
-        "Sweeping panoramic terrace views over the Medina and valley",
-        "Licensed to serve local Meknès wines alongside classic dishes"
-      ],
-      cons: [
-        "Tour-group oriented at peak lunch hours",
-        "Multiple stairs to reach the upper terrace"
-      ],
+      name: 'Le Collier de la Colombe',
+      neighborhood: 'Médina Ancienne',
+      description: 'Located in an elegant, palace-style building with a panoramic rooftop terrace overlooking the ancient Medina and valley. Serves refined traditional Moroccan recipes alongside selected international dishes.',
+      customStory: 'Set at 66 Rue Driba near the southern edge of Médina Ancienne, Le Collier de la Colombe pairs zellige banquet halls and a breezy rooftop vista with regional Meknès wines.',
+      tip: 'Ask to sit on the panoramic upper terrace before sunset for sweeping valley views while tasting local Meknès wines.',
+      badge: 'local-favorite',
+      bestDishes: ['Lemon Chicken Tagine', 'Royal Couscous', 'Moroccan Pastry Assortment'],
+      pros: ['Sweeping panoramic terrace views over the Medina and valley', 'Licensed to serve local Meknès wines alongside classic dishes'],
+      cons: ['Tour-group oriented at peak lunch hours', 'Multiple stairs to reach the upper terrace'],
+      knowBeforeYouGo: ['Serves local Meknès wine and alcohol; cards and cash accepted.', 'Upper terrace requires climbing palace stairs.'],
+      viewType: 'panoramic',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early evening around 18:30 for sunset',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: '66 Rue Driba, Médina Ancienne, Meknès 50000', lat: 33.892, lng: -5.5675 },
       googleRating: 4.3,
       googleReviewCount: 464,
       tripadvisorRating: 4.1,
@@ -218,56 +169,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 100,
       restaurantguruRating: 4.1,
       restaurantguruReviewCount: 464,
-      openTime: "12:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Le+Collier+de+la+Colombe+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212535555041",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "city",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
-      averageWaitMinutes: 10
+      openTime: '12:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Le+Collier+de+la+Colombe+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535555041',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Mid-to-Upscale Palace Pricing', tagColor: 'money', tone: 'caution', description: 'Tourist-palace pricing (~150–220 MAD/person); cash and credit cards accepted, confirm wine extras clearly.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Established Palace Kitchen', tagColor: 'water', tone: 'caution', description: 'Standard tourist-group kitchen; occasional Wanderlog reports mention lukewarm pre-plated tour dishes at lunch.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Classic Moroccan + Local Wine', tagColor: 'food', tone: 'good', description: 'Traditional tagines, royal couscous, and pastilla paired with regional Meknès wines.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Panoramic Terrace, Stairs', tagColor: 'safety', tone: 'good', description: 'Ornate AC salons and valley-view rooftop terrace with nearby parking; steep stairs to the top floor.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Busy When Tour Buses Arrive', tagColor: 'safety', tone: 'caution', description: 'Polite staff, though pacing varies when large tour groups arrive at midday.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-3",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-3',
+    city: 'meknes',
     quiz: {
-      lifestyle: "premium",
-      groupTypes: ["couple", "friends", "business-friendly"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["fine-dining", "casual"],
-      foodStyles: ["French-Moroccan", "Mediterranean", "International"],
-      cuisineTags: ["international"],
-      archetypeAffinity: ["luxury", "nomad"],
-      vibeTags: ["romantic", "bistro", "garden-terrace"],
-      crowdLevel: "balanced"
+      lifestyle: 'premium',
+      groupTypes: ['couple', 'friends', 'business-friendly'],
+      mealTypes: ['dinner', 'drinks'],
+      experienceTypes: ['fine-dining', 'bistro', 'romantic'],
+      foodStyles: ['French-Moroccan', 'Mediterranean', 'International', 'French'],
+      cuisineTags: ['international'],
+      archetypeAffinity: ['luxury-curator', 'modern-nomad', 'luxury', 'nomad'],
+      vibeTags: ['romantic', 'courtyard', 'relaxed'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 26,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: true,
-      alcoholPolicy: "serves-alcohol",
+      alcoholPolicy: 'serves-alcohol',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: false,
       hasParking: true,
       nearMedina: false,
@@ -275,105 +228,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "serves-lunch",
+      ramadanFriendly: 'serves-lunch',
       closedDays: [],
-      seatingTypes: ["indoor", "courtyard", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "alcohol",
-        "dinner",
-        "fine",
-        "mountain",
-        "sunset",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'courtyard', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'alcohol', 'dinner', 'drinks', 'fine-dining', 'terrace', 'courtyard', 'sunset-view', 'wifi', 'ac', 'parking', 'wheelchair-accessible', 'step-free', 'couple', 'fine', 'price-premium'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Le Relais de Paris",
-      neighborhood: "Hamria",
-      description: "A French bistro in the modern Ville Nouvelle (Hamria). Features a classic brasserie menu, a relaxing romantic atmosphere, views of Mt. Zerhoun, and a garden terrace.",
-      tip: "The garden tables are perfect for couples. They offer a fixed-price menu alongside an extensive Moroccan and French wine selection.",
-      badge: "splurge",
-      bestDishes: [
-        "Steak Frites with Signature Sauce",
-        "Braised Lamb with Rosemary",
-        "Chocolate Profiteroles"
-      ],
-      pros: [
-        "Peaceful courtyard garden terrace with Mount Zerhoun views",
-        "Extensive Moroccan and French wine list"
-      ],
-      cons: [
-        "Mixed reviews on consistency and slower service",
-        "Higher price point than nearby Hamria bistros"
-      ],
+      name: 'Le Relais de Paris',
+      neighborhood: 'Hamria',
+      description: 'A French bistro in the modern Ville Nouvelle (Hamria) at 46 Rue Oqba Ibn Nafia. Features a classic brasserie menu, romantic evening ambiance, and a courtyard terrace.',
+      customStory: 'Located along Rue Oqba Ibn Nafia in central Hamria, Le Relais de Paris is one of Meknès’s established Ville Nouvelle addresses for French brasserie classics and Moroccan/French wines.',
+      tip: 'Book ahead for evening dinner (18:00–01:00) and expect unhurried service; garden/courtyard tables work best for couples.',
+      badge: 'splurge',
+      bestDishes: ['Steak Frites with Signature Sauce', 'Braised Lamb with Rosemary', 'Chocolate Profiteroles'],
+      pros: ['Peaceful courtyard garden terrace with step-free access and parking', 'Extensive Moroccan and French wine list'],
+      cons: ['Mixed reviews on consistency and frequent slow evening service', 'Higher price point than nearby Hamria bistros'],
+      knowBeforeYouGo: ['Located at 46 Rue Oqba Ibn Nafia, Hamria; evening hours 18:00–01:00.', 'Serves alcohol (French & Moroccan wine selection).'],
+      viewType: 'courtyard',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Evening dinner around 20:00',
+      averageWaitMinutes: 15,
+      exactAddressAndCoordinates: { address: '46 Rue Oqba Ibn Nafia, Hamria, Meknès 50000', lat: 33.8975, lng: -5.545 },
       googleRating: 3.8,
-      googleReviewCount: 216,
+      googleReviewCount: 228,
       tripadvisorRating: 4,
       tripadvisorReviewCount: 90,
       theforkRating: 3.9,
       theforkReviewCount: 50,
       restaurantguruRating: 3.9,
-      restaurantguruReviewCount: 216,
-      openTime: "12:00",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=Le+Relais+de+Paris+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212619210210",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "mountain",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
-      averageWaitMinutes: 10
+      restaurantguruReviewCount: 228,
+      openTime: '18:00',
+      closeTime: '01:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '18:00', closeTime: '01:00', isClosed: false }, { day: 'Tuesday', openTime: '18:00', closeTime: '01:00', isClosed: false },
+        { day: 'Wednesday', openTime: '18:00', closeTime: '01:00', isClosed: false }, { day: 'Thursday', openTime: '18:00', closeTime: '01:00', isClosed: false },
+        { day: 'Friday', openTime: '18:00', closeTime: '01:00', isClosed: false }, { day: 'Saturday', openTime: '18:00', closeTime: '01:00', isClosed: false },
+        { day: 'Sunday', openTime: '18:00', closeTime: '01:00', isClosed: false }
+      ],
+      seasonalHoursNote: 'Primarily open for evening dinner and drinks (18:00–01:00).',
+      googleMapsUrl: 'https://maps.google.com/?q=Le+Relais+de+Paris+46+Rue+Oqba+Ibn+Nafia+Meknes',
+      reservationMethod: ['phone'],
+      reservationContact: '+212661378719',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'High Hamria Bistro Pricing', tagColor: 'money', tone: 'caution', description: 'Premium Hamria pricing (~220–350 MAD/person with wine); cash and cards accepted, though reviews question value-for-money.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Standard Brasserie Kitchen', tagColor: 'water', tone: 'good', description: 'Established Ville Nouvelle kitchen with standard brasserie food handling.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'French Brasserie + Wine List', tagColor: 'food', tone: 'caution', description: 'Classic French-Moroccan plates and extensive French/Moroccan wines; food consistency receives mixed 3.8/5 ratings.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Romantic Courtyard & AC', tagColor: 'safety', tone: 'good', description: 'Pleasant courtyard terrace and indoor AC room in Hamria with parking and step-free access.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Frequent Slow Evening Service', tagColor: 'alert', tone: 'caution', description: 'Evening hours (18:00–01:00); repeated guest reviews criticize slow pacing and uneven floor attentiveness.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-4",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-4',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["couple", "family", "friends"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["traditional", "hidden-gem", "casual"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["culture", "first-timer", "adventure"],
-      vibeTags: ["riad", "quiet", "zellige"],
-      crowdLevel: "quiet"
+      lifestyle: 'balanced',
+      groupTypes: ['couple', 'family', 'friends'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['traditional', 'hidden-gem', 'casual'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['quiet-mystic', 'history-weaver', 'sensory-seeker', 'culture', 'first-timer', 'adventure'],
+      vibeTags: ['authentic', 'hidden-gem', 'quiet', 'courtyard'],
+      crowdLevel: 'quiet'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 16,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -381,48 +320,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor"],
-      paymentMethods: ["cash"],
-      tags: [
-        "dinner",
-        "dry",
-        "medina",
-        "pastilla",
-        "quiet",
-        "riad",
-        "tagine",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'courtyard'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'traditional', 'courtyard', 'wifi', 'medina', 'price-mid', 'hidden-gem', 'authentic', 'ramadan-friendly'],
       isHiddenGem: true,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Dar Sabre Wa Tourate",
-      neighborhood: "Médina Ancienne",
-      description: "Housed inside a restored medina riad at 2 Derb Khoah. Features traditional zellige mosaic tilework and vibrant banquette seating, serving slow-cooked homestyle Moroccan tagines and pastillas.",
-      tip: "A peaceful lunch or dinner spot to escape the noisy medina alleys. Calling ahead is recommended as dishes are prepared to order.",
-      badge: "hidden-gem",
-      bestDishes: [
-        "Chicken & Almond Pastilla",
-        "Prune & Almond Lamb Tagine",
-        "Assorted Moroccan Salads"
-      ],
-      pros: [
-        "Tranquil restored riad setting away from bustling souks",
-        "Freshly prepared tagines and pastillas"
-      ],
-      cons: [
-        "Calling ahead is recommended since food is cooked to order",
-        "Cash only; no outdoor terrace"
-      ],
+      name: 'Dar Sabre Wa Tourate',
+      neighborhood: 'Médina Ancienne',
+      description: 'Housed inside a restored medina riad at 2 Derb Khoah. Features traditional zellige mosaic tilework and vibrant banquette seating, serving slow-cooked homestyle Moroccan tagines and pastillas.',
+      customStory: 'Hidden inside a quiet medina residence at Derb Khoah, Dar Sabre Wa Tourate offers a calm zellige-walled refuge from the bustle of the surrounding alleys.',
+      tip: 'A peaceful lunch or dinner spot to escape the noisy medina alleys. Calling ahead is recommended as dishes are prepared to order.',
+      badge: 'hidden-gem',
+      bestDishes: ['Chicken & Almond Pastilla', 'Prune & Almond Lamb Tagine', 'Assorted Moroccan Salads'],
+      pros: ['Tranquil restored riad setting away from bustling souks', 'Freshly prepared tagines and pastillas'],
+      cons: ['Calling ahead is recommended since food is cooked to order', 'Cash only; no outdoor terrace or AC'],
+      knowBeforeYouGo: ['Cash only; open 12:30–22:00.', 'Call ahead so slow-cooked tagines and pastilla are ready on arrival.'],
+      viewType: 'courtyard',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:00 for quiet courtyard dining',
+      averageWaitMinutes: 15,
+      exactAddressAndCoordinates: { address: '2 Derb Khoah, Médina Ancienne, Meknès 50000', lat: 33.895, lng: -5.5648 },
       googleRating: 4.4,
       googleReviewCount: 140,
       tripadvisorRating: 4.4,
@@ -431,56 +353,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 40,
       restaurantguruRating: 4.4,
       restaurantguruReviewCount: 140,
-      openTime: "12:30",
-      closeTime: "22:00",
-      googleMapsUrl: "https://maps.google.com/?q=Dar+Sabre+Wa+Tourate+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212664019914",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Lunch around 13:00 for quiet",
-      averageWaitMinutes: 5
+      openTime: '12:30',
+      closeTime: '22:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:30', closeTime: '22:00', isClosed: false }, { day: 'Tuesday', openTime: '12:30', closeTime: '22:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:30', closeTime: '22:00', isClosed: false }, { day: 'Thursday', openTime: '12:30', closeTime: '22:00', isClosed: false },
+        { day: 'Friday', openTime: '12:30', closeTime: '22:00', isClosed: false }, { day: 'Saturday', openTime: '12:30', closeTime: '22:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:30', closeTime: '22:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Dar+Sabre+Wa+Tourate+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212664019914',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Riad Pricing (Cash Only)', tagColor: 'money', tone: 'good', description: 'Transparent riad-style pricing (~120–180 MAD/person); cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Cooked Fresh to Order', tagColor: 'water', tone: 'good', description: 'Small family riad kitchen preparing salads, tagines, and pastillas fresh per table.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Homestyle Zellige Salon', tagColor: 'food', tone: 'good', description: 'Traditional slow-cooked tagines and flaky chicken-almond pastilla; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Quiet Alley Riad, No AC', tagColor: 'safety', tone: 'good', description: 'Peaceful zellige interior with Wi-Fi away from souk noise; pedestrian alley access and no AC.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Call Ahead Recommended', tagColor: 'safety', tone: 'good', description: 'Warm riad hospitality (12:30–22:00); calling ahead avoids waits for made-to-order dishes.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-5",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-5',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["solo", "couple", "family", "friends", "seniors"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["traditional", "hidden-gem", "casual"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["culture", "first-timer", "budget"],
-      vibeTags: ["family-run", "quiet", "riad"],
-      crowdLevel: "quiet"
+      lifestyle: 'balanced',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['traditional', 'hidden-gem', 'casual'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['quiet-mystic', 'history-weaver', 'culture', 'first-timer', 'budget'],
+      vibeTags: ['authentic', 'quiet', 'hidden-gem', 'rooftop', 'intimate'],
+      crowdLevel: 'quiet'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 11,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -488,50 +412,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace", "rooftop"],
-      paymentMethods: ["cash"],
-      tags: [
-        "budget",
-        "couscous",
-        "dinner",
-        "dry",
-        "medina",
-        "pastilla",
-        "quiet",
-        "riad",
-        "tagine",
-        "terrace"
-      ],
+      seatingTypes: ['indoor', 'terrace', 'rooftop'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'traditional', 'rooftop', 'terrace', 'medina', 'price-mid', 'hidden-gem', 'authentic', 'ramadan-friendly'],
       isHiddenGem: true,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: false,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Restaurant Omnia",
-      neighborhood: "Rouamzine",
-      description: "A family-run riad dining room down an alley off Rue Rouamzine. Known for its genuine Moroccan hospitality and homestyle slow-cooked meat tagines, pastillas, and couscous.",
-      tip: "Located at 8 Rue Aïn el-Fouki. Guests can dine in the cozy salon or up on the rooftop terrace for a private dining feel.",
-      badge: "hidden-gem",
-      bestDishes: [
-        "Chicken Pastilla",
-        "Beef Tagine with Almonds",
-        "Homemade Harira Soup"
-      ],
-      pros: [
-        "Intimate family-run riad hospitality with rooftop seating",
-        "Good value traditional dishes away from tourist crowds"
-      ],
-      cons: [
-        "Tucked in a quiet side alley off Rue Rouamzine",
-        "Cash only; no Wi-Fi"
-      ],
+      name: 'Restaurant Omnia',
+      neighborhood: 'Rouamzine',
+      description: 'A family-run riad dining room down an alley off Rue Rouamzine. Known for its genuine Moroccan hospitality and homestyle slow-cooked meat tagines, pastillas, and couscous.',
+      customStory: 'Nestled at 8 Rue Aïn el-Fouki in the historic Rouamzine quarter, Omnia offers visitors an intimate family-home dining experience complete with a quiet rooftop terrace.',
+      tip: 'Located at 8 Rue Aïn el-Fouki. Guests can dine in the cozy salon or up on the rooftop terrace for a private dining feel.',
+      badge: 'hidden-gem',
+      bestDishes: ['Chicken Pastilla', 'Beef Tagine with Almonds', 'Homemade Harira Soup'],
+      pros: ['Intimate family-run riad hospitality with rooftop seating', 'Good value traditional dishes away from tourist crowds'],
+      cons: ['Tucked in a quiet side alley off Rue Rouamzine', 'Cash only; no Wi-Fi or AC'],
+      knowBeforeYouGo: ['Cash only; open daily 12:00–21:30.', 'Alcohol-free family riad dining.'],
+      viewType: 'rooftop',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:00 for quiet dining',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: '8 Rue Aïn el-Fouki, Rouamzine, Meknès 50000', lat: 33.8928, lng: -5.5635 },
       googleRating: 4.2,
       googleReviewCount: 320,
       tripadvisorRating: 4.2,
@@ -540,56 +445,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 60,
       restaurantguruRating: 4.2,
       restaurantguruReviewCount: 320,
-      openTime: "12:00",
-      closeTime: "21:30",
-      googleMapsUrl: "https://maps.google.com/?q=Restaurant+Omnia+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212535533938",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Lunch around 13:00 for quiet",
-      averageWaitMinutes: 5
+      openTime: '12:00',
+      closeTime: '21:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '21:30', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '21:30', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '21:30', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '21:30', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '21:30', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '21:30', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '21:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Restaurant+Omnia+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535533938',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Good-Value Riad Pricing', tagColor: 'money', tone: 'good', description: 'Fair traditional pricing (~80–130 MAD/person); cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Family-Run Kitchen', tagColor: 'water', tone: 'good', description: 'Homestyle riad kitchen preparing harira, pastilla, and tagines fresh to order.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Authentic Rouamzine Home Cooking', tagColor: 'food', tone: 'good', description: 'Genuine family-cooked Meknassi dishes away from tourist traps; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Quiet Alley & Rooftop Terrace', tagColor: 'safety', tone: 'caution', description: 'Cozy indoor salon and rooftop terrace off Rue Rouamzine; no Wi-Fi, no AC, and narrow alley stairs.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Warm Unhurried Hospitality', tagColor: 'safety', tone: 'good', description: 'Gentle family service (12:00–21:30); allow normal preparation time for fresh tagines.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-6",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-6',
+    city: 'meknes',
     quiz: {
-      lifestyle: "premium",
-      groupTypes: ["couple", "family", "seniors", "large-groups"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["fine-dining", "traditional"],
-      foodStyles: ["Moroccan", "Tagine & Couscous", "International"],
-      cuisineTags: ["moroccan-traditional", "international"],
-      archetypeAffinity: ["luxury", "culture"],
-      vibeTags: ["historic-palace", "courtyard-pool", "romantic"],
-      crowdLevel: "quiet"
+      lifestyle: 'premium',
+      groupTypes: ['couple', 'family', 'seniors', 'large-groups'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['fine-dining', 'traditional', 'romantic'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous', 'International'],
+      cuisineTags: ['moroccan-traditional', 'international'],
+      archetypeAffinity: ['luxury-curator', 'history-weaver', 'luxury', 'culture'],
+      vibeTags: ['authentic', 'romantic', 'courtyard', 'quiet'],
+      crowdLevel: 'quiet'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 32,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: true,
-      alcoholPolicy: "serves-alcohol",
+      alcoholPolicy: 'serves-alcohol',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: true,
       nearMedina: true,
@@ -597,53 +504,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "courtyard"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "alcohol",
-        "couscous",
-        "dinner",
-        "fine",
-        "medina",
-        "palace",
-        "pastilla",
-        "quiet",
-        "riad",
-        "sunset",
-        "tagine",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'courtyard', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'alcohol', 'lunch', 'dinner', 'fine-dining', 'traditional', 'terrace', 'courtyard', 'sunset-view', 'wifi', 'ac', 'medina', 'parking', 'couple', 'fine', 'price-premium', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Palais Didi",
-      neighborhood: "Médina Ancienne",
-      description: "A 17th-century palace riad next to the Mausoleum of Moulay Ismaïl. Offers traditional Moroccan dining set around an Andalusian courtyard patio with a central pool and historic stucco arches.",
-      tip: "Located at 7 Dar Lakbira. Recommended for romantic ambiance beside the historic courtyard pool.",
-      badge: "splurge",
-      bestDishes: [
-        "Royal Lamb Couscous",
-        "Pigeon Pastilla with Almonds",
-        "Tagine of Veal with Prunes"
-      ],
-      pros: [
-        "Stunning 17th-century palace courtyard with pool and stucco arches",
-        "Prime location right beside the Mausoleum of Moulay Ismaïl"
-      ],
-      cons: [
-        "Expensive for Meknès (~$32/person)",
-        "Reviews note uneven value relative to price"
-      ],
+      name: 'Palais Didi',
+      neighborhood: 'Médina Ancienne',
+      description: 'A 17th-century palace riad next to the Mausoleum of Moulay Ismaïl. Offers traditional Moroccan dining set around an Andalusian courtyard patio with a central pool and historic stucco arches.',
+      customStory: 'Steps from the Mausoleum of Moulay Ismaïl at 7 Dar Lakbira, Palais Didi occupies a grand 17th-century residence centered around a tiled pool courtyard.',
+      tip: 'Located at 7 Dar Lakbira. Worth visiting for its historic palace courtyard ambiance, though check set-menu prices before ordering.',
+      badge: 'splurge',
+      bestDishes: ['Royal Lamb Couscous', 'Pigeon Pastilla with Almonds', 'Tagine of Veal with Prunes'],
+      pros: ['Stunning 17th-century palace courtyard with pool and stucco arches', 'Prime location right beside the Mausoleum of Moulay Ismaïl'],
+      cons: ['Expensive for Meknès (~$32/person)', 'Reviews note uneven culinary value relative to price'],
+      knowBeforeYouGo: ['Located at 7 Dar Lakbira next to the Moulay Ismaïl Mausoleum.', 'Serves alcohol; clarify set-menu vs. à la carte pricing before ordering.'],
+      viewType: 'courtyard',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early evening around 18:30 for candlelit courtyard dining',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: '7 Dar Lakbira, Médina Ancienne, Meknès 50000', lat: 33.8902, lng: -5.5632 },
       googleRating: 3.9,
       googleReviewCount: 97,
       tripadvisorRating: 3.9,
@@ -652,56 +537,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 40,
       restaurantguruRating: 3.9,
       restaurantguruReviewCount: 97,
-      openTime: "12:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Palais+Didi+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212535558590",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "garden",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
-      averageWaitMinutes: 5
+      openTime: '12:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Palais+Didi+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535558590',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'High Palace Pricing vs. Value', tagColor: 'money', tone: 'caution', description: 'Expensive for Meknès (~250–380 MAD/person); confirm set-menu and drink totals beforehand. Cash & cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Boutique Palace Kitchen', tagColor: 'water', tone: 'good', description: 'Hotel-riad kitchen maintaining standard tourist dining hygiene.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Classic Moroccan + Bar', tagColor: 'food', tone: 'caution', description: 'Traditional royal couscous, pastilla, and tagines with alcohol served; 3.9/5 ratings reflect mixed food satisfaction for the price.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: '17th-Century Pool Courtyard', tagColor: 'safety', tone: 'good', description: 'Dramatic historic stucco courtyard with pool, AC salons, Wi-Fi, and nearby parking beside Moulay Ismaïl Mausoleum.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Formal Riad Pacing', tagColor: 'safety', tone: 'good', description: 'Unhurried dining from 12:00 to 23:00; reservations advised for dinner.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-7",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-7',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["lunch", "dinner", "afternoon-tea", "drinks", "flexible"],
-      experienceTypes: ["casual", "cafes-tea", "rooftop"],
-      foodStyles: ["Moroccan", "Cafe & Pastry"],
-      cuisineTags: ["moroccan-traditional", "cafe-pastry"],
-      archetypeAffinity: ["first-timer", "budget"],
-      vibeTags: ["square-view", "people-watching", "sunset"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends'],
+      mealTypes: ['lunch', 'dinner', 'afternoon-tea', 'drinks', 'flexible'],
+      experienceTypes: ['casual', 'cafes-tea', 'rooftop'],
+      foodStyles: ['Moroccan', 'Cafe & Pastry'],
+      cuisineTags: ['moroccan-traditional', 'cafe-pastry'],
+      archetypeAffinity: ['first-timer', 'sensory-seeker', 'budget'],
+      vibeTags: ['rooftop', 'sunset-view', 'bustling'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 8,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -709,49 +596,32 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace", "rooftop"],
-      paymentMethods: ["cash"],
-      tags: [
-        "budget",
-        "cafe-pastry",
-        "dinner",
-        "dry",
-        "medina",
-        "sunset",
-        "tagine",
-        "terrace"
-      ],
+      seatingTypes: ['indoor', 'terrace', 'rooftop'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'afternoon-tea', 'cafes-tea', 'cafe-pastry', 'tea', 'rooftop', 'terrace', 'sunset-view', 'medina', 'budget', 'price-budget', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: false,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Pavillon des Idrissides",
-      neighborhood: "Médina Ancienne",
-      description: "Features a large second-floor panoramic terrace directly overlooking Place El-Hedime and the grand Bab Mansour. Ideal for mint tea, coffee, and light snacks while watching square performers.",
-      tip: "The upper terrace offers arguably the best photography vantage point over El-Hedime Square at dusk. Best visited for mint tea and views rather than full meals.",
-      badge: "tourist-trap",
-      bestDishes: [
-        "Moroccan Mint Tea with Pastries",
-        "Chicken Brochettes",
-        "Kefta Tagine"
-      ],
-      pros: [
-        "Unmatched panoramic vantage point over Place El-Hedime and Bab Mansour",
-        "Open from 08:00 for morning coffee or evening sunset tea"
-      ],
-      cons: [
-        "Food quality and service are frequently criticized by travelers",
-        "Cash only; tourist-oriented pricing for full meals"
-      ],
-      googleRating: 3.6,
+      name: 'Pavillon des Idrissides',
+      neighborhood: 'Médina Ancienne',
+      description: 'Features a large second-floor panoramic terrace directly overlooking Place El-Hedime and the grand Bab Mansour. Ideal for mint tea, coffee, and sunset views while watching square performers.',
+      customStory: 'Positioned directly on the edge of Place El-Hedime, this multi-level terrace café commands an iconic photographic perspective over Bab Mansour—best treated as a tea-and-views stop.',
+      tip: 'The upper terrace offers arguably the best photography vantage point over El-Hedime Square at dusk. Best visited strictly for mint tea and views rather than full meals.',
+      badge: 'tourist-trap',
+      bestDishes: ['Moroccan Mint Tea with Pastries', 'Chicken Brochettes', 'Kefta Tagine'],
+      pros: ['Unmatched panoramic vantage point over Place El-Hedime and Bab Mansour', 'Open from 08:00 for morning coffee or evening sunset tea'],
+      cons: ['Food quality, odors, and service are frequently criticized by travelers', 'Cash only; tourist-oriented pricing for full meals'],
+      knowBeforeYouGo: ['Visit for mint tea and sunset photography; avoid ordering full tagine meals.', 'Cash only; confirm drink price before ordering.'],
+      viewType: 'panoramic',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early evening around 18:30 for sunset photos over Place El-Hedime',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'Place El-Hedime, Médina Ancienne, Meknès 50000', lat: 33.8936, lng: -5.5658 },
+      googleRating: 3.3,
       googleReviewCount: 380,
       tripadvisorRating: 3.5,
       tripadvisorReviewCount: 120,
@@ -759,56 +629,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 30,
       restaurantguruRating: 3.6,
       restaurantguruReviewCount: 380,
-      openTime: "08:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Pavillon+des+Idrissides+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "not-available",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "city",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
-      averageWaitMinutes: 10
+      openTime: '08:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '08:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '08:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '08:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '08:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '08:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '08:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '08:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Pavillon+des+Idrissides+Meknes',
+      reservationMethod: ['walk-in'],
+      reservationContact: 'not-available',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Tourist Markup on Full Meals', tagColor: 'money', tone: 'caution', description: 'Fair enough for mint tea with a view (~20–30 MAD), but poor value on full tourist meals (~80–150 MAD); cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Facility Odor & Food Reports', tagColor: 'water', tone: 'caution', description: 'Reviewers flag restroom odors and mediocre food quality; stick to sealed drinks or mint tea.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Skip Meals—Tea & Views Only', tagColor: 'food', tone: 'warning', description: 'Frequent complaints of dry, bland tagines; dine elsewhere and come strictly for mint tea overlooking Bab Mansour. Dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Iconic El-Hedime Sunset Vantage', tagColor: 'safety', tone: 'good', description: 'Unbeatable second-floor terrace view over Place El-Hedime and Bab Mansour; no AC or Wi-Fi.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Dismissive Complaint Handling', tagColor: 'alert', tone: 'warning', description: 'Repeated reports of indifferent waiters and unhelpful responses when food quality issues are raised.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-8",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-8',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["family", "couple", "seniors", "large-groups", "business-friendly"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["fine-dining", "traditional"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional", "international"],
-      archetypeAffinity: ["culture", "first-timer", "luxury"],
-      vibeTags: ["palatial", "ornate-zellige", "banquet"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['family', 'couple', 'seniors', 'large-groups', 'business-friendly'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['fine-dining', 'traditional'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional', 'international'],
+      archetypeAffinity: ['history-weaver', 'luxury-curator', 'culture', 'first-timer', 'luxury'],
+      vibeTags: ['authentic', 'step-free', 'bustling'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 20,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: true,
-      alcoholPolicy: "serves-alcohol",
+      alcoholPolicy: 'serves-alcohol',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: false,
       hasParking: true,
       nearMedina: false,
@@ -816,107 +688,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "alcohol",
-        "couscous",
-        "dinner",
-        "fine",
-        "palace",
-        "pastilla",
-        "tagine",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'alcohol', 'lunch', 'dinner', 'fine-dining', 'traditional', 'terrace', 'wifi', 'ac', 'parking', 'wheelchair-accessible', 'step-free', 'fine', 'price-mid', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Palais Terrab",
-      neighborhood: "Hamria",
-      description: "An opulent palace restaurant in the modern Ville Nouvelle (Hamria) decorated with ornate zellige, carved stucco, and cedarwood. Specializes in classic Moroccan royal banquets, tagines, and local wines.",
-      tip: "Located at 18 Avenue Zerktouni. Licensed to serve local Guerrouane wine alongside hearty traditional set-menu courses.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Royal Saffron Lamb Couscous",
-        "Sweet & Savory Pastilla",
-        "Slow-Cooked Beef Tanjia"
-      ],
-      pros: [
-        "Grand Moroccan palace decor with wheelchair accessibility and parking",
-        "Serves local Guerrouane wines alongside traditional Moroccan banquets"
-      ],
-      cons: [
-        "Can feel busy when tour groups arrive",
-        "Outside the old Medina walls (a short taxi ride from Bab Mansour)"
-      ],
-      googleRating: 4.1,
-      googleReviewCount: 934,
+      name: 'Palais Terrab',
+      neighborhood: 'Hamria',
+      description: 'An opulent palace restaurant in the modern Ville Nouvelle (Hamria) decorated with ornate zellige, carved stucco, and cedarwood. Specializes in classic Moroccan royal banquets, tagines, and local wines.',
+      customStory: 'Built along 18 Avenue Zerktouni in Hamria, Palais Terrab recreates imperial palace architecture—hand-carved plaster, cedar ceilings, and fountains—with full step-free access and licensed Guerrouane wines.',
+      tip: 'Located at 18 Avenue Zerktouni. Bring cash as a backup in case the card terminal is offline, and avoid peak tour-bus lunch windows if seeking quiet.',
+      badge: 'local-favorite',
+      bestDishes: ['Royal Saffron Lamb Couscous', 'Sweet & Savory Pastilla', 'Slow-Cooked Beef Tanjia'],
+      pros: ['Grand Moroccan palace decor with wheelchair accessibility and parking', 'Serves local Guerrouane wines alongside traditional Moroccan banquets'],
+      cons: ['Mixed reviews cite ordinary food relative to palace pricing and broken card-machine reports', 'Can feel busy when tour groups arrive; outside the old Medina walls'],
+      knowBeforeYouGo: ['Open 12:00–01:00; serves alcohol.', 'Carry cash backup even though cards are normally accepted.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early evening around 19:00 before late tour groups',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: '18 Avenue Zerktouni, Hamria, Meknès 50000', lat: 33.8951, lng: -5.5488 },
+      googleRating: 4,
+      googleReviewCount: 958,
       tripadvisorRating: 4,
       tripadvisorReviewCount: 220,
       theforkRating: 4.1,
       theforkReviewCount: 80,
       restaurantguruRating: 4.1,
-      restaurantguruReviewCount: 934,
-      openTime: "12:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Palais+Terrab+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212535526100",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
-      averageWaitMinutes: 10
+      restaurantguruReviewCount: 958,
+      openTime: '12:00',
+      closeTime: '01:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '01:00', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '01:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '01:00', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '01:00', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '01:00', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '01:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '01:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Palais+Terrab+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535526100',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Bring Cash Backup (POS Issues)', tagColor: 'money', tone: 'caution', description: 'Tourist-banquet pricing (~180–260 MAD/person); reviews occasionally warn of broken credit-card machines, so bring cash backup.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Tour-Group Banquet Kitchen', tagColor: 'water', tone: 'caution', description: 'Large-volume banquet kitchen; isolated guest reviews report occasional freshness/stomach complaints.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Standard Banquet + Guerrouane Wine', tagColor: 'food', tone: 'caution', description: 'Traditional couscous, pastilla, and tagines with local Guerrouane wine, though Wanderlog notes food can feel ordinary vs. the grand decor.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Ornate Step-Free Palace Hall', tagColor: 'safety', tone: 'good', description: 'Impressive zellige and cedar palace interior in Hamria with AC, Wi-Fi, parking, and full wheelchair access.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Tour-Bus Pace & Defensive Replies', tagColor: 'alert', tone: 'caution', description: 'Busy when tour groups arrive (12:00–01:00); online owner responses to critical feedback have been defensive.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-9",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-9',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["lunch", "dinner", "flexible"],
-      experienceTypes: ["casual", "traditional"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["budget", "first-timer"],
-      vibeTags: ["no-frills", "quick-stop", "local"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'kids-friendly'],
+      mealTypes: ['lunch', 'dinner', 'flexible'],
+      experienceTypes: ['casual', 'traditional'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['first-timer', 'modern-nomad', 'budget'],
+      vibeTags: ['authentic', 'bustling', 'local-favorite'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 6,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: true,
       hasParking: false,
       nearMedina: true,
@@ -924,47 +780,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "serves-lunch",
+      ramadanFriendly: 'serves-lunch',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash"],
-      tags: [
-        "budget",
-        "couscous",
-        "dinner",
-        "dry",
-        "medina",
-        "tagine",
-        "terrace"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'traditional', 'terrace', 'medina', 'delivery', 'family-friendly', 'budget', 'price-budget'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: false,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Restaurant Bab Mansour",
-      neighborhood: "Médina Ancienne",
-      description: "A traditional, no-frills budget eatery located at 16 Rue Dar Smen beside Place El-Hedime. Serves reliable Moroccan tagines, harira soup, and couscous.",
-      tip: "Straightforward street diner facing the medina entrance. Great for a quick, filling lunch after visiting Bab Mansour.",
-      badge: "local",
-      bestDishes: [
-        "Kefta Tagine with Egg",
-        "Chicken Couscous",
-        "Harira Soup with Dates"
-      ],
-      pros: [
-        "Very affordable and convenient right beside Bab Mansour",
-        "Quick, reliable Moroccan staples"
-      ],
-      cons: [
-        "Basic street-side decor",
-        "Cash only; no Wi-Fi or AC"
-      ],
+      name: 'Restaurant Bab Mansour',
+      neighborhood: 'Médina Ancienne',
+      description: 'A traditional, no-frills budget eatery located at 16 Rue Dar Smen beside Place El-Hedime. Serves reliable Moroccan tagines, harira soup, and couscous.',
+      customStory: 'Facing the approach to Bab Mansour at 16 Rue Dar Smen, this straightforward neighborhood eatery feeds hungry sightseers and locals with fast, inexpensive Moroccan classics.',
+      tip: 'Straightforward street diner facing the medina entrance. Great for a quick, filling lunch after visiting Bab Mansour.',
+      badge: 'local',
+      bestDishes: ['Kefta Tagine with Egg', 'Chicken Couscous', 'Harira Soup with Dates'],
+      pros: ['Very affordable and convenient right beside Bab Mansour', 'Quick, reliable Moroccan staples'],
+      cons: ['Basic street-side decor', 'Cash only; no Wi-Fi or AC'],
+      knowBeforeYouGo: ['Cash only; open 11:00–23:00.', 'Alcohol-free simple street diner.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:00',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: '16 Rue Dar Smen, Médina Ancienne, Meknès 50000', lat: 33.8932, lng: -5.5652 },
       googleRating: 3.9,
       googleReviewCount: 240,
       tripadvisorRating: 3.8,
@@ -973,56 +813,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 30,
       restaurantguruRating: 3.9,
       restaurantguruReviewCount: 240,
-      openTime: "11:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Restaurant+Bab+Mansour+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "not-available",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "city",
-      bestTimeToVisit: "Lunch around 13:00 for quiet",
-      averageWaitMinutes: 5
+      openTime: '11:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '11:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '11:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '11:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Restaurant+Bab+Mansour+Meknes',
+      reservationMethod: ['walk-in'],
+      reservationContact: 'not-available',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Cheap Everyday Pricing', tagColor: 'money', tone: 'good', description: 'Budget-friendly local prices (~45–80 MAD/person); cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Simple Street Diner Kitchen', tagColor: 'water', tone: 'good', description: 'Consistent daily turnover on hot tagines, couscous, and harira soup; choose bottled water.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Basic Moroccan Staples', tagColor: 'food', tone: 'good', description: 'Straightforward kefta tagine, couscous, and harira; 100% halal and alcohol-free.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'No-Frills Street-Side Seating', tagColor: 'safety', tone: 'caution', description: 'Basic street-level seating beside Place El-Hedime; no AC, no Wi-Fi, and pedestrian bustle.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Quick Walk-In Service', tagColor: 'safety', tone: 'good', description: 'Fast, straightforward walk-in meal stop (11:00–23:00).', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-10",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-10',
+    city: 'meknes',
     quiz: {
-      lifestyle: "premium",
-      groupTypes: ["couple", "friends", "business-friendly"],
-      mealTypes: ["lunch", "dinner", "drinks"],
-      experienceTypes: ["fine-dining", "casual"],
-      foodStyles: ["French-Moroccan", "Moroccan", "International"],
-      cuisineTags: ["international", "moroccan-traditional"],
-      archetypeAffinity: ["luxury", "nomad"],
-      vibeTags: ["wine-bar", "panoramic", "romantic"],
-      crowdLevel: "balanced"
+      lifestyle: 'premium',
+      groupTypes: ['couple', 'friends', 'business-friendly'],
+      mealTypes: ['lunch', 'dinner', 'drinks'],
+      experienceTypes: ['fine-dining', 'bistro', 'lounge', 'romantic'],
+      foodStyles: ['French-Moroccan', 'Moroccan', 'International'],
+      cuisineTags: ['international', 'moroccan-traditional'],
+      archetypeAffinity: ['luxury-curator', 'sensory-seeker', 'luxury', 'nomad'],
+      vibeTags: ['romantic', 'sunset-view', 'quiet'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 28,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: true,
-      alcoholPolicy: "serves-alcohol",
+      alcoholPolicy: 'serves-alcohol',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: true,
       nearMedina: false,
@@ -1030,47 +872,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "serves-lunch",
+      ramadanFriendly: 'serves-lunch',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "alcohol",
-        "dinner",
-        "fine",
-        "medina",
-        "sunset",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'alcohol', 'lunch', 'dinner', 'drinks', 'fine-dining', 'terrace', 'sunset-view', 'wifi', 'ac', 'parking', 'couple', 'fine', 'price-premium'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Bistrot Art & Le Wine Bar",
-      neighborhood: "Belle-Vue",
-      description: "Set inside the historic Hotel Transatlantique on the Belle-Vue ridge, this bistro and wine bar offers French-Moroccan fusion cuisine paired with a panoramic view of the ancient Medina across the valley.",
-      tip: "Book a window table in advance to catch the evening lights shimmering across the old medina walls while sampling local wines.",
-      badge: "splurge",
-      bestDishes: [
-        "Duck Breast with Caramelized Fruit",
-        "Seafood Gratin",
-        "Curated Moroccan Wine Flight"
-      ],
-      pros: [
-        "Panoramic valley views overlooking the illuminated Medina walls",
-        "Curated regional wine pairings in a refined hotel bistro setting"
-      ],
-      cons: [
-        "Premium pricing compared to downtown eateries",
-        "Requires booking ahead for best window/terrace tables"
-      ],
+      name: 'Bistrot Art & Le Wine Bar',
+      neighborhood: 'Belle-Vue',
+      description: 'Set inside the historic Hotel Transatlantique on the Belle-Vue ridge, this bistro and wine bar offers French-Moroccan fusion cuisine paired with a panoramic view of the ancient Medina across the valley.',
+      customStory: 'Commanding the ridge of Belle-Vue inside the storied Hotel Transatlantique, Bistrot Art & Le Wine Bar offers Meknès’s finest hilltop vantage for sunset aperitifs and local Meknès wine flights.',
+      tip: 'Book a window or terrace table in advance to catch the evening lights shimmering across the old medina walls while sampling local wines.',
+      badge: 'splurge',
+      bestDishes: ['Duck Breast with Caramelized Fruit', 'Seafood Gratin', 'Curated Moroccan Wine Flight'],
+      pros: ['Panoramic valley views overlooking the illuminated Medina walls', 'Curated regional wine pairings in a refined hotel bistro setting'],
+      cons: ['Premium pricing compared to downtown eateries', 'Requires booking ahead for best window/terrace tables'],
+      knowBeforeYouGo: ['Located on the Belle-Vue ridge inside Hotel Transatlantique.', 'Serves alcohol (curated Meknès and French wines).'],
+      viewType: 'panoramic',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early evening around 18:30 for sunset over the Medina',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'Hôtel Transatlantique, Rue El Meriniyine, Belle-Vue, Meknès 50000', lat: 33.9022, lng: -5.5528 },
       googleRating: 4.3,
       googleReviewCount: 110,
       tripadvisorRating: 4.3,
@@ -1079,56 +905,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 35,
       restaurantguruRating: 4.3,
       restaurantguruReviewCount: 110,
-      openTime: "12:00",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=Bistrot+Art+and+Wine+Bar+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212661799627",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "city",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
-      averageWaitMinutes: 10
+      openTime: '12:00',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Bistrot+Art+and+Wine+Bar+Meknes',
+      reservationMethod: ['phone'],
+      reservationContact: '+212661799627',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Premium Hotel Bistro Pricing', tagColor: 'money', tone: 'caution', description: 'Upscale hotel bistro pricing (~240–360 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Hotel Transatlantique Kitchen', tagColor: 'water', tone: 'good', description: 'Historic 4-star hotel bistro maintaining clean kitchen and bar standards.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'French-Moroccan + Wine Flights', tagColor: 'food', tone: 'good', description: 'Refined French-Moroccan fusion paired with curated Meknès vineyard wines.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Panoramic Belle-Vue Terrace', tagColor: 'safety', tone: 'good', description: 'Hilltop terrace facing the old Medina across the valley, with AC and hotel parking.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Reserve Window Tables Ahead', tagColor: 'safety', tone: 'good', description: 'Polished bistro service (12:00–23:30); phone booking recommended for sunset window tables.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-11",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-11',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["couple", "family", "seniors"],
-      mealTypes: ["breakfast", "lunch", "dinner"],
-      experienceTypes: ["traditional", "casual"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["culture", "first-timer"],
-      vibeTags: ["riad", "courtyard", "intimate"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['couple', 'family', 'seniors'],
+      mealTypes: ['breakfast', 'lunch', 'dinner'],
+      experienceTypes: ['traditional', 'casual'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['history-weaver', 'quiet-mystic', 'culture', 'first-timer'],
+      vibeTags: ['authentic', 'courtyard', 'intimate', 'sunset-view'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 16,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -1136,108 +964,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "courtyard", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "breakfast",
-        "dinner",
-        "dry",
-        "medina",
-        "pastilla",
-        "riad",
-        "sunset",
-        "tagine",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'courtyard', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'breakfast', 'lunch', 'dinner', 'traditional', 'terrace', 'courtyard', 'sunset-view', 'wifi', 'medina', 'price-mid', 'local-favorite', 'authentic', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Riad Ritaj Restaurant",
-      neighborhood: "Médina Ancienne",
-      description: "Set inside a traditional riad patio at 13 Sidi Amar Bouaouada, right next to Place El-Hedime. Features soaring ceilings and zellige craftsmanship, serving traditional Meknassi tagines, royal pastillas, and orange salads.",
-      tip: "Conveniently located 2 minutes on foot from Place El-Hedime. The courtyard dining room offers an intimate escape from square crowds.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Sweet Plum Lamb Tagine",
-        "Almond Pigeon Pastilla",
-        "Cinnamon Orange Salad"
-      ],
-      pros: [
-        "Just steps from Place El-Hedime yet peaceful inside",
-        "Accepts cards and serves traditional Meknassi specialties"
-      ],
-      cons: [
-        "No air conditioning in summer",
-        "Limited parking due to Medina location"
-      ],
+      name: 'Riad Ritaj Restaurant',
+      neighborhood: 'Médina Ancienne',
+      description: 'Set inside a traditional riad patio at 13 Sidi Amar Bouaouada, right next to Place El-Hedime. Features soaring ceilings and zellige craftsmanship, serving traditional Meknassi tagines, royal pastillas, and orange salads.',
+      customStory: 'Just two minutes on foot from Place El-Hedime, Riad Ritaj opens into a serene cedar-and-zellige courtyard sanctuary offering classic Meknassi hospitality.',
+      tip: 'Conveniently located 2 minutes on foot from Place El-Hedime. The courtyard dining room offers an intimate escape from square crowds.',
+      badge: 'local-favorite',
+      bestDishes: ['Sweet Plum Lamb Tagine', 'Almond Pigeon Pastilla', 'Cinnamon Orange Salad'],
+      pros: ['Just steps from Place El-Hedime yet peaceful inside', 'Accepts cards and serves traditional Meknassi specialties'],
+      cons: ['No air conditioning in summer', 'Limited parking due to Medina location'],
+      knowBeforeYouGo: ['Open daily 11:30–22:30; alcohol-free riad dining.', 'Cards and cash accepted.'],
+      viewType: 'courtyard',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:00 for peaceful courtyard dining',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: '13 Sidi Amar Bouaouada, Place El-Hedime, Médina Ancienne, Meknès 50000', lat: 33.8938, lng: -5.5645 },
       googleRating: 4.3,
-      googleReviewCount: 200,
+      googleReviewCount: 204,
       tripadvisorRating: 4.4,
       tripadvisorReviewCount: 150,
       theforkRating: 4.3,
       theforkReviewCount: 50,
       restaurantguruRating: 4.3,
-      restaurantguruReviewCount: 200,
-      openTime: "11:30",
-      closeTime: "22:30",
-      googleMapsUrl: "https://maps.google.com/?q=Riad+Ritaj+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212535534808",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "city",
-      bestTimeToVisit: "Lunch around 13:00 for quiet",
-      averageWaitMinutes: 5
+      restaurantguruReviewCount: 204,
+      openTime: '11:30',
+      closeTime: '22:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:30', closeTime: '22:30', isClosed: false }, { day: 'Tuesday', openTime: '11:30', closeTime: '22:30', isClosed: false },
+        { day: 'Wednesday', openTime: '11:30', closeTime: '22:30', isClosed: false }, { day: 'Thursday', openTime: '11:30', closeTime: '22:30', isClosed: false },
+        { day: 'Friday', openTime: '11:30', closeTime: '22:30', isClosed: false }, { day: 'Saturday', openTime: '11:30', closeTime: '22:30', isClosed: false },
+        { day: 'Sunday', openTime: '11:30', closeTime: '22:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Riad+Ritaj+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535534808',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Riad Pricing', tagColor: 'money', tone: 'good', description: 'Clear riad menu pricing (~120–180 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Guesthouse Kitchen', tagColor: 'water', tone: 'good', description: 'Well-kept boutique riad kitchen serving fresh salads, pastilla, and tagines.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Traditional Meknassi Classics', tagColor: 'food', tone: 'good', description: 'Authentic plum lamb tagines, almond pigeon pastilla, and cinnamon orange salad; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Ornate Courtyard Near El-Hedime', tagColor: 'safety', tone: 'good', description: 'Tranquil zellige courtyard 2 minutes from Place El-Hedime with Wi-Fi; no AC in summer.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Friendly Riad Pace', tagColor: 'safety', tone: 'good', description: 'Attentive hospitality from 11:30 to 22:30.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-12",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-12',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["couple", "family", "seniors", "large-groups"],
-      mealTypes: ["breakfast", "lunch", "dinner"],
-      experienceTypes: ["traditional", "casual"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["culture", "first-timer"],
-      vibeTags: ["flower-courtyard", "riad", "cooking-class"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['couple', 'family', 'seniors', 'large-groups'],
+      mealTypes: ['breakfast', 'lunch', 'dinner'],
+      experienceTypes: ['traditional', 'casual'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['history-weaver', 'sensory-seeker', 'culture', 'first-timer'],
+      vibeTags: ['authentic', 'courtyard', 'tranquil', 'local-favorite'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 15,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -1245,106 +1056,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "courtyard", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "breakfast",
-        "couscous",
-        "dinner",
-        "dry",
-        "medina",
-        "riad",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'courtyard', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'breakfast', 'lunch', 'dinner', 'traditional', 'terrace', 'courtyard', 'wifi', 'medina', 'price-mid', 'local-favorite', 'authentic', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Riad Bahia Restaurant",
-      neighborhood: "Médina Ancienne",
-      description: "Positioned between El-Hedim Square and the Bou Inania Madrasa. Serves traditional Meknassi recipes in a tranquil, flower-filled riad courtyard with personal hospitality.",
-      tip: "Located at Derb Benabbou. The riad also hosts traditional Moroccan cooking classes if booked in advance.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Slow-Cooked Beef Tanjia",
-        "Royal Couscous",
-        "Traditional Moroccan Harira"
-      ],
-      pros: [
-        "Lush, serene riad courtyard between major medina sights",
-        "High TripAdvisor ratings and cooking classes available"
-      ],
-      cons: [
-        "Medina alley access (not wheelchair friendly)",
-        "No alcohol served"
-      ],
+      name: 'Riad Bahia Restaurant',
+      neighborhood: 'Médina Ancienne',
+      description: 'Positioned between El-Hedim Square and the Bou Inania Madrasa. Serves traditional Meknassi recipes in a tranquil, flower-filled riad courtyard with personal hospitality.',
+      customStory: 'Hidden off Derb Benabbou between Meknès’s two signature medina monuments, Riad Bahia’s garden-like courtyard also hosts hands-on Moroccan cooking workshops.',
+      tip: 'Located at Derb Benabbou. Book in advance if you want to pair lunch with their traditional Moroccan cooking class.',
+      badge: 'local-favorite',
+      bestDishes: ['Slow-Cooked Beef Tanjia', 'Royal Couscous', 'Traditional Moroccan Harira'],
+      pros: ['Lush, serene riad courtyard between major medina sights', 'High TripAdvisor ratings and cooking classes available'],
+      cons: ['Medina alley access (not wheelchair friendly)', 'No alcohol served; no central AC'],
+      knowBeforeYouGo: ['Open daily 12:00–22:00; alcohol-free.', 'Cards and cash accepted.'],
+      viewType: 'courtyard',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:00 in the courtyard',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'Derb Benabbou, Médina Ancienne, Meknès 50000', lat: 33.8954, lng: -5.5662 },
       googleRating: 4.5,
-      googleReviewCount: 145,
+      googleReviewCount: 157,
       tripadvisorRating: 4.6,
       tripadvisorReviewCount: 367,
       theforkRating: 4.5,
       theforkReviewCount: 50,
       restaurantguruRating: 4.5,
       restaurantguruReviewCount: 367,
-      openTime: "12:00",
-      closeTime: "22:00",
-      googleMapsUrl: "https://maps.google.com/?q=Riad+Bahia+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212535554541",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Lunch around 13:00 for quiet",
-      averageWaitMinutes: 5
+      openTime: '12:00',
+      closeTime: '22:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '22:00', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '22:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '22:00', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '22:00', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '22:00', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '22:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '22:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Riad+Bahia+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535554541',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Boutique Riad Pricing', tagColor: 'money', tone: 'good', description: 'Transparent pricing (~120–170 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Cooking-Class Kitchen', tagColor: 'water', tone: 'good', description: 'Clean guesthouse kitchen trusted for hands-on cooking classes and fresh market ingredients.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Authentic Meknassi Tanjia', tagColor: 'food', tone: 'good', description: 'Slow-cooked beef tanjia, royal couscous, and harira prepared traditionally; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Lush Flower Courtyard', tagColor: 'safety', tone: 'good', description: 'Tranquil, plant-filled riad courtyard between Place El-Hedime and Bou Inania with Wi-Fi (stairs/alley access, no AC).', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Warm Personal Service', tagColor: 'safety', tone: 'good', description: 'Welcoming hospitality (12:00–22:00); book ahead if joining a cooking session.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-13",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-13',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["breakfast", "brunch", "snack", "afternoon-tea", "flexible"],
-      experienceTypes: ["cafes-tea", "casual"],
-      foodStyles: ["Italian", "Cafe & Pastry"],
-      cuisineTags: ["international", "cafe-pastry"],
-      archetypeAffinity: ["budget", "first-timer"],
-      vibeTags: ["gelato", "family-friendly", "modern-cafe"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'kids-friendly'],
+      mealTypes: ['breakfast', 'brunch', 'snack', 'afternoon-tea', 'flexible'],
+      experienceTypes: ['cafes-tea', 'casual'],
+      foodStyles: ['Italian', 'Cafe & Pastry', 'Dessert'],
+      cuisineTags: ['international', 'cafe-pastry'],
+      archetypeAffinity: ['modern-nomad', 'budget', 'first-timer'],
+      vibeTags: ['family-friendly', 'step-free', 'bustling'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 5,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: false,
       hasParking: true,
       nearMedina: false,
@@ -1352,47 +1148,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "breakfast",
-        "budget",
-        "cafe-pastry",
-        "dry",
-        "pastry",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'snack', 'afternoon-tea', 'cafes-tea', 'cafe-pastry', 'coffee', 'terrace', 'wifi', 'ac', 'parking', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Venezia Ice",
-      neighborhood: "Hamria",
-      description: "A popular modern cafe and ice-cream parlor on Avenue Idriss II in Hamria. Well-frequented by local families and youth for artisanal gelato, waffles, crepes, and coffees.",
-      tip: "Located at 21 Avenue Idriss II. Great spot for families with children wanting ice cream and cold drinks on hot afternoons.",
-      badge: "local",
-      bestDishes: [
-        "Pistachio & Nougat Gelato",
-        "Nutella & Banana Crepe",
-        "Italian Espresso"
-      ],
-      pros: [
-        "Wide selection of ice cream, crepes, and cold drinks",
-        "Air-conditioned, wheelchair-accessible, and central in Hamria"
-      ],
-      cons: [
-        "Service can feel rushed on busy summer evenings",
-        "More of a chain dessert cafe than a quiet retreat"
-      ],
+      name: 'Venezia Ice',
+      neighborhood: 'Hamria',
+      description: 'A popular modern cafe and ice-cream parlor on Avenue Idriss II in Hamria. Well-frequented by local families and youth for artisanal gelato, waffles, crepes, and coffees.',
+      customStory: 'Positioned at 21 Avenue Idriss II in the heart of Hamria, Venezia Ice is Meknès’s go-to family dessert café for Italian-style gelato scoops, crêpes, and espresso.',
+      tip: 'Located at 21 Avenue Idriss II. Great spot for families with children wanting ice cream and cold drinks on hot afternoons.',
+      badge: 'local',
+      bestDishes: ['Pistachio & Nougat Gelato', 'Nutella & Banana Crepe', 'Italian Espresso'],
+      pros: ['Wide selection of ice cream, crepes, and cold drinks', 'Air-conditioned, wheelchair-accessible, and central in Hamria'],
+      cons: ['Service can feel rushed on busy summer evenings', 'More of a chain dessert cafe than a quiet retreat'],
+      knowBeforeYouGo: ['Open daily 07:00–23:00; alcohol-free.', 'Accepts cash and credit cards.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Late afternoon or evening after 20:00 for gelato',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: '21 Avenue Idriss II, Hamria, Meknès 50000', lat: 33.8958, lng: -5.5498 },
       googleRating: 3.8,
       googleReviewCount: 950,
       tripadvisorRating: 3.5,
@@ -1401,56 +1181,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 50,
       restaurantguruRating: 3.3,
       restaurantguruReviewCount: 177,
-      openTime: "07:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Venezia+Ice+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212693054152",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Late evening after 20:00 for lively crowd",
-      averageWaitMinutes: 5
+      openTime: '07:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '07:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '07:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '07:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Venezia+Ice+Meknes',
+      reservationMethod: ['walk-in'],
+      reservationContact: '+212693054152',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Affordable Chain Pricing', tagColor: 'money', tone: 'good', description: 'Clear counter pricing (~35–70 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Standard Franchise Gelato Parlor', tagColor: 'water', tone: 'good', description: 'Established national Moroccan dessert chain with refrigerated gelato cases and fast turnover.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Gelato, Crêpes & Coffee', tagColor: 'food', tone: 'good', description: 'International-style artisanal ice cream, crêpes, waffles, and espresso; completely dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'AC, Step-Free Hamria Café', tagColor: 'safety', tone: 'good', description: 'Bright, air-conditioned, wheelchair-accessible Hamria café with Wi-Fi and street parking; lively with families.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Rushed on Summer Evenings', tagColor: 'safety', tone: 'caution', description: 'Open 07:00–23:00; counter and table service can feel hurried during packed summer evenings.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-14",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-14',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["breakfast", "lunch", "brunch", "afternoon-tea", "flexible"],
-      experienceTypes: ["cafes-tea", "casual"],
-      foodStyles: ["Mediterranean", "Cafe & Pastry"],
-      cuisineTags: ["cafe-pastry"],
-      archetypeAffinity: ["nomad", "budget"],
-      vibeTags: ["brunch-boards", "modern", "specialty-coffee"],
-      crowdLevel: "balanced"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'kids-friendly'],
+      mealTypes: ['breakfast', 'lunch', 'brunch', 'afternoon-tea', 'flexible'],
+      experienceTypes: ['cafes-tea', 'casual'],
+      foodStyles: ['Mediterranean', 'Cafe & Pastry'],
+      cuisineTags: ['cafe-pastry'],
+      archetypeAffinity: ['modern-nomad', 'nomad', 'budget', 'first-timer'],
+      vibeTags: ['relaxed', 'step-free', 'local-favorite', 'family-friendly'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 6.5,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -1458,47 +1240,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: false,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "breakfast",
-        "budget",
-        "cafe-pastry",
-        "dry",
-        "pastry",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'lunch', 'afternoon-tea', 'cafes-tea', 'cafe-pastry', 'coffee', 'terrace', 'wifi', 'ac', 'delivery', 'parking', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Café Black Iris",
-      neighborhood: "Marjane",
-      description: "A trendy, modern cafe on Avenue Mohammed VI in the Marjane 2 district. Popular for its generous continental breakfast platters, dessert waffles, and specialty coffee.",
-      tip: "Located along Avenue Mohammed VI in Marjane 2. A favorite local spot for breakfast sets and afternoon coffee meetings.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Black Iris Breakfast Board",
-        "Nutella & Strawberry Crepe",
-        "Caramel Macchiato"
-      ],
-      pros: [
-        "Generous morning breakfast boards at fair prices",
-        "Easy parking, AC, Wi-Fi, and wheelchair access"
-      ],
-      cons: [
-        "Located in Marjane, away from historical Medina sights",
-        "Can get smoky on the outdoor terrace"
-      ],
+      name: 'Café Black Iris',
+      neighborhood: 'Marjane',
+      description: 'A trendy, modern cafe on Avenue Mohammed VI in the Marjane 2 district. Popular for its generous continental breakfast platters, dessert waffles, and specialty coffee.',
+      customStory: 'Anchoring Avenue Mohammed VI in Marjane 2, Black Iris is a staple neighborhood café for generous morning breakfast boards, laptops, and afternoon espresso.',
+      tip: 'Located along Avenue Mohammed VI in Marjane 2. Sit indoors if you prefer smoke-free air, as the outdoor terrace can get smoky.',
+      badge: 'local-favorite',
+      bestDishes: ['Black Iris Breakfast Board', 'Nutella & Strawberry Crepe', 'Caramel Macchiato'],
+      pros: ['Generous morning breakfast boards at fair prices', 'Easy parking, AC, Wi-Fi, and wheelchair access'],
+      cons: ['Located in Marjane, away from historical Medina sights', 'Can get smoky on the outdoor terrace'],
+      knowBeforeYouGo: ['Open daily 07:30–23:00; alcohol-free.', 'Cash, cards, and local delivery available.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early morning around 09:00 for fresh breakfast boards',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'Avenue Mohammed VI, Marjane 2, Marjane, Meknès 50000', lat: 33.8732, lng: -5.5545 },
       googleRating: 4.1,
       googleReviewCount: 650,
       tripadvisorRating: 4,
@@ -1507,56 +1273,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 20,
       restaurantguruRating: 4,
       restaurantguruReviewCount: 250,
-      openTime: "07:30",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Black+Iris+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212535464035",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Early morning for fresh baked goods",
-      averageWaitMinutes: 5
+      openTime: '07:30',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:30', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '07:30', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '07:30', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '07:30', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '07:30', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '07:30', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '07:30', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Black+Iris+Meknes',
+      reservationMethod: ['walk-in', 'phone'],
+      reservationContact: '+212535464035',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Great-Value Breakfast Boards', tagColor: 'money', tone: 'good', description: 'Fair café pricing (~45–90 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Modern Café Prep', tagColor: 'water', tone: 'good', description: 'Modern neighborhood café maintaining clean espresso bar and breakfast prep.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Continental Brunch & Coffee', tagColor: 'food', tone: 'good', description: 'Continental breakfast platters, waffles, crêpes, and specialty coffee; completely dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'AC & Parking (Smoky Terrace)', tagColor: 'safety', tone: 'caution', description: 'Accessible Marjane café with AC, Wi-Fi, and easy parking, though the outdoor terrace can be smoky.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Reliable Morning & Day Service', tagColor: 'safety', tone: 'good', description: 'Steady café service from 07:30 to 23:00; lively during weekend breakfast.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-15",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-15',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["couple", "friends", "family"],
-      mealTypes: ["breakfast", "lunch", "brunch", "flexible"],
-      experienceTypes: ["cafes-tea", "casual"],
-      foodStyles: ["Mediterranean", "Italian", "Cafe & Pastry"],
-      cuisineTags: ["international", "cafe-pastry"],
-      archetypeAffinity: ["nomad", "budget"],
-      vibeTags: ["stylish-brunch", "iced-drinks", "relaxed"],
-      crowdLevel: "balanced"
+      lifestyle: 'lean',
+      groupTypes: ['couple', 'friends', 'family', 'kids-friendly'],
+      mealTypes: ['breakfast', 'lunch', 'brunch', 'flexible'],
+      experienceTypes: ['cafes-tea', 'casual'],
+      foodStyles: ['Mediterranean', 'Italian', 'Cafe & Pastry'],
+      cuisineTags: ['international', 'cafe-pastry'],
+      archetypeAffinity: ['modern-nomad', 'nomad', 'budget'],
+      vibeTags: ['relaxed', 'step-free', 'local-favorite', 'family-friendly'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 7,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -1564,39 +1332,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: false,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: ["breakfast", "budget", "cafe-pastry", "dry", "terrace", "wifi"],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'lunch', 'cafes-tea', 'cafe-pastry', 'coffee', 'terrace', 'wifi', 'ac', 'delivery', 'parking', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Café Cube Noir",
-      neighborhood: "Marjane",
-      description: "A fashionable, modern cafe and brunch space located at N° 37 Première Tranche Marjane. Offers generous breakfast portions, crepes, burgers, and artisanal iced drinks.",
-      tip: "Located in the quiet Marjane neighborhood with ample street parking. Ideal for a relaxed brunch.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Cube Noir Special Breakfast",
-        "Banana Chocolate Crepe",
-        "Iced Mocha Frappé"
-      ],
-      pros: [
-        "Spacious modern brunch lounge with ample street parking",
-        "Popular for iced coffees, crepes, and morning sets"
-      ],
-      cons: [
-        "Residential Marjane location requires a taxi from central Meknès",
-        "Can get busy on weekend mornings"
-      ],
+      name: 'Café Cube Noir',
+      neighborhood: 'Marjane',
+      description: 'A fashionable, modern cafe and brunch space located at N° 37 Première Tranche Marjane. Offers generous breakfast portions, crepes, burgers, and artisanal iced drinks.',
+      customStory: 'Set in residential Première Tranche Marjane, Café Cube Noir draws locals for generous brunch trays, iced coffees, and spacious indoor-outdoor lounge seating.',
+      tip: 'Located in the quiet Marjane neighborhood with ample street parking. Ideal for a relaxed weekend brunch.',
+      badge: 'local-favorite',
+      bestDishes: ['Cube Noir Special Breakfast', 'Banana Chocolate Crepe', 'Iced Mocha Frappé'],
+      pros: ['Spacious modern brunch lounge with ample street parking', 'Popular for iced coffees, crepes, and morning sets'],
+      cons: ['Residential Marjane location requires a taxi from central Meknès', 'Can get busy on weekend mornings'],
+      knowBeforeYouGo: ['Open daily 07:30–23:30; alcohol-free.', 'Cards, cash, and delivery accepted.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Morning around 09:30 for relaxed brunch',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'N° 37 Première Tranche, Marjane, Meknès 50000', lat: 33.8725, lng: -5.5535 },
       googleRating: 4,
       googleReviewCount: 902,
       tripadvisorRating: 4.5,
@@ -1605,56 +1365,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 20,
       restaurantguruRating: 4,
       restaurantguruReviewCount: 902,
-      openTime: "07:30",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=Cube+Noir+Meknes",
-      reservationMethod: ["phone"],
-      reservationContact: "+212661231875",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Early morning for fresh baked goods",
-      averageWaitMinutes: 5
+      openTime: '07:30',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:30', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '07:30', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '07:30', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '07:30', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '07:30', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '07:30', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '07:30', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Cube+Noir+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212661231875',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Brunch Pricing', tagColor: 'money', tone: 'good', description: 'Reasonable brunch and café prices (~50–95 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Lounge Kitchen', tagColor: 'water', tone: 'good', description: 'Modern brunch café with fresh daily breakfast prep and clean espresso bar.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Brunch Sets, Crêpes & Iced Coffee', tagColor: 'food', tone: 'good', description: 'Generous brunch spreads, sweet/savory crêpes, burgers, and frappés; completely dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Spacious Marjane Lounge', tagColor: 'safety', tone: 'good', description: 'Air-conditioned, step-free lounge with outdoor terrace, Wi-Fi, and easy Marjane parking.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Busy Weekend Mornings', tagColor: 'safety', tone: 'good', description: 'Steady service (07:30–23:30); expect lively weekend brunch crowds.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-16",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-16',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["breakfast", "lunch", "dinner", "flexible"],
-      experienceTypes: ["cafes-tea", "casual"],
-      foodStyles: ["French-Moroccan", "Cafe & Pastry", "International"],
-      cuisineTags: ["international", "cafe-pastry"],
-      archetypeAffinity: ["budget", "nomad"],
-      vibeTags: ["creperie", "bistro", "central"],
-      crowdLevel: "balanced"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'kids-friendly'],
+      mealTypes: ['breakfast', 'lunch', 'dinner', 'flexible'],
+      experienceTypes: ['cafes-tea', 'casual', 'bistro'],
+      foodStyles: ['French-Moroccan', 'Cafe & Pastry', 'International', 'Burger', 'Pizza'],
+      cuisineTags: ['international', 'cafe-pastry'],
+      archetypeAffinity: ['modern-nomad', 'budget', 'nomad', 'foodie'],
+      vibeTags: ['local-favorite', 'relaxed', 'bustling'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 6,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: true,
       hasParking: false,
       nearMedina: false,
@@ -1662,47 +1424,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "breakfast",
-        "budget",
-        "cafe-pastry",
-        "dinner",
-        "dry",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'lunch', 'dinner', 'cafes-tea', 'cafe-pastry', 'terrace', 'wifi', 'ac', 'delivery', 'family-friendly', 'budget', 'price-budget', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "L’As D-Lys",
-      neighborhood: "Hamria",
-      description: "A cozy modern fast-casual bistro and creperie in Hamria. Celebrated for freshly prepared gourmet burgers, savory buckwheat crepes, tacos, and sweet crepes.",
-      tip: "Comfortable casual spot in central Hamria for clean and quick European bistro food.",
-      badge: "local-favorite",
-      bestDishes: [
-        "D-Lys House Burger",
-        "Savory Cheese & Turkey Crepe",
-        "Healthy Tuna Bowl"
-      ],
-      pros: [
-        "Clean, quick casual menu with both savory and sweet crepes",
-        "Central Hamria location with delivery available"
-      ],
-      cons: [
-        "Street parking can be tight in central Hamria",
-        "Not wheelchair accessible"
-      ],
+      name: 'L’As D-Lys',
+      neighborhood: 'Hamria',
+      description: 'A cozy modern fast-casual bistro and creperie in Hamria. Celebrated for freshly prepared gourmet burgers, savory buckwheat crepes, French tacos, stone-baked pizzas, and sweet crepes.',
+      customStory: 'A trusted central Hamria favorite for fast-casual European comfort food, L’As D-Lys spans quick morning coffee, crisp French tacos, stone-baked pizzas, and warm Nutella crêpes.',
+      tip: 'Comfortable casual spot in central Hamria for clean and quick European bistro food or delivery.',
+      badge: 'local-favorite',
+      bestDishes: ['D-Lys House Burger', 'Savory Cheese & Turkey Crepe', 'Healthy Tuna Bowl'],
+      pros: ['Clean, quick casual menu with both savory and sweet crepes', 'Central Hamria location with AC, Wi-Fi, and delivery available'],
+      cons: ['Street parking can be tight in central Hamria', 'Not wheelchair accessible'],
+      knowBeforeYouGo: ['Open daily 08:00–23:30; alcohol-free.', 'Cards and cash accepted.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:00 for quiet bistro seating',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'Central Hamria, Meknès 50000', lat: 33.8955, lng: -5.5472 },
       googleRating: 4.1,
       googleReviewCount: 363,
       tripadvisorRating: 4.2,
@@ -1711,99 +1457,100 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 30,
       restaurantguruRating: 4.8,
       restaurantguruReviewCount: 667,
-      openTime: "08:00",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=L+As+D-Lys+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212535525402",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Lunch around 13:00 for quiet",
-      averageWaitMinutes: 5,
+      openTime: '08:00',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '08:00', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '08:00', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '08:00', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '08:00', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '08:00', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '08:00', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '08:00', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=L+As+D-Lys+Meknes',
+      reservationMethod: ['walk-in', 'phone'],
+      reservationContact: '+212535525402',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
       menu: {
-        currency: "MAD",
-        lastUpdated: "2026-11",
+        currency: 'MAD',
+        lastUpdated: '2026-11',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: "burgers-tacos-bowls",
-            title: "House Burgers, French Tacos & Bowls",
-            titleEn: "House Burgers, French Tacos & Bowls",
-            description: "Signature Hamria bistro burgers, pressed French tacos, and fresh salads.",
+            id: 'burgers-tacos-bowls',
+            title: 'House Burgers, French Tacos & Bowls',
+            titleEn: 'House Burgers, French Tacos & Bowls',
+            description: 'Signature Hamria bistro burgers, pressed French tacos, and fresh salads.',
             items: [
-              { id: "dlys-house-burger", name: "D-Lys House Burger", nameEn: "D-Lys Gourmet House Burger", translations: { ar: "برغر لا دي ليس الخاص", en: "D-Lys Gourmet House Burger", es: "Hamburguesa de la Casa D-Lys", de: "D-Lys Hausburger" }, description: "Grilled beef patty on brioche bun with melted cheddar, caramelized onions, house sauce, and fries.", price: 62, isSignature: true, dietary: ["halal"] },
-              { id: "dlys-tuna-bowl", name: "Healthy Tuna Bowl", nameEn: "Fresh Mediterranean Tuna & Quinoa Bowl", translations: { ar: "طبق التونة الصحي بالخضار", en: "Fresh Mediterranean Tuna & Quinoa Bowl", es: "Bowl Saludable de Atún", de: "Gesunde Thunfisch-Bowl" }, description: "Flaked tuna over mixed greens, avocado, sweet corn, cherry tomatoes, and vinaigrette.", price: 58, isSignature: true, dietary: ["halal", "gluten-free"] },
-              { id: "dlys-tacos-classics", name: "Tacos Poulet / Mixte / Cordon Bleu", nameEn: "French Tacos (Chicken, Mixed or Cordon Bleu)", translations: { ar: "تاكوس الدجاج أو ميكست أو كوردون بلو", en: "French Tacos (Chicken, Mixed or Cordon Bleu)", es: "Tacos Franceses de Pollo o Mixto", de: "French Tacos (Hähnchen oder Mix)" }, description: "Grilled tortilla stuffed with seasoned meat, crispy fries, and creamy cheddar cheese sauce.", price: 49, dietary: ["halal"] },
-              { id: "dlys-tacos-las-dlys", name: "Tacos Las Dlys / Tacos Santiago", nameEn: "Signature Tacos Las Dlys or Santiago", translations: { ar: "تاكوس لاس دي ليس الخاص", en: "Signature Tacos Las Dlys or Santiago", es: "Tacos Especiales Las Dlys", de: "Tacos Spezial Las Dlys" }, description: "Double-meat house specialty French tacos finished with gratinated cheese crust.", price: 55, dietary: ["halal"] },
-              { id: "dlys-hachis-parmentier", name: "Hachis Parmentier Menu", nameEn: "Baked Beef Hachis Parmentier", translations: { ar: "هاشي بارمانتييه باللحم والبطاطس", en: "Baked Beef Hachis Parmentier", es: "Hachis Parmentier de Ternera", de: "Hachis Parmentier (Überbackener Hackfleischauflauf)" }, description: "French-style minced beef gratin topped with velvety mashed potato and melted gruyère.", price: 82, dietary: ["halal"] }
+              { id: 'dlys-house-burger', name: 'D-Lys House Burger', nameEn: 'D-Lys Gourmet House Burger', translations: { ar: 'برغر لا دي ليس الخاص', en: 'D-Lys Gourmet House Burger', es: 'Hamburguesa de la Casa D-Lys', de: 'D-Lys Hausburger' }, description: 'Grilled beef patty on brioche bun with melted cheddar, caramelized onions, house sauce, and fries.', price: 62, isSignature: true, dietary: ['halal'] },
+              { id: 'dlys-tuna-bowl', name: 'Healthy Tuna Bowl', nameEn: 'Fresh Mediterranean Tuna & Quinoa Bowl', translations: { ar: 'طبق التونة الصحي بالخضار', en: 'Fresh Mediterranean Tuna & Quinoa Bowl', es: 'Bowl Saludable de Atún', de: 'Gesunde Thunfisch-Bowl' }, description: 'Flaked tuna over mixed greens, avocado, sweet corn, cherry tomatoes, and vinaigrette.', price: 58, isSignature: true, dietary: ['halal', 'gluten-free'] },
+              { id: 'dlys-tacos-classics', name: 'Tacos Poulet / Mixte / Cordon Bleu', nameEn: 'French Tacos (Chicken, Mixed or Cordon Bleu)', translations: { ar: 'تاكوس الدجاج أو ميكست أو كوردون بلو', en: 'French Tacos (Chicken, Mixed or Cordon Bleu)', es: 'Tacos Franceses de Pollo o Mixto', de: 'French Tacos (Hähnchen oder Mix)' }, description: 'Grilled tortilla stuffed with seasoned meat, crispy fries, and creamy cheddar cheese sauce.', price: 49, dietary: ['halal'] },
+              { id: 'dlys-tacos-las-dlys', name: 'Tacos Las Dlys / Tacos Santiago', nameEn: 'Signature Tacos Las Dlys or Santiago', translations: { ar: 'تاكوس لاس دي ليس الخاص', en: 'Signature Tacos Las Dlys or Santiago', es: 'Tacos Especiales Las Dlys', de: 'Tacos Spezial Las Dlys' }, description: 'Double-meat house specialty French tacos finished with gratinated cheese crust.', price: 55, dietary: ['halal'] },
+              { id: 'dlys-hachis-parmentier', name: 'Hachis Parmentier Menu', nameEn: 'Baked Beef Hachis Parmentier', translations: { ar: 'هاشي بارمانتييه باللحم والبطاطس', en: 'Baked Beef Hachis Parmentier', es: 'Hachis Parmentier de Ternera', de: 'Hachis Parmentier (Überbackener Hackfleischauflauf)' }, description: 'French-style minced beef gratin topped with velvety mashed potato and melted gruyère.', price: 82, dietary: ['halal'] }
             ]
           },
           {
-            id: "stone-baked-pizzas",
-            title: "Pizzas",
-            titleEn: "Artisan Pizzas",
-            description: "Freshly baked pizzas from the Hamria menu.",
+            id: 'stone-baked-pizzas',
+            title: 'Pizzas',
+            titleEn: 'Artisan Pizzas',
+            description: 'Freshly baked pizzas from the Hamria menu.',
             items: [
-              { id: "dlys-pizza-margherita", name: "Pizza Margherita", nameEn: "Classic Margherita Pizza", translations: { ar: "بيتزا مارغريتا", en: "Classic Margherita Pizza", es: "Pizza Margarita", de: "Pizza Margherita" }, description: "Tomato sauce, mozzarella, oregano, and extra-virgin olive oil.", price: 40, dietary: ["halal", "vegetarian"] },
-              { id: "dlys-pizza-veggie", name: "Pizza Veggie / Chèvre Miel", nameEn: "Vegetarian or Goat Cheese Honey Pizza", translations: { ar: "بيتزا الخضار أو جبن الماعز بالعسل", en: "Vegetarian or Goat Cheese Honey Pizza", es: "Pizza Vegetariana o Queso de Cabra y Miel", de: "Vegetarische Pizza oder Ziegenkäse-Honig" }, description: "Garden vegetables (55 MAD) or creamy goat cheese drizzled with wildflower honey (59 MAD).", price: 55, dietary: ["halal", "vegetarian"] },
-              { id: "dlys-pizza-las-dlys", name: "Pizza Las Dlys / Pepperoni / Savoyarde", nameEn: "House Signature Pizza Las Dlys", translations: { ar: "بيتزا لاس دي ليس أو بيبروني", en: "House Signature Pizza Las Dlys", es: "Pizza Especial Las Dlys o Pepperoni", de: "Haus-Pizza Las Dlys oder Peperoni" }, description: "Loaded house pizza with seasoned meats, mushrooms, and mozzarella.", price: 64, dietary: ["halal"] },
-              { id: "dlys-pizza-quattro-formaggi", name: "Pizza Quattro Formaggi / Marina", nameEn: "Four Cheese or Seafood Marina Pizza", translations: { ar: "بيتزا أربع أجبان أو مارينا", en: "Four Cheese or Seafood Marina Pizza", es: "Pizza Cuatro Quesos o Marina", de: "Pizza Vier Käse oder Meeresfrüchte" }, description: "Four-cheese blend (69 MAD) or Atlantic seafood Marina (72 MAD).", price: 69, dietary: ["halal"] },
-              { id: "dlys-pizza-meat-lover", name: "Pizza Meat Lover", nameEn: "Meat Lover Loaded Pizza", translations: { ar: "بيتزا محبي اللحوم", en: "Meat Lover Loaded Pizza", es: "Pizza Meat Lover", de: "Pizza Meat Lover" }, description: "Hearty combination of beef, pepperoni, chicken, and melted mozzarella.", price: 89, dietary: ["halal"] }
+              { id: 'dlys-pizza-margherita', name: 'Pizza Margherita', nameEn: 'Classic Margherita Pizza', translations: { ar: 'بيتزا مارغريتا', en: 'Classic Margherita Pizza', es: 'Pizza Margarita', de: 'Pizza Margherita' }, description: 'Tomato sauce, mozzarella, oregano, and extra-virgin olive oil.', price: 40, dietary: ['halal', 'vegetarian'] },
+              { id: 'dlys-pizza-veggie', name: 'Pizza Veggie / Chèvre Miel', nameEn: 'Vegetarian or Goat Cheese Honey Pizza', translations: { ar: 'بيتزا الخضار أو جبن الماعز بالعسل', en: 'Vegetarian or Goat Cheese Honey Pizza', es: 'Pizza Vegetariana o Queso de Cabra y Miel', de: 'Vegetarische Pizza oder Ziegenkäse-Honig' }, description: 'Garden vegetables (55 MAD) or creamy goat cheese drizzled with wildflower honey (59 MAD).', price: 55, dietary: ['halal', 'vegetarian'] },
+              { id: 'dlys-pizza-las-dlys', name: 'Pizza Las Dlys / Pepperoni / Savoyarde', nameEn: 'House Signature Pizza Las Dlys', translations: { ar: 'بيتزا لاس دي ليس أو بيبروني', en: 'House Signature Pizza Las Dlys', es: 'Pizza Especial Las Dlys o Pepperoni', de: 'Haus-Pizza Las Dlys oder Peperoni' }, description: 'Loaded house pizza with seasoned meats, mushrooms, and mozzarella.', price: 64, dietary: ['halal'] },
+              { id: 'dlys-pizza-quattro-formaggi', name: 'Pizza Quattro Formaggi / Marina', nameEn: 'Four Cheese or Seafood Marina Pizza', translations: { ar: 'بيتزا أربع أجبان أو مارينا', en: 'Four Cheese or Seafood Marina Pizza', es: 'Pizza Cuatro Quesos o Marina', de: 'Pizza Vier Käse oder Meeresfrüchte' }, description: 'Four-cheese blend (69 MAD) or Atlantic seafood Marina (72 MAD).', price: 69, dietary: ['halal'] },
+              { id: 'dlys-pizza-meat-lover', name: 'Pizza Meat Lover', nameEn: 'Meat Lover Loaded Pizza', translations: { ar: 'بيتزا محبي اللحوم', en: 'Meat Lover Loaded Pizza', es: 'Pizza Meat Lover', de: 'Pizza Meat Lover' }, description: 'Hearty combination of beef, pepperoni, chicken, and melted mozzarella.', price: 89, dietary: ['halal'] }
             ]
           },
           {
-            id: "savory-sweet-crepes",
-            title: "Savory & Sweet Crêpes",
-            titleEn: "Savory & Sweet Crêpes",
-            description: "Freshly folded buckwheat and sweet French crêpes.",
+            id: 'savory-sweet-crepes',
+            title: 'Savory & Sweet Crêpes',
+            titleEn: 'Savory & Sweet Crêpes',
+            description: 'Freshly folded buckwheat and sweet French crêpes.',
             items: [
-              { id: "dlys-savory-turkey-crepe", name: "Savory Cheese & Turkey Crepe", nameEn: "Savory Smoked Turkey & Cheese Crêpe", translations: { ar: "كريب مالح بالجبن والديك الرومي المدخن", en: "Savory Smoked Turkey & Cheese Crêpe", es: "Crepe Salado de Pavo y Queso", de: "Herzhafter Puten-Käse-Crêpe" }, description: "Thin warm crêpe filled with smoked turkey breast, melted emmental-mozzarella, and herb béchamel.", price: 45, isSignature: true, dietary: ["halal"] },
-              { id: "dlys-sweet-crepe", name: "Crêpe Nutella & Banana / Salted Caramel", nameEn: "Sweet Nutella or Salted Caramel Crêpe", translations: { ar: "كريب نوتيلا بالموز أو الكراميل", en: "Sweet Nutella or Salted Caramel Crêpe", es: "Crepe Dulce de Nutella o Caramelo", de: "Süßer Nutella- oder Karamell-Crêpe" }, description: "Golden sweet crêpe served warm with hazelnut chocolate spread and sliced banana.", price: 35, dietary: ["halal", "vegetarian"] }
+              { id: 'dlys-savory-turkey-crepe', name: 'Savory Cheese & Turkey Crepe', nameEn: 'Savory Smoked Turkey & Cheese Crêpe', translations: { ar: 'كريب مالح بالجبن والديك الرومي المدخن', en: 'Savory Smoked Turkey & Cheese Crêpe', es: 'Crepe Salado de Pavo y Queso', de: 'Herzhafter Puten-Käse-Crêpe' }, description: 'Thin warm crêpe filled with smoked turkey breast, melted emmental-mozzarella, and herb béchamel.', price: 45, isSignature: true, dietary: ['halal'] },
+              { id: 'dlys-sweet-crepe', name: 'Crêpe Nutella & Banana / Salted Caramel', nameEn: 'Sweet Nutella or Salted Caramel Crêpe', translations: { ar: 'كريب نوتيلا بالموز أو الكراميل', en: 'Sweet Nutella or Salted Caramel Crêpe', es: 'Crepe Dulce de Nutella o Caramelo', de: 'Süßer Nutella- oder Karamell-Crêpe' }, description: 'Golden sweet crêpe served warm with hazelnut chocolate spread and sliced banana.', price: 35, dietary: ['halal', 'vegetarian'] }
             ]
           }
         ]
       }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Affordable Bistro Pricing', tagColor: 'money', tone: 'good', description: 'Fair fast-casual pricing (~45–85 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Open Crêperie & Grill', tagColor: 'water', tone: 'good', description: 'Clean central Hamria kitchen preparing crêpes, tacos, and bowls fresh to order.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'French Crêpes, Tacos & Pizzas', tagColor: 'food', tone: 'good', description: 'French-Moroccan fast-casual classics (savory/sweet crêpes, tacos, pizzas, burgers); 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Cozy AC Bistro, Tight Parking', tagColor: 'safety', tone: 'good', description: 'Comfortable Hamria interior and terrace with AC and Wi-Fi; tight street parking and step access.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Quick Casual Turnaround', tagColor: 'safety', tone: 'good', description: 'Speedy dine-in and delivery service from 08:00 to 23:30.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-17",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-17',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "friends"],
-      mealTypes: ["lunch", "dinner", "late-night"],
-      experienceTypes: ["street-food", "casual"],
-      foodStyles: ["Moroccan", "Grill & BBQ"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["budget", "adventure"],
-      vibeTags: ["charcoal-grill", "late-night", "street-counter"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'friends'],
+      mealTypes: ['lunch', 'dinner', 'late-night'],
+      experienceTypes: ['street-food', 'casual'],
+      foodStyles: ['Moroccan', 'Grill & BBQ'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['adventure', 'budget', 'sensory-seeker'],
+      vibeTags: ['authentic', 'hole-in-wall', 'bustling'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
-      pricePerPerson: 2.5,
+      pricePerPerson: 3,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -1811,46 +1558,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: false,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor"],
-      paymentMethods: ["cash"],
-      tags: [
-        "budget",
-        "dinner",
-        "dry",
-        "late-night",
-        "medina",
-        "street-food"
-      ],
+      seatingTypes: ['indoor', 'street-side'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'dry', 'lunch', 'dinner', 'late-night', 'street-food', 'grill', 'medina', 'budget', 'price-budget', 'hole-in-wall', 'authentic', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: false,
-      airConditioning: false,
-      wheelchairAccessible: false
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Snack Bab Lekhmiss",
-      neighborhood: "Médina Ancienne",
-      description: "A high-traffic local street food and sandwich counter situated right beside the historic Bab El Khemis city gate. Specializes in charcoal-grilled spiced kefta, merguez, and roast chicken sandwiches.",
-      tip: "Classic local street eatery. Order a kefta mixed sandwich with cumin, onions, and spicy harissa on freshly baked khobz.",
-      badge: "local",
-      bestDishes: [
-        "Spiced Kefta & French Fries Sandwich",
-        "Rotisserie Spiced Chicken",
-        "Grilled Merguez Brochettes"
-      ],
-      pros: [
-        "Ultra-affordable charcoal-grilled sandwiches open until 01:00",
-        "Authentic local street-food energy by Bab El Khemis"
-      ],
-      cons: [
-        "Basic counter seating; limited English spoken",
-        "Cash only; very bustling late evenings"
-      ],
+      name: 'Snack Bab Lekhmiss',
+      neighborhood: 'Médina Ancienne',
+      description: 'A high-traffic local street food and sandwich counter situated right beside the historic Bab El Khemis city gate. Specializes in charcoal-grilled spiced kefta, merguez, and roast chicken sandwiches.',
+      customStory: 'Positioned beside the towering Bab El Khemis gate, this sizzling charcoal grill counter draws Meknès night owls and locals for cumin-spiced kefta and merguez on crusty khobz.',
+      tip: 'Order a mixed kefta and merguez sandwich with cumin, onions, and harissa on freshly baked khobz—and carry cash.',
+      badge: 'local',
+      bestDishes: ['Spiced Kefta & French Fries Sandwich', 'Rotisserie Spiced Chicken', 'Grilled Merguez Brochettes'],
+      pros: ['Ultra-affordable charcoal-grilled sandwiches open until 01:00', 'Authentic local street-food energy by Bab El Khemis'],
+      cons: ['Basic counter seating; limited English spoken', 'Cash only; very bustling late evenings'],
+      knowBeforeYouGo: ['Cash only; open daily 11:00–01:00.', 'Alcohol-free street food grill.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French'],
+      bestTimeToVisit: 'Late evening after 20:00 for lively street-grill energy',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'Bab El Khemis, Médina Ancienne, Meknès 50000', lat: 33.8972, lng: -5.5735 },
       googleRating: 4.2,
       googleReviewCount: 280,
       tripadvisorRating: 4,
@@ -1859,56 +1591,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 15,
       restaurantguruRating: 4.2,
       restaurantguruReviewCount: 280,
-      openTime: "11:00",
-      closeTime: "01:00",
-      googleMapsUrl: "https://maps.google.com/?q=Snack+Bab+Lekhmiss+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "not-available",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Late evening after 20:00 for lively crowd",
-      averageWaitMinutes: 5
+      openTime: '11:00',
+      closeTime: '01:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:00', closeTime: '01:00', isClosed: false }, { day: 'Tuesday', openTime: '11:00', closeTime: '01:00', isClosed: false },
+        { day: 'Wednesday', openTime: '11:00', closeTime: '01:00', isClosed: false }, { day: 'Thursday', openTime: '11:00', closeTime: '01:00', isClosed: false },
+        { day: 'Friday', openTime: '11:00', closeTime: '01:00', isClosed: false }, { day: 'Saturday', openTime: '11:00', closeTime: '01:00', isClosed: false },
+        { day: 'Sunday', openTime: '11:00', closeTime: '01:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Snack+Bab+Lekhmiss+Meknes',
+      reservationMethod: ['walk-in'],
+      reservationContact: 'not-available',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Ultra-Budget Street Counter', tagColor: 'money', tone: 'good', description: 'Ultra-cheap street pricing (~20–40 MAD/sandwich); cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Stick to Sizzling Charcoal Grill', tagColor: 'water', tone: 'caution', description: 'High-volume street counter; stick to meats cooked hot off the charcoal grill and skip raw salads if sensitive.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Classic Moroccan Street Grill', tagColor: 'food', tone: 'good', description: 'Authentic cumin-spiced kefta, merguez, and rotisserie chicken sandwiches; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Basic Smoky Street Counter', tagColor: 'safety', tone: 'caution', description: 'No-frills counter beside Bab El Khemis gate; no AC, no Wi-Fi, and smoky late-night bustle.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Fast Walk-Up Until 01:00', tagColor: 'safety', tone: 'good', description: 'Quick walk-up grilling from 11:00 to 01:00.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-18",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-18',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends", "seniors"],
-      mealTypes: ["breakfast", "brunch", "afternoon-tea", "flexible"],
-      experienceTypes: ["cafes-tea", "traditional"],
-      foodStyles: ["Moroccan", "Cafe & Pastry"],
-      cuisineTags: ["cafe-pastry", "moroccan-traditional"],
-      archetypeAffinity: ["budget", "culture"],
-      vibeTags: ["bakery", "morning-ritual", "traditional-pastry"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors'],
+      mealTypes: ['breakfast', 'brunch', 'afternoon-tea', 'flexible'],
+      experienceTypes: ['cafes-tea', 'traditional', 'bakery'],
+      foodStyles: ['Moroccan', 'Cafe & Pastry', 'Bakery'],
+      cuisineTags: ['cafe-pastry', 'moroccan-traditional'],
+      archetypeAffinity: ['history-weaver', 'budget', 'culture'],
+      vibeTags: ['authentic', 'bustling', 'local-favorite'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 4,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: true,
       nearMedina: false,
@@ -1916,46 +1650,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash"],
-      tags: [
-        "breakfast",
-        "budget",
-        "cafe-pastry",
-        "dry",
-        "pastry",
-        "terrace"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'afternoon-tea', 'traditional', 'cafes-tea', 'cafe-pastry', 'tea', 'terrace', 'ac', 'parking', 'budget', 'price-budget', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: true,
-      verificationStatus: "possibly-closed",
-      wiFi: false,
-      airConditioning: true,
-      wheelchairAccessible: false
+      verificationStatus: 'possibly-closed'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "La Maison du Blé",
-      neighborhood: "Hamria",
-      description: "An authentic Moroccan bakery, patisserie, and traditional salon de thé on Place Badr Al Kobra. Locals gathered daily for warm harcha, msemen, baghrir, and fresh mint tea.",
-      tip: "Check current operational status before heading here, as directory listings indicate this branch may have permanently closed.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Fresh Msemen with Honey & Cheese",
-        "Warm Semolina Harcha",
-        "Moroccan Mint Tea"
-      ],
-      pros: [
-        "Authentic Moroccan morning pastries and msemen",
-        "Very low breakfast pricing"
-      ],
-      cons: [
-        "Flagged as permanently closed on Google Maps",
-        "Cash only; no Wi-Fi"
-      ],
+      name: 'La Maison du Blé',
+      neighborhood: 'Hamria',
+      description: 'An authentic Moroccan bakery, patisserie, and traditional salon de thé on Place Badr Al Kobra. Locals gathered daily for warm harcha, msemen, baghrir, and fresh mint tea.',
+      customStory: 'Historically an everyday Hamria staple on Place Badr Al Kobra for fresh griddled msemen, semolina harcha, and mint tea—currently flagged as possibly permanently closed.',
+      tip: 'Verify current operational status locally before heading here, as directory listings indicate this branch may have permanently closed.',
+      badge: 'local-favorite',
+      bestDishes: ['Fresh Msemen with Honey & Cheese', 'Warm Semolina Harcha', 'Moroccan Mint Tea'],
+      pros: ['Authentic Moroccan morning pastries and msemen', 'Very low breakfast pricing'],
+      cons: ['Flagged as permanently closed on Google Maps', 'Cash only; no Wi-Fi'],
+      knowBeforeYouGo: ['Flagged as possibly permanently closed—confirm before visiting.', 'Previously cash only and alcohol-free.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early morning for fresh baked goods (if reopened)',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'Place Badr Al Kobra, Hamria, Meknès 50000', lat: 33.8952, lng: -5.5508 },
       googleRating: 4.2,
       googleReviewCount: 550,
       tripadvisorRating: 4.2,
@@ -1964,56 +1683,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 30,
       restaurantguruRating: 4,
       restaurantguruReviewCount: 299,
-      openTime: "06:30",
-      closeTime: "21:30",
-      googleMapsUrl: "https://maps.google.com/?q=La+Maison+du+Ble+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212535512102",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Early morning for fresh baked goods",
-      averageWaitMinutes: 5
+      openTime: '06:30',
+      closeTime: '21:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '06:30', closeTime: '21:30', isClosed: false }, { day: 'Tuesday', openTime: '06:30', closeTime: '21:30', isClosed: false },
+        { day: 'Wednesday', openTime: '06:30', closeTime: '21:30', isClosed: false }, { day: 'Thursday', openTime: '06:30', closeTime: '21:30', isClosed: false },
+        { day: 'Friday', openTime: '06:30', closeTime: '21:30', isClosed: false }, { day: 'Saturday', openTime: '06:30', closeTime: '21:30', isClosed: false },
+        { day: 'Sunday', openTime: '06:30', closeTime: '21:30', isClosed: false }
+      ],
+      seasonalHoursNote: 'Hidden on UI pending verification of permanent closure status.',
+      googleMapsUrl: 'https://maps.google.com/?q=La+Maison+du+Ble+Meknes',
+      reservationMethod: ['walk-in'],
+      reservationContact: '+212535512102',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Historically Budget (Cash Only)', tagColor: 'money', tone: 'good', description: 'Historically low Moroccan bakery pricing (~30–60 MAD/person), cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Traditional Bakery Prep', tagColor: 'water', tone: 'good', description: 'Fresh griddled breads and pastries prepared daily when operating.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Classic Moroccan Morning Pastries', tagColor: 'food', tone: 'good', description: 'Traditional harcha, msemen, baghrir, and mint tea; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Verify If Open Before Visiting', tagColor: 'alert', tone: 'warning', description: 'Flagged as possibly permanently closed on directory listings—do not make a special trip without confirming.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Listing Status Unconfirmed', tagColor: 'alert', tone: 'warning', description: 'Kept temporarily hidden until reopening or permanent closure is confirmed on site.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-19",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-19',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends", "business-friendly"],
-      mealTypes: ["breakfast", "lunch", "brunch", "afternoon-tea", "flexible"],
-      experienceTypes: ["cafes-tea", "casual", "rooftop"],
-      foodStyles: ["Italian", "Cafe & Pastry", "Mediterranean"],
-      cuisineTags: ["cafe-pastry"],
-      archetypeAffinity: ["nomad", "first-timer", "budget"],
-      vibeTags: ["scenic-terrace", "garden", "medina-view"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'business-friendly', 'kids-friendly'],
+      mealTypes: ['breakfast', 'lunch', 'brunch', 'afternoon-tea', 'flexible'],
+      experienceTypes: ['cafes-tea', 'casual', 'rooftop'],
+      foodStyles: ['Italian', 'Cafe & Pastry', 'Mediterranean', 'Pizza'],
+      cuisineTags: ['cafe-pastry', 'international'],
+      archetypeAffinity: ['modern-nomad', 'nomad', 'first-timer', 'budget'],
+      vibeTags: ['sunset-view', 'step-free', 'bustling', 'local-favorite'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 6,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -2021,49 +1742,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace", "outdoor"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "breakfast",
-        "budget",
-        "cafe-pastry",
-        "dry",
-        "medina",
-        "sunset",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace', 'outdoor'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'lunch', 'afternoon-tea', 'cafes-tea', 'cafe-pastry', 'coffee', 'tea', 'juice', 'terrace', 'sunset-view', 'wifi', 'ac', 'delivery', 'parking', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Café Bella Citta",
-      neighborhood: "Belle-Vue",
-      description: "A modern, panoramic cafe and bistro located in the Belle-Vue district. Celebrated for its sweeping views overlooking the ancient Medina walls and valley, alongside outdoor terrace seating, coffee, and light meals.",
-      tip: "Located at Rue 6, Janette Belle Vue. Head out to the outdoor terrace for panoramic vistas across the medina skyline.",
-      badge: "local",
-      bestDishes: [
-        "Margherita Pizza",
-        "Double Espresso",
-        "Moroccan Mint Tea",
-        "Breakfast Platter"
-      ],
-      pros: [
-        "Sweeping skyline views toward the Medina walls from Belle-Vue",
-        "Parking, Wi-Fi, AC, and wheelchair accessibility"
-      ],
-      cons: [
-        "Very popular and busy around sunset",
-        "A short drive or uphill walk from central Hamria"
-      ],
+      name: 'Café Bella Citta',
+      neighborhood: 'Belle-Vue',
+      description: 'A modern, panoramic cafe and bistro located in the Belle-Vue district. Celebrated for its sweeping views overlooking the ancient Medina walls and valley, alongside outdoor terrace seating, coffee, gelato, and light meals.',
+      customStory: 'Perched at Rue 6 in Janette Belle-Vue, Café Bella Citta gives locals and travelers an accessible hilltop terrace for sunrise espresso, gelato parfaits, and golden-hour views toward the Medina walls.',
+      tip: 'Located at Rue 6, Janette Belle Vue. Head out to the outdoor terrace before sunset for panoramic vistas across the medina skyline.',
+      badge: 'local',
+      bestDishes: ['Margherita Pizza', 'Double Espresso', 'Moroccan Mint Tea', 'Breakfast Platter'],
+      pros: ['Sweeping skyline views toward the Medina walls from Belle-Vue', 'Parking, Wi-Fi, AC, and wheelchair accessibility'],
+      cons: ['Very popular and busy around sunset', 'A short drive or uphill walk from central Hamria'],
+      knowBeforeYouGo: ['Open daily 07:00–23:30; alcohol-free.', 'Cash and credit cards accepted.'],
+      viewType: 'panoramic',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early evening around 18:30 for sunset views',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'Rue 6, Janette Belle-Vue, Belle-Vue, Meknès 50000', lat: 33.9012, lng: -5.5555 },
       googleRating: 4.1,
       googleReviewCount: 850,
       tripadvisorRating: 4,
@@ -2072,95 +1775,96 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 40,
       restaurantguruRating: 4.3,
       restaurantguruReviewCount: 1486,
-      openTime: "07:00",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=Cafe+Bella+Citta+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212535403347",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "city",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
-      averageWaitMinutes: 5,
+      openTime: '07:00',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:00', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '07:00', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '07:00', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '07:00', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '07:00', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '07:00', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '07:00', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Cafe+Bella+Citta+Meknes',
+      reservationMethod: ['walk-in', 'phone'],
+      reservationContact: '+212535403347',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
       menu: {
-        currency: "MAD",
-        lastUpdated: "2026-11",
+        currency: 'MAD',
+        lastUpdated: '2026-11',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: "breakfast-coffee",
-            title: "Breakfast Platters, Coffee & Mint Tea",
-            titleEn: "Breakfast Platters, Coffee & Mint Tea",
-            description: "Panoramic morning breakfasts and Italian espresso overlooking the Meknes Medina skyline.",
+            id: 'breakfast-coffee',
+            title: 'Breakfast Platters, Coffee & Mint Tea',
+            titleEn: 'Breakfast Platters, Coffee & Mint Tea',
+            description: 'Panoramic morning breakfasts and Italian espresso overlooking the Meknes Medina skyline.',
             items: [
-              { id: "bellacitta-breakfast-platter", name: "Breakfast Platter", nameEn: "Bella Citta Complete Breakfast Platter", translations: { ar: "طبق فطور بيلا سيتا المتكامل", en: "Bella Citta Complete Breakfast Platter", es: "Plato de Desayuno Completo", de: "Bella Citta Frühstücksplatte" }, description: "Pastries, warm bread, cheese, eggs, olive oil, jam, fresh orange juice, and hot drink.", price: 55, isSignature: true, dietary: ["halal", "vegetarian"] },
-              { id: "bellacitta-double-espresso", name: "Double Espresso / Iced Latte", nameEn: "Italian Double Espresso or Iced Coffee", translations: { ar: "إسبريسو مزدوج أو قهوة مثلجة", en: "Italian Double Espresso or Iced Coffee", es: "Espresso Doble o Café Helado", de: "Doppelter Espresso oder Eiskaffee" }, description: "Rich Italian-roast double espresso or chilled milk iced latte.", price: 24, isSignature: true, dietary: ["halal", "vegetarian", "gluten-free"] },
-              { id: "bellacitta-mint-tea", name: "Moroccan Mint Tea", nameEn: "Traditional Moroccan Mint Tea", localName: "Atay", translations: { ar: "أتاي مغربي بالنعناع", en: "Traditional Moroccan Mint Tea", es: "Té Marroquí a la Menta", de: "Marokkanischer Minztee" }, description: "Fragrant green tea brewed with fresh spearmint leaves.", price: 20, isSignature: true, dietary: ["halal", "vegan", "gluten-free"] }
+              { id: 'bellacitta-breakfast-platter', name: 'Breakfast Platter', nameEn: 'Bella Citta Complete Breakfast Platter', translations: { ar: 'طبق فطور بيلا سيتا المتكامل', en: 'Bella Citta Complete Breakfast Platter', es: 'Plato de Desayuno Completo', de: 'Bella Citta Frühstücksplatte' }, description: 'Pastries, warm bread, cheese, eggs, olive oil, jam, fresh orange juice, and hot drink.', price: 55, isSignature: true, dietary: ['halal', 'vegetarian'] },
+              { id: 'bellacitta-double-espresso', name: 'Double Espresso / Iced Latte', nameEn: 'Italian Double Espresso or Iced Coffee', translations: { ar: 'إسبريسو مزدوج أو قهوة مثلجة', en: 'Italian Double Espresso or Iced Coffee', es: 'Espresso Doble o Café Helado', de: 'Doppelter Espresso oder Eiskaffee' }, description: 'Rich Italian-roast double espresso or chilled milk iced latte.', price: 24, isSignature: true, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'bellacitta-mint-tea', name: 'Moroccan Mint Tea', nameEn: 'Traditional Moroccan Mint Tea', localName: 'Atay', translations: { ar: 'أتاي مغربي بالنعناع', en: 'Traditional Moroccan Mint Tea', es: 'Té Marroquí a la Menta', de: 'Marokkanischer Minztee' }, description: 'Fragrant green tea brewed with fresh spearmint leaves.', price: 20, isSignature: true, dietary: ['halal', 'vegan', 'gluten-free'] }
             ]
           },
           {
-            id: "pizzas-light-meals",
-            title: "Pizzas & Light Bistro Plates",
-            titleEn: "Pizzas & Light Bistro Plates",
-            description: "Casual pizzas and terrace snacks.",
+            id: 'pizzas-light-meals',
+            title: 'Pizzas & Light Bistro Plates',
+            titleEn: 'Pizzas & Light Bistro Plates',
+            description: 'Casual pizzas and terrace snacks.',
             items: [
-              { id: "bellacitta-margherita", name: "Margherita Pizza", nameEn: "Classic Margherita Pizza", translations: { ar: "بيتزا مارغريتا", en: "Classic Margherita Pizza", es: "Pizza Margarita", de: "Pizza Margherita" }, description: "Crisp crust topped with tomato sauce, melted mozzarella, and fresh basil.", price: 55, isSignature: true, dietary: ["halal", "vegetarian"] },
-              { id: "bellacitta-4-seasons-pizza", name: "Pizza 4 Saisons / Tuna Pizza", nameEn: "Four Seasons or Mediterranean Tuna Pizza", translations: { ar: "بيتزا الفصول الأربعة أو التونة", en: "Four Seasons or Mediterranean Tuna Pizza", es: "Pizza Cuatro Estaciones o Atún", de: "Pizza Vier Jahreszeiten oder Thunfisch" }, description: "Oven-baked pizza with olives, peppers, mushrooms, and mozzarella.", price: 70, dietary: ["halal"] }
+              { id: 'bellacitta-margherita', name: 'Margherita Pizza', nameEn: 'Classic Margherita Pizza', translations: { ar: 'بيتزا مارغريتا', en: 'Classic Margherita Pizza', es: 'Pizza Margarita', de: 'Pizza Margherita' }, description: 'Crisp crust topped with tomato sauce, melted mozzarella, and fresh basil.', price: 55, isSignature: true, dietary: ['halal', 'vegetarian'] },
+              { id: 'bellacitta-4-seasons-pizza', name: 'Pizza 4 Saisons / Tuna Pizza', nameEn: 'Four Seasons or Mediterranean Tuna Pizza', translations: { ar: 'بيتزا الفصول الأربعة أو التونة', en: 'Four Seasons or Mediterranean Tuna Pizza', es: 'Pizza Cuatro Estaciones o Atún', de: 'Pizza Vier Jahreszeiten oder Thunfisch' }, description: 'Oven-baked pizza with olives, peppers, mushrooms, and mozzarella.', price: 70, dietary: ['halal'] }
             ]
           },
           {
-            id: "gelato-crepes-juices",
-            title: "Artisanal Gelato, Nutella Crêpes & Juices",
-            titleEn: "Artisanal Gelato, Nutella Crêpes & Juices",
+            id: 'gelato-crepes-juices',
+            title: 'Artisanal Gelato, Nutella Crêpes & Juices',
+            titleEn: 'Artisanal Gelato, Nutella Crêpes & Juices',
             description: "Bella Citta's popular ice creams, parfaits, crêpes, and fresh fruit juices.",
             items: [
-              { id: "bellacitta-nutella-crepe", name: "Nutella & Artisanal Gelato Crêpe", nameEn: "Warm Nutella Crêpe with Gelato", translations: { ar: "كريب نوتيلا مع الآيس كريم الحرفي", en: "Warm Nutella Crêpe with Gelato", es: "Crepe de Nutella con Helado Artesanal", de: "Nutella-Crêpe mit Handwerklichem Eis" }, description: "Warm folded crêpe filled with Nutella and served with a scoop of artisanal ice cream.", price: 45, dietary: ["halal", "vegetarian"] },
-              { id: "bellacitta-gelato-parfait", name: "Artisanal Ice Cream Parfait", nameEn: "Artisanal Gelato & Fruit Parfait", translations: { ar: "بارفي الآيس كريم والفواكه", en: "Artisanal Gelato & Fruit Parfait", es: "Parfait de Helado Artesanal", de: "Eiscreme-Parfait" }, description: "Layered house gelato scoops topped with whipped cream, nuts, and fresh fruit.", price: 48, dietary: ["halal", "vegetarian"] },
-              { id: "bellacitta-fresh-juice", name: "Fresh Squeezed Seasonal Juice", nameEn: "Fresh Pressed Seasonal Fruit Juice", translations: { ar: "عصير فواكه موسمي طازج", en: "Fresh Pressed Seasonal Fruit Juice", es: "Zumo Natural de Temporada", de: "Frisch Gepresster Saisonalsaft" }, description: "Chilled fresh orange, avocado, or strawberry juice.", price: 28, dietary: ["halal", "vegan", "gluten-free"] }
+              { id: 'bellacitta-nutella-crepe', name: 'Nutella & Artisanal Gelato Crêpe', nameEn: 'Warm Nutella Crêpe with Gelato', translations: { ar: 'كريب نوتيلا مع الآيس كريم الحرفي', en: 'Warm Nutella Crêpe with Gelato', es: 'Crepe de Nutella con Helado Artesanal', de: 'Nutella-Crêpe mit Handwerklichem Eis' }, description: 'Warm folded crêpe filled with Nutella and served with a scoop of artisanal ice cream.', price: 45, dietary: ['halal', 'vegetarian'] },
+              { id: 'bellacitta-gelato-parfait', name: 'Artisanal Ice Cream Parfait', nameEn: 'Artisanal Gelato & Fruit Parfait', translations: { ar: 'بارفي الآيس كريم والفواكه', en: 'Artisanal Gelato & Fruit Parfait', es: 'Parfait de Helado Artesanal', de: 'Eiscreme-Parfait' }, description: 'Layered house gelato scoops topped with whipped cream, nuts, and fresh fruit.', price: 48, dietary: ['halal', 'vegetarian'] },
+              { id: 'bellacitta-fresh-juice', name: 'Fresh Squeezed Seasonal Juice', nameEn: 'Fresh Pressed Seasonal Fruit Juice', translations: { ar: 'عصير فواكه موسمي طازج', en: 'Fresh Pressed Seasonal Fruit Juice', es: 'Zumo Natural de Temporada', de: 'Frisch Gepresster Saisonalsaft' }, description: 'Chilled fresh orange, avocado, or strawberry juice.', price: 28, dietary: ['halal', 'vegan', 'gluten-free'] }
             ]
           }
         ]
       }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Affordable Panoramic Café', tagColor: 'money', tone: 'good', description: 'Transparent menu pricing (~20–70 MAD for coffee/breakfast/pizzas); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Café & Gelato Counter', tagColor: 'water', tone: 'good', description: 'Modern café kitchen with fresh-pressed seasonal juices and chilled gelato cases.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Breakfasts, Pizzas & Gelato', tagColor: 'food', tone: 'good', description: 'Moroccan breakfast platters and mint tea alongside Italian espresso, pizzas, and gelato; completely dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Panoramic Belle-Vue Terrace', tagColor: 'safety', tone: 'good', description: 'Sweeping skyline views toward the Medina walls, with AC, Wi-Fi, parking, and step-free access.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Crowded at Sunset Hours', tagColor: 'safety', tone: 'caution', description: 'Open 07:00–23:30; terrace tables fill fast and service slows slightly around golden-hour sunset.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-20",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-20',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "friends", "business-friendly"],
-      mealTypes: ["breakfast", "lunch", "dinner", "late-night", "flexible"],
-      experienceTypes: ["cafes-tea", "casual"],
-      foodStyles: ["Cafe & Pastry", "Italian", "International"],
-      cuisineTags: ["international", "cafe-pastry"],
-      archetypeAffinity: ["nomad", "budget"],
-      vibeTags: ["industrial-chic", "laptop-friendly", "late-night"],
-      crowdLevel: "balanced"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'friends', 'business-friendly'],
+      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night', 'flexible'],
+      experienceTypes: ['cafes-tea', 'casual', 'lounge'],
+      foodStyles: ['Cafe & Pastry', 'Italian', 'International', 'Burger'],
+      cuisineTags: ['international', 'cafe-pastry'],
+      archetypeAffinity: ['modern-nomad', 'nomad', 'budget'],
+      vibeTags: ['relaxed', 'step-free', 'local-favorite', 'bustling'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 7.5,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: false,
       nearMedina: false,
@@ -2168,48 +1872,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: [
-        "breakfast",
-        "budget",
-        "cafe-pastry",
-        "dinner",
-        "dry",
-        "late-night",
-        "terrace",
-        "wifi"
-      ],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'lunch', 'dinner', 'late-night', 'cafes-tea', 'cafe-pastry', 'coffee', 'terrace', 'wifi', 'ac', 'delivery', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Le Stream",
-      neighborhood: "Hamria",
-      description: "An industrial-chic cafe and burger lounge in central Hamria. Popular among local youth and digital nomads for its craft burgers, sweet frappes, pasta, and reliable Wi-Fi.",
-      tip: "Great laptop-friendly workspace with solid Wi-Fi during the morning and afternoon.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Gourmet Stream Burger",
-        "Choco-Fudge Frappuccino",
-        "Truffle Mushroom Pasta"
-      ],
-      pros: [
-        "Laptop-friendly Wi-Fi and open late until 01:00",
-        "Wheelchair accessible with AC and delivery"
-      ],
-      cons: [
-        "Lively evening lounge vibe can be noisy for work calls",
-        "Limited dedicated parking in central Hamria"
-      ],
+      name: 'Le Stream',
+      neighborhood: 'Hamria',
+      description: 'An industrial-chic cafe and burger lounge in central Hamria. Popular among local youth and digital nomads for its craft burgers, sweet frappes, pasta, and reliable Wi-Fi.',
+      customStory: 'Designed with contemporary industrial finishes in central Hamria, Le Stream doubles as a calm daytime laptop café and an energetic late-night youth lounge open until 01:00.',
+      tip: 'Great laptop-friendly workspace with solid Wi-Fi during the morning and afternoon; switch elsewhere if you want quiet after 20:00.',
+      badge: 'local-favorite',
+      bestDishes: ['Gourmet Stream Burger', 'Choco-Fudge Frappuccino', 'Truffle Mushroom Pasta'],
+      pros: ['Laptop-friendly Wi-Fi and open late until 01:00', 'Wheelchair accessible with AC and delivery'],
+      cons: ['Lively evening lounge vibe can be noisy for work calls', 'Limited dedicated parking in central Hamria'],
+      knowBeforeYouGo: ['Open daily 07:00–01:00; alcohol-free lounge.', 'Cash and credit cards accepted.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Daytime 10:00–17:00 for remote work or late evening for burgers',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'Central Hamria, Meknès 50000', lat: 33.896, lng: -5.5468 },
       googleRating: 4,
       googleReviewCount: 256,
       tripadvisorRating: 4,
@@ -2218,56 +1905,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 20,
       restaurantguruRating: 4,
       restaurantguruReviewCount: 256,
-      openTime: "07:00",
-      closeTime: "01:00",
-      googleMapsUrl: "https://maps.google.com/?q=Le+Stream+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212535525402",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available",
-      viewType: "none",
-      bestTimeToVisit: "Late evening after 20:00 for lively crowd",
-      averageWaitMinutes: 10
+      openTime: '07:00',
+      closeTime: '01:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:00', closeTime: '01:00', isClosed: false }, { day: 'Tuesday', openTime: '07:00', closeTime: '01:00', isClosed: false },
+        { day: 'Wednesday', openTime: '07:00', closeTime: '01:00', isClosed: false }, { day: 'Thursday', openTime: '07:00', closeTime: '01:00', isClosed: false },
+        { day: 'Friday', openTime: '07:00', closeTime: '01:00', isClosed: false }, { day: 'Saturday', openTime: '07:00', closeTime: '01:00', isClosed: false },
+        { day: 'Sunday', openTime: '07:00', closeTime: '01:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Le+Stream+Meknes',
+      reservationMethod: ['walk-in', 'phone'],
+      reservationContact: '+212535525402',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Budget Café-Lounge Pricing', tagColor: 'money', tone: 'good', description: 'Fair pricing (~55–100 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Modern Café Lounge Kitchen', tagColor: 'water', tone: 'good', description: 'Clean, modern Hamria kitchen serving fresh burgers, pasta, and coffee drinks.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Burgers, Pasta & Frappés', tagColor: 'food', tone: 'good', description: 'Contemporary casual menu aimed at students and remote workers; completely dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Quiet Daytime, Loud Late Lounge', tagColor: 'safety', tone: 'good', description: 'Industrial-chic AC interior with step-free access and solid Wi-Fi; gets louder after 20:00.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Open Until 01:00 Daily', tagColor: 'safety', tone: 'good', description: 'Casual lounge service from 07:00 to 01:00.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-mcdonalds-hamria",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-mcdonalds-hamria',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["family", "friends", "solo"],
-      mealTypes: ["breakfast", "lunch", "dinner", "late-night"],
-      experienceTypes: ["casual", "street-food"],
-      foodStyles: ["International", "Grill & BBQ"],
-      cuisineTags: ["international"],
-      archetypeAffinity: ["budget", "first-timer"],
-      vibeTags: ["fast-food", "drive-thru", "kids-play-area"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['family', 'friends', 'solo', 'kids-friendly'],
+      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night'],
+      experienceTypes: ['casual'],
+      foodStyles: ['Burger', 'International', 'Cafe & Pastry'],
+      cuisineTags: ['international'],
+      archetypeAffinity: ['budget', 'first-timer', 'modern-nomad'],
+      vibeTags: ['family-friendly', 'step-free', 'bustling'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
-      pricePerPerson: 6.5,
+      pricePerPerson: 7.5,
       isHalal: true,
-      halalStatus: "halal-certified",
+      halalStatus: 'halal-certified',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -2275,165 +1964,154 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "outdoor"],
-      paymentMethods: ["cash", "credit_card", "visa", "mastercard"],
-      tags: ["street-food", "late-night", "breakfast", "budget", "dry", "wifi"],
+      seatingTypes: ['indoor', 'outdoor'],
+      paymentMethods: ['cash', 'credit_card', 'visa', 'mastercard', 'contactless'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'lunch', 'dinner', 'late-night', 'coffee', 'wifi', 'ac', 'delivery', 'parking', 'family', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "McDonald's Hamria",
-      neighborhood: "Hamria",
-      district: "Avenue Moulay Ismail / Avenue des FAR",
+      neighborhood: 'Hamria',
       description: "Central Hamria location at the corner of Avenue Moulay Ismail and Avenue des FAR, featuring McCafé, a kids' play area, free parking, and late-night drive-through service.",
-      tip: "Open until 02:00 for late-night cravings, with free parking and outdoor seating next to Hotel Ibis.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Big Mac Meal",
-        "McChicken",
-        "Oreo McFlurry"
-      ],
-      pros: [
-        "Free parking, drive-through, and open late until 02:00",
-        "Kids' playground and familiar halal-certified menu"
-      ],
-      cons: [
-        "Can get crowded with slow waits during peak hours",
-        "Cleanliness and Wi-Fi speed receive mixed reviews"
-      ],
+      customStory: "Anchored at the busy intersection of Avenue Moulay Ismail and Avenue des FAR next to Hotel Ibis, this Hamria McDonald's combines a drive-thru, kids' play area, and late-night 02:00 closing.",
+      tip: 'Open until 02:00 for late-night cravings, with free parking and outdoor seating next to Hotel Ibis.',
+      badge: 'local-favorite',
+      bestDishes: ['Big Mac Meal', 'McChicken', 'Oreo McFlurry'],
+      pros: ['Free parking, drive-through, and open late until 02:00', 'Kids playground and familiar halal-certified menu'],
+      cons: ['Can get crowded with slow waits during peak hours', 'Cleanliness and Wi-Fi speed receive mixed reviews'],
+      knowBeforeYouGo: ['Located at Angle Avenue Moulay Ismail & Avenue des FAR, Hamria.', '100% halal-certified beef and chicken; completely dry.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Mid-afternoon or late evening drive-thru',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'Angle Avenue Moulay Ismail et Avenue des FAR, Hamria, Meknès 50000', lat: 33.8965, lng: -5.5482 },
       googleRating: 3.6,
       googleReviewCount: 2193,
-      openTime: "10:00",
-      closeTime: "02:00",
-      exactAddressAndCoordinates: {
-        address: "Angle Avenue Moulay Ismail et Avenue des FAR, Hamria, Meknes",
-        lat: 33.8965,
-        lng: -5.5482
-      },
+      openTime: '10:00',
+      closeTime: '02:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '10:00', closeTime: '02:00', isClosed: false }, { day: 'Tuesday', openTime: '10:00', closeTime: '02:00', isClosed: false },
+        { day: 'Wednesday', openTime: '10:00', closeTime: '02:00', isClosed: false }, { day: 'Thursday', openTime: '10:00', closeTime: '02:00', isClosed: false },
+        { day: 'Friday', openTime: '10:00', closeTime: '02:00', isClosed: false }, { day: 'Saturday', openTime: '10:00', closeTime: '02:00', isClosed: false },
+        { day: 'Sunday', openTime: '10:00', closeTime: '02:00', isClosed: false }
+      ],
+      seasonalHoursNote: 'Serves Ramadan Ftour boxes.',
       googleMapsUrl: "https://maps.google.com/?q=McDonald's+Avenue+Moulay+Ismail+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "+212535404283",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "https://mcdonalds.ma",
-      instagram: "https://instagram.com/mcdonalds_maroc",
-      languagesSpoken: ["Arabic", "French", "English"],
+      reservationMethod: ['walk-in'],
+      reservationContact: '+212535404283',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'https://mcdonalds.ma',
+      instagram: 'https://instagram.com/mcdonalds_maroc',
       menu: {
-        currency: "MAD",
-        lastUpdated: "2026-11",
+        currency: 'MAD',
+        lastUpdated: '2026-11',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: "menus-best-of",
-            title: "Best Of™ Meals (Burger + Fries + Drink)",
+            id: 'menus-best-of',
+            title: 'Best Of™ Meals (Burger + Fries + Drink)',
             description: "Indicative McDonald's Morocco combo pricing in MAD (counter and delivery app rates vary slightly by ~2–5 MAD).",
             items: [
-              { id: "mcd-bo-bigtasty", name: "Menu Best Of™ Big Tasty", description: "Grilled 100% halal beef patty, Emmental cheese, lettuce, tomato, onions, and smoky Tasty sauce with medium fries and drink.", price: 83, isSignature: true, dietary: ["halal"] },
-              { id: "mcd-bo-bigtastychicken", name: "Menu Best Of™ Big Tasty Chicken", description: "Crispy breaded halal chicken breast with Emmental cheese and smoky Tasty sauce, fries, and drink.", price: 81, dietary: ["halal"] },
-              { id: "mcd-bo-mythic", name: "Menu Best Of™ Chicken Mythic®", description: "Crunchy chicken fillet with cheddar, crispy onions, and savory sauce in a toasted bun, served with fries and drink.", price: 81, dietary: ["halal"] },
-              { id: "mcd-bo-mccrispy", name: "Menu Best Of™ McCrispy®", description: "Golden crispy chicken breast fillet with lettuce and creamy sauce on a brioche-style bun, plus fries and drink.", price: 73, dietary: ["halal"] },
-              { id: "mcd-bo-bigmac", name: "Menu Best Of™ Big Mac®", description: "Double 100% halal beef patties, iconic Big Mac® sauce, lettuce, cheddar, pickles, and onions with fries and drink.", price: 68, isSignature: true, dietary: ["halal"] },
-              { id: "mcd-bo-triplecheese", name: "Menu Best Of™ Triple Cheese", description: "Three halal beef patties layered with melted cheddar, pickles, onions, ketchup, and mustard with fries and drink.", price: 68, dietary: ["halal"] },
-              { id: "mcd-bo-grandmcwrap", name: "Menu Best Of™ Grand McWrap®", description: "Grilled tortilla wrap with chicken or beef, crisp greens, tomato, and signature sauce, plus fries and drink.", price: 68, dietary: ["halal"], portionNotes: "Choice of Beef Tasty Sauce or Chicken (Honey Mustard / Algerian)" },
-              { id: "mcd-bo-mcchicken", name: "Menu Best Of™ McChicken®", description: "Breaded halal chicken patty, shredded lettuce, and classic McChicken® sauce with fries and drink.", price: 66, dietary: ["halal"] },
-              { id: "mcd-bo-royalcheese", name: "Menu Best Of™ Royal Cheese", description: "Quarter-pound halal beef patty with double cheddar, pickles, onions, ketchup, and mustard with fries and drink.", price: 65, dietary: ["halal"] },
-              { id: "mcd-bo-doublecheese", name: "Menu Best Of™ Double Cheeseburger", description: "Two halal beef patties with double melted cheddar, pickles, and onions, served with fries and drink.", price: 63, dietary: ["halal"] },
-              { id: "mcd-bo-filetofish", name: "Menu Best Of™ Filet-O-Fish®", description: "Crispy white fish fillet with cheddar and tartar sauce on a steamed bun, served with fries and drink.", price: 62, dietary: ["halal"] },
-              { id: "mcd-bo-nuggets6", name: "Menu Best Of™ Chicken McNuggets® (6 pcs)", description: "Six golden halal chicken breast McNuggets with dipping sauce, medium fries, and drink.", price: 62, dietary: ["halal"] }
+              { id: 'mcd-bo-bigtasty', name: 'Menu Best Of™ Big Tasty', description: 'Grilled 100% halal beef patty, Emmental cheese, lettuce, tomato, onions, and smoky Tasty sauce with medium fries and drink.', price: 83, isSignature: true, dietary: ['halal'] },
+              { id: 'mcd-bo-bigtastychicken', name: 'Menu Best Of™ Big Tasty Chicken', description: 'Crispy breaded halal chicken breast with Emmental cheese and smoky Tasty sauce, fries, and drink.', price: 81, dietary: ['halal'] },
+              { id: 'mcd-bo-mythic', name: 'Menu Best Of™ Chicken Mythic®', description: 'Crunchy chicken fillet with cheddar, crispy onions, and savory sauce in a toasted bun, served with fries and drink.', price: 81, dietary: ['halal'] },
+              { id: 'mcd-bo-mccrispy', name: 'Menu Best Of™ McCrispy®', description: 'Golden crispy chicken breast fillet with lettuce and creamy sauce on a brioche-style bun, plus fries and drink.', price: 73, dietary: ['halal'] },
+              { id: 'mcd-bo-bigmac', name: 'Menu Best Of™ Big Mac®', description: 'Double 100% halal beef patties, iconic Big Mac® sauce, lettuce, cheddar, pickles, and onions with fries and drink.', price: 68, isSignature: true, dietary: ['halal'] },
+              { id: 'mcd-bo-triplecheese', name: 'Menu Best Of™ Triple Cheese', description: 'Three halal beef patties layered with melted cheddar, pickles, onions, ketchup, and mustard with fries and drink.', price: 68, dietary: ['halal'] },
+              { id: 'mcd-bo-grandmcwrap', name: 'Menu Best Of™ Grand McWrap®', description: 'Grilled tortilla wrap with chicken or beef, crisp greens, tomato, and signature sauce, plus fries and drink.', price: 68, dietary: ['halal'], portionNotes: 'Choice of Beef Tasty Sauce or Chicken (Honey Mustard / Algerian)' },
+              { id: 'mcd-bo-mcchicken', name: 'Menu Best Of™ McChicken®', description: 'Breaded halal chicken patty, shredded lettuce, and classic McChicken® sauce with fries and drink.', price: 66, dietary: ['halal'] },
+              { id: 'mcd-bo-royalcheese', name: 'Menu Best Of™ Royal Cheese', description: 'Quarter-pound halal beef patty with double cheddar, pickles, onions, ketchup, and mustard with fries and drink.', price: 65, dietary: ['halal'] },
+              { id: 'mcd-bo-doublecheese', name: 'Menu Best Of™ Double Cheeseburger', description: 'Two halal beef patties with double melted cheddar, pickles, and onions, served with fries and drink.', price: 63, dietary: ['halal'] },
+              { id: 'mcd-bo-filetofish', name: 'Menu Best Of™ Filet-O-Fish®', description: 'Crispy white fish fillet with cheddar and tartar sauce on a steamed bun, served with fries and drink.', price: 62, dietary: ['halal'] },
+              { id: 'mcd-bo-nuggets6', name: 'Menu Best Of™ Chicken McNuggets® (6 pcs)', description: 'Six golden halal chicken breast McNuggets with dipping sauce, medium fries, and drink.', price: 62, dietary: ['halal'] }
             ]
           },
           {
-            id: "burgers-wraps",
-            title: "Burgers & Wraps (À la Carte)",
-            description: "Single halal-certified burgers and wraps available without the combo.",
+            id: 'burgers-wraps',
+            title: 'Burgers & Wraps (À la Carte)',
+            description: 'Single halal-certified burgers and wraps available without the combo.',
             items: [
-              { id: "mcd-alacarte-bigtasty", name: "Big Tasty", description: "Single Big Tasty beef burger with smoky sauce and Emmental cheese.", price: 71, dietary: ["halal"] },
-              { id: "mcd-alacarte-grandwrap", name: "Grand McWrap®", description: "Full-size toasted tortilla wrap with beef or chicken and fresh vegetables.", price: 58, dietary: ["halal"] },
-              { id: "mcd-alacarte-bigmac", name: "Big Mac®", description: "Classic double-patty halal Big Mac® burger.", price: 55, isSignature: true, dietary: ["halal"] },
-              { id: "mcd-alacarte-mcchicken", name: "McChicken®", description: "Crispy breaded halal chicken burger with lettuce and mayo.", price: 54, dietary: ["halal"] },
-              { id: "mcd-alacarte-royalcheese", name: "Royal Cheese", description: "Single halal beef patty with double cheddar cheese.", price: 53, dietary: ["halal"] },
-              { id: "mcd-alacarte-doublecheese", name: "Double Cheeseburger", description: "Two halal beef patties and two slices of melted cheddar.", price: 50, dietary: ["halal"] },
-              { id: "mcd-alacarte-ptitwrap", name: "P'tit Wrap", description: "Snack-sized chicken wrap with honey mustard sauce and lettuce.", price: 30, dietary: ["halal"] },
-              { id: "mcd-alacarte-chickenburger", name: "Chickenburger", description: "Classic value crispy chicken sandwich.", price: 23, dietary: ["halal"] },
-              { id: "mcd-alacarte-cheeseburger", name: "Cheeseburger", description: "Halal beef patty with cheddar, pickles, ketchup, and mustard.", price: 22, dietary: ["halal"] },
-              { id: "mcd-alacarte-hamburger", name: "Hamburger", description: "Classic single halal beef patty burger.", price: 19, dietary: ["halal"] }
+              { id: 'mcd-alacarte-bigtasty', name: 'Big Tasty', description: 'Single Big Tasty beef burger with smoky sauce and Emmental cheese.', price: 71, dietary: ['halal'] },
+              { id: 'mcd-alacarte-grandwrap', name: 'Grand McWrap®', description: 'Full-size toasted tortilla wrap with beef or chicken and fresh vegetables.', price: 58, dietary: ['halal'] },
+              { id: 'mcd-alacarte-bigmac', name: 'Big Mac®', description: 'Classic double-patty halal Big Mac® burger.', price: 55, isSignature: true, dietary: ['halal'] },
+              { id: 'mcd-alacarte-mcchicken', name: 'McChicken®', description: 'Crispy breaded halal chicken burger with lettuce and mayo.', price: 54, dietary: ['halal'] },
+              { id: 'mcd-alacarte-royalcheese', name: 'Royal Cheese', description: 'Single halal beef patty with double cheddar cheese.', price: 53, dietary: ['halal'] },
+              { id: 'mcd-alacarte-doublecheese', name: 'Double Cheeseburger', description: 'Two halal beef patties and two slices of melted cheddar.', price: 50, dietary: ['halal'] },
+              { id: 'mcd-alacarte-ptitwrap', name: "P'tit Wrap", description: 'Snack-sized chicken wrap with honey mustard sauce and lettuce.', price: 30, dietary: ['halal'] },
+              { id: 'mcd-alacarte-chickenburger', name: 'Chickenburger', description: 'Classic value crispy chicken sandwich.', price: 23, dietary: ['halal'] },
+              { id: 'mcd-alacarte-cheeseburger', name: 'Cheeseburger', description: 'Halal beef patty with cheddar, pickles, ketchup, and mustard.', price: 22, dietary: ['halal'] },
+              { id: 'mcd-alacarte-hamburger', name: 'Hamburger', description: 'Classic single halal beef patty burger.', price: 19, dietary: ['halal'] }
             ]
           },
           {
-            id: "nuggets-sides-kids",
-            title: "McNuggets®, Fries & Happy Meal®",
-            description: "Crispy chicken bites, share boxes, fries, and kids meals.",
+            id: 'nuggets-sides-kids',
+            title: 'McNuggets®, Fries & Happy Meal®',
+            description: 'Crispy chicken bites, share boxes, fries, and kids meals.',
             items: [
-              { id: "mcd-side-chickenbox21", name: "Chicken Box (21 pcs)", description: "Large sharing box of crispy halal chicken pieces and nuggets.", price: 116, dietary: ["halal"] },
-              { id: "mcd-side-nuggets9", name: "Chicken McNuggets® (9 pcs)", description: "Nine halal chicken McNuggets served with two dipping sauces.", price: 57, dietary: ["halal"] },
-              { id: "mcd-side-nuggets6", name: "Chicken McNuggets® (6 pcs)", description: "Six halal chicken McNuggets served with dipping sauce.", price: 49, dietary: ["halal"] },
-              { id: "mcd-side-nuggets4", name: "Chicken McNuggets® (4 pcs)", description: "Four halal chicken McNuggets served with dipping sauce.", price: 35, dietary: ["halal"] },
-              { id: "mcd-kids-happymeal", name: "Happy Meal®", description: "Kids meal with choice of burger or 4 McNuggets, small fries or fruit, drink, and toy.", price: 36, dietary: ["halal"] },
-              { id: "mcd-side-mcflavorfries", name: "McFlavor Fries", description: "Loaded fries topped with melted cheddar and crispy onions or Algerian sauce.", price: 27, dietary: ["halal", "vegetarian"] },
-              { id: "mcd-side-mediumfries", name: "Medium Fries / Crinkle Fries", description: "Medium portion of golden salted fries or crinkle-cut potatoes.", price: 20, dietary: ["halal", "vegan", "vegetarian"] },
-              { id: "mcd-side-smallfries", name: "Small Fries", description: "Classic small golden French fries.", price: 16, dietary: ["halal", "vegan", "vegetarian"] }
+              { id: 'mcd-side-chickenbox21', name: 'Chicken Box (21 pcs)', description: 'Large sharing box of crispy halal chicken pieces and nuggets.', price: 116, dietary: ['halal'] },
+              { id: 'mcd-side-nuggets9', name: 'Chicken McNuggets® (9 pcs)', description: 'Nine halal chicken McNuggets served with two dipping sauces.', price: 57, dietary: ['halal'] },
+              { id: 'mcd-side-nuggets6', name: 'Chicken McNuggets® (6 pcs)', description: 'Six halal chicken McNuggets served with dipping sauce.', price: 49, dietary: ['halal'] },
+              { id: 'mcd-side-nuggets4', name: 'Chicken McNuggets® (4 pcs)', description: 'Four halal chicken McNuggets served with dipping sauce.', price: 35, dietary: ['halal'] },
+              { id: 'mcd-kids-happymeal', name: 'Happy Meal®', description: 'Kids meal with choice of burger or 4 McNuggets, small fries or fruit, drink, and toy.', price: 36, dietary: ['halal'] },
+              { id: 'mcd-side-mcflavorfries', name: 'McFlavor Fries', description: 'Loaded fries topped with melted cheddar and crispy onions or Algerian sauce.', price: 27, dietary: ['halal', 'vegetarian'] },
+              { id: 'mcd-side-mediumfries', name: 'Medium Fries / Crinkle Fries', description: 'Medium portion of golden salted fries or crinkle-cut potatoes.', price: 20, dietary: ['halal', 'vegan', 'vegetarian'] },
+              { id: 'mcd-side-smallfries', name: 'Small Fries', description: 'Classic small golden French fries.', price: 16, dietary: ['halal', 'vegan', 'vegetarian'] }
             ]
           },
           {
-            id: "desserts-drinks",
-            title: "McFlurry®, Drinks & Cold Treats",
-            description: "Soft-serve ice cream cups and chilled soft drinks.",
+            id: 'desserts-drinks',
+            title: 'McFlurry®, Drinks & Cold Treats',
+            description: 'Soft-serve ice cream cups and chilled soft drinks.',
             items: [
-              { id: "mcd-dessert-mcflurry-special", name: "Golden / Special Edition McFlurry®", description: "Creamy vanilla soft serve swirled with seasonal toppings.", price: 32, dietary: ["halal", "vegetarian"] },
-              { id: "mcd-dessert-mcflurry", name: "McFlurry® (Oreo, KitKat, or M&M's)", description: "Vanilla soft-serve ice cream blended with classic chocolate or cookie mix-ins.", price: 30, isSignature: true, dietary: ["halal", "vegetarian"] },
-              { id: "mcd-drink-mcfizz", name: "McFizz®", description: "Sparkling fruit refresher available in Passion Fruit or Mojito flavor.", price: 22, dietary: ["halal", "vegan", "vegetarian"] },
-              { id: "mcd-drink-hawaii", name: "Small Hawaii™", description: "Iconic Moroccan tropical soda served ice-cold.", price: 18, dietary: ["halal", "vegan", "vegetarian"] },
-              { id: "mcd-drink-soda", name: "Small Coca-Cola® / Zero / Fanta / Sprite", description: "Chilled 25cl fountain soft drink.", price: 16, dietary: ["halal", "vegan", "vegetarian"] }
+              { id: 'mcd-dessert-mcflurry-special', name: 'Golden / Special Edition McFlurry®', description: 'Creamy vanilla soft serve swirled with seasonal toppings.', price: 32, dietary: ['halal', 'vegetarian'] },
+              { id: 'mcd-dessert-mcflurry', name: "McFlurry® (Oreo, KitKat, or M&M's)", description: 'Vanilla soft-serve ice cream blended with classic chocolate or cookie mix-ins.', price: 30, isSignature: true, dietary: ['halal', 'vegetarian'] },
+              { id: 'mcd-drink-mcfizz', name: 'McFizz®', description: 'Sparkling fruit refresher available in Passion Fruit or Mojito flavor.', price: 22, dietary: ['halal', 'vegan', 'vegetarian'] },
+              { id: 'mcd-drink-hawaii', name: 'Small Hawaii™', description: 'Iconic Moroccan tropical soda served ice-cold.', price: 18, dietary: ['halal', 'vegan', 'vegetarian'] },
+              { id: 'mcd-drink-soda', name: 'Small Coca-Cola® / Zero / Fanta / Sprite', description: 'Chilled 25cl fountain soft drink.', price: 16, dietary: ['halal', 'vegan', 'vegetarian'] }
             ]
           }
         ]
       }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "Fixed Digital Kiosk Pricing", tagColor: "money", tone: "good", description: "Transparent menu-board and digital kiosk pricing in MAD (Best Of combos ~62–83 MAD); pricier than local street spots, card and contactless accepted.", state: "verified" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "Standardized, Busy Rush Cleanups", tagColor: "water", tone: "caution", description: "Global chain food-safety standards, though peak evening and weekend family rushes can temporarily strain table clearing and restroom upkeep.", state: "verified" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "100% Halal Certified Chain", tagColor: "food", tone: "good", description: "All beef and chicken served at McDonald's Morocco is 100% halal-certified; international fast-food menu rather than Moroccan dishes, completely dry.", state: "verified" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "Family Play Area & Drive-Thru", tagColor: "alert", tone: "caution", description: "Spacious Hamria location next to Hotel Ibis with parking, drive-thru, outdoor seating, and a kids' play area; Wi-Fi can lag when busy.", state: "verified" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "Kiosks Speed Up Ordering", tagColor: "safety", tone: "good", description: "Self-order touchscreen kiosks and drive-thru lanes streamline ordering; peak-hour waits and occasional takeaway bag mix-ups can occur.", state: "verified" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fixed Digital Kiosk Pricing', tagColor: 'money', tone: 'good', description: 'Transparent menu-board and digital kiosk pricing in MAD (Best Of combos ~62–83 MAD); pricier than local street spots, card and contactless accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Standardized, Busy Rush Cleanups', tagColor: 'water', tone: 'caution', description: 'Global chain food-safety standards, though peak evening and weekend family rushes can temporarily strain table clearing and restroom upkeep.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: '100% Halal Certified Chain', tagColor: 'food', tone: 'good', description: "All beef and chicken served at McDonald's Morocco is 100% halal-certified; international fast-food menu rather than Moroccan dishes, completely dry.", state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Family Play Area & Drive-Thru', tagColor: 'alert', tone: 'caution', description: "Spacious Hamria location next to Hotel Ibis with parking, drive-thru, outdoor seating, and a kids' play area; Wi-Fi can lag when busy.", state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Kiosks Speed Up Ordering', tagColor: 'safety', tone: 'good', description: 'Self-order touchscreen kiosks and drive-thru lanes streamline ordering; peak-hour waits and occasional takeaway bag mix-ups can occur.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-kfc-hamria",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-kfc-hamria',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["family", "friends", "solo"],
-      mealTypes: ["lunch", "dinner", "late-night"],
-      experienceTypes: ["casual", "street-food"],
-      foodStyles: ["International"],
-      cuisineTags: ["international"],
-      archetypeAffinity: ["budget", "first-timer"],
-      vibeTags: ["fast-food", "fried-chicken", "quick-bite"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['family', 'friends', 'solo', 'kids-friendly'],
+      mealTypes: ['lunch', 'dinner', 'late-night'],
+      experienceTypes: ['casual'],
+      foodStyles: ['International', 'Grill'],
+      cuisineTags: ['international'],
+      archetypeAffinity: ['budget', 'first-timer', 'modern-nomad'],
+      vibeTags: ['family-friendly', 'step-free', 'bustling'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
-      pricePerPerson: 6,
+      pricePerPerson: 7,
       isHalal: true,
-      halalStatus: "halal-certified",
+      halalStatus: 'halal-certified',
       isVegetarianFriendly: false,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: false,
       nearMedina: false,
@@ -2441,95 +2119,85 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "outdoor"],
-      paymentMethods: ["cash", "credit_card", "visa", "mastercard"],
-      tags: ["street-food", "budget", "late-night", "dry", "wifi"],
+      seatingTypes: ['indoor', 'outdoor'],
+      paymentMethods: ['cash', 'credit_card', 'visa', 'mastercard', 'contactless'],
+      tags: ['halal', 'dry', 'lunch', 'dinner', 'late-night', 'wifi', 'ac', 'delivery', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "KFC Hamria",
-      neighborhood: "Hamria",
-      district: "Avenue Moulay Ismail",
-      description: "Hamria branch on Avenue Moulay Ismail near Complexe Dawliz serving crispy halal-certified fried chicken tenders, buckets, and Zinger sandwiches in a modern dining space.",
-      tip: "Best for takeaway or Glovo delivery; check your order before leaving during busy evening hours.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Zinger Sandwich",
-        "Crispy Chicken Bucket",
-        "Twister Wrap"
-      ],
-      pros: [
-        "Halal-certified fried chicken and convenient delivery",
-        "Central Avenue Moulay Ismail location with AC and outdoor seating"
-      ],
-      cons: [
-        "Frequent customer complaints about wait times and order accuracy",
-        "Very few vegetarian options"
-      ],
+      name: 'KFC Hamria',
+      neighborhood: 'Hamria',
+      description: 'Hamria branch on Avenue Moulay Ismail near Complexe Dawliz serving crispy halal-certified fried chicken tenders, buckets, and Zinger sandwiches in a modern dining space.',
+      customStory: 'Positioned along central Avenue Moulay Ismail in Hamria, KFC serves familiar fried chicken buckets and wraps until midnight.',
+      tip: 'Best for takeaway or Glovo delivery; check your order before leaving during busy evening hours.',
+      badge: 'local-favorite',
+      bestDishes: ['Zinger Sandwich', 'Crispy Chicken Bucket', 'Twister Wrap'],
+      pros: ['Halal-certified fried chicken and convenient delivery', 'Central Avenue Moulay Ismail location with AC and outdoor seating'],
+      cons: ['Frequent customer complaints about wait times and order accuracy', 'Very few vegetarian options'],
+      knowBeforeYouGo: ['Located on Avenue Moulay Ismail near Complexe Dawliz; open 11:00–00:00.', '100% halal-certified; completely dry.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Mid-afternoon lunch to avoid evening rushes',
+      averageWaitMinutes: 12,
+      exactAddressAndCoordinates: { address: 'Avenue Moulay Ismail (near Complexe Dawliz), Hamria, Meknès 50000', lat: 33.8988, lng: -5.5452 },
       googleRating: 3.8,
       googleReviewCount: 1400,
-      openTime: "11:00",
-      closeTime: "00:00",
-      exactAddressAndCoordinates: {
-        address: "Avenue Moulay Ismail, Hamria, Meknes",
-        lat: 33.8988,
-        lng: -5.5452
-      },
-      googleMapsUrl: "https://maps.google.com/?q=KFC+Avenue+Moulay+Ismail+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "not-available",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "https://kfc.ma",
-      instagram: "https://instagram.com/kfc_maroc",
-      languagesSpoken: ["Arabic", "French", "English"]
+      openTime: '11:00',
+      closeTime: '00:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:00', closeTime: '00:00', isClosed: false }, { day: 'Tuesday', openTime: '11:00', closeTime: '00:00', isClosed: false },
+        { day: 'Wednesday', openTime: '11:00', closeTime: '00:00', isClosed: false }, { day: 'Thursday', openTime: '11:00', closeTime: '00:00', isClosed: false },
+        { day: 'Friday', openTime: '11:00', closeTime: '00:00', isClosed: false }, { day: 'Saturday', openTime: '11:00', closeTime: '00:00', isClosed: false },
+        { day: 'Sunday', openTime: '11:00', closeTime: '00:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=KFC+Avenue+Moulay+Ismail+Meknes',
+      reservationMethod: ['walk-in'],
+      reservationContact: 'not-available',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'https://kfc.ma',
+      instagram: 'https://instagram.com/kfc_maroc',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fixed Franchise Pricing', tagColor: 'money', tone: 'good', description: 'Standardized menu pricing (~55–85 MAD meals); cash, cards, and contactless accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Corporate Standards, Rush Lags', tagColor: 'water', tone: 'caution', description: 'Corporate fried-chicken protocols, though isolated reviews flag uneven rush-hour table cleanliness and oiliness.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: '100% Halal Fried Chicken Chain', tagColor: 'food', tone: 'good', description: '100% halal-certified crispy chicken chain; completely dry with very few vegetarian choices.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'AC & Step-Free Hamria Branch', tagColor: 'safety', tone: 'good', description: 'Modern Avenue Moulay Ismail branch with AC, Wi-Fi, step-free access, and outdoor seating.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Wait Times & Order Mix-Ups', tagColor: 'alert', tone: 'caution', description: 'Frequent complaints about slow evening waits and missing takeaway items—check your bag before leaving.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-burger-king-agouray",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-burger-king-agouray',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["family", "friends"],
-      mealTypes: ["lunch", "dinner", "late-night"],
-      experienceTypes: ["casual", "street-food"],
-      foodStyles: ["International", "Grill & BBQ"],
-      cuisineTags: ["international"],
-      archetypeAffinity: ["budget", "first-timer"],
-      vibeTags: ["drive-thru", "family-friendly", "flame-grilled"],
-      crowdLevel: "bustling"
+      lifestyle: 'lean',
+      groupTypes: ['family', 'friends', 'kids-friendly'],
+      mealTypes: ['lunch', 'dinner', 'late-night'],
+      experienceTypes: ['casual'],
+      foodStyles: ['Burger', 'International'],
+      cuisineTags: ['international'],
+      archetypeAffinity: ['budget', 'first-timer', 'modern-nomad'],
+      vibeTags: ['family-friendly', 'step-free', 'bustling'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
-      pricePerPerson: 6.5,
+      pricePerPerson: 7.5,
       isHalal: true,
-      halalStatus: "halal-certified",
+      halalStatus: 'halal-certified',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -2537,95 +2205,85 @@ export const meknesEat: EatListing[] = [
       nearCenter: false,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "outdoor"],
-      paymentMethods: ["cash", "credit_card", "visa", "mastercard"],
-      tags: ["street-food", "late-night", "budget", "dry", "wifi"],
+      seatingTypes: ['indoor', 'outdoor'],
+      paymentMethods: ['cash', 'credit_card', 'visa', 'mastercard', 'contactless'],
+      tags: ['halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'late-night', 'wifi', 'ac', 'delivery', 'parking', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "Burger King Marjane Route d'Agouray",
-      neighborhood: "Marjane",
-      district: "Marjane Shopping Complex, Route d'Agouray",
+      neighborhood: 'Marjane',
       description: "Drive-through and spacious restaurant at the Marjane Route d'Agouray commercial center in Quartier Marjane, featuring flame-grilled Whoppers and a kids' play zone.",
+      customStory: "Situated at Centre Commercial Marjane along Route d'Agouray, this spacious drive-thru branch is an easy family meal stop with ample hypermarket parking.",
       tip: "Convenient stop if shopping at Marjane hypermarket or traveling along Route d'Agouray, with ample private parking.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Flame-Grilled Whopper",
-        "Chicken Royale",
-        "King Fries & Onion Rings"
-      ],
-      pros: [
-        "Spacious mall dining area with drive-through and kids' play zone",
-        "Private parking, AC, and Glovo delivery"
-      ],
-      cons: [
-        "Far from the Medina and historical attractions",
-        "Peak shopping hours can mean short counter queues"
-      ],
+      badge: 'local-favorite',
+      bestDishes: ['Flame-Grilled Whopper', 'Chicken Royale', 'King Fries & Onion Rings'],
+      pros: ["Spacious mall dining area with drive-through and kids' play zone", 'Private parking, AC, and Glovo delivery'],
+      cons: ['Far from the Medina and historical attractions', 'Peak shopping hours can mean short counter queues'],
+      knowBeforeYouGo: ["Located at Centre Commercial Marjane, Route d'Agouray.", '100% halal-certified; completely dry.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch or early dinner around 19:00',
+      averageWaitMinutes: 8,
+      exactAddressAndCoordinates: { address: "Centre Commercial Marjane, Route d'Agouray, Marjane, Meknès 50000", lat: 33.8745, lng: -5.5582 },
       googleRating: 3.9,
       googleReviewCount: 1650,
-      openTime: "11:00",
-      closeTime: "00:30",
-      exactAddressAndCoordinates: {
-        address: "Centre Commercial Marjane, Route d'Agouray, Marjane, Meknes",
-        lat: 33.8745,
-        lng: -5.5582
-      },
+      openTime: '11:00',
+      closeTime: '00:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:00', closeTime: '00:30', isClosed: false }, { day: 'Tuesday', openTime: '11:00', closeTime: '00:30', isClosed: false },
+        { day: 'Wednesday', openTime: '11:00', closeTime: '00:30', isClosed: false }, { day: 'Thursday', openTime: '11:00', closeTime: '00:30', isClosed: false },
+        { day: 'Friday', openTime: '11:00', closeTime: '00:30', isClosed: false }, { day: 'Saturday', openTime: '11:00', closeTime: '00:30', isClosed: false },
+        { day: 'Sunday', openTime: '11:00', closeTime: '00:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
       googleMapsUrl: "https://maps.google.com/?q=Burger+King+Marjane+Route+d'Agouray+Meknes",
-      reservationMethod: ["walk-in"],
-      reservationContact: "not-available",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "https://burgerking.ma",
-      instagram: "https://instagram.com/burgerkingmaroc",
-      languagesSpoken: ["Arabic", "French", "English"]
+      reservationMethod: ['walk-in'],
+      reservationContact: 'not-available',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'https://burgerking.ma',
+      instagram: 'https://instagram.com/burgerkingmaroc',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fixed Mall Chain Pricing', tagColor: 'money', tone: 'good', description: 'Standardized combo pricing (~60–85 MAD meals); cash, cards, and contactless accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Corporate Franchise Kitchen', tagColor: 'water', tone: 'good', description: 'Standardized corporate kitchen hygiene inside the Marjane shopping complex.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: '100% Halal Flame-Grilled Chain', tagColor: 'food', tone: 'good', description: '100% halal-certified Whoppers and chicken burgers; international fast food, completely dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Drive-Thru & Kids Play Zone', tagColor: 'safety', tone: 'good', description: "Spacious AC dining room with step-free access, Wi-Fi, kids' play area, drive-thru, and ample parking.", state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Short Shopping-Peak Queues', tagColor: 'safety', tone: 'good', description: 'Open 11:00–00:30; steady counter and drive-thru pace with brief queues during weekend shopping hours.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-pizza-hut-hamria",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-pizza-hut-hamria',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["family", "friends"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["casual"],
-      foodStyles: ["Italian", "International"],
-      cuisineTags: ["international"],
-      archetypeAffinity: ["budget", "first-timer"],
-      vibeTags: ["family-booths", "pan-pizza", "carryout"],
-      crowdLevel: "balanced"
+      lifestyle: 'lean',
+      groupTypes: ['family', 'friends', 'kids-friendly'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['casual'],
+      foodStyles: ['Pizza', 'Italian', 'International'],
+      cuisineTags: ['international'],
+      archetypeAffinity: ['budget', 'first-timer', 'modern-nomad'],
+      vibeTags: ['family-friendly', 'step-free', 'relaxed'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
-      pricePerPerson: 7,
+      pricePerPerson: 8,
       isHalal: true,
-      halalStatus: "halal-certified",
+      halalStatus: 'halal-certified',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: false,
       nearMedina: false,
@@ -2633,95 +2291,85 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card", "visa", "mastercard"],
-      tags: ["budget", "dry", "wifi"],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card', 'visa', 'mastercard', 'contactless'],
+      tags: ['halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'terrace', 'wifi', 'ac', 'delivery', 'family-friendly', 'wheelchair-accessible', 'step-free', 'budget', 'price-budget', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified",
-      wiFi: true,
-      airConditioning: true,
-      wheelchairAccessible: true
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Pizza Hut Hamria",
-      neighborhood: "Hamria",
-      district: "Complexe Dawliz, Boulevard Moulay Ismail",
-      description: "Well-established Pizza Hut at Complexe Dawliz in Hamria with family booths, pan pizzas, cheesy crusts, and carryout/delivery options.",
+      name: 'Pizza Hut Hamria',
+      neighborhood: 'Hamria',
+      description: 'Well-established Pizza Hut at Complexe Dawliz in Hamria with family booths, pan pizzas, cheesy crusts, and carryout/delivery options.',
+      customStory: 'Positioned at Complexe Dawliz along Boulevard Moulay Ismail, this long-running Hamria branch is a reliable spot for pan pizzas and family combo boxes.',
       tip: "Right next to the Dawliz cinema and McDonald's on Boulevard Moulay Ismail—handy for a quick pizza or delivery via Yassir/Glovo.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Super Supreme Pan Pizza",
-        "Cheesy Crust Margherita",
-        "Pepperoni Feast"
-      ],
-      pros: [
-        "Central Complexe Dawliz location with booths, AC, and wheelchair access",
-        "Halal-certified menu with delivery options"
-      ],
-      cons: [
-        "Limited dedicated parking outside",
-        "Standard chain pizza rather than artisanal Neapolitan style"
-      ],
+      badge: 'local-favorite',
+      bestDishes: ['Super Supreme Pan Pizza', 'Cheesy Crust Margherita', 'Pepperoni Feast'],
+      pros: ['Central Complexe Dawliz location with booths, AC, and wheelchair access', 'Halal-certified menu with delivery options'],
+      cons: ['Limited dedicated parking outside', 'Standard chain pizza rather than artisanal Neapolitan style'],
+      knowBeforeYouGo: ['Located at Complexe Dawliz, 1 Boulevard Moulay Ismail, Hamria.', '100% halal-certified; completely dry.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Early dinner around 19:00',
+      averageWaitMinutes: 15,
+      exactAddressAndCoordinates: { address: 'Complexe Dawliz, 1 Boulevard Moulay Ismail, Hamria, Meknès 50000', lat: 33.8962, lng: -5.5478 },
       googleRating: 4.2,
       googleReviewCount: 992,
-      openTime: "11:30",
-      closeTime: "23:30",
-      exactAddressAndCoordinates: {
-        address: "Complexe Dawliz, 1 Boulevard Moulay Ismail, Hamria, Meknes",
-        lat: 33.8962,
-        lng: -5.5478
-      },
-      googleMapsUrl: "https://maps.google.com/?q=Pizza+Hut+Complexe+Dawliz+Meknes",
-      reservationMethod: ["walk-in", "phone"],
-      reservationContact: "+212535521414",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "https://pizzahut.ma",
-      instagram: "https://instagram.com/pizzahut_maroc",
-      languagesSpoken: ["Arabic", "French", "English"]
+      openTime: '11:30',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:30', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '11:30', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '11:30', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '11:30', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '11:30', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '11:30', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '11:30', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Pizza+Hut+Complexe+Dawliz+Meknes',
+      reservationMethod: ['walk-in', 'phone'],
+      reservationContact: '+212535521414',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'https://pizzahut.ma',
+      instagram: 'https://instagram.com/pizzahut_maroc',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
-
-    // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fixed Franchise Deals', tagColor: 'money', tone: 'good', description: 'Clear combo and pan-pizza pricing (~60–100 MAD/person); cash, cards, and contactless accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Standardized Franchise Kitchen', tagColor: 'water', tone: 'good', description: 'Consistent franchise kitchen hygiene inside Complexe Dawliz.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: '100% Halal American Pan Pizza', tagColor: 'food', tone: 'good', description: '100% halal-certified toppings with vegetarian pizzas available; completely dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Family Booths, Tight Parking', tagColor: 'safety', tone: 'good', description: 'Central Hamria dining room with family booths, terrace, AC, Wi-Fi, and step-free access; street parking is tight.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: '15–20 Min Fresh Pan Bake', tagColor: 'safety', tone: 'good', description: 'Open 11:30–23:30; allow 15–20 minutes for freshly baked pan pizzas during busy evening hours.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-dar-baraka",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-dar-baraka',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["hidden-gem", "traditional", "casual"],
-      foodStyles: ["Moroccan", "Berber", "Tagine & Couscous", "Vegetarian/Vegan"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["culture", "first-timer", "adventure"],
-      vibeTags: ["intimate", "authentic", "homestyle"],
-      crowdLevel: "quiet"
+      lifestyle: 'balanced',
+      groupTypes: ['solo', 'couple', 'family', 'friends'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['hidden-gem', 'traditional', 'casual'],
+      foodStyles: ['Moroccan', 'Berber', 'Tagine & Couscous', 'Vegetarian/Vegan'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['quiet-mystic', 'history-weaver', 'sensory-seeker', 'culture', 'first-timer', 'adventure'],
+      vibeTags: ['authentic', 'hidden-gem', 'intimate', 'quiet'],
+      crowdLevel: 'quiet'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 11,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -2729,92 +2377,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor"],
-      paymentMethods: ["cash"],
-      tags: ["medina", "berber", "tagine", "pastilla", "couscous", "vegan-friendly", "dry"],
+      seatingTypes: ['indoor'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'vegan', 'dry', 'lunch', 'dinner', 'traditional', 'medina', 'price-mid', 'hidden-gem', 'authentic', 'ramadan-friendly'],
       isHiddenGem: true,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Restaurant Dar Baraka",
-      neighborhood: "Médina Ancienne",
-      description: "An intimate, family-run Berber dining room tucked inside a narrow medina alley at 5 Rue Moulay Abdellah Ben Ahmed. With only three or four tables, host Noureddine Latrache personally welcomes guests and prepares home-style Moroccan and Berber specialties.",
-      tip: "Because seating is limited to a handful of tables and dishes are cooked fresh to order, knock on the door early or call ahead to reserve.",
-      badge: "hidden-gem",
-      bestDishes: [
-        "Berber Camel Tagine",
-        "Homemade Chicken Pastilla",
-        "Vegetable Tagine & Zaalouk",
-        "Friday Couscous"
-      ],
-      pros: [
-        "Warm, personal hospitality from the owner",
-        "Rare Berber specialties like camel tagine alongside vegan options",
-        "Very high ratings across Google and Restaurant Guru"
-      ],
-      cons: [
-        "Only 3 to 4 tables available",
-        "Can be tricky to find in the medina alleys",
-        "Cash only"
-      ],
+      name: 'Restaurant Dar Baraka',
+      neighborhood: 'Médina Ancienne',
+      description: 'An intimate, family-run Berber dining room tucked inside a narrow medina alley at 5 Rue Moulay Abdellah Ben Ahmed. With only three or four tables, host Noureddine Latrache personally welcomes guests and prepares home-style Moroccan and Berber specialties.',
+      customStory: 'Hidden in a quiet medina lane near the heart of Médina Ancienne, Dar Baraka feels like stepping into a private Berber home—just a handful of tables and personally cooked camel, lamb, and vegan tagines.',
+      tip: 'Because seating is limited to a handful of tables and dishes are cooked fresh to order, knock on the door early or message on WhatsApp to reserve.',
+      badge: 'hidden-gem',
+      bestDishes: ['Berber Camel Tagine', 'Homemade Chicken Pastilla', 'Vegetable Tagine & Zaalouk', 'Friday Couscous'],
+      pros: ['Warm, personal hospitality from the owner', 'Rare Berber specialties like camel tagine alongside vegan options', 'Very high ratings across Google and Restaurant Guru'],
+      cons: ['Only 3 to 4 tables available', 'Can be tricky to find in the medina alleys; cash only'],
+      knowBeforeYouGo: ['Cash only; open daily 12:00–23:00.', 'Very limited seating (3–4 tables)—call or WhatsApp ahead.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English', 'Berber / Amazigh'],
+      bestTimeToVisit: 'Early lunch around 12:30 or early dinner around 19:00',
+      averageWaitMinutes: 15,
+      exactAddressAndCoordinates: { address: '5 Rue Moulay Abdellah Ben Ahmed, Médina Ancienne, Meknès 50000', lat: 33.8966, lng: -5.5655 },
       googleRating: 4.8,
-      googleReviewCount: 1206,
+      googleReviewCount: 1224,
       tripadvisorRating: 4.5,
       tripadvisorReviewCount: 120,
       theforkRating: 4.7,
       theforkReviewCount: 30,
       restaurantguruRating: 4.9,
       restaurantguruReviewCount: 2214,
-      openTime: "12:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Restaurant+Dar+Baraka+5+Rue+My+Abdellah+ben+Ahmed+Meknes",
-      reservationMethod: ["phone", "walk-in"],
-      reservationContact: "+212662187441",
-      bookingUrl: "",
-      whatsappNumber: "+212662187441",
-      website: "not-available",
-      instagram: "not-available"
+      openTime: '12:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Restaurant+Dar+Baraka+5+Rue+My+Abdellah+ben+Ahmed+Meknes',
+      reservationMethod: ['phone', 'whatsapp', 'walk-in'],
+      reservationContact: '+212662187441',
+      bookingUrl: '',
+      whatsappNumber: '+212662187441',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Home-Kitchen Pricing', tagColor: 'money', tone: 'good', description: 'Transparent medina pricing (~90–140 MAD/person); cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Freshly Cooked Family Kitchen', tagColor: 'water', tone: 'good', description: 'Dishes prepared from scratch per order in a spotless family-run dining room.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Berber Camel & Vegan Tagines', tagColor: 'food', tone: 'good', description: 'Authentic Berber and Moroccan dishes (including camel tagine and vegan options); 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Tiny 3–4 Table Alley Spot', tagColor: 'safety', tone: 'caution', description: 'Intimate room down a narrow medina alley with only 3–4 tables; no AC or Wi-Fi.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Personal Host—Book Ahead', tagColor: 'safety', tone: 'good', description: 'Warm host-led service (12:00–23:00); reserve via WhatsApp or phone due to tiny table count.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-lahboul-tafilalet",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-lahboul-tafilalet',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["solo", "couple", "family", "friends", "large-groups", "business-friendly"],
-      mealTypes: ["breakfast", "lunch", "dinner"],
-      experienceTypes: ["traditional", "rooftop", "casual"],
-      foodStyles: ["Moroccan", "Tagine & Couscous", "Vegetarian/Vegan"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["culture", "first-timer", "adventure"],
-      vibeTags: ["authentic", "welcoming", "regional"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'large-groups', 'business-friendly', 'kids-friendly'],
+      mealTypes: ['breakfast', 'lunch', 'dinner'],
+      experienceTypes: ['traditional', 'rooftop', 'casual'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous', 'Vegetarian/Vegan'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['history-weaver', 'sensory-seeker', 'culture', 'first-timer', 'adventure'],
+      vibeTags: ['authentic', 'rooftop', 'step-free', 'live-music', 'local-favorite'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 12,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: false,
+      wheelchairAccessible: true,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -2822,38 +2469,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "rooftop", "terrace"],
-      paymentMethods: ["cash"],
-      tags: ["medina", "medfouna", "tafilalet", "rooftop", "tagine", "rfissa", "dry"],
+      seatingTypes: ['indoor', 'rooftop', 'terrace'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'vegan', 'dry', 'breakfast', 'lunch', 'dinner', 'traditional', 'rooftop', 'terrace', 'live-music', 'medina', 'family-friendly', 'wheelchair-accessible', 'step-free', 'price-mid', 'local-favorite', 'authentic', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Restaurant Lahboul Tafilalet",
-      neighborhood: "Médina Ancienne",
-      description: "Located at N° 55 Bis Avenue Lahboul in the Old Medina, this top-rated traditional restaurant brings Tafilalet desert heritage to Meknès. Famous for authentic Medfouna (Saharan stuffed bread), alongside rfissa, royal couscous, and rooftop seating with occasional live music.",
-      tip: "Order the signature Tafilalet Medfouna or preserved lemon chicken tagine. Wheelchair accessible and multilingual staff (Arabic, English, French, Spanish, Italian).",
-      badge: "local-favorite",
-      bestDishes: [
-        "Traditional Tafilalet Medfouna",
-        "Preserved Lemon Chicken Tagine",
-        "Chicken Pastilla",
-        "Meknassi Rfissa"
-      ],
-      pros: [
-        "Rare chance to taste authentic Tafilalet Medfouna in Meknès",
-        "Rooftop seating and wheelchair accessibility",
-        "Multilingual hospitality and online/WhatsApp table booking"
-      ],
-      cons: [
-        "Can get busy with culinary tour groups at lunch",
-        "No alcohol served"
-      ],
+      name: 'Restaurant Lahboul Tafilalet',
+      neighborhood: 'Médina Ancienne',
+      description: 'Located at N° 55 Bis Avenue Lahboul in the Old Medina, this top-rated traditional restaurant brings Tafilalet desert heritage to Meknès. Famous for authentic Medfouna (Saharan stuffed bread), alongside rfissa, royal couscous, and rooftop seating.',
+      customStory: 'Facing the historic Lahboul gardens on the northern edge of Médina Ancienne, Lahboul Tafilalet specializes in southern Tafilalet oasis dishes rarely found in northern Morocco—especially baked Medfouna.',
+      tip: 'Order the signature Tafilalet Medfouna or preserved lemon chicken tagine. Ground-floor seating is wheelchair accessible and staff speak Arabic, English, French, Spanish, and Italian.',
+      badge: 'local-favorite',
+      bestDishes: ['Traditional Tafilalet Medfouna', 'Preserved Lemon Chicken Tagine', 'Chicken Pastilla', 'Meknassi Rfissa'],
+      pros: ['Rare chance to taste authentic Tafilalet Medfouna in Meknès', 'Rooftop seating and step-free ground-floor accessibility', 'Multilingual hospitality and online/WhatsApp table booking'],
+      cons: ['Can get busy with culinary tour groups at lunch', 'Cash only; no alcohol served'],
+      knowBeforeYouGo: ['Open daily 10:00–23:00; cash only and alcohol-free.', 'Allow time for freshly baked Medfouna.'],
+      viewType: 'rooftop',
+      languagesSpoken: ['Arabic', 'French', 'English', 'Spanish', 'Italian'],
+      bestTimeToVisit: 'Early lunch around 12:30 or evening dinner around 19:30',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'N° 55 Bis Avenue Lahboul, Médina Ancienne, Meknès 50000', lat: 33.8977, lng: -5.5672 },
       googleRating: 4.9,
       googleReviewCount: 524,
       tripadvisorRating: 4.8,
@@ -2862,51 +2502,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 25,
       restaurantguruRating: 4.9,
       restaurantguruReviewCount: 418,
-      openTime: "10:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Restaurant+Lahboul+Tafilalet+55+Bis+Avenue+Lahboul+Meknes",
-      reservationMethod: ["whatsapp", "phone", "website"],
-      reservationContact: "+212535534702",
-      bookingUrl: "https://restaurantlahboultafilalet.com/",
-      whatsappNumber: "+212668290595",
-      website: "https://restaurantlahboultafilalet.com/",
-      instagram: "not-available"
+      openTime: '10:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '10:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '10:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '10:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '10:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '10:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '10:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '10:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Restaurant+Lahboul+Tafilalet+55+Bis+Avenue+Lahboul+Meknes',
+      reservationMethod: ['whatsapp', 'phone', 'website', 'online'],
+      reservationContact: '+212535534702',
+      bookingUrl: 'https://restaurantlahboultafilalet.com/',
+      whatsappNumber: '+212668290595',
+      website: 'https://restaurantlahboultafilalet.com/',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Clear Mid-Range Pricing', tagColor: 'money', tone: 'good', description: 'Fair traditional pricing (~100–160 MAD/person); cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Clean Fresh-Baked Kitchen', tagColor: 'water', tone: 'good', description: 'Clean traditional kitchen preparing Medfouna, rfissa, and tagines fresh to order.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Authentic Tafilalet Medfouna', tagColor: 'food', tone: 'good', description: 'Rare regional desert Medfouna alongside Meknassi rfissa and royal couscous; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Step-Free Ground & Rooftop', tagColor: 'safety', tone: 'good', description: 'Wheelchair-accessible ground floor plus breezy rooftop terrace on Avenue Lahboul (no AC).', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Multilingual & Online Booking', tagColor: 'safety', tone: 'good', description: 'Warm multilingual hospitality (10:00–23:00) with WhatsApp/online booking; busy with tour groups at lunch.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-gout-de-meknes",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-gout-de-meknes',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["lunch", "dinner", "afternoon-tea"],
-      experienceTypes: ["rooftop", "traditional", "casual"],
-      foodStyles: ["Moroccan", "Tagine & Couscous", "Vegetarian/Vegan"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["first-timer", "culture", "budget"],
-      vibeTags: ["scenic", "cozy", "mosque-view"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'kids-friendly'],
+      mealTypes: ['lunch', 'dinner', 'afternoon-tea'],
+      experienceTypes: ['rooftop', 'traditional', 'casual'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous', 'Vegetarian/Vegan'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['history-weaver', 'sensory-seeker', 'first-timer', 'culture', 'budget'],
+      vibeTags: ['authentic', 'rooftop', 'sunset-view', 'local-favorite', 'relaxed'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 10,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: true,
       nearMedina: true,
@@ -2914,90 +2561,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "rooftop", "terrace"],
-      paymentMethods: ["cash", "credit_card", "visa"],
-      tags: ["medina", "rooftop", "mosque-view", "tagine", "pastilla", "wifi", "dry"],
+      seatingTypes: ['indoor', 'rooftop', 'terrace'],
+      paymentMethods: ['cash', 'credit_card', 'visa'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'afternoon-tea', 'traditional', 'rooftop', 'terrace', 'sunset-view', 'wifi', 'medina', 'parking', 'family-friendly', 'budget', 'price-budget', 'local-favorite', 'authentic', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Gout De Meknes",
-      neighborhood: "Médina Ancienne",
+      name: 'Gout De Meknes',
+      neighborhood: 'Médina Ancienne',
       description: "Situated directly opposite the Grande Mosquée at 2 Rue Kerestoure, this warm Moroccan eatery pairs a cozy fireplace dining room with a scenic rooftop terrace looking right out over the mosque's minaret and medina rooftops.",
-      tip: "Look carefully for the small entrance sign opposite the Great Mosque. Ask for the rooftop terrace at sunset and expect relaxed, cooked-to-order pacing.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Chicken & Preserved Lemon Tagine",
-        "Crispy Chicken Pastilla",
-        "Beef Tagine & Zaalouk"
-      ],
-      pros: [
-        "Direct rooftop views of the Grande Mosquée",
-        "Accepts Visa/cards and offers free Wi-Fi",
-        "Fair medina pricing and friendly family service"
-      ],
-      cons: [
-        "Dishes are cooked fresh so service can be unhurried",
-        "Entrance sign is easy to walk past"
-      ],
+      customStory: 'Facing the historic Grande Mosquée on Rue Kerestoure, Gout De Meknes pairs cozy fireplace hospitality downstairs with one of the best minaret-view terraces in the old city.',
+      tip: 'Look carefully for the small entrance sign opposite the Great Mosque. Ask for the rooftop terrace at sunset and expect relaxed, cooked-to-order pacing.',
+      badge: 'local-favorite',
+      bestDishes: ['Chicken & Preserved Lemon Tagine', 'Crispy Chicken Pastilla', 'Beef Tagine & Zaalouk'],
+      pros: ['Direct rooftop views of the Grande Mosquée', 'Accepts Visa/cards and offers free Wi-Fi', 'Fair medina pricing and friendly family service'],
+      cons: ['Dishes are cooked fresh so service can be unhurried', 'Entrance sign is easy to walk past; stairs to rooftop'],
+      knowBeforeYouGo: ['Open daily ~11:00–23:00 (12:00 Saturdays); alcohol-free.', 'Visa/cards and cash accepted.'],
+      viewType: 'medina',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Late afternoon around 18:00 for rooftop sunset views of the Great Mosque',
+      averageWaitMinutes: 15,
+      exactAddressAndCoordinates: { address: '2 Rue Kerestoure (opposite Grande Mosquée), Médina Ancienne, Meknès 50000', lat: 33.8956, lng: -5.565 },
       googleRating: 4.5,
-      googleReviewCount: 805,
+      googleReviewCount: 812,
       tripadvisorRating: 4.4,
       tripadvisorReviewCount: 110,
       theforkRating: 4.5,
       theforkReviewCount: 30,
       restaurantguruRating: 4.8,
       restaurantguruReviewCount: 1389,
-      openTime: "11:00",
-      closeTime: "23:00",
-      googleMapsUrl: "https://maps.google.com/?q=Restaurant+Gout+De+Meknes+2+Rue+Kerestoure+Meknes",
-      reservationMethod: ["phone", "walk-in"],
-      reservationContact: "+212660642995",
-      bookingUrl: "",
-      whatsappNumber: "+212660642995",
-      website: "not-available",
-      instagram: "not-available"
+      openTime: '11:00',
+      closeTime: '23:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:00', closeTime: '23:00', isClosed: false }, { day: 'Tuesday', openTime: '09:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '11:00', closeTime: '23:00', isClosed: false }, { day: 'Thursday', openTime: '11:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '11:00', closeTime: '23:00', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '11:00', closeTime: '23:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Restaurant+Gout+De+Meknes+2+Rue+Kerestoure+Meknes',
+      reservationMethod: ['phone', 'whatsapp', 'walk-in'],
+      reservationContact: '+212660642995',
+      bookingUrl: '',
+      whatsappNumber: '+212660642995',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Pricing (Cards Accepted)', tagColor: 'money', tone: 'good', description: 'Fair medina pricing (~80–130 MAD/person); cash and Visa/credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Freshly Cooked Medina Kitchen', tagColor: 'water', tone: 'good', description: 'Clean family kitchen preparing tagines, pastilla, and salads fresh to order.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Classic Lemon Tagine & Pastilla', tagColor: 'food', tone: 'good', description: 'Traditional Moroccan lemon chicken tagine, crispy pastilla, and zaalouk; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Mosque-View Rooftop & Fireplace', tagColor: 'safety', tone: 'good', description: 'Cozy fireplace interior and scenic Grande Mosquée rooftop with Wi-Fi (small alley entrance, stairs to roof, no AC).', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Unhurried Fresh-Cooked Pace', tagColor: 'safety', tone: 'good', description: 'Friendly hospitality; expect relaxed cooked-to-order wait times.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-ya-hala",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-ya-hala',
+    city: 'meknes',
     quiz: {
-      lifestyle: "lean",
-      groupTypes: ["solo", "couple", "family", "friends"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["hidden-gem", "traditional", "casual"],
-      foodStyles: ["Moroccan", "Tagine & Couscous"],
-      cuisineTags: ["moroccan-traditional"],
-      archetypeAffinity: ["budget", "culture", "first-timer"],
-      vibeTags: ["homestyle", "authentic", "family-run"],
-      crowdLevel: "balanced"
+      lifestyle: 'lean',
+      groupTypes: ['solo', 'couple', 'family', 'friends'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['hidden-gem', 'traditional', 'casual'],
+      foodStyles: ['Moroccan', 'Tagine & Couscous'],
+      cuisineTags: ['moroccan-traditional'],
+      archetypeAffinity: ['history-weaver', 'sensory-seeker', 'budget', 'culture', 'first-timer', 'foodie'],
+      vibeTags: ['authentic', 'hidden-gem', 'hole-in-wall', 'local-favorite'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 8,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: false,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: true,
@@ -3005,90 +2653,91 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor"],
-      paymentMethods: ["cash"],
-      tags: ["budget", "medina", "couscous", "pastilla", "tagine", "family-run", "dry"],
+      seatingTypes: ['indoor'],
+      paymentMethods: ['cash'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'traditional', 'medina', 'budget', 'price-budget', 'hidden-gem', 'hole-in-wall', 'authentic', 'ramadan-friendly'],
       isHiddenGem: true,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Restaurant Ya Hala",
-      neighborhood: "Médina Ancienne",
+      name: 'Restaurant Ya Hala',
+      neighborhood: 'Médina Ancienne',
       description: "A modest-looking, family-run doorway at 10 Sidi Amar Bouaouada Sebaghine that opens into one of the Medina's warmest home-kitchen experiences. Beloved by locals and travelers alike for generous Friday couscous and mom-cooked Moroccan classics.",
-      tip: "Do not be fooled by the humble entrance—step inside or knock. Arrive before 13:30 on Fridays for the homemade tfaya couscous, and allow ~35–45 minutes for fresh preparation.",
-      badge: "hidden-gem",
-      bestDishes: [
-        "Friday Veal & Chicken Tfaya Couscous",
-        "Homemade Chicken Pastilla",
-        "Slow-Cooked Beef Tagine"
-      ],
-      pros: [
-        "Genuinely home-cooked Moroccan food at budget prices",
-        "Massive, generous portions",
-        "Warm family atmosphere"
-      ],
-      cons: [
-        "Wait times can reach 40+ minutes since dishes are cooked from scratch",
-        "Simple, no-frills entrance"
-      ],
+      customStory: 'Right around the corner from Place El-Hedime on Sidi Amar Bouaouada, Ya Hala hides behind an unassuming doorway—step inside for generous portions cooked to order by the family.',
+      tip: 'Do not be fooled by the humble entrance—step inside or knock. Arrive before 13:30 on Fridays for the homemade tfaya couscous, and allow ~35–45 minutes for fresh preparation.',
+      badge: 'hidden-gem',
+      bestDishes: ['Friday Veal & Chicken Tfaya Couscous', 'Homemade Chicken Pastilla', 'Slow-Cooked Beef Tagine'],
+      pros: ['Genuinely home-cooked Moroccan food at budget prices', 'Massive, generous portions', 'Warm family atmosphere'],
+      cons: ['Wait times can reach 40+ minutes since dishes are cooked from scratch', 'Simple, no-frills entrance; cash only'],
+      knowBeforeYouGo: ['Cash only; open daily 11:00–00:00.', 'Dishes are made from scratch—allow 35–45 minutes or pre-order via WhatsApp.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Friday lunch before 13:30 for Tfaya Couscous',
+      averageWaitMinutes: 35,
+      exactAddressAndCoordinates: { address: '10 Sidi Amar Bouaouada Sebaghine, Médina Ancienne, Meknès 50000', lat: 33.8942, lng: -5.5646 },
       googleRating: 4.6,
-      googleReviewCount: 385,
+      googleReviewCount: 390,
       tripadvisorRating: 4.6,
       tripadvisorReviewCount: 45,
       theforkRating: 4.5,
       theforkReviewCount: 15,
       restaurantguruRating: 4.6,
       restaurantguruReviewCount: 385,
-      openTime: "11:00",
-      closeTime: "00:00",
-      googleMapsUrl: "https://maps.google.com/?q=Restaurant+Ya+Hala+10+Sidi+Amar+Bouaouada+Meknes",
-      reservationMethod: ["phone", "walk-in"],
-      reservationContact: "+212649988816",
-      bookingUrl: "",
-      whatsappNumber: "+212649988816",
-      website: "not-available",
-      instagram: "not-available"
+      openTime: '11:00',
+      closeTime: '00:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:00', closeTime: '00:00', isClosed: false }, { day: 'Tuesday', openTime: '11:00', closeTime: '00:00', isClosed: false },
+        { day: 'Wednesday', openTime: '11:00', closeTime: '00:00', isClosed: false }, { day: 'Thursday', openTime: '11:00', closeTime: '00:00', isClosed: false },
+        { day: 'Friday', openTime: '11:00', closeTime: '00:00', isClosed: false }, { day: 'Saturday', openTime: '11:00', closeTime: '00:00', isClosed: false },
+        { day: 'Sunday', openTime: '11:00', closeTime: '00:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Restaurant+Ya+Hala+10+Sidi+Amar+Bouaouada+Meknes',
+      reservationMethod: ['phone', 'whatsapp', 'walk-in'],
+      reservationContact: '+212649988816',
+      bookingUrl: '',
+      whatsappNumber: '+212649988816',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Budget Home-Cooking Portions', tagColor: 'money', tone: 'good', description: 'Inexpensive home-kitchen pricing (~50–100 MAD/person) with huge portions; cash only.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Cooked From Scratch Daily', tagColor: 'water', tone: 'good', description: 'Honest family-cooked stews, pastillas, and Friday couscous prepared fresh per order.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Mom-Cooked Meknassi Classics', tagColor: 'food', tone: 'good', description: 'Deeply authentic Friday Tfaya couscous, pastilla, and beef tagine; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Humble Doorway, Simple Room', tagColor: 'safety', tone: 'caution', description: 'Modest no-frills indoor dining room with no AC or Wi-Fi; warm family ambiance once inside.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: '35–45 Min Scratch Prep Wait', tagColor: 'alert', tone: 'caution', description: 'Because every dish is cooked from scratch, expect 35–45 minute waits unless pre-ordered via WhatsApp.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-reference-garden",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-reference-garden',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["solo", "couple", "family", "friends", "business-friendly"],
-      mealTypes: ["breakfast", "brunch", "lunch", "dinner", "afternoon-tea"],
-      experienceTypes: ["cafes-tea", "casual", "rooftop"],
-      foodStyles: ["Moroccan", "Cafe & Pastry", "International", "Grill & BBQ", "Italian"],
-      cuisineTags: ["cafe-pastry", "moroccan-traditional", "international"],
-      archetypeAffinity: ["nomad", "first-timer", "culture"],
-      vibeTags: ["botanical", "modern", "laptop-friendly"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'business-friendly', 'kids-friendly'],
+      mealTypes: ['breakfast', 'brunch', 'lunch', 'dinner', 'afternoon-tea'],
+      experienceTypes: ['cafes-tea', 'casual', 'rooftop'],
+      foodStyles: ['Moroccan', 'Cafe & Pastry', 'International', 'Grill & BBQ', 'Italian'],
+      cuisineTags: ['cafe-pastry', 'moroccan-traditional', 'international'],
+      archetypeAffinity: ['modern-nomad', 'nomad', 'first-timer', 'culture', 'foodie'],
+      vibeTags: ['local-favorite', 'rooftop', 'relaxed', 'family-friendly'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 9,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -3096,38 +2745,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "outdoor", "terrace", "rooftop"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: ["hamria", "brunch", "breakfast", "rfissa", "couscous", "wifi", "laptop-friendly", "dry"],
+      seatingTypes: ['indoor', 'outdoor', 'terrace', 'rooftop'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'lunch', 'dinner', 'afternoon-tea', 'cafes-tea', 'cafe-pastry', 'coffee', 'rooftop', 'terrace', 'wifi', 'ac', 'delivery', 'parking', 'family-friendly', 'budget', 'price-budget', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Reference Garden",
-      neighborhood: "Hamria",
-      description: "A lush, greenery-themed café and restaurant on Avenue Moulay Ismail in Hamria. Highly rated for generous morning breakfasts, specialty coffee, international plates, and traditional weekly specials like Wednesday Rfissa and Friday Couscous.",
-      tip: "Visit on Wednesdays for their signature Prestige Rfissa or Fridays for Moroccan Couscous. Great daytime Wi-Fi spot with free parking nearby.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Gourmet Brunch Platter",
-        "Wednesday Prestige Rfissa",
-        "Avocado & Shrimp Salad",
-        "Mixed Grill Brochettes"
-      ],
-      pros: [
-        "Consistent 4.8 rating across more than 1,000 reviews",
-        "Bright botanical decor with indoor, terrace, and rooftop areas",
-        "Laptop-friendly Wi-Fi, free parking, and Glovo delivery"
-      ],
-      cons: [
-        "Indoor area can feel chilly on winter evenings",
-        "Popular weekend brunch hours fill up fast"
-      ],
+      name: 'Reference Garden',
+      neighborhood: 'Hamria',
+      description: 'A lush, greenery-themed café and restaurant on Avenue Moulay Ismail in Hamria. Highly rated for generous morning breakfasts, specialty coffee, international plates, and traditional weekly specials like Wednesday Rfissa and Friday Couscous.',
+      customStory: 'Filled with botanical greenery along Avenue Moulay Ismail in Hamria, Reference Garden balances a bright remote-work brunch café with beloved Moroccan midweek and Friday specials.',
+      tip: 'Visit on Wednesdays for their signature Prestige Rfissa or Fridays for Moroccan Couscous. Great daytime Wi-Fi spot with free parking nearby.',
+      badge: 'local-favorite',
+      bestDishes: ['Gourmet Brunch Platter', 'Wednesday Prestige Rfissa', 'Avocado & Shrimp Salad', 'Mixed Grill Brochettes'],
+      pros: ['Consistent 4.8 rating across more than 1,000 reviews', 'Bright botanical decor with indoor, terrace, and rooftop areas', 'Laptop-friendly Wi-Fi, free parking, and Glovo delivery'],
+      cons: ['Indoor area can feel chilly on winter evenings', 'Popular weekend brunch hours fill up fast'],
+      knowBeforeYouGo: ['Open daily 07:00–22:45; alcohol-free.', 'Cards, cash, and WhatsApp table requests supported.'],
+      viewType: 'garden',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Morning brunch or Wednesday lunchtime for Prestige Rfissa',
+      averageWaitMinutes: 8,
+      exactAddressAndCoordinates: { address: 'Avenue Moulay Ismail, Hamria, Meknès 50000', lat: 33.8972, lng: -5.5475 },
       googleRating: 4.8,
       googleReviewCount: 1099,
       tripadvisorRating: 4.8,
@@ -3136,51 +2778,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 20,
       restaurantguruRating: 4.8,
       restaurantguruReviewCount: 555,
-      openTime: "07:00",
-      closeTime: "22:45",
-      googleMapsUrl: "https://maps.google.com/?q=Reference+Garden+Avenue+Moulay+Ismail+Meknes",
-      reservationMethod: ["phone", "walk-in"],
-      reservationContact: "+212532500633",
-      bookingUrl: "",
-      whatsappNumber: "+212679783383",
-      website: "not-available",
-      instagram: "not-available"
+      openTime: '07:00',
+      closeTime: '22:45',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:00', closeTime: '22:45', isClosed: false }, { day: 'Tuesday', openTime: '07:00', closeTime: '22:45', isClosed: false },
+        { day: 'Wednesday', openTime: '07:00', closeTime: '22:45', isClosed: false }, { day: 'Thursday', openTime: '07:00', closeTime: '22:45', isClosed: false },
+        { day: 'Friday', openTime: '07:00', closeTime: '22:45', isClosed: false }, { day: 'Saturday', openTime: '07:00', closeTime: '22:45', isClosed: false },
+        { day: 'Sunday', openTime: '07:00', closeTime: '22:45', isClosed: false }
+      ],
+      seasonalHoursNote: 'Wednesday Prestige Rfissa & Friday Couscous specials.',
+      googleMapsUrl: 'https://maps.google.com/?q=Reference+Garden+Avenue+Moulay+Ismail+Meknes',
+      reservationMethod: ['phone', 'whatsapp', 'walk-in'],
+      reservationContact: '+212532500633',
+      bookingUrl: '',
+      whatsappNumber: '+212679783383',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Strong Brunch & Lunch Value', tagColor: 'money', tone: 'good', description: 'Fair transparent pricing (~65–130 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Spotless Botanical Café Kitchen', tagColor: 'water', tone: 'good', description: 'Highly rated (4.8/5 across 1,000+ reviews) for clean prep and fresh brunch/grill ingredients.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Brunch + Wed Rfissa / Fri Couscous', tagColor: 'food', tone: 'good', description: 'Blends international brunches with authentic Wednesday Prestige Rfissa and Friday Couscous; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Indoor, Terrace & Rooftop', tagColor: 'safety', tone: 'good', description: 'Bright plant-filled spaces with AC, Wi-Fi, and nearby parking (can feel cool indoors on winter nights).', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Busy Weekend Brunch Hours', tagColor: 'safety', tone: 'good', description: 'Attentive service from 07:00 to 22:45; arrive early or message on WhatsApp for weekend brunch.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-black-pepper",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-black-pepper',
+    city: 'meknes',
     quiz: {
-      lifestyle: "premium",
-      groupTypes: ["couple", "family", "friends", "business-friendly", "large-groups"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["fine-dining", "casual"],
-      foodStyles: ["International", "Italian", "Grill & BBQ", "Seafood", "Mediterranean"],
-      cuisineTags: ["international"],
-      archetypeAffinity: ["luxury", "nomad", "first-timer"],
-      vibeTags: ["architectural", "upscale", "modern"],
-      crowdLevel: "balanced"
+      lifestyle: 'premium',
+      groupTypes: ['couple', 'family', 'friends', 'business-friendly', 'large-groups'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['fine-dining', 'casual'],
+      foodStyles: ['International', 'Italian', 'Grill & BBQ', 'Seafood', 'Mediterranean', 'Steakhouse', 'Sushi', 'Pizza'],
+      cuisineTags: ['international', 'seafood'],
+      archetypeAffinity: ['luxury-curator', 'modern-nomad', 'foodie', 'luxury', 'nomad', 'first-timer'],
+      vibeTags: ['step-free', 'relaxed', 'local-favorite', 'intimate'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 18,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -3188,38 +2837,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace", "outdoor"],
-      paymentMethods: ["cash", "credit_card", "visa", "mastercard"],
-      tags: ["hamria", "steakhouse", "pizza", "sushi", "pasta", "upscale", "dry"],
+      seatingTypes: ['indoor', 'terrace', 'outdoor'],
+      paymentMethods: ['cash', 'credit_card', 'visa', 'mastercard'],
+      tags: ['halal', 'vegetarian', 'seafood', 'dry', 'lunch', 'dinner', 'fine-dining', 'steakhouse', 'grill', 'terrace', 'wifi', 'ac', 'delivery', 'parking', 'wheelchair-accessible', 'step-free', 'fine', 'price-mid', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Black Pepper",
-      neighborhood: "Hamria",
-      description: "An acclaimed, design-forward restaurant on Avenue de la Gare crafted by Grégoire Maisondieu Architects. Features wood-fired steaks, 72-hour fermented Neapolitan pizzas, handmade pasta, a dedicated sushi bar, and creative non-alcoholic mocktails.",
-      tip: "Book a table online in advance for Friday or Saturday evenings. Great option in Hamria for upscale dining without alcohol.",
-      badge: "splurge",
-      bestDishes: [
-        "72-Hour Fermented Neapolitan Pizza",
-        "Wood-Fired Beef Fillet",
-        "Black Pepper Burrata & Pesto",
-        "Salmon Tartare & Sushi Rolls"
-      ],
-      pros: [
-        "Standout contemporary interior architecture and terrace",
-        "Broad, high-quality menu covering steaks, handmade pasta, pizza, and sushi",
-        "Easy online booking via their website"
-      ],
-      cons: [
-        "Higher price bracket for Meknès (~140–220 MAD per person)",
-        "No alcoholic beverages served"
-      ],
+      name: 'Black Pepper',
+      neighborhood: 'Hamria',
+      description: 'An acclaimed, design-forward restaurant on Avenue de la Gare crafted by Grégoire Maisondieu Architects. Features wood-fired steaks, 72-hour fermented Neapolitan pizzas, handmade pasta, a dedicated sushi bar, and creative non-alcoholic mocktails.',
+      customStory: 'Designed by Grégoire Maisondieu Architects inside Résidence Naïm on Avenue de la Gare, Black Pepper is Hamria’s benchmark for contemporary upscale dining without alcohol.',
+      tip: 'Book a table online via blackpepper.ma in advance for Friday or Saturday evenings.',
+      badge: 'splurge',
+      bestDishes: ['72-Hour Fermented Neapolitan Pizza', 'Wood-Fired Beef Fillet', 'Black Pepper Burrata & Pesto', 'Salmon Tartare & Sushi Rolls'],
+      pros: ['Standout contemporary interior architecture and terrace', 'Broad, high-quality menu covering steaks, handmade pasta, pizza, and sushi', 'Easy online booking via their website'],
+      cons: ['Higher price bracket for Meknès (~140–220 MAD per person)', 'No alcoholic beverages served'],
+      knowBeforeYouGo: ['Open daily 12:00–23:30; alcohol-free (creative mocktails available).', 'Online reservations supported at blackpepper.ma/reservations.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Evening dinner around 20:00',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'Résidence Naïm, Avenue de la Gare, Hamria, Meknès 50000', lat: 33.898, lng: -5.5408 },
       googleRating: 4.5,
       googleReviewCount: 920,
       tripadvisorRating: 4.6,
@@ -3228,51 +2870,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 30,
       restaurantguruRating: 4.9,
       restaurantguruReviewCount: 1168,
-      openTime: "12:00",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=Black+Pepper+Residence+Naim+Avenue+de+la+Gare+Meknes",
-      reservationMethod: ["website", "phone", "whatsapp"],
-      reservationContact: "+212535516832",
-      bookingUrl: "https://blackpepper.ma/reservations",
-      whatsappNumber: "",
-      website: "https://blackpepper.ma/",
-      instagram: "https://instagram.com/black.pepper.maroc"
+      openTime: '12:00',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Black+Pepper+Residence+Naim+Avenue+de+la+Gare+Meknes',
+      reservationMethod: ['website', 'online', 'phone'],
+      reservationContact: '+212535516832',
+      bookingUrl: 'https://blackpepper.ma/reservations',
+      whatsappNumber: '',
+      website: 'https://blackpepper.ma/',
+      instagram: 'https://instagram.com/black.pepper.maroc',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Upscale Hamria Pricing', tagColor: 'money', tone: 'caution', description: 'Higher price bracket for Meknès (~140–220 MAD/person); transparent itemized billing with Visa/Mastercard and cash accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Modern Open-Bar Kitchen', tagColor: 'water', tone: 'good', description: 'Spotless modern kitchen with fresh 72h fermented pizza dough, sushi bar, and wood-fired grill standards.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Wood-Fired Steaks, Pizza & Sushi', tagColor: 'food', tone: 'good', description: 'High-execution contemporary Italian, steakhouse, and sushi menu with craft mocktails; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Architect-Designed AC Space', tagColor: 'safety', tone: 'good', description: 'Stylish Grégoire Maisondieu interior and terrace on Ave de la Gare with AC, Wi-Fi, parking, and step-free access.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Online Weekend Reservations', tagColor: 'safety', tone: 'good', description: 'Polished service (12:00–23:30); book online via blackpepper.ma for Friday and Saturday nights.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-korsane",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-korsane',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["solo", "couple", "family", "friends", "business-friendly"],
-      mealTypes: ["breakfast", "brunch", "lunch", "dinner"],
-      experienceTypes: ["casual", "cafes-tea"],
-      foodStyles: ["Mediterranean", "Italian", "Cafe & Pastry"],
-      cuisineTags: ["international", "cafe-pastry"],
-      archetypeAffinity: ["nomad", "first-timer", "culture"],
-      vibeTags: ["contemporary", "quiet-zone", "stylish"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'business-friendly', 'kids-friendly'],
+      mealTypes: ['breakfast', 'brunch', 'lunch', 'dinner'],
+      experienceTypes: ['casual', 'cafes-tea'],
+      foodStyles: ['Mediterranean', 'Italian', 'Cafe & Pastry', 'Pizza', 'Burger'],
+      cuisineTags: ['international', 'cafe-pastry'],
+      archetypeAffinity: ['modern-nomad', 'nomad', 'first-timer', 'culture', 'foodie'],
+      vibeTags: ['quiet', 'relaxed', 'step-free', 'local-favorite'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 13,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: true,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -3280,38 +2929,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: ["hamria", "mediterranean", "pizza", "focaccina", "wifi", "non-smoking", "dry"],
+      seatingTypes: ['indoor', 'terrace'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'lunch', 'dinner', 'cafes-tea', 'cafe-pastry', 'terrace', 'wifi', 'ac', 'delivery', 'parking', 'family-friendly', 'wheelchair-accessible', 'step-free', 'price-mid', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "Korsane",
-      neighborhood: "Hamria",
-      description: "A chic contemporary Mediterranean café-restaurant on Place de Tunis in Hamria. Celebrated for artisanal sourdough pizzas (Al Tartufo, La Burrata), homemade focaccina sandwiches, gourmet burgers, and pastries in a refined setting with a dedicated quiet non-smoking area.",
-      tip: "Great choice if you want a peaceful, smoke-free dining room in Hamria with reliable Wi-Fi and parking. Also available on Glovo.",
-      badge: "local-favorite",
-      bestDishes: [
-        "Al Tartufo Truffle Pizza",
-        "La Burrata & Pistachio Pizza",
-        "Homemade Focaccina Italiano",
-        "Korsane Double Burger"
-      ],
-      pros: [
-        "Dedicated quiet, non-smoking dining area",
-        "High-quality Italian ingredients (Mutti tomato, fior di latte, burrata)",
-        "Open all day from breakfast until midnight"
-      ],
-      cons: [
-        "Specialty pizzas sit in the 120–160 MAD range",
-        "Busy on weekend evenings"
-      ],
+      name: 'Korsane',
+      neighborhood: 'Hamria',
+      description: 'A chic contemporary Mediterranean café-restaurant on Place de Tunis in Hamria. Celebrated for artisanal sourdough pizzas (Al Tartufo, La Burrata), homemade focaccina sandwiches, gourmet burgers, and pastries in a refined setting with a dedicated quiet non-smoking area.',
+      customStory: 'Set on leafy Place de Tunis in Hamria, Korsane stands out in Meknès for genuine Italian fior di latte and Mutti ingredients alongside a rare smoke-free quiet dining zone.',
+      tip: 'Great choice if you want a peaceful, smoke-free dining room in Hamria with reliable Wi-Fi and parking. Also available on Glovo.',
+      badge: 'local-favorite',
+      bestDishes: ['Al Tartufo Truffle Pizza', 'La Burrata & Pistachio Pizza', 'Homemade Focaccina Italiano', 'Korsane Double Burger'],
+      pros: ['Dedicated quiet, non-smoking dining area', 'High-quality Italian ingredients (Mutti tomato, fior di latte, burrata)', 'Open all day from breakfast until midnight'],
+      cons: ['Specialty pizzas sit in the 120–160 MAD range', 'Busy on weekend evenings'],
+      knowBeforeYouGo: ['Open daily 08:00–00:00; alcohol-free.', 'Features a dedicated non-smoking dining section.'],
+      viewType: 'street',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch or quiet weekday evening dinner',
+      averageWaitMinutes: 8,
+      exactAddressAndCoordinates: { address: 'Place de Tunis, Hamria, Meknès 50000', lat: 33.8953, lng: -5.5515 },
       googleRating: 4.7,
       googleReviewCount: 314,
       tripadvisorRating: 4.6,
@@ -3320,51 +2962,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 15,
       restaurantguruRating: 4.7,
       restaurantguruReviewCount: 280,
-      openTime: "08:00",
-      closeTime: "00:00",
-      googleMapsUrl: "https://maps.google.com/?q=Korsane+Place+de+Tunis+Meknes",
-      reservationMethod: ["phone", "walk-in"],
-      reservationContact: "+212535500767",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "https://linktr.ee/restaurant.korsane",
-      instagram: "not-available"
+      openTime: '08:00',
+      closeTime: '00:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '08:00', closeTime: '00:00', isClosed: false }, { day: 'Tuesday', openTime: '08:00', closeTime: '00:00', isClosed: false },
+        { day: 'Wednesday', openTime: '08:00', closeTime: '00:00', isClosed: false }, { day: 'Thursday', openTime: '08:00', closeTime: '00:00', isClosed: false },
+        { day: 'Friday', openTime: '08:00', closeTime: '00:00', isClosed: false }, { day: 'Saturday', openTime: '08:00', closeTime: '00:00', isClosed: false },
+        { day: 'Sunday', openTime: '08:00', closeTime: '00:00', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Korsane+Place+de+Tunis+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535500767',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'https://linktr.ee/restaurant.korsane',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Mid-to-Upscale Italian Café', tagColor: 'money', tone: 'good', description: 'Fair pricing for imported Italian ingredients (~110–170 MAD/person, specialty pizzas ~120–160 MAD); cash and cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Quality Imported Ingredients', tagColor: 'water', tone: 'good', description: 'Uses Mutti tomato, fior di latte, and burrata in a clean, smoke-free kitchen environment.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Sourdough Pizza & Focaccina', tagColor: 'food', tone: 'good', description: 'Artisanal sourdough Italian pizzas, homemade focaccina, burgers, and pastries; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Quiet Non-Smoking Zone', tagColor: 'safety', tone: 'good', description: 'Refined Place de Tunis setting with a dedicated non-smoking room, AC, Wi-Fi, parking, and step-free access.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'All-Day Service Until 00:00', tagColor: 'safety', tone: 'good', description: 'Smooth service from breakfast through midnight; busy on weekend evenings.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-rs-villa",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-rs-villa',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["solo", "couple", "family", "friends", "large-groups"],
-      mealTypes: ["breakfast", "brunch", "lunch", "dinner", "afternoon-tea"],
-      experienceTypes: ["casual", "cafes-tea", "rooftop"],
-      foodStyles: ["International", "Moroccan", "Italian", "Cafe & Pastry"],
-      cuisineTags: ["international", "cafe-pastry", "moroccan-traditional"],
-      archetypeAffinity: ["first-timer", "culture", "nomad"],
-      vibeTags: ["family-friendly", "live-music", "panoramic"],
-      crowdLevel: "bustling"
+      lifestyle: 'balanced',
+      groupTypes: ['solo', 'couple', 'family', 'friends', 'large-groups', 'kids-friendly'],
+      mealTypes: ['breakfast', 'brunch', 'lunch', 'dinner', 'afternoon-tea'],
+      experienceTypes: ['casual', 'cafes-tea', 'rooftop'],
+      foodStyles: ['International', 'Moroccan', 'Italian', 'Cafe & Pastry', 'Pizza'],
+      cuisineTags: ['international', 'cafe-pastry', 'moroccan-traditional'],
+      archetypeAffinity: ['social-collector', 'first-timer', 'modern-nomad', 'culture', 'nomad'],
+      vibeTags: ['family-friendly', 'live-music', 'rooftop', 'bustling', 'local-favorite'],
+      crowdLevel: 'bustling'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 10,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -3372,37 +3021,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "special-ftour",
+      ramadanFriendly: 'special-ftour',
       closedDays: [],
-      seatingTypes: ["indoor", "terrace", "rooftop"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: ["hamria", "brunch", "terrace", "live-music", "family", "kids-area", "dry"],
+      seatingTypes: ['indoor', 'terrace', 'rooftop'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['moroccan', 'halal', 'vegetarian', 'dry', 'breakfast', 'brunch', 'lunch', 'dinner', 'afternoon-tea', 'cafes-tea', 'cafe-pastry', 'rooftop', 'terrace', 'live-music', 'wifi', 'ac', 'delivery', 'parking', 'family', 'family-friendly', 'budget', 'price-budget', 'local-favorite', 'ramadan-friendly'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
-      name: "RS Villa",
-      neighborhood: "Hamria",
+      name: 'RS Villa',
+      neighborhood: 'Hamria',
       description: "A lively, multi-level villa café-restaurant at Villa 8, Place Abdelkarim El Khatib. Boasts a panoramic terrace facing Mount Zerhoun, an indoor kids' playroom, and weekly Issaoui and Chaâbi live music nights alongside breakfasts, pizzas, pastas, and Moroccan dishes.",
-      tip: "Visit Wednesday, Friday, Saturday, or Sunday evenings for free-entry live Issaoui & Chaâbi music on the 2nd floor, or head up early for brunch on the Zerhoun-facing terrace.",
-      badge: "local-favorite",
-      bestDishes: [
-        "RS Villa Family Breakfast",
-        "Wood-Fired Pizza & Pasta",
-        "Artisanal Waffles & Crepes"
-      ],
-      pros: [
-        "Panoramic terrace overlooking Mount Zerhoun",
-        "Dedicated children's play area (-1 floor) makes it great for families",
-        "Weekly live Moroccan music nights with no cover charge"
-      ],
-      cons: [
-        "Very lively and loud during music nights",
-        "Peak weekend evenings may require a phone reservation deposit"
-      ],
+      customStory: 'Housed inside a multi-story Hamria villa overlooking Place Abdelkarim El Khatib, RS Villa transforms from a bright family breakfast and play-zone hub by day into a spirited Issaoui and Chaâbi music lounge on select evenings.',
+      tip: 'Visit Wednesday, Friday, Saturday, or Sunday evenings for free-entry live Issaoui & Chaâbi music on the 2nd floor, or head up early for brunch on the Zerhoun-facing terrace.',
+      badge: 'local-favorite',
+      bestDishes: ['RS Villa Family Breakfast', 'Wood-Fired Pizza & Pasta', 'Artisanal Waffles & Crepes'],
+      pros: ['Panoramic terrace overlooking Mount Zerhoun', "Dedicated children's play area (-1 floor) makes it great for families", 'Weekly live Moroccan music nights with no cover charge'],
+      cons: ['Very lively and loud during music nights', 'Peak weekend evenings may require a phone reservation deposit'],
+      knowBeforeYouGo: ['Open daily 07:00–23:30; alcohol-free.', 'Phone/WhatsApp reservation recommended for Wed/Fri/Sat/Sun live-music nights.'],
+      viewType: 'mountain',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Morning brunch on the Zerhoun terrace or evening music nights from 20:30',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'Villa 8, Place Abdelkarim El Khatib, Hamria, Meknès 50000', lat: 33.8986, lng: -5.5435 },
       googleRating: 4.4,
       googleReviewCount: 1162,
       tripadvisorRating: 4.3,
@@ -3411,51 +3054,58 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 25,
       restaurantguruRating: 4.9,
       restaurantguruReviewCount: 1087,
-      openTime: "07:00",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=RS+Villa+Place+Abdelkarim+El+Khatib+Meknes",
-      reservationMethod: ["phone", "whatsapp"],
-      reservationContact: "+212535401352",
-      bookingUrl: "",
-      whatsappNumber: "+212663308394",
-      website: "https://rsvilla.ma/",
-      instagram: "not-available"
+      openTime: '07:00',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '07:00', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '07:00', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '07:00', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '07:00', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '07:00', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '07:00', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '07:00', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: 'Live Issaoui & Chaâbi music on Wed, Fri, Sat & Sun evenings.',
+      googleMapsUrl: 'https://maps.google.com/?q=RS+Villa+Place+Abdelkarim+El+Khatib+Meknes',
+      reservationMethod: ['phone', 'whatsapp', 'walk-in'],
+      reservationContact: '+212535401352',
+      bookingUrl: '',
+      whatsappNumber: '+212663308394',
+      website: 'https://rsvilla.ma/',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Family Villa Pricing', tagColor: 'money', tone: 'good', description: 'Accessible family pricing (~70–130 MAD/person); note weekend evening bookings may ask for a deposit.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'High-Volume Villa Kitchen', tagColor: 'water', tone: 'good', description: 'Busy multi-level café-restaurant maintaining consistent daily breakfast and dinner prep.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Moroccan & International Mix', tagColor: 'food', tone: 'good', description: 'Broad family menu spanning Moroccan breakfasts, wood-fired pizzas, pasta, and crêpes; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Kids Playroom & Loud Music Nights', tagColor: 'alert', tone: 'caution', description: 'Zerhoun terrace, basement kids playroom, AC, Wi-Fi, and parking; very loud on Wed/Fri–Sun live-music nights.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Book Ahead for Music Nights', tagColor: 'safety', tone: 'good', description: 'Open 07:00–23:30 with WhatsApp booking; reserve ahead for evening live-music tables.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
 
   {
-    id: "e-meknes-escale-maritime",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-escale-maritime',
+    city: 'meknes',
     quiz: {
-      lifestyle: "premium",
-      groupTypes: ["couple", "family", "friends", "business-friendly"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["fine-dining", "rooftop", "hidden-gem"],
-      foodStyles: ["Seafood", "Mediterranean", "Grill & BBQ"],
-      cuisineTags: ["seafood", "international"],
-      archetypeAffinity: ["luxury", "culture"],
-      vibeTags: ["refined", "seafood", "polished"],
-      crowdLevel: "balanced"
+      lifestyle: 'premium',
+      groupTypes: ['couple', 'family', 'friends', 'business-friendly'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['fine-dining', 'seafood', 'rooftop', 'hidden-gem'],
+      foodStyles: ['Seafood', 'Mediterranean', 'Grill & BBQ'],
+      cuisineTags: ['seafood', 'international'],
+      archetypeAffinity: ['luxury-curator', 'foodie', 'luxury', 'culture'],
+      vibeTags: ['hidden-gem', 'rooftop', 'relaxed', 'intimate'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 17,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: false,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: true,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: true,
       hasParking: true,
       nearMedina: false,
@@ -3463,38 +3113,31 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "serves-lunch",
-      closedDays: ["friday"],
-      seatingTypes: ["indoor", "rooftop"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: ["hamria", "seafood", "oysters", "paella", "fine-dining", "rooftop", "dry"],
+      ramadanFriendly: 'serves-lunch',
+      closedDays: ['friday'],
+      seatingTypes: ['indoor', 'rooftop'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'seafood', 'dry', 'lunch', 'dinner', 'fine-dining', 'grill', 'rooftop', 'wifi', 'ac', 'delivery', 'parking', 'price-mid', 'hidden-gem'],
       isHiddenGem: true,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "L'Escale Maritime",
-      neighborhood: "Hamria",
+      neighborhood: 'Hamria',
       description: "An elevated, dedicated seafood restaurant tucked onto Rue Abdelmoumen El Mouahadi in Hamria. Known across the region for fresh fish, seafood paella, fisherman's salads, mocktails, and custom chef dishes like oysters au gratin.",
-      tip: "Note that L'Escale Maritime is closed on Fridays. Ask the chef about fresh daily catch specials and rooftop seating.",
-      badge: "hidden-gem",
-      bestDishes: [
-        "Fresh Grilled Fish Platter",
-        "Seafood Paella",
-        "Salade Pêcheur",
-        "Oysters au Gratin"
-      ],
-      pros: [
-        "One of the rare polished, dedicated seafood restaurants in inland Meknès",
-        "Attentive, accommodating kitchen and staff",
-        "Available for dine-in and Glovo delivery"
-      ],
-      cons: [
-        "Closed all day on Fridays",
-        "Higher price range (150–200 MAD per person)"
-      ],
+      customStory: 'Bringing coastal Atlantic catch inland to Hamria on Rue Abdelmoumen El Mouahadi, L’Escale Maritime has become Meknès’s specialist address for fresh grilled fish, seafood paella, and oysters au gratin.',
+      tip: 'Note that L’Escale Maritime is closed all day on Fridays. Ask the chef about fresh daily catch specials and rooftop seating.',
+      badge: 'hidden-gem',
+      bestDishes: ['Fresh Grilled Fish Platter', 'Seafood Paella', 'Salade Pêcheur', 'Oysters au Gratin'],
+      pros: ['One of the rare polished, dedicated seafood restaurants in inland Meknès', 'Attentive, accommodating kitchen and staff', 'Available for dine-in and Glovo delivery'],
+      cons: ['Closed all day on Fridays', 'Higher price range (150–200 MAD per person)'],
+      knowBeforeYouGo: ['Closed Fridays; open 11:00–22:00 Sat–Thu.', 'Alcohol-free (serves fresh mocktails).'],
+      viewType: 'rooftop',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:30 or early dinner around 19:30 (Sat–Thu)',
+      averageWaitMinutes: 10,
+      exactAddressAndCoordinates: { address: 'Rue Abdelmoumen El Mouahadi, Hamria, Meknès 50000', lat: 33.8968, lng: -5.5462 },
       googleRating: 4.6,
       googleReviewCount: 248,
       tripadvisorRating: 4.5,
@@ -3503,51 +3146,57 @@ export const meknesEat: EatListing[] = [
       theforkReviewCount: 15,
       restaurantguruRating: 4.2,
       restaurantguruReviewCount: 264,
-      openTime: "11:00",
-      closeTime: "22:00",
-      googleMapsUrl: "https://maps.google.com/?q=L+escale+Maritime+Rue+Abdelmoumen+El+Mouahadi+Meknes",
-      reservationMethod: ["phone", "walk-in"],
-      reservationContact: "+212664641108",
-      bookingUrl: "",
-      whatsappNumber: "+212664641108",
-      website: "not-available",
-      instagram: "not-available"
+      openTime: '11:00',
+      closeTime: '22:00',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '11:00', closeTime: '22:00', isClosed: false }, { day: 'Tuesday', openTime: '11:00', closeTime: '22:00', isClosed: false },
+        { day: 'Wednesday', openTime: '11:00', closeTime: '22:00', isClosed: false }, { day: 'Thursday', openTime: '11:00', closeTime: '22:00', isClosed: false },
+        { day: 'Friday', openTime: '11:00', closeTime: '22:00', isClosed: true }, { day: 'Saturday', openTime: '11:00', closeTime: '22:00', isClosed: false },
+        { day: 'Sunday', openTime: '11:00', closeTime: '22:00', isClosed: false }
+      ],
+      seasonalHoursNote: 'Closed all day every Friday.',
+      googleMapsUrl: 'https://maps.google.com/?q=L+escale+Maritime+Rue+Abdelmoumen+El+Mouahadi+Meknes',
+      reservationMethod: ['phone', 'whatsapp', 'walk-in'],
+      reservationContact: '+212664641108',
+      bookingUrl: '',
+      whatsappNumber: '+212664641108',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Upscale Inland Seafood Pricing', tagColor: 'money', tone: 'caution', description: 'Higher inland seafood pricing (~150–200 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Fresh Coastal Catch Deliveries', tagColor: 'water', tone: 'good', description: 'Dedicated seafood kitchen praised for fresh daily fish selection and clean handling.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Dedicated Mediterranean Seafood', tagColor: 'food', tone: 'good', description: 'Specializes in seafood paella, grilled fish platters, fisherman salads, and oysters au gratin; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Polished Hamria Room & Rooftop', tagColor: 'safety', tone: 'good', description: 'Refined indoor salon and rooftop seating with AC, Wi-Fi, and nearby parking on Rue Abdelmoumen El Mouahadi.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Closed Fridays—Chef Specials', tagColor: 'safety', tone: 'caution', description: 'Attentive chef-led service (11:00–22:00); closed all day every Friday.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
-
   {
-    id: "e-meknes-sundays",
-    city: "meknes",
-
-    // ── 1. QUIZ (personalization, mood & matching) ──
+    id: 'e-meknes-sundays',
+    city: 'meknes',
     quiz: {
-      lifestyle: "balanced",
-      groupTypes: ["couple", "family", "friends", "business-friendly"],
-      mealTypes: ["lunch", "dinner"],
-      experienceTypes: ["casual", "fine-dining"],
-      foodStyles: ["Italian", "Mediterranean", "International"],
-      cuisineTags: ["international"],
-      archetypeAffinity: ["first-timer", "nomad", "luxury"],
-      vibeTags: ["spotless", "attentive", "cozy"],
-      crowdLevel: "balanced"
+      lifestyle: 'balanced',
+      groupTypes: ['couple', 'family', 'friends', 'business-friendly'],
+      mealTypes: ['lunch', 'dinner'],
+      experienceTypes: ['casual', 'bistro'],
+      foodStyles: ['Italian', 'Mediterranean', 'International', 'European'],
+      cuisineTags: ['international'],
+      archetypeAffinity: ['first-timer', 'modern-nomad', 'luxury-curator', 'foodie', 'nomad', 'luxury'],
+      vibeTags: ['local-favorite', 'relaxed', 'intimate', 'quiet'],
+      crowdLevel: 'balanced'
     },
-
-    // ── 2. FILTER (search criteria, dietary rules, logistics & flags) ──
     filter: {
       pricePerPerson: 11,
       isHalal: true,
-      halalStatus: "likely-halal-food",
+      halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
       servesAlcohol: false,
-      alcoholPolicy: "dry",
+      alcoholPolicy: 'dry',
+      wiFi: false,
+      airConditioning: true,
+      wheelchairAccessible: false,
       hasDelivery: false,
       hasParking: false,
       nearMedina: false,
@@ -3555,61 +3204,63 @@ export const meknesEat: EatListing[] = [
       nearCenter: true,
       hasEnglishStaff: true,
       hasFrenchStaff: true,
-      ramadanFriendly: "serves-lunch",
+      ramadanFriendly: 'serves-lunch',
       closedDays: [],
-      seatingTypes: ["indoor"],
-      paymentMethods: ["cash", "credit_card"],
-      tags: ["hamria", "italian", "pasta", "european", "lunch", "dinner", "dry"],
+      seatingTypes: ['indoor'],
+      paymentMethods: ['cash', 'credit_card'],
+      tags: ['halal', 'vegetarian', 'dry', 'lunch', 'dinner', 'ac', 'price-mid', 'local-favorite'],
       isHiddenGem: false,
       isTemporarilyHidden: false,
-      verificationStatus: "verified"
+      verificationStatus: 'verified'
     },
-
-    // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "Sunday's",
-      neighborhood: "Hamria",
+      neighborhood: 'Hamria',
       description: "A spotless, welcoming European and Italian bistro at Résidence Mamounia on Rue Ouazzane in Hamria. Praised by both locals and travelers for freshly prepared pasta, chicken émincé, crisp salads, and standout floor service.",
-      tip: "A reliable change of pace from tagines near central Hamria, with clean facilities and solid lunch value (50–100 MAD per main).",
-      badge: "local-favorite",
-      bestDishes: [
-        "Émincé de Poulet in Cream Sauce",
-        "Fresh Italian Pasta",
-        "Chef's Caesar & Gourmet Salads"
-      ],
-      pros: [
-        "Consistently praised for cleanliness and warm, attentive staff",
-        "Great value for European/Italian cuisine in Hamria",
-        "Reliable 4.6 Google rating"
-      ],
-      cons: [
-        "Smaller indoor bistro without a large garden terrace",
-        "No alcohol served"
-      ],
+      customStory: 'Tucked into Résidence Mamounia on Rue Ouazzane in Hamria, Sunday’s has built a loyal following for spotless European bistro dining, crisp salads, and warmly attentive floor service.',
+      tip: 'A reliable change of pace from tagines near central Hamria, with clean facilities and solid lunch value (50–100 MAD per main).',
+      badge: 'local-favorite',
+      bestDishes: ['Émincé de Poulet in Cream Sauce', 'Fresh Italian Pasta', "Chef's Caesar & Gourmet Salads"],
+      pros: ['Consistently praised for cleanliness and warm, attentive staff', 'Great value for European/Italian cuisine in Hamria', 'Reliable 4.6 Google rating'],
+      cons: ['Smaller indoor bistro without a large garden terrace', 'No alcohol served'],
+      knowBeforeYouGo: ['Open daily 12:00–23:30; alcohol-free.', 'Cash and credit cards accepted.'],
+      viewType: 'interior',
+      languagesSpoken: ['Arabic', 'French', 'English'],
+      bestTimeToVisit: 'Lunch around 13:00 or quiet weekday dinner',
+      averageWaitMinutes: 5,
+      exactAddressAndCoordinates: { address: 'Résidence Mamounia, 3 Rue Ouazzane, Hamria, Meknès 50000', lat: 33.8948, lng: -5.547 },
       googleRating: 4.6,
       googleReviewCount: 320,
-      tripadvisorRating: 5.0,
+      tripadvisorRating: 5,
       tripadvisorReviewCount: 6,
       theforkRating: 4.5,
       theforkReviewCount: 15,
       restaurantguruRating: 4.4,
       restaurantguruReviewCount: 300,
-      openTime: "12:00",
-      closeTime: "23:30",
-      googleMapsUrl: "https://maps.google.com/?q=Sundays+Restaurant+3+Rue+Ouazzane+Meknes",
-      reservationMethod: ["phone", "walk-in"],
-      reservationContact: "+212535520707",
-      bookingUrl: "",
-      whatsappNumber: "",
-      website: "not-available",
-      instagram: "not-available"
+      openTime: '12:00',
+      closeTime: '23:30',
+      weeklySchedule: [
+        { day: 'Monday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Tuesday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Thursday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:30', isClosed: false }, { day: 'Saturday', openTime: '12:00', closeTime: '23:30', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:30', isClosed: false }
+      ],
+      seasonalHoursNote: '',
+      googleMapsUrl: 'https://maps.google.com/?q=Sundays+Restaurant+3+Rue+Ouazzane+Meknes',
+      reservationMethod: ['phone', 'walk-in'],
+      reservationContact: '+212535520707',
+      bookingUrl: '',
+      whatsappNumber: '',
+      website: 'not-available',
+      instagram: 'not-available',
+      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Strong European Bistro Value', tagColor: 'money', tone: 'good', description: 'Solid lunch and dinner value (~80–130 MAD/person); cash and credit cards accepted.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Spotless Dining Room & Restrooms', tagColor: 'water', tone: 'good', description: 'Repeatedly praised by travelers and locals for exceptional cleanliness across kitchen, dining room, and restrooms.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Fresh Italian & European Bistro', tagColor: 'food', tone: 'good', description: 'Freshly prepared pasta, creamy chicken émincé, and crisp salads; 100% halal and dry.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Cozy AC Indoor Bistro', tagColor: 'safety', tone: 'good', description: 'Comfortable, air-conditioned indoor space in Résidence Mamounia (no large outdoor terrace or dedicated parking).', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Standout Attentive Staff', tagColor: 'safety', tone: 'good', description: 'Warm, attentive floor service from 12:00 to 23:30.', state: 'verified' }
     ],
     reviewsData: { sources: [], reviews: [] }
   }

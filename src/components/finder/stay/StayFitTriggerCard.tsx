@@ -97,11 +97,11 @@ export const StayFitTriggerCard: React.FC<StayFitTriggerCardProps> = ({
 
         <section
           aria-label={copy.trigger.eyebrow}
-          className="relative flex-1 min-w-0 overflow-hidden rounded-2xl border border-[#C9A84C]/55 bg-gradient-to-br from-[#142333] via-[#173042] to-[#1D3E54] p-4 sm:p-5 text-white shadow-[0_14px_34px_-12px_rgba(20,35,51,0.55)]"
+          className="relative flex-1 min-w-0 overflow-hidden mm-olive-widget !rounded-2xl p-4 sm:p-5 text-white"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full border border-[#C9A84C]/15"
+            className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full border border-white/15"
           />
 
           <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -183,7 +183,7 @@ export const StayFitTriggerCard: React.FC<StayFitTriggerCardProps> = ({
               <button
                 type="button"
                 onClick={onOpenResults}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#C85A32] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#b54e28] cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#C9A84C] px-4 py-2 text-xs sm:text-sm font-bold text-[#1F241D] shadow-sm transition-colors hover:bg-[#D4B55D] cursor-pointer whitespace-nowrap"
               >
                 {copy.trigger.ctaViewBreakdown}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -205,16 +205,16 @@ export const StayFitTriggerCard: React.FC<StayFitTriggerCardProps> = ({
 
       <section
         aria-label={copy.trigger.eyebrow}
-        className="relative flex-1 min-w-0 overflow-hidden rounded-2xl border border-[#C9A84C]/55 bg-gradient-to-br from-[#142333] via-[#173042] to-[#1D3E54] p-4 sm:p-5 lg:px-6 lg:py-5 text-white shadow-[0_16px_38px_-14px_rgba(20,35,51,0.58)]"
+        className="relative flex-1 min-w-0 overflow-hidden mm-olive-widget !rounded-2xl p-4 sm:p-5 lg:px-6 lg:py-5 text-white"
       >
         {/* Subtle Compass Arc Watermark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-[#C9A84C]/15"
+          className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/12"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full border border-[#C9A84C]/20"
+          className="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full border border-white/18"
         />
 
         <div className="relative z-10 space-y-4">
@@ -228,7 +228,7 @@ export const StayFitTriggerCard: React.FC<StayFitTriggerCardProps> = ({
               <h2 className="mt-1 font-display text-xl sm:text-2xl font-bold tracking-tight text-white text-balance">
                 {copy.trigger.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#E3DACB] max-w-2xl">
+              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-white/85 max-w-2xl">
                 {copy.trigger.subtitle}
               </p>
             </div>
@@ -237,7 +237,7 @@ export const StayFitTriggerCard: React.FC<StayFitTriggerCardProps> = ({
               <button
                 type="button"
                 onClick={onStartQuiz}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#C85A32] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#b54e28] cursor-pointer active:scale-98 whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#C9A84C] px-5 py-2.5 text-sm font-bold text-[#1F241D] shadow-sm transition-all hover:bg-[#D4B55D] cursor-pointer active:scale-98 whitespace-nowrap"
               >
                 <span>{copy.trigger.ctaStart}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -246,7 +246,7 @@ export const StayFitTriggerCard: React.FC<StayFitTriggerCardProps> = ({
               <button
                 type="button"
                 onClick={onStartQuickCheck}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#C9A84C]/55 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-all hover:bg-white/20 cursor-pointer active:scale-98 whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/12 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-all hover:bg-white/20 cursor-pointer active:scale-98 whitespace-nowrap"
               >
                 <Zap className="h-4 w-4 text-[#F5D782]" />
                 <span>{copy.trigger.ctaQuick}</span>
@@ -353,7 +353,7 @@ export const StayFitFloatingDock: React.FC<StayFitFloatingDockProps> = ({
             <button
               type="button"
               onClick={() => setMinimized(false)}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C9A84C]/65 bg-[#173042] px-4 py-2 text-xs font-bold text-white shadow-xl hover:bg-[#1e3d54] transition-colors cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C9A84C]/65 bg-[#4B582E] px-4 py-2 text-xs font-bold text-white shadow-xl hover:bg-[#5E6D3B] transition-colors cursor-pointer"
             >
               <Compass className="h-4 w-4 text-[#F5D782]" />
               <span className="tabular-nums">
@@ -363,7 +363,7 @@ export const StayFitFloatingDock: React.FC<StayFitFloatingDockProps> = ({
               </span>
             </button>
           ) : (
-            <div className="pointer-events-auto flex items-center justify-between gap-2.5 rounded-2xl border border-[#C9A84C]/60 bg-[#142333]/95 px-3.5 py-2.5 sm:px-4 sm:py-3 text-white shadow-[0_18px_40px_-10px_rgba(14,25,36,0.65)] backdrop-blur-md">
+            <div className="pointer-events-auto flex items-center justify-between gap-2.5 rounded-2xl border border-[#C9A84C]/55 bg-[#1F241D]/95 px-3.5 py-2.5 sm:px-4 sm:py-3 text-white shadow-[0_18px_40px_-10px_rgba(20,25,18,0.65)] backdrop-blur-md">
               <button
                 type="button"
                 onClick={isCompleted ? onOpenResults : onStartQuiz}
@@ -376,7 +376,7 @@ export const StayFitFloatingDock: React.FC<StayFitFloatingDockProps> = ({
                     </span>
                   </div>
                 ) : (
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C85A32] text-white shadow-xs">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5E6D3B] text-white shadow-xs">
                     <Compass className="h-5 w-5" />
                   </div>
                 )}
@@ -411,7 +411,7 @@ export const StayFitFloatingDock: React.FC<StayFitFloatingDockProps> = ({
                 <button
                   type="button"
                   onClick={isCompleted ? onOpenResults : onStartQuiz}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#C85A32] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#b54e28] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#C9A84C] px-3.5 py-2 text-xs font-bold text-[#1F241D] shadow-xs hover:bg-[#D4B55D] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>
                     {isCompleted ? copy.trigger.ctaViewBreakdown : copy.trigger.ctaStart}
