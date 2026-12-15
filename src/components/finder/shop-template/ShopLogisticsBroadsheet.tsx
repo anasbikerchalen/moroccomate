@@ -243,10 +243,7 @@ export const ShopHoursShippingStrip: React.FC<ShopHoursShippingStripProps> = ({
     <div className="space-y-8">
       {/* Opening Hours + Spoken Languages Broadsheet Strip */}
       {(hasHours || hasLanguages) && (
-        <div
-          id="shop-hours-section"
-          className="border-y border-[#DFD2BC] py-6 grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-8 items-start"
-        >
+        <div className="border-y border-[#DFD2BC] py-6 grid grid-cols-1 xl:grid-cols-[1.45fr_0.55fr] gap-8 items-start">
           {hasHours && todaySchedule && openingHours && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-3">

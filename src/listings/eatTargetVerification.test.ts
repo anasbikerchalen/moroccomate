@@ -242,5 +242,63 @@ test('public/sitemap.xml includes localized fr/es/de/ar URLs for all 31 Casablan
   }
 });
 
+test('public/sitemap.xml includes localized fr/es/de/ar URLs for all 28 Fes Sleep stays', () => {
+  const sitemapPath = resolve(process.cwd(), 'public', 'sitemap.xml');
+  const xml = readFileSync(sitemapPath, 'utf8');
+
+  const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  const blockByLoc = new Map<string, string>();
+  for (const block of urlBlocks) {
+    const locMatch = block.match(/<loc>([^<]+)<\/loc>/);
+    if (locMatch) blockByLoc.set(locMatch[1], block);
+  }
+
+  const fesSleepIndex = getPlaceIndex('fes', 'sleep');
+  assert.equal(fesSleepIndex.bySlug.size, 28, 'Expected 28 Fes sleep slugs');
+
+  for (const slug of fesSleepIndex.bySlug.keys()) {
+    for (const prefix of ['', '/fr', '/es', '/de', '/ar']) {
+      const stayLoc = `https://www.moroccanmate.com${prefix}/place/fes/sleep/${slug}`;
+      const block = blockByLoc.get(stayLoc);
+      assert.ok(block, `Missing localized Fes Stay URL in sitemap.xml: ${stayLoc}`);
+      assert.match(block, /hreflang="fr"/);
+      assert.match(block, /hreflang="es"/);
+      assert.match(block, /hreflang="de"/);
+      assert.match(block, /hreflang="ar"/);
+      assert.match(block, /hreflang="x-default"/);
+    }
+  }
+});
+
+test('public/sitemap.xml includes localized fr/es/de/ar URLs for all 30 Tangier Sleep stays', () => {
+  const sitemapPath = resolve(process.cwd(), 'public', 'sitemap.xml');
+  const xml = readFileSync(sitemapPath, 'utf8');
+
+  const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  const blockByLoc = new Map<string, string>();
+  for (const block of urlBlocks) {
+    const locMatch = block.match(/<loc>([^<]+)<\/loc>/);
+    if (locMatch) blockByLoc.set(locMatch[1], block);
+  }
+
+  const tangierSleepIndex = getPlaceIndex('tangier', 'sleep');
+  assert.equal(tangierSleepIndex.bySlug.size, 30, 'Expected 30 Tangier sleep slugs');
+
+  for (const slug of tangierSleepIndex.bySlug.keys()) {
+    for (const prefix of ['', '/fr', '/es', '/de', '/ar']) {
+      const stayLoc = `https://www.moroccanmate.com${prefix}/place/tangier/sleep/${slug}`;
+      const block = blockByLoc.get(stayLoc);
+      assert.ok(block, `Missing localized Tangier Stay URL in sitemap.xml: ${stayLoc}`);
+      assert.match(block, /hreflang="fr"/);
+      assert.match(block, /hreflang="es"/);
+      assert.match(block, /hreflang="de"/);
+      assert.match(block, /hreflang="ar"/);
+      assert.match(block, /hreflang="x-default"/);
+    }
+  }
+});
+
+
+
 
 

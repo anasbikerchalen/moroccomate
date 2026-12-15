@@ -37,6 +37,16 @@ import { chefchaouenSleepEs } from './sleep/chefchaouen.sleep.es';
 import { chefchaouenSleepDe } from './sleep/chefchaouen.sleep.de';
 import { chefchaouenSleepAr } from './sleep/chefchaouen.sleep.ar';
 
+import { fesSleepFr } from './sleep/fes.sleep.fr';
+import { fesSleepEs } from './sleep/fes.sleep.es';
+import { fesSleepDe } from './sleep/fes.sleep.de';
+import { fesSleepAr } from './sleep/fes.sleep.ar';
+
+import { tangierSleepFr } from './sleep/tangier.sleep.fr';
+import { tangierSleepEs } from './sleep/tangier.sleep.es';
+import { tangierSleepDe } from './sleep/tangier.sleep.de';
+import { tangierSleepAr } from './sleep/tangier.sleep.ar';
+
 export type {
   NonDefaultListingLang,
   TranslatableWorryOverride,
@@ -103,6 +113,20 @@ registerCityCategory({
   es: chefchaouenSleepEs,
   de: chefchaouenSleepDe,
   ar: chefchaouenSleepAr,
+});
+
+registerCityCategory({
+  fr: fesSleepFr,
+  es: fesSleepEs,
+  de: fesSleepDe,
+  ar: fesSleepAr,
+});
+
+registerCityCategory({
+  fr: tangierSleepFr,
+  es: tangierSleepEs,
+  de: tangierSleepDe,
+  ar: tangierSleepAr,
 });
 
 function hasSubstantiveCopy(override: ListingLocaleOverride | undefined): boolean {

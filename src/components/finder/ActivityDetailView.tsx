@@ -19,9 +19,13 @@ import PlaceReviewsSection from '../reviews/PlaceReviewsSection';
 import PlaceFAQSection from '../common/PlaceFAQSection';
 import { buildPlaceFaqs } from '../../data/seo/faqEngine';
 import { useAppLanguage } from '../../utils/localeRouting';
+import { getShopStatus } from '../../utils/timeEngine';
+import { extractHeroPlaceTypes } from '../../utils/listingHeroAspects';
 import type { ReviewSource } from '../../types/reviews';
 import { isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
+import { getPlaceUiCopy } from '../../data/placeUiI18n';
+import { StaggeredCamelSection } from './StaggeredCamelSection';
 
 const cityYoutubeMap: Record<string, string> = {
   marrakech: "0T2QZfUvF3I",   // Marrakech Medina 4K walking tour
@@ -42,6 +46,7 @@ interface ActivityDetailViewProps {
 
 export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
   const lang = useAppLanguage();
+  const ui = useMemo(() => getPlaceUiCopy(lang), [lang]);
   const { toggleBookmark, isBookmarked } = useSavedStore();
 
   // Active tab selection: 'experience', 'social', 'savvy'
@@ -179,6 +184,19 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
   const priceDisplay = entryPrice > 0 ? `${entryPrice} MAD` : price > 0 ? `${price} MAD` : 'Free Entry';
   const durationDisplay = durationMinutes >= 60 ? `~${Math.round(durationMinutes / 60)} hours` : `~${durationMinutes} mins`;
 
+  const liveStatus = useMemo(() => {
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const structured = Array.isArray(item?.openingHoursStructured)
+      ? item.openingHoursStructured.map((s: any) => ({
+          day: dayNames[s.dayOfWeek] || 'Daily',
+          hours: s.open && s.close ? `${s.open} - ${s.close}` : 'Closed',
+        }))
+      : openingHours || '';
+    return getShopStatus(structured, undefined, undefined, new Date(), lang);
+  }, [item?.openingHoursStructured, openingHours, lang]);
+
+  const isOpenNow = liveStatus.status === 'open' || liveStatus.status === 'closes_soon';
+
   const heroMetadata: HeroMetadataItem[] = [
     {
       id: 'location',
@@ -187,18 +205,28 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
       sublabel: neighborhood ? `· ${neighborhood}` : undefined,
     },
     {
-      id: 'category-price',
+      id: 'price-duration',
       icon: <Compass className="w-4 h-4 text-[#C85A32] shrink-0" />,
-      label: activityCategoryLabel,
-      sublabel: `· ${priceDisplay}`,
+      label: `${priceDisplay} · ${durationDisplay}`,
       tone: 'accent',
     },
-    {
-      id: 'duration',
-      icon: <Clock className="w-4 h-4 text-[#1F5A3B] shrink-0" />,
-      label: durationDisplay,
-      tone: 'open',
-    },
+    ...(liveStatus.status !== 'unknown'
+      ? [
+          {
+            id: 'hours',
+            icon: <Clock className={cn('w-4 h-4 shrink-0', isOpenNow ? 'text-[#1F5A3B]' : 'text-stone-500')} />,
+            label: liveStatus.label.replace(/^[🟢🟡🔵🟣🔴⚪]\s*/u, ''),
+            tone: (isOpenNow ? 'open' : 'closed') as 'open' | 'closed',
+          },
+        ]
+      : [
+          {
+            id: 'hours',
+            icon: <Clock className="w-4 h-4 text-[#1F5A3B] shrink-0" />,
+            label: durationDisplay,
+            tone: 'open' as const,
+          },
+        ]),
   ];
 
   const heroFeatures: HeroFeatureChip[] = [
@@ -397,6 +425,9 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
         categoryBadge={activityCategoryLabel}
         title={name}
         subtitle={shortValueProp || undefined}
+        listingData={item}
+        placeTypes={extractHeroPlaceTypes({ category: 'things', listing: item, lang })}
+        detailsTargetId="listing-details-start"
         storefrontBanner={item?.storefrontBanner || item?.ui?.storefrontBanner}
         metadata={heroMetadata}
         reviewsData={item?.reviewsData}
@@ -408,7 +439,12 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           directionsLabel: 'Get Directions',
           primaryAction: heroPrimaryAction,
           phone: contactPhone || undefined,
-          websiteUrl: ticketWebsite && officialWebsite ? officialWebsite : undefined,
+          websiteUrl: officialWebsite || undefined,
+          instagramUrl: item?.instagram && item.instagram !== 'not-available'
+            ? String(item.instagram).startsWith('http')
+              ? item.instagram
+              : `https://instagram.com/${String(item.instagram).replace(/^@/, '')}`
+            : undefined,
           isBookmarked: bookmarked,
           onToggleBookmark: handleToggleBookmark,
           onShare: handleShare,
@@ -425,6 +461,8 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
             : undefined,
         }}
       />
+
+      <div id="listing-details-start" className="scroll-mt-14" />
 
       {/* Sticky Section Navigator */}
       <ListingSectionNavigator
@@ -469,7 +507,6 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
             label: 'Prices & Hours',
             targetId: 'things-practical-section',
             icon: <Clock className="w-4 h-4" />,
-            isSideColumnDesktop: true,
             available: true,
           },
           {
@@ -491,10 +528,10 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Left Interactive Column (Tabs and content details) */}
-        <div className="lg:col-span-8 space-y-8">
+        <div className="space-y-10">
+
+        {/* Interactive Detail Tabs (Experience, Proof & Q&A, Savvy Score) */}
+        <div className="space-y-8">
           
           {/* Dynamic Interactive Navigation Tabs (Aesthetic Pairings) */}
           <div id="things-tabs-section" className="flex border-b border-stone-200 overflow-x-auto whitespace-nowrap">
@@ -766,12 +803,19 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           </AnimatePresence>
         </div>
 
-        {/* Right Cost & Logistics Sidebar (Levels E, F, H, M) */}
-        <div id="things-practical-section" className="lg:col-span-4 space-y-6">
-          
-          {/* Level E - Cost Card */}
-          <div className="bg-white border border-stone-200 rounded-[32px] p-6 shadow-sm">
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-4">Pricing & Entry</h3>
+        {/* Staggered Practical, Pricing & Access Sections */}
+        <div id="things-practical-section" className="space-y-10">
+
+          {/* Pricing & Entry (Offset Right + Left Camel Guide) */}
+          <StaggeredCamelSection
+            id="things-pricing-card"
+            align="right"
+            topic="hoursCost"
+            guideLabel={ui.sectionGuides.thingsRates}
+            tone="gold"
+          >
+            <div className="bg-white border border-stone-200 rounded-[32px] p-6 sm:p-7 shadow-sm">
+              <h3 className="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-4">Pricing & Entry</h3>
             
             <div className="mb-4">
               <span className="text-xs text-stone-400">Admission Fee</span>
@@ -814,14 +858,54 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
                 </span>
               </div>
             </div>
-          </div>
+            {(ticketWebsite || officialWebsite) && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 mt-4 border-t border-stone-100">
+                {ticketWebsite && (
+                  <a
+                    href={ticketWebsite}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-between bg-emerald-50 border border-emerald-100 text-emerald-800 hover:bg-emerald-100 rounded-2xl p-4 transition-all text-xs font-bold"
+                  >
+                    <div className="text-left">
+                      <p className="text-[9px] font-black uppercase tracking-widest opacity-80">Secure Booking</p>
+                      <p className="font-display font-bold text-emerald-900 text-sm">Pre-Book Tickets Online</p>
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-emerald-600 shrink-0" />
+                  </a>
+                )}
+                {officialWebsite && (
+                  <a
+                    href={officialWebsite}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-between bg-stone-50 border border-stone-200 text-stone-700 hover:bg-stone-100 rounded-2xl p-4 transition-all text-xs font-bold"
+                  >
+                    <div className="text-left">
+                      <p className="text-[9px] font-black uppercase tracking-widest opacity-60">Official Source</p>
+                      <p className="font-display font-bold text-stone-800 text-sm">Visit Website</p>
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-stone-500 shrink-0" />
+                  </a>
+                )}
+              </div>
+            )}
+            </div>
+          </StaggeredCamelSection>
 
-          {/* Level F - Medina / Local Navigation & Walking Difficulty */}
-          <div className="bg-white border border-stone-200 rounded-[32px] p-6 shadow-sm">
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-4 flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 text-[#C9A84C]" />
-              Navigating Medina Alleys
-            </h3>
+          {/* Navigating Medina Alleys & Map (Offset Left + Right Camel Guide) */}
+          <StaggeredCamelSection
+            id="things-navigation-card"
+            align="left"
+            topic="directions"
+            guideLabel={ui.sectionGuides.thingsNavigation}
+            tone="olive"
+          >
+            <div className="bg-white border border-stone-200 rounded-[32px] p-6 sm:p-7 shadow-sm">
+              <h3 className="text-[10px] font-black uppercase tracking-widest text-stone-400 mb-4 flex items-center gap-1.5">
+                <Navigation className="w-3.5 h-3.5 text-[#C9A84C]" />
+                Navigating Medina Alleys
+              </h3>
             
             <div className="space-y-4">
               {/* Embedded Interactive Google Map */}
@@ -884,12 +968,34 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
                   {energyLevel === 'intense' && 'Steep stone steps or rugged paths. Highly active pace.'}
                 </p>
               </div>
+              {googleMapsUrl && (
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between bg-[#C9A84C]/10 border border-[#C9A84C]/25 text-[#96700A] hover:bg-[#C9A84C]/15 rounded-2xl p-4 transition-all"
+                >
+                  <div className="text-left">
+                    <p className="text-[9px] font-black uppercase tracking-widest opacity-80">Navigate on device</p>
+                    <p className="font-display font-bold text-sm">Google Maps Route</p>
+                  </div>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+              )}
             </div>
-          </div>
+            </div>
+          </StaggeredCamelSection>
 
-          {/* Level H - Practical Pre-Departure Checklists */}
-          <div className="bg-white border border-stone-200 rounded-[32px] p-6 shadow-sm space-y-4">
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-stone-400">Practical Requirements</h3>
+          {/* Practical Requirements (Offset Right + Left Camel Guide) */}
+          <StaggeredCamelSection
+            id="things-requirements-card"
+            align="right"
+            topic="policies"
+            guideLabel={ui.sectionGuides.thingsRequirements}
+            tone="terracotta"
+          >
+            <div className="bg-white border border-stone-200 rounded-[32px] p-6 sm:p-7 shadow-sm space-y-4">
+              <h3 className="text-[10px] font-black uppercase tracking-widest text-stone-400">Practical Requirements</h3>
             
             <div className="space-y-2.5 text-xs text-stone-700">
               <div className="flex justify-between items-start py-1.5 border-b border-stone-50 gap-2">
@@ -934,58 +1040,12 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
                     : 'French, English & Arabic (Darija)'}
                 </span>
               </div>
+              </div>
             </div>
-          </div>
+          </StaggeredCamelSection>
 
-          {/* Level M - External Links / Maps CTA */}
-          {(googleMapsUrl || officialWebsite || ticketWebsite) && (
-            <div className="space-y-3">
-              {googleMapsUrl && (
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between bg-[#C9A84C]/10 border border-[#C9A84C]/25 text-[#96700A] hover:bg-[#C9A84C]/15 rounded-2xl p-4 transition-all"
-                >
-                  <div className="text-left">
-                    <p className="text-[9px] font-black uppercase tracking-widest opacity-80">Navigate on device</p>
-                    <p className="font-display font-bold text-sm">Google Maps Route</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              )}
-              {officialWebsite && (
-                <a
-                  href={officialWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between bg-stone-50 border border-stone-200 text-stone-700 hover:bg-stone-100 rounded-2xl p-4 transition-all text-xs font-bold"
-                >
-                  <div className="text-left">
-                    <p className="text-[9px] font-black uppercase tracking-widest opacity-60">Official Source</p>
-                    <p className="font-display font-bold text-stone-800 text-sm">Visit Website</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-stone-500" />
-                </a>
-              )}
-              {ticketWebsite && (
-                <a
-                  href={ticketWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between bg-emerald-50 border border-emerald-100 text-emerald-800 hover:bg-emerald-100 rounded-2xl p-4 transition-all text-xs font-bold"
-                >
-                  <div className="text-left">
-                    <p className="text-[9px] font-black uppercase tracking-widest opacity-80">Secure Booking</p>
-                    <p className="font-display font-bold text-emerald-900 text-sm">Pre-Book Tickets Online</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-emerald-600" />
-                </a>
-              )}
-            </div>
-          )}
         </div>
-      </div>
+        </div>
 
       {/* Dynamic Multi-Question FAQ */}
       {(() => {

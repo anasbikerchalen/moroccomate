@@ -590,12 +590,28 @@ export function toActivityListing(t: ThingToDoListing): ActivityListing {
     nearby_places: makeNearbyPlaces(t),
     media: makeMedia(t),
 
+    // Contact & Online Presence
+    officialWebsite: t.officialWebsite,
+    ticketWebsite: t.ticketWebsite,
+    website: t.officialWebsite || t.ticketWebsite,
+    contactPhone: t.contactPhone,
+    openingHoursStructured: t.openingHoursStructured,
+    storefrontBanner: t.storefrontBanner,
+
     // Trust & Reviews
     worries: resolveThingsWorries(t.worries),
     reviews: makeReviews(t),
     reviewsData: t.reviewsData,
     google_rating: t.googleRating,
     review_count: t.googleReviewCount ?? t.reviewCount,
+    googleRating: t.googleRating,
+    googleReviewCount: t.googleReviewCount ?? t.reviewCount,
+    tripadvisorRating: t.tripadvisorRating,
+    tripadvisorReviewCount: t.tripadvisorReviewCount,
+    viatorRating: t.viatorRating,
+    viatorReviewCount: t.viatorReviewCount,
+    getyourguideRating: t.getyourguideRating,
+    getyourguideReviewCount: t.getyourguideReviewCount,
 
     is_published: true,
 

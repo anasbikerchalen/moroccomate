@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getAllBlogArticles, getBlogArticleBySlug, getLocalizedArticleContent } from './index';
 import { resolveBlogPlace } from './placeResolver';
+import { resolveBlogPublicImagePath } from './imagePaths';
 import { buildBlogArticleSeo } from '../seo/seoEngine';
 import { SUPPORTED_LANGS } from '../../utils/localeRouting';
 
@@ -241,17 +242,19 @@ test('All 5 Agadir guides follow scannable H2/H3 structure with comparison table
 
 test('All hero and inline figure images exist in public/images/blog/', () => {
   const articles = getAllBlogArticles();
-  const publicBlogDir = path.resolve(process.cwd(), 'public', 'images', 'blog');
+  const publicDir = path.resolve(process.cwd(), 'public');
 
   for (const article of articles) {
-    const heroPath = path.join(publicBlogDir, `${article.heroImageKey}.jpg`);
+    const heroRel = resolveBlogPublicImagePath(article.heroImageKey).replace(/^\//, '');
+    const heroPath = path.join(publicDir, heroRel);
     assert.equal(fs.existsSync(heroPath), true, `Missing hero image file: ${heroPath}`);
 
     for (const lang of SUPPORTED_LANGS) {
       const loc = getLocalizedArticleContent(article, lang);
       for (const block of loc.blocks) {
         if (block.type === 'figure') {
-          const figPath = path.join(publicBlogDir, `${block.imageKey}.jpg`);
+          const figRel = resolveBlogPublicImagePath(block.imageKey).replace(/^\//, '');
+          const figPath = path.join(publicDir, figRel);
           assert.equal(fs.existsSync(figPath), true, `Missing figure image file: ${figPath}`);
         }
       }

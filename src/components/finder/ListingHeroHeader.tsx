@@ -1,13 +1,6 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from 'motion/react';
-import {
-  MapPin,
   Navigation,
   ChevronDown,
   Phone,
@@ -26,22 +19,27 @@ import {
   ExternalLink,
   CalendarCheck,
   Car,
+  ArrowDown,
 } from 'lucide-react';
+import logoImg from '../../assets/images/logo.png';
 import { cn } from '../../utils/cn';
 import type { PlaceReviewsData, ReviewSource } from '../../types/reviews';
 import type { StorefrontBannerConfig } from '../../listings/types';
-import { computePlaceReviewScore, hasPopulatedReviewsData } from '../../types/reviews';
 import PlatformIcon, { formatCompactCount } from '../reviews/PlatformIcon';
-import TagTooltip from './TagTooltip';
-import logoImg from '../../assets/images/logo.png';
 import {
   playTactileSound,
   prefersReducedMotion,
   spawnSaffronSparks,
 } from '../../utils/playfulFeedback';
 import { useAppLanguage } from '../../utils/localeRouting';
-import { getPlaceUiCopy, localizeMealType } from '../../data/placeUiI18n';
+import { getPlaceUiCopy } from '../../data/placeUiI18n';
 import { BookingComIcon, BookingComWordmark } from './BookingComLogo';
+import {
+  MASCOT_BY_CATEGORY,
+  computeHeroRatingsAndAspects,
+  extractHeroPlaceTypes,
+  getHeroCategoryCopy,
+} from '../../utils/listingHeroAspects';
 
 export type ListingHeroCategory = 'eat' | 'sleep' | 'things' | 'shop';
 
@@ -51,7 +49,7 @@ export interface HeroMetadataItem {
   label: string;
   sublabel?: string;
   tone?: 'default' | 'open' | 'closed' | 'accent';
-  /** Optional interactive schedule popover trigger (e.g., Eat weekly hours) */
+  /** Optional interactive schedule popover trigger (e.g., Eat / Shop / Things weekly hours) */
   onClick?: () => void;
   isExpanded?: boolean;
   popoverContent?: React.ReactNode;
@@ -70,7 +68,7 @@ export interface HeroActionConfig {
   directionsUrl: string;
   directionsLabel?: string;
   onDirectionsClick?: () => void;
-  /** Primary terracotta CTA (e.g. Book a Table, Direct Booking, Book Experience, Visit Website) */
+  /** Primary booking / visit CTA */
   primaryAction?: {
     label: string;
     href?: string;
@@ -83,7 +81,7 @@ export interface HeroActionConfig {
   phone?: string;
   onCopyPhone?: () => void;
   copiedPhone?: boolean;
-  /** Optional WhatsApp number (if not already used as primaryAction) */
+  /** Optional WhatsApp number */
   whatsappNumber?: string;
   /** Optional website URL */
   websiteUrl?: string;
@@ -108,13 +106,13 @@ export interface HeroActionConfig {
   };
   /** Promotes affiliateAction as the dominant primary CTA (used on Sleep pages for Stay22) */
   prioritizeAffiliateCta?: boolean;
-  /** Optional node rendered inside the Action Hub card above the primary CTA (e.g. Stay dates & price) */
+  /** Optional node rendered inside the Booking & Social card above the primary CTA (e.g. Stay dates & price) */
   actionHeaderNode?: React.ReactNode;
   /** Optional reassurance microcopy directly under the primary Stay booking CTA */
   bookingReassurance?: string;
-  /** Optional ref attached to the Action Hub card for scroll visibility detection */
+  /** Optional ref attached to the Booking & Social card for scroll visibility detection */
   actionCardRef?: React.Ref<HTMLDivElement>;
-  /** Optional interactive transport guide button (shown conditionally e.g. Jemaa el-Fna listings) */
+  /** Optional interactive transport guide button (e.g. Jemaa el-Fna listings) */
   moveAroundAction?: {
     label: string;
     onClick: () => void;
@@ -129,25 +127,30 @@ export interface ListingHeroHeaderProps {
   title: string;
   subtitle?: string;
   metadata: HeroMetadataItem[];
-  /** Strictly gated on populated reviewsData — hidden when empty or absent */
+  /** Strictly gated on populated reviewsData or root platform ratings */
   reviewsData?: PlaceReviewsData | null;
   activeReviewSource?: ReviewSource | null;
   onSelectReviewSource?: (source: ReviewSource | null) => void;
-  /** Feature attribute chips row with +N more collapse */
+  /** Kept for compatibility with callers */
   features?: HeroFeatureChip[];
-  /** Preserved "Served For" row (Eat meal types or equivalent) */
   servedFor?: string[];
   servedForLabel?: string;
-  /** Right-hand Action Hub card configuration */
+  /** Right-hand Booking, Directions & Website/Social card configuration */
   actions: HeroActionConfig;
-  /** Optional compact wide storefront fascia band displayed above the listing title */
+  /** Optional compact wide storefront fascia band displayed above the listing hero */
   storefrontBanner?: StorefrontBannerConfig;
   /** Optional secondary badge inside ratings card (e.g. "Top Rated" or "Verified") */
   highlightBadge?: string;
   /** Optional extra node under left column (e.g. SavvyBadge) */
   extraLeftNode?: React.ReactNode;
-  /** Optional full-width hero band rendered cleanly below the 12-column split */
+  /** Optional full-width node */
   bottomHeroNode?: React.ReactNode;
+  /** Raw listing object used to derive combined multi-source ratings, 4 aspect scores & specialty types */
+  listingData?: any;
+  /** Explicit place type / specialty labels (e.g. ['Moroccan', 'Pizza']) */
+  placeTypes?: string[];
+  /** Target element ID for auto-scroll jump below the hero (defaults to 'listing-details-start') */
+  detailsTargetId?: string;
   className?: string;
 }
 
@@ -205,6 +208,33 @@ const DEFAULT_CATEGORY_ICON: Record<ListingHeroCategory, React.ReactNode> = {
   shop: <ShoppingBag className="w-3.5 h-3.5 text-[#5E6D3B]" />,
 };
 
+const ASPECT_COLOR_THEMES = [
+  {
+    card: 'bg-[#F6F9F1] border-[#DAE3CB]',
+    score: 'text-[#3A4A20]',
+    track: 'bg-[#E1EAD4]',
+    bar: 'bg-[#5E6D3B]',
+  },
+  {
+    card: 'bg-[#FDF5F2] border-[#EED3C7]',
+    score: 'text-[#9A3B1E]',
+    track: 'bg-[#F3DDD3]',
+    bar: 'bg-[#C85A32]',
+  },
+  {
+    card: 'bg-[#FEF9EE] border-[#EDE0BE]',
+    score: 'text-[#87520C]',
+    track: 'bg-[#F4E6C5]',
+    bar: 'bg-[#C98A2B]',
+  },
+  {
+    card: 'bg-[#F2F7FB] border-[#CCE0EE]',
+    score: 'text-[#1D4B68]',
+    track: 'bg-[#D6E7F3]',
+    bar: 'bg-[#2C6B8E]',
+  },
+] as const;
+
 export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
   category,
   categoryBadge,
@@ -214,74 +244,57 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
   reviewsData,
   activeReviewSource,
   onSelectReviewSource,
-  features = [],
-  servedFor = [],
-  servedForLabel,
   actions,
   storefrontBanner,
   highlightBadge,
   extraLeftNode,
   bottomHeroNode,
+  listingData,
+  placeTypes,
+  detailsTargetId = 'listing-details-start',
   className,
 }) => {
   const lang = useAppLanguage();
   const ui = getPlaceUiCopy(lang);
-  const resolvedServedForLabel = servedForLabel || ui.hero.servedFor;
-  const [showAllFeatures, setShowAllFeatures] = useState(false);
+  const heroCopy = useMemo(() => getHeroCategoryCopy(category, lang), [category, lang]);
+  const reduceMotion = prefersReducedMotion();
+
   const [localCopiedLink, setLocalCopiedLink] = useState(false);
   const [localCopiedPhone, setLocalCopiedPhone] = useState(false);
 
-  // Interactive 3-layer SVG parallax via pointer position (compositor-only, zero re-renders)
-  const reduceMotion = prefersReducedMotion();
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 110, damping: 22 });
-  const smoothY = useSpring(pointerY, { stiffness: 110, damping: 22 });
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const isArmedRef = useRef(true);
+  const isJumpingRef = useRef(false);
+  const touchStartYRef = useRef<number | null>(null);
 
-  const atlasX = useTransform(smoothX, [-1, 1], [-8, 8]);
-  const atlasY = useTransform(smoothY, [-1, 1], [-4, 4]);
-  const medinaX = useTransform(smoothX, [-1, 1], [-16, 16]);
-  const medinaY = useTransform(smoothY, [-1, 1], [-7, 7]);
-  const palmsX = useTransform(smoothX, [-1, 1], [-24, 24]);
-  const palmsY = useTransform(smoothY, [-1, 1], [-10, 10]);
-
-  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (reduceMotion || e.pointerType !== 'mouse') return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    pointerX.set(nx);
-    pointerY.set(ny);
-  };
-
-  const handleHeroPointerLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-  };
-
-  // Strictly gate multi-platform ratings card on real populated reviewsData
-  const showRatingsCard = hasPopulatedReviewsData(reviewsData);
-
-  const { averageRating, totalCount } = useMemo(() => {
-    return computePlaceReviewScore(reviewsData || undefined);
-  }, [reviewsData]);
+  // Compute combined multi-source ratings + 4 category-specific aspects from real data
+  const ratingSummary = useMemo(
+    () =>
+      computeHeroRatingsAndAspects({
+        category,
+        listing: listingData,
+        reviewsData,
+        lang,
+      }),
+    [category, listingData, reviewsData, lang]
+  );
 
   // Smooth rating count-up on mount/change
-  const [displayRating, setDisplayRating] = useState<number>(averageRating);
+  const [displayRating, setDisplayRating] = useState<number>(ratingSummary.averageRating);
   useEffect(() => {
-    if (!showRatingsCard || reduceMotion || averageRating <= 0) {
-      setDisplayRating(averageRating);
+    if (!ratingSummary.hasRatings || reduceMotion || ratingSummary.averageRating <= 0) {
+      setDisplayRating(ratingSummary.averageRating);
       return;
     }
     let frame = 0;
-    const startVal = Math.max(1, averageRating - 0.9);
+    const startVal = Math.max(1, ratingSummary.averageRating - 0.8);
     const startTime = performance.now();
-    const duration = 520;
+    const duration = 450;
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setDisplayRating(startVal + (averageRating - startVal) * eased);
+      setDisplayRating(startVal + (ratingSummary.averageRating - startVal) * eased);
       if (t < 1) {
         frame = window.requestAnimationFrame(tick);
       }
@@ -289,13 +302,151 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
 
     frame = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frame);
-  }, [averageRating, showRatingsCard, reduceMotion]);
+  }, [ratingSummary.averageRating, ratingSummary.hasRatings, reduceMotion]);
 
-  const sources = reviewsData?.sources || [];
-  const compactTotal = formatCompactCount(totalCount) || (totalCount > 0 ? String(totalCount) : '');
+  // Resolve place specialty types (e.g., ['Moroccan', 'Pizza'])
+  const resolvedPlaceTypes = useMemo(() => {
+    if (Array.isArray(placeTypes) && placeTypes.length > 0) {
+      return placeTypes.slice(0, 3);
+    }
+    return extractHeroPlaceTypes({ category, listing: listingData, lang });
+  }, [placeTypes, category, listingData, lang]);
 
-  const visibleFeatures = showAllFeatures ? features : features.slice(0, 4);
-  const hiddenFeatureCount = Math.max(0, features.length - 4);
+  // Separate live hours/open-now status item from secondary metadata (location, price, etc.)
+  const openStatusItem = useMemo(
+    () =>
+      metadata.find(
+        (m) =>
+          m.id === 'hours' ||
+          m.id === 'checkin' ||
+          m.tone === 'open' ||
+          m.tone === 'closed' ||
+          Boolean(m.popoverContent)
+      ),
+    [metadata]
+  );
+
+  const secondaryMetadata = useMemo(
+    () => metadata.filter((m) => m !== openStatusItem),
+    [metadata, openStatusItem]
+  );
+
+  // Scroll cleanly past the separated hero section into the listing body
+  const scrollToDetails = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const targetEl =
+      document.getElementById(detailsTargetId) ||
+      (sectionRef.current?.nextElementSibling as HTMLElement | null);
+    if (!targetEl) return;
+
+    const headerEl = document.querySelector('header');
+    const headerHeight = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 56;
+    const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerHeight);
+
+    isArmedRef.current = false;
+    isJumpingRef.current = true;
+
+    window.scrollTo({
+      top,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+
+    window.setTimeout(() => {
+      isJumpingRef.current = false;
+    }, 780);
+  }, [detailsTargetId, reduceMotion]);
+
+  // First-scroll auto-jump listener (re-arms cleanly when user scrolls back to top)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    isArmedRef.current = window.scrollY <= 36;
+
+    const handleScroll = () => {
+      if (window.scrollY <= 12) {
+        isArmedRef.current = true;
+      } else if (window.scrollY > 140) {
+        isArmedRef.current = false;
+      }
+    };
+
+    const isInteractiveOrBlocked = (target: EventTarget | null) => {
+      if (document.body.style.overflow === 'hidden') return true;
+      const el = target as HTMLElement | null;
+      if (!el) return false;
+      if (el.closest('input, select, textarea, button, a, [role="dialog"], [data-schedule-container="true"]')) {
+        return true;
+      }
+      if (sectionRef.current?.querySelector('[data-schedule-container="true"] button[aria-expanded="true"]')) {
+        return true;
+      }
+      return false;
+    };
+
+    const canAutoJumpOnViewport = () => {
+      if (reduceMotion || isJumpingRef.current || !isArmedRef.current) return false;
+      if (window.scrollY > 44) return false;
+      const section = sectionRef.current;
+      if (!section) return false;
+      const rect = section.getBoundingClientRect();
+      return rect.bottom > window.innerHeight * 0.55 && rect.bottom <= window.innerHeight * 1.18;
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      if (e.deltaY <= 10) return;
+      if (isInteractiveOrBlocked(e.target)) return;
+      if (!canAutoJumpOnViewport()) return;
+
+      e.preventDefault();
+      scrollToDetails();
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        touchStartYRef.current = null;
+        return;
+      }
+      touchStartYRef.current = e.touches[0].clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (touchStartYRef.current === null || e.touches.length !== 1) return;
+      const deltaY = touchStartYRef.current - e.touches[0].clientY;
+      if (deltaY <= 34) return;
+      if (isInteractiveOrBlocked(e.target)) return;
+      if (!canAutoJumpOnViewport()) return;
+
+      touchStartYRef.current = null;
+      scrollToDetails();
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'PageDown' && e.key !== ' ') return;
+      if (isInteractiveOrBlocked(e.target)) return;
+      if (!canAutoJumpOnViewport()) return;
+
+      e.preventDefault();
+      scrollToDetails();
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [reduceMotion, scrollToDetails]);
+
+  const sources = ratingSummary.sources;
+  const compactTotal =
+    formatCompactCount(ratingSummary.totalCount) ||
+    (ratingSummary.totalCount > 0 ? String(ratingSummary.totalCount) : '');
 
   const cleanPhoneForTel = actions.phone ? actions.phone.replace(/[^0-9+]/g, '') : '';
   const cleanWhatsApp = actions.whatsappNumber ? actions.whatsappNumber.replace(/[^0-9]/g, '') : '';
@@ -340,33 +491,72 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
     const reviewsEl = document.getElementById('traveler-reviews-heading');
     if (reviewsEl) {
       reviewsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      scrollToDetails();
     }
   };
 
   const resolvedHighlightBadge =
-    highlightBadge || (showRatingsCard && averageRating >= 4.4 ? ui.hero.topRated : undefined);
+    highlightBadge ||
+    (ratingSummary.hasRatings && ratingSummary.averageRating >= 4.5 ? ui.hero.topRated : undefined);
 
+  const heroBgSrc = MASCOT_BY_CATEGORY[category];
   const bannerBg = storefrontBanner?.backgroundColor || '#173042';
   const bannerAccent = storefrontBanner?.accentColor || '#C9A84C';
   const hasBannerZoom = Boolean(storefrontBanner?.logoZoom && storefrontBanner.logoZoom !== 1);
 
+  const isBookingCom = Boolean(actions.affiliateAction?.href.toLowerCase().includes('booking.com'));
+  const isWalkInMuted = actions.primaryAction?.variant === 'muted';
+  const hasDominantConversion = Boolean(
+    (actions.prioritizeAffiliateCta && actions.affiliateAction) ||
+      (actions.primaryAction && !isWalkInMuted) ||
+      (!actions.primaryAction && actions.affiliateAction)
+  );
+
+  const hasWebsiteOrSocialLinks = Boolean(
+    actions.websiteUrl || actions.instagramUrl || cleanWhatsApp || cleanPhoneForTel
+  );
+
   return (
     <section
-      onPointerMove={handleHeroPointerMove}
-      onPointerLeave={handleHeroPointerLeave}
+      ref={sectionRef}
       className={cn(
-        'relative w-full overflow-x-clip border-b border-[#E6DCCB] bg-gradient-to-b from-[#FFFDF9] via-[#FAF7F2] to-[#F5EFE6] shadow-[0_12px_34px_-14px_rgba(31,36,29,0.06)] z-20',
+        'relative w-full lg:min-h-[calc(100svh-120px)] flex flex-col justify-between overflow-x-clip border-b border-[#DFD3C1] bg-[#FAF7F2] z-20',
         className
       )}
     >
-      {/* Storefront Wide Identity Band (compact fascia directly above title) */}
+      {/* Desktop Whole-Section Full-Bleed Background Illustration (Camel standing ONLY on Left, calm warm plaster on Right) */}
+      <div
+        className="pointer-events-none select-none hidden lg:block absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <img
+          src={heroBgSrc}
+          alt={heroCopy.mascotAlt(title)}
+          referrerPolicy="no-referrer"
+          loading="eager"
+          decoding="async"
+          className="w-full h-full object-cover object-left"
+        />
+        {/* Soft readability scrim ONLY behind the right column */}
+        <div
+          className="absolute inset-y-0 right-0 w-[64%] bg-gradient-to-l from-[#FAF7F2]/92 via-[#FAF7F2]/70 to-transparent"
+          aria-hidden="true"
+        />
+        {/* Gentle bottom fade into the scroll cue strip */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FAF7F2]/85 to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Storefront Wide Identity Band (ultra-compact fascia only when storefront banner is configured) */}
       {storefrontBanner?.logoUrl && (
         <div
-          className="relative w-full h-[74px] sm:h-[92px] overflow-hidden flex items-center justify-center border-t border-white/10"
+          className="relative z-10 w-full h-[40px] sm:h-[46px] overflow-hidden flex items-center justify-center border-t border-white/10 shrink-0"
           style={{ backgroundColor: bannerBg }}
           aria-label={storefrontBanner.alt || ui.hero.storefrontBannerAlt(title)}
         >
-          {/* Subtle architectural side-edge depth */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -377,14 +567,15 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
           />
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 3 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 flex items-center justify-center w-full h-full px-4"
           >
             <img
               src={storefrontBanner.logoUrl}
               alt={storefrontBanner.alt || ui.hero.storefrontBannerAlt(title)}
+              referrerPolicy="no-referrer"
               loading="eager"
               decoding="async"
               style={
@@ -395,13 +586,12 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
               className={cn(
                 'w-auto object-contain select-none pointer-events-none',
                 hasBannerZoom
-                  ? 'h-[68px] sm:h-[86px] max-w-none'
-                  : 'h-[52px] sm:h-[66px] max-w-[260px] sm:max-w-[360px]'
+                  ? 'h-[36px] sm:h-[42px] max-w-none'
+                  : 'h-[30px] sm:h-[36px] max-w-[200px] sm:max-w-[260px]'
               )}
             />
           </motion.div>
 
-          {/* Crisp brass / storefront trim hairline separating fascia from cream hero */}
           <div
             className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px]"
             style={{
@@ -412,920 +602,678 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
         </div>
       )}
 
-      {/* Lower Hero Canvas (Skyline Watermark + Content) */}
-      <div className="relative w-full">
-        {/* Interactive 3-Layer Moroccan Skyline, Atlas Ridge & Palm Silhouette Watermark */}
+      {/* Mobile & Tablet Top Full-Bleed Scene Strip (Camel cleanly visible before content stack) */}
+      <div className="relative z-10 lg:hidden w-full h-[190px] sm:h-[230px] overflow-hidden shrink-0">
+        <img
+          src={heroBgSrc}
+          alt={heroCopy.mascotAlt(title)}
+          referrerPolicy="no-referrer"
+          loading="eager"
+          decoding="async"
+          className="w-full h-full object-cover object-left"
+        />
         <div
-          className="pointer-events-none select-none absolute inset-y-0 right-0 w-full md:w-[56%] overflow-hidden opacity-[0.10]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/65 to-transparent"
           aria-hidden="true"
-        >
-          <svg
-            viewBox="0 0 800 320"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-full w-full object-cover object-right-bottom"
-            preserveAspectRatio="xMaxYMax slice"
-          >
-            {/* Layer 1: Distant Atlas mountain contour */}
-            <motion.g style={reduceMotion ? undefined : { x: atlasX, y: atlasY }}>
-              <path
-                d="M40 320 L185 215 L295 258 L445 148 L605 228 L725 170 L820 220 L820 320 Z"
-                fill="#E3D2B8"
-              />
-            </motion.g>
+        />
+      </div>
 
-            {/* Layer 2: Midground Medina rooftop & Koutoubia Minaret */}
-            <motion.g style={reduceMotion ? undefined : { x: medinaX, y: medinaY }}>
-              <path
-                d="M280 320 L280 262 L322 262 L322 246 L360 246 L360 268 L412 268 L412 240 L458 240 L458 272 L520 272 L520 250 L566 250 L566 266 L622 266 L622 232 L640 232 L640 210 L654 196 L668 210 L668 232 L686 232 L686 268 L748 268 L748 250 L800 250 L800 320 Z"
-                fill="#D4BEA0"
-              />
-              <g fill="#C8AF8C">
-                <rect x="650" y="92" width="44" height="176" rx="2" />
-                <rect x="658" y="64" width="28" height="28" rx="1" />
-                <path d="M658 64 Q672 46 686 64 Z" />
-                <line x1="672" y1="38" x2="672" y2="52" stroke="#C8AF8C" strokeWidth="2.5" />
-                <circle cx="672" cy="44" r="3" />
-                <circle cx="672" cy="38" r="2" />
-                <rect x="662" y="114" width="8" height="16" rx="4" fill="#FAF6EC" opacity="0.55" />
-                <rect x="674" y="114" width="8" height="16" rx="4" fill="#FAF6EC" opacity="0.55" />
-                <rect x="665" y="148" width="14" height="22" rx="7" fill="#FAF6EC" opacity="0.45" />
-              </g>
-            </motion.g>
-
-            {/* Layer 3: Foreground Palm Trees */}
-            <motion.g style={reduceMotion ? undefined : { x: palmsX, y: palmsY }}>
-              <g fill="#C9B08D">
-                <path d="M512 272 Q518 220 515 178 L522 178 Q526 220 520 272 Z" />
-                <path d="M518 180 Q490 165 476 184 Q498 178 518 184 Z" />
-                <path d="M518 180 Q498 150 486 156 Q504 166 518 180 Z" />
-                <path d="M519 180 Q536 152 552 160 Q536 168 519 180 Z" />
-                <path d="M519 182 Q548 172 560 190 Q538 184 519 184 Z" />
-              </g>
-              <g fill="#C9B08D">
-                <path d="M578 272 Q574 232 576 202 L582 202 Q582 232 584 272 Z" />
-                <path d="M579 204 Q556 192 545 208 Q563 203 579 207 Z" />
-                <path d="M579 204 Q566 180 555 186 Q570 194 579 204 Z" />
-                <path d="M580 204 Q598 182 612 189 Q596 196 580 204 Z" />
-                <path d="M580 206 Q604 198 614 214 Q596 208 580 208 Z" />
-              </g>
-            </motion.g>
-          </svg>
-        </div>
-
-        {/* Inner Hero Content */}
-        {(() => {
-          const heroHeadingBlock = (
-            <div className="space-y-3">
-              {/* Editorial Category Kicker (Zero-Pill) */}
-              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5E6D3B]">
-                <span className="h-px w-5 bg-[#C9A84C] shrink-0" aria-hidden="true" />
-                <span className="inline-flex items-center gap-1.5">
-                  {DEFAULT_CATEGORY_ICON[category]}
-                  <span>{categoryBadge}</span>
-                </span>
-              </div>
-
-              <h1
-                className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1F241D] tracking-[-0.02em] leading-[1.08] max-w-4xl"
-                style={{ textWrap: 'balance' }}
-              >
-                {title}
-              </h1>
-
-              {subtitle && (
-                <p className="text-sm sm:text-[15px] text-[#615B52] max-w-2xl leading-relaxed">
-                  {subtitle}
-                </p>
-              )}
-
-              {/* Clean Inline Metadata Strip with Vertical Hairlines */}
-              {metadata.length > 0 && (
-                <div className="flex flex-wrap items-center gap-y-2 gap-x-3 pt-0.5 text-[13px] sm:text-sm text-[#3F372E]">
-                  {metadata.map((item, index) => {
-                    const isClickable = Boolean(item.onClick);
-                    const textColorClass =
-                      item.tone === 'open'
-                        ? 'text-[#1F5A3B] font-semibold'
-                        : item.tone === 'closed'
-                          ? 'text-stone-600 font-medium'
-                          : item.tone === 'accent'
-                            ? 'text-[#142333] font-semibold'
-                            : 'text-[#2D261E] font-medium';
-
-                    return (
-                      <React.Fragment key={item.id}>
-                        {index > 0 && (
-                          <span className="h-3.5 w-px bg-[#DFD3C1] hidden sm:inline-block" aria-hidden="true" />
-                        )}
-                        <div
-                          className="relative inline-flex items-center"
-                          data-schedule-container={item.popoverContent ? 'true' : undefined}
-                        >
-                          {isClickable ? (
-                            <button
-                              type="button"
-                              onClick={item.onClick}
-                              aria-expanded={item.isExpanded}
-                              className={cn(
-                                'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -mx-2 -my-1 hover:bg-white/75 transition-colors cursor-pointer whitespace-nowrap',
-                                textColorClass
-                              )}
-                              title={ui.hero.clickScheduleTitle}
-                            >
-                              {item.icon}
-                              <span>{item.label}</span>
-                              {item.sublabel && (
-                                <span className="text-[#6B6156] font-normal text-xs">{item.sublabel}</span>
-                              )}
-                              <ChevronDown
-                                className={cn(
-                                  'w-3.5 h-3.5 text-[#6B6156] transition-transform duration-200',
-                                  item.isExpanded && 'rotate-180 text-[#1F5A3B]'
-                                )}
-                              />
-                            </button>
-                          ) : (
-                            <span className={cn('inline-flex items-center gap-1.5', textColorClass)}>
-                              {item.icon}
-                              <span>{item.label}</span>
-                              {item.sublabel && (
-                                <span className="text-[#6B6156] font-normal text-xs">{item.sublabel}</span>
-                              )}
-                            </span>
-                          )}
-
-                          {item.popoverContent && (
-                            <AnimatePresence>{item.isExpanded && item.popoverContent}</AnimatePresence>
-                          )}
-                        </div>
-                      </React.Fragment>
-                    );
-                  })}
-                </div>
-              )}
+      {/* Main Centered Stage */}
+      <div className="relative z-10 flex-1 flex items-center w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-2 sm:py-3 lg:py-2.5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+            {/* ───────────────────────────────────────────────────────
+                LEFT COLUMN (DESKTOP): OPEN STAGE OVER THE BACKGROUND CAMEL
+            ─────────────────────────────────────────────────────── */}
+            <div className="hidden lg:flex lg:col-span-5 flex-col items-start justify-end min-h-[240px]">
+              {extraLeftNode && <div className="mt-auto">{extraLeftNode}</div>}
             </div>
-          );
 
-          const featureChipsBlock = features.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5" id="listing-hero-features-row">
-              {visibleFeatures.map((feat) => {
-                const iconBoxTone =
-                  feat.tone === 'emerald'
-                    ? 'bg-emerald-500/12 text-emerald-800'
-                    : feat.tone === 'amber'
-                      ? 'bg-amber-500/15 text-amber-900'
-                      : feat.tone === 'sky'
-                        ? 'bg-sky-500/12 text-sky-800'
-                        : feat.tone === 'purple'
-                          ? 'bg-purple-500/12 text-purple-800'
-                          : 'bg-[#142333]/[0.06] text-[#2D261E]';
-
-                const specEl = (
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-1.5 text-xs font-medium text-[#2D261E] whitespace-nowrap transition-opacity duration-150',
-                      feat.tooltip && 'cursor-help underline decoration-dotted decoration-[#C9B99F] underline-offset-4 hover:text-[#142333]'
-                    )}
-                  >
-                    {feat.icon && (
-                      <span
-                        className={cn(
-                          'inline-flex items-center justify-center w-5 h-5 rounded-md shrink-0',
-                          iconBoxTone
-                        )}
-                        aria-hidden="true"
-                      >
-                        {feat.icon}
-                      </span>
-                    )}
-                    <span>{feat.label}</span>
-                  </span>
-                );
-
-                return feat.tooltip ? (
-                  <TagTooltip key={feat.id} content={feat.tooltip}>
-                    {specEl}
-                  </TagTooltip>
-                ) : (
-                  <React.Fragment key={feat.id}>{specEl}</React.Fragment>
-                );
-              })}
-
-              {hiddenFeatureCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllFeatures((prev) => !prev)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#9A4722] hover:text-[#142333] transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <span>{showAllFeatures ? ui.hero.showLess : ui.hero.plusMore(hiddenFeatureCount)}</span>
-                  <ChevronDown
-                    className={cn(
-                      'w-3.5 h-3.5 transition-transform duration-200',
-                      showAllFeatures && 'rotate-180'
-                    )}
-                  />
-                </button>
-              )}
-            </div>
-          ) : null;
-
-          const utilityInlineStrip = (
-            <div className="pt-3 border-t border-[#EAE0CF] flex flex-wrap items-center justify-between gap-2">
-              {/* Contact & External Links — quiet editorial ghost controls */}
-              <div className="flex flex-wrap items-center gap-1 min-w-0">
-                {cleanPhoneForTel && (
-                  <div className="inline-flex items-center h-9 rounded-lg bg-[#FAF6EE]/90 border border-[#E5D9C4] overflow-hidden shrink-0">
-                    <a
-                      href={`tel:${cleanPhoneForTel}`}
-                      className="inline-flex items-center gap-1.5 h-full px-2.5 hover:bg-[#142333]/[0.05] text-[#173D2A] text-xs font-semibold transition-colors whitespace-nowrap"
-                      title={ui.hero.callTargetTitle(actions.phone || '')}
-                    >
-                      <Phone className="w-3.5 h-3.5 shrink-0" />
-                      <span>{ui.hero.call}</span>
-                    </a>
-                    <span className="w-px h-4 bg-[#DFD2BC]" aria-hidden="true" />
-                    <button
-                      type="button"
-                      onClick={handleCopyPhoneClick}
-                      aria-label={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
-                      title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
-                      className="inline-flex items-center justify-center w-8 h-full hover:bg-[#142333]/[0.05] text-[#5E5448] hover:text-[#142333] transition-colors cursor-pointer"
-                    >
-                      {isPhoneCopied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5 shrink-0" />
-                      )}
-                    </button>
-                  </div>
-                )}
-
-                {cleanWhatsApp && (
-                  <a
-                    href={`https://wa.me/${cleanWhatsApp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-emerald-50/90 text-[#126E5B] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
-                    title={ui.hero.messageWhatsAppTitle}
-                  >
-                    <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
-                    <span>{ui.hero.whatsapp}</span>
-                  </a>
-                )}
-
-                {actions.websiteUrl && (
-                  <a
-                    href={actions.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-[#142333]/[0.05] text-[#2D261E] hover:text-[#142333] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
-                    title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
-                  >
-                    <Globe className="w-3.5 h-3.5 text-[#5E5448] shrink-0" />
-                    <span>{ui.hero.website}</span>
-                  </a>
-                )}
-
-                {actions.instagramUrl && (
-                  <a
-                    href={actions.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-rose-50/75 text-[#881B40] text-xs font-medium transition-colors whitespace-nowrap shrink-0"
-                    title={ui.hero.openInstagramTitle}
-                  >
-                    <Instagram className="w-3.5 h-3.5 text-[#D62966] shrink-0" />
-                    <span>{ui.hero.instagram}</span>
-                  </a>
-                )}
-              </div>
-
-              {/* Personal Quick Actions — Save & Share */}
-              <div className="flex items-center gap-1.5 shrink-0 ms-auto">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    const willBookmark = !actions.isBookmarked;
-                    actions.onToggleBookmark();
-                    if (willBookmark) {
-                      playTactileSound('sparkle');
-                      spawnSaffronSparks(e.currentTarget, 14);
-                    } else {
-                      playTactileSound('tick');
-                    }
-                  }}
-                  id="listing-btn-save-to-list"
-                  className={cn(
-                    'inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold border transition-all duration-150 cursor-pointer active:scale-95 whitespace-nowrap shrink-0',
-                    actions.isBookmarked
-                      ? 'bg-[#5E6D3B] text-white border-[#5E6D3B] shadow-2xs'
-                      : 'bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border-[#E6DCCB]'
-                  )}
-                >
-                  <Heart className={cn('w-3.5 h-3.5 shrink-0 transition-transform duration-200', actions.isBookmarked && 'fill-current scale-110 text-[#F5D782]')} />
-                  <span>
-                    {actions.isBookmarked
-                      ? actions.savedLabel || ui.hero.savedFavorites
-                      : actions.saveLabel || ui.hero.saveFavorites}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleShareClick}
-                  className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg hover:bg-[#142333]/[0.05] text-[#2D261E] hover:text-[#142333] text-xs font-medium transition-colors active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
-                  title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
-                >
-                  {isLinkCopied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  ) : (
-                    <Share2 className="w-3.5 h-3.5 text-[#5E5448] shrink-0" />
-                  )}
-                  <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
-                </button>
-              </div>
-            </div>
-          );
-
-          return (
-            <div
-              className={cn(
-                'relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-8 sm:pb-10',
-                storefrontBanner?.logoUrl ? 'pt-5 sm:pt-7' : 'pt-7 sm:pt-9'
-              )}
-            >
-              {actions.prioritizeAffiliateCta ? (
-                /* STAY HERO ARCHITECTURE: Spacious Concierge Booking Card + Architectural Trust Sidecar */
-                <div
-                  className={cn(
-                    'grid grid-cols-1 gap-6 lg:gap-8 items-start',
-                    showRatingsCard && 'lg:grid-cols-[minmax(0,1fr)_240px]'
-                  )}
-                >
-                  {/* 1. TITLE + META + AT-A-GLANCE SPECS */}
-                  <div
-                    className={cn(
-                      'space-y-4 min-w-0',
-                      showRatingsCard && 'lg:col-start-1 lg:row-start-1'
-                    )}
-                  >
-                    {heroHeadingBlock}
-                    {featureChipsBlock}
-                    {extraLeftNode}
+            {/* ───────────────────────────────────────────────────────
+                RIGHT COLUMN: 3 CLEARLY SEPARATED SECTIONS
+                (1) Title & Place Info · (2) Rating Card · (3) Booking & Social Card
+            ─────────────────────────────────────────────────────── */}
+            <div className="lg:col-span-7 flex flex-col gap-3 min-w-0">
+              {/* 1. TITLE, PLACE TYPE, LOCATION & OPEN NOW */}
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {/* Zero-pill editorial category kicker */}
+                  <div className="inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#5E6D3B]">
+                    <span className="h-px w-4 bg-[#C9A84C] shrink-0" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5">
+                      {DEFAULT_CATEGORY_ICON[category]}
+                      <span>{categoryBadge}</span>
+                    </span>
                   </div>
 
-                  {/* 2. ARCHITECTURAL TRUST SIDECAR (Right on Desktop) */}
-                  {showRatingsCard && (
-                    <aside
-                      className="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center w-full lg:w-[240px] mm-tactile-card !rounded-[22px] p-4 sm:p-5"
-                      id={`listing-hero-ratings-${category}`}
+                  {/* Interactive Open Now / Hours Trigger */}
+                  {openStatusItem ? (
+                    <div
+                      className="relative inline-flex items-center"
+                      data-schedule-container={openStatusItem.popoverContent ? 'true' : undefined}
                     >
-                      <div className="flex lg:flex-col items-start lg:items-center justify-between lg:justify-center gap-3 lg:gap-2 lg:text-center">
-                        {resolvedHighlightBadge && (
-                          <span className="order-2 lg:order-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4E8D2] border border-[#E6DCCB] text-[#7D4B16] text-[11px] font-semibold whitespace-nowrap shrink-0">
-                            <Trophy className="w-3.5 h-3.5 text-[#B77431]" />
-                            <span>{resolvedHighlightBadge}</span>
-                          </span>
-                        )}
-
-                        <div className="order-1 lg:order-2 flex flex-col items-start lg:items-center">
-                          <div className="flex items-center justify-center gap-2">
-                            <span className="font-serif text-3xl sm:text-[36px] lg:text-[40px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
-                              {displayRating.toFixed(1)}
-                            </span>
-                            <motion.img
-                              whileHover={reduceMotion ? undefined : { rotate: [-4, 6, -3, 0], scale: 1.08 }}
-                              transition={{ duration: 0.4 }}
-                              src={logoImg}
-                              alt={ui.hero.moroccanMateRating}
-                              className="w-8 h-8 object-contain drop-shadow-[0_2px_4px_rgba(201,168,76,0.35)] select-none"
-                            />
-                          </div>
-                          {compactTotal && (
-                            <span className="mt-1.5 text-xs font-medium text-[#615B52] tabular-nums">
-                              {compactTotal} {ui.hero.reviewsWord}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {sources.length > 0 && (
-                        <div className="mt-4 pt-3.5 border-t border-[#EFE7DA] flex flex-col md:grid md:grid-cols-3 lg:flex lg:flex-col gap-1.5">
-                          {sources.map((s) => {
-                            const isSelected = activeReviewSource === s.source;
-                            const compactCount = formatCompactCount(s.reviewCount);
-                            const scoreText =
-                              s.maxRating && s.maxRating !== 5
-                                ? `${s.rating}/${s.maxRating}`
-                                : s.rating.toFixed(1);
-
-                            return (
-                              <button
-                                key={s.source}
-                                type="button"
-                                onClick={() => handlePlatformClick(s.source)}
-                                title={ui.hero.viewSourceReviews(s.source)}
-                                className={cn(
-                                  'group w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border transition-all duration-150 cursor-pointer text-start',
-                                  isSelected
-                                    ? 'bg-[#FFFDF9] border-[#5E6D3B] ring-1 ring-[#5E6D3B] shadow-2xs'
-                                    : 'bg-[#FAF7F2] border-transparent hover:bg-[#FFFDF9] hover:border-[#E6DCCB]'
-                                )}
-                              >
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <PlatformIcon
-                                    source={s.source}
-                                    size="sm"
-                                    className="w-5 h-5 group-hover:scale-105 transition-transform"
-                                  />
-                                  <span className="text-xs font-medium text-[#1F241D] truncate">
-                                    {s.source}
-                                  </span>
-                                </div>
-
-                                <div className="flex items-baseline gap-1 shrink-0 tabular-nums">
-                                  <span className="text-xs font-bold text-[#1F241D]">
-                                    {scoreText}
-                                  </span>
-                                  {compactCount && (
-                                    <span className="text-[11px] text-[#615B52]">
-                                      ({compactCount})
-                                    </span>
-                                  )}
-                                </div>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      <div className="hidden lg:flex justify-center pt-3">
+                      {openStatusItem.onClick ? (
                         <button
                           type="button"
-                          onClick={() => {
-                            const reviewsEl = document.getElementById('traveler-reviews-heading');
-                            if (reviewsEl) {
-                              reviewsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }
-                          }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#615B52] hover:text-[#5E6D3B] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
-                        >
-                          <span>{ui.nav.reviews}</span>
-                          <ChevronDown className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </aside>
-                  )}
-
-                  {/* 3. STAY CONCIERGE BOOKING DOCK */}
-                  <div
-                    ref={actions.actionCardRef}
-                    id="stay-main-booking-card"
-                    className={cn(
-                      'mm-tactile-card !rounded-[22px] p-5 sm:p-6 space-y-4 min-w-0',
-                      showRatingsCard && 'lg:col-start-1 lg:row-start-2'
-                    )}
-                  >
-                    {actions.actionHeaderNode}
-
-                    {actions.affiliateAction && (() => {
-                      const isBookingCom = actions.affiliateAction.href.toLowerCase().includes('booking.com');
-                      return (
-                        <div className="space-y-2.5">
-                          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-2.5 items-stretch">
-                            {/* Dominant Primary Conversion CTA */}
-                            <a
-                              href={actions.affiliateAction.href}
-                              target="_blank"
-                              rel="sponsored noopener noreferrer"
-                              onClick={actions.affiliateAction.onClick}
-                              title={actions.affiliateAction.title}
-                              id="listing-btn-check-availability"
-                              className={cn(
-                                'min-h-[48px] inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-white font-semibold text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.99] cursor-pointer whitespace-nowrap',
-                                actions.primaryAction
-                                  ? 'sm:col-span-2 xl:col-span-6'
-                                  : 'sm:col-span-1 xl:col-span-8',
-                                isBookingCom
-                                  ? 'bg-[#006CE4] hover:bg-[#0055B8] shadow-[0_12px_26px_-10px_rgba(0,108,228,0.48)]'
-                                  : 'mm-btn-olive'
-                              )}
-                            >
-                              {isBookingCom ? (
-                                <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
-                              ) : (
-                                <CalendarCheck className="w-4 h-4 text-[#F5D782] shrink-0" />
-                              )}
-                              <span>{actions.affiliateAction.label}</span>
-                              <ExternalLink className="w-3.5 h-3.5 opacity-85 shrink-0" />
-                            </a>
-
-                            {/* Architectural Secondary: Directions */}
-                            {actions.onDirectionsClick ? (
-                              <button
-                                type="button"
-                                onClick={actions.onDirectionsClick}
-                                id="listing-btn-get-directions"
-                                className={cn(
-                                  'min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25 font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
-                                  actions.primaryAction ? 'xl:col-span-3' : 'xl:col-span-4'
-                                )}
-                              >
-                                <Navigation className="w-4 h-4 shrink-0" />
-                                <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                              </button>
-                            ) : (
-                              <a
-                                href={actions.directionsUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                id="listing-btn-get-directions"
-                                className={cn(
-                                  'min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25 font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
-                                  actions.primaryAction ? 'xl:col-span-3' : 'xl:col-span-4'
-                                )}
-                              >
-                                <Navigation className="w-4 h-4 shrink-0" />
-                                <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                              </a>
-                            )}
-
-                            {/* Architectural Tertiary: Direct / WhatsApp */}
-                            {actions.primaryAction && (
-                              actions.primaryAction.href ? (
-                                <a
-                                  href={actions.primaryAction.href}
-                                  target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
-                                  rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
-                                  title={actions.primaryAction.title}
-                                  className={cn(
-                                    'xl:col-span-3 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
-                                    actions.primaryAction.variant === 'whatsapp'
-                                      ? 'bg-[#126E5B]/[0.07] hover:bg-[#126E5B] text-[#0F5C4C] hover:text-white border-[#126E5B]/25'
-                                      : 'mm-btn-sand hover:border-[#5E6D3B]'
-                                  )}
-                                >
-                                  {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
-                                  <span>{actions.primaryAction.label}</span>
-                                </a>
-                              ) : actions.primaryAction.onClick ? (
-                                <button
-                                  type="button"
-                                  onClick={actions.primaryAction.onClick}
-                                  title={actions.primaryAction.title}
-                                  className="xl:col-span-3 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl mm-btn-sand font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap"
-                                >
-                                  {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
-                                  <span>{actions.primaryAction.label}</span>
-                                </button>
-                              ) : null
-                            )}
-                          </div>
-
-                          {(actions.bookingReassurance || isBookingCom) && (
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-[#4B582E] leading-snug">
-                              {isBookingCom && <BookingComWordmark />}
-                              {actions.bookingReassurance && <span>{actions.bookingReassurance}</span>}
-                            </div>
+                          onClick={openStatusItem.onClick}
+                          aria-expanded={openStatusItem.isExpanded}
+                          title={ui.hero.clickScheduleTitle}
+                          className={cn(
+                            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap',
+                            openStatusItem.tone === 'open'
+                              ? 'bg-[#EEF5F0] text-[#1F5A3B] border-[#C5DEC9] hover:bg-[#E2EFE6]'
+                              : openStatusItem.tone === 'closed'
+                                ? 'bg-[#F5EFE6] text-[#6E493A] border-[#E0CEBA] hover:bg-[#EDE3D5]'
+                                : 'bg-[#FFFDF9] text-[#2D261E] border-[#DFD3C1] hover:bg-[#F5EFE6]'
                           )}
-                        </div>
-                      );
-                    })()}
-
-                    {actions.moveAroundAction && (
-                      <button
-                        type="button"
-                        onClick={actions.moveAroundAction.onClick}
-                        title={actions.moveAroundAction.title}
-                        id="listing-btn-move-around"
-                        className="w-full min-h-[42px] inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border border-[#E6DCCB] font-semibold text-xs sm:text-[13px] transition-colors cursor-pointer active:scale-[0.99]"
-                      >
-                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                          <Car className="w-4 h-4 text-[#5E6D3B] shrink-0" />
-                          <span>{actions.moveAroundAction.label}</span>
+                        >
+                          <Clock className="w-3.5 h-3.5 shrink-0" />
+                          <span>{openStatusItem.label}</span>
+                          {openStatusItem.sublabel && (
+                            <span className="opacity-75 font-normal">{openStatusItem.sublabel}</span>
+                          )}
+                          <ChevronDown
+                            className={cn(
+                              'w-3.5 h-3.5 transition-transform duration-200',
+                              openStatusItem.isExpanded && 'rotate-180'
+                            )}
+                          />
+                        </button>
+                      ) : (
+                        <span
+                          className={cn(
+                            'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap',
+                            openStatusItem.tone === 'open'
+                              ? 'bg-[#EEF5F0] text-[#1F5A3B] border-[#C5DEC9]'
+                              : openStatusItem.tone === 'closed'
+                                ? 'bg-[#F5EFE6] text-[#6E493A] border-[#E0CEBA]'
+                                : 'bg-[#FFFDF9] text-[#2D261E] border-[#DFD3C1]'
+                          )}
+                        >
+                          <Clock className="w-3.5 h-3.5 shrink-0" />
+                          <span>{openStatusItem.label}</span>
                         </span>
-                        {actions.moveAroundAction.subtitle && (
-                          <span className="text-[11px] font-medium text-[#615B52] truncate">
-                            {actions.moveAroundAction.subtitle}
+                      )}
+
+                      {openStatusItem.popoverContent && (
+                        <AnimatePresence>
+                          {openStatusItem.isExpanded && openStatusItem.popoverContent}
+                        </AnimatePresence>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B6156] whitespace-nowrap">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span>{heroCopy.checkHoursFallback}</span>
+                    </span>
+                  )}
+                </div>
+
+                {/* Title */}
+                <h1
+                  className="font-serif text-2xl sm:text-3xl lg:text-[30px] xl:text-[32px] font-bold text-[#1F241D] tracking-[-0.02em] leading-[1.08]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {title}
+                </h1>
+
+                {subtitle && (
+                  <p className="text-xs sm:text-[13px] text-[#5E5448] max-w-2xl leading-snug line-clamp-1">
+                    {subtitle}
+                  </p>
+                )}
+
+                {/* Place Type / Specialty + Location / Price Card */}
+                {(resolvedPlaceTypes.length > 0 || secondaryMetadata.length > 0) && (
+                  <div
+                    id="listing-hero-place-type"
+                    className="mt-1 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFD3C1] px-3.5 py-2 shadow-[0_2px_8px_-4px_rgba(31,36,29,0.08)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#3F372E]"
+                  >
+                    {resolvedPlaceTypes.length > 0 && (
+                      <div className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1F241D]">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#7A6F62]">
+                          {heroCopy.placeTypeLabel}:
+                        </span>
+                        <span>{resolvedPlaceTypes.join(' · ')}</span>
+                      </div>
+                    )}
+
+                    {secondaryMetadata.map((item) => (
+                      <span
+                        key={item.id}
+                        className="inline-flex items-center gap-1.5 font-medium text-[#3F372E]"
+                      >
+                        {item.icon && (
+                          <span className="w-5 h-5 rounded-full bg-[#F5EFE6] border border-[#E6DCCB]/75 inline-flex items-center justify-center shrink-0">
+                            {item.icon}
                           </span>
                         )}
-                      </button>
-                    )}
-
-                    {utilityInlineStrip}
-
-                    {actions.affiliateAction?.disclosure && (
-                      <p className="text-[11px] leading-snug text-[#6B6156] pt-0.5">
-                        {actions.affiliateAction.disclosure}
-                      </p>
-                    )}
+                        <span>{item.label}</span>
+                        {item.sublabel && (
+                          <span className="text-[#6B6156] font-normal text-[11px]">{item.sublabel}</span>
+                        )}
+                      </span>
+                    ))}
                   </div>
-                </div>
-              ) : (
-                /* STANDARD EDITORIAL HERO ARCHITECTURE (Eat / Shop / Things) */
-                <>
-                  <div className="mb-7">
-                    {heroHeadingBlock}
-                  </div>
+                )}
+              </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                    <div className="lg:col-span-7 flex flex-col gap-4">
-                      {showRatingsCard && (
-                        <div
-                          className="mm-tactile-card !rounded-[20px] px-5 py-4"
-                          id={`listing-hero-ratings-${category}`}
-                        >
-                          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-                            <div className="flex items-center gap-3 shrink-0">
-                              <div className="flex flex-col items-start">
-                                <div className="flex items-center gap-2">
-                                  <span className="font-serif text-3xl sm:text-[36px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
-                                    {displayRating.toFixed(1)}
-                                  </span>
-                                  <motion.img
-                                    whileHover={reduceMotion ? undefined : { rotate: [-4, 6, -3, 0], scale: 1.08 }}
-                                    transition={{ duration: 0.4 }}
-                                    src={logoImg}
-                                    alt={ui.hero.moroccanMateRating}
-                                    className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_2px_4px_rgba(201,168,76,0.35)] select-none"
-                                  />
-                                </div>
-                                {compactTotal && (
-                                  <span className="mt-1 text-xs font-medium text-[#615B52] tabular-nums">
-                                    {compactTotal} {ui.hero.reviewsWord}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
+              {/* 2. COMBINED MULTI-SOURCE RATING + ASPECT RATINGS */}
+              {ratingSummary.hasRatings && (
+                <div
+                  className="mm-tactile-card !rounded-[20px] px-3.5 py-2.5 sm:px-4 sm:py-2.5 space-y-2"
+                  id={`listing-hero-ratings-${category}`}
+                >
+                  {/* Top Band: Circular Camel Rating Seal + Borderless Platform Sources (logo + text) */}
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FBF4E4] border-[1.5px] border-[#DFC994] shadow-[0_2px_10px_-3px_rgba(183,116,49,0.28)] flex items-center justify-center shrink-0">
+                        <img
+                          src={logoImg}
+                          alt="Moroccan Mate rating"
+                          className="w-7 h-7 sm:w-8 sm:h-8 object-contain select-none shrink-0 drop-shadow-[0_1px_1px_rgba(201,168,76,0.3)]"
+                        />
+                      </div>
 
-                            {sources.length > 0 && (
-                              <>
-                                <div className="h-9 w-px bg-[#E6DCCB] hidden sm:block shrink-0" aria-hidden="true" />
-                                <div className="flex flex-wrap items-center gap-2 flex-1">
-                                  {sources.map((s) => {
-                                    const isSelected = activeReviewSource === s.source;
-                                    const compactCount = formatCompactCount(s.reviewCount);
-                                    const scoreText =
-                                      s.maxRating && s.maxRating !== 5
-                                        ? `${s.rating}/${s.maxRating}`
-                                        : s.rating.toFixed(1);
+                      <span className="font-serif text-[28px] sm:text-[32px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
+                        {displayRating.toFixed(1)}
+                      </span>
 
-                                    return (
-                                      <button
-                                        key={s.source}
-                                        type="button"
-                                        onClick={() => handlePlatformClick(s.source)}
-                                        title={ui.hero.viewSourceReviews(s.source)}
-                                        className={cn(
-                                          'group inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border transition-all duration-150 cursor-pointer text-start',
-                                          isSelected
-                                            ? 'bg-[#FFFDF9] border-[#5E6D3B] ring-1 ring-[#5E6D3B] shadow-2xs'
-                                            : 'border-transparent hover:bg-[#FAF7F2] hover:border-[#E6DCCB]'
-                                        )}
-                                      >
-                                        <PlatformIcon
-                                          source={s.source}
-                                          size="sm"
-                                          className="w-6 h-6 group-hover:scale-105 transition-transform"
-                                        />
-                                        <div className="leading-tight">
-                                          <div className="text-xs sm:text-[13px] font-bold text-[#1F241D] tabular-nums">
-                                            {scoreText}
-                                          </div>
-                                          {compactCount && (
-                                            <div className="text-[11px] text-[#615B52] tabular-nums">
-                                              ({compactCount})
-                                            </div>
-                                          )}
-                                        </div>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </>
-                            )}
-
-                            {resolvedHighlightBadge && (
-                              <>
-                                <div className="h-9 w-px bg-[#E6DCCB] hidden xl:block shrink-0" aria-hidden="true" />
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4E8D2] border border-[#E6DCCB] text-[#7D4B16] text-xs font-semibold whitespace-nowrap shrink-0">
-                                  <Trophy className="w-3.5 h-3.5 text-[#B77431]" />
-                                  <span>{resolvedHighlightBadge}</span>
-                                </span>
-                              </>
-                            )}
-                          </div>
+                      <div className="leading-tight">
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5E6D3B]">
+                          {heroCopy.overallScoreLabel}
                         </div>
-                      )}
-
-                      {featureChipsBlock}
-
-                      {servedFor.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-xs" id="eat-meal-types-row">
-                          <span className="text-[10.5px] font-semibold text-[#7A6F62] uppercase tracking-[0.14em] me-1">
-                            {resolvedServedForLabel}
-                          </span>
-                          <div className="flex flex-wrap items-center gap-x-2 text-[#1F241D] font-medium capitalize">
-                            {servedFor.map((itemLabel, idx) => (
-                              <React.Fragment key={`${itemLabel}-${idx}`}>
-                                {idx > 0 && (
-                                  <span className="text-[#C9B99F] select-none" aria-hidden="true">·</span>
-                                )}
-                                <span>{localizeMealType(itemLabel, lang)}</span>
-                              </React.Fragment>
-                            ))}
-                          </div>
+                        <div className="text-[11px] font-medium text-[#615B52] tabular-nums">
+                          {compactTotal ? `${compactTotal} ${ui.hero.reviewsWord}` : null}
+                          {compactTotal && sources.length > 0 ? ' · ' : null}
+                          {sources.length > 0 ? heroCopy.platformsWord(sources.length) : null}
                         </div>
-                      )}
-
-                      {extraLeftNode}
+                      </div>
                     </div>
 
-                    {/* CONCIERGE ACTION DOCK (Right Column) */}
-                    <div
-                      ref={actions.actionCardRef}
-                      className="lg:col-span-5 mm-tactile-card !rounded-[22px] p-5 sm:p-6 space-y-4"
-                    >
-                      {actions.actionHeaderNode}
-
-                      {(() => {
-                        const isWalkInMuted = actions.primaryAction?.variant === 'muted';
-                        const hasDominantConversion = Boolean(
-                          (actions.primaryAction && !isWalkInMuted) ||
-                          (!actions.primaryAction && actions.affiliateAction)
-                        );
-
-                        const directionsClass = hasDominantConversion
-                          ? 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25 font-semibold text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap'
-                          : 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl mm-btn-olive text-xs sm:text-sm transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap';
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      {sources.map((s) => {
+                        const isSelected = activeReviewSource === s.source;
+                        const compactCount = formatCompactCount(s.reviewCount);
+                        const scoreText =
+                          s.maxRating && s.maxRating !== 5
+                            ? `${s.rating}/${s.maxRating}`
+                            : s.rating.toFixed(1);
 
                         return (
-                          <div className="space-y-3">
-                            {isWalkInMuted && actions.primaryAction && (
-                              <div className="flex items-center gap-2 text-xs font-medium text-[#615B52] px-0.5">
-                                {actions.primaryAction.icon || <Clock className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" />}
-                                <span>{actions.primaryAction.label}</span>
-                              </div>
+                          <button
+                            key={s.source}
+                            type="button"
+                            onClick={() => handlePlatformClick(s.source)}
+                            title={ui.hero.viewSourceReviews(s.source)}
+                            className={cn(
+                              'group inline-flex items-center gap-1.5 py-0.5 transition-all duration-150 cursor-pointer text-start',
+                              isSelected
+                                ? 'underline decoration-[#5E6D3B] decoration-2 underline-offset-4 opacity-100'
+                                : 'opacity-90 hover:opacity-100'
                             )}
-
-                            <div className={cn('grid grid-cols-1 gap-2.5', hasDominantConversion && 'sm:grid-cols-2')}>
-                              {/* Dominant Conversion CTA comes first on mobile & visually leads on desktop */}
-                              {actions.primaryAction && !isWalkInMuted ? (
-                                actions.primaryAction.href ? (
-                                  <a
-                                    href={actions.primaryAction.href}
-                                    target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
-                                    rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
-                                    title={actions.primaryAction.title}
-                                    className={cn(
-                                      'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
-                                      actions.primaryAction.variant === 'whatsapp'
-                                        ? 'bg-[#168A53] hover:bg-[#117344] text-white shadow-[0_12px_26px_-10px_rgba(22,138,83,0.42)]'
-                                        : actions.primaryAction.variant === 'dark'
-                                          ? 'bg-[#1F241D] hover:bg-[#141812] text-white shadow-[0_12px_26px_-10px_rgba(31,36,29,0.36)]'
-                                          : 'mm-btn-olive'
-                                    )}
-                                  >
-                                    {actions.primaryAction.icon || <CalendarCheck className="w-4 h-4 shrink-0" />}
-                                    <span>{actions.primaryAction.label}</span>
-                                  </a>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={actions.primaryAction.onClick}
-                                    title={actions.primaryAction.title}
-                                    className={cn(
-                                      'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
-                                      actions.primaryAction.variant === 'whatsapp'
-                                        ? 'bg-[#168A53] hover:bg-[#117344] text-white shadow-[0_12px_26px_-10px_rgba(22,138,83,0.42)]'
-                                        : actions.primaryAction.variant === 'dark'
-                                          ? 'bg-[#1F241D] hover:bg-[#141812] text-white shadow-[0_12px_26px_-10px_rgba(31,36,29,0.36)]'
-                                          : 'mm-btn-olive'
-                                    )}
-                                  >
-                                    {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
-                                    <span>{actions.primaryAction.label}</span>
-                                  </button>
-                                )
-                              ) : !actions.primaryAction && actions.affiliateAction ? (
-                                <a
-                                  href={actions.affiliateAction.href}
-                                  target="_blank"
-                                  rel="sponsored noopener noreferrer"
-                                  onClick={actions.affiliateAction.onClick}
-                                  title={actions.affiliateAction.title}
-                                  id="listing-btn-check-availability"
-                                  className={cn(
-                                    'w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-white font-semibold text-xs sm:text-sm tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
-                                    actions.affiliateAction.href.toLowerCase().includes('booking.com')
-                                      ? 'bg-[#006CE4] hover:bg-[#0055B8] shadow-[0_12px_26px_-10px_rgba(0,108,228,0.48)]'
-                                      : 'mm-btn-olive'
-                                  )}
-                                >
-                                  {actions.affiliateAction.href.toLowerCase().includes('booking.com') ? (
-                                    <BookingComIcon className="w-5 h-5 shrink-0" withBorder />
-                                  ) : (
-                                    <CalendarCheck className="w-4 h-4 text-[#F5D782] shrink-0" />
-                                  )}
-                                  <span>{actions.affiliateAction.label}</span>
-                                  <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
-                                </a>
-                              ) : null}
-
-                              {/* Architectural Secondary (or Dominant when Walk-in Only): Get Directions */}
-                              {actions.onDirectionsClick ? (
-                                <button
-                                  type="button"
-                                  onClick={actions.onDirectionsClick}
-                                  id="listing-btn-get-directions"
-                                  className={cn(directionsClass, hasDominantConversion && 'sm:order-1')}
-                                >
-                                  <Navigation className="w-4 h-4 shrink-0" />
-                                  <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                                </button>
-                              ) : (
-                                <a
-                                  href={actions.directionsUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  id="listing-btn-get-directions"
-                                  className={cn(directionsClass, hasDominantConversion && 'sm:order-1')}
-                                >
-                                  <Navigation className="w-4 h-4 shrink-0" />
-                                  <span>{actions.directionsLabel || ui.hero.getDirections}</span>
-                                </a>
-                              )}
-                            </div>
-                          </div>
+                          >
+                            <span className="w-5 h-5 rounded-full bg-[#F7F1E7] inline-flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                              <PlatformIcon
+                                source={s.source}
+                                size="sm"
+                                className="w-3.5 h-3.5 shrink-0"
+                              />
+                            </span>
+                            <span className="text-[12px] font-bold text-[#1F241D] tabular-nums whitespace-nowrap">
+                              {scoreText}
+                            </span>
+                            {compactCount && (
+                              <span className="text-[11px] text-[#615B52] tabular-nums whitespace-nowrap">
+                                ({compactCount})
+                              </span>
+                            )}
+                          </button>
                         );
-                      })()}
+                      })}
 
-                      {actions.primaryAction && actions.affiliateAction && (
+                      {resolvedHighlightBadge && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F4E8D2] border border-[#E6DCCB] text-[#7D4B16] text-[10.5px] font-semibold whitespace-nowrap shrink-0">
+                          <Trophy className="w-3 h-3 text-[#B77431]" />
+                          <span>{resolvedHighlightBadge}</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Bottom Band: Category-Specific Aspect Ratings with distinct palette & circular dots (no inner boxes) */}
+                  {ratingSummary.aspects.length > 0 && (
+                    <div className="pt-2 border-t border-[#EFE7DA] space-y-1.5">
+                      <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A6F62]">
+                        <span>{heroCopy.aspectsTitle}</span>
+                        <span className="tabular-nums font-medium">5.0</span>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2">
+                        {ratingSummary.aspects.map((aspect, idx) => {
+                          const pct = Math.min(100, Math.max(0, (aspect.score / 5) * 100));
+                          const theme = ASPECT_COLOR_THEMES[idx % ASPECT_COLOR_THEMES.length];
+                          return (
+                            <div
+                              key={aspect.id}
+                              className="py-0.5 space-y-1"
+                            >
+                              <div className="flex items-center justify-between gap-1.5">
+                                <span className="inline-flex items-center gap-1.5 min-w-0">
+                                  <span
+                                    className={cn('w-2 h-2 rounded-full shrink-0', theme.bar)}
+                                    aria-hidden="true"
+                                  />
+                                  <span className="text-[11.5px] font-semibold text-[#1F241D] truncate">
+                                    {aspect.label}
+                                  </span>
+                                </span>
+                                <span className={cn('text-[11.5px] font-bold tabular-nums shrink-0', theme.score)}>
+                                  {aspect.score.toFixed(1)}
+                                </span>
+                              </div>
+                              <div className={cn('h-1.5 w-full rounded-full overflow-hidden', theme.track)}>
+                                <div
+                                  className={cn('h-full rounded-full transition-all duration-500', theme.bar)}
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* 3. UNIFIED BOOKING + DIRECTIONS + WEBSITE & SOCIAL MEDIA WHOLE CARD */}
+              <div
+                ref={actions.actionCardRef}
+                id={actions.prioritizeAffiliateCta ? 'stay-main-booking-card' : undefined}
+                className="mm-tactile-card !rounded-[20px] px-3.5 py-2.5 sm:px-4 sm:py-2.5 space-y-2"
+              >
+                {actions.actionHeaderNode}
+
+                {/* Primary Booking & Directions Buttons */}
+                <div className="space-y-2">
+                  {isWalkInMuted && actions.primaryAction && !actions.prioritizeAffiliateCta && (
+                    <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#615B52]">
+                      {actions.primaryAction.icon || <Clock className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" />}
+                      <span>{actions.primaryAction.label}</span>
+                    </div>
+                  )}
+
+                  <div
+                    className={cn(
+                      'grid grid-cols-1 gap-2',
+                      hasDominantConversion && 'sm:grid-cols-2',
+                      actions.prioritizeAffiliateCta && actions.primaryAction && 'xl:grid-cols-12'
+                    )}
+                  >
+                    {/* Dominant Conversion CTA */}
+                    {actions.prioritizeAffiliateCta && actions.affiliateAction ? (
+                      <a
+                        href={actions.affiliateAction.href}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                        onClick={actions.affiliateAction.onClick}
+                        title={actions.affiliateAction.title}
+                        id="listing-btn-check-availability"
+                        className={cn(
+                          'min-h-[38px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl text-white font-semibold text-xs sm:text-[13px] tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.99] cursor-pointer whitespace-nowrap',
+                          actions.primaryAction ? 'xl:col-span-5 sm:col-span-2' : 'sm:order-2',
+                          isBookingCom
+                            ? 'bg-[#006CE4] hover:bg-[#0055B8] shadow-[0_8px_18px_-6px_rgba(0,108,228,0.45)]'
+                            : 'mm-btn-olive'
+                        )}
+                      >
+                        {isBookingCom ? (
+                          <BookingComIcon className="w-4 h-4 shrink-0" withBorder />
+                        ) : (
+                          <CalendarCheck className="w-4 h-4 text-[#F5D782] shrink-0" />
+                        )}
+                        <span>{actions.affiliateAction.label}</span>
+                        <ExternalLink className="w-3.5 h-3.5 opacity-85 shrink-0" />
+                      </a>
+                    ) : actions.primaryAction && !isWalkInMuted ? (
+                      actions.primaryAction.href ? (
                         <a
-                          href={actions.affiliateAction.href}
-                          target="_blank"
-                          rel="sponsored noopener noreferrer"
-                          onClick={actions.affiliateAction.onClick}
-                          title={actions.affiliateAction.title}
+                          href={actions.primaryAction.href}
+                          target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
+                          rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
+                          title={actions.primaryAction.title}
                           id="listing-btn-check-availability"
                           className={cn(
-                            'w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm border transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
-                            actions.affiliateAction.href.toLowerCase().includes('booking.com')
-                              ? 'bg-[#006CE4]/[0.07] hover:bg-[#006CE4] text-[#0055B8] hover:text-white border-[#006CE4]/25'
+                            'w-full min-h-[38px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs sm:text-[13px] tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
+                            actions.primaryAction.variant === 'whatsapp'
+                              ? 'bg-[#168A53] hover:bg-[#117344] text-white shadow-[0_8px_18px_-6px_rgba(22,138,83,0.42)]'
+                              : actions.primaryAction.variant === 'dark'
+                                ? 'bg-[#1F241D] hover:bg-[#141812] text-white shadow-[0_8px_18px_-6px_rgba(31,36,29,0.36)]'
+                                : 'mm-btn-olive'
+                          )}
+                        >
+                          {actions.primaryAction.icon || <CalendarCheck className="w-4 h-4 shrink-0" />}
+                          <span>{actions.primaryAction.label}</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={actions.primaryAction.onClick}
+                          title={actions.primaryAction.title}
+                          id="listing-btn-check-availability"
+                          className={cn(
+                            'w-full min-h-[38px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs sm:text-[13px] tracking-[0.01em] transition-all duration-150 hover:-translate-y-[1px] cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
+                            actions.primaryAction.variant === 'whatsapp'
+                              ? 'bg-[#168A53] hover:bg-[#117344] text-white'
+                              : actions.primaryAction.variant === 'dark'
+                                ? 'bg-[#1F241D] hover:bg-[#141812] text-white'
+                                : 'mm-btn-olive'
+                          )}
+                        >
+                          {actions.primaryAction.icon || <ExternalLink className="w-4 h-4 shrink-0" />}
+                          <span>{actions.primaryAction.label}</span>
+                        </button>
+                      )
+                    ) : !actions.primaryAction && actions.affiliateAction ? (
+                      <a
+                        href={actions.affiliateAction.href}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                        onClick={actions.affiliateAction.onClick}
+                        title={actions.affiliateAction.title}
+                        id="listing-btn-check-availability"
+                        className={cn(
+                          'w-full min-h-[38px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl text-white font-semibold text-xs sm:text-[13px] transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap sm:order-2',
+                          isBookingCom ? 'bg-[#006CE4] hover:bg-[#0055B8]' : 'mm-btn-olive'
+                        )}
+                      >
+                        <CalendarCheck className="w-4 h-4 shrink-0" />
+                        <span>{actions.affiliateAction.label}</span>
+                        <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                      </a>
+                    ) : null}
+
+                    {/* Get Directions CTA */}
+                    {actions.onDirectionsClick ? (
+                      <button
+                        type="button"
+                        onClick={actions.onDirectionsClick}
+                        id="listing-btn-get-directions"
+                        className={cn(
+                          'min-h-[38px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs sm:text-[13px] transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
+                          hasDominantConversion
+                            ? 'bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25'
+                            : 'mm-btn-olive',
+                          actions.prioritizeAffiliateCta && actions.primaryAction
+                            ? 'xl:col-span-4'
+                            : hasDominantConversion
+                              ? 'sm:order-1'
+                              : ''
+                        )}
+                      >
+                        <Navigation className="w-4 h-4 shrink-0" />
+                        <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                      </button>
+                    ) : (
+                      <a
+                        href={actions.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        id="listing-btn-get-directions"
+                        className={cn(
+                          'min-h-[38px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs sm:text-[13px] transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
+                          hasDominantConversion
+                            ? 'bg-[#EEF2E6] hover:bg-[#5E6D3B] text-[#3E4A24] hover:text-white border border-[#5E6D3B]/25'
+                            : 'mm-btn-olive',
+                          actions.prioritizeAffiliateCta && actions.primaryAction
+                            ? 'xl:col-span-4'
+                            : hasDominantConversion
+                              ? 'sm:order-1'
+                              : ''
+                        )}
+                      >
+                        <Navigation className="w-4 h-4 shrink-0" />
+                        <span>{actions.directionsLabel || ui.hero.getDirections}</span>
+                      </a>
+                    )}
+
+                    {/* Stay Direct / WhatsApp Tertiary CTA beside Booking.com */}
+                    {actions.prioritizeAffiliateCta && actions.primaryAction && (
+                      actions.primaryAction.href ? (
+                        <a
+                          href={actions.primaryAction.href}
+                          target={actions.primaryAction.href.startsWith('tel:') ? undefined : '_blank'}
+                          rel={actions.primaryAction.href.startsWith('tel:') ? undefined : 'noopener noreferrer'}
+                          title={actions.primaryAction.title}
+                          className={cn(
+                            'xl:col-span-3 min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border font-semibold text-xs transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap',
+                            actions.primaryAction.variant === 'whatsapp'
+                              ? 'bg-[#126E5B]/[0.07] hover:bg-[#126E5B] text-[#0F5C4C] hover:text-white border-[#126E5B]/25'
                               : 'mm-btn-sand hover:border-[#5E6D3B]'
                           )}
                         >
-                          {actions.affiliateAction.href.toLowerCase().includes('booking.com') ? (
-                            <BookingComIcon className="w-4 h-4 shrink-0" withBorder />
-                          ) : (
-                            <CalendarCheck className="w-4 h-4 shrink-0" />
-                          )}
-                          <span>{actions.affiliateAction.label}</span>
-                          <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                          {actions.primaryAction.icon || <ExternalLink className="w-3.5 h-3.5 shrink-0" />}
+                          <span>{actions.primaryAction.label}</span>
                         </a>
-                      )}
-
-                      {actions.moveAroundAction && (
+                      ) : actions.primaryAction.onClick ? (
                         <button
                           type="button"
-                          onClick={actions.moveAroundAction.onClick}
-                          title={actions.moveAroundAction.title}
-                          id="listing-btn-move-around"
-                          className="w-full min-h-[42px] inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border border-[#E6DCCB] font-semibold text-xs sm:text-[13px] transition-colors cursor-pointer active:scale-[0.99]"
+                          onClick={actions.primaryAction.onClick}
+                          title={actions.primaryAction.title}
+                          className="xl:col-span-3 min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl mm-btn-sand font-semibold text-xs transition-all duration-150 cursor-pointer active:scale-[0.99] whitespace-nowrap"
                         >
-                          <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                            <Car className="w-4 h-4 text-[#5E6D3B] shrink-0" />
-                            <span>{actions.moveAroundAction.label}</span>
-                          </span>
-                          {actions.moveAroundAction.subtitle && (
-                            <span className="text-[11px] font-medium text-[#615B52] truncate">
-                              {actions.moveAroundAction.subtitle}
-                            </span>
+                          {actions.primaryAction.icon || <ExternalLink className="w-3.5 h-3.5 shrink-0" />}
+                          <span>{actions.primaryAction.label}</span>
+                        </button>
+                      ) : null
+                    )}
+                  </div>
+
+                  {/* Secondary Partner / Affiliate CTA when primaryAction leads (Eat / Things) */}
+                  {!actions.prioritizeAffiliateCta && actions.primaryAction && actions.affiliateAction && (
+                    <a
+                      href={actions.affiliateAction.href}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      onClick={actions.affiliateAction.onClick}
+                      title={actions.affiliateAction.title}
+                      id="listing-btn-check-availability"
+                      className="w-full min-h-[38px] inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs border mm-btn-sand hover:border-[#5E6D3B] transition-all duration-150 cursor-pointer whitespace-nowrap"
+                    >
+                      <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
+                      <span>{actions.affiliateAction.label}</span>
+                      <ExternalLink className="w-3 h-3 opacity-80 shrink-0" />
+                    </a>
+                  )}
+
+                  {actions.prioritizeAffiliateCta && (actions.bookingReassurance || isBookingCom) && (
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] font-medium text-[#4B582E]">
+                      {isBookingCom && <BookingComWordmark />}
+                      {actions.bookingReassurance && <span>{actions.bookingReassurance}</span>}
+                    </div>
+                  )}
+
+                  {actions.moveAroundAction && (
+                    <button
+                      type="button"
+                      onClick={actions.moveAroundAction.onClick}
+                      title={actions.moveAroundAction.title}
+                      id="listing-btn-move-around"
+                      className="w-full min-h-[34px] inline-flex items-center justify-between gap-2 px-3 py-1 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border border-[#E6DCCB] font-semibold text-xs transition-colors cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <Car className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" />
+                        <span>{actions.moveAroundAction.label}</span>
+                      </span>
+                      {actions.moveAroundAction.subtitle && (
+                        <span className="text-[10.5px] font-medium text-[#615B52] truncate">
+                          {actions.moveAroundAction.subtitle}
+                        </span>
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {/* Whole Website & Social Media Strip inside the Booking & Social Card */}
+                <div className="pt-2 border-t border-[#EAE0CF] flex flex-wrap items-center justify-between gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A6F62] me-0.5 whitespace-nowrap">
+                      {heroCopy.websiteSocialTitle}:
+                    </span>
+
+                    {actions.websiteUrl && (
+                      <a
+                        href={actions.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#EFE7DA] border border-[#E5D9C4] text-[#1F241D] text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0"
+                        title={actions.websiteTitle || ui.hero.visitWebsiteTitle}
+                      >
+                        <Globe className="w-3 h-3 text-[#5E6D3B] shrink-0" />
+                        <span>{ui.hero.website}</span>
+                        <ExternalLink className="w-2.5 h-2.5 opacity-60 shrink-0" />
+                      </a>
+                    )}
+
+                    {actions.instagramUrl && (
+                      <a
+                        href={actions.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-[#FAF7F2] hover:bg-rose-50/90 border border-[#E5D9C4] hover:border-rose-200 text-[#881B40] text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0"
+                        title={ui.hero.openInstagramTitle}
+                      >
+                        <Instagram className="w-3 h-3 text-[#D62966] shrink-0" />
+                        <span>{ui.hero.instagram}</span>
+                      </a>
+                    )}
+
+                    {cleanWhatsApp && (
+                      <a
+                        href={`https://wa.me/${cleanWhatsApp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-[#FAF7F2] hover:bg-emerald-50/90 border border-[#E5D9C4] hover:border-emerald-200 text-[#126E5B] text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0"
+                        title={ui.hero.messageWhatsAppTitle}
+                      >
+                        <WhatsAppIcon className="w-3 h-3 shrink-0" />
+                        <span>{ui.hero.whatsapp}</span>
+                      </a>
+                    )}
+
+                    {cleanPhoneForTel && (
+                      <div className="inline-flex items-center h-7 rounded-full bg-[#FAF7F2] border border-[#E5D9C4] overflow-hidden shrink-0">
+                        <a
+                          href={`tel:${cleanPhoneForTel}`}
+                          className="inline-flex items-center gap-1 h-full px-2.5 hover:bg-[#EFE7DA] text-[#173D2A] text-[11px] font-semibold transition-colors whitespace-nowrap"
+                          title={ui.hero.callTargetTitle(actions.phone || '')}
+                        >
+                          <Phone className="w-3 h-3 shrink-0" />
+                          <span>{ui.hero.call}</span>
+                        </a>
+                        <span className="w-px h-3.5 bg-[#DFD2BC]" aria-hidden="true" />
+                        <button
+                          type="button"
+                          onClick={handleCopyPhoneClick}
+                          aria-label={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
+                          title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
+                          className="inline-flex items-center justify-center w-7 h-full hover:bg-[#EFE7DA] text-[#5E5448] hover:text-[#142333] transition-colors cursor-pointer"
+                        >
+                          {isPhoneCopied ? (
+                            <Check className="w-3 h-3 text-emerald-700 shrink-0" />
+                          ) : (
+                            <Copy className="w-3 h-3 shrink-0" />
                           )}
                         </button>
-                      )}
+                      </div>
+                    )}
 
-                      {utilityInlineStrip}
-
-                      {actions.affiliateAction?.disclosure && (
-                        <p className="text-[11px] leading-snug text-[#6B6156] pt-0.5">
-                          {actions.affiliateAction.disclosure}
-                        </p>
-                      )}
-                    </div>
+                    {!hasWebsiteOrSocialLinks && (
+                      <span className="text-[11px] text-[#6B6156]">
+                        {ui.hero.shareListingTitle}
+                      </span>
+                    )}
                   </div>
-                </>
-              )}
 
-              {bottomHeroNode && (
-                <div className="mt-6">
-                  {bottomHeroNode}
+                  {/* Save & Share */}
+                  <div className="flex items-center gap-1.5 shrink-0 ms-auto">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        const willBookmark = !actions.isBookmarked;
+                        actions.onToggleBookmark();
+                        if (willBookmark) {
+                          playTactileSound('sparkle');
+                          spawnSaffronSparks(e.currentTarget, 14);
+                        } else {
+                          playTactileSound('tick');
+                        }
+                      }}
+                      id="listing-btn-save-to-list"
+                      className={cn(
+                        'inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[11px] font-semibold border transition-all duration-150 cursor-pointer active:scale-95 whitespace-nowrap shrink-0',
+                        actions.isBookmarked
+                          ? 'bg-[#5E6D3B] text-white border-[#5E6D3B] shadow-2xs'
+                          : 'bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border-[#E6DCCB]'
+                      )}
+                    >
+                      <Heart
+                        className={cn(
+                          'w-3 h-3 shrink-0 transition-transform duration-200',
+                          actions.isBookmarked && 'fill-current scale-110 text-[#F5D782]'
+                        )}
+                      />
+                      <span>
+                        {actions.isBookmarked
+                          ? actions.savedLabel || ui.hero.savedFavorites
+                          : actions.saveLabel || ui.hero.saveFavorites}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleShareClick}
+                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full hover:bg-[#EFE7DA] text-[#2D261E] text-[11px] font-semibold transition-colors active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
+                      title={isLinkCopied ? ui.hero.linkCopiedTitle : ui.hero.shareListingTitle}
+                    >
+                      {isLinkCopied ? (
+                        <Check className="w-3 h-3 text-emerald-700 shrink-0" />
+                      ) : (
+                        <Share2 className="w-3 h-3 text-[#5E5448] shrink-0" />
+                      )}
+                      <span>{isLinkCopied ? ui.hero.copied : ui.hero.share}</span>
+                    </button>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
-          );
-        })()}
+          </div>
+
+          {bottomHeroNode && (
+            <div className="mt-4">
+              {bottomHeroNode}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Auto-Scroll Jump Cue */}
+      <div className="relative z-10 w-full flex justify-center pb-2 pt-0.5 shrink-0">
+        <button
+          type="button"
+          onClick={scrollToDetails}
+          id="listing-hero-scroll-cue"
+          className="group inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#FFFDF9]/95 hover:bg-[#FFFDF9] border border-[#DFD3C1] text-xs font-semibold text-[#5E6D3B] hover:text-[#1F241D] shadow-2xs transition-all cursor-pointer whitespace-nowrap"
+        >
+          <span>{heroCopy.scrollCueText}</span>
+          <ArrowDown
+            className={cn(
+              'w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5',
+              !reduceMotion && 'animate-bounce'
+            )}
+          />
+        </button>
       </div>
     </section>
   );

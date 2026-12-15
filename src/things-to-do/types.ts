@@ -349,6 +349,21 @@ export interface ActivityListing {
   nearby_places?: NearbyPlace[];
   media?: ActivityMedia[];
 
+  // Contact & Online Presence
+  officialWebsite?: string;
+  ticketWebsite?: string;
+  website?: string;
+  instagram?: string;
+  contactPhone?: string;
+  openingHoursStructured?: { dayOfWeek: number; open: string; close: string }[];
+  storefrontBanner?: {
+    logoUrl: string;
+    backgroundColor?: string;
+    accentColor?: string;
+    alt?: string;
+    logoZoom?: number;
+  };
+
   // Trust & Reviews
   worries?: WorryBoxData[];
   reviews?: ActivityReview[];
@@ -357,6 +372,14 @@ export interface ActivityListing {
   review_summary?: string;
   google_rating?: number;
   review_count?: number;
+  googleRating?: number;
+  googleReviewCount?: number;
+  tripadvisorRating?: number;
+  tripadvisorReviewCount?: number;
+  viatorRating?: number;
+  viatorReviewCount?: number;
+  getyourguideRating?: number;
+  getyourguideReviewCount?: number;
 
   // Section visibility
   visibility?: ActivitySectionVisibility;

@@ -23,7 +23,7 @@ export const TraditionalSpacesSection: React.FC<TraditionalSpacesSectionProps> =
   const resolvedSubtitle = subtitle ?? ui.stay.spaces.subtitle;
 
   return (
-    <section className="mb-12 w-full">
+    <section className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)] w-full">
       <div className="mb-5">
         <h2 className="font-serif text-2xl font-bold tracking-tight text-[#1F241D]">
           {resolvedTitle}
@@ -39,7 +39,7 @@ export const TraditionalSpacesSection: React.FC<TraditionalSpacesSectionProps> =
         {spaces.map((space) => (
           <div
             key={space.id}
-            className="mm-tactile-card !rounded-2xl flex flex-col justify-start p-5 transition-all hover:border-[#D4DEC2]"
+            className="rounded-2xl border border-[#E6DCCB] bg-[#FAF7F2]/85 flex flex-col justify-start p-5 transition-all hover:border-[#D4DEC2]"
           >
             {/* Architectural Icon */}
             <div className="mm-icon-tile !w-10 !h-10 !rounded-xl mb-4 bg-[#EEF2E6] border border-[#D4DEC2] text-[#5E6D3B]">

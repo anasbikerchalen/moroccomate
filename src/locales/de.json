@@ -314,6 +314,26 @@
       "kidFriendly": "Kinderfreundlich",
       "accessible": "Barrierefrei",
       "openNow": "Jetzt geöffnet"
+    },
+    "sidebar": {
+      "filtersHeading": "Filter",
+      "filtersAndTopics": "Filter & Themen",
+      "minRating": "Mindestbewertung",
+      "ratingAny": "Alle",
+      "rating40": "4.0★+",
+      "rating45": "4.5★+",
+      "quickOptions": "Schnellfilter",
+      "allFilters": "Alle Filter & Budget",
+      "quizProfile": "Deine Auswahl",
+      "moreTopics": "Mehr Themen",
+      "fewerTopics": "Weniger zeigen",
+      "rooftop": "Dachterrasse",
+      "breakfast": "Frühstück",
+      "liveWorkshop": "Live-Werkstatt",
+      "localFavorite": "Lokaler Favorit",
+      "guided": "Geführt",
+      "selfGuided": "Selbstgeführt",
+      "applyAndView": "{{count}} Orte anzeigen"
     }
   },
   "quiz": {

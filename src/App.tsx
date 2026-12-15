@@ -147,14 +147,14 @@ function AppRoutes() {
  */
 function BrandedSplashFallback() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF7F2]">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F5EFE6]">
       <div className="mate-splash flex flex-col items-center">
         <img
           src="/logo192.png"
           alt="Moroccan Mate"
           className="w-[52px] h-[52px] mb-[14px] object-contain"
         />
-        <span className="text-[13px] font-bold text-[#173042] tracking-[0.14em] uppercase">
+        <span className="text-[13px] font-bold text-[#1F241D] tracking-[0.14em] uppercase">
           Moroccan Mate
         </span>
       </div>

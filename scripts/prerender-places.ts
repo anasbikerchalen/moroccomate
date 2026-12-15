@@ -15,8 +15,10 @@ import { resolve, dirname, join } from 'path';
 import { collectAllPages, BASE_URL } from './page-data';
 import { SUPPORTED_LANGS, LANG_META, localizePath, type AppLanguage } from '../src/utils/localeRouting';
 import { HOME_SEO_I18N, PRERENDER_UI_I18N } from '../src/data/seo/i18nSeo';
+import { resolveGeoMeta } from '../src/data/seo/seoEngine';
 import { TRUST_PAGES_I18N } from '../src/data/trustPagesI18n';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
+import { resolveBlogPublicImagePath } from '../src/data/blog/imagePaths';
 import type { ArticleBlock, InlineSegment, PlaceRef } from '../src/data/blog/types';
 
 const dist = resolve(process.cwd(), 'dist');
@@ -25,8 +27,8 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8');
 // Strip the generic head tags — each page gets its own
 const stripped = template
   .replace(/<title>[\s\S]*?<\/title>/i, '')
-  .replace(/<meta\s+name="description"[^>]*>/i, '')
-  .replace(/<link\s+rel="canonical"[^>]*>/i, '')
+  .replace(/<meta\s+name="description"[^>]*>/gi, '')
+  .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
   .replace(/<meta\s+property="og:[^>]*>/gi, '')
   .replace(/<meta\s+name="twitter:[^>]*>/gi, '');
 
@@ -165,7 +167,7 @@ function renderArticleBlock(block: ArticleBlock, lang: AppLanguage): string {
     case 'figure':
       return (
         `<figure style="margin:24px 0;border:1px solid #E9D8C8;border-radius:12px;overflow:hidden;background:#fff;">` +
-        `<img src="${esc(`/images/blog/${block.imageKey}.jpg`)}" alt="${esc(block.caption)}" loading="lazy" style="width:100%;height:auto;display:block;" />` +
+        `<img src="${esc(resolveBlogPublicImagePath(block.imageKey))}" alt="${esc(block.caption)}" loading="lazy" style="width:100%;height:auto;display:block;" />` +
         `<figcaption style="padding:10px 14px;font-size:13px;color:#625950;">${block.figNumber ? `<strong>${esc(block.figNumber)}</strong> · ` : ''}${esc(block.caption)}</figcaption>` +
         `</figure>`
       );
@@ -317,15 +319,17 @@ for (const page of pages) {
   const hreflangLinks = page.hasLocalizedRoutes
     ? [
         ...SUPPORTED_LANGS.map(
-          (l) => `<link rel="alternate" hreflang="${l}" href="${esc(`${BASE_URL}${localizePath(page.basePath, l)}`)}" />`
+          (l) => `<link rel="alternate" hreflang="${l}" href="${esc(`${BASE_URL}${localizePath(page.basePath, l)}`)}" data-mm-prerender="true" />`
         ),
-        `<link rel="alternate" hreflang="x-default" href="${esc(`${BASE_URL}${localizePath(page.basePath, 'en')}`)}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${esc(`${BASE_URL}${localizePath(page.basePath, 'en')}`)}" data-mm-prerender="true" />`,
       ]
     : [];
 
-  const ogLocaleAlternates = SUPPORTED_LANGS.filter((l) => l !== lang).map(
-    (l) => `<meta property="og:locale:alternate" content="${LANG_META[l].ogLocale}" />`
-  );
+  const ogLocaleAlternates = page.hasLocalizedRoutes
+    ? SUPPORTED_LANGS.filter((l) => l !== lang).map(
+        (l) => `<meta property="og:locale:alternate" content="${LANG_META[l].ogLocale}" data-mm-prerender="true" />`
+      )
+    : [];
 
   const breadcrumbJsonLd =
     page.breadcrumbs && page.breadcrumbs.length > 0
@@ -341,32 +345,63 @@ for (const page of pages) {
         }
       : null;
 
+  const isArticlePage =
+    page.basePath.startsWith('/blog/') ||
+    page.basePath.startsWith('/place/') ||
+    page.basePath.startsWith('/things/');
+
+  const jsonLdCoords =
+    page.jsonLd?.geo &&
+    Number.isFinite(Number(page.jsonLd.geo.latitude)) &&
+    Number.isFinite(Number(page.jsonLd.geo.longitude))
+      ? { lat: Number(page.jsonLd.geo.latitude), lng: Number(page.jsonLd.geo.longitude) }
+      : undefined;
+
+  const geoMeta = resolveGeoMeta({
+    coords: jsonLdCoords,
+    cityKey: page.meta?.citySlug,
+    cityName: page.meta?.city,
+    path: page.basePath,
+  });
+
   const head = [
-    `<title>${esc(page.title)}</title>`,
-    `<meta name="description" content="${esc(page.description)}" />`,
-    `<link rel="canonical" href="${esc(url)}" />`,
+    `<title data-mm-prerender="true">${esc(page.title)}</title>`,
+    `<meta name="description" content="${esc(page.description)}" data-mm-prerender="true" />`,
+    `<link rel="canonical" href="${esc(url)}" data-mm-prerender="true" />`,
     ...hreflangLinks,
-    `<meta property="og:type" content="${page.basePath === '/' ? 'website' : 'article'}" />`,
-    `<meta property="og:site_name" content="Moroccan Mate" />`,
-    `<meta property="og:locale" content="${LANG_META[lang].ogLocale}" />`,
+    `<meta name="geo.region" content="${esc(geoMeta.region)}" data-mm-prerender="true" />`,
+    `<meta name="geo.placename" content="${esc(geoMeta.placename)}" data-mm-prerender="true" />`,
+    `<meta name="geo.position" content="${geoMeta.lat};${geoMeta.lng}" data-mm-prerender="true" />`,
+    `<meta name="ICBM" content="${geoMeta.lat}, ${geoMeta.lng}" data-mm-prerender="true" />`,
+    `<meta property="og:type" content="${isArticlePage ? 'article' : 'website'}" data-mm-prerender="true" />`,
+    `<meta property="og:site_name" content="Moroccan Mate" data-mm-prerender="true" />`,
+    `<meta property="og:locale" content="${LANG_META[lang].ogLocale}" data-mm-prerender="true" />`,
     ...ogLocaleAlternates,
-    `<meta property="og:title" content="${esc(page.title)}" />`,
-    `<meta property="og:description" content="${esc(page.description)}" />`,
-    `<meta property="og:image" content="${esc(page.image)}" />`,
-    `<meta property="og:url" content="${esc(url)}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(page.title)}" />`,
-    `<meta name="twitter:description" content="${esc(page.description)}" />`,
-    `<meta name="twitter:image" content="${esc(page.image)}" />`,
+    `<meta property="og:title" content="${esc(page.title)}" data-mm-prerender="true" />`,
+    `<meta property="og:description" content="${esc(page.description)}" data-mm-prerender="true" />`,
+    `<meta property="og:image" content="${esc(page.image)}" data-mm-prerender="true" />`,
+    `<meta property="og:url" content="${esc(url)}" data-mm-prerender="true" />`,
+    ...(page.basePath.startsWith('/blog/') && page.meta?.blogArticle?.publishedAt
+      ? [
+          `<meta property="article:published_time" content="${esc(page.meta.blogArticle.publishedAt)}" data-mm-prerender="true" />`,
+          ...(page.meta?.city
+            ? [`<meta property="article:section" content="${esc(page.meta.city)}" data-mm-prerender="true" />`]
+            : []),
+        ]
+      : []),
+    `<meta name="twitter:card" content="summary_large_image" data-mm-prerender="true" />`,
+    `<meta name="twitter:title" content="${esc(page.title)}" data-mm-prerender="true" />`,
+    `<meta name="twitter:description" content="${esc(page.description)}" data-mm-prerender="true" />`,
+    `<meta name="twitter:image" content="${esc(page.image)}" data-mm-prerender="true" />`,
     ...(page.jsonLd
-      ? [`<script type="application/ld+json">${jsonEsc(JSON.stringify(page.jsonLd))}</script>`]
+      ? [`<script type="application/ld+json" data-mm-prerender="true">${jsonEsc(JSON.stringify(page.jsonLd))}</script>`]
       : []),
     ...(breadcrumbJsonLd
-      ? [`<script type="application/ld+json">${jsonEsc(JSON.stringify(breadcrumbJsonLd))}</script>`]
+      ? [`<script type="application/ld+json" data-mm-prerender="true">${jsonEsc(JSON.stringify(breadcrumbJsonLd))}</script>`]
       : []),
     ...(page.faq && page.faq.length > 0
       ? [
-          `<script type="application/ld+json">${jsonEsc(
+          `<script type="application/ld+json" data-mm-prerender="true">${jsonEsc(
             JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
@@ -1052,7 +1087,13 @@ for (const page of pages) {
 
   const rootReplacement =
     `<div id="root" style="min-height: 100%;">` +
-    `${preContent}` +
+    `<div class="mm-prerender-splash" style="min-height:100vh;flex-direction:column;align-items:center;justify-content:center;background:#F5EFE6;font-family:system-ui,-apple-system,sans-serif;">` +
+    `<div class="mate-splash" style="display:flex;flex-direction:column;align-items:center;">` +
+    `<img src="/logo192.png" alt="Moroccan Mate" style="width:52px;height:52px;margin-bottom:14px;object-fit:contain;" />` +
+    `<span style="font-size:13px;font-weight:700;color:#1F241D;letter-spacing:0.14em;text-transform:uppercase;">Moroccan Mate</span>` +
+    `</div>` +
+    `</div>` +
+    `<div class="mm-prerender-seo">${preContent}</div>` +
     `</div>`;
 
   let html = stripped.replace(/<html\s+lang="[^"]*"/i, `<html lang="${lang}" dir="${dir}"`);
@@ -1085,6 +1126,8 @@ console.log(`[prerender] wrote ${count} pre-rendered pages into dist/`);
 try {
   copyFileSync(resolve(process.cwd(), 'public', 'robots.txt'), resolve(dist, 'robots.txt'));
   copyFileSync(resolve(process.cwd(), 'public', 'sitemap.xml'), resolve(dist, 'sitemap.xml'));
+  copyFileSync(resolve(process.cwd(), 'public', 'llms.txt'), resolve(dist, 'llms.txt'));
+  copyFileSync(resolve(process.cwd(), 'public', 'sitemap.xsl'), resolve(dist, 'sitemap.xsl'));
 } catch (e) {
-  console.warn('[prerender] warning syncing robots/sitemap:', e);
+  console.warn('[prerender] warning syncing robots/sitemap/llms:', e);
 }

@@ -35,17 +35,17 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
     2 + (showBreakfast ? 1 : 0) + (showExtraServices ? 1 : 0);
 
   return (
-    <section className="space-y-4 w-full">
+    <section className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)] space-y-5 w-full">
       <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#173042]">
         {ui.stay.amenities.title}
       </h2>
 
-      {/* Unboxed Hairline-Divided Amenities Ledger */}
+      {/* Elevated Amenities Ledger */}
       <div
         className={cn(
-          'border-y border-[#DFD2BC] grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-[#DFD2BC]',
-          activeColumns === 4
-            ? 'sm:grid-cols-2 lg:grid-cols-4'
+          'border-t border-[#EFE7DA] grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-[#EFE7DA]',
+          activeColumns >= 4
+            ? 'sm:grid-cols-2'
             : activeColumns === 3
               ? 'sm:grid-cols-3'
               : 'sm:grid-cols-2'

@@ -36,8 +36,18 @@ function getLoader(cityKey: string, focus: 'eat' | 'sleep' | 'shop' | 'things') 
 }
 
 function extractArray(mod: Record<string, any>): any[] {
-  for (const val of Object.values(mod)) {
-    if (Array.isArray(val)) return val;
+  for (const [key, val] of Object.entries(mod)) {
+    if (
+      Array.isArray(val) &&
+      !key.endsWith('_NEIGHBORHOODS') &&
+      !key.endsWith('_TAG_INVENTORY') &&
+      (val.length === 0 ||
+        (typeof val[0] === 'object' &&
+          val[0] !== null &&
+          ('id' in val[0] || 'name' in val[0] || 'title' in val[0])))
+    ) {
+      return val;
+    }
   }
   return [];
 }

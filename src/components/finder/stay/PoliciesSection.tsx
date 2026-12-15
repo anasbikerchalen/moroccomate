@@ -29,13 +29,13 @@ export const PoliciesSection: React.FC<PoliciesSectionProps> = ({
   } = policies;
 
   return (
-    <section className="space-y-4 w-full">
+    <section className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)] space-y-5 w-full">
       <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#173042]">
         {ui.stay.policies.title}
       </h2>
 
-      {/* Unboxed Hairline-Ruled Policies Strip */}
-      <dl className="border-y border-[#DFD2BC] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#DFD2BC]">
+      {/* Elevated Policies Ledger */}
+      <dl className="border-t border-[#EFE7DA] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#EFE7DA]">
         {/* 1. Check-in */}
         <div className="py-4 sm:pr-4 space-y-1.5">
           <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6A5E52]">

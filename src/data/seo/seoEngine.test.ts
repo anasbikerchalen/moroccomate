@@ -1,8 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   buildPlaceSeo,
   buildThingsSeo,
+  buildHomeSeo,
+  buildBlogArticleSeo,
+  buildMoveAroundSeo,
+  resolveGeoMeta,
   hasListingMenu,
   hasListingReviews,
   extractReviewSchemaEntries,
@@ -174,4 +180,101 @@ test('Sleep, Shopping, and Things listings include Reviews in title ONLY when re
   });
   assert.equal(/review/i.test(thingWithReviews.title), true);
   assert.equal(extractReviewSchemaEntries({ reviewsData: sampleReviewsData }).length, 2);
+});
+
+test('prerendered pages hide raw SEO text immediately when JS is enabled and show branded splash instead', () => {
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const prerenderScript = fs.readFileSync(
+    path.resolve(process.cwd(), 'scripts/prerender-places.ts'),
+    'utf8'
+  );
+
+  assert.ok(indexHtml.includes("document.documentElement.classList.add('mm-js')"));
+  assert.ok(indexHtml.includes('html.mm-js .mm-prerender-seo'));
+  assert.ok(indexHtml.includes('html.mm-js .mm-prerender-splash'));
+  assert.ok(prerenderScript.includes('class="mm-prerender-splash"'));
+  assert.ok(prerenderScript.includes('class="mm-prerender-seo"'));
+});
+
+test('SEO.tsx does not inject SVG logo or delete Helmet data-rh tags, and prerender uses data-mm-prerender', () => {
+  const seoComponent = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/ui/SEO.tsx'),
+    'utf8'
+  );
+  const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+  const prerenderScript = fs.readFileSync(
+    path.resolve(process.cwd(), 'scripts/prerender-places.ts'),
+    'utf8'
+  );
+
+  assert.equal(seoComponent.includes('favicon.svg'), false);
+  assert.equal(seoComponent.includes('meta[data-rh="true"]'), false);
+  assert.ok(seoComponent.includes('[data-mm-static="true"], [data-mm-prerender="true"]'));
+  assert.ok(indexHtml.includes('data-mm-static="true"'));
+  assert.ok(prerenderScript.includes('data-mm-prerender="true"'));
+});
+
+test('Home, BlogArticle, and MoveAround schemas use raster logo, typed mentions, and speakable specs', () => {
+  const home = buildHomeSeo('en');
+  assert.equal(home.jsonLd?.['@type'], 'WebSite');
+  assert.equal(home.jsonLd?.publisher?.['@type'], 'Organization');
+  assert.match(String(home.jsonLd?.publisher?.logo?.url || ''), /logo192\.png$/);
+
+  const blog = buildBlogArticleSeo({
+    slug: 'test-guide',
+    heroImageKey: 'marrakech-courtyard',
+    publishedAt: '2026-05-01',
+    seoTitle: 'Test Guide',
+    seoDescription: 'Test Marrakech guide description for schema validation.',
+    title: 'Test Guide',
+    authorName: 'Moroccan Mate',
+    lang: 'en',
+    aboutCity: 'Marrakech',
+    mentions: [
+      { name: 'La Mamounia', url: '/place/marrakech/sleep/la-mamounia', type: 'Hotel' },
+      { name: 'Le Jardin', url: '/place/marrakech/food/le-jardin', type: 'Restaurant' },
+    ],
+  });
+  assert.equal(blog.jsonLd?.mentions?.[0]?.['@type'], 'Hotel');
+  assert.equal(blog.jsonLd?.mentions?.[1]?.['@type'], 'Restaurant');
+  assert.equal(blog.jsonLd?.speakable?.['@type'], 'SpeakableSpecification');
+  assert.match(String(blog.image), /\/images\/blog\/marrakech-courtyard\.webp$/);
+
+  const moveAround = buildMoveAroundSeo();
+  assert.equal(moveAround.canonical, '/move-around');
+  assert.equal(moveAround.jsonLd?.about?.name, 'Marrakech');
+});
+
+test('resolveGeoMeta resolves specific place/city coordinates rather than static center-Morocco fallback', () => {
+  const fes = resolveGeoMeta({ cityKey: 'fes' });
+  assert.equal(fes.placename, 'Fès, Morocco');
+  assert.ok(Math.abs(fes.lat - 34.0181) < 0.01);
+
+  const tangierPlace = resolveGeoMeta({
+    coords: { lat: 35.788, lng: -5.812 },
+    cityKey: 'tangier',
+  });
+  assert.equal(tangierPlace.lat, 35.788);
+  assert.equal(tangierPlace.lng, -5.812);
+  assert.equal(tangierPlace.placename, 'Tanger, Morocco');
+
+  const country = resolveGeoMeta({ path: '/' });
+  assert.equal(country.placename, 'Morocco');
+  assert.equal(country.lat, 31.7917);
+});
+
+test('robots.txt welcomes AI search bots and llms.txt avoids stale AI Studio or GitHub links', () => {
+  const robots = fs.readFileSync(path.resolve(process.cwd(), 'public/robots.txt'), 'utf8');
+  assert.ok(robots.includes('OAI-SearchBot'));
+  assert.ok(robots.includes('PerplexityBot'));
+  assert.ok(robots.includes('ClaudeBot'));
+  assert.ok(robots.includes('Sitemap: https://www.moroccanmate.com/sitemap.xml'));
+
+  const llmsPath = path.resolve(process.cwd(), 'public/llms.txt');
+  if (fs.existsSync(llmsPath)) {
+    const llms = fs.readFileSync(llmsPath, 'utf8');
+    assert.equal(llms.includes('ai.studio'), false);
+    assert.equal(llms.includes('github.com'), false);
+    assert.ok(llms.includes('https://www.moroccanmate.com/'));
+  }
 });

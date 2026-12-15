@@ -641,9 +641,9 @@ export default function HomePage() {
                         <p className="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#B77431]">
                           {catSmall}
                         </p>
-                        <h3 className="font-display text-base sm:text-lg md:text-[19px] font-semibold text-[#1F241D] mt-0.5 group-hover:text-[#5E6D3B] transition-colors">
+                        <h2 className="font-display text-base sm:text-lg md:text-[19px] font-semibold text-[#1F241D] mt-0.5 group-hover:text-[#5E6D3B] transition-colors">
                           {catTitle}
-                        </h3>
+                        </h2>
                         <p className="font-sans text-xs leading-snug text-[#615B52] mt-1 line-clamp-2">
                           {catDesc}
                         </p>
@@ -761,9 +761,9 @@ export default function HomePage() {
         <HomeBroadsheetSection />
 
         <div className="pt-8 border-t border-[#E6DCCB] mt-8">
-          <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#615B52] mb-4">
+          <h2 className="font-sans text-xs font-bold uppercase tracking-wider text-[#615B52] mb-4">
             {t('home.featuredHeading')}
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#B77431] block">{t('home.whereToEat')}</span>
@@ -805,9 +805,9 @@ export default function HomePage() {
 
           <hr className="border-t border-[#E6DCCB] my-8" />
 
-          <h3 className="font-sans text-xs font-bold uppercase tracking-wider text-[#615B52] mb-4">
+          <h2 className="font-sans text-xs font-bold uppercase tracking-wider text-[#615B52] mb-4">
             {t('home.popularGuidesHeading')}
-          </h3>
+          </h2>
           <div className="flex flex-wrap gap-2.5">
             {popularGuideItems.map((linkItem) => (
               <LocalizedLink

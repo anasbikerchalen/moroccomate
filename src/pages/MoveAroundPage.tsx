@@ -17,6 +17,7 @@ import {
   WarningOctagon,
 } from '@phosphor-icons/react';
 import { SEO } from '../components/ui/SEO';
+import { buildMoveAroundSeo } from '../data/seo/seoEngine';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -150,12 +151,20 @@ export default function MoveAroundPage() {
     [cityProfile?.publicTransit?.notes]
   );
 
+  const moveAroundSeo = useMemo(() => buildMoveAroundSeo(), []);
+
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#29231F] font-sans">
       <SEO
-        title="Move Around Marrakech — Taxi Prices, Ride Apps & Neighborhood Routes"
-        description="Visual Marrakech transport guide: petit taxi fares, inDrive & Uber pickup zones, Hafila buses, and car-free Medina gates."
-        canonical="/move-around"
+        title={moveAroundSeo.title}
+        description={moveAroundSeo.description}
+        canonical={moveAroundSeo.canonical}
+        image={moveAroundSeo.image}
+        schemaType={moveAroundSeo.schemaType}
+        schemaData={moveAroundSeo.schemaData}
+        breadcrumbs={moveAroundSeo.breadcrumbs}
+        cityKey="marrakech"
+        disableHreflang
       />
 
       {/* Top Navigation */}

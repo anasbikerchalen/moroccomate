@@ -28,6 +28,7 @@ import {
   buildBrowseSeo,
   buildHomeSeo,
   buildMenuSeo,
+  buildMoveAroundSeo,
   buildPlaceSeo,
   buildSearchIntentSeo,
   buildThingsSeo,
@@ -39,6 +40,7 @@ import {
   type TrustPageKey,
 } from '../src/data/seo/seoEngine';
 import { getAllBlogArticles, getLocalizedArticleContent, type ArticleBlock } from '../src/data/blog';
+import { resolveBlogPublicImagePath } from '../src/data/blog/imagePaths';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
 import { getEatPriceMetrics } from '../src/utils/eatPrice';
 import { getWalkingDistancePlaces, formatNearbyTravelLabel } from '../src/engine/proximityEngine';
@@ -653,6 +655,25 @@ export function collectStaticPages(): IndexablePage[] {
     });
   }
 
+  const moveAroundSeo = buildMoveAroundSeo();
+  pages.push({
+    path: '/move-around',
+    basePath: '/move-around',
+    lang: 'en',
+    hasLocalizedRoutes: false,
+    priority: 0.8,
+    title: moveAroundSeo.title,
+    description: moveAroundSeo.description,
+    image: moveAroundSeo.image,
+    jsonLd: moveAroundSeo.jsonLd,
+    breadcrumbs: moveAroundSeo.breadcrumbs,
+    h1: moveAroundSeo.h1,
+    meta: {
+      city: 'Marrakech',
+      citySlug: 'marrakech',
+    },
+  });
+
   for (const segment of segments) {
     for (const city of getBrowseCities(segment)) {
       const label = cityLabel(city);
@@ -858,26 +879,36 @@ export function collectBlogPages(): IndexablePage[] {
     for (const lang of SUPPORTED_LANGS) {
       const loc = getLocalizedArticleContent(article, lang);
       const resolvedPlaces = article.linkedPlaces.map((ref) => resolveBlogPlace(ref, lang));
-      const localizedPlaces = resolvedPlaces.map((p) => ({
-        name: p.name,
-        url: localizePath(p.url, lang),
-        rating: p.rating ?? undefined,
-        neighborhood: p.neighborhood,
-      }));
-      const mergedMentions: Array<{ name: string; url?: string }> = [];
+      const localizedPlaces = resolvedPlaces.map((p) => {
+        const schemaType = p.key.startsWith('things:')
+          ? 'TouristAttraction'
+          : p.key.includes(':sleep:')
+            ? 'Hotel'
+            : p.key.includes(':shopping:')
+              ? 'Store'
+              : 'Restaurant';
+        return {
+          name: p.name,
+          url: localizePath(p.url, lang),
+          rating: p.rating ?? undefined,
+          neighborhood: p.neighborhood,
+          schemaType,
+        };
+      });
+      const mergedMentions: Array<{ name: string; url?: string; type?: string }> = [];
       const seenMention = new Set<string>();
       for (const p of localizedPlaces) {
         const key = p.name.trim().toLowerCase();
         if (!seenMention.has(key)) {
           seenMention.add(key);
-          mergedMentions.push({ name: p.name, url: p.url });
+          mergedMentions.push({ name: p.name, url: p.url, type: p.schemaType });
         }
       }
       for (const name of article.featuredRestaurants ?? []) {
         const key = name.trim().toLowerCase();
         if (key && !seenMention.has(key)) {
           seenMention.add(key);
-          mergedMentions.push({ name: name.trim() });
+          mergedMentions.push({ name: name.trim(), type: 'Place' });
         }
       }
       const artSeo = buildBlogArticleSeo({
@@ -925,7 +956,7 @@ export function collectBlogPages(): IndexablePage[] {
             publishedAt: article.publishedAt,
             readTimeMinutes: article.readTimeMinutes,
             kickerCityLabel: loc.kickerCityLabel,
-            heroImageUrl: `/images/blog/${article.heroImageKey}.jpg`,
+            heroImageUrl: resolveBlogPublicImagePath(article.heroImageKey),
             heroCaption: loc.heroCaption,
             blocks: loc.blocks,
           },

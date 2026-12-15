@@ -584,7 +584,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
       <div className="fixed inset-0 opacity-[0.03] pointer-events-none bg-[url('/textures/paper-grain.svg')] bg-repeat" />
 
       {/* Header */}
-      <header className="px-6 md:px-12 py-4 bg-white/40 backdrop-blur-md flex items-center justify-between relative z-40 border-b border-stone-100">
+      <header className="px-4 sm:px-6 md:px-10 py-2.5 bg-white/40 backdrop-blur-md flex items-center justify-between relative z-40 border-b border-stone-100">
         <div className="flex items-center gap-3">
           <button 
             onClick={handleBack}
@@ -644,7 +644,13 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
       </header>
 
       {/* Content */}
-      <main className="max-w-7xl mx-auto p-4 md:p-8 pt-4 md:pt-6 relative z-30">
+      <main
+        className={
+          effectiveView === 'results'
+            ? 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-8 relative z-30'
+            : 'max-w-7xl mx-auto p-4 md:p-8 pt-4 md:pt-6 relative z-30'
+        }
+      >
         <AnimatePresence initial={false}>
           <motion.div
             key={effectiveView + (displayCategory || '')}

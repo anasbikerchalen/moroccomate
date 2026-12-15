@@ -86,7 +86,7 @@ export const WalkingDistanceSection: React.FC<WalkingDistanceSectionProps> = ({
   };
 
   return (
-    <section className="mb-12 w-full">
+    <section className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)] w-full">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Column: Walking Distance Map Graph */}
         <div className="lg:col-span-7">

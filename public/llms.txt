@@ -1,5 +1,60 @@
 # Moroccan Mate
 
-[Source Code](https://github.com/moroccante/moroccan-mate)
-[Live Site](https://www.moroccanmate.com)
-[Documentation](https://ai.studio/apps/a0135d7c-53eb-4ff5-8614-bac08c6cf649)
+> Curated, neighborhood-verified Morocco travel directory and local decision guide covering 25 Moroccan destinations, 1536 vetted restaurants, riads, hotels, and artisan shops, 209 full MAD menus, 528 activities, and 14 editorial travel dispatches.
+
+## Key Facts & Verification Model
+- **Coverage**: Morocco (Marrakech, Fès, Tangier, Casablanca, Agadir, Essaouira, Chefchaouen, Rabat, Taghazout, Merzouga, Dakhla, Ouarzazate, and more)
+- **Pricing Currency**: Moroccan Dirham (MAD) across menus, stays, taxis, and activity tickets
+- **Place Data**: Verified neighborhood coordinates, realistic traveler pros/cons ("Keep in Mind" checks), halal/alcohol status, opening hours, and full restaurant menus
+- **Languages**: English (`/`), French (`/fr`), Spanish (`/es`), German (`/de`), Arabic (`/ar`)
+
+## Core Sections
+- [Moroccan Mate Home](https://www.moroccanmate.com/): Interactive city and category picker (Eat, Stay, Things To Do, Shopping)
+- [Move Around Marrakech](https://www.moroccanmate.com/move-around): Visual transport guide with petit taxi fares, inDrive pickup zones, Hafila buses, and Medina gates
+- [Moroccan Mate Travel Journal](https://www.moroccanmate.com/blog): Long-form city food, riad, and neighborhood guides
+- [HTML Site Directory](https://www.moroccanmate.com/sitemap): Full human-browsable index of cities, guides, and listings
+- [About & Editorial Methodology](https://www.moroccanmate.com/about): How places are vetted, updated, and verified
+- [XML Sitemap](https://www.moroccanmate.com/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (4645 URLs)
+
+## Destinations & Category Hubs
+- **Agadir**: [Restaurants](https://www.moroccanmate.com/finder/agadir/food) · [Stays](https://www.moroccanmate.com/finder/agadir/sleep) · [Things To Do](https://www.moroccanmate.com/finder/agadir/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/agadir/shopping)
+- **Al Hoceïma**: [Restaurants](https://www.moroccanmate.com/finder/al_hoceima/food) · [Stays](https://www.moroccanmate.com/finder/al_hoceima/sleep) · [Things To Do](https://www.moroccanmate.com/finder/al_hoceima/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/al_hoceima/shopping)
+- **Assilah**: [Restaurants](https://www.moroccanmate.com/finder/asilah/food) · [Stays](https://www.moroccanmate.com/finder/asilah/sleep) · [Things To Do](https://www.moroccanmate.com/finder/asilah/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/asilah/shopping)
+- **Casablanca**: [Restaurants](https://www.moroccanmate.com/finder/casablanca/food) · [Stays](https://www.moroccanmate.com/finder/casablanca/sleep) · [Things To Do](https://www.moroccanmate.com/finder/casablanca/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/casablanca/shopping)
+- **Chefchaouen**: [Restaurants](https://www.moroccanmate.com/finder/chefchaouen/food) · [Stays](https://www.moroccanmate.com/finder/chefchaouen/sleep) · [Things To Do](https://www.moroccanmate.com/finder/chefchaouen/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/chefchaouen/shopping)
+- **Dakhla**: [Restaurants](https://www.moroccanmate.com/finder/dakhla/food) · [Stays](https://www.moroccanmate.com/finder/dakhla/sleep) · [Things To Do](https://www.moroccanmate.com/finder/dakhla/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/dakhla/shopping)
+- **El Jadida**: [Restaurants](https://www.moroccanmate.com/finder/el_jadida/food) · [Stays](https://www.moroccanmate.com/finder/el_jadida/sleep) · [Things To Do](https://www.moroccanmate.com/finder/el_jadida/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/el_jadida/shopping)
+- **Essaouira**: [Restaurants](https://www.moroccanmate.com/finder/essaouira/food) · [Stays](https://www.moroccanmate.com/finder/essaouira/sleep) · [Things To Do](https://www.moroccanmate.com/finder/essaouira/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/essaouira/shopping)
+- **Fès**: [Restaurants](https://www.moroccanmate.com/finder/fes/food) · [Stays](https://www.moroccanmate.com/finder/fes/sleep) · [Things To Do](https://www.moroccanmate.com/finder/fes/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/fes/shopping)
+- **Ifrane**: [Restaurants](https://www.moroccanmate.com/finder/ifrane_azrou/food) · [Stays](https://www.moroccanmate.com/finder/ifrane_azrou/sleep) · [Things To Do](https://www.moroccanmate.com/finder/ifrane_azrou/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/ifrane_azrou/shopping)
+- **Imlil & Toubkal**: [Stays](https://www.moroccanmate.com/finder/imlil_toubkal/sleep)
+- **M’Hamid El Ghizlane**: [Restaurants](https://www.moroccanmate.com/finder/mhamid/food) · [Stays](https://www.moroccanmate.com/finder/mhamid/sleep)
+- **Marrakech**: [Restaurants](https://www.moroccanmate.com/finder/marrakech/food) · [Stays](https://www.moroccanmate.com/finder/marrakech/sleep) · [Things To Do](https://www.moroccanmate.com/finder/marrakech/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/marrakech/shopping)
+- **Meknès**: [Restaurants](https://www.moroccanmate.com/finder/meknes/food) · [Stays](https://www.moroccanmate.com/finder/meknes/sleep) · [Things To Do](https://www.moroccanmate.com/finder/meknes/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/meknes/shopping)
+- **Merzouga**: [Restaurants](https://www.moroccanmate.com/finder/merzouga/food) · [Stays](https://www.moroccanmate.com/finder/merzouga/sleep) · [Things To Do](https://www.moroccanmate.com/finder/merzouga/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/merzouga/shopping)
+- **Ouarzazate**: [Restaurants](https://www.moroccanmate.com/finder/ouarzazate/food) · [Stays](https://www.moroccanmate.com/finder/ouarzazate/sleep) · [Things To Do](https://www.moroccanmate.com/finder/ouarzazate/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/ouarzazate/shopping)
+- **Ourika Valley**: [Restaurants](https://www.moroccanmate.com/finder/ourika/food) · [Stays](https://www.moroccanmate.com/finder/ourika/sleep)
+- **Ouzoud**: [Restaurants](https://www.moroccanmate.com/finder/ouzoud/food) · [Stays](https://www.moroccanmate.com/finder/ouzoud/sleep)
+- **Rabat**: [Restaurants](https://www.moroccanmate.com/finder/rabat/food) · [Stays](https://www.moroccanmate.com/finder/rabat/sleep) · [Things To Do](https://www.moroccanmate.com/finder/rabat/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/rabat/shopping)
+- **Saïdia**: [Restaurants](https://www.moroccanmate.com/finder/saidia/food) · [Stays](https://www.moroccanmate.com/finder/saidia/sleep) · [Things To Do](https://www.moroccanmate.com/finder/saidia/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/saidia/shopping)
+- **Taghazout**: [Restaurants](https://www.moroccanmate.com/finder/taghazout/food) · [Stays](https://www.moroccanmate.com/finder/taghazout/sleep) · [Shopping](https://www.moroccanmate.com/finder/taghazout/shopping)
+- **Tanger**: [Restaurants](https://www.moroccanmate.com/finder/tangier/food) · [Stays](https://www.moroccanmate.com/finder/tangier/sleep) · [Things To Do](https://www.moroccanmate.com/finder/tangier/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/tangier/shopping)
+- **Taroudant**: [Restaurants](https://www.moroccanmate.com/finder/taroudant_tafraoute/food) · [Stays](https://www.moroccanmate.com/finder/taroudant_tafraoute/sleep) · [Things To Do](https://www.moroccanmate.com/finder/taroudant_tafraoute/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/taroudant_tafraoute/shopping)
+- **Tétouan**: [Restaurants](https://www.moroccanmate.com/finder/tetouan_martil/food) · [Stays](https://www.moroccanmate.com/finder/tetouan_martil/sleep) · [Things To Do](https://www.moroccanmate.com/finder/tetouan_martil/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/tetouan/shopping)
+- **Tinghir**: [Stays](https://www.moroccanmate.com/finder/todra_dades/sleep)
+
+## Editorial Travel Guides
+- [Best Beachfront Restaurants in Agadir](https://www.moroccanmate.com/blog/best-beachfront-restaurants-in-agadir): A scannable 2026 shoreline guide comparing beachfront cabanas at Nazka (The View Hotel), Marina-edge Les Blancs, Corniche icons Le Nil Bleu, Camel’s & Le 20’, and Mima Kitchen on Blvd du 20 Août.
+- [Best Restaurants in Agadir: 15 Places You Should Try](https://www.moroccanmate.com/blog/best-restaurants-in-agadir): A scannable, neighborhood-by-neighborhood 2026 guide to the 15 best restaurants in Agadir—from charcoal clay-pot tagines near Souk El Had and 4.9-star downtown smokehouses to yacht-side Marina dining and Founty lounges.
+- [Best Restaurants in Agadir Bay: Where to Eat](https://www.moroccanmate.com/blog/best-restaurants-in-agadir-bay): A scannable 2026 guide to Founty, Haut Founty, Sonaba, and Baie des Palmiers—featuring LOV Restaurant Lounge, Restaurant Bêcheur, Vanisca, Roastery Agadir, Zanzibar, and nearby bayfront clubs.
+- [Best Restaurants in Agadir Marina for Great Food and Views](https://www.moroccanmate.com/blog/best-restaurants-in-agadir-marina): A scannable 2026 guide to Agadir Marina: dockside fine dining, casual morning brasseries, wood-fired pasta, Oliveri gelato, Bab Al Marsa next door, and closed spots to skip.
+- [Best Restaurants in Agadir With Stunning Sea Views](https://www.moroccanmate.com/blog/best-restaurants-in-agadir-with-sea-views): A scannable 2026 sunset and panorama guide: rooftop ocean views toward illuminated Agadir Oufella at Coup de Foudre, Marina corner Les Blancs, Le Nil Bleu, Pure Passion, and The View Hotel terraces.
+- [Best Seafood Restaurants in Agadir for Fresh Fish](https://www.moroccanmate.com/blog/best-seafood-restaurants-in-agadir-for-fresh-fish): Where to actually eat fresh Atlantic fish in Agadir—from the Port de Pêche grill stalls, Bab El Marsa, and Anza sardine counters to Haut Founty local platters, Marina fine dining, and beachfront sea bream.
+- [Best Traditional Moroccan Restaurants in Agadir](https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-agadir): Where locals and seasoned travelers actually eat Moroccan in Agadir—from charcoal clay-pot tagines near Souk El Had, Souss Amazigh kitchens, and Medina Polizzi courtyards to Friday couscous, flaky pastilla, and the Aourir ember-tagine trail.
+- [Living Behind the Blue Doors: Respectful Etiquette in Chefchaouen](https://www.moroccanmate.com/blog/chefchaouen-blue-medina-morning-etiquette): How to experience the Rif Mountain medina beyond posed doorway queues—early walking windows, local pigments, and hillside tables.
+- [Erg Chebbi Reality Check: What Separates True Dune Camps from Roadside Gravel](https://www.moroccanmate.com/blog/erg-chebbi-sahara-camp-reality-check): Honest driving times from Marrakech and Fès, desert temperature drops, and finding quiet nights in Merzouga and Khamlia.
+- [Essaouira by the Clock of Tide and Wind: A Two-Day Atlantic Reset](https://www.moroccanmate.com/blog/essaouira-wind-ramparts-and-atlantic-rhythm): Why Morocco’s fortified white harbor rewards early walks along the fishing mole, thuya workshops, and unhurried seafood suppers.
+- [Clay, Cobalt & Lime Pits: Reading Fès Craft Like a Guild Apprentice](https://www.moroccanmate.com/blog/fes-zellige-and-leather-buying-guide): How to distinguish olive-pit-fired zellige and vegetable-tanned hides from factory shortcuts inside Fès el-Bali.
+- [How to Get From Marrakech Airport to the City Center (Bus 19, Taxis & Transfers)](https://www.moroccanmate.com/blog/marrakech-airport-to-city-center): Travelling from Marrakech Airport (RAK) to the Medina or Guéliz? Compare Bus Line 19 (30 MAD), official Kech.Cab taxi rates, and private riad transfers.
+- [Beyond Jemaa el-Fna: Inside Marrakech’s Quiet Courtyard Tables](https://www.moroccanmate.com/blog/marrakech-courtyard-tables-beyond-jemaa-el-fna): How to step off the medina’s busiest thoroughfares into shaded citrus gardens, spice-market terraces, and century-old mechoui alleys.
+- [Riad vs. Hotel: The Honest Architecture & Noise Guide to Sleeping in Morocco](https://www.moroccanmate.com/blog/riad-vs-hotel-choosing-your-stay-in-morocco): Understanding courtyard acoustics, medina porter logistics, winter heating, and when a hillside hotel beats a historic mansion.

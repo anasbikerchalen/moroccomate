@@ -1,10 +1,10 @@
 /**
  * =========================================================================
- * SITEMAP GENERATOR — writes public/sitemap.xml from the REAL listing data
+ * SITEMAP & LLMS.TXT GENERATOR — writes public/sitemap.xml & public/llms.txt
  * =========================================================================
- * Runs automatically on every build (`npm run build`), so the sitemap can
- * never go stale: every place, every things-to-do experience and every
- * city/category browse page is included, for every city with real data.
+ * Runs automatically on every build (`npm run build`), so the sitemap and
+ * llms.txt can never go stale: every place, things-to-do experience, city
+ * browse page, search intent hub, and editorial guide is included from real data.
  *
  * Manual run:  npm run sitemap
  */
@@ -39,7 +39,7 @@ function getSectionRank(p: IndexablePage): number {
   if (p.basePath.startsWith('/finder/')) return 2;
   if (p.basePath.startsWith('/place/')) return 3;
   if (p.basePath.startsWith('/things/')) return 4;
-  return 0; // Core & Trust pages (/, /about, /contact, /privacy, /terms, /sitemap)
+  return 0; // Core & Trust pages (/, /move-around, /about, /contact, /privacy, /terms, /sitemap)
 }
 
 function getSectionLabel(p: IndexablePage): string {
@@ -112,7 +112,8 @@ function renderUrlEntry(p: IndexablePage): string {
           )
           .join('\n')
       : '';
-  return `  <url>\n    <loc>${escapeXml(loc)}</loc>${alternates}${imageTags}\n    <lastmod>${today}</lastmod>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`;
+  const lastmod = p.meta?.blogArticle?.publishedAt || today;
+  return `  <url>\n    <loc>${escapeXml(loc)}</loc>${alternates}${imageTags}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`;
 }
 
 const chunks: string[] = [];
@@ -142,6 +143,99 @@ try {
   // dist may not exist prior to vite build
 }
 
+// Generate GEO-ready /public/llms.txt following llmstxt.org specification
+function buildLlmsTxt(): string {
+  const enBrowsePages = sortedPages.filter(
+    (p) => p.lang === 'en' && /^\/finder\/[^/]+\/(food|sleep|things-to-do|shopping)$/.test(p.basePath)
+  );
+  const cityLinksMap = new Map<string, { cityName: string; links: Map<string, string> }>();
+  for (const p of enBrowsePages) {
+    const parts = p.basePath.split('/');
+    const citySlug = parts[2];
+    const seg = parts[3];
+    const cityName = p.meta?.city || citySlug;
+    const groupKey = cityName.toLowerCase();
+    if (!cityLinksMap.has(groupKey)) {
+      cityLinksMap.set(groupKey, { cityName, links: new Map() });
+    }
+    if (!cityLinksMap.get(groupKey)!.links.has(seg)) {
+      cityLinksMap.get(groupKey)!.links.set(seg, `${BASE_URL}${p.path}`);
+    }
+  }
+
+  const enArticles = sortedPages.filter(
+    (p) => p.lang === 'en' && p.basePath.startsWith('/blog/')
+  );
+  const totalEnPlaces = sortedPages.filter(
+    (p) => p.lang === 'en' && p.basePath.startsWith('/place/') && !p.basePath.endsWith('/menu')
+  ).length;
+  const totalEnMenus = sortedPages.filter(
+    (p) => p.lang === 'en' && p.basePath.startsWith('/place/') && p.basePath.endsWith('/menu')
+  ).length;
+  const totalThings = sortedPages.filter(
+    (p) => p.lang === 'en' && p.basePath.startsWith('/things/')
+  ).length;
+
+  const cityLines = Array.from(cityLinksMap.entries())
+    .sort((a, b) => a[1].cityName.localeCompare(b[1].cityName))
+    .map(([, info]) => {
+      const ordered = (['food', 'sleep', 'things-to-do', 'shopping'] as const)
+        .filter((s) => info.links.has(s))
+        .map((s) => {
+          const label =
+            s === 'food'
+              ? 'Restaurants'
+              : s === 'sleep'
+                ? 'Stays'
+                : s === 'things-to-do'
+                  ? 'Things To Do'
+                  : 'Shopping';
+          return `[${label}](${info.links.get(s)})`;
+        });
+      return `- **${info.cityName}**: ${ordered.join(' · ')}`;
+    });
+
+  const articleLines = enArticles.map(
+    (a) => `- [${a.h1}](${BASE_URL}${a.path}): ${a.meta?.fullDescription || a.description}`
+  );
+
+  return [
+    '# Moroccan Mate',
+    '',
+    `> Curated, neighborhood-verified Morocco travel directory and local decision guide covering ${cityLinksMap.size} Moroccan destinations, ${totalEnPlaces} vetted restaurants, riads, hotels, and artisan shops, ${totalEnMenus} full MAD menus, ${totalThings} activities, and ${enArticles.length} editorial travel dispatches.`,
+    '',
+    '## Key Facts & Verification Model',
+    '- **Coverage**: Morocco (Marrakech, Fès, Tangier, Casablanca, Agadir, Essaouira, Chefchaouen, Rabat, Taghazout, Merzouga, Dakhla, Ouarzazate, and more)',
+    '- **Pricing Currency**: Moroccan Dirham (MAD) across menus, stays, taxis, and activity tickets',
+    '- **Place Data**: Verified neighborhood coordinates, realistic traveler pros/cons ("Keep in Mind" checks), halal/alcohol status, opening hours, and full restaurant menus',
+    '- **Languages**: English (`/`), French (`/fr`), Spanish (`/es`), German (`/de`), Arabic (`/ar`)',
+    '',
+    '## Core Sections',
+    `- [Moroccan Mate Home](${BASE_URL}/): Interactive city and category picker (Eat, Stay, Things To Do, Shopping)`,
+    `- [Move Around Marrakech](${BASE_URL}/move-around): Visual transport guide with petit taxi fares, inDrive pickup zones, Hafila buses, and Medina gates`,
+    `- [Moroccan Mate Travel Journal](${BASE_URL}/blog): Long-form city food, riad, and neighborhood guides`,
+    `- [HTML Site Directory](${BASE_URL}/sitemap): Full human-browsable index of cities, guides, and listings`,
+    `- [About & Editorial Methodology](${BASE_URL}/about): How places are vetted, updated, and verified`,
+    `- [XML Sitemap](${BASE_URL}/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (${sortedPages.length} URLs)`,
+    '',
+    '## Destinations & Category Hubs',
+    ...cityLines,
+    '',
+    '## Editorial Travel Guides',
+    ...articleLines,
+    '',
+  ].join('\n');
+}
+
+const llmsContent = buildLlmsTxt();
+const llmsTarget = resolve(process.cwd(), 'public', 'llms.txt');
+writeFileSync(llmsTarget, llmsContent);
+try {
+  writeFileSync(resolve(process.cwd(), 'dist', 'llms.txt'), llmsContent);
+} catch {
+  // dist may not exist prior to vite build
+}
+
 const places = sortedPages.filter((p) => p.basePath.startsWith('/place/')).length;
 const things = sortedPages.filter((p) => p.basePath.startsWith('/things/')).length;
 const browse = sortedPages.filter((p) => p.basePath.startsWith('/finder/')).length;
@@ -149,5 +243,6 @@ const blog = sortedPages.filter((p) => p.basePath === '/blog' || p.basePath.star
 const homeAndTrust = sortedPages.length - places - things - browse - blog;
 console.log(
   `[sitemap] ${sortedPages.length} URLs -> ${target}\n` +
-    `[sitemap]   home+finder+trust: ${homeAndTrust} | blog: ${blog} | browse+intents: ${browse} | places: ${places} | things: ${things}`
+    `[sitemap]   home+finder+trust: ${homeAndTrust} | blog: ${blog} | browse+intents: ${browse} | places: ${places} | things: ${things}\n` +
+    `[llms] wrote ${llmsTarget}`
 );

@@ -20,11 +20,105 @@ import {
   type MenuLanguage,
 } from '../menuTranslations';
 import { hasPopulatedReviewsData, type PlaceReviewsData } from '../../types/reviews';
+import { cityMap } from '../cities';
+import { resolveBlogPublicImagePath } from '../blog/imagePaths';
 
 export const SITE_NAME = 'Moroccan Mate';
 export const BASE_URL = 'https://www.moroccanmate.com';
 export const DEFAULT_OG_IMAGE_PATH = '/assets/home/backgrounds/homepage_default_image.jpg';
 export const DEFAULT_OG_IMAGE = `${BASE_URL}${DEFAULT_OG_IMAGE_PATH}`;
+export const SITE_LOGO_URL = `${BASE_URL}/logo192.png`;
+
+export function buildOrganizationRef() {
+  return {
+    '@type': 'Organization',
+    '@id': `${BASE_URL}/#organization`,
+    name: SITE_NAME,
+    url: BASE_URL,
+    logo: {
+      '@type': 'ImageObject',
+      url: SITE_LOGO_URL,
+      width: 192,
+      height: 192,
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Morocco',
+    },
+  };
+}
+
+export interface GeoMeta {
+  region: string;
+  placename: string;
+  lat: number;
+  lng: number;
+}
+
+export function resolveGeoMeta(params?: {
+  coords?: { lat?: number; lng?: number; lon?: number } | null;
+  cityKey?: string;
+  cityName?: string;
+  path?: string;
+}): GeoMeta {
+  const defaultMeta: GeoMeta = {
+    region: 'MA',
+    placename: 'Morocco',
+    lat: 31.7917,
+    lng: -7.0926,
+  };
+  if (!params) return defaultMeta;
+
+  const rawLat = Number(params.coords?.lat);
+  const rawLng = Number(params.coords?.lng ?? params.coords?.lon);
+
+  let citySlug = String(params.cityKey || '').trim().toLowerCase();
+  if (!citySlug && params.path) {
+    const clean = params.path.replace(/^\/(fr|es|de|ar)(?=\/|$)/, '') || '/';
+    const parts = clean.split('/').filter(Boolean);
+    if (parts[0] === 'move-around') {
+      citySlug = 'marrakech';
+    } else if ((parts[0] === 'place' || parts[0] === 'things' || parts[0] === 'finder') && parts[1]) {
+      citySlug = parts[1].toLowerCase();
+    } else if (parts[1] === 'near-me' && parts[0]) {
+      // /:category/near-me without city -> country fallback
+    } else if (parts[2] === 'near-me' && parts[1]) {
+      citySlug = parts[1].toLowerCase();
+    }
+  }
+
+  const normalizedName = String(params.cityName || '').trim().toLowerCase();
+  const cityEntry =
+    (citySlug && cityMap[citySlug]) ||
+    (normalizedName && cityMap[normalizedName]) ||
+    undefined;
+
+  const placename = cityEntry
+    ? `${cityEntry.name}, Morocco`
+    : params.cityName
+      ? `${params.cityName}, Morocco`
+      : 'Morocco';
+
+  if (Number.isFinite(rawLat) && Number.isFinite(rawLng) && rawLat !== 0 && rawLng !== 0) {
+    return {
+      region: 'MA',
+      placename,
+      lat: Number(rawLat.toFixed(4)),
+      lng: Number(rawLng.toFixed(4)),
+    };
+  }
+
+  if (cityEntry) {
+    return {
+      region: 'MA',
+      placename,
+      lat: Number(cityEntry.lat.toFixed(4)),
+      lng: Number(cityEntry.lon.toFixed(4)),
+    };
+  }
+
+  return { ...defaultMeta, placename };
+}
 
 export interface BreadcrumbItem {
   name: string;
@@ -1007,6 +1101,7 @@ export function buildHomeSeo(lang: AppLanguage): SeoBundle {
   const fullUrl = `${BASE_URL}${localized === '/' ? '' : localized}`;
   const title = composeTitle(home.title, SITE_NAME, 60);
   const description = smartDescription(home.description, 155);
+  const publisher = buildOrganizationRef();
 
   return {
     title,
@@ -1016,17 +1111,30 @@ export function buildHomeSeo(lang: AppLanguage): SeoBundle {
     h1: home.h1,
     schemaType: 'WebSite',
     schemaData: {
+      '@id': `${BASE_URL}/#website`,
+      name: SITE_NAME,
       alternateName: ['MoroccanMate'],
       inLanguage: lang,
+      publisher,
+      about: {
+        '@type': 'Country',
+        name: 'Morocco',
+      },
     },
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
+      '@id': `${BASE_URL}/#website`,
       name: SITE_NAME,
       alternateName: ['MoroccanMate'],
       url: fullUrl || BASE_URL,
       inLanguage: lang,
       description,
+      publisher,
+      about: {
+        '@type': 'Country',
+        name: 'Morocco',
+      },
     },
   };
 }
@@ -1036,6 +1144,7 @@ export function buildFinderHubSeo(lang: AppLanguage): SeoBundle {
   const canonical = '/finder';
   const title = composeTitle(finder.title, SITE_NAME, 60);
   const description = smartDescription(finder.description, 155);
+  const publisher = buildOrganizationRef();
   return {
     title,
     description,
@@ -1049,6 +1158,7 @@ export function buildFinderHubSeo(lang: AppLanguage): SeoBundle {
       description,
       url: `${BASE_URL}${localizePath(canonical, lang)}`,
       inLanguage: lang,
+      publisher,
     },
   };
 }
@@ -1074,14 +1184,10 @@ export function buildBrowseSeo(params: {
     url: `${BASE_URL}${p.url}`,
   }));
 
-  const jsonLd: Record<string, any> = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: browse.h1,
-    description,
-    url: pageUrl,
-    inLanguage: lang,
-    ...(itemListElements.length > 0
+  const cityGeo = resolveGeoMeta({ cityKey, cityName: cityLabel });
+  const publisher = buildOrganizationRef();
+  const mainEntity =
+    itemListElements.length > 0
       ? {
           mainEntity: {
             '@type': 'ItemList',
@@ -1089,7 +1195,31 @@ export function buildBrowseSeo(params: {
             itemListElement: itemListElements,
           },
         }
-      : {}),
+      : {};
+
+  const schemaData: Record<string, any> = {
+    name: browse.h1,
+    inLanguage: lang,
+    publisher,
+    about: {
+      '@type': 'City',
+      name: cityLabel,
+      addressCountry: 'MA',
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: cityGeo.lat,
+        longitude: cityGeo.lng,
+      },
+    },
+    ...mainEntity,
+  };
+
+  const jsonLd: Record<string, any> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    description,
+    url: pageUrl,
+    ...schemaData,
   };
 
   return {
@@ -1099,10 +1229,7 @@ export function buildBrowseSeo(params: {
     image: DEFAULT_OG_IMAGE,
     h1: browse.h1,
     schemaType: 'CollectionPage',
-    schemaData: {
-      name: browse.h1,
-      inLanguage: lang,
-    },
+    schemaData,
     jsonLd,
   };
 }
@@ -1135,14 +1262,10 @@ export function buildSearchIntentSeo(params: {
     url: `${BASE_URL}${p.url}`,
   }));
 
-  const jsonLd: Record<string, any> = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: h1,
-    description,
-    url: pageUrl,
-    inLanguage: lang,
-    ...(itemListElements.length > 0
+  const cityGeo = resolveGeoMeta({ cityKey, cityName: cityLabel });
+  const publisher = buildOrganizationRef();
+  const mainEntity =
+    itemListElements.length > 0
       ? {
           mainEntity: {
             '@type': 'ItemList',
@@ -1150,7 +1273,31 @@ export function buildSearchIntentSeo(params: {
             itemListElement: itemListElements,
           },
         }
-      : {}),
+      : {};
+
+  const schemaData: Record<string, any> = {
+    name: h1,
+    inLanguage: lang,
+    publisher,
+    about: {
+      '@type': 'City',
+      name: cityLabel,
+      addressCountry: 'MA',
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: cityGeo.lat,
+        longitude: cityGeo.lng,
+      },
+    },
+    ...mainEntity,
+  };
+
+  const jsonLd: Record<string, any> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    description,
+    url: pageUrl,
+    ...schemaData,
   };
 
   return {
@@ -1160,10 +1307,7 @@ export function buildSearchIntentSeo(params: {
     image: DEFAULT_OG_IMAGE,
     h1,
     schemaType: 'CollectionPage',
-    schemaData: {
-      name: h1,
-      inLanguage: lang,
-    },
+    schemaData,
     jsonLd,
   };
 }
@@ -1860,11 +2004,7 @@ export function buildBlogIndexSeo(lang: AppLanguage): SeoBundle {
   const schemaData = {
     name: c.h1,
     inLanguage: lang,
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: BASE_URL,
-    },
+    publisher: buildOrganizationRef(),
   };
 
   return {
@@ -1878,10 +2018,9 @@ export function buildBlogIndexSeo(lang: AppLanguage): SeoBundle {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      name: c.h1,
+      ...schemaData,
       description: smartDescription(c.desc, 155),
       url: fullUrl,
-      inLanguage: lang,
     },
     breadcrumbs: [
       { name: c.home, item: '/' },
@@ -1901,7 +2040,7 @@ export function buildBlogArticleSeo(params: {
   lang: AppLanguage;
   keywords?: string[];
   aboutCity?: string;
-  mentions?: Array<{ name: string; url?: string }>;
+  mentions?: Array<{ name: string; url?: string; type?: string }>;
   faqs?: FaqItem[];
 }): SeoBundle {
   const {
@@ -1920,7 +2059,9 @@ export function buildBlogArticleSeo(params: {
   } = params;
   const canonical = `/blog/${slug}`;
   const fullUrl = `${BASE_URL}${localizePath(canonical, lang)}`;
-  const image = `${BASE_URL}/images/blog/${heroImageKey}.jpg`;
+  const image = `${BASE_URL}${resolveBlogPublicImagePath(heroImageKey)}`;
+  const description = smartDescription(seoDescription, 155);
+  const publisher = buildOrganizationRef();
 
   const navLabels: Record<AppLanguage, { home: string; blog: string }> = {
     en: { home: 'Home', blog: 'Blog' },
@@ -1932,10 +2073,12 @@ export function buildBlogArticleSeo(params: {
 
   const schemaData: Record<string, any> = {
     headline: title,
+    description,
     image,
     datePublished: publishedAt,
     dateModified: publishedAt,
     inLanguage: lang,
+    isAccessibleForFree: true,
     ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
     ...(aboutCity
       ? {
@@ -1949,7 +2092,7 @@ export function buildBlogArticleSeo(params: {
     ...(mentions && mentions.length > 0
       ? {
           mentions: mentions.slice(0, 15).map((m) => ({
-            '@type': 'Restaurant',
+            '@type': m.type || 'Place',
             name: m.name,
             ...(m.url
               ? { url: m.url.startsWith('http') ? m.url : `${BASE_URL}${m.url}` }
@@ -1957,20 +2100,16 @@ export function buildBlogArticleSeo(params: {
           })),
         }
       : {}),
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', 'article header p'],
+    },
     author: {
       '@type': 'Organization',
       name: authorName || SITE_NAME,
       url: BASE_URL,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: BASE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${BASE_URL}/logo192.png`,
-      },
-    },
+    publisher,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': fullUrl,
@@ -1979,7 +2118,7 @@ export function buildBlogArticleSeo(params: {
 
   return {
     title: composeTitle(seoTitle || title, SITE_NAME, 60),
-    description: smartDescription(seoDescription, 155),
+    description,
     canonical,
     image,
     h1: title,
@@ -1990,7 +2129,6 @@ export function buildBlogArticleSeo(params: {
       '@type': 'BlogPosting',
       ...schemaData,
       url: fullUrl,
-      description: smartDescription(seoDescription, 155),
     },
     breadcrumbs: [
       { name: navLabels[lang].home, item: '/' },
@@ -2011,6 +2149,7 @@ export function buildTrustPageSeo(pageKey: TrustPageKey, lang: AppLanguage): Seo
   const pageCopy = bundle[pageKey];
   const canonical = `/${pageKey}`;
   const fullUrl = `${BASE_URL}${localizePath(canonical, lang)}`;
+  const publisher = buildOrganizationRef();
 
   const homeLabel: Record<AppLanguage, string> = {
     en: 'Home',
@@ -2032,8 +2171,11 @@ export function buildTrustPageSeo(pageKey: TrustPageKey, lang: AppLanguage): Seo
     description: smartDescription(pageCopy.seoDescription, 155),
     url: fullUrl,
     inLanguage: lang,
+    publisher,
+    ...(pageKey === 'about' ? { mainEntity: publisher } : {}),
     isPartOf: {
       '@type': 'WebSite',
+      '@id': `${BASE_URL}/#website`,
       name: SITE_NAME,
       url: BASE_URL,
     },
@@ -2077,8 +2219,10 @@ export function buildSitemapPageSeo(lang: AppLanguage): SeoBundle {
     description: smartDescription(copy.seoDescription, 155),
     url: fullUrl,
     inLanguage: lang,
+    publisher: buildOrganizationRef(),
     isPartOf: {
       '@type': 'WebSite',
+      '@id': `${BASE_URL}/#website`,
       name: SITE_NAME,
       url: BASE_URL,
     },
@@ -2100,6 +2244,54 @@ export function buildSitemapPageSeo(lang: AppLanguage): SeoBundle {
     breadcrumbs: [
       { name: homeLabel[lang], item: '/' },
       { name: copy.title, item: canonical },
+    ],
+  };
+}
+
+export function buildMoveAroundSeo(): SeoBundle {
+  const canonical = '/move-around';
+  const fullUrl = `${BASE_URL}${canonical}`;
+  const rawTitle = 'Move Around Marrakech — Taxi Prices, Ride Apps & Routes';
+  const title = composeTitle(rawTitle, SITE_NAME, 60);
+  const description = smartDescription(
+    'Visual Marrakech transport guide: petit taxi fares, inDrive pickup zones, Hafila buses, and car-free Medina gates.',
+    155
+  );
+  const marrakechGeo = resolveGeoMeta({ cityKey: 'marrakech', cityName: 'Marrakech' });
+  const schemaData = {
+    name: 'Move Around Marrakech',
+    description,
+    url: fullUrl,
+    inLanguage: 'en',
+    publisher: buildOrganizationRef(),
+    about: {
+      '@type': 'City',
+      name: 'Marrakech',
+      addressCountry: 'MA',
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: marrakechGeo.lat,
+        longitude: marrakechGeo.lng,
+      },
+    },
+  };
+
+  return {
+    title,
+    description,
+    canonical,
+    image: DEFAULT_OG_IMAGE,
+    h1: 'Move Around Marrakech — Taxi Prices, Ride Apps & Neighborhood Routes',
+    schemaType: 'WebPage',
+    schemaData,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      ...schemaData,
+    },
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Move Around Marrakech', item: canonical },
     ],
   };
 }

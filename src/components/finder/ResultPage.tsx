@@ -56,7 +56,8 @@ import { SEO } from '../ui/SEO';
 import { getSearchIntent, getCityPopularIntents, doesListingMatchIntent } from '../../data/seo/searchIntents';
 import { buildBrowseSeo, buildSearchIntentSeo } from '../../data/seo/seoEngine';
 import type { BrowseSegment } from '../../data/seo/i18nSeo';
-import PeopleSearchForBar from './PeopleSearchForBar';
+import ResultsSidebar from './ResultsSidebar';
+import { countActiveResultControls, formatListingTypeDisplay } from '../../utils/resultSidebarOptions';
 import { TAG_REGISTRY } from '../../listings/things/tags';
 import { cityMap } from '../../data/cities';
 import LocationPicker from './LocationPicker';
@@ -195,6 +196,7 @@ export default function ResultPage() {
   const [visibleCount, setVisibleCount] = useState(5);
   const [showFilters, setShowFilters] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const hasActiveQuizAnswers = useMemo(
     () =>
       Object.values(quizAnswers).some((val) =>
@@ -210,7 +212,6 @@ export default function ResultPage() {
   });
   const [expandedWhyId, setExpandedWhyId] = useState<string | null>(null);
   const [editingQuestionId, setEditingQuestionId] = useState<string | null>(null);
-  const [showActiveDetails, setShowActiveDetails] = useState(false);
 
   useEffect(() => {
     if (filters.sortBy === 'distance') {
@@ -224,8 +225,8 @@ export default function ResultPage() {
 
   // Hide the header close icon while any popup is open — only ONE close icon visible at a time
   useEffect(() => {
-    setModalOpen(showLocationModal || showFilters);
-  }, [showLocationModal, showFilters, setModalOpen]);
+    setModalOpen(showLocationModal || showFilters || mobileSidebarOpen);
+  }, [showLocationModal, showFilters, mobileSidebarOpen, setModalOpen]);
 
   // Reset pagination when category, city, or filters change
   useEffect(() => {
@@ -943,63 +944,6 @@ export default function ResultPage() {
     }
   };
 
-  if (isLoadingListings) return (
-    <div className="py-12 px-4 sm:px-6 max-w-5xl mx-auto space-y-6 animate-pulse">
-      <div className="h-36 rounded-3xl bg-[#F2E9DA]/80 border border-[#E9E1D4]" />
-      <div className="space-y-4">
-        {[0, 1, 2].map((skeletonIdx) => (
-          <div
-            key={skeletonIdx}
-            className="h-48 rounded-2xl bg-[#FAF6EE] border border-[#E9E1D4]"
-          />
-        ))}
-      </div>
-    </div>
-  );
-
-  const isCityDataEmpty = realListings.length === 0 && !filters.hasPool && !filters.isVegetarian && !filters.isHalal && !filters.isVerified;
-
-  if (isCityDataEmpty) return (
-    <div className="py-20 px-6 max-w-5xl mx-auto space-y-12">
-      <div className="mb-8">
-        <LocationPicker />
-      </div>
-      
-      <div className="p-20 text-center text-stone-500 bg-white rounded-[40px] border border-stone-100 shadow-sm">
-        <Sparkles className="w-12 h-12 mx-auto mb-4 opacity-20" />
-        <h3 className="text-xl font-bold text-stone-900 mb-2">{t('results.curatingCity', { city: (city || '').replace('_', ' ') })}</h3>
-        <p className="mb-8">{t('results.curatingDesc')}</p>
-        <button 
-          onClick={() => {
-            setCity('marrakech');
-            const cat = activeCategory || 'sleep';
-            navigateLang(`/finder/marrakech/${cat}${location.search}`);
-          }} 
-          className="px-6 py-3 bg-[#C2613C] text-white rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-[#C2613C]/90 cursor-pointer"
-        >
-          {t('results.exploreMarrakech')}
-        </button>
-      </div>
-    </div>
-  );
-
-  if (recommendations.length === 0) return (
-    <div className="py-20 px-6 max-w-5xl mx-auto space-y-12">
-      <div className="mb-8">
-        <LocationPicker />
-      </div>
-      
-      <div className="p-20 text-center text-stone-500 bg-white rounded-[40px] border border-stone-100 shadow-sm">
-        <Sparkles className="w-12 h-12 mx-auto mb-4 opacity-20" />
-        <h3 className="text-xl font-bold text-stone-900 mb-2">{t('results.noMatchesTitle')}</h3>
-        <p className="mb-8">{t('results.noMatchesDesc')}</p>
-        <button onClick={() => handleEditVibe()} className="px-6 py-3 bg-stone-900 text-white rounded-xl font-bold uppercase tracking-widest text-[10px]">
-          {t('results.editVibeChoices')}
-        </button>
-      </div>
-    </div>
-  );
-
   const resultSeoBundle = useMemo(() => {
     const cityKey = (city || 'marrakech').toLowerCase();
     const c = (activeCategory || 'sleep').toLowerCase();
@@ -1042,8 +986,95 @@ export default function ResultPage() {
     );
   }, [location.search]);
 
+  if (isLoadingListings) return (
+    <div className="py-12 px-4 sm:px-6 max-w-5xl mx-auto space-y-6 animate-pulse">
+      <div className="h-36 rounded-3xl bg-[#F2E9DA]/80 border border-[#E9E1D4]" />
+      <div className="space-y-4">
+        {[0, 1, 2].map((skeletonIdx) => (
+          <div
+            key={skeletonIdx}
+            className="h-48 rounded-2xl bg-[#FAF6EE] border border-[#E9E1D4]"
+          />
+        ))}
+      </div>
+    </div>
+  );
+
+  const isCityDataEmpty = realListings.length === 0 && !filters.hasPool && !filters.isVegetarian && !filters.isHalal && !filters.isVerified;
+
+  if (isCityDataEmpty) return (
+    <div className="py-20 px-6 max-w-5xl mx-auto space-y-12">
+      <div className="mb-8">
+        <LocationPicker />
+      </div>
+      
+      <div className="p-20 text-center text-stone-500 bg-white rounded-[40px] border border-stone-100 shadow-sm">
+        <Sparkles className="w-12 h-12 mx-auto mb-4 opacity-20" />
+        <h3 className="text-xl font-bold text-stone-900 mb-2">{t('results.curatingCity', { city: (city || '').replace('_', ' ') })}</h3>
+        <p className="mb-8">{t('results.curatingDesc')}</p>
+        <button 
+          onClick={() => {
+            setCity('marrakech');
+            const cat = activeCategory || 'sleep';
+            navigateLang(`/finder/marrakech/${cat}${location.search}`);
+          }} 
+          className="px-6 py-3 bg-[#C2613C] text-white rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-[#C2613C]/90 cursor-pointer"
+        >
+          {t('results.exploreMarrakech')}
+        </button>
+      </div>
+    </div>
+  );
+
+  if (recommendations.length === 0) return (
+    <div className="py-12 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
+      <div className="mb-6">
+        <LocationPicker />
+      </div>
+      
+      <div className="p-12 sm:p-16 text-center text-stone-500 bg-white rounded-[32px] border border-stone-100 shadow-sm">
+        <Sparkles className="w-10 h-10 mx-auto mb-4 opacity-25 text-[#C2613C]" />
+        <h3 className="text-xl font-bold text-stone-900 mb-2">{t('results.noMatchesTitle')}</h3>
+        <p className="mb-6 max-w-md mx-auto text-sm">{t('results.noMatchesDesc')}</p>
+        <div className="flex items-center justify-center gap-3 flex-wrap">
+          <button
+            type="button"
+            onClick={() => {
+              clearAllFilters();
+              if (activeFeatureSlug) handleSelectIntent(null);
+            }}
+            className="px-6 py-3 bg-[#C2613C] text-white rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-[#A84926] transition-colors cursor-pointer"
+          >
+            {t('results.clearAll')}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleEditVibe()}
+            className="px-6 py-3 bg-stone-900 text-white rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-stone-800 transition-colors cursor-pointer"
+          >
+            {t('results.editVibeChoices')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const activeControlsCount = countActiveResultControls({
+    activeFilterCount: activeFilterPills.length,
+    quizAnswerCount: quizAnswerPills.length,
+    hasActiveIntent: Boolean(activeFeatureSlug),
+  });
+
+  const handleToggleSidebarVibe = (vibeTag: string) => {
+    const current = Array.isArray(filters.vibes) ? filters.vibes : [];
+    const next = current.includes(vibeTag)
+      ? current.filter((v: string) => v !== vibeTag)
+      : [...current, vibeTag];
+    setFilter('vibes', next);
+  };
+
   return (
-    <div className="bg-[#FAF7F2] min-h-screen pb-16 font-sans text-stone-800">
+    <div className="bg-[#FAF7F2] min-h-screen pb-12 font-sans text-stone-800">
       <SEO
         title={resultSeoBundle.title}
         description={resultSeoBundle.description}
@@ -1052,109 +1083,66 @@ export default function ResultPage() {
         schemaData={resultSeoBundle.schemaData}
         noIndex={hasQueryDuplicateParams}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8">
+      <div className="pt-1 pb-6">
 
-        {/* ─── Compact Header Zone ─────────────────────────────── */}
-        <div className="flex items-center gap-4 mb-3">
-          <div className="w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-[#EAE1D3] shadow-sm">
-            <img src={getHeroImage(activeCategory)} alt="" className="w-full h-full object-cover" loading="eager" {...({ fetchPriority: 'high' } as any)} />
-          </div>
-          <div className="min-w-0">
-            <h1 className="font-serif text-xl sm:text-2xl text-stone-900 tracking-tight leading-tight truncate">
-              {activeSearchIntent ? (
-                <span>{activeSearchIntent.headerTitle(currentCityName)}</span>
-              ) : (
-                <span>{t('results.placesFoundIn')} <span className="text-[#C2613C]">{currentCityName}</span></span>
-              )}
-            </h1>
-            <p className="text-stone-500 text-xs font-medium mt-0.5">
-              {activeSearchIntent ? (
-                <span>{t('results.handpickedFor')} <strong className="text-stone-700">{activeSearchIntent.label}</strong> · <span className="font-bold text-stone-700">{t('results.placesCount', { count: recommendations.length })}</span></span>
-              ) : (
-                <span>{t('results.handpickedFromQuiz')} · <span className="font-bold text-stone-700">{t('results.placesCount', { count: recommendations.length })}</span></span>
-              )}
-            </p>
-          </div>
-        </div>
-
-        {/* ─── "People Also Search For" Tag Bar (Scrollable via touch & mouse drag with arrow) ─── */}
-        <PeopleSearchForBar
-          popularIntents={popularIntents}
-          activeFeatureSlug={activeFeatureSlug}
-          onSelectIntent={handleSelectIntent}
-        />
-
-        {/* Preferences Control Strip Bar */}
-        <div className="relative z-30 mx-4 md:mx-8 mt-5 mb-6 bg-white/95 backdrop-blur-md rounded-2xl p-2 border border-[#E7DFD3] shadow-md flex flex-col md:flex-row items-center justify-between gap-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full md:flex-1 relative">
-              {/* City Selector Tile */}
-              <button
-                type="button"
-                onClick={() => {
-                  setShowLocationModal(!showLocationModal);
-                }}
-                className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#FAF7F2] transition-colors cursor-pointer border border-transparent hover:border-[#E8E0D2] text-left w-full"
-              >
-                <div className="w-8 h-8 rounded-full bg-[#FAF3EA] flex items-center justify-center shrink-0 text-[#C2613C]">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div className="text-left min-w-0 flex-1">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400">{t('results.cityLabel')}</div>
-                  <div className="font-bold text-stone-900 text-sm flex items-center justify-between gap-1 truncate">
-                    <span className="truncate">{currentCityName}</span>
-                    <ChevronDown className={cn("w-3.5 h-3.5 text-stone-400 shrink-0 transition-transform", showLocationModal && "rotate-180")} />
-                  </div>
-                </div>
-              </button>
-
-              {/* Filters Tile (Animated Catchy Pulse) */}
-              <button
-                type="button"
-                onClick={() => {
-                  setShowFilters(true);
-                  setShowLocationModal(false);
-                }}
-                className={cn(
-                  "relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer text-left w-full border",
-                  showFilters
-                    ? "bg-[#FAF3EA] border-[#C2613C]/40 shadow-sm"
-                    : "bg-white hover:bg-[#FAF7F2] border-amber-300/60 shadow-xs catchy-filter-pulse hover:border-[#C2613C]"
-                )}
-              >
-                <div className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#FAF3EA] to-[#F5E6D3] flex items-center justify-center shrink-0 text-[#C2613C] shadow-2xs">
-                  <SlidersHorizontal className="w-4 h-4" />
-                  {/* Catchy animated amber ping badge */}
-                  <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500 ring-1 ring-white"></span>
-                  </span>
-                </div>
-                <div className="text-left min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700">{t('results.moreFilters')}</span>
-                    <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 text-amber-800 bg-amber-100/90 rounded-full">
-                      {t('results.customize')}
-                    </span>
-                  </div>
-                  <div className="font-bold text-stone-900 text-sm flex items-center gap-2">
-                    <span>{t('results.priceRatingsAmenities')}</span>
-                    {(activeFilterPills.length + quizAnswerPills.length) > 0 && (
-                      <span className="text-[10px] font-extrabold bg-[#C2613C] text-white px-2 py-0.5 rounded-full leading-none">
-                        {t('results.activeCount', { count: activeFilterPills.length + quizAnswerPills.length })}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <ChevronDown className={cn("w-3.5 h-3.5 text-stone-400 shrink-0 transition-transform", showFilters && "rotate-180")} />
-              </button>
+        {/* ─── Single Compact Top Bar: Title + City + Sort (+ Mobile Filters Trigger) ─── */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 mb-4 border-b border-[#EAE1D3]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#EAE1D3] shadow-2xs">
+              <img src={getHeroImage(activeCategory)} alt="" className="w-full h-full object-cover" loading="eager" {...({ fetchPriority: 'high' } as any)} />
             </div>
+            <div className="min-w-0">
+              <h1 className="font-serif text-lg sm:text-2xl text-stone-900 tracking-tight leading-tight truncate">
+                {activeSearchIntent ? (
+                  <span>{activeSearchIntent.headerTitle(currentCityName)}</span>
+                ) : (
+                  <span>{t('results.placesFoundIn')} <span className="text-[#C2613C]">{currentCityName}</span></span>
+                )}
+              </h1>
+              <p className="text-stone-500 text-xs font-medium mt-0.5 truncate">
+                {activeSearchIntent ? (
+                  <span>{t('results.handpickedFor')} <strong className="text-stone-700">{activeSearchIntent.label}</strong> · <span className="font-bold text-stone-700 tabular-nums">{t('results.placesCount', { count: recommendations.length })}</span></span>
+                ) : (
+                  <span>{t('results.handpickedFromQuiz')} · <span className="font-bold text-stone-700 tabular-nums">{t('results.placesCount', { count: recommendations.length })}</span></span>
+                )}
+              </p>
+            </div>
+          </div>
 
-            {/* Sort (moved into the control row) */}
-            <div className="w-full md:w-auto shrink-0 flex items-center gap-2 text-xs text-stone-600 bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl px-4 py-2.5">
-              <span className="text-stone-400 font-medium">{t('results.sortLabel')}</span>
+          <div className="flex items-center gap-2 flex-wrap shrink-0">
+            {/* City Selector */}
+            <button
+              type="button"
+              onClick={() => setShowLocationModal(!showLocationModal)}
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-[#FAF3EA] border border-[#E5DDD0] hover:border-[#C2613C] text-xs font-bold text-stone-800 transition-colors cursor-pointer min-h-[38px]"
+            >
+              <MapPin className="w-3.5 h-3.5 text-[#C2613C] shrink-0" />
+              <span className="truncate max-w-[140px]">{currentCityName}</span>
+              <ChevronDown className={cn("w-3.5 h-3.5 text-stone-400 shrink-0 transition-transform", showLocationModal && "rotate-180")} />
+            </button>
+
+            {/* Mobile/Tablet Filters & Topics Drawer Trigger */}
+            <button
+              type="button"
+              onClick={() => setMobileSidebarOpen(true)}
+              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#FAF3EA] border border-[#E5DDD0] hover:border-[#C2613C] text-xs font-bold text-stone-800 transition-colors cursor-pointer min-h-[38px]"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#C2613C] shrink-0" />
+              <span className="whitespace-nowrap">{t('results.sidebar.filtersAndTopics', { defaultValue: 'Filters & Topics' })}</span>
+              {activeControlsCount > 0 && (
+                <span className="px-1.5 py-0.5 rounded-md bg-[#C2613C] text-white text-[10px] font-bold leading-none tabular-nums">
+                  {activeControlsCount}
+                </span>
+              )}
+            </button>
+
+            {/* Sort Select */}
+            <div className="inline-flex items-center gap-1.5 text-xs text-stone-600 bg-white border border-[#E5DDD0] rounded-xl px-3 py-2 min-h-[38px]">
+              <span className="text-stone-400 font-medium whitespace-nowrap">{t('results.sortLabel')}</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
+                aria-label={t('results.sortLabel')}
                 className="font-bold text-stone-900 bg-transparent outline-none cursor-pointer"
               >
                 {(hasActiveQuizAnswers || hasStayFitProfile) && (
@@ -1169,258 +1157,125 @@ export default function ResultPage() {
               </select>
             </div>
           </div>
+        </div>
 
-        {/* Inline Persistent Profile Quick-Edit Bar (visible whenever quiz answers exist) */}
-        {quizAnswerPills.length > 0 && (
-          <div className="mx-4 md:mx-8 -mt-3 mb-4 bg-white/95 backdrop-blur-sm border border-[#E5D7C6] rounded-2xl p-3 sm:p-3.5 shadow-2xs space-y-2.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
-              <div className="flex items-center gap-2 text-stone-700">
-                <Sparkles className="w-3.5 h-3.5 text-[#C2613C] shrink-0" />
-                <span className="font-bold text-stone-900 tabular-nums">
-                  {t('results.exactSummary', {
-                    exact: relaxationInfo ? relaxationInfo.exact.length : recommendations.length,
-                    total: recommendations.length,
-                    defaultValue: `${relaxationInfo ? relaxationInfo.exact.length : recommendations.length} of ${recommendations.length} exact matches`,
-                  })}
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleEditVibe()}
-                  className="font-bold text-[#C2613C] hover:text-[#A84926] transition-colors cursor-pointer min-h-[32px] px-1.5"
-                >
-                  {t('results.editQuiz', { defaultValue: 'Edit quiz' })}
-                </button>
-                <span className="text-stone-300" aria-hidden="true">·</span>
+        {/* ─── 2-Column Layout: Sticky Left Sidebar + Immediate Listings Feed ─── */}
+        <div className="flex flex-col lg:flex-row gap-6 items-start">
+          <ResultsSidebar
+            activeCategory={activeCategory}
+            filters={filters}
+            onToggleFilterFlag={(key, nextValue) => setFilter(key as any, nextValue)}
+            onToggleVibe={handleToggleSidebarVibe}
+            onSetRating={(val) => setFilter('rating', val)}
+            onOpenFullFilters={() => {
+              setMobileSidebarOpen(false);
+              setShowFilters(true);
+              setShowLocationModal(false);
+            }}
+            onClearAll={clearAllFilters}
+            activeFilterPills={activeFilterPills}
+            popularIntents={popularIntents}
+            activeFeatureSlug={activeFeatureSlug}
+            onSelectIntent={(slug) => {
+              handleSelectIntent(slug);
+            }}
+            quizAnswerPills={quizAnswerPills}
+            quizAnswers={quizAnswers}
+            editingQuestionId={editingQuestionId}
+            onSetEditingQuestionId={setEditingQuestionId}
+            onSelectQuizOption={(pill, optionId) => {
+              const currentValue = quizAnswers[pill.questionId];
+              if (pill.question.multiSelect) {
+                const arr = Array.isArray(currentValue) ? [...currentValue] : [];
+                const next = arr.includes(optionId) ? arr.filter((v) => v !== optionId) : [...arr, optionId];
+                setQuizAnswer(pill.questionId, next);
+              } else {
+                if (BRANCH_ROOT_IDS.has(pill.questionId) && quizAnswers[pill.questionId] !== optionId) {
+                  const cleaned = { ...quizAnswers };
+                  getFollowUpIdsForRoot(pill.questionId).forEach((id) => delete cleaned[id]);
+                  useExploreStore.setState({ quizAnswers: cleaned });
+                }
+                setQuizAnswer(pill.questionId, optionId);
+                setEditingQuestionId(null);
+              }
+              trackEvent('quiz_quick_edit', {
+                category: activeCategory || 'unknown',
+                question_id: pill.questionId,
+                action: 'change',
+                option_id: optionId,
+              });
+            }}
+            onEditQuiz={() => {
+              setMobileSidebarOpen(false);
+              handleEditVibe();
+            }}
+            onResetQuiz={() => {
+              if (activeCategory) {
+                clearCategoryProfile(activeCategory);
+                trackEvent('quiz_profile_reset', { category: activeCategory, city: city || 'marrakech' });
+              } else {
+                useExploreStore.setState({ quizAnswers: {} });
+              }
+              setEditingQuestionId(null);
+            }}
+            exactCount={relaxationInfo ? relaxationInfo.exact.length : recommendations.length}
+            totalCount={recommendations.length}
+            isMobileOpen={mobileSidebarOpen}
+            onCloseMobile={() => setMobileSidebarOpen(false)}
+          />
+
+          <div className="flex-1 min-w-0 w-full space-y-4">
+            {/* Smart Closest-Match Relaxation Banner when strict answers yield < 3 exact matches */}
+            {relaxationInfo?.shouldShowClosest && relaxationInfo.relaxedCriterion && (
+              <div className="px-4 py-2.5 bg-[#FAF5EC] border border-[#E5D4BA] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-700">
+                <div className="min-w-0">
+                  <span className="font-bold text-stone-900">
+                    {t('results.closestMatchesHeading', {
+                      exact: relaxationInfo.exact.length,
+                      defaultValue:
+                        relaxationInfo.exact.length === 0
+                          ? 'Showing your closest matches'
+                          : `Showing ${relaxationInfo.exact.length} exact + closest matches`,
+                    })}
+                  </span>
+                  <span className="text-stone-600 ms-1.5">
+                    {t('results.relaxedNotice', {
+                      label: relaxationInfo.relaxedCriterion.label,
+                      defaultValue: `Relaxed “${relaxationInfo.relaxedCriterion.label}” first so you still see strong options ranked by % match.`,
+                    })}
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
-                    if (activeCategory) {
-                      clearCategoryProfile(activeCategory);
-                      trackEvent('quiz_profile_reset', { category: activeCategory, city: city || 'marrakech' });
-                    } else {
-                      useExploreStore.setState({ quizAnswers: {} });
+                    const targetId = relaxationInfo.relaxedCriterion!.questionId;
+                    const val = quizAnswers[targetId];
+                    if (BRANCH_ROOT_IDS.has(targetId)) {
+                      const cleaned = { ...quizAnswers };
+                      getFollowUpIdsForRoot(targetId).forEach(id => delete cleaned[id]);
+                      useExploreStore.setState({ quizAnswers: cleaned });
                     }
-                    setEditingQuestionId(null);
+                    setQuizAnswer(targetId, Array.isArray(val) ? [] : null);
+                    trackEvent('quiz_quick_edit', {
+                      category: activeCategory || 'unknown',
+                      question_id: targetId,
+                      action: 'relax_remove',
+                    });
                   }}
-                  className="font-semibold text-stone-500 hover:text-[#C2613C] transition-colors cursor-pointer min-h-[32px] px-1"
+                  className="shrink-0 min-h-[34px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF3F0] border border-[#D8C3A5] hover:border-[#C2613C] text-stone-800 hover:text-[#C2613C] font-bold text-xs transition-colors cursor-pointer self-start sm:self-center"
                 >
-                  {t('results.resetProfile', { defaultValue: 'Reset' })}
+                  {t('results.removeConstraint', {
+                    label: relaxationInfo.relaxedCriterion.label,
+                    defaultValue: `Remove “${relaxationInfo.relaxedCriterion.label}”`,
+                  })}
                 </button>
               </div>
-            </div>
+            )}
 
-            <div className="flex flex-wrap items-center gap-2">
-              {quizAnswerPills.map((pill) => (
-                <div key={pill.questionId} className="relative">
-                  <div
-                    onClick={() => setEditingQuestionId(editingQuestionId === pill.questionId ? null : pill.questionId)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setEditingQuestionId(editingQuestionId === pill.questionId ? null : pill.questionId);
-                      }
-                    }}
-                    className={cn(
-                      "px-3 py-1.5 bg-[#FAF3EA] border rounded-full text-xs font-bold text-stone-800 inline-flex items-center gap-1.5 cursor-pointer transition-all min-h-[36px]",
-                      editingQuestionId === pill.questionId
-                        ? "border-[#C2613C] ring-1 ring-[#C2613C]/30"
-                        : "border-[#D9CCA8] hover:border-[#C2613C]"
-                    )}
-                    title={t('results.clickToEditAnswer')}
-                  >
-                    <span>{pill.label}</span>
-                    <ChevronDown className={cn("w-3 h-3 text-stone-400 transition-transform", editingQuestionId === pill.questionId && "rotate-180")} />
-                    <button
-                      type="button"
-                      onClick={(e) => { e.stopPropagation(); pill.onRemove(); }}
-                      className="hover:text-[#C2613C] p-0.5 cursor-pointer text-stone-400 ms-0.5"
-                      aria-label={`Remove ${pill.label}`}
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </div>
-
-                  {/* Mini-selector: switch this answer and instantly re-score */}
-                  <AnimatePresence>
-                    {editingQuestionId === pill.questionId && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        onClick={(e) => e.stopPropagation()}
-                        className="absolute top-full start-0 mt-1.5 z-40 bg-white rounded-xl shadow-xl border border-[#E7DFD3] p-2 min-w-[230px] max-w-[290px] space-y-1"
-                      >
-                        <div className="text-[10px] font-black uppercase tracking-wider text-stone-400 px-2 pb-1">{pill.question.question}</div>
-                        {pill.question.options.map(opt => {
-                          const currentValue = quizAnswers[pill.questionId];
-                          const currentIds = Array.isArray(currentValue) ? currentValue : [currentValue];
-                          const isSelected = pill.question.multiSelect
-                            ? (currentIds || []).includes(opt.id)
-                            : currentValue === opt.id;
-                          return (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                if (pill.question.multiSelect) {
-                                  const arr = Array.isArray(currentValue) ? [...currentValue] : [];
-                                  const next = arr.includes(opt.id) ? arr.filter(v => v !== opt.id) : [...arr, opt.id];
-                                  setQuizAnswer(pill.questionId, next);
-                                } else {
-                                  // Decision-tree: switching a Root drops old branch answers
-                                  if (BRANCH_ROOT_IDS.has(pill.questionId) && quizAnswers[pill.questionId] !== opt.id) {
-                                    const cleaned = { ...quizAnswers };
-                                    getFollowUpIdsForRoot(pill.questionId).forEach(id => delete cleaned[id]);
-                                    useExploreStore.setState({ quizAnswers: cleaned });
-                                  }
-                                  setQuizAnswer(pill.questionId, opt.id);
-                                  setEditingQuestionId(null);
-                                }
-                                trackEvent('quiz_quick_edit', {
-                                  category: activeCategory || 'unknown',
-                                  question_id: pill.questionId,
-                                  action: 'change',
-                                  option_id: opt.id,
-                                });
-                              }}
-                              className={cn(
-                                "w-full text-start px-3 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer",
-                                isSelected ? "bg-[#C2613C] text-white" : "text-stone-700 hover:bg-[#FAF3EA]"
-                              )}
-                            >
-                              {opt.icon && <span>{opt.icon}</span>}
-                              <span className="flex-1">{opt.label}</span>
-                              {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
-                            </button>
-                          );
-                        })}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Smart Closest-Match Relaxation Banner when strict answers yield < 3 exact matches */}
-        {relaxationInfo?.shouldShowClosest && relaxationInfo.relaxedCriterion && (
-          <div className="mx-4 md:mx-8 mb-5 px-4 py-3 bg-[#FAF5EC] border border-[#E5D4BA] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-700">
-            <div className="space-y-0.5 min-w-0">
-              <div className="font-bold text-stone-900">
-                {t('results.closestMatchesHeading', {
-                  exact: relaxationInfo.exact.length,
-                  defaultValue:
-                    relaxationInfo.exact.length === 0
-                      ? 'Showing your closest matches'
-                      : `Showing ${relaxationInfo.exact.length} exact + closest matches`,
-                })}
-              </div>
-              <p className="text-stone-600 leading-snug">
-                {t('results.relaxedNotice', {
-                  label: relaxationInfo.relaxedCriterion.label,
-                  defaultValue: `Relaxed “${relaxationInfo.relaxedCriterion.label}” first so you still see strong options ranked by % match.`,
-                })}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                const targetId = relaxationInfo.relaxedCriterion!.questionId;
-                const val = quizAnswers[targetId];
-                if (BRANCH_ROOT_IDS.has(targetId)) {
-                  const cleaned = { ...quizAnswers };
-                  getFollowUpIdsForRoot(targetId).forEach(id => delete cleaned[id]);
-                  useExploreStore.setState({ quizAnswers: cleaned });
-                }
-                setQuizAnswer(targetId, Array.isArray(val) ? [] : null);
-                trackEvent('quiz_quick_edit', {
-                  category: activeCategory || 'unknown',
-                  question_id: targetId,
-                  action: 'relax_remove',
-                });
-              }}
-              className="shrink-0 min-h-[38px] px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF3F0] border border-[#D8C3A5] hover:border-[#C2613C] text-stone-800 hover:text-[#C2613C] font-bold text-xs transition-colors cursor-pointer self-start sm:self-center"
-            >
-              {t('results.removeConstraint', {
-                label: relaxationInfo.relaxedCriterion.label,
-                defaultValue: `Remove “${relaxationInfo.relaxedCriterion.label}”`,
-              })}
-            </button>
-          </div>
-        )}
-
-        {/* Compact Collapsible Manual Filters Bar (Only when manual filters exist) */}
-        {activeFilterPills.length > 0 && (
-          <div className="mx-4 md:mx-8 -mt-1 mb-5">
-            <div className="flex items-center justify-between text-xs px-3.5 py-2 bg-white/90 backdrop-blur-sm border border-[#E7DFD3] rounded-xl text-stone-600 shadow-2xs">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 font-bold text-stone-800">
-                  <Filter className="w-3.5 h-3.5 text-[#C2613C]" />
-                  <span>{t('results.activeCriteriaApplied', { count: activeFilterPills.length })}</span>
-                </span>
-                <span className="text-stone-300 hidden sm:inline">·</span>
-                <button
-                  type="button"
-                  onClick={() => setShowActiveDetails(!showActiveDetails)}
-                  className="font-bold text-[#C2613C] hover:text-[#A84926] flex items-center gap-1 cursor-pointer transition-colors"
-                >
-                  <span>{showActiveDetails ? t('results.hideTags') : t('results.showTags')}</span>
-                  <ChevronDown className={cn("w-3 h-3 transition-transform duration-200", showActiveDetails && "rotate-180")} />
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="font-bold text-stone-400 hover:text-[#C2613C] transition-colors cursor-pointer text-[11px] shrink-0 ms-2"
-              >
-                {t('results.clearAll')}
-              </button>
-            </div>
-
-            <AnimatePresence>
-              {showActiveDetails && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden mt-2"
-                >
-                  <div className="flex flex-wrap items-center gap-2 p-3 bg-white/95 backdrop-blur-sm rounded-2xl border border-[#EADBCE] shadow-2xs">
-                    {activeFilterPills.map((pill) => (
-                      <span
-                        key={pill.key}
-                        className="px-2.5 py-1 bg-white border border-[#E2D4C2] rounded-full text-xs font-medium text-stone-800 flex items-center gap-1.5 shadow-2xs"
-                      >
-                        <span>{pill.label}</span>
-                        <button
-                          type="button"
-                          onClick={pill.onRemove}
-                          className="hover:text-[#C2613C] p-0.5 cursor-pointer text-stone-400"
-                          aria-label={`Remove ${pill.label}`}
-                        >
-                          <X className="w-3 h-3" />
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
-
-        {/* Listings Grid */}
-        <div className="space-y-4">
-          {recommendations.slice(0, visibleCount).map((item, idx) => {
-            const isTopPick = idx === 0;
+            {/* Listings Grid */}
+            <div className="space-y-4">
+              {recommendations.slice(0, visibleCount).map((item, idx) => {
+                const isTopPick = idx === 0;
 
             // Real stored data for this card: live open status & safety level
             let liveStatus: ReturnType<typeof getListingLiveStatus> = null;
@@ -1475,7 +1330,8 @@ export default function ResultPage() {
 
             return (
               <motion.div
-                key={item.id}
+                key={String(item.id || (item as any).slug || idx)}
+                data-testid="result-card"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.04, duration: 0.3 }}
@@ -1484,7 +1340,7 @@ export default function ResultPage() {
               >
                 <div className="flex flex-col md:flex-row gap-5 items-stretch">
                   {/* Left Column: Architectural & Decision Snapshot Card (reserved slot for future Places photos) */}
-                  <div className="w-full md:w-[300px] lg:w-[320px] shrink-0 relative rounded-xl overflow-hidden bg-gradient-to-br from-[#F7F1E5] via-[#F2E9DA] to-[#EAE0CD] border border-[#E2D4C2] flex flex-col justify-between p-4 sm:p-5 min-h-[184px]">
+                  <div className="w-full md:w-[240px] xl:w-[268px] shrink-0 relative rounded-xl overflow-hidden bg-gradient-to-br from-[#F7F1E5] via-[#F2E9DA] to-[#EAE0CD] border border-[#E2D4C2] flex flex-col justify-between p-4 sm:p-5 min-h-[176px]">
                     {/* Subtle Moroccan zellige dot grid & architectural arch motif */}
                     <div className="absolute inset-0 bg-[radial-gradient(#C9A84C_0.55px,transparent_0.55px)] [background-size:18px_18px] opacity-15 pointer-events-none" />
                     <svg
@@ -1555,9 +1411,9 @@ export default function ResultPage() {
 
                             <div className="relative z-10 flex flex-wrap gap-1.5">
                               {snapshotPerks.length > 0 ? (
-                                snapshotPerks.map((perk) => (
+                                snapshotPerks.map((perk, perkIdx) => (
                                   <span
-                                    key={perk}
+                                    key={`${perk}-${perkIdx}`}
                                     className="inline-flex items-center gap-1 rounded-md bg-white/85 border border-[#DFD2BC] px-2 py-0.5 text-[11px] font-semibold text-[#2E4032]"
                                   >
                                     <Check className="w-3 h-3 text-[#1F5A3B]" />
@@ -1581,9 +1437,10 @@ export default function ResultPage() {
                           : activeCategory === 'shopping'
                             ? t('results.fallbackTypeShopping')
                             : t('results.fallbackTypeThings');
-                      const typeDisplay = (item.type || item.primaryCuisine || fallbackLabel)
-                        .toString()
-                        .replace(/-/g, ' ');
+                      const typeDisplay = formatListingTypeDisplay(
+                        item.type || item.primaryCuisine,
+                        fallbackLabel
+                      );
 
                       return (
                         <>
@@ -1769,13 +1626,13 @@ export default function ResultPage() {
                                 className="overflow-hidden"
                               >
                                 <div className="mt-2 flex flex-wrap gap-1.5">
-                                  {((item as any).matchReasons as string[]).map((r: string) => (
-                                    <span key={r} className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                  {((item as any).matchReasons as string[]).map((r: string, rIdx: number) => (
+                                    <span key={`${r}-${rIdx}`} className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                       ✓ {r}
                                     </span>
                                   ))}
-                                  {(((item as any).matchMisses || []) as string[]).map((r: string) => (
-                                    <span key={'miss-' + r} className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 text-stone-500 border border-stone-200">
+                                  {(((item as any).matchMisses || []) as string[]).map((r: string, rIdx: number) => (
+                                    <span key={`miss-${r}-${rIdx}`} className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 text-stone-500 border border-stone-200">
                                       ✗ {r}
                                     </span>
                                   ))}
@@ -1802,12 +1659,12 @@ export default function ResultPage() {
                         </span>
 
                         {/* Additional Tags */}
-                        {((item.tags || item.vibeTags || []) as string[]).filter(Boolean).slice(0, 2).map((tagId: string) => {
+                        {((item.tags || item.vibeTags || []) as string[]).filter(Boolean).slice(0, 2).map((tagId: string, tagIdx: number) => {
                           const tag = TAG_REGISTRY[tagId];
                           const label = tag?.label || tagId?.replace?.('-', ' ') || '';
                           return (
                             <span
-                              key={tagId}
+                              key={`${tagId}-${tagIdx}`}
                               className="px-3 py-1 bg-[#F1E8DB] text-stone-800 rounded-full text-xs font-medium border border-[#E3D8C6] capitalize"
                             >
                               {label}
@@ -1840,31 +1697,33 @@ export default function ResultPage() {
           })}
         </div>
 
-        {/* Show More 5 Button */}
-        {visibleCount < recommendations.length && (
-          <div className="mt-8 flex flex-col items-center justify-center gap-2">
-            <button
-              onClick={() => setVisibleCount(prev => prev + 5)}
-              className="px-8 py-3.5 bg-white border border-[#E0D5C3] hover:border-[#C2613C] text-stone-800 hover:text-[#C2613C] rounded-2xl font-bold text-sm uppercase tracking-wider transition-all shadow-sm hover:shadow-md flex items-center gap-2.5 cursor-pointer group"
-            >
-              <span>{t('results.showMorePlaces')}</span>
-              <ChevronDown className="w-4 h-4 text-stone-500 group-hover:text-[#C2613C] transition-transform group-hover:translate-y-0.5" />
-            </button>
-            <p className="text-xs text-stone-500 font-medium">
-              {t('results.showingCountOf', { shown: Math.min(visibleCount, recommendations.length), total: recommendations.length })}
-            </p>
-          </div>
-        )}
+            {/* Show More 5 Button */}
+            {visibleCount < recommendations.length && (
+              <div className="mt-8 flex flex-col items-center justify-center gap-2">
+                <button
+                  onClick={() => setVisibleCount(prev => prev + 5)}
+                  className="px-8 py-3.5 bg-white border border-[#E0D5C3] hover:border-[#C2613C] text-stone-800 hover:text-[#C2613C] rounded-2xl font-bold text-sm uppercase tracking-wider transition-all shadow-sm hover:shadow-md flex items-center gap-2.5 cursor-pointer group"
+                >
+                  <span>{t('results.showMorePlaces')}</span>
+                  <ChevronDown className="w-4 h-4 text-stone-500 group-hover:text-[#C2613C] transition-transform group-hover:translate-y-0.5" />
+                </button>
+                <p className="text-xs text-stone-500 font-medium">
+                  {t('results.showingCountOf', { shown: Math.min(visibleCount, recommendations.length), total: recommendations.length })}
+                </p>
+              </div>
+            )}
 
-        {/* Quiz Re-engagement — small quiet link */}
-        <div className="mt-12 flex justify-center">
-          <button
-            onClick={() => handleEditVibe()}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-stone-500 hover:text-[#C2613C] transition-colors cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>{t('results.retakeQuiz')}</span>
-          </button>
+            {/* Quiz Re-engagement — small quiet link */}
+            <div className="mt-10 flex justify-center">
+              <button
+                onClick={() => handleEditVibe()}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-stone-500 hover:text-[#C2613C] transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>{t('results.retakeQuiz')}</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 

@@ -149,20 +149,27 @@ export default function BlogArticlePage() {
   );
 
   const schemaMentions = useMemo(() => {
-    const combined: Array<{ name: string; url?: string }> = [];
+    const combined: Array<{ name: string; url?: string; type?: string }> = [];
     const seen = new Set<string>();
     for (const p of mentionedPlaces) {
       const key = p.name.trim().toLowerCase();
       if (!seen.has(key)) {
         seen.add(key);
-        combined.push({ name: p.name, url: localizePath(p.url, lang) });
+        const schemaType = p.key.startsWith('things:')
+          ? 'TouristAttraction'
+          : p.key.includes(':sleep:')
+            ? 'Hotel'
+            : p.key.includes(':shopping:')
+              ? 'Store'
+              : 'Restaurant';
+        combined.push({ name: p.name, url: localizePath(p.url, lang), type: schemaType });
       }
     }
     for (const name of article.featuredRestaurants ?? []) {
       const key = name.trim().toLowerCase();
       if (key && !seen.has(key)) {
         seen.add(key);
-        combined.push({ name: name.trim() });
+        combined.push({ name: name.trim(), type: 'Place' });
       }
     }
     return combined;
@@ -284,6 +291,9 @@ export default function BlogArticlePage() {
         schemaData={seoBundle.schemaData}
         breadcrumbs={seoBundle.breadcrumbs}
         faq={localized.faqs}
+        cityKey={article.cityId}
+        publishedTime={article.publishedAt}
+        section={localized.kickerCityLabel}
       />
 
       {/* Reading Progress Gold Bar */}

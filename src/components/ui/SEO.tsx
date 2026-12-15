@@ -12,6 +12,7 @@ import {
   SITE_NAME,
   composeTitle,
   smartDescription,
+  resolveGeoMeta,
 } from '../../data/seo/seoEngine';
 
 interface BreadcrumbItem {
@@ -31,6 +32,10 @@ interface SEOProps {
   faq?: { question: string; answer: string }[];
   disableHreflang?: boolean;
   noIndex?: boolean;
+  cityKey?: string;
+  cityName?: string;
+  publishedTime?: string;
+  section?: string;
 }
 
 export const SEO: React.FC<SEOProps> = ({
@@ -45,6 +50,10 @@ export const SEO: React.FC<SEOProps> = ({
   faq,
   disableHreflang = false,
   noIndex = false,
+  cityKey,
+  cityName,
+  publishedTime,
+  section,
 }) => {
   const siteName = SITE_NAME;
   const fullTitle = title
@@ -56,7 +65,8 @@ export const SEO: React.FC<SEOProps> = ({
 
   const rawPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const { lang, basePath } = extractLangFromPath(rawPathname);
-  const langMeta = LANG_META[lang];
+  const effectiveLang = disableHreflang ? 'en' : lang;
+  const langMeta = LANG_META[effectiveLang];
 
   // Resolve basePath (unprefixed path) from canonical prop if provided
   const resolvedBasePath = canonical
@@ -65,7 +75,7 @@ export const SEO: React.FC<SEOProps> = ({
       : extractLangFromPath(canonical).basePath
     : basePath;
 
-  const localizedPath = localizePath(resolvedBasePath, lang);
+  const localizedPath = localizePath(resolvedBasePath, effectiveLang);
   const canonicalUrl =
     canonical && canonical.startsWith('http')
       ? canonical
@@ -79,11 +89,13 @@ export const SEO: React.FC<SEOProps> = ({
     if (typeof document === 'undefined') return;
     document.title = fullTitle;
 
-    // Remove static index.html fallback meta tags marked with data-rh="true" once React 19 renders its own tags
-    const staticFallbacks = document.head.querySelectorAll<HTMLMetaElement>(
-      'meta[data-rh="true"][name="description"], meta[data-rh="true"][property^="og:"], meta[data-rh="true"][name^="twitter:"]'
+    // Clean up static index.html fallback tags and prerendered head tags once Helmet mounts
+    // so there are never duplicate canonicals, descriptions, hreflang links, or JSON-LD scripts.
+    // Note: Helmet manages its own tags via [data-rh="true"]; we strictly avoid deleting [data-rh="true"].
+    const staleHeadNodes = document.head.querySelectorAll(
+      '[data-mm-static="true"], [data-mm-prerender="true"]'
     );
-    staticFallbacks.forEach((node) => {
+    staleHeadNodes.forEach((node) => {
       node.remove();
     });
 
@@ -95,16 +107,33 @@ export const SEO: React.FC<SEOProps> = ({
     return () => window.cancelAnimationFrame(rafId);
   }, [fullTitle, metaDescription, canonicalUrl, fullImageUrl]);
 
-  const baseJsonLd = {
+  const resolvedSchemaType = schemaType || 'WebSite';
+  const organizationRef = {
+    '@type': 'Organization',
+    '@id': `${BASE_URL}/#organization`,
+    name: siteName,
+    url: BASE_URL,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${BASE_URL}/logo192.png`,
+      width: 192,
+      height: 192,
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Morocco',
+    },
+  };
+
+  const baseJsonLd: Record<string, any> = {
     '@context': 'https://schema.org',
-    '@type': schemaType || 'WebSite',
+    '@type': resolvedSchemaType,
     name: schemaData?.name || (schemaType ? fullTitle : siteName),
-    ...(schemaType ? {} : { alternateName: ['MoroccanMate'] }),
+    ...(schemaType ? {} : { alternateName: ['MoroccanMate'], publisher: organizationRef }),
     description: metaDescription,
     url: canonicalUrl,
-    logo: `${BASE_URL}/favicon.svg`,
     ...(schemaData || {
-      inLanguage: lang,
+      inLanguage: effectiveLang,
     }),
   };
 
@@ -115,7 +144,7 @@ export const SEO: React.FC<SEOProps> = ({
         itemListElement: breadcrumbs.map((b, i) => {
           const itemPath = b.item.startsWith('http')
             ? b.item
-            : `${BASE_URL}${localizePath(b.item, lang)}`;
+            : `${BASE_URL}${localizePath(b.item, effectiveLang)}`;
           return {
             '@type': 'ListItem',
             position: i + 1,
@@ -126,8 +155,27 @@ export const SEO: React.FC<SEOProps> = ({
       }
     : null;
 
+  const schemaCoords =
+    schemaData?.geo &&
+    Number.isFinite(Number(schemaData.geo.latitude)) &&
+    Number.isFinite(Number(schemaData.geo.longitude))
+      ? { lat: Number(schemaData.geo.latitude), lng: Number(schemaData.geo.longitude) }
+      : undefined;
+
+  const geoMeta = resolveGeoMeta({
+    coords: schemaCoords,
+    cityKey,
+    cityName:
+      cityName ||
+      schemaData?.address?.addressLocality ||
+      schemaData?.about?.name,
+    path: resolvedBasePath,
+  });
+
+  const articlePublishedTime = publishedTime || schemaData?.datePublished;
+
   return (
-    <Helmet htmlAttributes={{ lang, dir: langMeta.dir }}>
+    <Helmet htmlAttributes={{ lang: effectiveLang, dir: langMeta.dir }}>
       {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
       <meta name="description" content={metaDescription} />
@@ -154,9 +202,10 @@ export const SEO: React.FC<SEOProps> = ({
       )}
 
       {/* Geographic Metadata Tags */}
-      <meta name="geo.region" content="MA" />
-      <meta name="geo.position" content="31.7917;-7.0926" />
-      <meta name="ICBM" content="31.7917, -7.0926" />
+      <meta name="geo.region" content={geoMeta.region} />
+      <meta name="geo.placename" content={geoMeta.placename} />
+      <meta name="geo.position" content={`${geoMeta.lat};${geoMeta.lng}`} />
+      <meta name="ICBM" content={`${geoMeta.lat}, ${geoMeta.lng}`} />
 
       {/* JSON-LD Structured Data */}
       <script type="application/ld+json">{JSON.stringify(baseJsonLd)}</script>
@@ -186,17 +235,24 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:locale" content={langMeta.ogLocale} />
-      {SUPPORTED_LANGS.filter((c) => c !== lang).map((code) => (
-        <meta
-          key={`og-alt-${code}`}
-          property="og:locale:alternate"
-          content={LANG_META[code].ogLocale}
-        />
-      ))}
+      {!disableHreflang &&
+        SUPPORTED_LANGS.filter((c) => c !== effectiveLang).map((code) => (
+          <meta
+            key={`og-alt-${code}`}
+            property="og:locale:alternate"
+            content={LANG_META[code].ogLocale}
+          />
+        ))}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={fullImageUrl} />
       <meta property="og:url" content={canonicalUrl} />
+      {type === 'article' && articlePublishedTime && (
+        <meta property="article:published_time" content={String(articlePublishedTime)} />
+      )}
+      {type === 'article' && section && (
+        <meta property="article:section" content={section} />
+      )}
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />

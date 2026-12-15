@@ -85,6 +85,18 @@ export interface PlaceUiCopy {
     title: string;
     camelAlt: string;
   };
+  sectionGuides: {
+    eatLogistics: string;
+    eatOperational: string;
+    stayAmenities: string;
+    stayPolicies: string;
+    shopPricing: string;
+    shopHours: string;
+    thingsRates: string;
+    thingsSchedule: string;
+    thingsRequirements: string;
+    thingsNavigation: string;
+  };
   soul: {
     title: string;
     bestFor: string;
@@ -566,6 +578,18 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
     insiderTip: {
       title: 'Local Insider Tip',
       camelAlt: 'Moroccan Mate camel pointing to Local Insider Tip',
+    },
+    sectionGuides: {
+      eatLogistics: 'Check street address, parking, wait times, and nearby landmarks before heading out.',
+      eatOperational: 'Review average meal cost, service hours, Wi-Fi, payments, and alcohol policy.',
+      stayAmenities: 'Compare climate comfort, Wi-Fi speed, breakfast hours, and extra guest services.',
+      stayPolicies: 'Confirm check-in windows, late arrival desk support, payments, and cancellation.',
+      shopPricing: 'See whether prices are fixed or negotiable, plus accepted cash and cards.',
+      shopHours: 'Check daily opening hours, spoken staff languages, and shipping options.',
+      thingsRates: 'Verify entry fee, typical duration, group options, and accepted payment methods.',
+      thingsSchedule: 'Check opening days, departure times, cancellation rules, and booking contacts.',
+      thingsRequirements: 'Know dress decorum, needed footwear, photo rules, and safety notes beforehand.',
+      thingsNavigation: 'Follow medina landmark steps and walking difficulty before relying on GPS.',
     },
     soul: {
       title: 'Is it right for you?',
@@ -1079,6 +1103,18 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       title: 'Conseil d’initié local',
       camelAlt: 'Chameau Moroccan Mate indiquant le conseil d’initié',
     },
+    sectionGuides: {
+      eatLogistics: 'Vérifiez adresse, parking, attente moyenne et repères avant de partir.',
+      eatOperational: 'Consultez budget moyen, horaires, Wi-Fi, paiements et politique alcool.',
+      stayAmenities: 'Comparez climatisation, débit Wi-Fi, petit-déjeuner et services inclus.',
+      stayPolicies: 'Confirmez horaires d’arrivée, réception tardive, paiements et annulation.',
+      shopPricing: 'Vérifiez si les prix sont fixes ou négociables et les moyens de paiement.',
+      shopHours: 'Consultez les horaires d’ouverture, langues parlées et options d’envoi.',
+      thingsRates: 'Vérifiez tarif d’entrée, durée moyenne, groupe et paiements acceptés.',
+      thingsSchedule: 'Consultez jours d’ouverture, horaires, annulation et contacts de réservation.',
+      thingsRequirements: 'Connaissez tenue requise, chaussures, règles photo et sécurité à l’avance.',
+      thingsNavigation: 'Suivez ces repères en médina et le niveau de marche avant d’utiliser le GPS.',
+    },
     soul: {
       title: 'Est-ce fait pour vous ?',
       bestFor: 'Idéal pour',
@@ -1591,6 +1627,18 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       title: 'Consejo local de experto',
       camelAlt: 'Camello de Moroccan Mate señalando el consejo local',
     },
+    sectionGuides: {
+      eatLogistics: 'Revisa dirección, aparcamiento, espera habitual y lugares cercanos antes de ir.',
+      eatOperational: 'Consulta gasto medio, horario, Wi-Fi, pagos aceptados y bebidas.',
+      stayAmenities: 'Compara climatización, Wi-Fi, horarios de desayuno y servicios extra.',
+      stayPolicies: 'Confirma horarios de entrada, llegada tardía, pagos y cancelación.',
+      shopPricing: 'Comprueba si hay precios fijos o regateo y qué tarjetas o efectivo aceptan.',
+      shopHours: 'Consulta horarios diarios, idiomas del personal y envíos internacionales.',
+      thingsRates: 'Verifica tarifa de entrada, duración, opciones de grupo y formas de pago.',
+      thingsSchedule: 'Revisa días de apertura, horarios, cancelación y contacto para reservar.',
+      thingsRequirements: 'Infórmate antes sobre vestimenta, calzado, fotografía y seguridad local.',
+      thingsNavigation: 'Sigue estas referencias por la medina y la dificultad antes de usar el GPS.',
+    },
     soul: {
       title: '¿Es adecuado para ti?',
       bestFor: 'Ideal para',
@@ -2102,6 +2150,18 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
     insiderTip: {
       title: 'Lokaler Insidertipp',
       camelAlt: 'Moroccan-Mate-Kamel zeigt auf den lokalen Insidertipp',
+    },
+    sectionGuides: {
+      eatLogistics: 'Prüfe Adresse, Parkplätze, Wartezeit und Orientierungspunkte vor dem Weg.',
+      eatOperational: 'Sieh dir Durchschnittspreis, Öffnungszeiten, WLAN, Zahlung und Getränke an.',
+      stayAmenities: 'Vergleiche Klimaanlage, WLAN, Frühstückszeiten und angebotene Extras.',
+      stayPolicies: 'Prüfe Check-in-Zeiten, späte Ankunft, Zahlungsarten und Stornierung.',
+      shopPricing: 'Sieh, ob Festpreise oder Handeln gelten und wie du bezahlen kannst.',
+      shopHours: 'Prüfe tägliche Öffnungszeiten, gesprochene Sprachen und Versandoptionen.',
+      thingsRates: 'Prüfe Eintrittspreis, typische Dauer, Gruppengrößen und Zahlungsarten.',
+      thingsSchedule: 'Sieh dir Öffnungstage, Startzeiten, Storno und Buchungskontakte an.',
+      thingsRequirements: 'Informiere dich vorab über Kleiderordnung, Schuhwerk, Fotos und Sicherheit.',
+      thingsNavigation: 'Nutze diese Medina-Wegpunkte und Geh-Stufen, da GPS oft ungenau ist.',
     },
     soul: {
       title: 'Passt es zu dir?',
@@ -2617,6 +2677,18 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
     insiderTip: {
       title: 'نصيحة محلية خالصة',
       camelAlt: 'شعار الجمل يشير إلى النصيحة المحلية',
+    },
+    sectionGuides: {
+      eatLogistics: 'تحقق من العنوان والمواقف ومدة الانتظار والمعالم القريبة قبل التوجه.',
+      eatOperational: 'راجع متوسط التكلفة وساعات العمل والواي فاي وطرق الدفع المتاحة.',
+      stayAmenities: 'قارن التكييف وسرعة الواي فاي ومواعيد الإفطار والخدمات الإضافية.',
+      stayPolicies: 'تأكد من مواعيد الدخول والاستقبال المتأخر والدفع وشروط الإلغاء.',
+      shopPricing: 'اعرف إن كانت الأسعار ثابتة أم قابلة للتفاوض وطرق الدفع المقبولة.',
+      shopHours: 'اطلع على أوقات الفتح اليومية ولغات الموظفين وخيارات الشحن.',
+      thingsRates: 'تحقق من رسوم الدخول والمدة المتوقعة وخيارات المجموعة وطرق الدفع.',
+      thingsSchedule: 'راجع أيام العمل والمواعيد المتاحة وسياسة الإلغاء وبيانات الحجز.',
+      thingsRequirements: 'اعرف مسبقاً قواعد اللباس والأحذية المناسبة والتصوير ونصائح الأمان.',
+      thingsNavigation: 'اتبع معالم المدينة العتيقة ومستوى المشي لأن إشارة الخرائط قد تضعف.',
     },
     soul: {
       title: 'هل يناسبك هذا المكان؟',

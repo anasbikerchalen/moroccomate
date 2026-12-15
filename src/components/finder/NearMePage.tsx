@@ -387,6 +387,23 @@ export default function NearMePage() {
         title={nearMeSeo.title}
         description={nearMeSeo.description}
         canonical={nearMeSeo.canonical}
+        schemaType="CollectionPage"
+        cityKey={selectedCityId}
+        cityName={currentCityObj.name}
+        schemaData={{
+          name: nearMeSeo.title,
+          inLanguage: lang,
+          about: {
+            '@type': 'City',
+            name: currentCityObj.name,
+            addressCountry: 'MA',
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: currentCityObj.lat,
+              longitude: currentCityObj.lon,
+            },
+          },
+        }}
       />
 
       {/* Website Paper Texture Background */}

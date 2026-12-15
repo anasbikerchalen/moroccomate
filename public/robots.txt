@@ -1,7 +1,49 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /*start=quiz*
+Disallow: /*view=quiz*
 
-# Prevent personalized interactive quiz flows and temporary quiz states from search index
+# Explicit crawl permission for AI search & answer engines (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /*start=quiz*
+Disallow: /*view=quiz*
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /*start=quiz*
+Disallow: /*view=quiz*
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /*start=quiz*
+Disallow: /*view=quiz*
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /*start=quiz*
+Disallow: /*view=quiz*
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /*start=quiz*
+Disallow: /*view=quiz*
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /*start=quiz*
+Disallow: /*view=quiz*
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
 Disallow: /*start=quiz*
 Disallow: /*view=quiz*
 

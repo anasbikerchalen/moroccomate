@@ -54,7 +54,10 @@ export default function ThingsListingPage() {
   const unlockStamp = usePassportStore((s) => s.unlockStamp);
 
   const isNearMe = slug === 'near-me';
-  const activity = !isNearMe && city && slug ? getActivityByCityAndSlug(city, slug) : undefined;
+  const activity = useMemo(
+    () => (!isNearMe && city && slug ? getActivityByCityAndSlug(city, slug) : undefined),
+    [isNearMe, city, slug]
+  );
   const cityKey = String(activity?.city || city || '').toLowerCase();
   const resolvedCityLabel = activity ? getCityLabel(activity.city) : (cityKey ? getCityLabel(cityKey) : 'Morocco');
   const activeSlug = activity?.slug || slug || '';
@@ -79,9 +82,13 @@ export default function ThingsListingPage() {
       .slice(0, 6);
   }, [cityKey, activeSlug]);
 
-  // Record visit in Passport on listing load
+  // Record visit in Passport once per activity page load
+  const lastRecordedVisitKeyRef = useRef<string | null>(null);
   useEffect(() => {
     if (!activity || !cityKey || !activeSlug) return;
+    const visitKey = `${cityKey}:${activeSlug}`;
+    if (lastRecordedVisitKeyRef.current === visitKey) return;
+    lastRecordedVisitKeyRef.current = visitKey;
     recordVisit({
       id: String(activity.id || activeSlug),
       slug: activeSlug,
@@ -244,6 +251,8 @@ export default function ThingsListingPage() {
         schemaData={seoBundle.schemaData}
         faq={seoBundle.faq}
         breadcrumbs={seoBundle.breadcrumbs}
+        cityKey={thingsCityKey}
+        disableHreflang
       />
 
       {/* Minimal header: back navigation + wordmark */}
@@ -310,15 +319,17 @@ export default function ThingsListingPage() {
       </header>
 
       {/* Crawlable Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8 text-xs text-[#615B52] flex items-center gap-1.5 flex-wrap">
-        <LocalizedLink to="/" className="hover:text-[#5E6D3B] transition-colors">{t('common.home')}</LocalizedLink>
-        <span className="text-stone-400">/</span>
-        <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/things-to-do`} className="hover:text-[#5E6D3B] transition-colors">
-          {t('things.thingsIn', { city: cityLabel })}
-        </LocalizedLink>
-        <span className="text-stone-400">/</span>
-        <span className="text-[#1F241D] font-semibold truncate max-w-[240px] sm:max-w-none">{activity.name}</span>
-      </nav>
+      <div className="w-full bg-[#FFFDF9]/90 border-b border-[#E6DCCB] mb-4 sm:mb-5">
+        <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 py-2 sm:px-6 lg:px-8 text-xs text-[#5E5448] flex items-center gap-1.5 flex-wrap">
+          <LocalizedLink to="/" className="hover:text-[#5E6D3B] font-medium transition-colors">{t('common.home')}</LocalizedLink>
+          <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180 shrink-0" />
+          <LocalizedLink to={`/finder/${activity.city.toLowerCase()}/things-to-do`} className="hover:text-[#5E6D3B] font-medium transition-colors">
+            {t('things.thingsIn', { city: cityLabel })}
+          </LocalizedLink>
+          <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180 shrink-0" />
+          <span className="text-[#1F241D] font-semibold truncate max-w-[240px] sm:max-w-none">{activity.name}</span>
+        </nav>
+      </div>
 
       {/* Main content: the complete activity listing page */}
       <motion.main

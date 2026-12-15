@@ -26,6 +26,20 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
   className,
 }) => {
   const visibleItems = useMemo(() => filterAvailableNavItems(items), [items]);
+  const visibleItemsRef = useRef(visibleItems);
+  visibleItemsRef.current = visibleItems;
+
+  const visibleItemsSignature = useMemo(
+    () =>
+      visibleItems
+        .map(
+          (item) =>
+            `${item.id}:${item.targetId}:${item.fallbackTargetId || ''}:${item.isSideColumnDesktop ? '1' : '0'}`
+        )
+        .join('|'),
+    [visibleItems]
+  );
+
   const [activeId, setActiveId] = useState<string>(() => visibleItems[0]?.id || '');
   const [stickyTopPx, setStickyTopPx] = useState<number>(0);
   const [isStuck, setIsStuck] = useState<boolean>(false);
@@ -37,34 +51,38 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const scrollLockUntilRef = useRef<number>(0);
 
-  // Keep activeId synced when listing changes
+  // Keep activeId synced when available section IDs change
   useEffect(() => {
-    if (visibleItems.length === 0) return;
-    setActiveId((prev) => (visibleItems.some((item) => item.id === prev) ? prev : visibleItems[0].id));
-  }, [visibleItems]);
+    const currentItems = visibleItemsRef.current;
+    if (currentItems.length === 0) return;
+    setActiveId((prev) =>
+      currentItems.some((item) => item.id === prev) ? prev : currentItems[0].id
+    );
+  }, [visibleItemsSignature]);
 
   // Sync activeId when an external tab button explicitly switches sections
   useEffect(() => {
     if (!activeSectionOverride) return;
-    if (visibleItems.some((item) => item.id === activeSectionOverride)) {
-      setActiveId(activeSectionOverride);
+    const currentItems = visibleItemsRef.current;
+    if (currentItems.some((item) => item.id === activeSectionOverride)) {
+      setActiveId((prev) => (prev === activeSectionOverride ? prev : activeSectionOverride));
     }
-  }, [activeSectionOverride, visibleItems]);
+  }, [activeSectionOverride, visibleItemsSignature]);
 
   // Measure enclosing sticky <header> height so the navigator sticks directly beneath it
   useEffect(() => {
     const updateStickyTop = () => {
       const header = document.querySelector('header');
       if (!header) {
-        setStickyTopPx(0);
+        setStickyTopPx((prev) => (prev === 0 ? prev : 0));
         return;
       }
       const pos = window.getComputedStyle(header).position;
-      if (pos === 'sticky' || pos === 'fixed') {
-        setStickyTopPx(Math.round(header.getBoundingClientRect().height));
-      } else {
-        setStickyTopPx(0);
-      }
+      const nextTop =
+        pos === 'sticky' || pos === 'fixed'
+          ? Math.round(header.getBoundingClientRect().height)
+          : 0;
+      setStickyTopPx((prev) => (prev === nextTop ? prev : nextTop));
     };
 
     updateStickyTop();
@@ -87,7 +105,8 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
     const navEl = navRef.current;
     if (navEl) {
       const navRect = navEl.getBoundingClientRect();
-      setIsStuck(navRect.top <= stickyTopPx + 2);
+      const nextStuck = navRect.top <= stickyTopPx + 2;
+      setIsStuck((prev) => (prev === nextStuck ? prev : nextStuck));
     }
 
     const maxScroll = Math.max(
@@ -95,7 +114,7 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
       document.documentElement.scrollHeight - window.innerHeight
     );
     const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    setScrollProgress(pct);
+    setScrollProgress((prev) => (Math.abs(prev - pct) < 0.001 ? prev : pct));
 
     if (Date.now() < scrollLockUntilRef.current) return;
 
@@ -103,7 +122,7 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
     const threshold = stickyTopPx + navHeight + 36;
 
     const isDesktop = window.innerWidth >= 1024;
-    const mountedPositions = visibleItems
+    const mountedPositions = visibleItemsRef.current
       .map((item) => {
         if (isDesktop && item.isSideColumnDesktop) return null;
         const el = document.getElementById(item.targetId);
@@ -119,10 +138,10 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
     if (nextActive) {
       setActiveId((prev) => (prev === nextActive ? prev : nextActive));
     }
-  }, [visibleItems, stickyTopPx]);
+  }, [stickyTopPx]);
 
   useEffect(() => {
-    if (visibleItems.length === 0) return;
+    if (visibleItemsRef.current.length === 0) return;
 
     let rafId = 0;
     const onScrollOrResize = () => {
@@ -142,7 +161,7 @@ export const ListingSectionNavigator: React.FC<ListingSectionNavigatorProps> = (
       window.removeEventListener('scroll', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);
     };
-  }, [visibleItems.length, syncScrollSpy]);
+  }, [visibleItemsSignature, syncScrollSpy]);
 
   // Smoothly keep the active pill centered horizontally inside narrow mobile tracks
   useEffect(() => {

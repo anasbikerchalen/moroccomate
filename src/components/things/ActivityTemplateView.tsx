@@ -28,9 +28,11 @@ import WorriesSection from '../worries/WorriesSection';
 import PlaceFAQSection from '../common/PlaceFAQSection';
 import { buildPlaceFaqs } from '../../data/seo/faqEngine';
 import { useAppLanguage } from '../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../data/placeUiI18n';
 import ListingSectionNavigator, { type ListingNavigatorItem } from '../finder/ListingSectionNavigator';
 import { hasVerifiedReviews, hasVerifiedWorries } from '../finder/listingNavUtils';
 import { type ReviewSource } from '../../types/reviews';
+import { StaggeredCamelSection } from '../finder/StaggeredCamelSection';
 interface ActivityTemplateViewProps {
   activity: ActivityListing;
 }
@@ -44,6 +46,7 @@ interface ActivityTemplateViewProps {
  */
 export const ActivityTemplateView: React.FC<ActivityTemplateViewProps> = ({ activity }) => {
   const lang = useAppLanguage();
+  const ui = useMemo(() => getPlaceUiCopy(lang), [lang]);
   const [selectedReviewSource, setSelectedReviewSource] = useState<ReviewSource | null>(null);
   const v = activity.visibility || {};
   const cityLabel = getCityLabel(activity.city);
@@ -56,10 +59,19 @@ export const ActivityTemplateView: React.FC<ActivityTemplateViewProps> = ({ acti
   const hasExperience =
     (v.show_experiences !== false && Array.isArray(activity.experiences) && activity.experiences.length > 0) ||
     (v.show_highlights !== false && Array.isArray(activity.highlights) && activity.highlights.length > 0);
+  const hasPracticalSummary = Boolean(
+    (v.show_pricing !== false && activity.pricing) ||
+      (v.show_payment !== false &&
+        activity.payment &&
+        Array.isArray(activity.payment.methods) &&
+        activity.payment.methods.length > 0) ||
+      (v.show_duration !== false && activity.duration_minutes && activity.duration_minutes > 0) ||
+      (v.show_group_size !== false && (activity.capacity || activity.suitability)) ||
+      (v.show_languages !== false && Array.isArray(activity.languages) && activity.languages.length > 0)
+  );
   const hasNearbyOrPrice =
     (v.show_nearby !== false && Array.isArray(activity.nearby_places) && activity.nearby_places.length > 0) ||
-    (v.show_pricing !== false && Boolean(activity.pricing)) ||
-    (v.show_payment !== false && Array.isArray(activity.payment?.methods) && activity.payment.methods.length > 0);
+    hasPracticalSummary;
   const hasIncludedOrBring =
     (v.show_included !== false && Array.isArray(activity.included_items) && activity.included_items.length > 0) ||
     (v.show_excluded !== false && Array.isArray(activity.excluded_items) && activity.excluded_items.length > 0) ||
@@ -158,6 +170,8 @@ export const ActivityTemplateView: React.FC<ActivityTemplateViewProps> = ({ acti
         onSelectReviewSource={setSelectedReviewSource}
       />
 
+      <div id="listing-details-start" className="scroll-mt-14" />
+
       {/* Sticky Section Navigator */}
       <ListingSectionNavigator items={navItems} />
 
@@ -181,27 +195,30 @@ export const ActivityTemplateView: React.FC<ActivityTemplateViewProps> = ({ acti
         </div>
       </div>
 
-      {/* 3. Row 2: "Around the experience" (Left) + Unified "Logistics & Rates" Ledger (Right) */}
-      <div id="activity-nearby-price-section" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        {v.show_nearby !== false && Array.isArray(activity.nearby_places) && activity.nearby_places.length > 0 ? (
-          <>
-            <div className="lg:col-span-7">
-              <ActivityNearbySection
-                activityName={activity.name}
-                cityLabel={cityLabel}
-                nearbyPlaces={activity.nearby_places}
-              />
-            </div>
-            <div className="lg:col-span-5">
+      {/* 3. Row 2: "Around the experience" (Full Width) + Staggered "Logistics & Rates" */}
+      {hasNearbyOrPrice && (
+        <div id="activity-nearby-price-section" className="space-y-9">
+          {v.show_nearby !== false && Array.isArray(activity.nearby_places) && activity.nearby_places.length > 0 && (
+            <ActivityNearbySection
+              activityName={activity.name}
+              cityLabel={cityLabel}
+              nearbyPlaces={activity.nearby_places}
+            />
+          )}
+
+          {hasPracticalSummary && (
+            <StaggeredCamelSection
+              id="activity-rates-section"
+              align="right"
+              topic="hoursCost"
+              guideLabel={ui.sectionGuides.thingsRates}
+              tone="gold"
+            >
               <ActivityPracticalSummary activity={activity} />
-            </div>
-          </>
-        ) : (
-          <div className="lg:col-span-12">
-            <ActivityPracticalSummary activity={activity} />
-          </div>
-        )}
-      </div>
+            </StaggeredCamelSection>
+          )}
+        </div>
+      )}
 
       {/* 4. Row 4: Included / Not included / What to bring */}
       {hasIncludedOrBring && (
@@ -212,11 +229,17 @@ export const ActivityTemplateView: React.FC<ActivityTemplateViewProps> = ({ acti
         </div>
       )}
 
-      {/* 5. Row 5: Unified Schedule / Booking / Cancellation Broadsheet Strip */}
+      {/* 5. Row 5: Staggered Schedule / Booking / Cancellation Broadsheet Strip */}
       {(hasSchedule || hasBooking || hasCancellation) && (
-        <div id="activity-schedule-section">
+        <StaggeredCamelSection
+          id="activity-schedule-section"
+          align="left"
+          topic="schedule"
+          guideLabel={ui.sectionGuides.thingsSchedule}
+          tone="olive"
+        >
           <ActivityBookingAndScheduleStrip activity={activity} />
-        </div>
+        </StaggeredCamelSection>
       )}
 
       {/* 7. Meeting point (Full width) */}

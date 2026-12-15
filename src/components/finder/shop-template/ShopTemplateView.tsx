@@ -14,7 +14,9 @@ import WorriesSection from '../../worries/WorriesSection';
 import PlaceFAQSection from '../../common/PlaceFAQSection';
 import { buildPlaceFaqs, type FaqEntry } from '../../../data/seo/faqEngine';
 import { useAppLanguage } from '../../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../../data/placeUiI18n';
 import { hasVerifiedReviews, hasVerifiedWorries } from '../listingNavUtils';
+import { StaggeredCamelSection } from '../StaggeredCamelSection';
 
 interface ShopTemplateViewProps {
   shop: ShopListing;
@@ -30,6 +32,7 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
   onSelectedSourceChange,
 }) => {
   const lang = useAppLanguage();
+  const ui = getPlaceUiCopy(lang);
   const v = shop.visibility || {};
   const shopReviewsData = shop.reviewsData || (shop as any).reviews;
   const resolvedFaqs =
@@ -41,6 +44,18 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
     v.show_nearby !== false &&
     Array.isArray(shop.nearby_places) &&
     shop.nearby_places.length > 0;
+  const hasPricingOrPayment = Boolean(
+    (v.show_pricing !== false && shop.pricing) ||
+      (v.show_payment !== false && shop.payment)
+  );
+  const hasHoursStripData = Boolean(
+    (v.show_opening_hours !== false &&
+      shop.opening_hours &&
+      Array.isArray(shop.opening_hours.schedule) &&
+      shop.opening_hours.schedule.length > 0) ||
+      (v.show_languages !== false && Array.isArray(shop.languages) && shop.languages.length > 0) ||
+      (v.show_shipping !== false && shop.shipping && shop.shipping.available)
+  );
 
   return (
     <div className="space-y-8 pb-10">
@@ -76,42 +91,52 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
         </div>
       )}
 
-      {/* 3. Row 2: "Around the shop" (Left) + Unified "Pricing & Payment" Ledger (Right) */}
-      <div id="shop-nearby-pay-section" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        {hasNearby ? (
-          <>
-            <div className="lg:col-span-7">
-              <ShopNearbySection
-                shopName={shop.name}
-                nearbyPlaces={shop.nearby_places}
-              />
-            </div>
-            <div className="lg:col-span-5">
+      {/* 3. Row 2: "Around the shop" (Full Width) + Staggered "Pricing & Payment" Ledger */}
+      {(hasNearby || hasPricingOrPayment) && (
+        <div id="shop-nearby-pay-section" className="space-y-9">
+          {hasNearby && (
+            <ShopNearbySection
+              shopName={shop.name}
+              nearbyPlaces={shop.nearby_places}
+            />
+          )}
+
+          {hasPricingOrPayment && (
+            <StaggeredCamelSection
+              id="shop-pricing-section"
+              align="right"
+              topic="shopping"
+              guideLabel={ui.sectionGuides.shopPricing}
+              tone="terracotta"
+            >
               <ShopPricingPaymentLedger
                 pricing={v.show_pricing !== false ? shop.pricing : undefined}
                 payment={v.show_payment !== false ? shop.payment : undefined}
               />
-            </div>
-          </>
-        ) : (
-          <div className="lg:col-span-12">
-            <ShopPricingPaymentLedger
-              pricing={v.show_pricing !== false ? shop.pricing : undefined}
-              payment={v.show_payment !== false ? shop.payment : undefined}
-            />
-          </div>
-        )}
-      </div>
+            </StaggeredCamelSection>
+          )}
+        </div>
+      )}
 
-      {/* 4. Row 3 & 4: Unified Opening Hours, Spoken Languages & Shipping Broadsheet */}
-      <ShopHoursShippingStrip
-        openingHours={shop.opening_hours}
-        languages={shop.languages}
-        shipping={shop.shipping}
-        showOpeningHours={v.show_opening_hours !== false}
-        showLanguages={v.show_languages !== false}
-        showShipping={v.show_shipping !== false}
-      />
+      {/* 4. Row 3 & 4: Staggered Opening Hours, Spoken Languages & Shipping Broadsheet */}
+      {hasHoursStripData && (
+        <StaggeredCamelSection
+          id="shop-hours-section"
+          align="left"
+          topic="schedule"
+          guideLabel={ui.sectionGuides.shopHours}
+          tone="olive"
+        >
+          <ShopHoursShippingStrip
+            openingHours={shop.opening_hours}
+            languages={shop.languages}
+            shipping={shop.shipping}
+            showOpeningHours={v.show_opening_hours !== false}
+            showLanguages={v.show_languages !== false}
+            showShipping={v.show_shipping !== false}
+          />
+        </StaggeredCamelSection>
+      )}
 
       {/* 5b. Frequently Asked Questions */}
       {v.show_faq !== false && resolvedFaqs.length > 0 && (

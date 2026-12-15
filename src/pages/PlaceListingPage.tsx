@@ -252,9 +252,13 @@ export default function PlaceListingPage() {
   const ui = getPlaceUiCopy(lang);
   const placeName = listing ? (listing.name || listing.title || 'Place') : '';
 
-  // Record visit in Passport on listing load
+  // Record visit in Passport once per listing load
+  const lastRecordedVisitKeyRef = useRef<string | null>(null);
   useEffect(() => {
     if (!listing || !category || !slug) return;
+    const visitKey = `${cityKey}:${category}:${slug}`;
+    if (lastRecordedVisitKeyRef.current === visitKey) return;
+    lastRecordedVisitKeyRef.current = visitKey;
     try {
       const prevVisits = Number(window.sessionStorage.getItem('mm_session_places') || '0');
       window.sessionStorage.setItem('mm_session_places', String(prevVisits + 1));
@@ -461,15 +465,17 @@ export default function PlaceListingPage() {
       </header>
 
       {/* Crawlable Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8 text-xs text-[#615B52] flex items-center gap-1.5 flex-wrap">
-        <LocalizedLink to="/" className="hover:text-[#5E6D3B] transition-colors">{t('common.home')}</LocalizedLink>
-        <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180" />
-        <LocalizedLink to={`/finder/${cityKey}/${category}`} className="hover:text-[#5E6D3B] transition-colors">
-          {categoryLabel} · {cityLabel}
-        </LocalizedLink>
-        <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180" />
-        <span className="text-[#1F241D] font-semibold truncate max-w-[240px] sm:max-w-none">{placeName}</span>
-      </nav>
+      <div className="w-full bg-[#FFFDF9]/90 border-b border-[#E6DCCB] mb-4 sm:mb-5">
+        <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-6xl px-4 py-2 sm:px-6 lg:px-8 text-xs text-[#5E5448] flex items-center gap-1.5 flex-wrap">
+          <LocalizedLink to="/" className="hover:text-[#5E6D3B] font-medium transition-colors">{t('common.home')}</LocalizedLink>
+          <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180 shrink-0" />
+          <LocalizedLink to={`/finder/${cityKey}/${category}`} className="hover:text-[#5E6D3B] font-medium transition-colors">
+            {categoryLabel} · {cityLabel}
+          </LocalizedLink>
+          <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180 shrink-0" />
+          <span className="text-[#1F241D] font-semibold truncate max-w-[240px] sm:max-w-none">{placeName}</span>
+        </nav>
+      </div>
 
       {/* Main content: the full place detail */}
       <motion.main

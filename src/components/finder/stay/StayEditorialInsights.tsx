@@ -54,10 +54,10 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
   ).length;
 
   return (
-    <section className="space-y-8 w-full">
-      {/* 1. Asymmetric Unboxed Editorial Narrative + Neighborhood Spread */}
+    <section className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)] space-y-7 w-full">
+      {/* 1. Editorial Narrative + Neighborhood Spread */}
       {hasNarrative && (
-        <div className="border-t border-[#DFD2BC] pt-6 space-y-5">
+        <div className="space-y-5">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#173042]">
             {copy.aboutTitle}
           </h2>
@@ -113,11 +113,11 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
         </div>
       )}
 
-      {/* 2. Practical Availability, Taxes/Fees & Child Policy Hairline Matrix */}
+      {/* 2. Practical Availability, Taxes/Fees & Child Policy Matrix */}
       {hasPracticals && (
         <div
           className={cn(
-            'border-y border-[#DFD2BC] grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-[#DFD2BC]',
+            'border-t border-[#EFE7DA] pt-5 grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-[#EFE7DA]',
             practicalCount === 3
               ? 'sm:grid-cols-3'
               : practicalCount === 2
@@ -178,9 +178,9 @@ export const StayOverviewSection: React.FC<StayOverviewSectionProps> = ({
         </div>
       )}
 
-      {/* 3. Unboxed Camel Insider Quote Strip */}
+      {/* 3. Camel Insider Quote Strip */}
       {hasTip && (
-        <div className="flex flex-col sm:flex-row items-center gap-4 border-b border-[#DFD2BC] pb-6">
+        <div className="flex flex-col sm:flex-row items-center gap-4 border-t border-[#EFE7DA] pt-6">
           <img
             src={camelInsiderPointerImg}
             alt={ui.insiderTip.camelAlt}
@@ -298,10 +298,10 @@ export const StayTrustAndTravelersSection: React.FC<
   const hasProsOrCons = cleanPros.length > 0 || cleanCons.length > 0;
 
   return (
-    <section className="space-y-8 w-full">
-      {/* 1. Unboxed Trust Scores + Pros / Cons Broadsheet Split */}
+    <section className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)] space-y-7 w-full">
+      {/* 1. Trust Scores + Pros / Cons Split */}
       {(scoreEntries.length > 0 || hasProsOrCons) && (
-        <div className="border-y border-[#DFD2BC] py-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {scoreEntries.length > 0 && (
             <div
               className={cn(
@@ -412,7 +412,7 @@ export const StayTrustAndTravelersSection: React.FC<
         <Tabs.Root
           value={effectiveTabKey}
           onValueChange={setActiveTab}
-          className="border-b border-[#DFD2BC] pb-6 space-y-4"
+          className="border-t border-[#EFE7DA] pt-6 space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-[#E5D9C5] pb-2">
             <h3 className="font-serif text-lg sm:text-xl font-bold text-[#173042] flex items-center gap-2">

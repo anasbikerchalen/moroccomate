@@ -246,7 +246,7 @@ export const RoomDetailsSection: React.FC<RoomDetailsSectionProps> = ({
   };
 
   return (
-    <section className="border-y border-[#DFD2BC] py-6 w-full space-y-4">
+    <section className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)] w-full space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#173042]">
           {ui.stay.rooms.title}

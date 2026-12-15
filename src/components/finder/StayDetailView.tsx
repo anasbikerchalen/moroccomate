@@ -48,6 +48,7 @@ import PlaceReviewsSection from '../reviews/PlaceReviewsSection';
 import ListingHeroHeader, { WhatsAppIcon, type HeroFeatureChip, type HeroMetadataItem } from './ListingHeroHeader';
 import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSectionNavigator';
 import { hasVerifiedReviews } from './listingNavUtils';
+import { extractHeroPlaceTypes } from '../../utils/listingHeroAspects';
 import type { ReviewSource } from '../../types/reviews';
 import { getPlaceUiCopy, localizeCityName } from '../../data/placeUiI18n';
 import {
@@ -70,6 +71,7 @@ import { StayFitModal, type StayFitModalStep } from './stay/StayFitModal';
 import { useConsentStore } from '../../state/consentStore';
 import { isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
+import { StaggeredCamelSection } from './StaggeredCamelSection';
 
 interface StayDetailViewProps {
   item: any;
@@ -331,24 +333,20 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
     },
     {
       id: 'type-price',
-      icon: <Home className="w-4 h-4 text-[#C85A32] shrink-0" />,
-      label:
-        dualMad
-          ? `${dualMad}${dualEur ? ` (${dualEur})` : ''}${ui.stay.perNightSuffix}`
-          : stayTypeLabel,
-      sublabel: `· ${ui.stay.lifestyleLabels[lifestyleKey] || lifestyle}`,
+      icon: <Sparkles className="w-3.5 h-3.5 text-[#C85A32] shrink-0" />,
+      label: ui.stay.lifestyleLabels[lifestyleKey] || lifestyle,
       tone: 'accent',
     },
-    ...(item?.logistics?.checkIn
-      ? [
-          {
-            id: 'checkin',
-            icon: <Clock className="w-4 h-4 text-[#1F5A3B] shrink-0" />,
-            label: `${ui.stay.checkInPrefix} ${item.logistics.checkIn}`,
-            tone: 'open' as const,
-          },
-        ]
-      : []),
+    {
+      id: 'checkin',
+      icon: <Clock className="w-4 h-4 text-[#1F5A3B] shrink-0" />,
+      label: item?.has24hReception
+        ? 'Open 24h Reception'
+        : item?.logistics?.checkIn
+          ? `${ui.hero.openNow} · ${ui.stay.checkInPrefix} ${item.logistics.checkIn}`
+          : ui.hero.openNow,
+      tone: 'open',
+    },
   ];
 
   const stayFeatures: HeroFeatureChip[] = [
@@ -420,36 +418,33 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
     .join(' · ');
 
   const heroBookingHeaderNode = (
-    <div className="space-y-3.5 border-b border-[#EFE7DA] pb-4">
+    <div className="space-y-1.5 border-b border-[#EFE7DA] pb-2">
       {/* Nightly Price Summary + Availability */}
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-1.5">
           {dualMad ? (
-            <div className="flex flex-wrap items-baseline gap-1.5">
-              <span className="font-serif text-2xl sm:text-[26px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
+            <>
+              <span className="font-serif text-lg sm:text-[21px] leading-none font-bold text-[#1F241D] tabular-nums tracking-tight">
                 {dualMad}
               </span>
               {dualEur && (
-                <span className="text-xs sm:text-sm font-medium text-[#615B52] tabular-nums">
+                <span className="text-xs font-medium text-[#615B52] tabular-nums">
                   ({dualEur})
                 </span>
               )}
-              <span className="text-xs font-medium text-[#615B52]">
+              <span className="text-[11px] font-medium text-[#615B52]">
                 {ui.stay.booking.perNightTag}
               </span>
-            </div>
+            </>
           ) : (
-            <div className="text-sm font-semibold text-[#1F241D]">
+            <span className="text-xs font-semibold text-[#1F241D]">
               {ui.stay.booking.selectDatesHint}
-            </div>
+            </span>
           )}
-          <div className="mt-1 text-[11px] font-medium text-[#615B52]">
-            {dualMad ? ui.stay.booking.estimatedNightly : stayTypeLabel}
-          </div>
         </div>
 
         {item?.availabilityText && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-[#D4DEC2] bg-[#EEF2E6] px-2 py-0.5 text-[11px] font-semibold text-[#3F4B25]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#D4DEC2] bg-[#EEF2E6] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#3F4B25]">
             <Check className="w-3 h-3 text-[#5E6D3B] shrink-0" />
             <span>{item.availabilityText}</span>
           </span>
@@ -458,8 +453,8 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
 
       {/* Unified Segmented Architectural Date & Guest Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-3 rounded-xl border border-[#E6DCCB] bg-[#FAF7F2]/85 divide-y sm:divide-y-0 sm:divide-x divide-[#E6DCCB] overflow-hidden">
-        <label className="flex flex-col px-3 py-2 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80">
-          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
+        <label className="flex flex-col px-2.5 py-1 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80">
+          <span className="flex items-center gap-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
             <Calendar className="w-3 h-3 text-[#5E6D3B]" />
             {ui.stay.booking.checkInDate}
           </span>
@@ -473,8 +468,8 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           />
         </label>
 
-        <label className="flex flex-col px-3 py-2 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80 border-s border-[#E6DCCB] sm:border-s-0">
-          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
+        <label className="flex flex-col px-2.5 py-1 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80 border-s border-[#E6DCCB] sm:border-s-0">
+          <span className="flex items-center gap-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
             <Calendar className="w-3 h-3 text-[#5E6D3B]" />
             {ui.stay.booking.checkOutDate}
           </span>
@@ -488,8 +483,8 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           />
         </label>
 
-        <label className="col-span-2 sm:col-span-1 flex flex-col px-3 py-2 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80">
-          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
+        <label className="col-span-2 sm:col-span-1 flex flex-col px-2.5 py-1 text-start transition-colors focus-within:bg-[#FFFDF9] hover:bg-[#FFFDF9]/80">
+          <span className="flex items-center gap-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#615B52]">
             <Users className="w-3 h-3 text-[#5E6D3B]" />
             {ui.stay.booking.guests}
           </span>
@@ -526,7 +521,9 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         category="sleep"
         categoryBadge={stayTypeLabel}
         title={stay.name}
-        subtitle={stay.tagline}
+        listingData={item}
+        placeTypes={extractHeroPlaceTypes({ category: 'sleep', listing: item, lang })}
+        detailsTargetId="listing-details-start"
         storefrontBanner={item?.storefrontBanner || item?.ui?.storefrontBanner}
         metadata={stayMetadata}
         reviewsData={stayReviewsData}
@@ -546,7 +543,6 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             label: ctaLabel,
             href: affiliateBookingUrl,
             title: ui.hero.checkRatesAvailabilityTitle,
-            disclosure: ui.hero.affiliateDisclosure,
             onClick: () =>
               trackStayAffiliateClick({
                 stayId: idString || stay.id,
@@ -560,6 +556,13 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           whatsappNumber: hasDirectNonOtaBooking ? stay.contact_whatsapp : undefined,
           websiteUrl: item?.officialWebsite || undefined,
           websiteTitle: ui.hero.visitWebsiteTitle,
+          instagramUrl: (() => {
+            const rawIg = item?.instagram || item?.instagramHandle;
+            if (!rawIg || rawIg === 'not-available') return undefined;
+            return String(rawIg).startsWith('http')
+              ? String(rawIg)
+              : `https://instagram.com/${String(rawIg).replace(/^@/, '')}`;
+          })(),
           isBookmarked: bookmarked,
           onToggleBookmark: () =>
             toggleBookmark({
@@ -582,23 +585,9 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
               }
             : undefined,
         }}
-        bottomHeroNode={
-          <div id="stay-fit-hero" ref={fitHeroRef}>
-            <StayFitTriggerCard
-              stayName={stay.name}
-              lang={lang}
-              copy={fitCopy}
-              hasProfile={hasFitProfile}
-              evaluation={fitEvaluation}
-              onStartQuiz={handleOpenStartQuiz}
-              onStartQuickCheck={handleOpenQuickCheck}
-              onQuickTopicClick={handleQuickTopicClick}
-              onOpenResults={handleOpenResults}
-              onEditPriorities={handleOpenEditPriorities}
-            />
-          </div>
-        }
       />
+
+      <div id="listing-details-start" className="scroll-mt-14" />
 
       {/* Sticky Section Navigator */}
       <ListingSectionNavigator
@@ -689,7 +678,23 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
       {/* ─────────────────────────────────────────────────────────────
           2. BODY CONTENT (WARM, WELL-SPACED SECTIONS)
       ───────────────────────────────────────────────────────────── */}
-      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8 space-y-10">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+        {/* Stay Fit Check Trigger Card (first section immediately below hero) */}
+        <div id="stay-fit-hero" ref={fitHeroRef}>
+          <StayFitTriggerCard
+            stayName={stay.name}
+            lang={lang}
+            copy={fitCopy}
+            hasProfile={hasFitProfile}
+            evaluation={fitEvaluation}
+            onStartQuiz={handleOpenStartQuiz}
+            onStartQuickCheck={handleOpenQuickCheck}
+            onQuickTopicClick={handleQuickTopicClick}
+            onOpenResults={handleOpenResults}
+            onEditPriorities={handleOpenEditPriorities}
+          />
+        </div>
+
         {/* Property Overview, Neighborhood Vibe, Taxes/Fees & Insider Tip */}
         {hasOverviewData && (
           <div id="stay-overview-section">
@@ -738,11 +743,17 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           </div>
         )}
 
-        {/* Comfort & amenities */}
+        {/* Comfort & amenities (Offset Right + Left Camel Guide) */}
         {stay.visibility.show_comfort_amenities !== false && Boolean(stay.amenities) && (
-          <div id="stay-amenities-section">
+          <StaggeredCamelSection
+            id="stay-amenities-section"
+            align="right"
+            topic="comfort"
+            guideLabel={ui.sectionGuides.stayAmenities}
+            tone="olive"
+          >
             <AmenitiesSection amenities={stay.amenities} visibility={stay.visibility} />
-          </div>
+          </StaggeredCamelSection>
         )}
 
         {/* Hotel Dining, Bar & Room-Service Menu */}
@@ -764,11 +775,17 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           />
         )}
 
-        {/* Policies & payments */}
+        {/* Policies & payments (Offset Left + Right Camel Guide) */}
         {stay.visibility.show_policies !== false && Boolean(stay.policies) && (
-          <div id="stay-policies-section">
+          <StaggeredCamelSection
+            id="stay-policies-section"
+            align="left"
+            topic="policies"
+            guideLabel={ui.sectionGuides.stayPolicies}
+            tone="terracotta"
+          >
             <PoliciesSection policies={stay.policies} />
-          </div>
+          </StaggeredCamelSection>
         )}
 
         {/* Trust scores breakdown, pros/cons & traveler type highlights */}
@@ -790,6 +807,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
               faqs={stayFaqs}
               placeName={stay.name}
               subtitle={ui.stay.faqSubtitle}
+              className="mm-tactile-card !rounded-3xl p-6 sm:p-8 shadow-[0_16px_38px_-14px_rgba(44,34,22,0.14)]"
             />
           </div>
         )}

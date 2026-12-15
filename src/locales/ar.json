@@ -314,6 +314,26 @@
       "kidFriendly": "مناسب للأطفال",
       "accessible": "سهل الوصول",
       "openNow": "مفتوح الآن"
+    },
+    "sidebar": {
+      "filtersHeading": "الفلاتر",
+      "filtersAndTopics": "الفلاتر والمواضيع",
+      "minRating": "الحد الأدنى للتقييم",
+      "ratingAny": "الكل",
+      "rating40": "4.0★+",
+      "rating45": "4.5★+",
+      "quickOptions": "خيارات سريعة",
+      "allFilters": "كل الفلاتر والميزانية",
+      "quizProfile": "اختياراتك",
+      "moreTopics": "مواضيع أكثر",
+      "fewerTopics": "عرض أقل",
+      "rooftop": "سطح بإطلالة",
+      "breakfast": "فطور مشمول",
+      "liveWorkshop": "ورشة حية",
+      "localFavorite": "مفضل محلياً",
+      "guided": "جولة مع مرشد",
+      "selfGuided": "استكشاف ذاتي",
+      "applyAndView": "عرض {{count}} مكان"
     }
   },
   "quiz": {

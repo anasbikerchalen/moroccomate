@@ -52,6 +52,7 @@ import { buildPlaceFaqs } from '../../data/seo/faqEngine';
 import ListingHeroHeader, { WhatsAppIcon, type HeroFeatureChip, type HeroMetadataItem } from './ListingHeroHeader';
 import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSectionNavigator';
 import { hasVerifiedReviews, hasVerifiedWorries } from './listingNavUtils';
+import { extractHeroPlaceTypes, computeHeroRatingsAndAspects } from '../../utils/listingHeroAspects';
 import type { ReviewSource } from '../../types/reviews';
 import { useAppLanguage, useLangPath } from '../../utils/localeRouting';
 import { performSafeBack } from '../../utils/backNavigation';
@@ -71,6 +72,7 @@ import {
 import { localizeListing } from '../../listings/translations';
 import { isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
+import { StaggeredCamelSection } from './StaggeredCamelSection';
 
 interface EatDetailViewProps {
   item: any;
@@ -342,16 +344,33 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
     return `https://www.google.com/search?q=${query}`;
   }, [name, cityLabel]);
 
-  // Aspect Scores based on actual listing ratings and price attributes
+  const eatReviewsData = item?.reviewsData || item?.ui?.reviewsData || item?.data?.reviewsData;
+
+  // Single source of truth: shares exact same 4-aspect breakdown with upper ListingHeroHeader
+  const heroRatingsSummary = useMemo(
+    () =>
+      computeHeroRatingsAndAspects({
+        category: 'eat',
+        listing: item,
+        reviewsData: eatReviewsData,
+        lang,
+      }),
+    [item, eatReviewsData, lang]
+  );
+
   const aspectScores = useMemo(() => {
-    const base = Number(averageRating) || 4.2;
+    if (!heroRatingsSummary.hasRatings || heroRatingsSummary.aspects.length === 0) {
+      return null;
+    }
+    const getScore = (aspectId: string) =>
+      heroRatingsSummary.aspects.find((a) => a.id === aspectId)?.score ?? heroRatingsSummary.averageRating;
     return {
-      food: Math.min(5, Math.max(3.8, base + 0.1)).toFixed(1),
-      atmosphere: Math.min(5, Math.max(3.7, nearMedina || nearBeach ? base + 0.2 : base)).toFixed(1),
-      service: Math.min(5, Math.max(3.6, hasEnglishStaff ? base : base - 0.2)).toFixed(1),
-      value: Math.min(5, Math.max(3.5, lifestyle === 'lean' ? 4.6 : lifestyle === 'premium' ? 4.1 : 4.3)).toFixed(1)
+      food: getScore('food').toFixed(1),
+      atmosphere: getScore('atmosphere').toFixed(1),
+      service: getScore('service').toFixed(1),
+      value: getScore('value').toFixed(1),
     };
-  }, [averageRating, nearMedina, nearBeach, hasEnglishStaff, lifestyle]);
+  }, [heroRatingsSummary]);
 
   // Best For traveler target groups (from backend item.groupTypes)
   const bestForList = useMemo(() => {
@@ -435,8 +454,6 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
     );
   }
 
-  const eatReviewsData = item?.reviewsData || item?.ui?.reviewsData || item?.data?.reviewsData;
-
   // Build Eat hero metadata items (Location | Cuisine & Price | Live Schedule)
   const eatMetadata: HeroMetadataItem[] = [
     {
@@ -446,10 +463,9 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
       sublabel: neighborhood ? `· ${neighborhood}` : undefined,
     },
     {
-      id: 'cuisine',
-      icon: <UtensilsCrossed className="w-4 h-4 text-[#C85A32] shrink-0" />,
-      label: ui.hero.cuisineLabel(localizedCuisine),
-      sublabel: calculatedPriceRange ? `· ${priceTier} (~${calculatedPriceRange})` : `· ${priceTier}`,
+      id: 'price',
+      icon: <DollarSign className="w-4 h-4 text-[#C85A32] shrink-0" />,
+      label: calculatedPriceRange ? `${priceTier} (~${calculatedPriceRange})` : priceTier,
     },
     ...((openTime || scheduleData.schedule.length > 0)
       ? [
@@ -662,6 +678,9 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
             : ui.hero.restaurantFallback
         }
         title={name}
+        listingData={item}
+        placeTypes={extractHeroPlaceTypes({ category: 'eat', listing: item, lang })}
+        detailsTargetId="listing-details-start"
         storefrontBanner={item?.storefrontBanner || item?.ui?.storefrontBanner}
         metadata={eatMetadata}
         reviewsData={eatReviewsData}
@@ -697,6 +716,8 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
             : undefined,
         }}
       />
+
+      <div id="listing-details-start" className="scroll-mt-14" />
 
       {/* Sticky Section Navigator */}
       <ListingSectionNavigator
@@ -837,59 +858,61 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
               </div>
 
               {/* Sub-Section 2: ASPECT RATINGS (Hairline definition ledger) */}
-              <div className="space-y-2.5">
-                <div className="flex items-baseline justify-between">
-                  <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#6A5E52] uppercase tracking-[0.14em]">
-                    <PhStar weight="duotone" className="w-4 h-4 text-[#C9A84C]" />
-                    <span>{ui.soul.aspectRatings}</span>
-                  </span>
-                  <span className="text-[11px] font-medium text-[#7A6F64] tabular-nums">
-                    {ui.soul.fivePointScale}
-                  </span>
+              {aspectScores && (
+                <div className="space-y-2.5">
+                  <div className="flex items-baseline justify-between">
+                    <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#6A5E52] uppercase tracking-[0.14em]">
+                      <PhStar weight="duotone" className="w-4 h-4 text-[#C9A84C]" />
+                      <span>{ui.soul.aspectRatings}</span>
+                    </span>
+                    <span className="text-[11px] font-medium text-[#7A6F64] tabular-nums">
+                      {ui.soul.fivePointScale}
+                    </span>
+                  </div>
+
+                  <dl className="divide-y divide-[#EFE7D9] border-t border-[#E5D9C5] font-sans">
+                    <div className="flex items-center justify-between text-xs py-2.5">
+                      <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                        <PhForkKnife weight="duotone" className="w-4 h-4 text-[#C85A32]" /> {ui.soul.food}
+                      </dt>
+                      <CamelRating rating={parseFloat(aspectScores.food)} size="xs" showScore={false} />
+                      <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
+                        {aspectScores.food}/5
+                      </dd>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs py-2.5">
+                      <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                        <PhArmchair weight="duotone" className="w-4 h-4 text-[#8E5B37]" /> {ui.soul.atmosphere}
+                      </dt>
+                      <CamelRating rating={parseFloat(aspectScores.atmosphere)} size="xs" showScore={false} />
+                      <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
+                        {aspectScores.atmosphere}/5
+                      </dd>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs py-2.5">
+                      <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                        <PhTranslate weight="duotone" className="w-4 h-4 text-[#1F4B34]" /> {ui.soul.service}
+                      </dt>
+                      <CamelRating rating={parseFloat(aspectScores.service)} size="xs" showScore={false} />
+                      <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
+                        {aspectScores.service}/5
+                      </dd>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs py-2.5">
+                      <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
+                        <PhCurrencyDollar weight="duotone" className="w-4 h-4 text-[#C9A84C]" /> {ui.soul.value}
+                      </dt>
+                      <CamelRating rating={parseFloat(aspectScores.value)} size="xs" showScore={false} />
+                      <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
+                        {aspectScores.value}/5
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
-
-                <dl className="divide-y divide-[#EFE7D9] border-t border-[#E5D9C5] font-sans">
-                  <div className="flex items-center justify-between text-xs py-2.5">
-                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
-                      <PhForkKnife weight="duotone" className="w-4 h-4 text-[#C85A32]" /> {ui.soul.food}
-                    </dt>
-                    <CamelRating rating={parseFloat(aspectScores.food)} size="xs" showScore={false} />
-                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
-                      {aspectScores.food}/5
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs py-2.5">
-                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
-                      <PhArmchair weight="duotone" className="w-4 h-4 text-[#8E5B37]" /> {ui.soul.atmosphere}
-                    </dt>
-                    <CamelRating rating={parseFloat(aspectScores.atmosphere)} size="xs" showScore={false} />
-                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
-                      {aspectScores.atmosphere}/5
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs py-2.5">
-                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
-                      <PhTranslate weight="duotone" className="w-4 h-4 text-[#1F4B34]" /> {ui.soul.service}
-                    </dt>
-                    <CamelRating rating={parseFloat(aspectScores.service)} size="xs" showScore={false} />
-                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
-                      {aspectScores.service}/5
-                    </dd>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs py-2.5">
-                    <dt className="flex items-center gap-2 text-[#29231F] font-bold w-32">
-                      <PhCurrencyDollar weight="duotone" className="w-4 h-4 text-[#C9A84C]" /> {ui.soul.value}
-                    </dt>
-                    <CamelRating rating={parseFloat(aspectScores.value)} size="xs" showScore={false} />
-                    <dd className="font-display text-sm font-bold text-[#173042] w-12 text-right tabular-nums">
-                      {aspectScores.value}/5
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+              )}
             </div>
 
             {/* Right Column: Hairline "The good" vs "The not so good" summary ledger */}
@@ -1022,12 +1045,19 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
         />
 
         {/* ───────────────────────────────────────────────────────────
-            5. LOGISTICS & OPERATIONAL DETAILS (HIGH-CONTRAST LABELS)
+            5. LOGISTICS & OPERATIONAL DETAILS (STAGGERED WITH CAMEL GUIDES)
         ─────────────────────────────────────────────────────────── */}
-        <div id="eat-logistics-section" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          {/* Logistics Card */}
-          <div className="mm-tactile-card !rounded-3xl p-6 sm:p-7 space-y-4">
+        <div id="eat-logistics-section" className="space-y-10">
+
+          {/* Logistics & Getting There (Offset Right + Left Camel Guide) */}
+          <StaggeredCamelSection
+            id="eat-getting-there-card"
+            align="right"
+            topic="directions"
+            guideLabel={ui.sectionGuides.eatLogistics}
+            tone="olive"
+          >
+            <div className="mm-tactile-card !rounded-3xl p-6 sm:p-7 space-y-4">
             <div className="flex items-center gap-2.5 pb-2 border-b border-[#EFE7DA]">
               <div className="mm-icon-tile !w-9 !h-9 !rounded-xl bg-[#EEF2E6] border border-[#D4DEC2] flex items-center justify-center text-[#5E6D3B]">
                 <Compass className="w-5 h-5" />
@@ -1173,10 +1203,18 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
                 </div>
               </div>
             )}
-          </div>
+            </div>
+          </StaggeredCamelSection>
 
-          {/* Operational Details Card */}
-          <div className="mm-tactile-card !rounded-3xl p-6 sm:p-7 space-y-4">
+          {/* Operational Details (Offset Left + Right Camel Guide) */}
+          <StaggeredCamelSection
+            id="eat-operational-card"
+            align="left"
+            topic="hoursCost"
+            guideLabel={ui.sectionGuides.eatOperational}
+            tone="gold"
+          >
+            <div className="mm-tactile-card !rounded-3xl p-6 sm:p-7 space-y-4">
             <div className="flex items-center gap-2.5 pb-2 border-b border-[#EFE7DA]">
               <div className="mm-icon-tile !w-9 !h-9 !rounded-xl bg-[#F4E8D2] border border-[#DFCCA8] flex items-center justify-center text-[#B77431]">
                 <Settings className="w-5 h-5" />
@@ -1327,7 +1365,8 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
                 </div>
               )}
             </div>
-          </div>
+            </div>
+          </StaggeredCamelSection>
 
         </div>
 

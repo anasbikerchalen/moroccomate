@@ -314,6 +314,26 @@
       "kidFriendly": "Kid Friendly",
       "accessible": "Accessible",
       "openNow": "Open Now"
+    },
+    "sidebar": {
+      "filtersHeading": "Filters",
+      "filtersAndTopics": "Filters & Topics",
+      "minRating": "Minimum rating",
+      "ratingAny": "Any",
+      "rating40": "4.0★+",
+      "rating45": "4.5★+",
+      "quickOptions": "Quick options",
+      "allFilters": "All filters & budget",
+      "quizProfile": "Your quiz choices",
+      "moreTopics": "More topics",
+      "fewerTopics": "Show fewer",
+      "rooftop": "Rooftop",
+      "breakfast": "Breakfast",
+      "liveWorkshop": "Live Workshop",
+      "localFavorite": "Local Favorite",
+      "guided": "Guided",
+      "selfGuided": "Self-Guided",
+      "applyAndView": "Show {{count}} places"
     }
   },
   "quiz": {
