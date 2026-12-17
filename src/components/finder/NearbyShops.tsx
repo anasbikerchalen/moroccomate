@@ -65,7 +65,7 @@ export default function NearbyShops({
         {nearby.map(({ distanceKm, ...shop }) => (
           <motion.button
             key={shop.id}
-            initial={{ opacity: 0, x: -8 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             onClick={() => {
               // Open the nearby shop on its own name-based page

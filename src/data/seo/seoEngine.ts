@@ -22,6 +22,7 @@ import {
 import { hasPopulatedReviewsData, type PlaceReviewsData } from '../../types/reviews';
 import { cityMap } from '../cities';
 import { resolveBlogPublicImagePath } from '../blog/imagePaths';
+import { findCityTransportProfile, getMoveAroundFaqs } from '../../move-around';
 
 export const SITE_NAME = 'Moroccan Mate';
 export const BASE_URL = 'https://www.moroccanmate.com';
@@ -77,7 +78,7 @@ export function resolveGeoMeta(params?: {
     const clean = params.path.replace(/^\/(fr|es|de|ar)(?=\/|$)/, '') || '/';
     const parts = clean.split('/').filter(Boolean);
     if (parts[0] === 'move-around') {
-      citySlug = 'marrakech';
+      citySlug = parts[1] ? parts[1].toLowerCase() : '';
     } else if ((parts[0] === 'place' || parts[0] === 'things' || parts[0] === 'finder') && parts[1]) {
       citySlug = parts[1].toLowerCase();
     } else if (parts[1] === 'near-me' && parts[0]) {
@@ -95,7 +96,7 @@ export function resolveGeoMeta(params?: {
 
   const placename = cityEntry
     ? `${cityEntry.name}, Morocco`
-    : params.cityName
+    : params.cityName && params.cityName.trim().toLowerCase() !== 'morocco'
       ? `${params.cityName}, Morocco`
       : 'Morocco';
 
@@ -2248,31 +2249,114 @@ export function buildSitemapPageSeo(lang: AppLanguage): SeoBundle {
   };
 }
 
-export function buildMoveAroundSeo(): SeoBundle {
+export function buildMoveAroundSeo(citySlug?: string): SeoBundle {
+  const normalizedCity = citySlug ? citySlug.trim().toLowerCase() : '';
+  const cityProfile = normalizedCity ? findCityTransportProfile(normalizedCity) : undefined;
+
+  if (cityProfile) {
+    const slug = cityProfile.cityId.toLowerCase();
+    const cityName = cityProfile.cityName;
+    const canonical = `/move-around/${slug}`;
+    const fullUrl = `${BASE_URL}${canonical}`;
+    const rawTitle = `Move Around ${cityName} — Taxis, Apps & Buses`;
+    const title = composeTitle(rawTitle, SITE_NAME, 60);
+
+    const cityDesc =
+      slug === 'marrakech'
+        ? 'Marrakech transport planner: compare beige petit taxi meters, inDrive pickup zones, Hafila buses, Line 19 airport shuttle, and car-free Medina gates.'
+        : `${cityName} transport planner: compare petit taxi fares, ride apps, city transit routes, main stations, and neighborhood pickup tips in ${cityName}.`;
+    const description = smartDescription(cityDesc, 155);
+    const cityGeo = resolveGeoMeta({ cityKey: slug, cityName });
+    const faq = getMoveAroundFaqs(slug);
+
+    const schemaData = {
+      name: `Move Around ${cityName}`,
+      applicationCategory: 'TravelApplication',
+      operatingSystem: 'All',
+      inLanguage: 'en',
+      description,
+      url: fullUrl,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'MAD',
+      },
+      publisher: buildOrganizationRef(),
+      about: {
+        '@type': 'City',
+        name: cityName,
+        addressCountry: 'MA',
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: cityGeo.lat,
+          longitude: cityGeo.lng,
+        },
+      },
+      areaServed: {
+        '@type': 'City',
+        name: cityName,
+        addressCountry: 'MA',
+      },
+    };
+
+    return {
+      title,
+      description,
+      canonical,
+      image: DEFAULT_OG_IMAGE,
+      h1: `How to Move Around ${cityName} — Taxi Prices, Ride Apps & Neighborhood Routes`,
+      schemaType: 'WebApplication',
+      schemaData,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        ...schemaData,
+      },
+      breadcrumbs: [
+        { name: 'Home', item: '/' },
+        { name: 'Move Around Morocco', item: '/move-around' },
+        { name: cityName, item: canonical },
+      ],
+      faq,
+    };
+  }
+
   const canonical = '/move-around';
   const fullUrl = `${BASE_URL}${canonical}`;
-  const rawTitle = 'Move Around Marrakech — Taxi Prices, Ride Apps & Routes';
+  const rawTitle = 'Move Around Morocco — Taxis, Apps & Routes';
   const title = composeTitle(rawTitle, SITE_NAME, 60);
   const description = smartDescription(
-    'Visual Marrakech transport guide: petit taxi fares, inDrive pickup zones, Hafila buses, and car-free Medina gates.',
+    'Interactive Morocco transport planner: compare petit taxi meters, ride apps, city buses, trams, and car-free medina gates, starting with Marrakech.',
     155
   );
-  const marrakechGeo = resolveGeoMeta({ cityKey: 'marrakech', cityName: 'Marrakech' });
+  const moroccoGeo = resolveGeoMeta({ path: canonical });
+  const faq = getMoveAroundFaqs();
+
   const schemaData = {
-    name: 'Move Around Marrakech',
+    name: 'Move Around Morocco',
+    applicationCategory: 'TravelApplication',
+    operatingSystem: 'All',
+    inLanguage: 'en',
     description,
     url: fullUrl,
-    inLanguage: 'en',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'MAD',
+    },
     publisher: buildOrganizationRef(),
     about: {
-      '@type': 'City',
-      name: 'Marrakech',
-      addressCountry: 'MA',
+      '@type': 'Country',
+      name: 'Morocco',
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: marrakechGeo.lat,
-        longitude: marrakechGeo.lng,
+        latitude: moroccoGeo.lat,
+        longitude: moroccoGeo.lng,
       },
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Morocco',
     },
   };
 
@@ -2281,18 +2365,19 @@ export function buildMoveAroundSeo(): SeoBundle {
     description,
     canonical,
     image: DEFAULT_OG_IMAGE,
-    h1: 'Move Around Marrakech — Taxi Prices, Ride Apps & Neighborhood Routes',
-    schemaType: 'WebPage',
+    h1: 'How to Move Around Morocco — Taxi Prices, Ride Apps & City Transit',
+    schemaType: 'WebApplication',
     schemaData,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'WebPage',
+      '@type': 'WebApplication',
       ...schemaData,
     },
     breadcrumbs: [
       { name: 'Home', item: '/' },
-      { name: 'Move Around Marrakech', item: canonical },
+      { name: 'Move Around Morocco', item: canonical },
     ],
+    faq,
   };
 }
 

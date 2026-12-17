@@ -59,7 +59,7 @@ export default function EatCuratedView({ cityId, onSelectDish, onSkipToQuiz, onB
         {data.dishes.map((dish, idx) => (
           <motion.div
             key={dish.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.1 }}
             className="group bg-white border border-stone-100 rounded-[32px] p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"

@@ -10,11 +10,12 @@
 
 ## Core Sections
 - [Moroccan Mate Home](https://www.moroccanmate.com/): Interactive city and category picker (Eat, Stay, Things To Do, Shopping)
-- [Move Around Marrakech](https://www.moroccanmate.com/move-around): Visual transport guide with petit taxi fares, inDrive pickup zones, Hafila buses, and Medina gates
+- [Move Around Morocco](https://www.moroccanmate.com/move-around): Interactive Morocco transport planner comparing petit taxi meters, ride apps, buses, and car-free medina gates
+- [Move Around Marrakech](https://www.moroccanmate.com/move-around/marrakech): Marrakech neighborhood route planner with 180+ corridors, beige petit taxi tariffs, inDrive pickup rules, and Hafila buses
 - [Moroccan Mate Travel Journal](https://www.moroccanmate.com/blog): Long-form city food, riad, and neighborhood guides
 - [HTML Site Directory](https://www.moroccanmate.com/sitemap): Full human-browsable index of cities, guides, and listings
 - [About & Editorial Methodology](https://www.moroccanmate.com/about): How places are vetted, updated, and verified
-- [XML Sitemap](https://www.moroccanmate.com/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (4645 URLs)
+- [XML Sitemap](https://www.moroccanmate.com/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (4646 URLs)
 
 ## Destinations & Category Hubs
 - **Agadir**: [Restaurants](https://www.moroccanmate.com/finder/agadir/food) · [Stays](https://www.moroccanmate.com/finder/agadir/sleep) · [Things To Do](https://www.moroccanmate.com/finder/agadir/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/agadir/shopping)

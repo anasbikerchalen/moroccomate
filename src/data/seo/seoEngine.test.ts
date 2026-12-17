@@ -242,7 +242,23 @@ test('Home, BlogArticle, and MoveAround schemas use raster logo, typed mentions,
 
   const moveAround = buildMoveAroundSeo();
   assert.equal(moveAround.canonical, '/move-around');
-  assert.equal(moveAround.jsonLd?.about?.name, 'Marrakech');
+  assert.ok(moveAround.title.length >= 30 && moveAround.title.length <= 60);
+  assert.ok(moveAround.description.length >= 120 && moveAround.description.length <= 155);
+  assert.match(moveAround.title, /Morocco/i);
+  assert.equal(moveAround.jsonLd?.['@type'], 'WebApplication');
+  assert.equal(moveAround.jsonLd?.about?.['@type'], 'Country');
+  assert.equal(moveAround.jsonLd?.about?.name, 'Morocco');
+  assert.ok(Array.isArray(moveAround.faq) && moveAround.faq.length >= 4);
+
+  const moveAroundMarrakech = buildMoveAroundSeo('marrakech');
+  assert.equal(moveAroundMarrakech.canonical, '/move-around/marrakech');
+  assert.ok(moveAroundMarrakech.title.length >= 30 && moveAroundMarrakech.title.length <= 60);
+  assert.ok(moveAroundMarrakech.description.length >= 120 && moveAroundMarrakech.description.length <= 155);
+  assert.match(moveAroundMarrakech.title, /Marrakech/i);
+  assert.equal(moveAroundMarrakech.jsonLd?.['@type'], 'WebApplication');
+  assert.equal(moveAroundMarrakech.jsonLd?.about?.['@type'], 'City');
+  assert.equal(moveAroundMarrakech.jsonLd?.about?.name, 'Marrakech');
+  assert.ok(Array.isArray(moveAroundMarrakech.faq) && moveAroundMarrakech.faq.length >= 4);
 });
 
 test('resolveGeoMeta resolves specific place/city coordinates rather than static center-Morocco fallback', () => {
@@ -257,6 +273,14 @@ test('resolveGeoMeta resolves specific place/city coordinates rather than static
   assert.equal(tangierPlace.lat, 35.788);
   assert.equal(tangierPlace.lng, -5.812);
   assert.equal(tangierPlace.placename, 'Tanger, Morocco');
+
+  const moveAroundHubGeo = resolveGeoMeta({ path: '/move-around', cityName: 'Morocco' });
+  assert.equal(moveAroundHubGeo.placename, 'Morocco');
+  assert.equal(moveAroundHubGeo.lat, 31.7917);
+
+  const moveAroundCityGeo = resolveGeoMeta({ path: '/move-around/marrakech' });
+  assert.equal(moveAroundCityGeo.placename, 'Marrakech, Morocco');
+  assert.ok(Math.abs(moveAroundCityGeo.lat - 31.6295) < 0.05);
 
   const country = resolveGeoMeta({ path: '/' });
   assert.equal(country.placename, 'Morocco');

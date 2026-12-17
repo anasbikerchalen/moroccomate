@@ -29,7 +29,7 @@ export default function ReviewCard({ review, index = 0 }: ReviewCardProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.08 }}
       className="bg-stone-50 rounded-2xl p-5 border border-stone-100"

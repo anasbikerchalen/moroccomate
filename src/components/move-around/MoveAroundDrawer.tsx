@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Drawer } from 'vaul';
 import { AirplaneTilt, ArrowRight, MapPinLine, NavigationArrow, X } from '@phosphor-icons/react';
 import { LocalizedLink } from '../ui/LocalizedLink';
@@ -180,14 +181,14 @@ export const MoveAroundDrawer: React.FC<MoveAroundDrawerProps> = ({
                 </LocalizedLink>
               )}
             </div>
-            <LocalizedLink
-              to="/move-around"
+            <Link
+              to={normalizeKey(cityId) ? `/move-around/${normalizeKey(cityId)}` : '/move-around'}
               onClick={onClose}
               className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-bold text-[#173042] hover:text-[#C85A32] transition-colors whitespace-nowrap"
             >
               <span>Full Move Around Planner</span>
               <ArrowRight weight="bold" className="w-3.5 h-3.5" />
-            </LocalizedLink>
+            </Link>
           </div>
         </Drawer.Content>
       </Drawer.Portal>

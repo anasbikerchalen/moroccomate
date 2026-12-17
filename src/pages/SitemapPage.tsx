@@ -342,6 +342,8 @@ export default function SitemapPage() {
     () =>
       [
         { label: copy.links.home, to: '/' },
+        { label: 'Move Around Morocco', to: '/move-around' },
+        { label: 'Move Around Marrakech', to: '/move-around/marrakech' },
         { label: copy.links.nearMe, to: '/eat/marrakech/near-me' },
         { label: copy.links.blog, to: '/blog' },
         { label: copy.links.about, to: '/about' },

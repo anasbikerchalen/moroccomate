@@ -1,4 +1,3 @@
-import { enrichListingTags } from '../data/controllers';
 import { CITY_TO_LISTING_KEY_MAP } from '../data/touristicHierarchy';
 
 const CITY_HIERARCHY: Record<string, string[]> = {
@@ -81,7 +80,10 @@ export async function loadCityListings(city: string, focus?: string | null): Pro
       .map((c) => getLoader(c, normFocus))
       .filter((fn): fn is () => Promise<Record<string, any>> => typeof fn === 'function');
 
-    const modules = await Promise.all(loaders.map((fn) => fn().catch(() => ({}))));
+    const [{ enrichListingTags }, ...modules] = await Promise.all([
+      import('../data/controllers'),
+      ...loaders.map((fn) => fn().catch(() => ({}))),
+    ]);
     const raw = modules.flatMap((mod) => extractArray(mod));
 
     const seen = new Set<string>();

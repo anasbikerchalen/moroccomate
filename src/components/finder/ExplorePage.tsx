@@ -489,9 +489,10 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
 
   const seoBundle = useMemo(() => {
     if (normalizedSegment) {
+      const rawCityKey = (cityId || 'marrakech').toLowerCase();
       return buildBrowseSeo({
         cityLabel: cityLabel || 'Morocco',
-        cityKey: (cityId || 'marrakech').toLowerCase(),
+        cityKey: rawCityKey === 'tanger' ? 'tangier' : rawCityKey,
         segment: normalizedSegment,
         lang,
       });
@@ -654,7 +655,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
         <AnimatePresence initial={false}>
           <motion.div
             key={effectiveView + (displayCategory || '')}
-            initial={{ opacity: 0, y: 6 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.14 }}
           >

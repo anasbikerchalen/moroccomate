@@ -334,7 +334,7 @@ export default function ThingsListingPage() {
       {/* Main content: the complete activity listing page */}
       <motion.main
         key={`${cityKey}-${activeSlug}`}
-        initial={prefersReducedMotion() ? false : { opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         className="w-full flex-1"

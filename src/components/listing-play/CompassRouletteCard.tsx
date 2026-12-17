@@ -230,7 +230,7 @@ export const CompassRouletteCard: React.FC<CompassRouletteCardProps> = ({
           </div>
 
           {/* Destination Card */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={`${suggestion.category}:${suggestion.slug}`}
               initial={prefersReducedMotion() ? false : { opacity: 0, y: 10, scale: 0.98 }}

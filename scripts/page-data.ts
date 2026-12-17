@@ -43,6 +43,7 @@ import { getAllBlogArticles, getLocalizedArticleContent, type ArticleBlock } fro
 import { resolveBlogPublicImagePath } from '../src/data/blog/imagePaths';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
 import { getEatPriceMetrics } from '../src/utils/eatPrice';
+import { getAvailableCitiesWithTransport } from '../src/move-around';
 import { getWalkingDistancePlaces, formatNearbyTravelLabel } from '../src/engine/proximityEngine';
 import {
   getLocalizedSectionTitle,
@@ -63,6 +64,7 @@ export interface IndexablePage {
   lang: AppLanguage;     // Language code for this page
   hasLocalizedRoutes?: boolean; // Whether 5-lang localized versions exist in sitemap/prerender
   priority: number;
+  lastUpdated?: string;  // Real YYYY-MM-DD content date when known
   title: string;         // Final <= 60 char title ready for <title>
   description: string;   // Final <= 155 char description
   image: string;         // Absolute image URL for social previews
@@ -319,6 +321,10 @@ export function collectPlacePages(): IndexablePage[] {
         lang,
         hasLocalizedRoutes: isFullyTranslated,
         priority: 0.7,
+        lastUpdated:
+          (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated) ||
+          (typeof listing.lastUpdated === 'string' && listing.lastUpdated) ||
+          undefined,
         title: seo.title,
         description: seo.description,
         image: seo.image,
@@ -475,6 +481,10 @@ export function collectPlacePages(): IndexablePage[] {
           lang,
           hasLocalizedRoutes: isFullyTranslated,
           priority: 0.8,
+          lastUpdated:
+            (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated) ||
+            (typeof listing.lastUpdated === 'string' && listing.lastUpdated) ||
+            undefined,
           title: menuSeo.title,
           description: menuSeo.description,
           image: menuSeo.image,
@@ -667,12 +677,31 @@ export function collectStaticPages(): IndexablePage[] {
     image: moveAroundSeo.image,
     jsonLd: moveAroundSeo.jsonLd,
     breadcrumbs: moveAroundSeo.breadcrumbs,
+    faq: moveAroundSeo.faq,
     h1: moveAroundSeo.h1,
-    meta: {
-      city: 'Marrakech',
-      citySlug: 'marrakech',
-    },
   });
+
+  for (const transportCity of getAvailableCitiesWithTransport()) {
+    const citySeo = buildMoveAroundSeo(transportCity.cityId);
+    pages.push({
+      path: citySeo.canonical,
+      basePath: citySeo.canonical,
+      lang: 'en',
+      hasLocalizedRoutes: false,
+      priority: 0.8,
+      title: citySeo.title,
+      description: citySeo.description,
+      image: citySeo.image,
+      jsonLd: citySeo.jsonLd,
+      breadcrumbs: citySeo.breadcrumbs,
+      faq: citySeo.faq,
+      h1: citySeo.h1,
+      meta: {
+        city: transportCity.cityName,
+        citySlug: transportCity.cityId.toLowerCase(),
+      },
+    });
+  }
 
   for (const segment of segments) {
     for (const city of getBrowseCities(segment)) {
@@ -862,6 +891,10 @@ export function collectBlogPages(): IndexablePage[] {
       lang,
       hasLocalizedRoutes: true,
       priority: lang === 'en' ? 0.9 : 0.85,
+      lastUpdated: allArticles.reduce(
+        (latest, a) => (a.publishedAt > latest ? a.publishedAt : latest),
+        '2026-05-01'
+      ),
       title: indexSeo.title,
       description: indexSeo.description,
       image: indexSeo.image,

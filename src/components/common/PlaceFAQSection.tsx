@@ -107,7 +107,10 @@ export const PlaceFAQSection: React.FC<PlaceFAQSectionProps> = ({
                 </Accordion.Trigger>
               </Accordion.Header>
 
-              <Accordion.Content className="pl-7 sm:pl-9 pr-4 pb-4 text-xs sm:text-sm text-[#44382C] leading-relaxed">
+              <Accordion.Content
+                forceMount
+                className="pl-7 sm:pl-9 pr-4 pb-4 text-xs sm:text-sm text-[#44382C] leading-relaxed data-[state=closed]:hidden"
+              >
                 <p>{faq.answer}</p>
               </Accordion.Content>
             </Accordion.Item>

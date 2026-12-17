@@ -1072,6 +1072,22 @@ for (const page of pages) {
       `</div>` +
       renderTrustFooter(lang) +
       `</div>`;
+  } else if (page.basePath === '/move-around' || page.basePath.startsWith('/move-around/')) {
+    const isCityMove = page.basePath !== '/move-around';
+    const moveNav = isCityMove
+      ? `<p style="font-size:13px;margin:0 0 18px;"><a href="/move-around" style="color:#C85A32;font-weight:600;text-decoration:underline;">← Move Around Morocco (All Cities Hub)</a></p>`
+      : `<p style="font-size:13px;margin:0 0 18px;">Live city guides: <a href="/move-around/marrakech" style="color:#C85A32;font-weight:600;text-decoration:underline;">Move Around Marrakech (180+ routes)</a></p>`;
+    preContent =
+      `<div dir="${dir}" style="max-width:840px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+      `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
+      `<p style="font-size:16px;line-height:1.5;color:#555;margin:0 0 20px;">${esc(page.description)}</p>` +
+      moveNav +
+      faqHtml +
+      `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:13px;">` +
+      `<a href="${esc(browseUrl || finderUrl)}" style="color:#C9A84C;font-weight:bold;margin-right:16px;">${esc(ui.launchFinder)}</a>` +
+      `<a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a>` +
+      `</div>` +
+      `</div>`;
   } else {
     preContent =
       `<div dir="${dir}" style="max-width:840px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +

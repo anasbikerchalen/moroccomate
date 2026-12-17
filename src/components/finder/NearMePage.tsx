@@ -800,7 +800,7 @@ export default function NearMePage() {
               return (
                 <motion.div
                   key={item.id || idx}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.03, duration: 0.25 }}
                   onClick={() => navigateLang(rawCardHref)}

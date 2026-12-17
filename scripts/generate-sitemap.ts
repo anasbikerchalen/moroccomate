@@ -13,7 +13,7 @@ import { resolve } from 'path';
 import { collectAllPages, BASE_URL, type IndexablePage } from './page-data';
 import { SUPPORTED_LANGS, localizePath } from '../src/utils/localeRouting';
 
-const today = new Date().toISOString().slice(0, 10);
+const DEFAULT_CONTENT_LASTMOD = '2026-12-12';
 const rawPages = collectAllPages();
 
 // Deduplicate strictly by full path while preserving section priority
@@ -112,7 +112,12 @@ function renderUrlEntry(p: IndexablePage): string {
           )
           .join('\n')
       : '';
-  const lastmod = p.meta?.blogArticle?.publishedAt || today;
+  const rawLastMod = p.lastUpdated || p.meta?.blogArticle?.publishedAt || '';
+  const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(rawLastMod)
+    ? rawLastMod
+    : /^\d{4}-\d{2}$/.test(rawLastMod)
+      ? `${rawLastMod}-01`
+      : DEFAULT_CONTENT_LASTMOD;
   return `  <url>\n    <loc>${escapeXml(loc)}</loc>${alternates}${imageTags}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`;
 }
 
@@ -212,7 +217,8 @@ function buildLlmsTxt(): string {
     '',
     '## Core Sections',
     `- [Moroccan Mate Home](${BASE_URL}/): Interactive city and category picker (Eat, Stay, Things To Do, Shopping)`,
-    `- [Move Around Marrakech](${BASE_URL}/move-around): Visual transport guide with petit taxi fares, inDrive pickup zones, Hafila buses, and Medina gates`,
+    `- [Move Around Morocco](${BASE_URL}/move-around): Interactive Morocco transport planner comparing petit taxi meters, ride apps, buses, and car-free medina gates`,
+    `- [Move Around Marrakech](${BASE_URL}/move-around/marrakech): Marrakech neighborhood route planner with 180+ corridors, beige petit taxi tariffs, inDrive pickup rules, and Hafila buses`,
     `- [Moroccan Mate Travel Journal](${BASE_URL}/blog): Long-form city food, riad, and neighborhood guides`,
     `- [HTML Site Directory](${BASE_URL}/sitemap): Full human-browsable index of cities, guides, and listings`,
     `- [About & Editorial Methodology](${BASE_URL}/about): How places are vetted, updated, and verified`,

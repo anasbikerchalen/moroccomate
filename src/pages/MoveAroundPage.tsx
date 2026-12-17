@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import {
   AirplaneTilt,
@@ -11,6 +11,7 @@ import {
   Check,
   Compass,
   DeviceMobile,
+  MapPin,
   NavigationArrow,
   Taxi,
   Train,
@@ -19,13 +20,13 @@ import {
 import { SEO } from '../components/ui/SEO';
 import { buildMoveAroundSeo } from '../data/seo/seoEngine';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
-import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { cn } from '../utils/cn';
 import { useLangPath } from '../utils/localeRouting';
 import { getAllBlogArticles, getLocalizedArticleContent } from '../data/blog';
 import logoImg from '../assets/images/logo.png';
 import {
+  UPCOMING_MOROCCO_CITIES,
   findCityTransportProfile,
   getAvailableCitiesWithTransport,
   getNeighborhoodsForCity,
@@ -71,14 +72,26 @@ function getHubIcon(type: string) {
 }
 
 export default function MoveAroundPage() {
+  const { citySlug } = useParams<{ citySlug?: string }>();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { lang } = useLangPath();
   const cities = useMemo(() => getAvailableCitiesWithTransport(), []);
   const defaultCityId = cities[0]?.cityId || 'marrakech';
 
-  const [cityId, setCityId] = useState<string>(
-    searchParams.get('city') || defaultCityId
+  const matchedSlugProfile = useMemo(
+    () => (citySlug ? findCityTransportProfile(citySlug) : undefined),
+    [citySlug]
   );
+
+  const queryCity = searchParams.get('city');
+  const matchedQueryProfile = useMemo(
+    () => (!citySlug && queryCity ? findCityTransportProfile(queryCity) : undefined),
+    [citySlug, queryCity]
+  );
+
+  const isCityPage = Boolean(matchedSlugProfile);
+  const cityId = matchedSlugProfile?.cityId || defaultCityId;
   const neighborhoods = useMemo(() => getNeighborhoodsForCity(cityId), [cityId]);
 
   const initialDest = searchParams.get('to') || 'Jemaa el-Fna';
@@ -132,12 +145,6 @@ export default function MoveAroundPage() {
     [cityId, cityName, fromNeighborhood, toNeighborhood, placeCategory]
   );
 
-  const handleSwap = () => {
-    const prevFrom = fromNeighborhood;
-    setFromNeighborhood(toNeighborhood);
-    setToNeighborhood(prevFrom);
-  };
-
   const petitTaxiBullets = useMemo(
     () => splitTextToBullets(cityProfile?.petitTaxi?.notes, 3),
     [cityProfile?.petitTaxi?.notes]
@@ -151,7 +158,42 @@ export default function MoveAroundPage() {
     [cityProfile?.publicTransit?.notes]
   );
 
-  const moveAroundSeo = useMemo(() => buildMoveAroundSeo(), []);
+  const moveAroundSeo = useMemo(
+    () => buildMoveAroundSeo(isCityPage ? cityId : undefined),
+    [isCityPage, cityId]
+  );
+
+  // Unknown or unpopulated city route redirects cleanly to the Morocco hub to avoid soft-404s
+  if (citySlug && !matchedSlugProfile) {
+    return <Navigate to="/move-around" replace />;
+  }
+
+  // Canonicalize legacy ?city=<liveCity> links on the root hub to /move-around/<city>
+  if (!citySlug && matchedQueryProfile) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('city');
+    const qs = nextParams.toString();
+    return (
+      <Navigate
+        to={`/move-around/${matchedQueryProfile.cityId}${qs ? `?${qs}` : ''}`}
+        replace
+      />
+    );
+  }
+
+  const handleSwap = () => {
+    const prevFrom = fromNeighborhood;
+    setFromNeighborhood(toNeighborhood);
+    setToNeighborhood(prevFrom);
+  };
+
+  const handleCitySelection = (nextValue: string) => {
+    if (nextValue === 'morocco') {
+      navigate('/move-around');
+      return;
+    }
+    navigate(`/move-around/${nextValue}`);
+  };
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#29231F] font-sans">
@@ -163,7 +205,9 @@ export default function MoveAroundPage() {
         schemaType={moveAroundSeo.schemaType}
         schemaData={moveAroundSeo.schemaData}
         breadcrumbs={moveAroundSeo.breadcrumbs}
-        cityKey="marrakech"
+        faq={moveAroundSeo.faq}
+        cityKey={isCityPage ? cityId : undefined}
+        cityName={isCityPage ? cityName : 'Morocco'}
         disableHreflang
       />
 
@@ -184,15 +228,27 @@ export default function MoveAroundPage() {
             <span className="hidden sm:inline text-[#D6CEBE]" aria-hidden="true">
               /
             </span>
-            <span className="hidden sm:inline text-xs font-bold uppercase tracking-[0.14em] text-[#C85A32] whitespace-nowrap">
-              Move Around
-            </span>
+            <Link
+              to="/move-around"
+              className="hidden sm:inline text-xs font-bold uppercase tracking-[0.14em] text-[#C85A32] hover:text-[#9E4222] whitespace-nowrap transition-colors"
+            >
+              Move Around Morocco
+            </Link>
+            {isCityPage && (
+              <>
+                <span className="hidden md:inline text-[#D6CEBE]" aria-hidden="true">
+                  /
+                </span>
+                <span className="hidden md:inline text-xs font-semibold text-[#173042] whitespace-nowrap">
+                  {cityName}
+                </span>
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <LanguageSwitcher compact />
             <LocalizedLink
-              to="/eat/marrakech/near-me"
+              to={`/eat/${isCityPage ? cityId : 'marrakech'}/near-me`}
               className="min-h-[38px] hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#EADBCE] hover:border-[#C85A32]/50 text-xs font-semibold text-[#29231F] transition-colors whitespace-nowrap"
             >
               <Compass weight="duotone" className="w-4 h-4 text-[#C85A32]" />
@@ -211,41 +267,84 @@ export default function MoveAroundPage() {
 
       <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-9">
         {/* Section 1: Editorial Hero Title */}
-        <section className="pb-6 border-b border-[#DFD2BC] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#C85A32]">
-              <NavigationArrow weight="duotone" className="w-4 h-4 shrink-0" />
-              <span>Tourist Transit Planner · {cityName}</span>
+        <section className="pb-6 border-b border-[#DFD2BC] space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#C85A32]">
+                <NavigationArrow weight="duotone" className="w-4 h-4 shrink-0" />
+                <span>
+                  {isCityPage
+                    ? `City Transit Planner · ${cityName}`
+                    : 'Morocco Transit Planner · Nationwide Guide'}
+                </span>
+              </div>
+              <h1
+                className="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#173042] tracking-tight leading-[1.08]"
+                style={{ textWrap: 'balance' }}
+              >
+                {isCityPage
+                  ? `How to Move Around ${cityName}`
+                  : 'How to Move Around Morocco'}
+              </h1>
+              <p className="text-sm sm:text-base text-[#5E5448] leading-snug">
+                {isCityPage
+                  ? `Compare ${cityName} petit taxi meters, ride apps, city buses, and car-free Medina gates side by side.`
+                  : 'Compare petit taxi meters, ride-hailing apps, city buses, and car-free medina gates across Morocco—live now for Marrakech and expanding nationwide.'}
+              </p>
             </div>
-            <h1
-              className="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#173042] tracking-tight leading-[1.08]"
-              style={{ textWrap: 'balance' }}
-            >
-              How to Move Around {cityName}
-            </h1>
-            <p className="text-sm sm:text-base text-[#5E5448] leading-snug">
-              Compare petit taxi meters, ride apps, Hafila buses, and pedestrian Medina gates side by side.
-            </p>
+
+            {/* City Selector (Routes cleanly between Morocco Hub & Dedicated City Pages) */}
+            <div className="flex items-center gap-3 shrink-0">
+              <label className="flex items-center gap-2 text-xs text-[#625950]">
+                <span className="font-bold uppercase tracking-wider text-[11px] text-[#8E5B37]">
+                  Guide:
+                </span>
+                <select
+                  value={isCityPage ? cityId : 'morocco'}
+                  onChange={(e) => handleCitySelection(e.target.value)}
+                  className="min-h-[40px] border-b border-[#173042]/30 bg-transparent pr-4 py-1 text-sm font-bold text-[#173042] focus:outline-none focus:border-[#C85A32] cursor-pointer"
+                >
+                  <option value="morocco">All Morocco (Overview)</option>
+                  {cities.map((c) => (
+                    <option key={c.cityId} value={c.cityId}>
+                      {c.cityName} (Live · 24 quarters)
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
 
-          {/* City Selector (Clean Editorial Underline Select when more cities arrive) */}
-          <div className="flex items-center gap-3 shrink-0">
-            <label className="flex items-center gap-2 text-xs text-[#625950]">
-              <span className="font-bold uppercase tracking-wider text-[11px] text-[#8E5B37]">
-                City:
-              </span>
-              <select
-                value={cityId}
-                onChange={(e) => setCityId(e.target.value)}
-                className="min-h-[40px] border-b border-[#173042]/30 bg-transparent pr-4 py-1 text-sm font-bold text-[#173042] focus:outline-none focus:border-[#C85A32] cursor-pointer"
-              >
-                {cities.map((c) => (
-                  <option key={c.cityId} value={c.cityId}>
-                    {c.cityName} (24 quarters)
-                  </option>
-                ))}
-              </select>
-            </label>
+          {/* Morocco City Coverage Strip: links live city pages + honest upcoming roadmap */}
+          <div className="pt-3 border-t border-[#EFE7D9] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8E5B37]">
+              City Guides:
+            </span>
+            {cities.map((c) => {
+              const active = isCityPage && c.cityId === cityId;
+              return (
+                <Link
+                  key={c.cityId}
+                  to={`/move-around/${c.cityId}`}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 font-semibold transition-colors whitespace-nowrap',
+                    active
+                      ? 'text-[#C85A32] underline underline-offset-4 font-bold'
+                      : 'text-[#173042] hover:text-[#C85A32]'
+                  )}
+                >
+                  <MapPin weight="duotone" className="w-3.5 h-3.5 text-[#C85A32]" />
+                  <span>{c.cityName} (Live)</span>
+                </Link>
+              );
+            })}
+            <span aria-hidden="true" className="text-[#C8BFB2]">
+              |
+            </span>
+            <span className="text-[#6A5E52] leading-snug">
+              Expanding next:{' '}
+              {UPCOMING_MOROCCO_CITIES.map((u) => u.cityName).join(' · ')}
+            </span>
           </div>
         </section>
 
@@ -439,7 +538,7 @@ export default function MoveAroundPage() {
                 <article className="py-5 md:pr-6 flex flex-col gap-4">
                   <TransportGraphicFrame
                     src={TRANSPORT_ARTWORK.petitTaxi}
-                    alt="Beige Marrakech Petit Taxi"
+                    alt={`${cityProfile.petitTaxi.colorName || ''} ${cityProfile.cityName} Petit Taxi`.trim()}
                     mode="petit-taxi"
                     className="w-full aspect-[16/10] rounded-lg border border-[#E5D9C5]"
                   />
@@ -509,7 +608,7 @@ export default function MoveAroundPage() {
                 <article className="py-5 md:px-6 flex flex-col gap-4">
                   <TransportGraphicFrame
                     src={TRANSPORT_ARTWORK.rideApp}
-                    alt="Marrakech ride-hailing apps pickup"
+                    alt={`${cityProfile.cityName} ride-hailing apps pickup`}
                     mode="ride-app"
                     className="w-full aspect-[16/10] rounded-lg border border-[#E5D9C5]"
                   />
@@ -523,7 +622,7 @@ export default function MoveAroundPage() {
                       <span>Ride Apps</span>
                     </h3>
                     <span className="text-xs font-semibold text-[#1F4B34]">
-                      4 active options
+                      {cityProfile.rideApps.apps.length} active options
                     </span>
                   </div>
 
@@ -567,7 +666,7 @@ export default function MoveAroundPage() {
                 <article className="py-5 md:pl-6 flex flex-col gap-4">
                   <TransportGraphicFrame
                     src={TRANSPORT_ARTWORK.cityBus}
-                    alt="Marrakech Hafila city bus"
+                    alt={`${cityProfile.cityName} city bus transit`}
                     mode="city-bus"
                     className="w-full aspect-[16/10] rounded-lg border border-[#E5D9C5]"
                   />
@@ -577,7 +676,9 @@ export default function MoveAroundPage() {
                       <Bus weight="duotone" className="w-5 h-5 text-[#C85A32]" />
                       <span>City Bus (Hafila)</span>
                     </h3>
-                    <span className="text-xs text-[#625950]">No tramway</span>
+                    <span className="text-xs text-[#625950]">
+                      {cityProfile.publicTransit.hasTram ? 'Tramway + Bus' : 'No tramway'}
+                    </span>
                   </div>
 
                   {/* Typographic Bus Fares */}
@@ -701,6 +802,42 @@ export default function MoveAroundPage() {
                 </div>
               )}
             </div>
+          </section>
+        )}
+
+        {/* Section 5: Visible Transport FAQs (Bound 1:1 to FAQPage JSON-LD) */}
+        {moveAroundSeo.faq && moveAroundSeo.faq.length > 0 && (
+          <section
+            aria-label={
+              isCityPage
+                ? `${cityName} Transport Frequently Asked Questions`
+                : 'Morocco Transport Frequently Asked Questions'
+            }
+            className="pt-8 border-t-2 border-[#173042]/15 space-y-5"
+          >
+            <div className="space-y-1">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8E5B37]">
+                Quick Answers
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#173042]">
+                {isCityPage
+                  ? `Getting Around ${cityName}: Frequently Asked Questions`
+                  : 'Getting Around Morocco: Frequently Asked Questions'}
+              </h2>
+            </div>
+
+            <dl className="border-y border-[#DFD2BC] divide-y divide-[#E5D9C5]">
+              {moveAroundSeo.faq.map((item) => (
+                <div key={item.question} className="py-4 space-y-1.5">
+                  <dt className="font-display text-base sm:text-lg font-semibold text-[#173042]">
+                    {item.question}
+                  </dt>
+                  <dd className="text-xs sm:text-sm text-[#4C4339] leading-relaxed max-w-4xl">
+                    {item.answer}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </section>
         )}
 

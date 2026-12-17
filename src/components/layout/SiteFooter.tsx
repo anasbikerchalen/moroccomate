@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LocalizedLink } from '../ui/LocalizedLink';
 import { useLangPath } from '../../utils/localeRouting';
@@ -74,9 +75,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               </button>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-              <LocalizedLink to="/move-around" className={linkClass}>
+              <Link to="/move-around" className={linkClass}>
                 Move Around
-              </LocalizedLink>
+              </Link>
               <LocalizedLink to="/blog" className={linkClass}>
                 {t('common.blog')}
               </LocalizedLink>
@@ -124,9 +125,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         <span aria-hidden="true" className="text-[#D6CEBE] hidden sm:inline">
           ·
         </span>
-        <LocalizedLink to="/move-around" className={linkClass}>
+        <Link to="/move-around" className={linkClass}>
           Move Around
-        </LocalizedLink>
+        </Link>
         <LocalizedLink to="/blog" className={linkClass}>
           {t('common.blog')}
         </LocalizedLink>

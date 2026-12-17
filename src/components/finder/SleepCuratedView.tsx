@@ -58,7 +58,7 @@ export default function SleepCuratedView({ cityId, onSelectCohort, onSkipToQuiz,
         {data.stays.map((stay, idx) => (
           <motion.div
             key={stay.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.1 }}
             className="border border-stone-200/60 bg-white rounded-[32px] p-6 relative hover:shadow-xl hover:border-[#C9A84C]/30 transition-all duration-300 flex flex-col justify-between group"

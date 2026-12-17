@@ -205,10 +205,10 @@ export const MoveAroundResultPanel: React.FC<MoveAroundResultPanelProps> = ({
           className="w-8 h-8 text-[#C85A32] mx-auto"
         />
         <h3 className="font-display text-xl font-semibold text-[#173042]">
-          Pick Jemaa el-Fna as Start or Destination
+          Route Corridor Not Researched Yet
         </h3>
         <p className="font-sans text-sm text-[#625950] max-w-md mx-auto">
-          All 24 Marrakech quarters connecting with Jemaa el-Fna are live now.
+          180+ Marrakech corridors (all Medina quarters, Guéliz, Hivernage, and Majorelle routes) are live now—pick a quick hub route below.
         </p>
         {onSelectFallbackOrigin && (
           <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">

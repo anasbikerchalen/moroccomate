@@ -52,7 +52,7 @@ export default function SportDualPath({ city, onQuickFilter, onFindNearby, onBoo
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Path A - Practical Gym / Fitness */}
         <motion.div 
-          initial={{ opacity: 0, x: -15 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
           className="bg-white border border-stone-100 rounded-[40px] p-8 flex flex-col justify-between hover:shadow-2xl hover:border-[#C9A84C]/20 transition-all group"
@@ -94,7 +94,7 @@ export default function SportDualPath({ city, onQuickFilter, onFindNearby, onBoo
 
         {/* Path B - Experience/Adventures */}
         <motion.div 
-          initial={{ opacity: 0, x: 15 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
           className="bg-white border border-stone-100 rounded-[40px] p-8 flex flex-col justify-between hover:shadow-2xl hover:border-[#C9A84C]/20 transition-all group"

@@ -44,7 +44,7 @@ export default function ShoppingCategoryPage({ onSelectCategory, onSelectSubTag,
             return (
               <motion.div
                 key={craft.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.08 }}
                 onClick={() => onSelectSubTag(craft.tag)}
@@ -83,7 +83,7 @@ export default function ShoppingCategoryPage({ onSelectCategory, onSelectSubTag,
           {SHOPPING_CATEGORIES.map((cat, idx) => (
             <motion.div
               key={cat.id}
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.05 + 0.3 }}
               onClick={() => onSelectCategory(cat.id)}

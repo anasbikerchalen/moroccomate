@@ -791,7 +791,7 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
             id="eat-insider-tip"
           >
             <motion.div
-              initial={prefersReducedMotion() ? false : { opacity: 0, x: -10, rotate: -3 }}
+              initial={false}
               whileInView={{ opacity: 1, x: 0, rotate: 0 }}
               whileHover={prefersReducedMotion() ? undefined : { rotate: [0, -3, 3, 0], scale: 1.04 }}
               viewport={{ once: true, amount: 0.35 }}

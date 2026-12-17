@@ -128,6 +128,18 @@ export default defineConfig(() => {
     build: {
       outDir: 'dist',
       sourcemap: false,
+      modulePreload: {
+        resolveDependencies(_filename, deps) {
+          return deps.filter(
+            (dep) =>
+              !/\.(eat|sleep|shop)-/.test(dep) &&
+              !/(controllers|backend|stayAdapter|preload-helper)-/.test(dep) &&
+              !/\/(agadir|al_hoceima|asilah|casablanca|chefchaouen|dakhla|el_jadida|essaouira|fes|ifrane_azrou|imlil_toubkal|marrakech|meknes|merzouga|mhamid|ouarzazate|ourika|ouzoud|rabat|saidia|taghazout|tangier|taroudant_tafraoute|tetouan_martil|todra_dades)-[A-Za-z0-9_-]+\.js$/.test(
+                dep
+              )
+          );
+        },
+      },
     },
   };
 });

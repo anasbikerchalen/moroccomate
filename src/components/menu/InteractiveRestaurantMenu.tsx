@@ -101,8 +101,9 @@ export default function InteractiveRestaurantMenu({
   const hasMenuPhotos = menuPhotos.length > 0;
 
   const [viewMode, setViewMode] = useState<'accordion' | 'booklet' | 'images'>(() =>
-    (Array.isArray(menu?.menuPhotos) && menu.menuPhotos.length > 0) ||
-    (Array.isArray(menu?.scannedMenuPhotos) && menu.scannedMenuPhotos.length > 0)
+    !hasSections &&
+    ((Array.isArray(menu?.menuPhotos) && menu.menuPhotos.length > 0) ||
+      (Array.isArray(menu?.scannedMenuPhotos) && menu.scannedMenuPhotos.length > 0))
       ? 'images'
       : 'accordion'
   );
@@ -133,10 +134,10 @@ export default function InteractiveRestaurantMenu({
   useEffect(() => {
     setCollapsedIds(new Set());
     setActiveCategory('all');
-    setViewMode(hasMenuPhotos ? 'images' : 'accordion');
+    setViewMode(!hasSections && hasMenuPhotos ? 'images' : 'accordion');
     setLightboxIndex(null);
     setShowAllSections(false);
-  }, [restaurantId, hasMenuPhotos]);
+  }, [restaurantId, hasSections, hasMenuPhotos]);
 
   // Lightbox keyboard navigation
   useEffect(() => {
@@ -590,7 +591,6 @@ export default function InteractiveRestaurantMenu({
           ) : (() => {
             const isUnfiltered = activeCategory === 'all' && !searchQuery.trim() && dietaryFilter === 'all';
             const isTruncatedOnListing = !isStandalonePage && !showAllSections && isUnfiltered && filteredSections.length > 2;
-            const visibleSections = isTruncatedOnListing ? filteredSections.slice(0, 2) : filteredSections;
             const hiddenSectionsCount = isTruncatedOnListing ? filteredSections.length - 2 : 0;
             const hiddenDishesCount = isTruncatedOnListing
               ? filteredSections.slice(2).reduce((sum, s) => sum + s.items.length, 0)
@@ -599,9 +599,10 @@ export default function InteractiveRestaurantMenu({
 
             return (
               <div className="space-y-4">
-                {visibleSections.length > 0 ? (
+                {filteredSections.length > 0 ? (
                   <>
-                    {visibleSections.map((section) => {
+                    {filteredSections.map((section, sectionIdx) => {
+                      const isHiddenByTruncation = isTruncatedOnListing && sectionIdx >= 2;
                       const isOpen = !collapsedIds.has(section.id);
                       const sectionTitle = keepFrenchHeadings
                         ? section.title
@@ -613,7 +614,11 @@ export default function InteractiveRestaurantMenu({
                         <div
                           key={section.id}
                           id={`menu-section-${section.id}`}
-                          className="rounded-2xl border border-[#E8DFCF] bg-[#FDFBF7]/75 overflow-hidden"
+                          className={
+                            isHiddenByTruncation
+                              ? 'hidden'
+                              : 'rounded-2xl border border-[#E8DFCF] bg-[#FDFBF7]/75 overflow-hidden'
+                          }
                         >
                           {/* Collapsible Section Header */}
                           <button

@@ -1332,7 +1332,7 @@ export default function ResultPage() {
               <motion.div
                 key={String(item.id || (item as any).slug || idx)}
                 data-testid="result-card"
-                initial={{ opacity: 0, y: 16 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.04, duration: 0.3 }}
                 onClick={() => handleViewDetails(item.id, idx)}

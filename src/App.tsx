@@ -136,6 +136,7 @@ function AppRoutes() {
       <Route path="/terms-of-use" element={<Navigate to={localizePath('/terms', lang)} replace />} />
       <Route path="/sitemap" element={<SitemapPage />} />
       <Route path="/move-around" element={<MoveAroundPage />} />
+      <Route path="/move-around/:citySlug" element={<MoveAroundPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef, lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, ShieldCheck, Receipt, MapPinned, BookOpen, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -11,7 +12,6 @@ import { useParameterStore } from '../state/parameterStore';
 import { useExploreStore } from '../state/exploreStore';
 import { useSavedStore } from '../state/savedStore';
 import { prefetchExplorePage } from '../utils/prefetch';
-import { prefetchCityListings } from '../listings/asyncLoader';
 import HomeSearchBar from '../components/home/HomeSearchBar';
 import { HomeBroadsheetSection } from '../components/blog/HomeBroadsheetSection';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -128,11 +128,22 @@ export default function HomePage() {
 
   const isAwaitingCity = Boolean(selectedCategory && !selectedCity);
 
+  const toFinderCitySlug = (cityId: string) => {
+    const lower = cityId.toLowerCase();
+    return lower === 'tanger' ? 'tangier' : lower;
+  };
+
+  const prefetchCityListingsLazy = (cityId: string, categoryId: string) => {
+    import('../listings/asyncLoader')
+      .then((mod) => mod.prefetchCityListings(cityId, categoryId))
+      .catch(() => {});
+  };
+
   const goFinder = (cityId: string, categoryId: string) => {
     setCityInStore(cityId);
     setActiveCategory(categoryId as any);
     setExploreView('quiz');
-    const citySlug = cityId.toLowerCase();
+    const citySlug = toFinderCitySlug(cityId);
     navigateLang(`/finder/${citySlug}/${categoryId}?start=quiz`);
   };
 
@@ -140,7 +151,7 @@ export default function HomePage() {
     setLocalCity(cityId);
     prefetchExplorePage();
     if (selectedCategory) {
-      prefetchCityListings(cityId, selectedCategory);
+      prefetchCityListingsLazy(cityId, selectedCategory);
       goFinder(cityId, selectedCategory);
     }
   };
@@ -153,7 +164,7 @@ export default function HomePage() {
       prefetchExplorePage();
     }
     if (!isSame && selectedCity) {
-      prefetchCityListings(selectedCity, categoryId);
+      prefetchCityListingsLazy(selectedCity, categoryId);
       goFinder(selectedCity, categoryId);
     } else if (!isSame && !selectedCity) {
       setCityPromptPulse((n) => n + 1);
@@ -219,7 +230,7 @@ export default function HomePage() {
 
           {/* Near Me Navigation Link */}
           <LocalizedLink
-            to={`/${selectedCategory === 'sleep' ? 'sleep' : selectedCategory === 'things-to-do' ? 'things' : selectedCategory === 'shopping' ? 'shop' : 'eat'}/${(selectedCity || 'marrakech').toLowerCase()}/near-me`}
+            to={`/${selectedCategory === 'sleep' ? 'sleep' : selectedCategory === 'things-to-do' ? 'things' : selectedCategory === 'shopping' ? 'shop' : 'eat'}/${toFinderCitySlug(selectedCity || 'marrakech')}/near-me`}
             className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
             title={t('common.nearMeTitle')}
           >
@@ -228,14 +239,14 @@ export default function HomePage() {
           </LocalizedLink>
 
           {/* Move Around Transport Tool Link */}
-          <LocalizedLink
+          <Link
             to="/move-around"
             className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
-            title="Move Around Marrakech — Taxi prices, ride apps & neighborhood routes"
+            title="Move Around Morocco — Taxi prices, ride apps & city transit"
           >
             <Navigation className="w-4 h-4 text-[#5E6D3B] shrink-0" />
             <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">Move Around</span>
-          </LocalizedLink>
+          </Link>
 
           <button
             type="button"
@@ -270,7 +281,7 @@ export default function HomePage() {
 
         <div className="relative z-20 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 md:pt-7 pb-6 sm:pb-8 flex flex-col items-center justify-center text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
             style={{ textWrap: 'balance' }}
@@ -282,7 +293,7 @@ export default function HomePage() {
 
           {/* Direct Place, City & Guide Instant Search */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.16, ease: 'easeOut' }}
             className="mt-4 sm:mt-5 w-full relative z-30"
@@ -291,7 +302,7 @@ export default function HomePage() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.22, ease: 'easeOut' }}
             className="mt-3 sm:mt-3.5 w-full max-w-[980px] relative z-30"
@@ -361,14 +372,14 @@ export default function HomePage() {
                 return (
                   <a
                     key={c.id}
-                    href={lp(`/finder/${c.id.toLowerCase()}/${selectedCategory || 'food'}`)}
+                    href={lp(`/finder/${toFinderCitySlug(c.id)}/${selectedCategory || 'food'}`)}
                     onMouseEnter={() => {
                       prefetchExplorePage();
-                      if (selectedCategory) prefetchCityListings(c.id, selectedCategory);
+                      if (selectedCategory) prefetchCityListingsLazy(c.id, selectedCategory);
                     }}
                     onFocus={() => {
                       prefetchExplorePage();
-                      if (selectedCategory) prefetchCityListings(c.id, selectedCategory);
+                      if (selectedCategory) prefetchCityListingsLazy(c.id, selectedCategory);
                     }}
                     onClick={(e) => {
                       e.preventDefault();
@@ -496,7 +507,7 @@ export default function HomePage() {
                       return (
                         <a
                           key={c.id}
-                          href={lp(`/finder/${c.id.toLowerCase()}/${selectedCategory || 'food'}`)}
+                          href={lp(`/finder/${toFinderCitySlug(c.id)}/${selectedCategory || 'food'}`)}
                           onClick={(e) => {
                             e.preventDefault();
                             handleCitySelect(c.id);
@@ -543,7 +554,7 @@ export default function HomePage() {
             {/* Relaxing Kid Camel Guide: compact horizontal strip on mobile/tablet (<1180px), zero-push far-right overlay on desktop (>=1180px) */}
             {!showAllCities && (
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.28, ease: 'easeOut' }}
                 className="flex justify-end items-end mb-[-6px] sm:mb-[-8px] min-[1180px]:mb-0 min-[1180px]:absolute min-[1180px]:bottom-[calc(100%-10px)] min-[1180px]:end-[-24px] xl:end-[-44px] z-20 pointer-events-none"
@@ -581,9 +592,9 @@ export default function HomePage() {
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 md:gap-5 relative z-20">
-              {CATEGORY_DEFS.map((cat, i) => {
+              {CATEGORY_DEFS.map((cat) => {
                 const active = selectedCategory === cat.id;
-                const categoryHref = lp(`/finder/${(selectedCity || 'marrakech').toLowerCase()}/${cat.id}`);
+                const categoryHref = lp(`/finder/${toFinderCitySlug(selectedCity || 'marrakech')}/${cat.id}`);
                 const catSmall = t(`home.categories.${cat.id}.smallLabel`);
                 const catTitle = t(`home.categories.${cat.id}.title`);
                 const catDesc = t(`home.categories.${cat.id}.description`);
@@ -592,18 +603,17 @@ export default function HomePage() {
                   <motion.a
                     key={cat.id}
                     href={categoryHref}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: 0.35 + i * 0.07, ease: 'easeOut' }}
                     whileHover={{ y: active ? -4 : -3 }}
                     whileTap={{ scale: 0.985 }}
                     onMouseEnter={() => {
                       prefetchExplorePage();
-                      if (selectedCity) prefetchCityListings(selectedCity, cat.id);
+                      if (selectedCity) prefetchCityListingsLazy(selectedCity, cat.id);
                     }}
                     onFocus={() => {
                       prefetchExplorePage();
-                      if (selectedCity) prefetchCityListings(selectedCity, cat.id);
+                      if (selectedCity) prefetchCityListingsLazy(selectedCity, cat.id);
                     }}
                     onClick={(e) => {
                       e.preventDefault();
@@ -768,7 +778,7 @@ export default function HomePage() {
             <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#B77431] block">{t('home.whereToEat')}</span>
               <ul className="space-y-2 text-xs">
-                <li><LocalizedLink to="/place/marrakech/food/al-fassia" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Al Fassia (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/marrakech/food/al-fassia-gueliz" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Al Fassia Guéliz (Marrakech)</LocalizedLink></li>
                 <li><LocalizedLink to="/place/marrakech/food/le-jardin" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Le Jardin (Marrakech)</LocalizedLink></li>
                 <li><LocalizedLink to="/place/casablanca/food/ricks-cafe" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Rick's Café (Casablanca)</LocalizedLink></li>
                 <li><LocalizedLink to="/place/fes/food/dar-roumana" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Dar Roumana (Fès)</LocalizedLink></li>

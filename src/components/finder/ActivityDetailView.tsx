@@ -410,7 +410,7 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
@@ -557,7 +557,7 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           </div>
 
           {/* TAB 1: EXPERIENCE DETAIL */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             {activeTab === 'experience' && (
               <motion.div
                 id="things-tab-experience"
@@ -713,7 +713,7 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           </AnimatePresence>
 
           {/* TAB 3: SOCIAL PROOF & FAQ */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             {activeTab === 'social' && (
               <motion.div
                 id="things-tab-social"
@@ -787,7 +787,7 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           </AnimatePresence>
 
           {/* TAB 4: SAVVY SCORE INTELLIGENCE */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             {activeTab === 'savvy' && (
               <motion.div
                 id="things-tab-savvy"
