@@ -631,29 +631,80 @@ for (const page of pages) {
       renderTrustFooter(lang) +
       `</main>`;
   } else if (page.meta?.matchedPlaces && page.meta.matchedPlaces.length > 0) {
-    const itemsHtml = page.meta.matchedPlaces
-      .map(
-        (p) =>
-          `<li style="margin-bottom:16px;padding:14px;border:1px solid #e9e1d4;border-radius:12px;background:#fff;">` +
-          `<h3 style="margin:0 0 4px;font-size:18px;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></h3>` +
-          `<p style="margin:0;font-size:14px;color:#66757D;">${p.neighborhood ? esc(p.neighborhood) + ' · ' : ''}${p.rating ? '★ ' + p.rating : ''}${p.price ? ' · ' + esc(ui.fromPrice(p.price)) : ''}</p>` +
-          `<p style="margin:8px 0 0;"><a href="${esc(p.url)}" style="color:#C9A84C;font-weight:bold;font-size:13px;">${esc(ui.viewDetails)} &rarr;</a></p>` +
+    const matched = page.meta.matchedPlaces;
+    const introParagraph = page.meta.intentIntro || page.description;
+    const hasTableDetails = matched.some((p) => p.neighborhood || p.rating || p.price || (p.matchedTraits && p.matchedTraits.length > 0));
+    const areaHeader = lang === 'fr' ? 'Quartier' : lang === 'es' ? 'Zona' : lang === 'de' ? 'Viertel' : lang === 'ar' ? 'الحي' : 'Area';
+    const ratingHeader = lang === 'fr' ? 'Note' : lang === 'es' ? 'Valoración' : lang === 'de' ? 'Bewertung' : lang === 'ar' ? 'التقييم' : 'Rating';
+    const comparisonTableHtml = hasTableDetails
+      ? `<section style="margin:20px 0 28px;overflow-x:auto;">` +
+        `<table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #E9D8C8;border-radius:10px;">` +
+        `<thead><tr style="background:#FAF3EA;text-align:left;color:#173042;">` +
+        `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">${esc(page.h1)}</th>` +
+        `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">${esc(areaHeader)}</th>` +
+        `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">${esc(ratingHeader)}</th>` +
+        `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">MAD</th>` +
+        `</tr></thead><tbody>` +
+        matched
+          .slice(0, 10)
+          .map(
+            (p) =>
+              `<tr>` +
+              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;font-weight:600;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></td>` +
+              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#66757D;">${esc(p.neighborhood || cityLabel)}</td>` +
+              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#B45309;font-weight:600;">${p.rating ? `★ ${p.rating}` : '—'}</td>` +
+              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#29231F;">${p.price ? esc(ui.fromPrice(p.price)) : '—'}</td>` +
+              `</tr>`
+          )
+          .join('') +
+        `</tbody></table></section>`
+      : '';
+
+    const itemsHtml = matched
+      .map((p) => {
+        const prosHtml =
+          p.pros && p.pros.length > 0
+            ? `<ul style="margin:8px 0 0;padding-inline-start:18px;font-size:13px;color:#374151;line-height:1.5;">${p.pros
+                .map((pro) => `<li>${esc(pro)}</li>`)
+                .join('')}</ul>`
+            : '';
+        const traitsHtml =
+          p.matchedTraits && p.matchedTraits.length > 0
+            ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">${p.matchedTraits
+                .map(
+                  (tr) =>
+                    `<span style="display:inline-block;padding:2px 8px;border-radius:12px;background:#FAF3EA;border:1px solid #E9D8C8;font-size:11px;color:#5A4110;">${esc(tr)}</span>`
+                )
+                .join('')}</div>`
+            : '';
+        return (
+          `<li style="margin-bottom:16px;padding:16px;border:1px solid #e9e1d4;border-radius:12px;background:#fff;">` +
+          `<h3 style="margin:0 0 6px;font-size:18px;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></h3>` +
+          `<p style="margin:0;font-size:13px;color:#66757D;">${p.neighborhood ? esc(p.neighborhood) + ' · ' : ''}${p.rating ? '★ ' + p.rating + (p.reviewCount ? ` (${p.reviewCount})` : '') : ''}${p.price ? ' · ' + esc(ui.fromPrice(p.price)) : ''}</p>` +
+          (p.summary ? `<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#29231F;">${esc(p.summary)}</p>` : '') +
+          prosHtml +
+          traitsHtml +
+          `<p style="margin:10px 0 0;"><a href="${esc(p.url)}" style="color:#C9A84C;font-weight:bold;font-size:13px;">${esc(ui.viewDetails)} &rarr;</a></p>` +
           `</li>`
-      )
+        );
+      })
       .join('');
 
     preContent =
-      `<div dir="${dir}" style="max-width:840px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+      `<div dir="${dir}" style="max-width:860px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
       `<nav style="font-size:12px;color:#71685F;margin-bottom:16px;">` +
       `<a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a> / <a href="${esc(browseUrl || finderUrl)}" style="color:#71685F;">${esc(cityLabel)}</a> / <span>${esc(page.h1)}</span>` +
       `</nav>` +
       `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
-      `<p style="font-size:16px;line-height:1.5;color:#555;margin:0 0 24px;">${esc(page.description)}</p>` +
+      `<p style="font-size:16px;line-height:1.6;color:#44382C;margin:0 0 20px;">${esc(introParagraph)}</p>` +
+      comparisonTableHtml +
       `<ul style="list-style:none;padding:0;margin:0;">${itemsHtml}</ul>` +
+      faqHtml +
       `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:13px;">` +
       `<a href="${esc(browseUrl || finderUrl)}" style="color:#C9A84C;font-weight:bold;margin-right:16px;">${esc(ui.exploreMoreIn)} ${esc(cityLabel)}</a>` +
       `<a href="${esc(homeUrl)}" style="color:#71685F;">Moroccan Mate</a>` +
       `</div>` +
+      renderTrustFooter(lang) +
       `</div>`;
   } else if (page.basePath.startsWith('/place/') && page.basePath.endsWith('/menu')) {
     const m = page.meta || {};
@@ -1103,12 +1154,6 @@ for (const page of pages) {
 
   const rootReplacement =
     `<div id="root" style="min-height: 100%;">` +
-    `<div class="mm-prerender-splash" style="min-height:100vh;flex-direction:column;align-items:center;justify-content:center;background:#F5EFE6;font-family:system-ui,-apple-system,sans-serif;">` +
-    `<div class="mate-splash" style="display:flex;flex-direction:column;align-items:center;">` +
-    `<img src="/logo192.png" alt="Moroccan Mate" style="width:52px;height:52px;margin-bottom:14px;object-fit:contain;" />` +
-    `<span style="font-size:13px;font-weight:700;color:#1F241D;letter-spacing:0.14em;text-transform:uppercase;">Moroccan Mate</span>` +
-    `</div>` +
-    `</div>` +
     `<div class="mm-prerender-seo">${preContent}</div>` +
     `</div>`;
 

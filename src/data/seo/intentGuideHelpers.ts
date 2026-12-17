@@ -1,0 +1,240 @@
+import type { AppLanguage } from '../../utils/localeRouting';
+import { getListingRating } from '../../listings/utils';
+import type { FaqItem } from './seoEngine';
+
+export interface IntentGuidePlaceSummary {
+  name: string;
+  neighborhood?: string;
+  price?: number;
+  rating?: number;
+}
+
+export function trimIntentSnippet(raw: unknown, maxLen = 170): string {
+  const s = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (s.length <= maxLen) return s;
+  const cut = s.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:!?-]+$/, '')}…`;
+}
+
+export function scoreListingForIntent(item: any, slug: string, matchTags: string[]): number {
+  let score = 0;
+  const name = String(item?.ui?.name || item?.name || '').toLowerCase();
+  const desc = String(
+    item?.ui?.description || item?.short_description || item?.description || ''
+  ).toLowerCase();
+  const amenities: string[] = Array.isArray(item?.amenities)
+    ? item.amenities.map((a: any) => String(a).toLowerCase())
+    : [];
+  const tags: string[] = Array.isArray(item?.tags)
+    ? item.tags.map((t: any) => String(t).toLowerCase())
+    : [];
+  const vibeTags: string[] = Array.isArray(item?.vibeTags)
+    ? item.vibeTags.map((v: any) => String(v).toLowerCase())
+    : [];
+  const roomFeatures: string[] = Array.isArray(item?.roomFeatures)
+    ? item.roomFeatures.map((r: any) => String(r).toLowerCase())
+    : [];
+  const foodStyles: string[] = Array.isArray(item?.quiz?.foodStyles || item?.foodStyles)
+    ? (item.quiz?.foodStyles || item.foodStyles).map((f: any) => String(f).toLowerCase())
+    : [];
+
+  const slugWords = slug.split('-').filter((w) => w.length > 2);
+  for (const w of slugWords) {
+    if (name.includes(w)) score += 6;
+  }
+  for (const tag of matchTags) {
+    const nt = tag.toLowerCase();
+    if (tags.some((t) => t === nt || t.includes(nt))) score += 5;
+    if (amenities.some((a) => a.includes(nt))) score += 4;
+    if (roomFeatures.some((r) => r.includes(nt))) score += 4;
+    if (vibeTags.some((v) => v.includes(nt))) score += 3;
+    if (foodStyles.some((f) => f.includes(nt))) score += 4;
+    if (desc.includes(nt)) score += 2;
+  }
+
+  // Intent-specific differentiation so overlapping city amenities don't produce identical rankings
+  if (slug === '5-star' && (item?.priceTier === 'luxury' || Number(item?.stars) >= 5)) score += 8;
+  if (slug === 'heated-pools' && (amenities.some((a) => a.includes('heated')) || desc.includes('heated'))) score += 8;
+  if (slug === 'surf-hotels' && (name.includes('surf') || desc.includes('surf'))) score += 7;
+  if (slug === 'pool' && item?.hasPool && !name.includes('surf')) score += 5;
+  if (slug === 'rooftop-terrace' && item?.hasRooftop) score += 6;
+  if (slug === 'in-medina' && (item?.type === 'riad' || item?.nearMedina)) score += 6;
+  if (slug === 'private-bathroom' && item?.hasEnsuite) score += 6;
+  if (slug === 'air-conditioning' && item?.hasAC) score += 6;
+  if (
+    slug === 'dune-view' &&
+    (desc.includes('dune') || String(item?.locationSummary || '').toLowerCase().includes('dune'))
+  ) {
+    score += 7;
+  }
+  if (
+    slug === 'lagoon-view' &&
+    (desc.includes('lagoon') || String(item?.neighborhood || '').toLowerCase().includes('lagoon'))
+  ) {
+    score += 7;
+  }
+  if (slug === 'on-the-beach' && item?.nearBeach) score += 6;
+
+  const r = getListingRating(item);
+  if (r?.averageRating) score += Math.min(r.averageRating, 5) * 0.5;
+  return score;
+}
+
+export function buildIntentIntroAndFaqs(params: {
+  intentLabel: string;
+  cityLabel: string;
+  category: 'sleep' | 'food' | 'shopping' | 'things-to-do';
+  lang: AppLanguage;
+  places: IntentGuidePlaceSummary[];
+}): { intro: string; faqs: FaqItem[] } {
+  const { intentLabel, cityLabel, category, lang, places } = params;
+  const count = places.length;
+  const neighborhoods = Array.from(
+    new Set(places.map((p) => String(p.neighborhood || '').trim()).filter(Boolean))
+  ).slice(0, 4);
+  const prices = places.map((p) => p.price || 0).filter((p) => p > 0);
+  const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
+  const maxPrice = prices.length > 0 ? Math.max(...prices) : 0;
+  const topNames = [...places]
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+    .slice(0, 3)
+    .map((p) => p.name);
+  const areaText = neighborhoods.length > 0 ? neighborhoods.join(', ') : cityLabel;
+  const unit =
+    category === 'sleep'
+      ? lang === 'fr'
+        ? 'MAD / nuit'
+        : lang === 'es'
+          ? 'MAD / noche'
+          : lang === 'de'
+            ? 'MAD / Nacht'
+            : lang === 'ar'
+              ? 'درهم / ليلة'
+              : 'MAD / night'
+      : lang === 'ar'
+        ? 'درهم'
+        : 'MAD';
+  const priceSpan =
+    minPrice > 0
+      ? maxPrice > minPrice
+        ? `${minPrice}–${maxPrice} ${unit}`
+        : `${minPrice} ${unit}`
+      : '';
+  const topText = topNames.join(', ');
+
+  if (lang === 'fr') {
+    return {
+      intro: `Nous avons sélectionné ${count} adresses vérifiées pour « ${intentLabel} » à ${cityLabel}, réparties entre ${areaText}.${priceSpan ? ` Les tarifs constatés vont d’environ ${priceSpan}.` : ''} Chaque fiche compare le quartier, les points forts vérifiés et le budget réel.`,
+      faqs: [
+        {
+          question: `Où trouver les meilleures adresses « ${intentLabel} » à ${cityLabel} ?`,
+          answer: `Les options les mieux notées se concentrent autour de ${areaText}. Parmi les adresses phares figurent ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `Quel budget prévoir pour « ${intentLabel} » à ${cityLabel} ?`,
+                answer: `Selon notre sélection vérifiée à ${cityLabel}, les prix varient généralement entre ${priceSpan}.`,
+              },
+            ]
+          : []),
+        {
+          question: `Quelles sont les adresses les mieux évaluées pour « ${intentLabel} » à ${cityLabel} ?`,
+          answer: `Les voyageurs plébiscitent notamment ${topText} pour leur emplacement, leurs équipements vérifiés et leur régularité.`,
+        },
+      ],
+    };
+  }
+  if (lang === 'es') {
+    return {
+      intro: `Hemos reunido ${count} opciones verificadas para «${intentLabel}» en ${cityLabel}, repartidas por ${areaText}.${priceSpan ? ` Los precios orientativos oscilan entre ${priceSpan}.` : ''} Cada ficha detalla el barrio, ventajas reales y tarifas.`,
+      faqs: [
+        {
+          question: `¿En qué zonas de ${cityLabel} conviene buscar «${intentLabel}»?`,
+          answer: `Las mejores alternativas se concentran en ${areaText}, destacando lugares como ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `¿Cuánto cuesta «${intentLabel}» en ${cityLabel}?`,
+                answer: `En nuestra selección verificada de ${cityLabel}, los precios suelen situarse entre ${priceSpan}.`,
+              },
+            ]
+          : []),
+        {
+          question: `¿Cuáles son los sitios mejor valorados de «${intentLabel}» en ${cityLabel}?`,
+          answer: `Entre las opciones con mejores valoraciones destacan ${topText}.`,
+        },
+      ],
+    };
+  }
+  if (lang === 'de') {
+    return {
+      intro: `Wir haben ${count} geprüfte Empfehlungen für „${intentLabel}“ in ${cityLabel} zusammengestellt — verteilt auf ${areaText}.${priceSpan ? ` Die Preise liegen aktuell bei etwa ${priceSpan}.` : ''} Jeder Eintrag zeigt Stadtteil, geprüfte Vorteile und Preisniveau.`,
+      faqs: [
+        {
+          question: `Welche Viertel in ${cityLabel} eignen sich am besten für „${intentLabel}“?`,
+          answer: `Die stärksten Adressen liegen rund um ${areaText}, darunter ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `Was kostet „${intentLabel}“ in ${cityLabel}?`,
+                answer: `In unserer kuratierten Auswahl für ${cityLabel} bewegen sich die Preise meist zwischen ${priceSpan}.`,
+              },
+            ]
+          : []),
+        {
+          question: `Welche Empfehlungen für „${intentLabel}“ in ${cityLabel} sind am besten bewertet?`,
+          answer: `Zu den am besten bewerteten Adressen zählen ${topText}.`,
+        },
+      ],
+    };
+  }
+  if (lang === 'ar') {
+    return {
+      intro: `جمعنا لك ${count} خيارات موثوقة لفئة «${intentLabel}» في ${cityLabel} موزعة على ${areaText}.${priceSpan ? ` وتتراوح الأسعار التقديرية عادةً بين ${priceSpan}.` : ''} تقارن كل بطاقة الحي والمزايا الفعلية والأسعار.`,
+      faqs: [
+        {
+          question: `ما أفضل الأحياء في ${cityLabel} للبحث عن «${intentLabel}»؟`,
+          answer: `تتركز أفضل الخيارات في ${areaText}، ومن أبرزها: ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `كم تبلغ تكلفة «${intentLabel}» في ${cityLabel}؟`,
+                answer: `بحسب قائمتنا الموثوقة في ${cityLabel}، تتراوح الأسعار عادةً بين ${priceSpan}.`,
+              },
+            ]
+          : []),
+        {
+          question: `ما أعلى الأماكن تقييماً ضمن «${intentLabel}» في ${cityLabel}؟`,
+          answer: `من أبرز الأماكن الأعلى تقييماً: ${topText}.`,
+        },
+      ],
+    };
+  }
+  return {
+    intro: `We vetted ${count} standout picks for ${intentLabel} in ${cityLabel} across ${areaText}.${priceSpan ? ` Typical verified rates run around ${priceSpan}.` : ''} Compare neighborhoods, standout perks, and real MAD pricing below before booking or visiting.`,
+    faqs: [
+      {
+        question: `Which neighborhoods in ${cityLabel} are best for ${intentLabel}?`,
+        answer: `Top-rated options cluster in ${areaText}, led by places like ${topText}.`,
+      },
+      ...(priceSpan
+        ? [
+            {
+              question: `How much does ${intentLabel.toLowerCase()} typically cost in ${cityLabel}?`,
+              answer: `Across our vetted ${cityLabel} picks, rates typically range from ${priceSpan} depending on season and room or menu tier.`,
+            },
+          ]
+        : []),
+      {
+        question: `What are the highest-rated ${intentLabel.toLowerCase()} picks in ${cityLabel}?`,
+        answer: `Standout traveler favorites include ${topText}, selected for verified amenities and consistent guest feedback.`,
+      },
+    ],
+  };
+}

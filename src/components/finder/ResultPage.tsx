@@ -56,6 +56,8 @@ import { SEO } from '../ui/SEO';
 import { getSearchIntent, getCityPopularIntents, doesListingMatchIntent } from '../../data/seo/searchIntents';
 import { buildBrowseSeo, buildSearchIntentSeo } from '../../data/seo/seoEngine';
 import type { BrowseSegment } from '../../data/seo/i18nSeo';
+import { scoreListingForIntent, buildIntentIntroAndFaqs } from '../../data/seo/intentGuideHelpers';
+import PlaceFAQSection from '../common/PlaceFAQSection';
 import ResultsSidebar from './ResultsSidebar';
 import { countActiveResultControls, formatListingTypeDisplay } from '../../utils/resultSidebarOptions';
 import { TAG_REGISTRY } from '../../listings/things/tags';
@@ -81,6 +83,8 @@ import {
 import { getStayPrice, getStayPriceMad } from '../../engine/stayAdapter';
 import { formatStayDualPrice } from '../../utils/stayAffiliate';
 import { getPlaceUiCopy } from '../../data/placeUiI18n';
+import { getListingRating } from '../../listings/utils';
+import { getEatPriceMetrics } from '../../utils/eatPrice';
 
 const getHeroImage = (cat: string | null) => {
   if (cat === 'food' || cat === 'eat') return foodHeroBg;
@@ -794,8 +798,55 @@ export default function ResultPage() {
       });
     }
 
+    if (activeSearchIntent && sortBy === 'smart' && !hasActiveQuizAnswers && !hasStayFitProfile) {
+      return [...scoredWithDistance].sort((a: any, b: any) => {
+        const scoreDiff =
+          scoreListingForIntent(b, activeSearchIntent.slug, activeSearchIntent.matchTags || []) -
+          scoreListingForIntent(a, activeSearchIntent.slug, activeSearchIntent.matchTags || []);
+        if (scoreDiff !== 0) return scoreDiff;
+        const rA = Number(a.googleRating || a.rating || 0);
+        const rB = Number(b.googleRating || b.rating || 0);
+        if (rB !== rA) return rB - rA;
+        return b.sortedScore - a.sortedScore;
+      });
+    }
+
     return scoredWithDistance.sort((a, b) => b.sortedScore - a.sortedScore);
-  }, [realListings, filters, quizAnswers, archetype, secondaryArchetype, sortBy, context, city, lang, activeCategory, hasStayFitProfile, stayFitProfileInput]);
+  }, [realListings, filters, quizAnswers, archetype, secondaryArchetype, sortBy, context, city, lang, activeCategory, hasStayFitProfile, stayFitProfileInput, activeSearchIntent, hasActiveQuizAnswers]);
+
+  const activeIntentGuide = useMemo(() => {
+    if (!activeSearchIntent || recommendations.length === 0) return null;
+    const isSleep = activeCategory === 'sleep';
+    const isEat = activeCategory === 'food';
+    const catSegment = isSleep
+      ? 'sleep'
+      : isEat
+        ? 'food'
+        : activeCategory === 'shopping'
+          ? 'shopping'
+          : 'things-to-do';
+    const topPlaces = recommendations.slice(0, 12).map((item: any) => {
+      const r = getListingRating(item);
+      const price = isSleep
+        ? getStayPriceMad(Number(item.pricePerNight ?? 0))
+        : isEat
+          ? getEatPriceMetrics(item).avgPersonMad
+          : 0;
+      return {
+        name: item.ui?.name || item.name || item.title || 'Place',
+        neighborhood: item.ui?.neighborhood || item.neighborhood,
+        price: price > 0 ? price : undefined,
+        rating: r?.averageRating,
+      };
+    });
+    return buildIntentIntroAndFaqs({
+      intentLabel: activeSearchIntent.label,
+      cityLabel: currentCityName,
+      category: catSegment,
+      lang,
+      places: topPlaces,
+    });
+  }, [activeSearchIntent, recommendations, activeCategory, currentCityName, lang]);
 
   // Smart closest-match relaxation when strict quiz answers yield < 3 exact matches
   const relaxationInfo = useMemo(() => {
@@ -957,12 +1008,27 @@ export default function ResultPage() {
             : 'things-to-do';
 
     if (activeSearchIntent) {
+      const normCat = normalizePlaceCategory(activeCategory);
+      const matchedForSeo = normCat
+        ? recommendations
+            .slice(0, 12)
+            .map((item: any) => {
+              const slugEntry = citySlugMap.get(String(item.id));
+              if (!slugEntry) return null;
+              return {
+                name: item.ui?.name || item.name || item.title || 'Place',
+                url: lp(buildPlaceUrl(slugEntry.city || cityKey, normCat, slugEntry.slug)),
+              };
+            })
+            .filter((x): x is { name: string; url: string } => Boolean(x))
+        : [];
       return buildSearchIntentSeo({
         intent: activeSearchIntent,
         cityLabel: currentCityName,
         cityKey,
         category: segment,
         lang,
+        matchedPlaces: matchedForSeo,
       });
     }
     return buildBrowseSeo({
@@ -971,7 +1037,7 @@ export default function ResultPage() {
       segment,
       lang,
     });
-  }, [activeSearchIntent, currentCityName, city, activeCategory, lang]);
+  }, [activeSearchIntent, currentCityName, city, activeCategory, lang, recommendations, citySlugMap, lp]);
 
   const hasQueryDuplicateParams = useMemo(() => {
     const sp = new URLSearchParams(location.search);
@@ -1081,6 +1147,7 @@ export default function ResultPage() {
         canonical={resultSeoBundle.canonical}
         schemaType={resultSeoBundle.schemaType}
         schemaData={resultSeoBundle.schemaData}
+        faq={activeIntentGuide?.faqs}
         noIndex={hasQueryDuplicateParams}
       />
       <div className="pt-1 pb-6">
@@ -1225,6 +1292,13 @@ export default function ResultPage() {
           />
 
           <div className="flex-1 min-w-0 w-full space-y-4">
+            {/* Editorial Intent Guide Intro (mirrors prerendered HTML for full crawl parity) */}
+            {activeSearchIntent && activeIntentGuide?.intro && (
+              <div className="bg-white/90 border border-[#E6DCCB] rounded-2xl px-4 sm:px-5 py-3.5 text-sm text-[#3F372E] leading-relaxed shadow-2xs">
+                <p>{activeIntentGuide.intro}</p>
+              </div>
+            )}
+
             {/* Smart Closest-Match Relaxation Banner when strict answers yield < 3 exact matches */}
             {relaxationInfo?.shouldShowClosest && relaxationInfo.relaxedCriterion && (
               <div className="px-4 py-2.5 bg-[#FAF5EC] border border-[#E5D4BA] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-700">
@@ -1710,6 +1784,17 @@ export default function ResultPage() {
                 <p className="text-xs text-stone-500 font-medium">
                   {t('results.showingCountOf', { shown: Math.min(visibleCount, recommendations.length), total: recommendations.length })}
                 </p>
+              </div>
+            )}
+
+            {/* Search Intent FAQs (mirrors prerendered FAQ HTML and FAQPage JSON-LD) */}
+            {activeSearchIntent && activeIntentGuide && activeIntentGuide.faqs.length > 0 && (
+              <div className="mt-8">
+                <PlaceFAQSection
+                  faqs={activeIntentGuide.faqs}
+                  placeName={`${activeSearchIntent.label} · ${currentCityName}`}
+                  subtitle={activeSearchIntent.headerTitle(currentCityName)}
+                />
               </div>
             )}
 

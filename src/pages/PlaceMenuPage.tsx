@@ -98,6 +98,17 @@ export default function PlaceMenuPage() {
     lang,
   });
 
+  const totalMenuDishCount = Array.isArray(menu?.sections)
+    ? menu.sections.reduce(
+        (sum: number, sec: any) => sum + (Array.isArray(sec?.items) ? sec.items.length : 0),
+        0
+      )
+    : 0;
+  const totalMenuPhotoCount =
+    (Array.isArray(menu?.menuPhotos) ? menu.menuPhotos.filter((p: any) => Boolean(p?.url)).length : 0) +
+    (Array.isArray(menu?.scannedMenuPhotos) ? menu.scannedMenuPhotos.filter(Boolean).length : 0);
+  const isSubstantialMenu = totalMenuDishCount >= 3 || totalMenuPhotoCount > 0;
+
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-stone-900 flex flex-col font-sans">
       <SEO
@@ -110,6 +121,7 @@ export default function PlaceMenuPage() {
         schemaData={menuSeo.schemaData}
         breadcrumbs={menuSeo.breadcrumbs}
         faq={menuSeo.faq}
+        noIndex={!isSubstantialMenu}
         disableHreflang={!hasListingTranslations(listing.id)}
       />
 

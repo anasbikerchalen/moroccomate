@@ -39,6 +39,11 @@ import {
   type FaqItem,
   type TrustPageKey,
 } from '../src/data/seo/seoEngine';
+import {
+  trimIntentSnippet,
+  scoreListingForIntent,
+  buildIntentIntroAndFaqs,
+} from '../src/data/seo/intentGuideHelpers';
 import { getAllBlogArticles, getLocalizedArticleContent, type ArticleBlock } from '../src/data/blog';
 import { resolveBlogPublicImagePath } from '../src/data/blog/imagePaths';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
@@ -133,7 +138,18 @@ export interface IndexablePage {
       width?: number;
       height?: number;
     }>;
-    matchedPlaces?: Array<{ name: string; url: string; rating?: number; price?: number; neighborhood?: string }>;
+    matchedPlaces?: Array<{
+      name: string;
+      url: string;
+      rating?: number;
+      reviewCount?: number;
+      price?: number;
+      neighborhood?: string;
+      summary?: string;
+      pros?: string[];
+      matchedTraits?: string[];
+    }>;
+    intentIntro?: string;
     trustPageKey?: TrustPageKey;
     blogIndexArticles?: Array<{
       slug: string;
@@ -207,11 +223,18 @@ export function collectPlacePages(): IndexablePage[] {
     const rating = getListingRating(listing);
     const basePlacePath = `/place/${city}/${category}/${slug}`;
     const menuData = isEat || isSleep ? (listing.ui?.menu || listing.menu) : undefined;
+    const totalMenuDishCount =
+      menuData && Array.isArray(menuData.sections)
+        ? menuData.sections.reduce(
+            (sum: number, sec: any) => sum + (Array.isArray(sec?.items) ? sec.items.length : 0),
+            0
+          )
+        : 0;
     const hasMenu = Boolean(
       menuData &&
-        ((Array.isArray(menuData.sections) && menuData.sections.length > 0) ||
-          (Array.isArray(menuData.menuPhotos) && menuData.menuPhotos.length > 0) ||
-          (Array.isArray(menuData.scannedMenuPhotos) && menuData.scannedMenuPhotos.length > 0))
+        (totalMenuDishCount >= 3 ||
+          (Array.isArray(menuData.menuPhotos) && menuData.menuPhotos.some((p: any) => Boolean(p?.url))) ||
+          (Array.isArray(menuData.scannedMenuPhotos) && menuData.scannedMenuPhotos.some(Boolean)))
     );
     const rawMenuPhotos = (isEat || isSleep) && menuData
       ? (Array.isArray(menuData.menuPhotos) && menuData.menuPhotos.length > 0
@@ -795,42 +818,95 @@ export function collectSearchIntentPages(): IndexablePage[] {
         const enIntent = getSearchIntent(category, slug, 'en');
         if (!enIntent) continue;
 
-        const matchedPlaces: Array<{ name: string; url: string; rating?: number; price?: number; neighborhood?: string }> = [];
+        const rawMatches: Array<{ slug: string; listing: any; score: number }> = [];
+        let normCat: PlaceUrlCategory = 'sleep';
         try {
-          const normCat = category === 'sleep' || category === 'stay' ? 'sleep' : category === 'food' || category === 'eat' ? 'food' : 'shopping';
-          const index = getPlaceIndex(cityKey, normCat as PlaceUrlCategory);
+          normCat = category === 'sleep' || category === 'stay' ? 'sleep' : category === 'food' || category === 'eat' ? 'food' : 'shopping';
+          const index = getPlaceIndex(cityKey, normCat);
           for (const [s, l] of index.bySlug.entries()) {
             if (doesListingMatchIntent(l, enIntent)) {
-              const r = getListingRating(l);
-              const price =
-                normCat === 'sleep'
-                  ? getStayPriceMad(Number(l.pricePerNight ?? 0))
-                  : normCat === 'food'
-                    ? getEatPriceMetrics(l).avgPersonMad
-                    : 0;
-              matchedPlaces.push({
-                name: l.name || l.title || 'Place',
-                url: `/place/${cityKey}/${normCat}/${s}`,
-                rating: r?.averageRating,
-                price: price > 0 ? price : undefined,
-                neighborhood: l.neighborhood,
+              rawMatches.push({
+                slug: s,
+                listing: l,
+                score: scoreListingForIntent(l, slug, enIntent.matchTags || []),
               });
-              if (matchedPlaces.length >= 8) break;
             }
           }
         } catch {
           // Graceful fallback
         }
 
-        if (matchedPlaces.length >= 3) {
+        rawMatches.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const ra = getListingRating(a.listing)?.averageRating || 0;
+          const rb = getListingRating(b.listing)?.averageRating || 0;
+          if (rb !== ra) return rb - ra;
+          return a.slug.localeCompare(b.slug);
+        });
+
+        const topMatches = rawMatches.slice(0, 12);
+
+        if (topMatches.length >= 3) {
           const basePath = `/finder/${cityKey}/${category}/${slug}`;
+          const maxLastUpdated = topMatches
+            .map((m) => String(m.listing?.lastUpdated || m.listing?.menu?.lastUpdated || m.listing?.ui?.menu?.lastUpdated || '').trim())
+            .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+            .sort()
+            .pop();
+
           for (const lang of SUPPORTED_LANGS) {
             const intent = getSearchIntent(category, slug, lang);
             if (!intent) continue;
-            const localizedMatched = matchedPlaces.map((p) => ({
-              ...p,
-              url: localizePath(p.url, lang),
-            }));
+
+            const localizedMatched = topMatches.map(({ slug: s, listing: raw }) => {
+              const loc = localizeListing(raw, lang);
+              const r = getListingRating(raw);
+              const price =
+                normCat === 'sleep'
+                  ? getStayPriceMad(Number(raw.pricePerNight ?? 0))
+                  : normCat === 'food'
+                    ? getEatPriceMetrics(raw).avgPersonMad
+                    : 0;
+              const summary = trimIntentSnippet(
+                loc.short_description || loc.ui?.description || loc.description || loc.customStory || '',
+                165
+              );
+              const rawPros: string[] = Array.isArray(loc.ui?.pros)
+                ? loc.ui.pros
+                : Array.isArray(loc.pros)
+                  ? loc.pros
+                  : Array.isArray(loc.highlights)
+                    ? loc.highlights
+                    : [];
+              const pros = rawPros.map((p) => String(p || '').trim()).filter(Boolean).slice(0, 2);
+              const traitPool: string[] = [
+                ...(Array.isArray(loc.amenities) ? loc.amenities : []),
+                ...(Array.isArray(loc.quiz?.foodStyles || loc.foodStyles) ? (loc.quiz?.foodStyles || loc.foodStyles) : []),
+                ...(Array.isArray(loc.tags) ? loc.tags : []),
+              ].map((t) => formatToken(t)).filter(Boolean);
+              const matchedTraits = Array.from(new Set(traitPool)).slice(0, 3);
+
+              return {
+                name: loc.ui?.name || loc.name || loc.title || 'Place',
+                url: localizePath(`/place/${cityKey}/${normCat}/${s}`, lang),
+                rating: r?.averageRating,
+                reviewCount: r?.totalReviews,
+                price: price > 0 ? price : undefined,
+                neighborhood: loc.ui?.neighborhood || loc.neighborhood,
+                summary: summary || undefined,
+                pros: pros.length > 0 ? pros : undefined,
+                matchedTraits: matchedTraits.length > 0 ? matchedTraits : undefined,
+              };
+            });
+
+            const { intro, faqs } = buildIntentIntroAndFaqs({
+              intentLabel: intent.label,
+              cityLabel: label,
+              category: intent.category,
+              lang,
+              places: localizedMatched,
+            });
+
             const intentSeo = buildSearchIntentSeo({
               intent,
               cityLabel: label,
@@ -839,21 +915,26 @@ export function collectSearchIntentPages(): IndexablePage[] {
               lang,
               matchedPlaces: localizedMatched,
             });
+
             pages.push({
               path: localizePath(basePath, lang),
               basePath,
               lang,
               hasLocalizedRoutes: true,
               priority: lang === 'en' ? 0.85 : 0.8,
+              ...(maxLastUpdated ? { lastUpdated: maxLastUpdated } : {}),
               title: intentSeo.title,
               description: intentSeo.description,
               image: intentSeo.image,
               jsonLd: intentSeo.jsonLd,
+              breadcrumbs: intentSeo.breadcrumbs,
+              faq: faqs,
               h1: intentSeo.h1,
               meta: {
                 city: label,
                 citySlug: cityKey,
                 category: intent.category,
+                intentIntro: intro,
                 matchedPlaces: localizedMatched,
               },
             });

@@ -182,18 +182,38 @@ test('Sleep, Shopping, and Things listings include Reviews in title ONLY when re
   assert.equal(extractReviewSchemaEntries({ reviewsData: sampleReviewsData }).length, 2);
 });
 
-test('prerendered pages hide raw SEO text immediately when JS is enabled and show branded splash instead', () => {
+test('prerendered pages keep SEO HTML visible pre-hydration without mm-js hiding and gate aggregateRating on real reviews', () => {
   const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
   const prerenderScript = fs.readFileSync(
     path.resolve(process.cwd(), 'scripts/prerender-places.ts'),
     'utf8'
   );
 
-  assert.ok(indexHtml.includes("document.documentElement.classList.add('mm-js')"));
-  assert.ok(indexHtml.includes('html.mm-js .mm-prerender-seo'));
-  assert.ok(indexHtml.includes('html.mm-js .mm-prerender-splash'));
-  assert.ok(prerenderScript.includes('class="mm-prerender-splash"'));
+  assert.equal(indexHtml.includes("document.documentElement.classList.add('mm-js')"), false);
+  assert.equal(indexHtml.includes('html.mm-js .mm-prerender-seo'), false);
+  assert.equal(prerenderScript.includes('class="mm-prerender-splash"'), false);
   assert.ok(prerenderScript.includes('class="mm-prerender-seo"'));
+
+  const noReviewPlace = buildPlaceSeo({
+    listing: { name: 'Test Café', rating: 4.8, reviewCount: 120 },
+    category: 'food',
+    cityKey: 'agadir',
+    cityLabel: 'Agadir',
+    slug: 'test-cafe',
+    lang: 'en',
+  });
+  assert.equal(noReviewPlace.jsonLd?.aggregateRating, undefined);
+
+  const withReviewPlace = buildPlaceSeo({
+    listing: { name: 'Test Café', rating: 4.8, reviewCount: 120, reviewsData: sampleReviewsData },
+    category: 'food',
+    cityKey: 'agadir',
+    cityLabel: 'Agadir',
+    slug: 'test-cafe',
+    lang: 'en',
+  });
+  assert.ok(withReviewPlace.jsonLd?.aggregateRating);
+  assert.ok(Array.isArray(withReviewPlace.jsonLd?.review) && withReviewPlace.jsonLd.review.length > 0);
 });
 
 test('SEO.tsx does not inject SVG logo or delete Helmet data-rh tags, and prerender uses data-mm-prerender', () => {

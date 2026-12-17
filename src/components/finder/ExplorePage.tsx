@@ -16,7 +16,8 @@ import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../../utils/localeRouting';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import { CATEGORY_LABELS_I18N, type BrowseSegment } from '../../data/seo/i18nSeo';
-import { buildBrowseSeo, buildFinderHubSeo } from '../../data/seo/seoEngine';
+import { getSearchIntent } from '../../data/seo/searchIntents';
+import { buildBrowseSeo, buildFinderHubSeo, buildSearchIntentSeo } from '../../data/seo/seoEngine';
 
 // Lazy-load non-quiz sibling views so opening a quiz never downloads ResultPage, DetailView, or the 4.5 MB all-Morocco registry upfront
 const CategoryListing = lazy(() => import('./CategoryListing'));
@@ -490,15 +491,26 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
   const seoBundle = useMemo(() => {
     if (normalizedSegment) {
       const rawCityKey = (cityId || 'marrakech').toLowerCase();
+      const canonicalCityKey = rawCityKey === 'tanger' ? 'tangier' : rawCityKey;
+      const intent = param3 ? getSearchIntent(normalizedSegment, param3.toLowerCase(), lang) : undefined;
+      if (intent) {
+        return buildSearchIntentSeo({
+          intent,
+          cityLabel: cityLabel || 'Morocco',
+          cityKey: canonicalCityKey,
+          category: normalizedSegment,
+          lang,
+        });
+      }
       return buildBrowseSeo({
         cityLabel: cityLabel || 'Morocco',
-        cityKey: rawCityKey === 'tanger' ? 'tangier' : rawCityKey,
+        cityKey: canonicalCityKey,
         segment: normalizedSegment,
         lang,
       });
     }
     return buildFinderHubSeo(lang);
-  }, [normalizedSegment, cityLabel, cityId, lang]);
+  }, [normalizedSegment, cityLabel, cityId, param3, lang]);
 
   const isQuizOrParamView = useMemo(() => {
     const sp = new URLSearchParams(location.search);

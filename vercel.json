@@ -23,6 +23,11 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/terms-of-use", "destination": "/terms", "permanent": true },
+    { "source": "/finder/tanger/:path*", "destination": "/finder/tangier/:path*", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

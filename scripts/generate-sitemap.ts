@@ -13,7 +13,6 @@ import { resolve } from 'path';
 import { collectAllPages, BASE_URL, type IndexablePage } from './page-data';
 import { SUPPORTED_LANGS, localizePath } from '../src/utils/localeRouting';
 
-const DEFAULT_CONTENT_LASTMOD = '2026-12-12';
 const rawPages = collectAllPages();
 
 // Deduplicate strictly by full path while preserving section priority
@@ -117,8 +116,9 @@ function renderUrlEntry(p: IndexablePage): string {
     ? rawLastMod
     : /^\d{4}-\d{2}$/.test(rawLastMod)
       ? `${rawLastMod}-01`
-      : DEFAULT_CONTENT_LASTMOD;
-  return `  <url>\n    <loc>${escapeXml(loc)}</loc>${alternates}${imageTags}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`;
+      : '';
+  const lastmodTag = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+  return `  <url>\n    <loc>${escapeXml(loc)}</loc>${alternates}${imageTags}${lastmodTag}\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`;
 }
 
 const chunks: string[] = [];

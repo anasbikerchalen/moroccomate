@@ -1455,7 +1455,7 @@ export function buildPlaceSeo(params: {
           },
         }
       : {}),
-    ...(rating && rating.averageRating > 0 && rating.totalReviews > 0
+    ...(rating && rating.averageRating > 0 && rating.totalReviews > 0 && reviewSchemas.length > 0
       ? {
           aggregateRating: {
             '@type': 'AggregateRating',
@@ -1660,7 +1660,6 @@ export function buildMenuSeo(params: {
       ? Array.from(new Set([image, ...menuPhotos.map((p) => resolveAbsoluteImageUrl(p.url))]))
       : image;
 
-  const rating = getListingRating(listing);
   const servesAlcohol = Boolean(
     listing.filter?.servesAlcohol ||
       listing.servesAlcohol ||
@@ -1717,15 +1716,6 @@ export function buildMenuSeo(params: {
             '@type': 'GeoCoordinates',
             latitude: coords.lat,
             longitude: coords.lng,
-          },
-        }
-      : {}),
-    ...(rating && rating.averageRating > 0 && rating.totalReviews > 0
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: rating.averageRating,
-            reviewCount: rating.totalReviews,
           },
         }
       : {}),
@@ -1871,7 +1861,7 @@ export function buildThingsSeo(params: {
           },
         }
       : {}),
-    ...(ratingVal > 0 && reviewCount > 0
+    ...(ratingVal > 0 && reviewCount > 0 && reviewSchemas.length > 0
       ? {
           aggregateRating: {
             '@type': 'AggregateRating',
