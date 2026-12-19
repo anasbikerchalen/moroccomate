@@ -23,8 +23,10 @@ import {
   resolveEffectiveQuestions,
   countExactQuizMatches,
   buildStayFitSeedFromSleepQuiz,
+  buildShopFitSeedFromShopQuiz,
 } from '../../engine/quizMatchEngine';
 import { useStayFitStore } from '../../state/stayFitStore';
+import { useShopFitStore } from '../../state/shopFitStore';
 import { trackEvent } from '../../utils/analytics';
 import PreQuizShortcutBar from './PreQuizShortcutBar';
 import { getCityCategoryPicks, type CityCategoryPick } from '../../data/explore/cityCategoryPicks';
@@ -738,6 +740,14 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
         const seed = buildStayFitSeedFromSleepQuiz(finalAnswers);
         if (seed.bubbles.length > 0 || Object.keys(seed.answers).length > 0) {
           useStayFitStore.getState().seedFromSleepQuiz(seed.bubbles, seed.answers);
+        }
+      }
+
+      // Bridge Shopping branching quiz into Shop Fit baseline seeds (non-destructive)
+      if (catKey === 'shopping' && Object.keys(finalAnswers).length > 0) {
+        const seed = buildShopFitSeedFromShopQuiz(finalAnswers);
+        if (seed.bubbles.length > 0 || Object.keys(seed.answers).length > 0) {
+          useShopFitStore.getState().seedFromShopQuiz(seed.bubbles, seed.answers);
         }
       }
 

@@ -3,10 +3,18 @@ import { CITY_TO_LISTING_KEY_MAP } from '../data/touristicHierarchy';
 const CITY_HIERARCHY: Record<string, string[]> = {
   marrakech: ['ourika', 'ouzoud', 'imlil_toubkal'],
   agadir: ['taghazout', 'paradise_valley', 'imsouane', 'taroudant_tafraoute'],
-  casablanca: ['el_jadida'],
+  casablanca: ['el_jadida', 'oualidia'],
+  el_jadida: ['oualidia'],
   tangier: ['asilah', 'tetouan_martil'],
-  ouarzazate: ['todra_dades', 'skoura_draa'],
-  merzouga: ['mhamid'],
+  ouarzazate: ['todra_dades', 'skoura_draa', 'zagora'],
+  merzouga: ['mhamid', 'zagora'],
+  mhamid: ['zagora'],
+};
+
+const SHOP_FILE_ALIASES: Record<string, string> = {
+  ifrane_azrou: 'ifrane',
+  tetouan_martil: 'tetouan',
+  taroudant_tafraoute: 'taroudant',
 };
 
 // Lazy Vite glob maps — each city + category compiles into its own small chunk
@@ -30,7 +38,10 @@ function normalizeFocus(focus?: string | null): 'eat' | 'sleep' | 'shop' | 'thin
 function getLoader(cityKey: string, focus: 'eat' | 'sleep' | 'shop' | 'things') {
   if (focus === 'eat') return eatModules[`./eat/${cityKey}.eat.ts`];
   if (focus === 'sleep') return sleepModules[`./sleep/${cityKey}.sleep.ts`];
-  if (focus === 'shop') return shopModules[`./shop/${cityKey}.shop.ts`];
+  if (focus === 'shop') {
+    const shopKey = SHOP_FILE_ALIASES[cityKey] || cityKey;
+    return shopModules[`./shop/${shopKey}.shop.ts`];
+  }
   return thingsModules[`./things/${cityKey}/index.ts`];
 }
 

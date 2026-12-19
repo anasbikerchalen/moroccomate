@@ -1,20 +1,48 @@
 import React from 'react';
 import { ShoppingBag } from 'lucide-react';
+import type { ShopDomain } from '../../../listings/types';
 import { ProductCategory } from '../../../types/shop';
 import { ShopIcon } from './ShopIcon';
+import { useAppLanguage } from '../../../utils/localeRouting';
+import { getPlaceUiCopy } from '../../../data/placeUiI18n';
 
 interface ShopProductsSectionProps {
   categories: ProductCategory[];
+  shopDomain?: ShopDomain;
   title?: string;
   subtitle?: string;
 }
 
 export const ShopProductsSection: React.FC<ShopProductsSectionProps> = ({
   categories,
-  title = "What you'll find",
-  subtitle = 'Discover a selection of authentic Moroccan products.'
+  shopDomain = 'artisan',
+  title,
+  subtitle,
 }) => {
+  const lang = useAppLanguage();
+  const ui = getPlaceUiCopy(lang).shop.sections;
+
   if (!Array.isArray(categories) || categories.length === 0) return null;
+
+  const resolvedTitle = title || ui.productsTitle;
+  const resolvedSubtitle =
+    subtitle ||
+    (shopDomain === 'essentials'
+      ? ui.productsSubtitleEssentials
+      : ui.productsSubtitleArtisan);
+
+  const gridColsClass =
+    categories.length === 1
+      ? 'grid-cols-1 max-w-xs'
+      : categories.length === 2
+        ? 'grid-cols-2'
+        : categories.length === 3
+          ? 'grid-cols-2 sm:grid-cols-3'
+          : categories.length === 4 || categories.length === 7 || categories.length === 8
+            ? 'grid-cols-2 sm:grid-cols-4'
+            : categories.length === 6
+              ? 'grid-cols-2 sm:grid-cols-3'
+              : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5';
 
   return (
     <section className="mm-tactile-card !rounded-2xl p-6 sm:p-7">
@@ -25,18 +53,18 @@ export const ShopProductsSection: React.FC<ShopProductsSectionProps> = ({
         </div>
         <div>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1F241D]">
-            {title}
+            {resolvedTitle}
           </h2>
-          {subtitle && (
+          {resolvedSubtitle && (
             <p className="text-xs sm:text-sm text-[#615B52] mt-0.5">
-              {subtitle}
+              {resolvedSubtitle}
             </p>
           )}
         </div>
       </div>
 
       {/* Dynamic Product Categories Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+      <div className={`grid ${gridColsClass} gap-3.5`}>
         {categories.map((category) => (
           <div
             key={category.id}

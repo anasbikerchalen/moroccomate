@@ -1,12 +1,11 @@
 // src/components/finder/ShopDetailView.tsx
-// Rebuilt from the morocco-finder-stay-template (1) design — ShopTemplateView
-// with its full section set, fed by the collected shop data via the adapter.
-import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+// Unified Shop Detail broadsheet — localized across 5 languages, using the
+// consolidated ShopTemplateView without eagerly pulling all 27 shop city bundles.
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   MapPin,
   ShoppingBag,
-  ExternalLink,
   ShieldCheck,
   Award,
   Globe,
@@ -19,24 +18,45 @@ import {
   Map,
   MessageSquareText,
   HelpCircle,
+  Compass,
+  Handshake,
+  Sparkles,
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { adaptToTemplateShop } from '../../engine/shopTemplateAdapter';
-import { getShopById } from '../../shop';
+import { enrichShopTags } from '../../engine/shopTagRules';
 import { ShopListing as LegacyShopListing } from '../../listings/types';
+import { loadCityListings } from '../../listings/asyncLoader';
 import { useSavedStore } from '../../state/savedStore';
+import { useConsentStore } from '../../state/consentStore';
 import { ShopTemplateView } from './shop-template/ShopTemplateView';
 import { buildPlaceFaqs } from '../../data/seo/faqEngine';
-import { useAppLanguage } from '../../utils/localeRouting';
-import { getPlaceUiCopy, localizeDayName } from '../../data/placeUiI18n';
+import { useLangPath } from '../../utils/localeRouting';
+import { getPlaceUiCopy, localizeCityName, localizeDayName } from '../../data/placeUiI18n';
 import { getShopStatus } from '../../utils/timeEngine';
 import { extractHeroPlaceTypes } from '../../utils/listingHeroAspects';
-import ListingHeroHeader, { type HeroFeatureChip, type HeroMetadataItem } from './ListingHeroHeader';
+import ListingHeroHeader, {
+  WhatsAppIcon,
+  type HeroFeatureChip,
+  type HeroMetadataItem,
+} from './ListingHeroHeader';
 import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSectionNavigator';
 import { hasVerifiedReviews, hasVerifiedWorries } from './listingNavUtils';
 import type { ReviewSource } from '../../types/reviews';
 import { isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
+import { evaluateShopFit } from '../../engine/shopFitEngine';
+import { getShopFitUiCopy } from '../../data/shopFitI18n';
+import {
+  getShopFitProfileInput,
+  hasActiveShopFitProfile,
+  useShopFitStore,
+} from '../../state/shopFitStore';
+import type { ShopFitAlternative, ShopFitBubbleId } from '../../types/shopFit';
+import { ShopFitFloatingDock, ShopFitTriggerCard } from './shop/ShopFitTriggerCard';
+import { ShopFitModal, type ShopFitModalStep } from './shop/ShopFitModal';
+import { ShopCompareModal } from './shop/ShopCompareModal';
+import { useShopCompareStore } from '../../state/shopCompareStore';
 
 interface ShopDetailViewProps {
   item: LegacyShopListing;
@@ -44,13 +64,35 @@ interface ShopDetailViewProps {
 }
 
 export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps) {
-  const lang = useAppLanguage();
-  const ui = getPlaceUiCopy(lang);
+  const { lang, navigateLang } = useLangPath();
+  const ui = useMemo(() => getPlaceUiCopy(lang), [lang]);
+  const fitCopy = useMemo(() => getShopFitUiCopy(lang), [lang]);
   const { toggleBookmark, isBookmarked } = useSavedStore();
+  const {
+    items: compareItems,
+    toggleCompare,
+    isCompared,
+    openCompareModal,
+  } = useShopCompareStore();
+  const consentStatus = useConsentStore((s) => s.status);
   const [selectedReviewSource, setSelectedReviewSource] = useState<ReviewSource | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [moveAroundOpen, setMoveAroundOpen] = useState(false);
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
+  const [fitModalOpen, setFitModalOpen] = useState(false);
+  const [fitModalStep, setFitModalStep] = useState<ShopFitModalStep>(1);
+  const [isFitHeroVisible, setIsFitHeroVisible] = useState(true);
+  const [cityShopListings, setCityShopListings] = useState<LegacyShopListing[]>([]);
+  const fitHeroRef = useRef<HTMLDivElement | null>(null);
+
+  const {
+    selectedBubbles,
+    quickCheckMode,
+    answers,
+    completedAt,
+    setSelectedBubbles,
+    setQuickCheckMode,
+  } = useShopFitStore();
 
   useEffect(() => {
     if (!isScheduleOpen) return;
@@ -70,14 +112,15 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
     };
   }, [isScheduleOpen]);
 
-  // Resolve through the canonical shop module backend (single source of truth)
+  // Preserve localized fields on passedItem while deriving read-time domain/tags
   const legacyItem = useMemo<LegacyShopListing>(
-    () => (getShopById(String(passedItem?.id)) as LegacyShopListing) || passedItem,
-    [passedItem],
+    () => enrichShopTags(passedItem) as LegacyShopListing,
+    [passedItem]
   );
 
-  // Bridge: collected shop data → modular template schema
-  const shop = useMemo(() => adaptToTemplateShop(legacyItem), [legacyItem]);
+  // Bridge: collected shop data → modular template schema (localized)
+  const shop = useMemo(() => adaptToTemplateShop(legacyItem, lang), [legacyItem, lang]);
+  const isEssentials = shop.shop_domain === 'essentials';
 
   const showJemaaTransportCta = useMemo(
     () =>
@@ -100,12 +143,111 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
 
   const shopReviewsData = shop.reviewsData || legacyItem?.reviewsData;
 
+  const hasFitProfile = useMemo(
+    () => hasActiveShopFitProfile({ answers, completedAt }),
+    [answers, completedAt]
+  );
+
+  const localizedCityLabel = useMemo(
+    () => localizeCityName(String(legacyItem?.city || ''), shop.city, lang),
+    [legacyItem?.city, shop.city, lang]
+  );
+
+  useEffect(() => {
+    setFitModalOpen(false);
+  }, [idString]);
+
+  useEffect(() => {
+    const el = fitHeroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      const onScroll = () => setIsFitHeroVisible(window.scrollY < 460);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsFitHeroVisible(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [idString]);
+
+  useEffect(() => {
+    if (!hasFitProfile && !fitModalOpen) return;
+    let active = true;
+    const cityKey = String(legacyItem?.city || shop.city || 'marrakech').toLowerCase();
+    loadCityListings(cityKey, 'shopping')
+      .then((list) => {
+        if (active && Array.isArray(list)) {
+          setCityShopListings(list as LegacyShopListing[]);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [hasFitProfile, fitModalOpen, legacyItem?.city, shop.city]);
+
+  const fitEvaluation = useMemo(() => {
+    if (!hasFitProfile && !fitModalOpen) return null;
+    return evaluateShopFit(
+      legacyItem,
+      getShopFitProfileInput({ selectedBubbles, quickCheckMode, answers }),
+      {
+        cityListings: cityShopListings,
+        includeAlternatives: true,
+        alternativeLimit: 3,
+      }
+    );
+  }, [hasFitProfile, fitModalOpen, legacyItem, selectedBubbles, quickCheckMode, answers, cityShopListings]);
+
+  const handleOpenStartQuiz = () => {
+    setFitModalStep(1);
+    setFitModalOpen(true);
+  };
+
+  const handleOpenQuickCheck = () => {
+    setQuickCheckMode(true);
+    setFitModalStep(2);
+    setFitModalOpen(true);
+  };
+
+  const handleQuickTopicClick = (bubbleId: ShopFitBubbleId) => {
+    setSelectedBubbles([bubbleId]);
+    setFitModalStep(2);
+    setFitModalOpen(true);
+  };
+
+  const handleOpenResults = () => {
+    setFitModalStep(3);
+    setFitModalOpen(true);
+  };
+
+  const handleOpenEditPriorities = () => {
+    setFitModalStep(1);
+    setFitModalOpen(true);
+  };
+
+  const handleNavigateAlternative = (alt: ShopFitAlternative) => {
+    if (!alt?.placeUrl) return;
+    navigateLang(alt.placeUrl);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleShare = () => {
     if (navigator.share) {
-      navigator.share({
-        title: `${shop.name} — Moroccan Mate`,
-        url: window.location.href,
-      }).catch(() => {});
+      navigator
+        .share({
+          title: `${shop.name} — Moroccan Mate`,
+          url: window.location.href,
+        })
+        .catch(() => {});
     } else {
       navigator.clipboard?.writeText(window.location.href);
       setCopiedLink(true);
@@ -124,22 +266,18 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
     window.open(directionsUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const rawTypeLabel =
-    shop.shop_type?.name ||
-    legacyItem?.category ||
-    legacyItem?.type?.replace(/-/g, ' ') ||
-    'Artisan Shop';
+  const categoryBadge = shop.shop_type?.name || ui.shop.shopTypes.default;
 
-  const categoryBadge = rawTypeLabel
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  const pricingKey = (legacyItem?.pricingModel || 'fixed') as keyof typeof ui.shop.pricingModels;
+  const pricingLabel = ui.shop.pricingModels[pricingKey] || ui.shop.pricingModels.fixed;
 
-  const pricingLabel =
-    legacyItem?.pricingModel === 'fixed'
-      ? 'Fixed Price'
-      : legacyItem?.pricingModel === 'mixed'
-        ? 'Mixed Pricing'
-        : 'Negotiable';
+  const priceLevelMap = {
+    budget: ui.shop.priceLevels.budget,
+    'mid-range': ui.shop.priceLevels.midRange,
+    premium: ui.shop.priceLevels.premium,
+    luxury: ui.shop.priceLevels.luxury,
+  };
+  const priceLevelLabel = legacyItem?.priceLevel ? priceLevelMap[legacyItem.priceLevel] : undefined;
 
   const cleanWebsite = useMemo(() => {
     if (!legacyItem?.website || legacyItem.website === 'not-available') return undefined;
@@ -159,18 +297,24 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
     ? legacyItem.phoneNumber.replace(/[^0-9+]/g, '')
     : '';
 
+  const cleanWhatsapp = legacyItem?.whatsappNumber
+    ? legacyItem.whatsappNumber.replace(/[^0-9]/g, '')
+    : '';
+
   const shopHoursEntries = useMemo(() => {
     if (Array.isArray(legacyItem?.openingHours) && legacyItem.openingHours.length > 0) {
       return legacyItem.openingHours;
     }
-    if (Array.isArray(shop.opening_hours) && shop.opening_hours.length > 0) {
-      return shop.opening_hours.map((entry: any) => ({
-        day: entry.day || entry.dayName || 'Daily',
-        hours: entry.hours || entry.hoursText || '',
+    if (Array.isArray(shop.opening_hours?.schedule) && shop.opening_hours.schedule.length > 0) {
+      return shop.opening_hours.schedule.map((entry) => ({
+        day: entry.day_label,
+        hours: entry.is_closed
+          ? ui.shop.sections.closedLabel
+          : entry.raw_hours || `${entry.open_time} - ${entry.close_time}`,
       }));
     }
     return [];
-  }, [legacyItem?.openingHours, shop.opening_hours]);
+  }, [legacyItem?.openingHours, shop.opening_hours, ui.shop.sections.closedLabel]);
 
   const liveShopStatus = useMemo(
     () =>
@@ -184,7 +328,10 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
     [shopHoursEntries, legacyItem?.fridayHours, legacyItem?.ramadanHours, lang]
   );
 
-  const isShopOpenNow = liveShopStatus.status === 'open' || liveShopStatus.status === 'closes_soon' || liveShopStatus.status === 'ramadan_night';
+  const isShopOpenNow =
+    liveShopStatus.status === 'open' ||
+    liveShopStatus.status === 'closes_soon' ||
+    liveShopStatus.status === 'ramadan_night';
   const hasHoursSchedule = shopHoursEntries.length > 0;
 
   const shopMetadata: HeroMetadataItem[] = [
@@ -197,7 +344,7 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
     {
       id: 'pricing',
       icon: <Tag className="w-4 h-4 text-[#C85A32] shrink-0" />,
-      label: legacyItem?.priceLevel ? `${pricingLabel} (${legacyItem.priceLevel})` : pricingLabel,
+      label: priceLevelLabel ? `${pricingLabel} (${priceLevelLabel})` : pricingLabel,
     },
     ...(hasHoursSchedule || legacyItem?.bestTimeToVisit
       ? [
@@ -214,7 +361,7 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
             label:
               liveShopStatus.status !== 'unknown'
                 ? liveShopStatus.label.replace(/^[🟢🟡🔵🟣🔴⚪]\s*/u, '')
-                : `Best: ${legacyItem?.bestTimeToVisit}`,
+                : ui.shop.sections.bestPrefix(String(legacyItem?.bestTimeToVisit || '')),
             tone: (isShopOpenNow ? 'open' : 'closed') as 'open' | 'closed',
             onClick: hasHoursSchedule ? () => setIsScheduleOpen((prev) => !prev) : undefined,
             isExpanded: isScheduleOpen,
@@ -224,7 +371,7 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.98 }}
                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="absolute top-full right-0 mt-2 z-50 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-stone-200/90 p-4 space-y-3"
+                className="absolute top-full end-0 mt-2 z-50 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-stone-200/90 p-4 space-y-3"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-stone-100">
                   <span className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
@@ -248,10 +395,20 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
                       className="flex items-center justify-between gap-2 py-1 px-2 rounded-lg text-stone-700 hover:bg-stone-50"
                     >
                       <span className="font-medium">{localizeDayName(entry.day, lang)}</span>
-                      <span className="tabular-nums text-right text-stone-800">{entry.hours}</span>
+                      <span className="tabular-nums text-end text-stone-800">{entry.hours}</span>
                     </div>
                   ))}
                 </div>
+                {(legacyItem?.fridayHours || legacyItem?.ramadanHours) && (
+                  <div className="pt-2 border-t border-stone-100 space-y-1 text-[11px] text-stone-600">
+                    {legacyItem.fridayHours && (
+                      <p>{ui.shop.sections.fridayNote(legacyItem.fridayHours)}</p>
+                    )}
+                    {legacyItem.ramadanHours && (
+                      <p>{ui.shop.sections.ramadanNote(legacyItem.ramadanHours)}</p>
+                    )}
+                  </div>
+                )}
               </motion.div>
             ) : undefined,
           },
@@ -270,27 +427,37 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
       ? [
           {
             id: 'verified',
-            label: 'Physically Verified',
+            label: ui.shop.trustChips.verified,
             icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />,
             tone: 'emerald' as const,
           },
         ]
       : []),
-    ...(isLocalFavorite
+    ...(isLocalFavorite && !isEssentials
       ? [
           {
             id: 'local-favorite',
-            label: 'Local Favorite',
+            label: ui.shop.trustChips.localFavorite,
             icon: <Award className="w-3.5 h-3.5 text-amber-700" />,
             tone: 'amber' as const,
           },
         ]
       : []),
-    ...(legacyItem?.workshopVisitable
+    ...(legacyItem?.hasNoPressure && !isEssentials
+      ? [
+          {
+            id: 'no-pressure',
+            label: ui.shop.trustChips.noPressure,
+            icon: <Handshake className="w-3.5 h-3.5 text-emerald-700" />,
+            tone: 'emerald' as const,
+          },
+        ]
+      : []),
+    ...(legacyItem?.workshopVisitable && !isEssentials
       ? [
           {
             id: 'workshop',
-            label: 'Workshop Visitable',
+            label: ui.shop.trustChips.workshopVisitable,
             icon: <Hammer className="w-3.5 h-3.5 text-[#C85A32]" />,
           },
         ]
@@ -299,7 +466,9 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
       ? [
           {
             id: 'shipping',
-            label: shop.shipping.international ? 'Worldwide Shipping' : 'Shipping Available',
+            label: shop.shipping.international
+              ? ui.shop.trustChips.worldShipping
+              : ui.shop.trustChips.domesticShipping,
             icon: <Truck className="w-3.5 h-3.5 text-sky-600" />,
             tone: 'sky' as const,
           },
@@ -309,34 +478,55 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
       ? [
           {
             id: 'accessible',
-            label: 'Wheelchair Accessible',
+            label: ui.shop.trustChips.wheelchairAccessible,
             icon: <Accessibility className="w-3.5 h-3.5 text-emerald-700" />,
           },
         ]
       : []),
   ];
 
+  // Resolved primary CTA cascade: Website → WhatsApp → Call → Check Shop Fit (opens Shop Fit Check)
   const shopPrimaryAction = cleanWebsite
     ? {
-        label: 'Visit Website',
+        label: ui.shop.actions.visitWebsite,
         href: cleanWebsite,
         icon: <Globe className="w-4 h-4 shrink-0" />,
         variant: 'terracotta' as const,
-        title: 'Visit official shop website',
+        title: ui.shop.actions.visitWebsiteTitle,
       }
-    : cleanPhoneForTel
+    : cleanWhatsapp
       ? {
-          label: 'Call Shop',
-          href: `tel:${cleanPhoneForTel}`,
-          icon: <Phone className="w-4 h-4 shrink-0" />,
-          variant: 'terracotta' as const,
+          label: ui.shop.actions.whatsappInquiry,
+          href: `https://wa.me/${cleanWhatsapp}`,
+          icon: <WhatsAppIcon className="w-4 h-4 shrink-0" />,
+          variant: 'whatsapp' as const,
+          title: ui.shop.actions.whatsappInquiryTitle,
         }
-      : {
-          label: 'View on Maps',
-          href: directionsUrl,
-          icon: <ExternalLink className="w-4 h-4 shrink-0" />,
-          variant: 'dark' as const,
-        };
+      : cleanPhoneForTel
+        ? {
+            label: ui.shop.actions.callShop,
+            href: `tel:${cleanPhoneForTel}`,
+            icon: <Phone className="w-4 h-4 shrink-0" />,
+            variant: 'terracotta' as const,
+          }
+        : {
+            label: ui.shop.actions.startFitCheck,
+            onClick: handleOpenStartQuiz,
+            icon: <Sparkles className="w-4 h-4 shrink-0" />,
+            variant: 'dark' as const,
+            title: ui.shop.actions.startFitCheckTitle,
+          };
+
+  const hasWayfinder = shop.visibility?.show_wayfinder !== false && Boolean(shop.medina_nav);
+  const hasMakerAuth = Boolean(
+    (shop.visibility?.show_seals !== false &&
+      !isEssentials &&
+      Array.isArray(shop.authenticity_seals) &&
+      shop.authenticity_seals.length > 0) ||
+      (shop.visibility?.show_maker_story !== false && shop.maker_details)
+  );
+  const hasBargainCompanion =
+    !isEssentials && shop.pricing && shop.pricing.pricing_type !== 'fixed';
 
   return (
     <motion.div
@@ -344,7 +534,7 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 15 }}
       transition={{ duration: 0.3 }}
-      className="w-full pb-16 font-sans text-stone-900"
+      className="w-full pb-24 font-sans text-stone-900"
     >
       {/* 1. UNIFIED UPPER HERO SECTION */}
       <ListingHeroHeader
@@ -361,32 +551,46 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
         activeReviewSource={selectedReviewSource}
         onSelectReviewSource={setSelectedReviewSource}
         features={shopFeatures}
-        highlightBadge={isVerified ? 'Verified Shop' : undefined}
+        highlightBadge={isVerified ? ui.shop.trustChips.verifiedBadge : undefined}
         actions={{
           directionsUrl,
-          directionsLabel: 'Get Directions',
+          directionsLabel: ui.shop.actions.getDirections,
           primaryAction: shopPrimaryAction,
           phone: legacyItem?.phoneNumber,
+          whatsappNumber: legacyItem?.whatsappNumber,
           websiteUrl: cleanWebsite,
           instagramUrl: cleanInstagram,
           isBookmarked: bookmarked,
           onToggleBookmark: () =>
             toggleBookmark({
               id: idString,
-              type: 'shop',
+              type: String(legacyItem?.type || 'shop'),
               name: shop.name,
-              city: shop.city,
-              category: 'shop',
+              city: String(legacyItem?.city || 'marrakech').toLowerCase(),
+              category: 'shopping',
             }),
+          compareAction: {
+            isCompared: isCompared(idString),
+            onToggle: () =>
+              toggleCompare({
+                id: idString,
+                city: String(legacyItem?.city || 'marrakech').toLowerCase(),
+                name: shop.name,
+              }),
+            compareCount: compareItems.length,
+            onOpenCompare: openCompareModal,
+            compareLabel: ui.shop.actions.compareShop || 'Compare',
+            comparedLabel: ui.shop.actions.comparedShop || 'In Compare',
+          },
           onShare: handleShare,
           copiedLink,
-          saveLabel: 'Save to Favorites',
-          savedLabel: 'Saved in Favorites',
+          saveLabel: ui.shop.actions.saveFavorites,
+          savedLabel: ui.shop.actions.savedFavorites,
           moveAroundAction: showJemaaTransportCta
             ? {
-                label: 'How to Get Here',
-                subtitle: 'Taxis, Buses & Souk Gates',
-                title: 'See taxi rates, ride apps & souk gates to Jemaa el-Fna',
+                label: ui.shop.actions.howToGetHere,
+                subtitle: ui.shop.actions.howToGetSubtitle,
+                title: ui.shop.actions.howToGetTitle,
                 onClick: () => setMoveAroundOpen(true),
               }
             : undefined,
@@ -400,67 +604,112 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
         items={[
           {
             id: 'worries',
-            label: 'Worries',
+            label: ui.shop.nav.worries,
             targetId: 'shop-worries-section',
             icon: <ShieldCheck className="w-4 h-4" />,
             available: shop.visibility?.show_worries !== false && hasVerifiedWorries(shop.worries),
           },
           {
             id: 'items',
-            label: 'What to Buy',
+            label: ui.shop.nav.items,
             targetId: 'shop-items-section',
             icon: <ShoppingBag className="w-4 h-4" />,
             available:
-              (shop.visibility?.show_products !== false && Array.isArray(shop.product_categories) && shop.product_categories.length > 0) ||
-              (shop.visibility?.show_highlights !== false && Array.isArray(shop.highlights) && shop.highlights.length > 0),
+              (shop.visibility?.show_products !== false &&
+                Array.isArray(shop.product_categories) &&
+                shop.product_categories.length > 0) ||
+              (shop.visibility?.show_highlights !== false &&
+                Array.isArray(shop.highlights) &&
+                shop.highlights.length > 0),
+          },
+          {
+            id: 'wayfinder',
+            label: ui.shop.nav.wayfinder,
+            targetId: 'shop-wayfinder-section',
+            icon: <Compass className="w-4 h-4" />,
+            available: hasWayfinder,
           },
           {
             id: 'price-guide',
-            label: 'Price Guide',
+            label: ui.shop.nav.priceGuide,
             targetId: 'shop-price-guide-section',
             icon: <Tag className="w-4 h-4" />,
-            available: shop.visibility?.show_price_guide !== false && Array.isArray(shop.price_guide) && shop.price_guide.length > 0,
+            available:
+              shop.visibility?.show_price_guide !== false &&
+              Array.isArray(shop.price_guide) &&
+              shop.price_guide.length > 0,
+          },
+          {
+            id: 'bargain',
+            label: ui.shop.nav.bargain,
+            targetId: 'shop-bargain-section',
+            icon: <Handshake className="w-4 h-4" />,
+            available: hasBargainCompanion,
+          },
+          {
+            id: 'maker-auth',
+            label: ui.shop.nav.makerAuth,
+            targetId: 'shop-maker-auth-section',
+            icon: <Award className="w-4 h-4" />,
+            available: hasMakerAuth,
           },
           {
             id: 'nearby-pay',
-            label: 'Map & Pay',
+            label: ui.shop.nav.nearbyPay,
             targetId: 'shop-nearby-pay-section',
             icon: <Map className="w-4 h-4" />,
             available:
-              (shop.visibility?.show_nearby !== false && Array.isArray(shop.nearby_places) && shop.nearby_places.length > 0) ||
+              (shop.visibility?.show_nearby !== false &&
+                Array.isArray(shop.nearby_places) &&
+                shop.nearby_places.length > 0) ||
               shop.visibility?.show_pricing !== false ||
               shop.visibility?.show_payment !== false,
           },
           {
             id: 'hours',
-            label: 'Hours',
+            label: ui.shop.nav.hours,
             targetId: 'shop-hours-section',
             icon: <Clock className="w-4 h-4" />,
             available: shop.visibility?.show_opening_hours !== false && Boolean(shop.opening_hours),
           },
           {
             id: 'faq',
-            label: 'FAQ',
+            label: ui.shop.nav.faq,
             targetId: 'shop-faq-section',
             icon: <HelpCircle className="w-4 h-4" />,
             available: shop.visibility?.show_faq !== false && shopFaqs.length > 0,
           },
           {
             id: 'reviews',
-            label: 'Reviews',
+            label: ui.shop.nav.reviews,
             targetId: 'shop-reviews-section',
             icon: <MessageSquareText className="w-4 h-4" />,
-            available: shop.visibility?.show_reviews !== false && hasVerifiedReviews(shopReviewsData || (shop as any).reviews),
+            available:
+              shop.visibility?.show_reviews !== false &&
+              hasVerifiedReviews(shopReviewsData || (shop as any).reviews),
           },
         ] satisfies ListingNavigatorItem[]}
       />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. BODY CONTENT (SHOP TEMPLATE SECTIONS)
-      ───────────────────────────────────────────────────────────── */}
+      {/* 2. BODY CONTENT (SHOP TEMPLATE SECTIONS) */}
       <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 lg:px-8 space-y-10">
-        {/* The template shop page: products, highlights,
-            radar minimap, pricing, payment, hours, languages, shipping */}
+        {/* Interactive Shop Fit Check Entry / Summary Card */}
+        <div id="shop-fit-check-card" ref={fitHeroRef} className="scroll-mt-20">
+          <ShopFitTriggerCard
+            shopName={shop.name}
+            isEssentials={isEssentials}
+            lang={lang}
+            copy={fitCopy}
+            hasProfile={hasFitProfile}
+            evaluation={fitEvaluation}
+            onStartQuiz={handleOpenStartQuiz}
+            onStartQuickCheck={handleOpenQuickCheck}
+            onQuickTopicClick={handleQuickTopicClick}
+            onOpenResults={handleOpenResults}
+            onEditPriorities={handleOpenEditPriorities}
+          />
+        </div>
+
         <ShopTemplateView
           shop={shop}
           faqs={shopFaqs}
@@ -478,7 +727,7 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
               </svg>
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#1F241D]">Location</h3>
+              <h3 className="text-base font-bold text-[#1F241D]">{ui.shop.actions.locationTitle}</h3>
               <p className="text-sm text-[#615B52]">{shop.address}</p>
             </div>
           </div>
@@ -486,10 +735,37 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
             onClick={handleDirectionsClick}
             className="mm-btn-olive px-6 py-2.5 rounded-xl text-sm cursor-pointer active:scale-98 self-start sm:self-auto"
           >
-            Open exact location
+            {ui.shop.actions.openExactLocation}
           </button>
         </div>
       </div>
+
+      {/* Compact Sticky Shop Fit Dock when Fit Card scrolls out of view */}
+      <ShopFitFloatingDock
+        visible={!isFitHeroVisible && !fitModalOpen && consentStatus !== 'unset'}
+        shopName={shop.name}
+        isEssentials={isEssentials}
+        copy={fitCopy}
+        hasProfile={hasFitProfile}
+        evaluation={fitEvaluation}
+        onStartQuiz={handleOpenStartQuiz}
+        onOpenResults={handleOpenResults}
+        onEditPriorities={handleOpenEditPriorities}
+      />
+
+      {/* Full-screen mobile / centered theater window on desktop */}
+      <ShopFitModal
+        isOpen={fitModalOpen}
+        initialStep={fitModalStep}
+        onClose={() => setFitModalOpen(false)}
+        lang={lang}
+        shopName={shop.name}
+        shopDomain={isEssentials ? 'essentials' : 'artisan'}
+        cityLabel={localizedCityLabel}
+        contactWhatsapp={legacyItem?.whatsappNumber}
+        evaluation={fitEvaluation}
+        onNavigateAlternative={handleNavigateAlternative}
+      />
 
       {showJemaaTransportCta && (
         <MoveAroundDrawer
@@ -497,12 +773,14 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
           onClose={() => setMoveAroundOpen(false)}
           placeName={shop.name}
           cityId="marrakech"
-          cityName="Marrakech"
+          cityName={shop.city}
           neighborhood={shop.neighborhood || 'Jemaa el-Fna'}
           category="shops"
-          ctaLabel="How to Get to This Shop"
+          ctaLabel={ui.shop.actions.howToGetDrawerLabel}
         />
       )}
+
+      <ShopCompareModal defaultCity={String(legacyItem?.city || 'marrakech').toLowerCase()} />
     </motion.div>
   );
 }

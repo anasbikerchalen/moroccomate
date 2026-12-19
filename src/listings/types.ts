@@ -714,15 +714,65 @@ export interface ShopWorryEntry {
   source?: string;
 }
 
+export type ShopDomain = 'artisan' | 'essentials'
 export type PricingModel = 'fixed' | 'negotiable' | 'mixed' | 'market_price'
 export type ShopType = 'souk_stall' | 'boutique' | 'cooperative' | 'mall_store' | 'pharmacy' | 'supermarket' | 'designer_atelier' | 'concept_store'
 export type AuthenticitySeal = 'label_artisanat' | 'wfto' | 'zellige_de_fes' | 'anou' | 'maalem_certified'
+export type PriceLevel = 'budget' | 'mid-range' | 'premium' | 'luxury'
+export type PaymentMethod = 'cash' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'amex' | 'cmi'
+
+export interface ShopOpeningHours {
+  day: string
+  hours: string
+}
+
+export interface ShopCoordinates {
+  lat: number
+  lng: number
+}
+
+export interface ShopShippingInfo {
+  available: boolean
+  international?: boolean
+  onRequest?: boolean
+  partner?: 'dhl' | 'fedex' | 'la_poste' | 'shop_arranges'
+  details?: string
+}
+
+export interface ShopProductPriceEstimate {
+  item: string
+  range?: string
+  priceEstimate?: string
+  minMad?: number
+  maxMad?: number
+  unit?: string
+  carryOnSafe?: boolean
+  fragile?: boolean
+}
+
+export interface ShopHaggleGuide {
+  /** Recommended fair counter-offer window, e.g. "40-55% of first quote" */
+  expectedCounterPct?: string
+  /** Typical initial tourist markup factor, e.g. "2x-3x in peak hours" */
+  typicalMarkup?: string
+  /** Practical, polite bargaining etiquette note for this stall */
+  note?: string
+}
+
+export interface ShopReviewItem {
+  author: string
+  text: string
+  rating: number
+  type: 'tourist' | 'local'
+}
 
 export interface ShopListing {
   id: string
   city: CityId
   name: string
   type: ShopType
+  /** Automatically derived ('essentials' for pharmacy/supermarket, else 'artisan') unless explicitly set */
+  shopDomain?: ShopDomain
   category: string
   neighborhood: string
   description: string
@@ -731,20 +781,22 @@ export interface ShopListing {
   images?: string[];         // DEPRECATED — keep as optional for transition, remove later
   googleRating?: number
   googleReviewCount?: number
-  priceLevel: 'budget' | 'mid-range' | 'premium' | 'luxury'
+  priceLevel: PriceLevel
   pricingModel: PricingModel
   isVerified: boolean
   isWheelchairAccessible?: boolean
   hasDelivery?: boolean
-  
+  /** Verified true if browsing is low-pressure / free of street touts or commissions */
+  hasNoPressure?: boolean
+
   // P0 & Navigation
   googleMapsUrl: string
   address: string
   landmark?: string // Landmarks for medina navigation
-  
+
   /**
    * Turn-by-turn walking directions for medina navigation.
-   * GPS doesn't work in medina alleys — these text steps are critical.
+   * GPS doesn't work reliably in medina alleys — these text steps are critical.
    * Example: ["Walk toward Koutoubia Mosque", "Turn right at blue fountain", "3rd green door on left"]
    */
   navSteps?: string[];
@@ -752,72 +804,67 @@ export interface ShopListing {
   /**
    * Geographic coordinates for distance calculation from user's GPS.
    */
-  coordinates?: {
-    lat: number;
-    lng: number;
-  };
+  coordinates?: ShopCoordinates;
 
   /**
    * Pre-computed display distance from a key landmark or city center.
-   * Shows in the hero: "8 min walk · 450m from Koutoubia"
-   * The actual real-time distance will be computed via GPS, but this
-   * gives a "typical" reference for list/map views before GPS lock.
+   * Shows in the hero/wayfinder: "8 min walk · 450m from Koutoubia"
    */
   distanceText?: string;
 
   what3words?: string
-  
+
   // P1 - Evaluation
   tags: string[]
   authenticitySeals?: AuthenticitySeal[]
-  paymentMethods: ('cash' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'amex')[]
+  paymentMethods: PaymentMethod[]
   productCategories: string[]
   languagesSpoken: string[]
-  
-  // P2 - Details
+
+  // P2 - Details & Contact
   phoneNumber?: string
+  /** International WhatsApp number e.g. '+212612345678' for 1-tap Fit Check & stock inquiries */
+  whatsappNumber?: string
   website?: string
   instagram?: string
-  openingHours: { day: string; hours: string }[]
-  fridayHours?: string // Specific for prayer pause
+  openingHours: ShopOpeningHours[]
+  fridayHours?: string // Specific for Friday prayer break
   ramadanHours?: string
-  
-  shipping?: {
-    available: boolean
-    partner?: 'dhl' | 'fedex' | 'la_poste' | 'shop_arranges'
-    details?: string
-  }
-  
+
+  shipping?: ShopShippingInfo
+
   workshopVisitable?: boolean
   returnPolicy?: string
   establishedYear?: number
   bestTimeToVisit?: string
-  
-  // Experience
+
+  // Experience & Bargaining
   atmosphere?: string
   storeSize?: 'boutique' | 'medium' | 'large' | 'department-store'
   crowdLevel?: 'quiet' | 'moderate' | 'busy'
-  
+  haggleGuide?: ShopHaggleGuide
+
   // Products & Prices
-  whatTheySell?: { item: string; range?: string; priceEstimate?: string }[]
-  
+  whatTheySell?: ShopProductPriceEstimate[]
+
   // Trust & Reviews
   reviewSummary?: string
-  recentReviews?: { author: string; text: string; rating: number; type: 'tourist' | 'local' }[]
+  recentReviews?: ShopReviewItem[]
   isLocalFavorite?: boolean
+  isHiddenGem?: boolean
   /** Multi-platform reviews section data (Tripadvisor, Google Maps, Trustpilot, Lonely Planet, Reddit) */
   reviewsData?: PlaceReviewsData
   /** Optional compact wide storefront fascia banner rendered above the listing title */
   storefrontBanner?: StorefrontBannerConfig
-  
+
   // Local Context
   nearbyLandmarks?: string[]
-  
+
   // Story
   history?: string
   ownerName?: string
   ownerBio?: string
-  
+
   // Worries ("Things You're Worried About!")
   worries?: ShopWorryEntry[] | any;
 

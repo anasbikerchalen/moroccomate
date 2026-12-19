@@ -18,7 +18,9 @@ export interface SidebarQuickFilterOption {
     | 'isKidFriendly'
     | 'isWheelchairAccessible'
     | 'isWorkshop'
-    | 'isLocalFav';
+    | 'isLocalFav'
+    | 'acceptsCards'
+    | 'hasShipping';
   vibeTag?: string;
   labelKey: string;
   defaultLabel: string;
@@ -84,7 +86,8 @@ export function getSidebarQuickFilters(category: string | null | undefined): Sid
       { id: 'verified', kind: 'boolean', filterKey: 'isVerified', labelKey: 'results.filterChips.verified', defaultLabel: 'Verified' },
       { id: 'noHassle', kind: 'boolean', filterKey: 'isNoHassle', labelKey: 'results.filterChips.lowPressure', defaultLabel: 'Low Pressure' },
       { id: 'workshop', kind: 'boolean', filterKey: 'isWorkshop', labelKey: 'results.sidebar.liveWorkshop', defaultLabel: 'Live Workshop' },
-      { id: 'localFav', kind: 'boolean', filterKey: 'isLocalFav', labelKey: 'results.sidebar.localFavorite', defaultLabel: 'Local Favorite' },
+      { id: 'acceptsCards', kind: 'boolean', filterKey: 'acceptsCards', labelKey: 'results.filterChips.cardsAccepted', defaultLabel: 'Cards Accepted' },
+      { id: 'hasShipping', kind: 'boolean', filterKey: 'hasShipping', labelKey: 'results.filterChips.shippingAvailable', defaultLabel: 'Shipping Available' },
     ];
   }
 

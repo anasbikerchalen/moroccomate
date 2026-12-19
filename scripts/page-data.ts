@@ -882,6 +882,8 @@ export function collectSearchIntentPages(): IndexablePage[] {
               const traitPool: string[] = [
                 ...(Array.isArray(loc.amenities) ? loc.amenities : []),
                 ...(Array.isArray(loc.quiz?.foodStyles || loc.foodStyles) ? (loc.quiz?.foodStyles || loc.foodStyles) : []),
+                ...(Array.isArray(loc.productCategories) ? loc.productCategories : []),
+                ...(normCat === 'shopping' && loc.pricingModel ? [loc.pricingModel === 'fixed' ? 'Fixed Price' : 'Negotiable'] : []),
                 ...(Array.isArray(loc.tags) ? loc.tags : []),
               ].map((t) => formatToken(t)).filter(Boolean);
               const matchedTraits = Array.from(new Set(traitPool)).slice(0, 3);

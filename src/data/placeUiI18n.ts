@@ -488,6 +488,186 @@ export interface PlaceUiCopy {
       openExactLocation: string;
     };
   };
+  shop: {
+    shopTypes: Record<string, string>;
+    domains: {
+      artisan: string;
+      essentials: string;
+    };
+    pricingModels: {
+      fixed: string;
+      negotiable: string;
+      mixed: string;
+      market_price: string;
+    };
+    pricingNotes: {
+      fixed: string;
+      negotiable: string;
+      mixed: string;
+      market_price: string;
+    };
+    priceLevels: {
+      budget: string;
+      midRange: string;
+      premium: string;
+      luxury: string;
+    };
+    paymentNames: {
+      cash: string;
+      visa: string;
+      mastercard: string;
+      contactless: string;
+      card: string;
+    };
+    trustChips: {
+      verified: string;
+      verifiedBadge: string;
+      localFavorite: string;
+      workshopVisitable: string;
+      worldShipping: string;
+      domesticShipping: string;
+      wheelchairAccessible: string;
+      noPressure: string;
+    };
+    actions: {
+      visitWebsite: string;
+      visitWebsiteTitle: string;
+      whatsappInquiry: string;
+      whatsappInquiryTitle: string;
+      callShop: string;
+      getDirections: string;
+      howToGetHere: string;
+      howToGetSubtitle: string;
+      howToGetTitle: string;
+      howToGetDrawerLabel: string;
+      startFitCheck: string;
+      startFitCheckTitle: string;
+      saveFavorites: string;
+      savedFavorites: string;
+      compareShop: string;
+      comparedShop: string;
+      locationTitle: string;
+      openExactLocation: string;
+      copyWhat3Words: string;
+      copied: string;
+    };
+    nav: {
+      worries: string;
+      items: string;
+      wayfinder: string;
+      priceGuide: string;
+      bargain: string;
+      makerAuth: string;
+      nearbyPay: string;
+      hours: string;
+      faq: string;
+      reviews: string;
+    };
+    sections: {
+      worriesTitle: string;
+      worriesSubtitle: string;
+      productsTitle: string;
+      productsSubtitleArtisan: string;
+      productsSubtitleEssentials: string;
+      highlightsTitle: string;
+      localFavoriteName: string;
+      localFavoriteDesc: string;
+      liveWorkshopName: string;
+      liveWorkshopDesc: string;
+      verifiedName: string;
+      verifiedDesc: string;
+      bestTimeName: string;
+      noPressureName: string;
+      noPressureDesc: string;
+      essentialsQuickName: string;
+      essentialsQuickDesc: string;
+      priceGuideTitle: string;
+      priceGuideSubtitle: string;
+      carryOnSafe: string;
+      fragile: string;
+      pricingLedgerEyebrow: string;
+      shopPolicy: string;
+      pricingPolicy: string;
+      paymentMethods: string;
+      cashOnlySuffix: string;
+      cardsAcceptedSuffix: string;
+      cashLabel: string;
+      openingHours: string;
+      hoursUnconfirmed: string;
+      closedToday: string;
+      openNow: string;
+      closesAt: (time: string) => string;
+      closedOpensAt: (time: string) => string;
+      closedOpensTomorrow: (time: string) => string;
+      morning: string;
+      closedLabel: string;
+      middayClosure: (range: string) => string;
+      fridayNote: (hours: string) => string;
+      ramadanNote: (hours: string) => string;
+      languagesSpoken: string;
+      staffAssistance: string;
+      shippingEyebrow: string;
+      shippingDefault: string;
+      noShipping: string;
+      shippingOnRequest: string;
+      partnerPrefix: (partner: string) => string;
+      takeHomeLine1: string;
+      takeHomeLine2: string;
+      nearbyTitle: string;
+      nearbySubtitle: string;
+      minWalk: (mins: number) => string;
+      minDrive: (mins: number) => string;
+      faqSubtitleArtisan: string;
+      faqSubtitleEssentials: string;
+      bestPrefix: (time: string) => string;
+    };
+    wayfinder: {
+      title: string;
+      subtitle: string;
+      landmarkLabel: string;
+      what3wordsLabel: string;
+      nearbyLandmarksLabel: string;
+      stepsTitle: string;
+    };
+    makerAuth: {
+      title: string;
+      titleEssentials: string;
+      subtitle: string;
+      subtitleEssentials: string;
+      verifiedSealsLabel: string;
+      ownerLabel: string;
+      establishedLabel: (year: number) => string;
+      returnPolicyLabel: string;
+      insiderTipLabel: string;
+      atmosphereLabel: string;
+      storeSizeLabel: string;
+      crowdLabel: string;
+      browseStyleLabel: string;
+      noPressureTag: string;
+      storeSizes: Record<string, string>;
+      crowdLevels: Record<string, string>;
+    };
+    seals: Record<
+      'label_artisanat' | 'wfto' | 'zellige_de_fes' | 'anou' | 'maalem_certified',
+      { name: string; desc: string }
+    >;
+    bargain: {
+      title: string;
+      subtitle: string;
+      counterTargetLabel: string;
+      typicalMarkupLabel: string;
+      etiquetteLabel: string;
+      defaultCounterPct: string;
+      defaultEtiquette: string;
+      quickBenchmarksTitle: string;
+      phrasesTitle: string;
+      phrases: {
+        darijaLatin: string;
+        darijaArabic: string;
+        meaning: string;
+      }[];
+    };
+  };
 }
 
 export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
@@ -1014,6 +1194,224 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         openExactLocation: 'Open exact location',
       },
     },
+    shop: {
+      shopTypes: {
+        souk_stall: 'Souk Stall',
+        boutique: 'Boutique',
+        cooperative: 'Cooperative',
+        mall_store: 'Mall Store',
+        pharmacy: 'Pharmacy',
+        supermarket: 'Supermarket',
+        designer_atelier: 'Designer Atelier',
+        concept_store: 'Concept Store',
+        default: 'Artisan Shop',
+      },
+      domains: {
+        artisan: 'Artisan & Souks',
+        essentials: 'Everyday Essentials',
+      },
+      pricingModels: {
+        fixed: 'Fixed Price',
+        negotiable: 'Negotiable',
+        mixed: 'Mixed Pricing',
+        market_price: 'Market Price',
+      },
+      pricingNotes: {
+        fixed: 'Fair, fixed prices — no haggling needed.',
+        negotiable: 'Friendly haggling is expected here.',
+        mixed: 'Some items are fixed price, others negotiable.',
+        market_price: 'Market prices apply — compare before buying.',
+      },
+      priceLevels: {
+        budget: 'Budget-friendly',
+        midRange: 'Mid-range',
+        premium: 'Premium',
+        luxury: 'Luxury',
+      },
+      paymentNames: {
+        cash: 'Cash',
+        visa: 'Visa',
+        mastercard: 'Mastercard',
+        contactless: 'Contactless',
+        card: 'Credit card',
+      },
+      trustChips: {
+        verified: 'Physically Verified',
+        verifiedBadge: 'Verified Shop',
+        localFavorite: 'Local Favorite',
+        workshopVisitable: 'Workshop Visitable',
+        worldShipping: 'Worldwide Shipping',
+        domesticShipping: 'Shipping Available',
+        wheelchairAccessible: 'Wheelchair Accessible',
+        noPressure: 'No-Pressure Browsing',
+      },
+      actions: {
+        visitWebsite: 'Visit Website',
+        visitWebsiteTitle: 'Visit official shop website',
+        whatsappInquiry: 'WhatsApp Shop',
+        whatsappInquiryTitle: 'Message this shop on WhatsApp',
+        callShop: 'Call Shop',
+        getDirections: 'Get Directions',
+        howToGetHere: 'How to Get Here',
+        howToGetSubtitle: 'Taxis, Buses & Souk Gates',
+        howToGetTitle: 'See taxi rates, ride apps & souk gates to Jemaa el-Fna',
+        howToGetDrawerLabel: 'How to Get to This Shop',
+        startFitCheck: 'Check Shop Fit',
+        startFitCheckTitle: 'Check if this shop matches your shopping style and preferences',
+        saveFavorites: 'Save to Favorites',
+        savedFavorites: 'Saved in Favorites',
+        compareShop: 'Compare',
+        comparedShop: 'Compared',
+        locationTitle: 'Location',
+        openExactLocation: 'Open exact location',
+        copyWhat3Words: 'Copy',
+        copied: 'Copied',
+      },
+      nav: {
+        worries: 'Worries',
+        items: 'What to Buy',
+        wayfinder: 'Wayfinder',
+        priceGuide: 'Price Guide',
+        bargain: 'Fair Price',
+        makerAuth: 'Maker & Seals',
+        nearbyPay: 'Map & Pay',
+        hours: 'Hours',
+        faq: 'FAQ',
+        reviews: 'Reviews',
+      },
+      sections: {
+        worriesTitle: "Things You're Worried About!",
+        worriesSubtitle: 'Honest answers to what usually worries shoppers — checked and verified, never guessed.',
+        productsTitle: "What you'll find",
+        productsSubtitleArtisan: 'Discover a selection of authentic Moroccan crafts and goods.',
+        productsSubtitleEssentials: 'Practical everyday supplies, pharmacy care, or groceries stocked on-site.',
+        highlightsTitle: 'Why visit?',
+        localFavoriteName: 'Local favorite',
+        localFavoriteDesc: 'Frequented by the local community, not just tourists.',
+        liveWorkshopName: 'Live workshop',
+        liveWorkshopDesc: 'Watch artisans craft their products by hand.',
+        verifiedName: 'Verified shop',
+        verifiedDesc: 'Physically verified with real-world details.',
+        bestTimeName: 'Best time to visit',
+        noPressureName: 'Browse pressure-free',
+        noPressureDesc: 'Relaxed browsing with zero aggressive sales touts.',
+        essentialsQuickName: 'Practical & straightforward',
+        essentialsQuickDesc: 'Reliable stop for everyday travel needs and clear pricing.',
+        priceGuideTitle: 'Price guide & typical items',
+        priceGuideSubtitle: 'Verified typical items and Moroccan Dirham (MAD) estimates at this shop.',
+        carryOnSafe: 'Carry-on friendly',
+        fragile: 'Fragile — pack carefully',
+        pricingLedgerEyebrow: 'Pricing & Payment',
+        shopPolicy: 'Shop policy',
+        pricingPolicy: 'Pricing Policy',
+        paymentMethods: 'Payment Methods',
+        cashOnlySuffix: ' only',
+        cardsAcceptedSuffix: ' · Cards accepted',
+        cashLabel: 'Cash',
+        openingHours: 'Opening hours',
+        hoursUnconfirmed: 'Hours unconfirmed',
+        closedToday: 'Closed today',
+        openNow: 'Open now',
+        closesAt: (t) => `Open now · Closes ${t}`,
+        closedOpensAt: (t) => `Closed · Opens at ${t}`,
+        closedOpensTomorrow: (t) => `Closed · Opens tomorrow at ${t}`,
+        morning: 'morning',
+        closedLabel: 'Closed',
+        middayClosure: (r) => `Midday closure ${r}`,
+        fridayNote: (h) => `Friday prayer pause: ${h}`,
+        ramadanNote: (h) => `Ramadan hours: ${h}`,
+        languagesSpoken: 'Languages Spoken',
+        staffAssistance: 'Staff assistance at the shop',
+        shippingEyebrow: 'Shipping',
+        shippingDefault: 'International shipping available',
+        noShipping: 'No shipping',
+        shippingOnRequest: 'Arranges international shipping on request',
+        partnerPrefix: (p) => `Carrier: ${p}`,
+        takeHomeLine1: 'Take a piece',
+        takeHomeLine2: 'of Morocco home ♡',
+        nearbyTitle: 'Around the shop',
+        nearbySubtitle: 'Nearby places',
+        minWalk: (m) => `${m} min walk`,
+        minDrive: (m) => `${m} min drive`,
+        faqSubtitleArtisan: 'Verified answers on pricing policy, payment methods, shipping, and craft authenticity',
+        faqSubtitleEssentials: 'Verified answers on hours, accepted payments, and practical access',
+        bestPrefix: (t) => `Best: ${t}`,
+      },
+      wayfinder: {
+        title: 'Medina Door-Finder',
+        subtitle: 'Medina GPS signals drift inside narrow alleys — follow these physical landmarks.',
+        landmarkLabel: 'Key Landmark',
+        what3wordsLabel: 'what3words',
+        nearbyLandmarksLabel: 'Nearby Anchors',
+        stepsTitle: 'Turn-by-turn alley directions',
+      },
+      makerAuth: {
+        title: 'Authenticity Seals & Maker Story',
+        titleEssentials: 'Store Details & Policies',
+        subtitle: 'Independent craft certifications, workshop heritage, and return terms.',
+        subtitleEssentials: 'Practical store information, crowd rhythm, and return terms.',
+        verifiedSealsLabel: 'Verified Certifications',
+        ownerLabel: 'Maker & Owner',
+        establishedLabel: (y) => `Est. ${y}`,
+        returnPolicyLabel: 'Return & Exchange Policy',
+        insiderTipLabel: 'Local Shopper Tip',
+        atmosphereLabel: 'Atmosphere',
+        storeSizeLabel: 'Store Size',
+        crowdLabel: 'Typical Crowd',
+        browseStyleLabel: 'Browsing Style',
+        noPressureTag: 'Pressure-free browsing',
+        storeSizes: {
+          boutique: 'Intimate Boutique',
+          medium: 'Medium Shop',
+          large: 'Spacious Showroom',
+          'department-store': 'Multi-Floor Store',
+        },
+        crowdLevels: {
+          quiet: 'Quiet & unhurried',
+          moderate: 'Steady flow',
+          busy: 'Lively & busy',
+        },
+      },
+      seals: {
+        label_artisanat: {
+          name: 'Label National Artisanat',
+          desc: 'Official Moroccan Ministry craft quality mark verifying traditional technique and local materials.',
+        },
+        wfto: {
+          name: 'World Fair Trade (WFTO)',
+          desc: 'Committed to fair artisan wages, safe working conditions, and transparent cooperative trade.',
+        },
+        zellige_de_fes: {
+          name: 'Zellige de Fès Protected GI',
+          desc: 'Protected Geographical Indication certifying authentic hand-chiseled Fez glazed terracotta.',
+        },
+        anou: {
+          name: 'Anou Artisan Cooperative',
+          desc: 'Direct artisan-owned platform ensuring makers set prices and keep full earnings without middlemen.',
+        },
+        maalem_certified: {
+          name: 'Maâlem Guild Certified',
+          desc: 'Crafted by or under a recognized Moroccan master artisan (Maâlem).',
+        },
+      },
+      bargain: {
+        title: 'Fair-Price & Bargain Companion',
+        subtitle: 'Keep calm at the counter with local dirham benchmarks and polite Moroccan Darija phrases.',
+        counterTargetLabel: 'Target Counter-Offer',
+        typicalMarkupLabel: 'Typical Opening Markup',
+        etiquetteLabel: 'Counter Etiquette',
+        defaultCounterPct: '45–60% of first quote',
+        defaultEtiquette: 'Smile, sip tea only if you want to browse longer, name your max calmly, and be willing to walk away politely.',
+        quickBenchmarksTitle: 'Item Benchmarks at This Shop',
+        phrasesTitle: '4 Polite Darija Phrases',
+        phrases: [
+          { darijaLatin: 'Bsh-hal hada?', darijaArabic: 'بشحال هذا؟', meaning: 'How much is this?' },
+          { darijaLatin: 'Ghali shwiya', darijaArabic: 'غالي شوية', meaning: 'A bit too expensive' },
+          { darijaLatin: 'Akhir taman?', darijaArabic: 'آخر ثمن؟', meaning: 'Best / final price?' },
+          { darijaLatin: 'Shukran, ghadi nshouf', darijaArabic: 'شكراً، غادي نشوف', meaning: 'Thank you, I will think about it' },
+        ],
+      },
+    },
   },
   fr: {
     hero: {
@@ -1536,6 +1934,224 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       locationBar: {
         title: 'Localisation',
         openExactLocation: "Ouvrir l'emplacement exact",
+      },
+    },
+    shop: {
+      shopTypes: {
+        souk_stall: 'Échoppe de souk',
+        boutique: 'Boutique',
+        cooperative: 'Coopérative',
+        mall_store: 'Centre commercial',
+        pharmacy: 'Pharmacie',
+        supermarket: 'Supermarché',
+        designer_atelier: 'Atelier de créateur',
+        concept_store: 'Concept store',
+        default: 'Boutique artisanale',
+      },
+      domains: {
+        artisan: 'Artisanat & Souks',
+        essentials: 'Essentiels du quotidien',
+      },
+      pricingModels: {
+        fixed: 'Prix fixe',
+        negotiable: 'Négociable',
+        mixed: 'Prix mixtes',
+        market_price: 'Prix du marché',
+      },
+      pricingNotes: {
+        fixed: 'Prix justes et affichés — aucun marchandage nécessaire.',
+        negotiable: 'Une négociation cordiale fait partie de la visite.',
+        mixed: 'Certains articles sont à prix fixe, d’autres négociables.',
+        market_price: 'Prix du marché — n’hésitez pas à comparer.',
+      },
+      priceLevels: {
+        budget: 'Économique',
+        midRange: 'Gamme moyenne',
+        premium: 'Haut de gamme',
+        luxury: 'Luxe',
+      },
+      paymentNames: {
+        cash: 'Espèces',
+        visa: 'Visa',
+        mastercard: 'Mastercard',
+        contactless: 'Sans contact',
+        card: 'Carte bancaire',
+      },
+      trustChips: {
+        verified: 'Vérifié sur place',
+        verifiedBadge: 'Boutique vérifiée',
+        localFavorite: 'Adresse locale prisée',
+        workshopVisitable: 'Atelier visitable',
+        worldShipping: 'Envoi international',
+        domesticShipping: 'Livraison disponible',
+        wheelchairAccessible: 'Accès PMR',
+        noPressure: 'Visite sans pression',
+      },
+      actions: {
+        visitWebsite: 'Visiter le site',
+        visitWebsiteTitle: 'Ouvrir le site officiel de la boutique',
+        whatsappInquiry: 'Contacter sur WhatsApp',
+        whatsappInquiryTitle: 'Écrire à cette boutique sur WhatsApp',
+        callShop: 'Appeler',
+        getDirections: 'Itinéraire',
+        howToGetHere: 'Comment s’y rendre',
+        howToGetSubtitle: 'Taxis, bus & portes du souk',
+        howToGetTitle: 'Tarifs de taxi, applis VTC et portes vers Jemaa el-Fna',
+        howToGetDrawerLabel: 'Comment rejoindre cette boutique',
+        startFitCheck: 'Tester la compatibilité',
+        startFitCheckTitle: 'Vérifier si cette boutique correspond à vos attentes',
+        saveFavorites: 'Enregistrer',
+        savedFavorites: 'Enregistré',
+        compareShop: 'Comparer',
+        comparedShop: 'Comparé',
+        locationTitle: 'Localisation',
+        openExactLocation: 'Ouvrir la position exacte',
+        copyWhat3Words: 'Copier',
+        copied: 'Copié',
+      },
+      nav: {
+        worries: 'Infos clés',
+        items: 'À acheter',
+        wayfinder: 'Accès médina',
+        priceGuide: 'Tarifs',
+        bargain: 'Juste prix',
+        makerAuth: 'Artisan & Labels',
+        nearbyPay: 'Plan & Paiement',
+        hours: 'Horaires',
+        faq: 'FAQ',
+        reviews: 'Avis',
+      },
+      sections: {
+        worriesTitle: 'Ce que vous voulez savoir avant d’y aller !',
+        worriesSubtitle: 'Des réponses honnêtes aux questions des acheteurs — vérifiées sur place.',
+        productsTitle: 'Ce que vous y trouverez',
+        productsSubtitleArtisan: 'Une sélection d’articles artisanaux marocains authentiques.',
+        productsSubtitleEssentials: 'Produits pratiques du quotidien, pharmacie ou courses courantes.',
+        highlightsTitle: 'Pourquoi visiter ?',
+        localFavoriteName: 'Adresse locale prisée',
+        localFavoriteDesc: 'Fréquentée par les habitants, pas seulement par les touristes.',
+        liveWorkshopName: 'Atelier en activité',
+        liveWorkshopDesc: 'Observez les artisans façonner leurs pièces à la main.',
+        verifiedName: 'Boutique vérifiée',
+        verifiedDesc: 'Adresse vérifiée physiquement avec détails exacts.',
+        bestTimeName: 'Meilleur moment',
+        noPressureName: 'Accueil sans pression',
+        noPressureDesc: 'Visite libre et détendue, sans rabatteurs.',
+        essentialsQuickName: 'Pratique & clair',
+        essentialsQuickDesc: 'Arrêt fiable pour les besoins quotidiens à prix transparents.',
+        priceGuideTitle: 'Repères de prix & articles typiques',
+        priceGuideSubtitle: 'Fourchettes vérifiées en Dirhams marocains (MAD) dans cette boutique.',
+        carryOnSafe: 'Format cabine',
+        fragile: 'Fragile — à protéger',
+        pricingLedgerEyebrow: 'Tarifs & Paiement',
+        shopPolicy: 'Politique de la boutique',
+        pricingPolicy: 'Politique de prix',
+        paymentMethods: 'Moyens de paiement',
+        cashOnlySuffix: ' uniquement',
+        cardsAcceptedSuffix: ' · Cartes acceptées',
+        cashLabel: 'Espèces',
+        openingHours: 'Horaires d’ouverture',
+        hoursUnconfirmed: 'Horaires non confirmés',
+        closedToday: 'Fermé aujourd’hui',
+        openNow: 'Ouvert',
+        closesAt: (t) => `Ouvert · Ferme à ${t}`,
+        closedOpensAt: (t) => `Fermé · Ouvre à ${t}`,
+        closedOpensTomorrow: (t) => `Fermé · Ouvre demain à ${t}`,
+        morning: 'matin',
+        closedLabel: 'Fermé',
+        middayClosure: (r) => `Pause de midi : ${r}`,
+        fridayNote: (h) => `Pause prière du vendredi : ${h}`,
+        ramadanNote: (h) => `Horaires du Ramadan : ${h}`,
+        languagesSpoken: 'Langues parlées',
+        staffAssistance: 'Accueil et conseil sur place',
+        shippingEyebrow: 'Expédition',
+        shippingDefault: 'Expédition internationale disponible',
+        noShipping: 'Pas d’envoi',
+        shippingOnRequest: 'Expédition internationale possible sur demande',
+        partnerPrefix: (p) => `Transporteur : ${p}`,
+        takeHomeLine1: 'Emportez un peu',
+        takeHomeLine2: 'du Maroc chez vous ♡',
+        nearbyTitle: 'Autour de la boutique',
+        nearbySubtitle: 'Lieux à proximité',
+        minWalk: (m) => `${m} min à pied`,
+        minDrive: (m) => `${m} min en voiture`,
+        faqSubtitleArtisan: 'Réponses vérifiées sur les prix, paiements, expédition et authenticité',
+        faqSubtitleEssentials: 'Réponses vérifiées sur les horaires, paiements et accès pratique',
+        bestPrefix: (t) => `Idéal : ${t}`,
+      },
+      wayfinder: {
+        title: 'Repères d’accès en médina',
+        subtitle: 'Le signal GPS flotte dans les ruelles — fiez-vous à ces repères physiques.',
+        landmarkLabel: 'Repère principal',
+        what3wordsLabel: 'what3words',
+        nearbyLandmarksLabel: 'Points de repère proches',
+        stepsTitle: 'Itinéraire pas à pas',
+      },
+      makerAuth: {
+        title: 'Labels d’authenticité & histoire',
+        titleEssentials: 'Informations & politique du magasin',
+        subtitle: 'Certifications artisanales, savoir-faire et conditions de retour.',
+        subtitleEssentials: 'Informations pratiques, affluence et conditions d’échange.',
+        verifiedSealsLabel: 'Labels vérifiés',
+        ownerLabel: 'Artisan & fondateur',
+        establishedLabel: (y) => `Fondé en ${y}`,
+        returnPolicyLabel: 'Retours & échanges',
+        insiderTipLabel: 'Conseil d’habitué',
+        atmosphereLabel: 'Ambiance',
+        storeSizeLabel: 'Surface',
+        crowdLabel: 'Affluence',
+        browseStyleLabel: 'Visite',
+        noPressureTag: 'Sans pression d’achat',
+        storeSizes: {
+          boutique: 'Petite boutique',
+          medium: 'Boutique moyenne',
+          large: 'Grand espace',
+          'department-store': 'Magasin multi-niveaux',
+        },
+        crowdLevels: {
+          quiet: 'Calme & paisible',
+          moderate: 'Affluence modérée',
+          busy: 'Animé',
+        },
+      },
+      seals: {
+        label_artisanat: {
+          name: 'Label National Artisanat',
+          desc: 'Label officiel du ministère garantissant le savoir-faire traditionnel et l’origine marocaine.',
+        },
+        wfto: {
+          name: 'Commerce Équitable (WFTO)',
+          desc: 'Engagement pour une rémunération juste des artisans et des conditions transparentes.',
+        },
+        zellige_de_fes: {
+          name: 'Zellige de Fès (IGP)',
+          desc: 'Indication géographique protégée certifiant la terre cuite émaillée taillée à la main à Fès.',
+        },
+        anou: {
+          name: 'Coopérative Anou',
+          desc: 'Réseau géré directement par les artisans, sans intermédiaires.',
+        },
+        maalem_certified: {
+          name: 'Certifié Maâlem',
+          desc: 'Réalisé par ou sous la direction d’un maître artisan marocain reconnu.',
+        },
+      },
+      bargain: {
+        title: 'Guide du juste prix & négociation',
+        subtitle: 'Des repères en dirhams et quelques formules courtoises en darija pour négocier sereinement.',
+        counterTargetLabel: 'Contre-offre conseillée',
+        typicalMarkupLabel: 'Marge d’ouverture habituelle',
+        etiquetteLabel: 'Savoir-vivre',
+        defaultCounterPct: '45–60 % du prix annoncé',
+        defaultEtiquette: 'Souriez, annoncez votre budget calmement et sachez remercier et partir poliment si besoin.',
+        quickBenchmarksTitle: 'Repères de prix ici',
+        phrasesTitle: '4 phrases utiles en darija',
+        phrases: [
+          { darijaLatin: 'Bsh-hal hada?', darijaArabic: 'بشحال هذا؟', meaning: 'Combien coûte ceci ?' },
+          { darijaLatin: 'Ghali shwiya', darijaArabic: 'غالي شوية', meaning: 'C’est un peu cher' },
+          { darijaLatin: 'Akhir taman?', darijaArabic: 'آخر ثمن؟', meaning: 'Dernier prix ?' },
+          { darijaLatin: 'Shukran, ghadi nshouf', darijaArabic: 'شكراً، غادي نشوف', meaning: 'Merci, je vais réfléchir' },
+        ],
       },
     },
   },
@@ -2062,6 +2678,224 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
         openExactLocation: 'Abrir ubicación exacta',
       },
     },
+    shop: {
+      shopTypes: {
+        souk_stall: 'Puesto de zoco',
+        boutique: 'Boutique',
+        cooperative: 'Cooperativa',
+        mall_store: 'Tienda en centro comercial',
+        pharmacy: 'Farmacia',
+        supermarket: 'Supermercado',
+        designer_atelier: 'Atelier de diseño',
+        concept_store: 'Concept store',
+        default: 'Tienda artesanal',
+      },
+      domains: {
+        artisan: 'Artesanía y zocos',
+        essentials: 'Básicos del día a día',
+      },
+      pricingModels: {
+        fixed: 'Precio fijo',
+        negotiable: 'Negociable',
+        mixed: 'Precios mixtos',
+        market_price: 'Precio de mercado',
+      },
+      pricingNotes: {
+        fixed: 'Precios justos y fijos — sin necesidad de regatear.',
+        negotiable: 'Se espera un regateo amable y respetuoso.',
+        mixed: 'Algunos artículos tienen precio fijo y otros son negociables.',
+        market_price: 'Precios de mercado — compara antes de comprar.',
+      },
+      priceLevels: {
+        budget: 'Económico',
+        midRange: 'Gama media',
+        premium: 'Premium',
+        luxury: 'Lujo',
+      },
+      paymentNames: {
+        cash: 'Efectivo',
+        visa: 'Visa',
+        mastercard: 'Mastercard',
+        contactless: 'Sin contacto',
+        card: 'Tarjeta',
+      },
+      trustChips: {
+        verified: 'Verificado in situ',
+        verifiedBadge: 'Tienda verificada',
+        localFavorite: 'Favorito local',
+        workshopVisitable: 'Taller visitable',
+        worldShipping: 'Envío mundial',
+        domesticShipping: 'Envío disponible',
+        wheelchairAccessible: 'Acceso adaptado',
+        noPressure: 'Sin presión de venta',
+      },
+      actions: {
+        visitWebsite: 'Visitar web',
+        visitWebsiteTitle: 'Abrir web oficial de la tienda',
+        whatsappInquiry: 'WhatsApp',
+        whatsappInquiryTitle: 'Escribir a esta tienda por WhatsApp',
+        callShop: 'Llamar',
+        getDirections: 'Cómo llegar',
+        howToGetHere: 'Cómo llegar aquí',
+        howToGetSubtitle: 'Taxis, buses y puertas del zoco',
+        howToGetTitle: 'Tarifas de taxi, apps y puertas hacia Jemaa el-Fna',
+        howToGetDrawerLabel: 'Cómo llegar a esta tienda',
+        startFitCheck: 'Comprobar encaje',
+        startFitCheckTitle: 'Comprueba si esta tienda encaja con tu estilo de compra',
+        saveFavorites: 'Guardar',
+        savedFavorites: 'Guardado',
+        compareShop: 'Comparar',
+        comparedShop: 'En comparación',
+        locationTitle: 'Ubicación',
+        openExactLocation: 'Abrir ubicación exacta',
+        copyWhat3Words: 'Copiar',
+        copied: 'Copiado',
+      },
+      nav: {
+        worries: 'Dudas',
+        items: 'Qué comprar',
+        wayfinder: 'Ruta medina',
+        priceGuide: 'Guía precios',
+        bargain: 'Precio justo',
+        makerAuth: 'Sellos y taller',
+        nearbyPay: 'Mapa y pago',
+        hours: 'Horario',
+        faq: 'FAQ',
+        reviews: 'Reseñas',
+      },
+      sections: {
+        worriesTitle: 'Lo que suele preocuparte antes de ir',
+        worriesSubtitle: 'Respuestas honestas a dudas reales de compradores — comprobadas, nunca inventadas.',
+        productsTitle: 'Qué encontrarás',
+        productsSubtitleArtisan: 'Descubre una selección de artesanía y productos marroquíes auténticos.',
+        productsSubtitleEssentials: 'Artículos básicos diarios, farmacia o alimentación práctica.',
+        highlightsTitle: '¿Por qué visitarla?',
+        localFavoriteName: 'Favorito local',
+        localFavoriteDesc: 'Frecuentado por residentes locales, no solo por turistas.',
+        liveWorkshopName: 'Taller en vivo',
+        liveWorkshopDesc: 'Observa a los artesanos trabajar sus piezas a mano.',
+        verifiedName: 'Tienda verificada',
+        verifiedDesc: 'Verificada presencialmente con datos reales.',
+        bestTimeName: 'Mejor hora para ir',
+        noPressureName: 'Compra sin agobios',
+        noPressureDesc: 'Ambiente tranquilo sin captadores ni presión.',
+        essentialsQuickName: 'Práctico y directo',
+        essentialsQuickDesc: 'Parada fiable para necesidades diarias con precios claros.',
+        priceGuideTitle: 'Guía de precios y artículos típicos',
+        priceGuideSubtitle: 'Estimaciones verificadas en dírhams marroquíes (MAD) en esta tienda.',
+        carryOnSafe: 'Apto equipaje de mano',
+        fragile: 'Frágil — proteger al viajar',
+        pricingLedgerEyebrow: 'Precios y Pago',
+        shopPolicy: 'Política de tienda',
+        pricingPolicy: 'Política de precios',
+        paymentMethods: 'Métodos de pago',
+        cashOnlySuffix: ' solamente',
+        cardsAcceptedSuffix: ' · Se aceptan tarjetas',
+        cashLabel: 'Efectivo',
+        openingHours: 'Horario de apertura',
+        hoursUnconfirmed: 'Horario por confirmar',
+        closedToday: 'Cerrado hoy',
+        openNow: 'Abierto ahora',
+        closesAt: (t) => `Abierto · Cierra a las ${t}`,
+        closedOpensAt: (t) => `Cerrado · Abre a las ${t}`,
+        closedOpensTomorrow: (t) => `Cerrado · Abre mañana a las ${t}`,
+        morning: 'la mañana',
+        closedLabel: 'Cerrado',
+        middayClosure: (r) => `Pausa de mediodía: ${r}`,
+        fridayNote: (h) => `Pausa oración del viernes: ${h}`,
+        ramadanNote: (h) => `Horario de Ramadán: ${h}`,
+        languagesSpoken: 'Idiomas hablados',
+        staffAssistance: 'Atención del personal en tienda',
+        shippingEyebrow: 'Envíos',
+        shippingDefault: 'Envío internacional disponible',
+        noShipping: 'Sin envío',
+        shippingOnRequest: 'Gestiona envío internacional bajo petición',
+        partnerPrefix: (p) => `Transportista: ${p}`,
+        takeHomeLine1: 'Llévate un trozo',
+        takeHomeLine2: 'de Marruecos a casa ♡',
+        nearbyTitle: 'Alrededores',
+        nearbySubtitle: 'Lugares cercanos',
+        minWalk: (m) => `${m} min a pie`,
+        minDrive: (m) => `${m} min en coche`,
+        faqSubtitleArtisan: 'Respuestas verificadas sobre precios, pagos, envíos y autenticidad',
+        faqSubtitleEssentials: 'Respuestas verificadas sobre horarios, pagos y acceso',
+        bestPrefix: (t) => `Ideal: ${t}`,
+      },
+      wayfinder: {
+        title: 'Guía para encontrar la puerta en la medina',
+        subtitle: 'El GPS suele desviarse en callejones estrechos — sigue estas referencias reales.',
+        landmarkLabel: 'Referencia clave',
+        what3wordsLabel: 'what3words',
+        nearbyLandmarksLabel: 'Puntos cercanos',
+        stepsTitle: 'Indicaciones paso a paso',
+      },
+      makerAuth: {
+        title: 'Sellos de autenticidad e historia',
+        titleEssentials: 'Detalles y políticas de tienda',
+        subtitle: 'Certificaciones artesanales, historia del taller y política de devoluciones.',
+        subtitleEssentials: 'Datos prácticos de tienda, afluencia y condiciones de devolución.',
+        verifiedSealsLabel: 'Certificaciones verificadas',
+        ownerLabel: 'Artesano y responsable',
+        establishedLabel: (y) => `Desde ${y}`,
+        returnPolicyLabel: 'Política de cambios y devoluciones',
+        insiderTipLabel: 'Consejo local',
+        atmosphereLabel: 'Ambiente',
+        storeSizeLabel: 'Tamaño',
+        crowdLabel: 'Afluencia habitual',
+        browseStyleLabel: 'Experiencia',
+        noPressureTag: 'Visita sin presión',
+        storeSizes: {
+          boutique: 'Boutique íntima',
+          medium: 'Tienda mediana',
+          large: 'Amplia galería',
+          'department-store': 'Tienda por plantas',
+        },
+        crowdLevels: {
+          quiet: 'Tranquila',
+          moderate: 'Fluida',
+          busy: 'Muy concurrida',
+        },
+      },
+      seals: {
+        label_artisanat: {
+          name: 'Label National Artisanat',
+          desc: 'Sello oficial del Ministerio de Marruecos que avala técnica tradicional y materiales locales.',
+        },
+        wfto: {
+          name: 'Comercio Justo (WFTO)',
+          desc: 'Compromiso con pagos justos a artesanos y transparencia cooperativa.',
+        },
+        zellige_de_fes: {
+          name: 'Zellige de Fez (IGP)',
+          desc: 'Indicación geográfica protegida para azulejo artesanal tallado a mano en Fez.',
+        },
+        anou: {
+          name: 'Cooperativa Anou',
+          desc: 'Plataforma gestionada directamente por artesanos sin intermediarios.',
+        },
+        maalem_certified: {
+          name: 'Maestro Maâlem',
+          desc: 'Elaborado por o bajo tutela de un maestro artesano marroquí reconocido.',
+        },
+      },
+      bargain: {
+        title: 'Guía de precio justo y regateo',
+        subtitle: 'Referencias reales en dírhams y frases amables en darija para acordar un precio justo.',
+        counterTargetLabel: 'Contraoferta orientativa',
+        typicalMarkupLabel: 'Margen inicial habitual',
+        etiquetteLabel: 'Etiqueta en el puesto',
+        defaultCounterPct: '45–60% del primer precio',
+        defaultEtiquette: 'Sonríe, di tu presupuesto con calma y despídete con educación si no cuadra.',
+        quickBenchmarksTitle: 'Referencias en esta tienda',
+        phrasesTitle: '4 frases útiles en darija',
+        phrases: [
+          { darijaLatin: 'Bsh-hal hada?', darijaArabic: 'بشحال هذا؟', meaning: '¿Cuánto cuesta esto?' },
+          { darijaLatin: 'Ghali shwiya', darijaArabic: 'غالي شوية', meaning: 'Es un poco caro' },
+          { darijaLatin: 'Akhir taman?', darijaArabic: 'آخر ثمن؟', meaning: '¿Último precio?' },
+          { darijaLatin: 'Shukran, ghadi nshouf', darijaArabic: 'شكراً، غادي نشوف', meaning: 'Gracias, lo pensaré' },
+        ],
+      },
+    },
   },
   de: {
     hero: {
@@ -2584,6 +3418,224 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       locationBar: {
         title: 'Standort',
         openExactLocation: 'Genauen Standort öffnen',
+      },
+    },
+    shop: {
+      shopTypes: {
+        souk_stall: 'Souk-Stand',
+        boutique: 'Boutique',
+        cooperative: 'Kooperative',
+        mall_store: 'Einkaufszentrum',
+        pharmacy: 'Apotheke',
+        supermarket: 'Supermarkt',
+        designer_atelier: 'Designer-Atelier',
+        concept_store: 'Concept Store',
+        default: 'Kunsthandwerkladen',
+      },
+      domains: {
+        artisan: 'Handwerk & Souks',
+        essentials: 'Alltagsbedarf',
+      },
+      pricingModels: {
+        fixed: 'Festpreis',
+        negotiable: 'Verhandelbar',
+        mixed: 'Gemischte Preise',
+        market_price: 'Marktpreis',
+      },
+      pricingNotes: {
+        fixed: 'Faire Festpreise — kein Feilschen nötig.',
+        negotiable: 'Freundliches Handeln wird hier erwartet.',
+        mixed: 'Teils Festpreise, teils verhandelbare Stücke.',
+        market_price: 'Tages- bzw. Marktpreise — kurz vergleichen lohnt sich.',
+      },
+      priceLevels: {
+        budget: 'Günstig',
+        midRange: 'Mittelklasse',
+        premium: 'Gehoben',
+        luxury: 'Luxus',
+      },
+      paymentNames: {
+        cash: 'Barzahlung',
+        visa: 'Visa',
+        mastercard: 'Mastercard',
+        contactless: 'Kontaktlos',
+        card: 'Kreditkarte',
+      },
+      trustChips: {
+        verified: 'Vor Ort geprüft',
+        verifiedBadge: 'Geprüftes Geschäft',
+        localFavorite: 'Lokaler Favorit',
+        workshopVisitable: 'Werkstatt besuchbar',
+        worldShipping: 'Weltweiter Versand',
+        domesticShipping: 'Versand verfügbar',
+        wheelchairAccessible: 'Barrierefrei',
+        noPressure: 'Stöbern ohne Druck',
+      },
+      actions: {
+        visitWebsite: 'Website öffnen',
+        visitWebsiteTitle: 'Offizielle Shop-Website besuchen',
+        whatsappInquiry: 'WhatsApp-Anfrage',
+        whatsappInquiryTitle: 'Diesem Shop auf WhatsApp schreiben',
+        callShop: 'Anrufen',
+        getDirections: 'Route starten',
+        howToGetHere: 'Anfahrt & Wege',
+        howToGetSubtitle: 'Taxis, Busse & Souk-Tore',
+        howToGetTitle: 'Taxitarife, Fahr-Apps & Souk-Tore nach Jemaa el-Fna',
+        howToGetDrawerLabel: 'So kommst du zu diesem Shop',
+        startFitCheck: 'Shop-Fit testen',
+        startFitCheckTitle: 'Prüfe, ob dieser Shop zu deinem Einkaufsstil passt',
+        saveFavorites: 'Merken',
+        savedFavorites: 'Gemerkt',
+        compareShop: 'Vergleichen',
+        comparedShop: 'Im Vergleich',
+        locationTitle: 'Standort',
+        openExactLocation: 'Genauen Standort öffnen',
+        copyWhat3Words: 'Kopieren',
+        copied: 'Kopiert',
+      },
+      nav: {
+        worries: 'Wichtiges',
+        items: 'Sortiment',
+        wayfinder: 'Medina-Weg',
+        priceGuide: 'Preisguide',
+        bargain: 'Fairer Preis',
+        makerAuth: 'Siegel & Story',
+        nearbyPay: 'Karte & Zahlung',
+        hours: 'Zeiten',
+        faq: 'FAQ',
+        reviews: 'Bewertungen',
+      },
+      sections: {
+        worriesTitle: 'Was du vor dem Besuch wissen solltest',
+        worriesSubtitle: 'Ehrliche Antworten auf typische Käuferfragen — vor Ort geprüft.',
+        productsTitle: 'Was dich hier erwartet',
+        productsSubtitleArtisan: 'Entdecke handgefertigte marokkanische Produkte und Einzelstücke.',
+        productsSubtitleEssentials: 'Praktischer Reisebedarf, Apotheke oder Lebensmittel für den Alltag.',
+        highlightsTitle: 'Warum sich der Besuch lohnt',
+        localFavoriteName: 'Lokaler Favorit',
+        localFavoriteDesc: 'Auch von Einheimischen geschätzt, nicht nur ein Touristen-Stopp.',
+        liveWorkshopName: 'Offene Werkstatt',
+        liveWorkshopDesc: 'Sieh Handwerkern direkt bei der Arbeit über die Schulter.',
+        verifiedName: 'Geprüftes Geschäft',
+        verifiedDesc: 'Vor Ort mit echten Standort- und Betriebsdaten verifiziert.',
+        bestTimeName: 'Beste Besuchszeit',
+        noPressureName: 'Entspanntes Stöbern',
+        noPressureDesc: 'Kein Aufdrängen und keine aufdringlichen Verkäufer.',
+        essentialsQuickName: 'Praktisch & transparent',
+        essentialsQuickDesc: 'Zuverlässiger Anlaufpunkt für den Alltag mit klaren Preisen.',
+        priceGuideTitle: 'Preisguide & typische Artikel',
+        priceGuideSubtitle: 'Geprüfte Richtpreise in Marokkanischen Dirham (MAD).',
+        carryOnSafe: 'Handgepäck-geeignet',
+        fragile: 'Zerbrechlich — sicher verpacken',
+        pricingLedgerEyebrow: 'Preise & Zahlung',
+        shopPolicy: 'Shop-Regeln',
+        pricingPolicy: 'Preispolitik',
+        paymentMethods: 'Zahlungsmittel',
+        cashOnlySuffix: ' (nur bar)',
+        cardsAcceptedSuffix: ' · Kartenzahlung akzeptiert',
+        cashLabel: 'Bar',
+        openingHours: 'Öffnungszeiten',
+        hoursUnconfirmed: 'Zeiten unbestätigt',
+        closedToday: 'Heute geschlossen',
+        openNow: 'Jetzt geöffnet',
+        closesAt: (t) => `Geöffnet · Schließt ${t}`,
+        closedOpensAt: (t) => `Geschlossen · Öffnet ${t}`,
+        closedOpensTomorrow: (t) => `Geschlossen · Öffnet morgen ${t}`,
+        morning: 'morgens',
+        closedLabel: 'Geschlossen',
+        middayClosure: (r) => `Mittagspause: ${r}`,
+        fridayNote: (h) => `Freitagsgebets-Pause: ${h}`,
+        ramadanNote: (h) => `Ramadan-Zeiten: ${h}`,
+        languagesSpoken: 'Gesprochene Sprachen',
+        staffAssistance: 'Beratung direkt im Geschäft',
+        shippingEyebrow: 'Versand',
+        shippingDefault: 'Internationaler Versand verfügbar',
+        noShipping: 'Kein Versand',
+        shippingOnRequest: 'Internationaler Versand auf Anfrage möglich',
+        partnerPrefix: (p) => `Partner: ${p}`,
+        takeHomeLine1: 'Nimm ein Stück',
+        takeHomeLine2: 'Marokko mit heim ♡',
+        nearbyTitle: 'Rund um das Geschäft',
+        nearbySubtitle: 'Orte in der Nähe',
+        minWalk: (m) => `${m} Min. zu Fuß`,
+        minDrive: (m) => `${m} Min. Fahrt`,
+        faqSubtitleArtisan: 'Geprüfte Antworten zu Preisen, Kartenzahlung, Versand und Echtheit',
+        faqSubtitleEssentials: 'Geprüfte Antworten zu Öffnungszeiten, Zahlung und Erreichbarkeit',
+        bestPrefix: (t) => `Ideal: ${t}`,
+      },
+      wayfinder: {
+        title: 'Medina-Wegweiser',
+        subtitle: 'In engen Gassen springt das GPS oft — orientiere dich an diesen Landmarken.',
+        landmarkLabel: 'Haupt-Orientierungspunkt',
+        what3wordsLabel: 'what3words',
+        nearbyLandmarksLabel: 'Nahe Ankerpunkte',
+        stepsTitle: 'Wegbeschreibung Schritt für Schritt',
+      },
+      makerAuth: {
+        title: 'Echtheitssiegel & Werkstattgeschichte',
+        titleEssentials: 'Shop-Details & Rückgabe',
+        subtitle: 'Anerkannte Gütesiegel, Tradition der Werkstatt und Umtauschregeln.',
+        subtitleEssentials: 'Wichtige Hinweise zu Größe, Besucherandrang und Umtausch.',
+        verifiedSealsLabel: 'Geprüfte Siegel',
+        ownerLabel: 'Inhaber & Meister',
+        establishedLabel: (y) => `Seit ${y}`,
+        returnPolicyLabel: 'Rückgabe & Umtausch',
+        insiderTipLabel: 'Insidertipp',
+        atmosphereLabel: 'Atmosphäre',
+        storeSizeLabel: 'Ladengröße',
+        crowdLabel: 'Besucheraufkommen',
+        browseStyleLabel: 'Einkaufsgefühl',
+        noPressureTag: 'Ohne Kaufdruck',
+        storeSizes: {
+          boutique: 'Kleine Boutique',
+          medium: 'Mittelgroßes Geschäft',
+          large: 'Großer Showroom',
+          'department-store': 'Mehrstöckig',
+        },
+        crowdLevels: {
+          quiet: 'Ruhig & entspannt',
+          moderate: 'Angenehm belebt',
+          busy: 'Lebhaft',
+        },
+      },
+      seals: {
+        label_artisanat: {
+          name: 'Label National Artisanat',
+          desc: 'Staatliches Qualitätssiegel Marokkos für traditionelle Handwerkskunst.',
+        },
+        wfto: {
+          name: 'World Fair Trade (WFTO)',
+          desc: 'Garantiert faire Entlohnung und transparente Kooperativen-Standards.',
+        },
+        zellige_de_fes: {
+          name: 'Zellige de Fès (g.g.A.)',
+          desc: 'Geschützte Herkunftsangabe für handgeschlagene Fez-Zellige-Fliesen.',
+        },
+        anou: {
+          name: 'Anou-Kooperative',
+          desc: 'Direkt von Kunsthandwerkern geführtes Netzwerk ohne Zwischenhändler.',
+        },
+        maalem_certified: {
+          name: 'Maâlem-Meistersiegel',
+          desc: 'Gefertigt von oder unter Leitung eines anerkannten marokkanischen Meisters.',
+        },
+      },
+      bargain: {
+        title: 'Fair-Preis- & Verhandlungshelfer',
+        subtitle: 'Behalte den Überblick mit lokalen Dirham-Richtwerten und höflichen Darija-Sätzen.',
+        counterTargetLabel: 'Richtwert Gegenangebot',
+        typicalMarkupLabel: 'Üblicher Einstiegsaufschlag',
+        etiquetteLabel: 'Verhaltenstipp',
+        defaultCounterPct: '45–60 % des Erstpreises',
+        defaultEtiquette: 'Lächeln, Budget ruhig nennen und bei Bedarf freundlich weitergehen.',
+        quickBenchmarksTitle: 'Richtwerte vor Ort',
+        phrasesTitle: '4 höfliche Darija-Sätze',
+        phrases: [
+          { darijaLatin: 'Bsh-hal hada?', darijaArabic: 'بشحال هذا؟', meaning: 'Wie viel kostet das?' },
+          { darijaLatin: 'Ghali shwiya', darijaArabic: 'غالي شوية', meaning: 'Etwas zu teuer' },
+          { darijaLatin: 'Akhir taman?', darijaArabic: 'آخر ثمن؟', meaning: 'Letzter Preis?' },
+          { darijaLatin: 'Shukran, ghadi nshouf', darijaArabic: 'شكراً، غادي نشوف', meaning: 'Danke, ich überlege es mir' },
+        ],
       },
     },
   },
@@ -3109,6 +4161,224 @@ export const PLACE_UI_I18N: Record<AppLanguage, PlaceUiCopy> = {
       locationBar: {
         title: 'الموقع',
         openExactLocation: 'فتح الموقع الدقيق',
+      },
+    },
+    shop: {
+      shopTypes: {
+        souk_stall: 'متجر في السوق التقليدي',
+        boutique: 'بوتيك',
+        cooperative: 'تعاونية',
+        mall_store: 'متجر في مركز تجاري',
+        pharmacy: 'صيدلية',
+        supermarket: 'متجر بقالة كبرى',
+        designer_atelier: 'ورشة مصمم',
+        concept_store: 'متجر إبداعي',
+        default: 'متجر تقليدي',
+      },
+      domains: {
+        artisan: 'الحرف والأسواق',
+        essentials: 'الاحتياجات اليومية',
+      },
+      pricingModels: {
+        fixed: 'أسعار ثابتة',
+        negotiable: 'قابل للتفاوض',
+        mixed: 'أسعار مختلطة',
+        market_price: 'سعر السوق',
+      },
+      pricingNotes: {
+        fixed: 'أسعار عادلة وثابتة دون الحاجة للمساومة.',
+        negotiable: 'التفاوض الودي جزء متوقع من تجربة الشراء هنا.',
+        mixed: 'بعض القطع بأسعار ثابتة وأخرى قابلة للتفاوض.',
+        market_price: 'الأسعار حسب السوق — يُنصح بالمقارنة قبل الشراء.',
+      },
+      priceLevels: {
+        budget: 'اقتصادي',
+        midRange: 'متوسط',
+        premium: 'ممتاز',
+        luxury: 'فاخر',
+      },
+      paymentNames: {
+        cash: 'نقداً',
+        visa: 'فيزا',
+        mastercard: 'ماستركارد',
+        contactless: 'الدفع اللاتلامسي',
+        card: 'بطاقة بنكية',
+      },
+      trustChips: {
+        verified: 'تم التحقق ميدانياً',
+        verifiedBadge: 'متجر موثق',
+        localFavorite: 'مفضل محلياً',
+        workshopVisitable: 'ورشة مفتوحة للزيارة',
+        worldShipping: 'شحن دولي',
+        domesticShipping: 'شحن متاح',
+        wheelchairAccessible: 'مهيأ للكراسي المتحركة',
+        noPressure: 'تصفح بدون ضغط',
+      },
+      actions: {
+        visitWebsite: 'زيارة الموقع',
+        visitWebsiteTitle: 'زيارة الموقع الرسمي للمتجر',
+        whatsappInquiry: 'واتساب المتجر',
+        whatsappInquiryTitle: 'مراسلة المتجر عبر واتساب',
+        callShop: 'اتصال',
+        getDirections: 'الاتجاهات',
+        howToGetHere: 'كيفية الوصول',
+        howToGetSubtitle: 'طاكسي، حافلات وأبواب السوق',
+        howToGetTitle: 'معرفة تعريفة الطاكسي وأبواب جامع الفنا',
+        howToGetDrawerLabel: 'كيفية الوصول إلى هذا المتجر',
+        startFitCheck: 'اختبار الملاءمة',
+        startFitCheckTitle: 'تحقق مما إذا كان المتجر يناسب أسلوب تسوقك',
+        saveFavorites: 'حفظ في المفضلة',
+        savedFavorites: 'محفوظ في المفضلة',
+        compareShop: 'مقارنة',
+        comparedShop: 'في المقارنة',
+        locationTitle: 'الموقع',
+        openExactLocation: 'فتح الموقع الدقيق',
+        copyWhat3Words: 'نسخ',
+        copied: 'تم النسخ',
+      },
+      nav: {
+        worries: 'نقاط مهمة',
+        items: 'المنتجات',
+        wayfinder: 'دليل الوصول',
+        priceGuide: 'دليل الأسعار',
+        bargain: 'السعر العادل',
+        makerAuth: 'الاعتماد والقصة',
+        nearbyPay: 'الخريطة والدفع',
+        hours: 'الأوقات',
+        faq: 'أسئلة شائعة',
+        reviews: 'التقييمات',
+      },
+      sections: {
+        worriesTitle: 'أبرز التساؤلات قبل زيارتك!',
+        worriesSubtitle: 'إجابات صريحة لما يهم المتسوقين — موثقة ميدانياً دون تخمين.',
+        productsTitle: 'ماذا ستجد هنا',
+        productsSubtitleArtisan: 'تشكيلة مختارة من الحرف والمنتجات المغربية الأصيلة.',
+        productsSubtitleEssentials: 'مستلزمات يومية عملية أو صيدلية أو مواد غذائية موثوقة.',
+        highlightsTitle: 'لماذا تزوره؟',
+        localFavoriteName: 'وجهة محلية مفضلة',
+        localFavoriteDesc: 'يقصده السكان المحليون وليس السياح فقط.',
+        liveWorkshopName: 'ورشة حية',
+        liveWorkshopDesc: 'شاهد الحرفيين أثناء صناعة القطع يدوياً.',
+        verifiedName: 'متجر موثق',
+        verifiedDesc: 'تم التحقق من بياناته وموقعه على أرض الواقع.',
+        bestTimeName: 'أفضل وقت للزيارة',
+        noPressureName: 'تسوق بدون إلحاح',
+        noPressureDesc: 'أجواء مريحة للتصفح بعيداً عن الإلحاح في البيع.',
+        essentialsQuickName: 'عملي وواضح',
+        essentialsQuickDesc: 'خيار موثوق للاحتياجات اليومية بأسعار واضحة.',
+        priceGuideTitle: 'دليل الأسعار والقطع الشائعة',
+        priceGuideSubtitle: 'تقديرات موثقة بالدرهم المغربي (MAD) داخل هذا المتجر.',
+        carryOnSafe: 'مناسب لحقيبة اليد',
+        fragile: 'قابل للكسر — يُحزم بعناية',
+        pricingLedgerEyebrow: 'التسعير والدفع',
+        shopPolicy: 'سياسة المتجر',
+        pricingPolicy: 'سياسة الأسعار',
+        paymentMethods: 'طرق الدفع',
+        cashOnlySuffix: ' فقط',
+        cardsAcceptedSuffix: ' · البطاقات مقبولة',
+        cashLabel: 'نقداً',
+        openingHours: 'ساعات العمل',
+        hoursUnconfirmed: 'الساعات غير مؤكدة',
+        closedToday: 'مغلق اليوم',
+        openNow: 'مفتوح الآن',
+        closesAt: (t) => `مفتوح الآن · يغلق ${t}`,
+        closedOpensAt: (t) => `مغلق · يفتح ${t}`,
+        closedOpensTomorrow: (t) => `مغلق · يفتح غداً ${t}`,
+        morning: 'صباحاً',
+        closedLabel: 'مغلق',
+        middayClosure: (r) => `استراحة منتصف اليوم: ${r}`,
+        fridayNote: (h) => `توقف صلاة الجمعة: ${h}`,
+        ramadanNote: (h) => `مواعيد رمضان: ${h}`,
+        languagesSpoken: 'اللغات المتداولة',
+        staffAssistance: 'فريق العمل متاح للمساعدة',
+        shippingEyebrow: 'الشحن',
+        shippingDefault: 'الشحن الدولي متاح',
+        noShipping: 'لا يتوفر الشحن',
+        shippingOnRequest: 'يرتب الشحن الدولي عند الطلب',
+        partnerPrefix: (p) => `شركة الشحن: ${p}`,
+        takeHomeLine1: 'خذ قطعة من',
+        takeHomeLine2: 'المغرب معك للبيت ♡',
+        nearbyTitle: 'حول المتجر',
+        nearbySubtitle: 'أماكن قريبة',
+        minWalk: (m) => `${m} د مشياً`,
+        minDrive: (m) => `${m} د بالسيارة`,
+        faqSubtitleArtisan: 'إجابات موثقة حول الأسعار وطرق الدفع والشحن وأصالة الحرف',
+        faqSubtitleEssentials: 'إجابات موثقة حول أوقات العمل وطرق الدفع وسهولة الوصول',
+        bestPrefix: (t) => `الأفضل: ${t}`,
+      },
+      wayfinder: {
+        title: 'دليل الوصول في المدينة العتيقة',
+        subtitle: 'تتشتت إشارة الخرائط داخل الأزقة الضيقة — اتبع هذه المعالم الواضحة.',
+        landmarkLabel: 'أقرب معلم رئيسي',
+        what3wordsLabel: 'what3words',
+        nearbyLandmarksLabel: 'معالم قريبة',
+        stepsTitle: 'خطوات الوصول داخل الأزقة',
+      },
+      makerAuth: {
+        title: 'علامات الأصالة وقصة الصانع',
+        titleEssentials: 'تفاصيل المتجر والسياسات',
+        subtitle: 'الاعتمادات الحرفية، تاريخ الورشة، وشروط الاستبدال والإرجاع.',
+        subtitleEssentials: 'معلومات عملية عن المتجر والازدحام وشروط الإرجاع.',
+        verifiedSealsLabel: 'اعتمادات موثقة',
+        ownerLabel: 'الصانع أو المالك',
+        establishedLabel: (y) => `تأسس ${y}`,
+        returnPolicyLabel: 'سياسة الإرجاع والاستبدال',
+        insiderTipLabel: 'نصيحة للمتسوق',
+        atmosphereLabel: 'الأجواء',
+        storeSizeLabel: 'مساحة المتجر',
+        crowdLabel: 'مستوى الازدحام',
+        browseStyleLabel: 'أسلوب التسوق',
+        noPressureTag: 'بدون ضغط للشراء',
+        storeSizes: {
+          boutique: 'بوتيك صغير',
+          medium: 'متجر متوسط',
+          large: 'معرض واسع',
+          'department-store': 'متجر متعدد الطوابق',
+        },
+        crowdLevels: {
+          quiet: 'هادئ ومريح',
+          moderate: 'إقبال معتدل',
+          busy: 'حيوي ومزدحم',
+        },
+      },
+      seals: {
+        label_artisanat: {
+          name: 'العلامة الوطنية للصناعة التقليدية',
+          desc: 'شارة جودة رسمية تؤكد الحرفة المغربية التقليدية والمواد المحلية.',
+        },
+        wfto: {
+          name: 'التجارة العادلة العالمية (WFTO)',
+          desc: 'التزام بأجر عادل للحرفيين وظروف عمل آمنة وشفافة.',
+        },
+        zellige_de_fes: {
+          name: 'زليج فاس المحمي',
+          desc: 'مؤشر جغرافي محمي يضمن الزليج الفاسي المنحوت يدوياً.',
+        },
+        anou: {
+          name: 'تعاونية أنو للحرفيين',
+          desc: 'منصة يديرها الحرفيون مباشرة دون وسطاء.',
+        },
+        maalem_certified: {
+          name: 'اعتماد المعلم الحرفي',
+          desc: 'مصنوع على يد أو بإشراف معلم حرفي مغربي متمرس.',
+        },
+      },
+      bargain: {
+        title: 'مرافق السعر العادل والمساومة',
+        subtitle: 'تفاوض بهدوء بالاعتماد على الأسعار المرجعية بالدرهم وعبارات دارجة لطيفة.',
+        counterTargetLabel: 'السعر المقترح للتفاوض',
+        typicalMarkupLabel: 'الزيادة الافتتاحية الشائعة',
+        etiquetteLabel: 'أدب التعامل',
+        defaultCounterPct: '45–60٪ من السعر الأولي',
+        defaultEtiquette: 'ابتسم، اذكر ميزانيتك بهدوء، واشكر البائع بلطف إذا لم يناسبك السعر.',
+        quickBenchmarksTitle: 'أسعار استرشادية في المتجر',
+        phrasesTitle: '4 عبارات مفيدة بالدارجة',
+        phrases: [
+          { darijaLatin: 'Bsh-hal hada?', darijaArabic: 'بشحال هذا؟', meaning: 'كم سعر هذا؟' },
+          { darijaLatin: 'Ghali shwiya', darijaArabic: 'غالي شوية', meaning: 'سعره مرتفع قليلاً' },
+          { darijaLatin: 'Akhir taman?', darijaArabic: 'آخر ثمن؟', meaning: 'ما هو السعر النهائي؟' },
+          { darijaLatin: 'Shukran, ghadi nshouf', darijaArabic: 'شكراً، غادي نشوف', meaning: 'شكراً، سأفكر بالأمر' },
+        ],
       },
     },
   },

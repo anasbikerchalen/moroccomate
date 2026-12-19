@@ -5,6 +5,7 @@ import { useEffect, useMemo } from 'react';
 import { useExploreStore } from '../../../state/exploreStore';
 import { ARCHETYPE_METADATA } from '../../../data/explore/archetypes';
 import { TAG_REGISTRY } from '../../../listings/things/tags';
+import { getShopDomain } from '../../../engine/shopTagRules';
 
 interface FilterItemOption {
   id: string;
@@ -69,9 +70,10 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
     const foodStyles = Array.isArray(item.foodStyles) ? item.foodStyles : [];
     const amenities = Array.isArray(item.amenities) ? item.amenities : [];
     const experienceTypes = Array.isArray(item.experienceTypes) ? item.experienceTypes : [];
+    const productCategories = Array.isArray(item.productCategories) ? item.productCategories : [];
 
     const pool = [
-      ...tags, ...vibeTags, ...affinities, ...foodStyles, ...amenities, ...experienceTypes,
+      ...tags, ...vibeTags, ...affinities, ...foodStyles, ...amenities, ...experienceTypes, ...productCategories,
       item.type, item.category, item.cuisine, item.neighborhood, item.locationSummary
     ].filter(Boolean).map((t: any) => String(t).toLowerCase());
 
@@ -79,9 +81,30 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       (item.description && String(item.description).toLowerCase().includes(target));
   };
 
+  const hasCardsAccepted = (item: any): boolean => {
+    if (tagMatchesItem(item, 'cards-accepted')) return true;
+    const methods = Array.isArray(item.paymentMethods) ? item.paymentMethods : [];
+    return methods.some((m: string) =>
+      ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'card'].includes(String(m).toLowerCase())
+    );
+  };
+
+  const matchesBudgetVibe = (item: any, vibeId: string): boolean => {
+    if (isShopping) {
+      const level = String(item.priceLevel || '').toLowerCase();
+      if (vibeId === 'price-budget') return level === 'budget' || tagMatchesItem(item, vibeId);
+      if (vibeId === 'price-mid') return level === 'mid-range' || tagMatchesItem(item, vibeId);
+      if (vibeId === 'price-premium') return level === 'premium' || level === 'luxury' || tagMatchesItem(item, vibeId);
+    }
+    return tagMatchesItem(item, vibeId);
+  };
+
   // Compute live match count for current filter selection
   const liveMatchCount = useMemo(() => {
     return items.filter(item => {
+      if (isShopping && (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials')) {
+        if (getShopDomain(item) !== filters.shopDomain) return false;
+      }
       if (filters.isVegetarian && !item.isVegetarianFriendly) return false;
       if (filters.isHalal && !item.isHalal) return false;
       if (filters.servesAlcohol && !item.servesAlcohol) return false;
@@ -91,9 +114,11 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       if (filters.isWheelchairAccessible && !(item.isWheelchairAccessible || (item.vibeTags && item.vibeTags.includes('step-free')))) return false;
       if (filters.isVerified && !item.isVerified) return false;
       if (filters.isFixedPrice && item.pricingModel !== 'fixed') return false;
-      if (filters.isNoHassle && item.pricingModel !== 'fixed') return false;
-      if (filters.isWorkshop && !tagMatchesItem(item, 'workshop')) return false;
-      if (filters.isLocalFav && !tagMatchesItem(item, 'local-favorite')) return false;
+      if (filters.isNoHassle && !(item.pricingModel === 'fixed' || item.hasNoPressure === true || item.isLocalFavorite === true)) return false;
+      if (filters.isWorkshop && !(item.workshopVisitable === true || tagMatchesItem(item, 'workshop'))) return false;
+      if (filters.isLocalFav && !(item.isLocalFavorite === true || tagMatchesItem(item, 'local-favorite'))) return false;
+      if (filters.acceptsCards && !hasCardsAccepted(item)) return false;
+      if (filters.hasShipping && !item.shipping?.available) return false;
 
       if (filters.rating > 0) {
         const r = item.googleRating || item.rating || 0;
@@ -101,7 +126,9 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       }
 
       if (filters.vibes && filters.vibes.length > 0) {
-        const matchesAll = filters.vibes.every((v: string) => tagMatchesItem(item, v));
+        const matchesAll = filters.vibes.every((v: string) =>
+          v.startsWith('price-') ? matchesBudgetVibe(item, v) : tagMatchesItem(item, v)
+        );
         if (!matchesAll) return false;
       }
 
@@ -111,7 +138,7 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
 
       return true;
     }).length;
-  }, [items, filters, archetype]);
+  }, [items, filters, archetype, isShopping]);
 
   // ── Column 1: Must-Have Amenities by Category ──
   const amenityOptions = useMemo(() => {
@@ -143,9 +170,11 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       return [
         { id: 'isFixedPrice', label: 'Fixed Price (No Haggling)', icon: '🏷️', isFlag: true, active: !!filters.isFixedPrice, count: countForFilter(i => i.pricingModel === 'fixed'), toggle: () => updateFilter('isFixedPrice', !filters.isFixedPrice) },
         { id: 'isVerified', label: 'Verified Authentic', icon: '🛡️', isFlag: true, active: !!filters.isVerified, count: countForFilter(i => i.isVerified === true), toggle: () => updateFilter('isVerified', !filters.isVerified) },
-        { id: 'isNoHassle', label: 'Low Pressure Experience', icon: '😌', isFlag: true, active: !!filters.isNoHassle, count: countForFilter(i => i.pricingModel === 'fixed'), toggle: () => updateFilter('isNoHassle', !filters.isNoHassle) },
-        { id: 'isWorkshop', label: 'Live Master Craftsman', icon: '🔨', isFlag: true, active: !!filters.isWorkshop, count: countForFilter(i => tagMatchesItem(i, 'workshop')), toggle: () => updateFilter('isWorkshop', !filters.isWorkshop) },
-        { id: 'isLocalFav', label: 'Local Favorite', icon: '❤️', isFlag: true, active: !!filters.isLocalFav, count: countForFilter(i => tagMatchesItem(i, 'local-favorite')), toggle: () => updateFilter('isLocalFav', !filters.isLocalFav) },
+        { id: 'isNoHassle', label: 'Low Pressure Experience', icon: '😌', isFlag: true, active: !!filters.isNoHassle, count: countForFilter(i => i.pricingModel === 'fixed' || i.hasNoPressure === true || i.isLocalFavorite === true), toggle: () => updateFilter('isNoHassle', !filters.isNoHassle) },
+        { id: 'isWorkshop', label: 'Live Master Craftsman', icon: '🔨', isFlag: true, active: !!filters.isWorkshop, count: countForFilter(i => i.workshopVisitable === true || tagMatchesItem(i, 'workshop')), toggle: () => updateFilter('isWorkshop', !filters.isWorkshop) },
+        { id: 'isLocalFav', label: 'Local Favorite', icon: '❤️', isFlag: true, active: !!filters.isLocalFav, count: countForFilter(i => i.isLocalFavorite === true || tagMatchesItem(i, 'local-favorite')), toggle: () => updateFilter('isLocalFav', !filters.isLocalFav) },
+        { id: 'acceptsCards', label: 'Cards Accepted', icon: '💳', isFlag: true, active: !!filters.acceptsCards, count: countForFilter(i => hasCardsAccepted(i)), toggle: () => updateFilter('acceptsCards', !filters.acceptsCards) },
+        { id: 'hasShipping', label: 'Shipping Available', icon: '📦', isFlag: true, active: !!filters.hasShipping, count: countForFilter(i => i.shipping?.available === true), toggle: () => updateFilter('hasShipping', !filters.hasShipping) },
         { id: 'cooperative', label: 'Women Cooperative', icon: '🤝', isFlag: false, active: (filters.vibes || []).includes('cooperative'), count: countForFilter(i => tagMatchesItem(i, 'cooperative')), toggle: () => toggleVibe('cooperative') },
       ];
     }
@@ -230,6 +259,9 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       isNoHassle: false,
       isWorkshop: false,
       isLocalFav: false,
+      shopDomain: 'all',
+      acceptsCards: false,
+      hasShipping: false,
     });
   };
 
@@ -370,13 +402,13 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
 
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { id: 'price-free', label: 'Free Access', icon: '🎟️' },
+                    ...(!isShopping ? [{ id: 'price-free', label: 'Free Access', icon: '🎟️' }] : []),
                     { id: 'price-budget', label: 'Budget ($)', icon: '💵' },
                     { id: 'price-mid', label: 'Balanced ($$)', icon: '💳' },
                     { id: 'price-premium', label: 'Luxury ($$$)', icon: '💎' },
                   ].map((p) => {
                     const isSelected = activeVibes.includes(p.id);
-                    const count = countForFilter(i => tagMatchesItem(i, p.id));
+                    const count = countForFilter(i => matchesBudgetVibe(i, p.id));
                     return (
                       <button
                         key={p.id}
@@ -389,7 +421,7 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
                         )}
                       >
                         <span className="truncate">{p.icon} {p.label}</span>
-                        <span className="text-[9px] text-stone-400">{count}</span>
+                        <span className="text-[9px] text-stone-400 tabular-nums">{count}</span>
                       </button>
                     );
                   })}

@@ -357,6 +357,38 @@ export function localizeListing<T extends Record<string, any>>(
     topOverlay.menu = mergeMenuOverride(listing.menu, override.menu, lang);
   }
 
+  // Shop-specific top-level fields
+  if (override.productCategories) topOverlay.productCategories = override.productCategories;
+  if (override.navSteps) topOverlay.navSteps = override.navSteps;
+  if (override.landmark) topOverlay.landmark = override.landmark;
+  if (override.distanceText) topOverlay.distanceText = override.distanceText;
+  if (override.returnPolicy) topOverlay.returnPolicy = override.returnPolicy;
+  if (override.atmosphere) topOverlay.atmosphere = override.atmosphere;
+  if (override.history) topOverlay.history = override.history;
+  if (override.ownerBio) topOverlay.ownerBio = override.ownerBio;
+  if (override.fridayHours) topOverlay.fridayHours = override.fridayHours;
+  if (override.ramadanHours) topOverlay.ramadanHours = override.ramadanHours;
+  if (override.reviewSummary) topOverlay.reviewSummary = override.reviewSummary;
+  if (override.shippingDetails && listing.shipping && typeof listing.shipping === 'object') {
+    topOverlay.shipping = { ...listing.shipping, details: override.shippingDetails };
+  }
+  if (override.haggleNote && listing.haggleGuide && typeof listing.haggleGuide === 'object') {
+    topOverlay.haggleGuide = { ...listing.haggleGuide, note: override.haggleNote };
+  }
+  if (Array.isArray(override.whatTheySell) && Array.isArray(listing.whatTheySell)) {
+    topOverlay.whatTheySell = listing.whatTheySell.map((entry: any, idx: number) => {
+      const ov = override.whatTheySell?.[idx];
+      if (!ov) return entry;
+      return {
+        ...entry,
+        ...(ov.item ? { item: ov.item } : {}),
+        ...(ov.range ? { range: ov.range } : {}),
+        ...(ov.priceEstimate ? { priceEstimate: ov.priceEstimate } : {}),
+        ...(ov.unit ? { unit: ov.unit } : {}),
+      };
+    });
+  }
+
   const nextTopWorries = listing.worries
     ? mergeWorries(listing.worries, override.worries)
     : undefined;

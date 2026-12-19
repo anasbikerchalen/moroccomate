@@ -68,6 +68,13 @@ export interface TranslatableMenuOverride {
   sections?: TranslatableMenuSectionOverride[];
 }
 
+export interface TranslatableShopPriceItemOverride {
+  item?: string;
+  range?: string;
+  priceEstimate?: string;
+  unit?: string;
+}
+
 export interface ListingLocaleOverride {
   description?: string;
   short_description?: string;
@@ -101,6 +108,21 @@ export interface ListingLocaleOverride {
   neighborhoodDistances?: TranslatableNeighborhoodDistanceOverride[];
   reviewHighlights?: TranslatableReviewHighlightsOverride;
   menu?: TranslatableMenuOverride;
+  // Shop-specific translatable fields
+  productCategories?: string[];
+  whatTheySell?: TranslatableShopPriceItemOverride[];
+  navSteps?: string[];
+  landmark?: string;
+  distanceText?: string;
+  returnPolicy?: string;
+  atmosphere?: string;
+  history?: string;
+  ownerBio?: string;
+  fridayHours?: string;
+  ramadanHours?: string;
+  reviewSummary?: string;
+  shippingDetails?: string;
+  haggleNote?: string;
 }
 
 export type CityCategoryLangTranslations = Record<string, ListingLocaleOverride>;

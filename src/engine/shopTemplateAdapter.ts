@@ -4,41 +4,74 @@
  * ---------------------------------------------------------------
  * Converts every existing ShopListing (hand-collected, real data — never
  * regenerated) into the template's ShopListing shape:
- *   shop_type, media (2-tier image system), product_categories,
- *   highlights, nearby_places (proximity engine minimap), pricing,
+ *   shop_domain, shop_type, medina_nav, product_categories, price_guide,
+ *   highlights, authenticity_seals, maker_details, nearby_places, pricing,
  *   payment, opening_hours schedule, languages, shipping, visibility.
  */
-import type { ShopListing, ShopType, ProductCategory, ShopHighlight, ShopNearbyPlace, ShopMedia, ShopPayment, ShopPricing, ShopOpeningHours, ShopOpeningHourDay, Language, ShopShipping, ShopSectionVisibility } from '../types/shop';
+import type {
+  ShopListing,
+  ShopType,
+  ProductCategory,
+  ShopHighlight,
+  ShopNearbyPlace,
+  ShopMedia,
+  ShopPayment,
+  ShopPricing,
+  ShopPricingType,
+  ShopOpeningHours,
+  ShopOpeningHourDay,
+  Language,
+  ShopShipping,
+  ShopSectionVisibility,
+  ShopMedinaNavigation,
+  ShopMakerDetails,
+  ShopPriceGuideItem,
+} from '../types/shop';
+import type { AuthenticitySeal, ShopDomain } from '../listings/types';
 import { computePoiNearbyPlaces } from './proximityEngine';
 import { cityMap } from '../data/cities';
 import { resolveShopWorries } from '../utils/shopWorriesResolver';
+import { getPlaceUiCopy, localizeCityName, localizeDayName, localizeLanguageSpoken } from '../data/placeUiI18n';
+import type { AppLanguage } from '../utils/localeRouting';
 
-// ---------------------------------------------------------------
-// Shop type mapping (old type string → template shop_type object)
-// ---------------------------------------------------------------
-const SHOP_TYPE_MAP: Record<string, ShopType> = {
-  souk_stall: { id: 'souk_stall', name: 'Souk Stall', icon: 'souk' },
-  boutique: { id: 'boutique', name: 'Boutique', icon: 'shopping-bag' },
-  cooperative: { id: 'cooperative', name: 'Cooperative', icon: 'artisan-hands' },
-  mall_store: { id: 'mall_store', name: 'Mall Store', icon: 'shopping-bag' },
-  pharmacy: { id: 'pharmacy', name: 'Pharmacy', icon: 'shopping-bag' },
-  supermarket: { id: 'supermarket', name: 'Supermarket', icon: 'shopping-bag' },
-  designer_atelier: { id: 'designer_atelier', name: 'Designer Atelier', icon: 'traditional-craft' },
-  concept_store: { id: 'concept_store', name: 'Concept Store', icon: 'handmade' }
+const SHOP_TYPE_ICON_MAP: Record<string, string> = {
+  souk_stall: 'souk',
+  boutique: 'shopping-bag',
+  cooperative: 'artisan-hands',
+  mall_store: 'shopping-bag',
+  pharmacy: 'shopping-bag',
+  supermarket: 'shopping-bag',
+  designer_atelier: 'traditional-craft',
+  concept_store: 'handmade',
 };
 
-function mapShopType(type?: string): ShopType {
-  return SHOP_TYPE_MAP[(type || '').toLowerCase()] || {
-    id: 'boutique', name: 'Artisan Shop', icon: 'traditional-craft'
+export function resolveShopDomain(listing: any): ShopDomain {
+  if (listing?.shopDomain === 'essentials' || listing?.shopDomain === 'artisan') {
+    return listing.shopDomain;
+  }
+  const type = String(listing?.type || '').toLowerCase();
+  return type === 'pharmacy' || type === 'supermarket' ? 'essentials' : 'artisan';
+}
+
+function mapShopType(type?: string, lang: AppLanguage = 'en'): ShopType {
+  const ui = getPlaceUiCopy(lang);
+  const key = (type || '').toLowerCase();
+  return {
+    id: key || 'boutique',
+    name: ui.shop.shopTypes[key] || ui.shop.shopTypes.default,
+    icon: SHOP_TYPE_ICON_MAP[key] || 'traditional-craft',
   };
 }
 
 /** City display name from the site's own city registry. */
-export function getShopCityName(cityId?: string): string {
+export function getShopCityName(cityId?: string, lang: AppLanguage = 'en'): string {
   const city = cityId ? cityMap[cityId] : null;
-  if (city?.name) return String(city.name);
-  if (!cityId) return 'Morocco';
-  return cityId.charAt(0).toUpperCase() + cityId.slice(1).replace(/_/g, ' ');
+  const rawName = city?.name
+    ? String(city.name)
+    : !cityId
+      ? 'Morocco'
+      : cityId.charAt(0).toUpperCase() + cityId.slice(1).replace(/_/g, ' ');
+  return lang === 'en' ? rawName : localizeCityName(cityId || rawName, rawName, lang);
 }
 
 /** City center coordinates from the site's own city registry. */
@@ -50,10 +83,6 @@ export function getShopCityCenter(cityId?: string): { lat: number; lng: number }
   return { lat: 31.6295, lng: -7.9811 };
 }
 
-// ---------------------------------------------------------------
-// Media — no hosted images: the shop hero is a decorative gradient
-// panel with a "View photos on Google Maps" link (ShopHeader).
-// ---------------------------------------------------------------
 function deriveMedia(_listing: any): ShopMedia[] {
   return [];
 }
@@ -62,16 +91,16 @@ function deriveMedia(_listing: any): ShopMedia[] {
 // Product categories — from collected strings, icons from the library
 // ---------------------------------------------------------------
 const PRODUCT_ICON_MAP: [RegExp, string][] = [
-  [/leather|babouche|slipper|shoe|wallet|belt|bag/i, 'leather'],
-  [/rug|carpet/i, 'rug'],
-  [/ceramic|pottery|tagine|zellige/i, 'pottery'],
-  [/spice|herb|ras el hanout/i, 'spices'],
-  [/argan|oil|cosmetic/i, 'argan-oil'],
-  [/jewel/i, 'jewelry'],
-  [/souvenir|gift/i, 'souvenirs'],
-  [/wood|cedar|thuya/i, 'traditional-craft'],
-  [/textile|fabric|wool/i, 'rug'],
-  [/lantern|lamp|brass|metal/i, 'traditional-craft']
+  [/leather|babouche|slipper|shoe|wallet|belt|bag|cuir|maroquinerie/i, 'leather'],
+  [/rug|carpet|tapis|alfombra|teppich/i, 'rug'],
+  [/ceramic|pottery|tagine|zellige|céramique|cerámica|keramik/i, 'pottery'],
+  [/spice|herb|ras el hanout|épice|especia|gewürz/i, 'spices'],
+  [/argan|oil|cosmetic|huile|aceite|öl/i, 'argan-oil'],
+  [/jewel|bijou|joyer|schmuck/i, 'jewelry'],
+  [/souvenir|gift|cadeau|regalo|geschenk/i, 'souvenirs'],
+  [/wood|cedar|thuya|bois|madera|holz/i, 'traditional-craft'],
+  [/textile|fabric|wool|tissu|tejido|stoff/i, 'rug'],
+  [/lantern|lamp|brass|metal|lanterne|lámpara|laterne/i, 'traditional-craft'],
 ];
 
 function deriveProductCategories(listing: any): ProductCategory[] {
@@ -82,34 +111,167 @@ function deriveProductCategories(listing: any): ProductCategory[] {
       id: `pc-${i}`,
       name: String(name),
       icon: matched ? matched[1] : 'handmade',
-      display_order: i + 1
+      display_order: i + 1,
     };
   });
 }
 
 // ---------------------------------------------------------------
-// Highlights — derived from what the shop really has
+// Price Guide — structured dirham items & packing metadata
 // ---------------------------------------------------------------
-function deriveHighlights(listing: any): ShopHighlight[] {
+function derivePriceGuide(listing: any): ShopPriceGuideItem[] {
+  if (!Array.isArray(listing?.whatTheySell)) return [];
+  return listing.whatTheySell
+    .filter((entry: any) => entry && typeof entry.item === 'string' && entry.item.trim().length > 0)
+    .map((entry: any) => ({
+      item: String(entry.item),
+      range: entry.range ? String(entry.range) : undefined,
+      priceEstimate: entry.priceEstimate ? String(entry.priceEstimate) : undefined,
+      minMad: typeof entry.minMad === 'number' ? entry.minMad : undefined,
+      maxMad: typeof entry.maxMad === 'number' ? entry.maxMad : undefined,
+      unit: entry.unit ? String(entry.unit) : undefined,
+      carryOnSafe: typeof entry.carryOnSafe === 'boolean' ? entry.carryOnSafe : undefined,
+      fragile: typeof entry.fragile === 'boolean' ? entry.fragile : undefined,
+    }));
+}
+
+// ---------------------------------------------------------------
+// Highlights — domain-aware & localized
+// ---------------------------------------------------------------
+function deriveHighlights(listing: any, domain: ShopDomain, lang: AppLanguage): ShopHighlight[] {
+  const ui = getPlaceUiCopy(lang).shop.sections;
   const highlights: ShopHighlight[] = [];
+
+  if (domain === 'essentials') {
+    highlights.push({
+      id: 'hl-essentials',
+      name: ui.essentialsQuickName,
+      icon: 'payment',
+      description: ui.essentialsQuickDesc,
+      display_order: 1,
+    });
+    if (listing?.isVerified) {
+      highlights.push({
+        id: 'hl-verified',
+        name: ui.verifiedName,
+        icon: 'payment',
+        description: ui.verifiedDesc,
+        display_order: 2,
+      });
+    }
+    if (listing?.bestTimeToVisit) {
+      highlights.push({
+        id: 'hl-besttime',
+        name: ui.bestTimeName,
+        icon: 'clock',
+        description: String(listing.bestTimeToVisit),
+        display_order: 3,
+      });
+    }
+    return highlights.slice(0, 4);
+  }
+
   if (listing?.isLocalFavorite) {
-    highlights.push({ id: 'hl-local', name: 'Local favorite', icon: 'traditional-craft', description: 'Frequented by the local community, not just tourists.', display_order: 1 });
+    highlights.push({
+      id: 'hl-local',
+      name: ui.localFavoriteName,
+      icon: 'traditional-craft',
+      description: ui.localFavoriteDesc,
+      display_order: 1,
+    });
   }
   if (listing?.workshopVisitable) {
-    highlights.push({ id: 'hl-workshop', name: 'Live workshop', icon: 'artisan-hands', description: 'Watch artisans craft their products by hand.', display_order: 2 });
+    highlights.push({
+      id: 'hl-workshop',
+      name: ui.liveWorkshopName,
+      icon: 'artisan-hands',
+      description: ui.liveWorkshopDesc,
+      display_order: 2,
+    });
+  }
+  if (listing?.hasNoPressure || listing?.pricingModel === 'fixed') {
+    highlights.push({
+      id: 'hl-no-pressure',
+      name: ui.noPressureName,
+      icon: 'unique-souvenirs',
+      description: ui.noPressureDesc,
+      display_order: 3,
+    });
   }
   if (listing?.isVerified) {
-    highlights.push({ id: 'hl-verified', name: 'Verified shop', icon: 'payment', description: 'Physically verified with real-world details.', display_order: 3 });
+    highlights.push({
+      id: 'hl-verified',
+      name: ui.verifiedName,
+      icon: 'payment',
+      description: ui.verifiedDesc,
+      display_order: 4,
+    });
   }
-  (listing?.bestTimeToVisit ? [listing.bestTimeToVisit] : []).forEach((t: string) => {
-    highlights.push({ id: 'hl-besttime', name: 'Best time to visit', icon: 'clock', description: String(t), display_order: 4 });
-  });
+  if (listing?.bestTimeToVisit && highlights.length < 4) {
+    highlights.push({
+      id: 'hl-besttime',
+      name: ui.bestTimeName,
+      icon: 'clock',
+      description: String(listing.bestTimeToVisit),
+      display_order: 5,
+    });
+  }
   return highlights.slice(0, 4);
 }
 
 // ---------------------------------------------------------------
-// Nearby places — the minimap, computed by the proximity engine
-// from the shop's real coordinates + the verified city spot database
+// Medina Wayfinder & Maker Story
+// ---------------------------------------------------------------
+function deriveMedinaNav(listing: any): ShopMedinaNavigation | undefined {
+  const landmark = listing?.landmark ? String(listing.landmark).trim() : undefined;
+  const distanceText = listing?.distanceText ? String(listing.distanceText).trim() : undefined;
+  const what3words = listing?.what3words ? String(listing.what3words).trim() : undefined;
+  const navSteps = Array.isArray(listing?.navSteps)
+    ? listing.navSteps.map((s: any) => String(s || '').trim()).filter(Boolean)
+    : [];
+  const nearbyLandmarks = Array.isArray(listing?.nearbyLandmarks)
+    ? listing.nearbyLandmarks.map((s: any) => String(s || '').trim()).filter(Boolean)
+    : [];
+
+  if (!landmark && !distanceText && !what3words && navSteps.length === 0 && nearbyLandmarks.length === 0) {
+    return undefined;
+  }
+
+  return {
+    landmark,
+    distance_text: distanceText,
+    what3words,
+    nav_steps: navSteps,
+    nearby_landmarks: nearbyLandmarks.length > 0 ? nearbyLandmarks : undefined,
+  };
+}
+
+function deriveMakerDetails(listing: any): ShopMakerDetails | undefined {
+  const details: ShopMakerDetails = {
+    owner_name: listing?.ownerName ? String(listing.ownerName).trim() : undefined,
+    owner_bio: listing?.ownerBio ? String(listing.ownerBio).trim() : undefined,
+    established_year:
+      typeof listing?.establishedYear === 'number' && listing.establishedYear > 1700
+        ? listing.establishedYear
+        : undefined,
+    history: listing?.history ? String(listing.history).trim() : undefined,
+    return_policy: listing?.returnPolicy ? String(listing.returnPolicy).trim() : undefined,
+    tip: listing?.tip ? String(listing.tip).trim() : undefined,
+    atmosphere: listing?.atmosphere ? String(listing.atmosphere).trim() : undefined,
+    crowd_level: listing?.crowdLevel,
+    store_size: listing?.storeSize,
+    best_time_to_visit: listing?.bestTimeToVisit ? String(listing.bestTimeToVisit).trim() : undefined,
+    has_no_pressure: typeof listing?.hasNoPressure === 'boolean' ? listing.hasNoPressure : undefined,
+    workshop_visitable: typeof listing?.workshopVisitable === 'boolean' ? listing.workshopVisitable : undefined,
+    whatsapp_number: listing?.whatsappNumber ? String(listing.whatsappNumber).trim() : undefined,
+  };
+
+  const hasAny = Object.values(details).some((v) => v !== undefined && v !== '');
+  return hasAny ? details : undefined;
+}
+
+// ---------------------------------------------------------------
+// Nearby places — proximity engine minimap
 // ---------------------------------------------------------------
 const NEARBY_CATEGORY_MAP: Record<string, 'landmark' | 'square' | 'souk' | 'transport' | 'attraction'> = {
   Landmark: 'landmark',
@@ -120,7 +282,7 @@ const NEARBY_CATEGORY_MAP: Record<string, 'landmark' | 'square' | 'souk' | 'tran
   'Train Station': 'transport',
   'Bus Station': 'transport',
   Airport: 'transport',
-  Taxi: 'transport'
+  Taxi: 'transport',
 };
 
 const NEARBY_ICON_MAP: Record<string, string> = {
@@ -132,7 +294,7 @@ const NEARBY_ICON_MAP: Record<string, string> = {
   garden: 'garden',
   museum: 'landmark',
   plane: 'airport-shuttle',
-  beach: 'beach'
+  beach: 'beach',
 };
 
 function deriveNearbyPlaces(listing: any): ShopNearbyPlace[] {
@@ -151,47 +313,56 @@ function deriveNearbyPlaces(listing: any): ShopNearbyPlace[] {
     latitude: poi.latitude ?? listing.coordinates.lat,
     longitude: poi.longitude ?? listing.coordinates.lng,
     walking_minutes: poi.walking_time_minutes,
-    display_order: i + 1
+    travel_mode: poi.travel_mode,
+    travel_time_minutes: poi.travel_time_minutes,
+    display_order: i + 1,
   }));
 }
 
 // ---------------------------------------------------------------
 // Pricing & payment
 // ---------------------------------------------------------------
-function derivePricing(listing: any): ShopPricing {
-  const model = String(listing?.pricingModel || 'fixed').toLowerCase();
-  const pricingType = (model === 'negotiable' ? 'negotiable' : model === 'mixed' ? 'mixed' : 'fixed') as 'fixed' | 'negotiable' | 'mixed';
-  const notes: Record<string, string> = {
-    fixed: 'Fair, fixed prices — no haggling needed.',
-    negotiable: 'Friendly haggling is expected here.',
-    mixed: 'Some items are fixed price, others negotiable.',
-    market_price: 'Market prices apply — compare before buying.'
-  };
+function derivePricing(listing: any, lang: AppLanguage): ShopPricing {
+  const ui = getPlaceUiCopy(lang).shop;
+  const rawModel = String(listing?.pricingModel || 'fixed').toLowerCase();
+  const pricingType: ShopPricingType =
+    rawModel === 'negotiable' || rawModel === 'mixed' || rawModel === 'market_price'
+      ? rawModel
+      : 'fixed';
+
   return {
     pricing_type: pricingType,
-    title: undefined,
-    note: notes[model] || notes.fixed
+    title: ui.pricingModels[pricingType],
+    note: ui.pricingNotes[pricingType],
+    price_level: listing?.priceLevel,
+    haggle_guide: listing?.haggleGuide,
   };
 }
 
-function derivePayment(listing: any): ShopPayment {
+function derivePayment(listing: any, lang: AppLanguage): ShopPayment {
+  const ui = getPlaceUiCopy(lang).shop.paymentNames;
   const methods: string[] = Array.isArray(listing?.paymentMethods) ? listing.paymentMethods : ['cash'];
-  const cardLike = methods.some((m) => ['visa', 'mastercard', 'amex', 'credit_card', 'card', 'apple_pay', 'google_pay'].includes(String(m).toLowerCase()));
-  const mapped = methods.slice(0, 4).map((m) => {
+  const cardLike = methods.some((m) =>
+    ['visa', 'mastercard', 'amex', 'credit_card', 'card', 'apple_pay', 'google_pay'].includes(
+      String(m).toLowerCase()
+    )
+  );
+  const mapped = methods.slice(0, 5).map((m) => {
     const pm = String(m).toLowerCase();
-    if (pm === 'visa') return { id: 'visa', name: 'Visa', icon: 'visa' as const };
-    if (pm === 'mastercard') return { id: 'mastercard', name: 'Mastercard', icon: 'mastercard' as const };
-    if (pm === 'apple_pay' || pm === 'google_pay') return { id: 'contactless', name: 'Contactless', icon: 'contactless' as const };
-    if (pm === 'cash') return { id: 'cash', name: 'Cash', icon: 'cash' as const };
-    return { id: 'credit-card', name: 'Credit card', icon: 'credit-card' as const };
+    if (pm === 'visa') return { id: 'visa', name: ui.visa, icon: 'visa' as const };
+    if (pm === 'mastercard') return { id: 'mastercard', name: ui.mastercard, icon: 'mastercard' as const };
+    if (pm === 'apple_pay' || pm === 'google_pay') {
+      return { id: 'contactless', name: ui.contactless, icon: 'contactless' as const };
+    }
+    if (pm === 'cash') return { id: 'cash', name: ui.cash, icon: 'cash' as const };
+    return { id: 'credit-card', name: ui.card, icon: 'credit-card' as const };
   });
   return {
     cash_currency: 'MAD',
     cards_accepted: cardLike,
-    methods: mapped.length ? mapped : [{ id: 'cash', name: 'Cash', icon: 'cash' as const }]
+    methods: mapped.length ? mapped : [{ id: 'cash', name: ui.cash, icon: 'cash' as const }],
   };
 }
-
 
 // ---------------------------------------------------------------
 // Opening hours, languages, shipping
@@ -205,7 +376,7 @@ const DAY_MAP: Record<string, { dow: ShopOpeningHourDay['day_of_week']; label: s
   thu: { dow: 'thursday', label: 'Thursday', short: 'Thu' },
   fri: { dow: 'friday', label: 'Friday', short: 'Fri' },
   sat: { dow: 'saturday', label: 'Saturday', short: 'Sat' },
-  sun: { dow: 'sunday', label: 'Sunday', short: 'Sun' }
+  sun: { dow: 'sunday', label: 'Sunday', short: 'Sun' },
 };
 
 function expandDayKeys(dayStr: string): string[] {
@@ -234,56 +405,62 @@ function expandDayKeys(dayStr: string): string[] {
   return [singleKey];
 }
 
-export function deriveOpeningHours(listing: any): ShopOpeningHours {
+export function deriveOpeningHours(listing: any, lang: AppLanguage = 'en'): ShopOpeningHours {
+  const ui = getPlaceUiCopy(lang).shop.sections;
   const rows: { day: string; hours: string }[] = Array.isArray(listing?.openingHours) ? listing.openingHours : [];
   const byDow = new Map<string, ShopOpeningHourDay>();
-  let detectedSplitNote: string | undefined;
+  let detectedSplitRange: string | undefined;
 
   for (const row of rows) {
-    const rawHours = String(row?.hours || '');
-    const isClosed = /closed/i.test(rawHours);
+    const rawHours = String(row?.hours || '').trim();
+    const isClosed = /closed|fermé|ferme/i.test(rawHours);
     const times = rawHours.match(/(\d{1,2}:\d{2})/g) || [];
     const openTime = times[0] || '09:00';
     const closeTime = times.length >= 2 ? times[times.length - 1] : '19:00';
-    if (times.length >= 4 && !detectedSplitNote) {
-      detectedSplitNote = `Midday closure ${times[1]}–${times[2]}`;
+    if (times.length >= 4 && !detectedSplitRange) {
+      detectedSplitRange = `${times[1]}–${times[2]}`;
     }
 
     const keys = expandDayKeys(row?.day || '');
     for (const key of keys) {
       const dayInfo = DAY_MAP[key];
       if (dayInfo) {
+        const localizedFull = localizeDayName(dayInfo.label, lang);
         byDow.set(dayInfo.dow, {
           day_of_week: dayInfo.dow,
-          day_label: dayInfo.label,
-          short_label: dayInfo.short,
+          day_label: localizedFull,
+          short_label: lang === 'ar' ? localizedFull : localizedFull.slice(0, 3),
           is_closed: isClosed,
           open_time: openTime,
           close_time: closeTime,
+          raw_hours: rawHours || undefined,
         });
       } else {
-        byDow.set(String(row?.day || 'day'), {
+        const rawLabel = String(row?.day || 'Day');
+        const localized = localizeDayName(rawLabel, lang);
+        byDow.set(rawLabel, {
           day_of_week: 'monday',
-          day_label: String(row?.day || 'Day'),
-          short_label: String(row?.day || 'Day').slice(0, 3),
+          day_label: localized,
+          short_label: lang === 'ar' ? localized : localized.slice(0, 3),
           is_closed: isClosed,
           open_time: openTime,
           close_time: closeTime,
+          raw_hours: rawHours || undefined,
         });
       }
     }
   }
 
-  // If a shop provided range rows (e.g. Mon-Sat) covering multiple days cleanly, fill missing days as closed
   const hasCanonicalDays = DAY_ORDER.some((k) => byDow.has(DAY_MAP[k].dow));
   const schedule: ShopOpeningHourDay[] = hasCanonicalDays
     ? DAY_ORDER.map((k) => {
         const info = DAY_MAP[k];
+        const localizedFull = localizeDayName(info.label, lang);
         return (
           byDow.get(info.dow) || {
             day_of_week: info.dow,
-            day_label: info.label,
-            short_label: info.short,
+            day_label: localizedFull,
+            short_label: lang === 'ar' ? localizedFull : localizedFull.slice(0, 3),
             is_closed: true,
             open_time: '09:00',
             close_time: '19:00',
@@ -293,83 +470,153 @@ export function deriveOpeningHours(listing: any): ShopOpeningHours {
     : Array.from(byDow.values());
 
   const rawFriday = listing?.fridayHours ? String(listing.fridayHours).trim() : '';
+  const rawRamadan = listing?.ramadanHours ? String(listing.ramadanHours).trim() : '';
   const normalizeNote = (s: string) => s.toLowerCase().replace(/\s*[–—-]\s*/g, '-').replace(/\s+/g, ' ').trim();
   const isDuplicateSplitNote = Boolean(
-    detectedSplitNote &&
+    detectedSplitRange &&
       rawFriday &&
-      (normalizeNote(rawFriday).includes(normalizeNote(detectedSplitNote)) ||
-        normalizeNote(detectedSplitNote) === normalizeNote(rawFriday))
+      (normalizeNote(rawFriday).includes(normalizeNote(detectedSplitRange)) ||
+        normalizeNote(detectedSplitRange) === normalizeNote(rawFriday))
   );
 
   const notes = [
-    detectedSplitNote,
-    rawFriday && !isDuplicateSplitNote ? `Friday prayer pause: ${rawFriday}` : undefined,
+    detectedSplitRange ? ui.middayClosure(detectedSplitRange) : undefined,
+    rawFriday && !isDuplicateSplitNote ? ui.fridayNote(rawFriday) : undefined,
+    rawRamadan ? ui.ramadanNote(rawRamadan) : undefined,
   ].filter(Boolean);
 
   return {
     schedule,
     note: notes.length > 0 ? notes.join(' · ') : undefined,
+    friday_hours: rawFriday || undefined,
+    ramadan_hours: rawRamadan || undefined,
   };
 }
 
-function deriveLanguages(listing: any): Language[] {
+function deriveLanguages(listing: any, lang: AppLanguage): Language[] {
   const spoken: string[] = Array.isArray(listing?.languagesSpoken) ? listing.languagesSpoken : [];
-  return spoken.map((name, i) => ({ id: `lang-${i}`, name: String(name) }));
+  return spoken.map((name, i) => ({
+    id: `lang-${i}`,
+    name: localizeLanguageSpoken(String(name), lang) || String(name),
+  }));
 }
 
-function deriveShipping(listing: any): ShopShipping {
+function deriveShipping(listing: any, lang: AppLanguage): ShopShipping {
+  const ui = getPlaceUiCopy(lang).shop.sections;
   const shipping = listing?.shipping;
-  const partner = String(shipping?.partner || '').toLowerCase();
-  const international = shipping?.available === true && (partner === 'dhl' || partner === 'fedex' || partner === 'international');
+  const partnerRaw = shipping?.partner ? String(shipping.partner).toLowerCase() : undefined;
+  const partnerLabelMap: Record<string, string> = {
+    dhl: 'DHL',
+    fedex: 'FedEx',
+    la_poste: 'Poste Maroc',
+    shop_arranges: ui.shippingOnRequest,
+  };
+  const onRequest = Boolean(shipping?.onRequest || partnerRaw === 'shop_arranges');
+  const international =
+    shipping?.available === true &&
+    Boolean(shipping?.international || ['dhl', 'fedex', 'international', 'la_poste'].includes(partnerRaw || ''));
+
+  const partnerNote =
+    partnerRaw && partnerLabelMap[partnerRaw] && partnerRaw !== 'shop_arranges'
+      ? ui.partnerPrefix(partnerLabelMap[partnerRaw])
+      : undefined;
+
   return {
     available: shipping?.available === true,
     international,
-    on_request: false,
-    label: shipping?.details || (shipping?.available ? 'Shipping available' : 'No shipping')
+    on_request: onRequest,
+    partner: shipping?.partner,
+    label:
+      shipping?.details ||
+      (shipping?.available
+        ? onRequest
+          ? ui.shippingOnRequest
+          : ui.shippingDefault
+        : ui.noShipping),
+    note: partnerNote,
   };
 }
 
-// ---------------------------------------------------------------
-// Visibility flags — sections with no data hide cleanly
-// ---------------------------------------------------------------
-function deriveVisibility(listing: any, nearby: ShopNearbyPlace[], highlights: ShopHighlight[], products: ProductCategory[], languages: Language[], hasWorries: boolean, hasPriceGuide: boolean): ShopSectionVisibility {
+function deriveVisibility(
+  listing: any,
+  nearby: ShopNearbyPlace[],
+  highlights: ShopHighlight[],
+  products: ProductCategory[],
+  languages: Language[],
+  hasWorries: boolean,
+  hasPriceGuide: boolean,
+  medinaNav?: ShopMedinaNavigation,
+  makerDetails?: ShopMakerDetails,
+  seals?: AuthenticitySeal[],
+): ShopSectionVisibility {
   return {
     show_worries: hasWorries,
+    show_wayfinder: Boolean(medinaNav),
     show_products: Array.isArray(products) && products.length > 0,
     show_price_guide: hasPriceGuide,
     show_highlights: Array.isArray(highlights) && highlights.length > 0,
+    show_seals: Array.isArray(seals) && seals.length > 0,
+    show_maker_story: Boolean(
+      makerDetails &&
+        (makerDetails.history ||
+          makerDetails.owner_name ||
+          makerDetails.owner_bio ||
+          makerDetails.established_year ||
+          makerDetails.return_policy ||
+          makerDetails.tip ||
+          makerDetails.atmosphere)
+    ),
     show_nearby: Array.isArray(nearby) && nearby.length > 0,
     show_pricing: true,
     show_payment: true,
     show_opening_hours: Array.isArray(listing?.openingHours) && listing.openingHours.length > 0,
     show_languages: Array.isArray(languages) && languages.length > 0,
-    show_shipping: listing?.shipping?.available === true
+    show_shipping: listing?.shipping?.available === true,
   };
 }
 
 // ---------------------------------------------------------------
 // MAIN ADAPTER — collected shop listing → template ShopListing
 // ---------------------------------------------------------------
-export function adaptToTemplateShop(listing: any): ShopListing {
-  const shopType = mapShopType(listing?.type);
-  const cityName = getShopCityName(listing?.city);
+export function adaptToTemplateShop(listing: any, lang: AppLanguage = 'en'): ShopListing {
+  const domain = resolveShopDomain(listing);
+  const shopType = mapShopType(listing?.type, lang);
+  const cityName = getShopCityName(listing?.city, lang);
   const center = getShopCityCenter(listing?.city);
   const coordinates = listing?.coordinates
     ? { lat: listing.coordinates.lat, lng: listing.coordinates.lng }
     : center;
 
   const products = deriveProductCategories(listing);
-  const priceGuide = Array.isArray(listing?.whatTheySell) ? listing.whatTheySell : [];
-  const highlights = deriveHighlights(listing);
+  const priceGuide = derivePriceGuide(listing);
+  const highlights = deriveHighlights(listing, domain, lang);
   const nearby = deriveNearbyPlaces(listing);
-  const languages = deriveLanguages(listing);
+  const languages = deriveLanguages(listing, lang);
+  const medinaNav = deriveMedinaNav(listing);
+  const makerDetails = deriveMakerDetails(listing);
+  const authenticitySeals: AuthenticitySeal[] | undefined =
+    domain !== 'essentials' && Array.isArray(listing?.authenticitySeals) && listing.authenticitySeals.length > 0
+      ? listing.authenticitySeals
+      : undefined;
   const worries = resolveShopWorries(listing?.worries || listing?.ui?.worries || listing?.data?.worries);
-  const visibility = deriveVisibility(listing, nearby, highlights, products, languages, Boolean(worries && worries.length > 0), priceGuide.length > 0);
+  const visibility = deriveVisibility(
+    listing,
+    nearby,
+    highlights,
+    products,
+    languages,
+    Boolean(worries && worries.length > 0),
+    priceGuide.length > 0,
+    medinaNav,
+    makerDetails,
+    authenticitySeals
+  );
 
   return {
     id: String(listing?.id || 'shop-unknown'),
     name: String(listing?.name || 'Moroccan Shop'),
     slug: String(listing?.id || 'shop-unknown'),
+    shop_domain: domain,
     shop_type: shopType,
     short_description: String(listing?.description || ''),
     city: cityName,
@@ -377,23 +624,29 @@ export function adaptToTemplateShop(listing: any): ShopListing {
     address: String(listing?.address || `${listing?.neighborhood || 'Medina'}, ${cityName}`),
     latitude: coordinates.lat,
     longitude: coordinates.lng,
-    directions_url: String(listing?.googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(`${listing?.name || ''} ${cityName}`)}`),
+    directions_url: String(
+      listing?.googleMapsUrl ||
+        `https://maps.google.com/?q=${encodeURIComponent(`${listing?.name || ''} ${cityName}`)}`
+    ),
+    medina_nav: medinaNav,
     media: deriveMedia(listing),
     product_categories: products,
     price_guide: priceGuide,
     highlights,
+    authenticity_seals: authenticitySeals,
+    maker_details: makerDetails,
     nearby_places: nearby,
-    pricing: derivePricing(listing),
-    payment: derivePayment(listing),
-    opening_hours: deriveOpeningHours(listing),
+    pricing: derivePricing(listing, lang),
+    payment: derivePayment(listing, lang),
+    opening_hours: deriveOpeningHours(listing, lang),
     languages,
-    shipping: deriveShipping(listing),
+    shipping: deriveShipping(listing, lang),
     worries,
+    review_summary: listing?.reviewSummary ? String(listing.reviewSummary) : undefined,
     reviewsData: listing?.reviewsData || listing?.ui?.reviewsData || undefined,
     is_published: true,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
-    visibility
+    visibility,
   };
 }
-

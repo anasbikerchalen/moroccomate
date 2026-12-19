@@ -33,6 +33,11 @@ import { alHoceimaShops } from '../listings/shop/al_hoceima.shop';
 import { oualidiaShops } from '../listings/shop/oualidia.shop';
 import { saidiaShops } from '../listings/shop/saidia.shop';
 import { taghazoutShops } from '../listings/shop/taghazout.shop';
+import { imlil_toubkalShop } from '../listings/shop/imlil_toubkal.shop';
+import { mhamidShop } from '../listings/shop/mhamid.shop';
+import { ourikaShop } from '../listings/shop/ourika.shop';
+import { ouzoudShop } from '../listings/shop/ouzoud.shop';
+import { todra_dadesShop } from '../listings/shop/todra_dades.shop';
 
 /**
  * Master Registry of all Morocco shops keyed by city
@@ -59,7 +64,12 @@ export const SHOPS_BY_CITY: Record<string, ShopListing[]> = {
   al_hoceima: alHoceimaShops,
   oualidia: oualidiaShops,
   saidia: saidiaShops,
-  taghazout: taghazoutShops
+  taghazout: taghazoutShops,
+  imlil_toubkal: imlil_toubkalShop,
+  mhamid: mhamidShop,
+  ourika: ourikaShop,
+  ouzoud: ouzoudShop,
+  todra_dades: todra_dadesShop,
 };
 
 /**
@@ -125,6 +135,13 @@ export function searchShops(filters: ShopQueryFilters): ShopListing[] {
       const matchTags = (shop.tags || []).some(t => t.toLowerCase().includes(q));
       const matchAddress = (shop.address || '').toLowerCase().includes(q);
       return matchName || matchDesc || matchNeigh || matchCat || matchTags || matchAddress;
+    });
+  }
+
+  if (filters.shopDomain) {
+    results = results.filter(shop => {
+      const domain = shop.shopDomain || (shop.type === 'pharmacy' || shop.type === 'supermarket' ? 'essentials' : 'artisan');
+      return domain === filters.shopDomain;
     });
   }
 

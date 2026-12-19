@@ -33,6 +33,9 @@ export interface FilterState {
   isWorkshop?: boolean;
   isLocalFav?: boolean;
   isOpenNow?: boolean;
+  shopDomain?: 'all' | 'artisan' | 'essentials';
+  acceptsCards?: boolean;
+  hasShipping?: boolean;
 }
 
 export interface ContextData {
@@ -98,7 +101,10 @@ const initialFilters: FilterState = {
   isHalal: false,
   isWheelchairAccessible: false,
   servesAlcohol: false,
-  isKidFriendly: false
+  isKidFriendly: false,
+  shopDomain: 'all',
+  acceptsCards: false,
+  hasShipping: false,
 };
 
 export const useExploreStore = create<ExploreState>()(
@@ -275,6 +281,9 @@ export const useExploreStore = create<ExploreState>()(
         const diet = quizAnswers?.['food-diet'];
         if (diet !== undefined && (!Array.isArray(diet) || diet.length > 0)) {
            updates.isHalal = Array.isArray(diet) ? diet.includes('halal') : diet === 'halal';
+        }
+        if (quizAnswers?.['shop-workshop-vibe'] === 'shop-exp-essentials') {
+          updates.shopDomain = 'essentials';
         }
         if (Object.keys(updates).length === 0) return state;
         return { filters: { ...state.filters, ...updates } };

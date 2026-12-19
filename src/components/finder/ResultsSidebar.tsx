@@ -17,6 +17,7 @@ import {
   SIDEBAR_RATING_PRESETS,
   getSidebarQuickFilters,
   isSidebarQuickFilterActive,
+  normalizeResultCategory,
   type SidebarQuickFilterOption,
 } from '../../utils/resultSidebarOptions';
 
@@ -37,6 +38,7 @@ interface ResultsSidebarProps {
   activeCategory: string | null;
   filters: Record<string, any>;
   onToggleFilterFlag: (key: string, nextValue: boolean) => void;
+  onSetShopDomain?: (domain: 'all' | 'artisan' | 'essentials') => void;
   onToggleVibe: (vibeTag: string) => void;
   onSetRating: (rating: number) => void;
   onOpenFullFilters: () => void;
@@ -64,6 +66,7 @@ export default function ResultsSidebar({
   activeCategory,
   filters,
   onToggleFilterFlag,
+  onSetShopDomain,
   onToggleVibe,
   onSetRating,
   onOpenFullFilters,
@@ -96,12 +99,21 @@ export default function ResultsSidebar({
     return () => window.removeEventListener('keydown', handleKey);
   }, [isMobileOpen, onCloseMobile]);
 
+  const isShoppingCategory = normalizeResultCategory(activeCategory) === 'shopping';
+  const currentShopDomain: 'all' | 'artisan' | 'essentials' =
+    filters?.shopDomain === 'artisan' || filters?.shopDomain === 'essentials'
+      ? filters.shopDomain
+      : 'all';
+
   const quickFilters = getSidebarQuickFilters(activeCategory);
   const quickFilterKeys = new Set(
     quickFilters.map((f) => (f.kind === 'boolean' ? f.filterKey : `vibe-${f.vibeTag}`))
   );
   const extraActivePills = activeFilterPills.filter(
-    (pill) => pill.key !== 'rating' && !quickFilterKeys.has(pill.key)
+    (pill) =>
+      pill.key !== 'rating' &&
+      pill.key !== 'shopDomain' &&
+      !quickFilterKeys.has(pill.key)
   );
 
   const hasAnyActiveResettable =
@@ -293,6 +305,42 @@ export default function ResultsSidebar({
             })}
           </div>
         </div>
+
+        {/* Shop Focus Domain Switcher (Artisan & Souks vs Everyday Essentials) */}
+        {isShoppingCategory && onSetShopDomain && (
+          <div className="space-y-1.5">
+            <div className="text-xs font-semibold text-stone-600">
+              {t('results.sidebar.shopDomainLabel', { defaultValue: 'Shop Focus' })}
+            </div>
+            <div className="grid grid-cols-3 gap-1 p-1 bg-[#F5EFE6] rounded-xl">
+              {(
+                [
+                  { id: 'all', key: 'results.sidebar.shopDomainAll', def: 'All' },
+                  { id: 'artisan', key: 'results.sidebar.shopDomainArtisan', def: 'Artisan & Souks' },
+                  { id: 'essentials', key: 'results.sidebar.shopDomainEssentials', def: 'Everyday Essentials' },
+                ] as const
+              ).map((opt) => {
+                const isSelected = currentShopDomain === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onSetShopDomain(opt.id)}
+                    aria-pressed={isSelected}
+                    className={cn(
+                      'py-1.5 px-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer leading-tight text-center',
+                      isSelected
+                        ? 'bg-white text-stone-900 shadow-2xs'
+                        : 'text-stone-600 hover:text-stone-900'
+                    )}
+                  >
+                    {t(opt.key, { defaultValue: opt.def })}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Category Quick Toggles */}
         <div className="space-y-1.5">

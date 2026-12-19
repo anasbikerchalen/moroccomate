@@ -17,45 +17,19 @@
  * never modified.
  */
 
-import type { TagRule, CategoryAuditResult, TagAuditIssue } from './types';
+import type { CategoryAuditResult, TagAuditIssue } from './types';
 import { SHOPS_BY_CITY } from '../../shop';
+import {
+  getShopDomain,
+  SHOP_TAG_RULES,
+  SHOP_EXTRA_TAG_RULES,
+  enrichShopTags,
+} from '../../engine/shopTagRules';
+
+export { getShopDomain, SHOP_TAG_RULES, SHOP_EXTRA_TAG_RULES, enrichShopTags };
 
 // ── 1. MASTER CATALOG — delegated to the canonical shop module backend ──
 export const SHOP_MASTER: any[] = Object.values(SHOPS_BY_CITY).flat();
-
-// ── 2. GLOBAL TAG RULES — defined once, injected everywhere ──
-export const SHOP_TAG_RULES: TagRule[] = [
-  { tag: 'fixed-price', condition: l => l?.pricingModel === 'fixed' },
-  { tag: 'verified', condition: l => !!l?.isVerified },
-  { tag: 'wheelchair-accessible', condition: l => !!l?.isWheelchairAccessible },
-  { tag: 'delivery', condition: l => !!l?.hasDelivery },
-  { tag: 'local-favorite', condition: l => !!l?.isLocalFavorite },
-  { tag: 'workshop', condition: l => !!l?.workshopVisitable },
-  { tag: 'supermarket', condition: l => l?.type === 'supermarket' },
-  { tag: 'cooperative', condition: l => l?.type === 'cooperative' },
-  { tag: 'souk', condition: l => l?.type === 'souk_stall' },
-  { tag: 'boutique', condition: l => l?.type === 'boutique' },
-  { tag: 'hidden-gem', condition: l => !!l?.isHiddenGem },
-];
-
-// ── 3. OWNER'S EXTRA TAGS (Global Tag Manager) ──
-// Add new tag rules ONCE here — they apply to every matching shop in every
-// city instantly, without editing the individual city files.
-export const SHOP_EXTRA_TAG_RULES: TagRule[] = [
-  // Example of a real working rule (certified fixed-price artisan center):
-  { tag: 'no-haggling', condition: l => l?.pricingModel === 'fixed' && (l?.authenticitySeals || []).length > 0 },
-];
-
-// ── 4. READ-TIME ENRICHMENT (non-mutating) ──
-export function enrichShopTags(listing: any): any {
-  if (!listing) return listing;
-  const raw = Array.isArray(listing.tags) ? listing.tags : [];
-  const derived = [...SHOP_TAG_RULES, ...SHOP_EXTRA_TAG_RULES]
-    .filter(rule => { try { return rule.condition(listing); } catch { return false; } })
-    .map(rule => rule.tag);
-  if (derived.every(t => raw.includes(t))) return listing; // nothing new — keep the original
-  return { ...listing, tags: [...new Set([...raw, ...derived])] };
-}
 
 // ── 5. PUBLIC GETTERS — enriched, real data preserved ──
 export function getAllShopListings(): any[] {

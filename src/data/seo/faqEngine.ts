@@ -1,6 +1,7 @@
 import { getEatPriceMetrics } from '../../utils/eatPrice';
 import { getStayPriceMad } from '../../engine/stayAdapter';
 import { formatDuration } from '../../things-to-do/backend';
+import { getShopDomain } from '../../engine/shopTagRules';
 import type { AppLanguage } from '../../utils/localeRouting';
 
 export interface FaqEntry {
@@ -500,42 +501,245 @@ export function buildPlaceFaqs({
       });
     }
   } else if (category === 'shopping') {
+    const isEssentials = getShopDomain(listing) === 'essentials';
     const pricingModel = listing?.pricingModel;
     const priceLevel = listing?.priceLevel;
-    const workshop = listing?.workshopVisitable;
+    const workshop = Boolean(listing?.workshopVisitable);
     const shipping = listing?.shipping;
     const payments = formatPaymentList(listing?.paymentMethods || listing?.payment?.methods);
-    const categories: string[] = Array.isArray(listing?.productTypes)
-      ? listing.productTypes
-      : Array.isArray(listing?.product_categories)
-        ? listing.product_categories.map((c: any) => c.title || c.name || c).filter(Boolean)
-        : [];
+    const categories: string[] = Array.isArray(listing?.productCategories)
+      ? listing.productCategories.filter(Boolean).map(String)
+      : Array.isArray(listing?.productTypes)
+        ? listing.productTypes.filter(Boolean).map(String)
+        : Array.isArray(listing?.product_categories)
+          ? listing.product_categories.map((c: any) => c.title || c.name || c).filter(Boolean).map(String)
+          : [];
+    const seals: string[] = Array.isArray(listing?.authenticitySeals)
+      ? listing.authenticitySeals.map((s: any) => String(s).replace(/[_-]+/g, ' ')).filter(Boolean)
+      : [];
+    const openTime = listing?.openingHours;
+    const fridayHours = listing?.fridayHours;
+    const ramadanHours = listing?.ramadanHours;
     const bestTime = listing?.bestTimeToVisit;
+    const landmark = listing?.landmark;
+    const distanceText = listing?.distanceText;
+    const navSteps: string[] = Array.isArray(listing?.navSteps) ? listing.navSteps.filter(Boolean).map(String) : [];
+    const sampleItems = Array.isArray(listing?.whatTheySell)
+      ? listing.whatTheySell
+          .filter((x: any) => x?.item && (x?.typicalPriceRange || x?.minMad))
+          .slice(0, 3)
+          .map((x: any) =>
+            x.typicalPriceRange
+              ? `${x.item} (${x.typicalPriceRange})`
+              : `${x.item} (${x.minMad}${x.maxMad ? `–${x.maxMad}` : ''} MAD)`
+          )
+      : [];
 
-    generated.push({
-      question: `Are prices fixed or negotiable at ${name} in ${cityLabel}?`,
-      answer: `${pricingModel === 'fixed' ? `${name} uses transparent fixed pricing` : pricingModel === 'mixed' ? `${name} has fixed tags on smaller goods and negotiable pricing on heirloom pieces` : `Traditional friendly negotiation is customary at ${name}`}.${priceLevel ? ` Price tier: ${priceLevel}.` : ''}`,
-    });
+    // 1. Pricing & Haggling / Essentials Pricing
+    if (isEssentials) {
+      if (lang === 'fr') {
+        generated.push({
+          question: `Les prix sont-ils fixes chez ${name} à ${cityLabel} ?`,
+          answer: `Oui, ${name} pratique des prix fixes et clairement étiquetés${priceLevel ? ` (gamme ${priceLevel})` : ''}, sans marchandage.`,
+        });
+      } else if (lang === 'es') {
+        generated.push({
+          question: `¿Los precios son fijos en ${name} en ${cityLabel}?`,
+          answer: `Sí, ${name} trabaja con precios fijos y etiquetados${priceLevel ? ` (nivel ${priceLevel})` : ''}, sin regateo.`,
+        });
+      } else if (lang === 'de') {
+        generated.push({
+          question: `Gibt es im ${name} in ${cityLabel} Festpreise?`,
+          answer: `Ja, bei ${name} gelten klare Festpreise ohne Verhandeln${priceLevel ? ` (Preisklasse: ${priceLevel})` : ''}.`,
+        });
+      } else if (lang === 'ar') {
+        generated.push({
+          question: `هل الأسعار ثابتة في ${name} في ${cityLabel}؟`,
+          answer: `نعم، يعتمد ${name} أسعارًا ثابتة ومعلنة بوضوح دون مساومة.`,
+        });
+      } else {
+        generated.push({
+          question: `Are prices fixed at ${name} in ${cityLabel}?`,
+          answer: `Yes — ${name} operates with transparent, clearly marked fixed retail prices${priceLevel ? ` (${priceLevel} tier)` : ''} with zero haggling.`,
+        });
+      }
+    } else {
+      const sampleTextEn = sampleItems.length > 0 ? ` Typical items include ${sampleItems.join(', ')}.` : '';
+      const sampleTextFr = sampleItems.length > 0 ? ` Exemples constatés : ${sampleItems.join(', ')}.` : '';
+      const sampleTextEs = sampleItems.length > 0 ? ` Ejemplos orientativos: ${sampleItems.join(', ')}.` : '';
+      const sampleTextDe = sampleItems.length > 0 ? ` Typische Richtwerte: ${sampleItems.join(', ')}.` : '';
+      const sampleTextAr = sampleItems.length > 0 ? ` من الأمثلة المتداولة: ${sampleItems.join('، ')}.` : '';
 
-    if (categories.length > 0) {
-      generated.push({
-        question: `What crafts and products can you buy at ${name}?`,
-        answer: `${name} specializes in ${categories.slice(0, 6).join(', ')}.${workshop ? ' Visitors can also observe artisans at work in the workshop.' : ''}`,
-      });
+      if (lang === 'fr') {
+        generated.push({
+          question: `Les prix sont-ils fixes ou négociables chez ${name} à ${cityLabel} ?`,
+          answer: `${pricingModel === 'fixed' ? `${name} applique des prix fixes transparents` : pricingModel === 'mixed' ? `${name} affiche des prix fixes sur les petits articles et accepte la négociation sur les pièces maîtresses` : `Une négociation conviviale fait partie de l'expérience chez ${name}`}.${priceLevel ? ` Gamme : ${priceLevel}.` : ''}${sampleTextFr}`,
+        });
+      } else if (lang === 'es') {
+        generated.push({
+          question: `¿Los precios son fijos o negociables en ${name} en ${cityLabel}?`,
+          answer: `${pricingModel === 'fixed' ? `${name} mantiene precios fijos transparentes` : pricingModel === 'mixed' ? `${name} tiene precios fijos en piezas pequeñas y margen de negociación en piezas mayores` : `La negociación amable es habitual en ${name}`}.${priceLevel ? ` Nivel: ${priceLevel}.` : ''}${sampleTextEs}`,
+        });
+      } else if (lang === 'de') {
+        generated.push({
+          question: `Sind die Preise im ${name} in ${cityLabel} fest oder verhandelbar?`,
+          answer: `${pricingModel === 'fixed' ? `${name} arbeitet mit transparenten Festpreisen` : pricingModel === 'mixed' ? `${name} hat Festpreise für kleinere Waren und Verhandlungsspielraum bei Sammlerstücken` : `Freundliches Verhandeln ist bei ${name} üblich`}.${priceLevel ? ` Preisniveau: ${priceLevel}.` : ''}${sampleTextDe}`,
+        });
+      } else if (lang === 'ar') {
+        generated.push({
+          question: `هل الأسعار ثابتة أم قابلة للمساومة في ${name} في ${cityLabel}؟`,
+          answer: `${pricingModel === 'fixed' ? `يعتمد ${name} أسعارًا ثابتة وواضحة` : pricingModel === 'mixed' ? `تتوفر أسعار ثابتة للقطع الصغيرة مع إمكانية التفاوض على القطع الكبيرة` : `تُعد المساومة الودية جزءًا من التسوق في ${name}`}.${sampleTextAr}`,
+        });
+      } else {
+        generated.push({
+          question: `Are prices fixed or negotiable at ${name} in ${cityLabel}?`,
+          answer: `${pricingModel === 'fixed' ? `${name} uses transparent fixed pricing` : pricingModel === 'mixed' ? `${name} has fixed tags on smaller goods and negotiable pricing on heirloom pieces` : `Traditional friendly negotiation is customary at ${name}`}.${priceLevel ? ` Price tier: ${priceLevel}.` : ''}${sampleTextEn}`,
+        });
+      }
     }
 
+    // 2. Products & Workshop / Authenticity
+    if (categories.length > 0 || seals.length > 0 || workshop) {
+      const catList = categories.slice(0, 6).join(', ');
+      const sealList = !isEssentials && seals.length > 0 ? seals.join(', ') : '';
+      if (lang === 'fr') {
+        generated.push({
+          question: isEssentials
+            ? `Que peut-on acheter chez ${name} ?`
+            : `Quels produits et artisanats trouve-t-on chez ${name} ?`,
+          answer: `${catList ? `${name} est spécialisé dans : ${catList}.` : `${name} propose une sélection vérifiée à ${locPhrase}.`}${workshop ? ' Vous pouvez également observer les artisans à l’œuvre sur place.' : ''}${sealList ? ` Labels d’authenticité : ${sealList}.` : ''}`,
+        });
+      } else if (lang === 'es') {
+        generated.push({
+          question: isEssentials
+            ? `¿Qué productos ofrece ${name}?`
+            : `¿Qué artesanías y productos puedes comprar en ${name}?`,
+          answer: `${catList ? `${name} se especializa en ${catList}.` : `${name} ofrece una selección verificada en ${locPhrase}.`}${workshop ? ' También es posible ver trabajar a los artesanos en el taller.' : ''}${sealList ? ` Sellos de autenticidad: ${sealList}.` : ''}`,
+        });
+      } else if (lang === 'de') {
+        generated.push({
+          question: isEssentials
+            ? `Was kann man im ${name} einkaufen?`
+            : `Welche Handwerkskunst und Produkte bietet ${name}?`,
+          answer: `${catList ? `${name} ist spezialisiert auf ${catList}.` : `${name} bietet eine geprüfte Auswahl in ${locPhrase}.`}${workshop ? ' Besucher können zudem Handwerkern direkt in der Werkstatt zusehen.' : ''}${sealList ? ` Echtheitsnachweise: ${sealList}.` : ''}`,
+        });
+      } else if (lang === 'ar') {
+        generated.push({
+          question: isEssentials ? `ما المنتجات المتوفرة في ${name}؟` : `ما الحرف والمنتجات المتوفرة في ${name}؟`,
+          answer: `${catList ? `يتخصص ${name} في: ${catList}.` : `يوفر ${name} خيارات موثوقة في ${locPhrase}.`}${workshop ? ' يمكن للزوار أيضًا مشاهدة الحرفيين أثناء العمل.' : ''}${sealList ? ` شهادات الأصالة: ${sealList}.` : ''}`,
+        });
+      } else {
+        generated.push({
+          question: isEssentials
+            ? `What essentials and supplies does ${name} stock?`
+            : `What crafts and products can you buy at ${name}?`,
+          answer: `${catList ? `${name} specializes in ${catList}.` : `${name} offers a curated selection in ${locPhrase}.`}${workshop ? ' Visitors can also observe artisans at work in the workshop.' : ''}${sealList ? ` Verified authenticity: ${sealList}.` : ''}`,
+        });
+      }
+    }
+
+    // 3. Payment Methods & Shipping
     if (shipping || payments) {
-      generated.push({
-        question: `Does ${name} accept cards or offer international shipping?`,
-        answer: `${payments ? `Accepted payments: ${payments}. ` : ''}${shipping?.available ? (shipping.international ? 'Worldwide shipping can be arranged for bulky items like rugs or ceramics.' : 'Domestic shipping is available.') : 'Ask in-store regarding courier arrangements for large items.'}`.trim(),
-      });
+      const shipEn = shipping?.available
+        ? shipping.international
+          ? 'Worldwide courier shipping is available for bulky pieces like rugs or ceramics.'
+          : shipping.onRequest
+            ? 'Shipping can be arranged on request for larger items.'
+            : 'Domestic delivery is available.'
+        : isEssentials
+          ? 'In-store pickup applies for everyday purchases.'
+          : 'Ask in-store regarding courier arrangements for large items.';
+      if (lang === 'fr') {
+        generated.push({
+          question: `Quels paiements sont acceptés chez ${name}${!isEssentials ? ' et livre-t-il à l’international' : ''} ?`,
+          answer: `${payments ? `Moyens de paiement acceptés : ${payments}. ` : ''}${shipping?.available ? (shipping.international ? 'L’expédition internationale est proposée pour les tapis ou céramiques volumineux.' : 'Livraison locale disponible.') : 'Demandez sur place pour l’expédition d’articles volumineux.'}`.trim(),
+        });
+      } else if (lang === 'es') {
+        generated.push({
+          question: `¿Qué métodos de pago acepta ${name}${!isEssentials ? ' y ofrece envío internacional' : ''}?`,
+          answer: `${payments ? `Pagos aceptados: ${payments}. ` : ''}${shipping?.available ? (shipping.international ? 'Ofrece envíos internacionales para alfombras o cerámica.' : 'Cuenta con entrega nacional.') : 'Consulta en tienda si necesitas envío de piezas grandes.'}`.trim(),
+        });
+      } else if (lang === 'de') {
+        generated.push({
+          question: `Welche Zahlungsarten akzeptiert ${name}${!isEssentials ? ' und gibt es weltweiten Versand' : ''}?`,
+          answer: `${payments ? `Akzeptierte Zahlungsmittel: ${payments}. ` : ''}${shipping?.available ? (shipping.international ? 'Internationaler Versand wird für Teppiche oder Keramik angeboten.' : 'Inlandsversand ist verfügbar.') : 'Für große Stücke direkt im Laden nach Versandoptionen fragen.'}`.trim(),
+        });
+      } else if (lang === 'ar') {
+        generated.push({
+          question: `ما طرق الدفع المقبولة في ${name}${!isEssentials ? ' وهل يتوفر الشحن الدولي' : ''}؟`,
+          answer: `${payments ? `طرق الدفع المقبولة: ${payments}. ` : ''}${shipping?.available ? (shipping.international ? 'يتوفر شحن دولي للقطع الكبيرة مثل الزرابي والخزف.' : 'يتوفر توصيل محلي.') : 'استفسر داخل المتجر عن خيارات الشحن.'}`.trim(),
+        });
+      } else {
+        generated.push({
+          question: isEssentials
+            ? `What payment methods are accepted at ${name}?`
+            : `Does ${name} accept cards or offer international shipping?`,
+          answer: `${payments ? `Accepted payments: ${payments}. ` : ''}${!isEssentials ? shipEn : ''}`.trim(),
+        });
+      }
     }
 
-    if (address || bestTime) {
-      generated.push({
-        question: `When is the best time to visit ${name}?`,
-        answer: `${bestTime ? `Best time to visit: ${bestTime}. ` : ''}${address ? `Located at ${address}.` : `Located in ${locPhrase}.`}`.trim(),
-      });
+    // 4. Hours, Friday / Ramadan & Location / Medina Wayfinding
+    if (openTime || address || bestTime || landmark || navSteps.length > 0) {
+      const hasWayfinder = Boolean(landmark || distanceText || navSteps.length > 0);
+      if (openTime || bestTime || fridayHours || ramadanHours) {
+        if (lang === 'fr') {
+          generated.push({
+            question: `Quels sont les horaires d’ouverture et le meilleur moment pour visiter ${name} ?`,
+            answer: `${openTime ? `Horaires habituels : ${openTime}. ` : ''}${fridayHours ? `Vendredi : ${fridayHours}. ` : ''}${ramadanHours ? `Ramadan : ${ramadanHours}. ` : ''}${bestTime ? `Meilleur créneau conseillé : ${bestTime}.` : ''}`.trim(),
+          });
+        } else if (lang === 'es') {
+          generated.push({
+            question: `¿Cuál es el horario y mejor momento para visitar ${name}?`,
+            answer: `${openTime ? `Horario habitual: ${openTime}. ` : ''}${fridayHours ? `Viernes: ${fridayHours}. ` : ''}${ramadanHours ? `Ramadán: ${ramadanHours}. ` : ''}${bestTime ? `Mejor hora recomendada: ${bestTime}.` : ''}`.trim(),
+          });
+        } else if (lang === 'de') {
+          generated.push({
+            question: `Wann hat ${name} geöffnet und wann lohnt sich der Besuch am meisten?`,
+            answer: `${openTime ? `Übliche Öffnungszeiten: ${openTime}. ` : ''}${fridayHours ? `Freitags: ${fridayHours}. ` : ''}${ramadanHours ? `Ramadan: ${ramadanHours}. ` : ''}${bestTime ? `Beste Besuchszeit: ${bestTime}.` : ''}`.trim(),
+          });
+        } else if (lang === 'ar') {
+          generated.push({
+            question: `ما ساعات عمل ${name} وأفضل وقت للزيارة؟`,
+            answer: `${openTime ? `ساعات العمل المعتادة: ${openTime}. ` : ''}${fridayHours ? `الجمعة: ${fridayHours}. ` : ''}${ramadanHours ? `رمضان: ${ramadanHours}. ` : ''}${bestTime ? `أفضل وقت للزيارة: ${bestTime}.` : ''}`.trim(),
+          });
+        } else {
+          generated.push({
+            question: `What are the opening hours and best time to visit ${name}?`,
+            answer: `${openTime ? `Standard hours: ${openTime}. ` : ''}${fridayHours ? `Friday hours: ${fridayHours}. ` : ''}${ramadanHours ? `Ramadan hours: ${ramadanHours}. ` : ''}${bestTime ? `Best time to visit: ${bestTime}.` : ''}`.trim(),
+          });
+        }
+      }
+
+      if (hasWayfinder || address) {
+        const navPreview = navSteps.slice(0, 2).join(' → ');
+        if (lang === 'fr') {
+          generated.push({
+            question: `Comment trouver facilement ${name} à ${cityLabel} ?`,
+            answer: `${name} se situe ${locPhrase}${address ? ` (${address})` : ''}.${landmark ? ` Point de repère : ${landmark}.` : ''}${distanceText ? ` ${distanceText}.` : ''}${navPreview ? ` Repères d’accès : ${navPreview}.` : ''}`.trim(),
+          });
+        } else if (lang === 'es') {
+          generated.push({
+            question: `¿Cómo llegar fácilmente a ${name} en ${cityLabel}?`,
+            answer: `${name} está ubicado en ${locPhrase}${address ? ` (${address})` : ''}.${landmark ? ` Referencia cercana: ${landmark}.` : ''}${distanceText ? ` ${distanceText}.` : ''}${navPreview ? ` Indicaciones: ${navPreview}.` : ''}`.trim(),
+          });
+        } else if (lang === 'de') {
+          generated.push({
+            question: `Wie findet man ${name} in ${cityLabel} am besten?`,
+            answer: `${name} liegt in ${locPhrase}${address ? ` (${address})` : ''}.${landmark ? ` Orientierungspunkt: ${landmark}.` : ''}${distanceText ? ` ${distanceText}.` : ''}${navPreview ? ` Wegbeschreibung: ${navPreview}.` : ''}`.trim(),
+          });
+        } else if (lang === 'ar') {
+          generated.push({
+            question: `كيف تصل إلى ${name} بسهولة في ${cityLabel}؟`,
+            answer: `يقع ${name} في ${locPhrase}${address ? ` (${address})` : ''}.${landmark ? ` أقرب معلم: ${landmark}.` : ''}${distanceText ? ` ${distanceText}.` : ''}`.trim(),
+          });
+        } else {
+          generated.push({
+            question: `Where is ${name} located and how do you find it in ${cityLabel}?`,
+            answer: `${name} is located in ${locPhrase}${address ? ` at ${address}` : ''}.${landmark ? ` Nearest landmark: ${landmark}.` : ''}${distanceText ? ` ${distanceText}.` : ''}${navPreview ? ` Directions: ${navPreview}.` : ''}`.trim(),
+          });
+        }
+      }
     }
   } else if (category === 'things-to-do') {
     const price = Number(listing?.pricing?.price ?? listing?.price ?? 0);

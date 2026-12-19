@@ -1526,8 +1526,30 @@ export function buildPlaceSeo(params: {
       : {}),
     ...(isShopping
       ? {
-          currenciesAccepted: 'MAD, EUR, USD',
-          paymentAccepted: 'Cash, Credit Card',
+          currenciesAccepted: listing?.shipping?.international ? 'MAD, EUR, USD' : 'MAD',
+          ...(Array.isArray(listing?.paymentMethods) && listing.paymentMethods.length > 0
+            ? {
+                paymentAccepted: listing.paymentMethods
+                  .map((m: string) =>
+                    String(m)
+                      .replace(/_/g, ' ')
+                      .replace(/\b\w/g, (c) => c.toUpperCase())
+                  )
+                  .join(', '),
+              }
+            : { paymentAccepted: 'Cash' }),
+          ...(listing?.priceLevel
+            ? {
+                priceRange:
+                  listing.priceLevel === 'budget'
+                    ? '$'
+                    : listing.priceLevel === 'mid-range'
+                      ? '$$'
+                      : listing.priceLevel === 'premium'
+                        ? '$$$'
+                        : '$$$$',
+              }
+            : {}),
         }
       : {}),
   };

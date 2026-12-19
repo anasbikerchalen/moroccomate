@@ -5,61 +5,92 @@
  * MASTER TEMPLATE REFERENCE & ALLOWED ARRAY OPTIONS BIBLE
  * Canonical Bible File: src/listings/shop/template.shop.ts
  *
- * When updating or generating new artisan shop entries with external AI or web search,
- * you MUST strictly adhere to the following allowed array values:
+ * When updating or generating new shop entries with external AI or web search,
+ * follow these rules strictly and never invent unverified data:
  *
  * ALLOWED OPTIONS BIBLE:
- * - type:              'souk_stall' | 'boutique' | 'cooperative' | 'mall_store' | 'pharmacy' | 'supermarket' | 'designer_atelier' | 'concept_store'
+ * - shopDomain:        'artisan' | 'essentials' (auto-derived: pharmacy/supermarket -> 'essentials', else 'artisan')
+ * - type:              'souk_stall' | 'boutique' | 'cooperative' | 'designer_atelier' | 'concept_store' | 'mall_store' | 'pharmacy' | 'supermarket'
  * - priceLevel:        'budget' | 'mid-range' | 'premium' | 'luxury'
  * - pricingModel:      'fixed' | 'negotiable' | 'mixed' | 'market_price'
  * - authenticitySeals: 'label_artisanat' | 'wfto' | 'zellige_de_fes' | 'anou' | 'maalem_certified'
  * - paymentMethods:    'cash' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'amex'
- * - productCategories: 'Berber Rugs & Carpets' | 'Leather Goods & Babouches' | 'Ceramics & Pottery' | 'Spices & Apothecary' | 'Argan Oil & Cosmetics' | 'Jewelry & Silver' | 'Brass & Metal Lanterns' | 'Woodwork & Thuya Wood' | 'Textiles & Caftans' | 'Artisan Crafts'
+ * - productCategories: 'Berber Rugs & Carpets' | 'Leather Goods & Babouches' | 'Ceramics & Pottery' | 'Spices & Apothecary' | 'Argan Oil & Cosmetics' | 'Jewelry & Silver' | 'Brass & Metal Lanterns' | 'Woodwork & Thuya Wood' | 'Textiles & Caftans' | 'Artisan Crafts' | 'Groceries & Travel Snacks' | 'Pharmacy & Health Essentials'
  * - languagesSpoken:   'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
+ * - shipping.partner:  'dhl' | 'fedex' | 'la_poste' | 'shop_arranges'
  * - storeSize:         'boutique' | 'medium' | 'large' | 'department-store'
  * - crowdLevel:        'quiet' | 'moderate' | 'busy'
+ * - worries IDs (5):   'shop-scams' | 'shop-pricing' | 'shop-quality' | 'shop-authenticity' | 'shop-returns'
  *
  * BLANK COPY-PASTE TEMPLATE FOR NEW ENTRIES:
  * {
- *   id: 'sh-[city]-[slug]',
+ *   id: 'sh-oua-[slug]', // Keep existing IDs untouched if updating existing shops
  *   city: 'oualidia',
  *   name: '',
  *   type: 'boutique',
+ *   shopDomain: 'artisan', // Use 'essentials' only for pharmacy/supermarket
  *   category: 'Artisan Crafts',
  *   neighborhood: 'Medina',
  *   description: '',
  *   priceLevel: 'mid-range',
  *   pricingModel: 'fixed',
  *   isVerified: true,
+ *   isLocalFavorite: false,
  *   isWheelchairAccessible: false,
  *   hasDelivery: false,
+ *   hasNoPressure: true, // Verified low-pressure / tout-free browsing
  *   googleMapsUrl: 'https://maps.google.com/?q=',
+ *   googlePlaceId: '', // Optional Google Place ID
  *   address: '',
- *   landmark: '',
+ *   landmark: '', // Key medina landmark for door-finding
+ *   what3words: '', // Optional 3-word address for medina alleys
  *   coordinates: { lat: 31.6295, lng: -7.9811 },
- *   distanceText: '',
- *   navSteps: [],
+ *   distanceText: '', // e.g. '4-min walk from Bab Bou Jeloud'
+ *   navSteps: [], // 2-4 clear walking turns when GPS drifts in alleys
  *   tags: ['artisan', 'fixed-price', 'authentic'],
- *   authenticitySeals: ['label_artisanat'],
+ *   authenticitySeals: ['label_artisanat'], // Omit for essentials
  *   paymentMethods: ['cash', 'visa', 'mastercard'],
  *   productCategories: ['Leather Goods & Babouches'],
  *   languagesSpoken: ['Arabic', 'French', 'English'],
  *   phoneNumber: '',
+ *   whatsappNumber: '', // International format e.g. '+212612345678' for 1-tap Fit Check & stock inquiries
  *   website: '',
  *   instagram: '',
- *   openingHours: [{ day: 'Monday', hours: '09:00 - 19:00' }],
+ *   openingHours: [
+ *     { day: 'Monday', hours: '09:00 - 19:00' }, // Midday breaks supported: '09:00 - 12:30, 15:00 - 19:00'
+ *   ],
  *   fridayHours: 'Friday prayer break 12:30 - 14:30',
- *   shipping: { available: false, partner: 'shop_arranges', details: '' },
+ *   ramadanHours: '',
+ *   shipping: { available: false, international: false, onRequest: false, partner: 'shop_arranges', details: '' },
  *   workshopVisitable: false,
  *   returnPolicy: '',
+ *   establishedYear: undefined,
  *   bestTimeToVisit: '',
- *   atmosphere: 'Relaxed browsing environment',
+ *   atmosphere: '',
  *   storeSize: 'boutique',
  *   crowdLevel: 'moderate',
- *   whatTheySell: [{ item: 'Handmade Babouches', range: '120 - 180 MAD', priceEstimate: '150 MAD' }],
+ *   tip: '',
+ *   history: '',
+ *   ownerName: '',
+ *   ownerBio: '',
+ *   // Optional for 'negotiable' / 'mixed' stalls:
+ *   // haggleGuide: { expectedCounterPct: '45-60% of first quote', typicalMarkup: '2x in peak hours', note: '' },
+ *   whatTheySell: [
+ *     { item: 'Handmade Babouches', range: '120 - 180 MAD', priceEstimate: '150 MAD', minMad: 120, maxMad: 180, unit: 'pair', carryOnSafe: true, fragile: false }
+ *   ],
+ *   // Only mark 'verified' if actually researched; keep 'pending' / 'not available' otherwise:
+ *   worries: [
+ *     { id: 'shop-scams', title: 'Scams', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-pricing', title: 'Pricing', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-quality', title: 'Quality', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-authenticity', title: 'Authenticity', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-returns', title: 'Returns', tag: 'not available', description: 'not available', state: 'pending' },
+ *   ],
  *   googleRating: 4.5,
- *   googleReviewCount: 100,
- *   reviewSummary: ''
+ *   googleReviewCount: 0,
+ *   reviewSummary: '',
+ *   reviewsData: { sources: [], reviews: [] },
+ *   faqs: []
  * }
  * =========================================================================
  */

@@ -99,6 +99,7 @@ import { meknesShops as meknesShop } from './shop/meknes.shop'
 import { merzougaShops as merzougaShop } from './shop/merzouga.shop'
 import { mhamidShop } from './shop/mhamid.shop'
 import { ouarzazateShops as ouarzazateShop } from './shop/ouarzazate.shop'
+import { oualidiaShops as oualidiaShop } from './shop/oualidia.shop'
 import { ourikaShop } from './shop/ourika.shop'
 import { ouzoudShop } from './shop/ouzoud.shop'
 import { rabatShopListings as rabatShop } from './shop/rabat.shop'
@@ -108,6 +109,7 @@ import { todra_dadesShop } from './shop/todra_dades.shop'
 import { tetouanShops as tetouan_martilShop } from './shop/tetouan.shop'
 import { taroudantShops as taroudant_tafraouteShop } from './shop/taroudant.shop'
 import { taghazoutShops as taghazoutShop } from './shop/taghazout.shop'
+import { zagoraShops as zagoraShop } from './shop/zagora.shop'
 
 export const listingsRegistry: Record<string, any[]> = {
   'agadir-sleep': agadirSleep,
@@ -197,12 +199,14 @@ export const listingsRegistry: Record<string, any[]> = {
   'el_jadida-shop': el_jadidaShop,
   'essaouira-shop': essaouiraShop,
   'fes-shop': fesShop,
+  'ifrane-shop': ifrane_azrouShop,
   'ifrane_azrou-shop': ifrane_azrouShop,
   'imlil_toubkal-shop': imlil_toubkalShop,
   'marrakech-shop': marrakechShop,
   'meknes-shop': meknesShop,
   'merzouga-shop': merzougaShop,
   'mhamid-shop': mhamidShop,
+  'oualidia-shop': oualidiaShop,
   'ouarzazate-shop': ouarzazateShop,
   'ourika-shop': ourikaShop,
   'ouzoud-shop': ouzoudShop,
@@ -210,9 +214,12 @@ export const listingsRegistry: Record<string, any[]> = {
   'saidia-shop': saidiaShop,
   'tangier-shop': tangierShop,
   'todra_dades-shop': todra_dadesShop,
+  'tetouan-shop': tetouan_martilShop,
   'tetouan_martil-shop': tetouan_martilShop,
+  'taroudant-shop': taroudant_tafraouteShop,
   'taroudant_tafraoute-shop': taroudant_tafraouteShop,
-  'taghazout-shop': taghazoutShop
+  'taghazout-shop': taghazoutShop,
+  'zagora-shop': zagoraShop
 };
 
 const hierarchy: Record<string, string[]> = {
@@ -228,7 +235,11 @@ const hierarchy: Record<string, string[]> = {
     "taroudant_tafraoute"
   ],
   "casablanca": [
-    "el_jadida"
+    "el_jadida",
+    "oualidia"
+  ],
+  "el_jadida": [
+    "oualidia"
   ],
   "tangier": [
     "asilah",
@@ -236,10 +247,15 @@ const hierarchy: Record<string, string[]> = {
   ],
   "ouarzazate": [
     "todra_dades",
-    "skoura_draa"
+    "skoura_draa",
+    "zagora"
   ],
   "merzouga": [
-    "mhamid"
+    "mhamid",
+    "zagora"
+  ],
+  "mhamid": [
+    "zagora"
   ]
 };
 

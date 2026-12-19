@@ -39,6 +39,7 @@ const PASSPORT_COPY: Record<
     resetStamps: string;
     storedPrivately: string;
     spinCompassBtn: string;
+    craftCollectorSummary: (stamped: number, total: number) => string;
   }
 > = {
   en: {
@@ -58,6 +59,7 @@ const PASSPORT_COPY: Record<
     resetStamps: 'Reset stamps',
     storedPrivately: 'Stored privately on your device',
     spinCompassBtn: 'Spin Compass for Next Gem',
+    craftCollectorSummary: (s, v) => `Artisan & Shop Collector: ${s} stamped · ${v} discovered`,
   },
   fr: {
     title: 'Passeport Moroccan Mate',
@@ -76,6 +78,7 @@ const PASSPORT_COPY: Record<
     resetStamps: 'Réinitialiser',
     storedPrivately: 'Enregistré en privé sur votre appareil',
     spinCompassBtn: 'Lancer la boussole',
+    craftCollectorSummary: (s, v) => `Carnet d'artisanat & boutiques : ${s} tamponnés · ${v} découverts`,
   },
   es: {
     title: 'Pasaporte Moroccan Mate',
@@ -94,6 +97,7 @@ const PASSPORT_COPY: Record<
     resetStamps: 'Reiniciar sellos',
     storedPrivately: 'Guardado de forma privada en tu dispositivo',
     spinCompassBtn: 'Girar brújula para otro lugar',
+    craftCollectorSummary: (s, v) => `Colección artesanal y tiendas: ${s} sellados · ${v} explorados`,
   },
   de: {
     title: 'Moroccan Mate Reisepass',
@@ -112,6 +116,7 @@ const PASSPORT_COPY: Record<
     resetStamps: 'Stempel zurücksetzen',
     storedPrivately: 'Privat auf deinem Gerät gespeichert',
     spinCompassBtn: 'Kompass für nächsten Tipp drehen',
+    craftCollectorSummary: (s, v) => `Handwerk- & Shop-Sammler: ${s} gestempelt · ${v} entdeckt`,
   },
   ar: {
     title: 'جواز سفر Moroccan Mate',
@@ -130,6 +135,7 @@ const PASSPORT_COPY: Record<
     resetStamps: 'إعادة ضبط الأختام',
     storedPrivately: 'محفوظ بخصوصية على جهازك',
     spinCompassBtn: 'أدر البوصلة لاكتشاف مكان جديد',
+    craftCollectorSummary: (s, v) => `سجل الحرف والمتاجر: ${s} مختوم · ${v} مكتشف`,
   },
 };
 
@@ -199,6 +205,15 @@ export const PassportModal: React.FC<PassportModalProps> = ({
     if (!currentCityKey) return 0;
     return stampedEntries.filter((e) => e.city === currentCityKey.toLowerCase()).length;
   }, [stampedEntries, currentCityKey]);
+
+  const shopEntries = useMemo(
+    () => allEntries.filter((e) => e.category === 'shopping'),
+    [allEntries]
+  );
+  const shopStampedCount = useMemo(
+    () => shopEntries.filter((e) => e.stamped).length,
+    [shopEntries]
+  );
 
   return (
     <AnimatePresence>
@@ -276,6 +291,15 @@ export const PassportModal: React.FC<PassportModalProps> = ({
 
             {/* Body */}
             <div className="p-5 space-y-5 overflow-y-auto flex-1">
+              {shopEntries.length > 0 && (
+                <div className="rounded-xl border border-[#DFD2BC] bg-[#FDF8ED] px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-bold text-[#8C6218]">
+                  <span aria-hidden="true">🛍️</span>
+                  <span className="tabular-nums">
+                    {pc.craftCollectorSummary(shopStampedCount, shopEntries.length)}
+                  </span>
+                </div>
+              )}
+
               {/* Stamp Collection */}
               {groupedByCity.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-[#D8CBB8] bg-white/60 p-8 text-center space-y-2">

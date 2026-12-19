@@ -15,6 +15,8 @@ export type FunnelEventName =
   | 'zero_match_relaxed'
   | 'stay_fit_open'
   | 'stay_fit_complete'
+  | 'shop_fit_open'
+  | 'shop_fit_complete'
   | 'affiliate_click';
 
 export function trackEvent(

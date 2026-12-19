@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Search, Sparkles, Compass } from 'lucide-react';
+import { X, Search, Sparkles, Compass, Heart } from 'lucide-react';
 import { useExploreStore } from '../../state/exploreStore';
+import { useSavedStore } from '../../state/savedStore';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState, lazy, Suspense } from 'react';
 import { SEO } from '../ui/SEO';
@@ -30,6 +31,7 @@ const SleepCuratedView = lazy(() => import('./SleepCuratedView'));
 const ThingsCuratedView = lazy(() => import('./ThingsCuratedView'));
 const ShoppingCategoryPage = lazy(() => import('./ShoppingCategoryPage'));
 const FreeScrollView = lazy(() => import('./FreeScrollView'));
+const FavoritesDrawer = lazy(() => import('./FavoritesDrawer'));
 
 function FinderViewSkeleton() {
   return (
@@ -80,6 +82,8 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
   } = useExploreStore();
   
   const modalOpen = useExploreStore((state) => state.modalOpen);
+  const bookmarks = useSavedStore((state) => state.bookmarks);
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
   const { param1, param2, param3 } = useParams<{ param1?: string; param2?: string; param3?: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -296,7 +300,18 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
               }
             } else if (targetCategory === 'shopping') {
               if (selectedSouvenir || featureParam) {
-                if (selectedSouvenir) setQuizAnswer('shopping-category', 'gifts-local');
+                if (selectedSouvenir) {
+                  const s = selectedSouvenir.toLowerCase();
+                  if (/(ceramic|pottery|rug|carpet|wood|brass|antique|lantern|zellige)/.test(s)) {
+                    setQuizAnswer('shop-intent', 'shop-branch-crafts');
+                  } else if (/(leather|babouche|shoe|bag|jewelry|silver|caftan|apparel)/.test(s)) {
+                    setQuizAnswer('shop-intent', 'shop-branch-fashion');
+                  } else if (/(workshop|souk|market)/.test(s)) {
+                    setQuizAnswer('shop-intent', 'shop-branch-workshops');
+                  } else {
+                    setQuizAnswer('shop-intent', 'shop-branch-gifts');
+                  }
+                }
                 setView('results');
               } else if (isStartQuiz) {
                 setView('quiz');
@@ -642,6 +657,25 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
             <span>{t('common.nearMe')}</span>
           </button>
 
+          {/* Saved & Shop Compare Drawer button */}
+          <button
+            type="button"
+            onClick={() => setFavoritesOpen(true)}
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white hover:bg-[#FAF3EA] text-stone-700 hover:text-stone-900 border border-stone-200 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+            title={t('common.viewSaved')}
+            aria-label={t('common.viewSaved')}
+          >
+            <Heart
+              className={`w-3.5 h-3.5 ${bookmarks.length > 0 ? 'text-[#C85A32] fill-[#C85A32]' : 'text-stone-500'}`}
+            />
+            <span className="hidden md:inline">{t('common.saved')}</span>
+            {bookmarks.length > 0 && (
+              <span className="bg-[#5E6D3B] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full leading-none tabular-nums">
+                {bookmarks.length}
+              </span>
+            )}
+          </button>
+
           {/* Hidden while any popup is open — only ONE close icon visible at a time */}
           {!modalOpen && (
             <button 
@@ -759,12 +793,46 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
               {effectiveView === 'shopping-categories' && (
                 <div className="bg-white/80 backdrop-blur-md border border-stone-200/60 rounded-[32px] p-6 md:p-12 shadow-sm relative overflow-hidden">
                   <ShoppingCategoryPage
+                    onSelectDomain={(domain) => {
+                      useExploreStore.getState().setFilter('shopDomain', domain);
+                      changeView('results', true);
+                    }}
                     onSelectCategory={(catId) => {
-                      setQuizAnswer('shopping-category', catId);
+                      if (catId === 'fashion-accessories') {
+                        setQuizAnswer('shop-intent', 'shop-branch-fashion');
+                      } else if (catId === 'home-lifestyle') {
+                        setQuizAnswer('shop-intent', 'shop-branch-crafts');
+                      } else if (catId === 'health-beauty') {
+                        setQuizAnswer('shop-intent', 'shop-branch-gifts');
+                        setQuizAnswer('shop-gifts-focus', 'shop-item-argan');
+                      } else if (catId === 'food-beverage') {
+                        setQuizAnswer('shop-intent', 'shop-branch-gifts');
+                        setQuizAnswer('shop-gifts-focus', 'shop-item-spices');
+                      } else if (catId === 'electronics-gadgets') {
+                        setQuizAnswer('shop-intent', 'shop-branch-workshops');
+                        setQuizAnswer('shop-workshop-vibe', 'shop-exp-essentials');
+                      } else {
+                        setQuizAnswer('shop-intent', 'shop-branch-gifts');
+                      }
                       changeView('results', true);
                     }}
                     onSelectSubTag={(tag) => {
-                      setQuizAnswer('shopping-category', tag);
+                      const t = tag.toLowerCase();
+                      if (t === 'leather') {
+                        setQuizAnswer('shop-intent', 'shop-branch-fashion');
+                        setQuizAnswer('shop-fashion-focus', 'shop-item-leather');
+                      } else if (t === 'spices') {
+                        setQuizAnswer('shop-intent', 'shop-branch-gifts');
+                        setQuizAnswer('shop-gifts-focus', 'shop-item-spices');
+                      } else if (t === 'pottery' || t === 'ceramics') {
+                        setQuizAnswer('shop-intent', 'shop-branch-crafts');
+                        setQuizAnswer('shop-crafts-focus', 'shop-item-ceramics');
+                      } else if (t === 'carpet' || t === 'rugs') {
+                        setQuizAnswer('shop-intent', 'shop-branch-crafts');
+                        setQuizAnswer('shop-crafts-focus', 'shop-item-rugs');
+                      } else {
+                        setQuizAnswer('shop-intent', 'shop-branch-gifts');
+                      }
                       changeView('results', true);
                     }}
                     onSkipToQuiz={() => changeView('quiz', true)}
@@ -807,6 +875,12 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      {favoritesOpen && (
+        <Suspense fallback={null}>
+          <FavoritesDrawer isOpen={favoritesOpen} onClose={() => setFavoritesOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

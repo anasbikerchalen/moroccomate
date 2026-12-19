@@ -20,6 +20,7 @@ import {
   CalendarCheck,
   Car,
   ArrowDown,
+  Scale,
 } from 'lucide-react';
 import logoImg from '../../assets/images/logo.png';
 import { cn } from '../../utils/cn';
@@ -96,6 +97,15 @@ export interface HeroActionConfig {
   copiedLink?: boolean;
   saveLabel?: string;
   savedLabel?: string;
+  /** Optional Shop Comparison toggle & modal trigger */
+  compareAction?: {
+    isCompared: boolean;
+    onToggle: () => void;
+    compareCount: number;
+    onOpenCompare: () => void;
+    compareLabel: string;
+    comparedLabel: string;
+  };
   /** Optional partner/affiliate booking CTA (rendered with rel="sponsored noopener noreferrer") */
   affiliateAction?: {
     label: string;
@@ -256,16 +266,21 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
 }) => {
   const lang = useAppLanguage();
   const ui = getPlaceUiCopy(lang);
-  const heroCopy = useMemo(() => getHeroCategoryCopy(category, lang), [category, lang]);
+  const isEssentialsShop =
+    category === 'shop' &&
+    (listingData?.shopDomain === 'essentials' ||
+      String(listingData?.type || '').toLowerCase() === 'pharmacy' ||
+      String(listingData?.type || '').toLowerCase() === 'supermarket');
+  const heroCopy = useMemo(
+    () => getHeroCategoryCopy(category, lang, { isEssentials: isEssentialsShop }),
+    [category, lang, isEssentialsShop]
+  );
   const reduceMotion = prefersReducedMotion();
 
   const [localCopiedLink, setLocalCopiedLink] = useState(false);
   const [localCopiedPhone, setLocalCopiedPhone] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
-  const isArmedRef = useRef(true);
-  const isJumpingRef = useRef(false);
-  const touchStartYRef = useRef<number | null>(null);
 
   // Compute combined multi-source ratings + 4 category-specific aspects from real data
   const ratingSummary = useMemo(
@@ -343,105 +358,11 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
     const headerHeight = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 56;
     const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerHeight);
 
-    isArmedRef.current = false;
-    isJumpingRef.current = true;
-
     window.scrollTo({
       top,
       behavior: reduceMotion ? 'auto' : 'smooth',
     });
-
-    window.setTimeout(() => {
-      isJumpingRef.current = false;
-    }, 780);
   }, [detailsTargetId, reduceMotion]);
-
-  // First-scroll auto-jump listener (re-arms cleanly when user scrolls back to top)
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    isArmedRef.current = window.scrollY <= 36;
-
-    const handleScroll = () => {
-      if (window.scrollY <= 12) {
-        isArmedRef.current = true;
-      } else if (window.scrollY > 140) {
-        isArmedRef.current = false;
-      }
-    };
-
-    const isInteractiveOrBlocked = (target: EventTarget | null) => {
-      if (document.body.style.overflow === 'hidden') return true;
-      const el = target as HTMLElement | null;
-      if (!el) return false;
-      if (el.closest('input, select, textarea, button, a, [role="dialog"], [data-schedule-container="true"]')) {
-        return true;
-      }
-      if (sectionRef.current?.querySelector('[data-schedule-container="true"] button[aria-expanded="true"]')) {
-        return true;
-      }
-      return false;
-    };
-
-    const canAutoJumpOnViewport = () => {
-      if (reduceMotion || isJumpingRef.current || !isArmedRef.current) return false;
-      if (window.scrollY > 44) return false;
-      const section = sectionRef.current;
-      if (!section) return false;
-      const rect = section.getBoundingClientRect();
-      return rect.bottom > window.innerHeight * 0.55 && rect.bottom <= window.innerHeight * 1.18;
-    };
-
-    const handleWheel = (e: WheelEvent) => {
-      if (e.deltaY <= 10) return;
-      if (isInteractiveOrBlocked(e.target)) return;
-      if (!canAutoJumpOnViewport()) return;
-
-      e.preventDefault();
-      scrollToDetails();
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      if (e.touches.length !== 1) {
-        touchStartYRef.current = null;
-        return;
-      }
-      touchStartYRef.current = e.touches[0].clientY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (touchStartYRef.current === null || e.touches.length !== 1) return;
-      const deltaY = touchStartYRef.current - e.touches[0].clientY;
-      if (deltaY <= 34) return;
-      if (isInteractiveOrBlocked(e.target)) return;
-      if (!canAutoJumpOnViewport()) return;
-
-      touchStartYRef.current = null;
-      scrollToDetails();
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'ArrowDown' && e.key !== 'PageDown' && e.key !== ' ') return;
-      if (isInteractiveOrBlocked(e.target)) return;
-      if (!canAutoJumpOnViewport()) return;
-
-      e.preventDefault();
-      scrollToDetails();
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [reduceMotion, scrollToDetails]);
 
   const sources = ratingSummary.sources;
   const compactTotal =
@@ -513,8 +434,22 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
       (!actions.primaryAction && actions.affiliateAction)
   );
 
+  const primaryHref = actions.primaryAction?.href;
+  const isWebsitePrimary = Boolean(
+    !isWalkInMuted && primaryHref && actions.websiteUrl && primaryHref === actions.websiteUrl
+  );
+  const isWhatsappPrimary = Boolean(
+    !isWalkInMuted && primaryHref && cleanWhatsApp && primaryHref === `https://wa.me/${cleanWhatsApp}`
+  );
+  const isPhonePrimary = Boolean(
+    !isWalkInMuted && primaryHref && cleanPhoneForTel && primaryHref === `tel:${cleanPhoneForTel}`
+  );
+
   const hasWebsiteOrSocialLinks = Boolean(
-    actions.websiteUrl || actions.instagramUrl || cleanWhatsApp || cleanPhoneForTel
+    (actions.websiteUrl && !isWebsitePrimary) ||
+      actions.instagramUrl ||
+      (cleanWhatsApp && !isWhatsappPrimary) ||
+      cleanPhoneForTel
   );
 
   return (
@@ -602,8 +537,8 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
         </div>
       )}
 
-      {/* Mobile & Tablet Top Full-Bleed Scene Strip (Camel cleanly visible before content stack) */}
-      <div className="relative z-10 lg:hidden w-full h-[190px] sm:h-[230px] overflow-hidden shrink-0">
+      {/* Mobile & Tablet Top Full-Bleed Scene Strip (Compact so primary CTAs stay above the fold) */}
+      <div className="relative z-10 lg:hidden w-full h-[112px] sm:h-[155px] overflow-hidden shrink-0">
         <img
           src={heroBgSrc}
           alt={heroCopy.mascotAlt(title)}
@@ -613,15 +548,15 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
           className="w-full h-full object-cover object-left"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/65 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/65 to-transparent"
           aria-hidden="true"
         />
       </div>
 
       {/* Main Centered Stage */}
       <div className="relative z-10 flex-1 flex items-center w-full">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-2 sm:py-3 lg:py-2.5">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-1.5 sm:py-3 lg:py-2.5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-center">
             {/* ───────────────────────────────────────────────────────
                 LEFT COLUMN (DESKTOP): OPEN STAGE OVER THE BACKGROUND CAMEL
             ─────────────────────────────────────────────────────── */}
@@ -718,7 +653,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                 </h1>
 
                 {subtitle && (
-                  <p className="text-xs sm:text-[13px] text-[#5E5448] max-w-2xl leading-snug line-clamp-1">
+                  <p className="text-xs sm:text-[13.5px] text-[#5E5448] max-w-2xl leading-relaxed">
                     {subtitle}
                   </p>
                 )}
@@ -849,7 +784,18 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                         <span className="tabular-nums font-medium">5.0</span>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2">
+                      <div
+                        className={cn(
+                          'grid gap-x-4 gap-y-2',
+                          ratingSummary.aspects.length === 1
+                            ? 'grid-cols-1'
+                            : ratingSummary.aspects.length === 2
+                              ? 'grid-cols-2'
+                              : ratingSummary.aspects.length === 3
+                                ? 'grid-cols-2 sm:grid-cols-3'
+                                : 'grid-cols-2 sm:grid-cols-4'
+                        )}
+                      >
                         {ratingSummary.aspects.map((aspect, idx) => {
                           const pct = Math.min(100, Math.max(0, (aspect.score / 5) * 100));
                           const theme = ASPECT_COLOR_THEMES[idx % ASPECT_COLOR_THEMES.length];
@@ -1122,7 +1068,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                       {heroCopy.websiteSocialTitle}:
                     </span>
 
-                    {actions.websiteUrl && (
+                    {actions.websiteUrl && !isWebsitePrimary && (
                       <a
                         href={actions.websiteUrl}
                         target="_blank"
@@ -1149,7 +1095,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                       </a>
                     )}
 
-                    {cleanWhatsApp && (
+                    {cleanWhatsApp && !isWhatsappPrimary && (
                       <a
                         href={`https://wa.me/${cleanWhatsApp}`}
                         target="_blank"
@@ -1163,30 +1109,47 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                     )}
 
                     {cleanPhoneForTel && (
-                      <div className="inline-flex items-center h-7 rounded-full bg-[#FAF7F2] border border-[#E5D9C4] overflow-hidden shrink-0">
-                        <a
-                          href={`tel:${cleanPhoneForTel}`}
-                          className="inline-flex items-center gap-1 h-full px-2.5 hover:bg-[#EFE7DA] text-[#173D2A] text-[11px] font-semibold transition-colors whitespace-nowrap"
-                          title={ui.hero.callTargetTitle(actions.phone || '')}
-                        >
-                          <Phone className="w-3 h-3 shrink-0" />
-                          <span>{ui.hero.call}</span>
-                        </a>
-                        <span className="w-px h-3.5 bg-[#DFD2BC]" aria-hidden="true" />
+                      isPhonePrimary ? (
                         <button
                           type="button"
                           onClick={handleCopyPhoneClick}
                           aria-label={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
                           title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
-                          className="inline-flex items-center justify-center w-7 h-full hover:bg-[#EFE7DA] text-[#5E5448] hover:text-[#142333] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#EFE7DA] border border-[#E5D9C4] text-[#173D2A] text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
                         >
                           {isPhoneCopied ? (
                             <Check className="w-3 h-3 text-emerald-700 shrink-0" />
                           ) : (
-                            <Copy className="w-3 h-3 shrink-0" />
+                            <Copy className="w-3 h-3 text-[#5E5448] shrink-0" />
                           )}
+                          <span dir="ltr">{isPhoneCopied ? ui.hero.copied : actions.phone}</span>
                         </button>
-                      </div>
+                      ) : (
+                        <div className="inline-flex items-center h-7 rounded-full bg-[#FAF7F2] border border-[#E5D9C4] overflow-hidden shrink-0">
+                          <a
+                            href={`tel:${cleanPhoneForTel}`}
+                            className="inline-flex items-center gap-1 h-full px-2.5 hover:bg-[#EFE7DA] text-[#173D2A] text-[11px] font-semibold transition-colors whitespace-nowrap"
+                            title={ui.hero.callTargetTitle(actions.phone || '')}
+                          >
+                            <Phone className="w-3 h-3 shrink-0" />
+                            <span>{ui.hero.call}</span>
+                          </a>
+                          <span className="w-px h-3.5 bg-[#DFD2BC]" aria-hidden="true" />
+                          <button
+                            type="button"
+                            onClick={handleCopyPhoneClick}
+                            aria-label={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
+                            title={isPhoneCopied ? ui.hero.phoneCopiedTitle : ui.hero.copyPhoneTitle(actions.phone || '')}
+                            className="inline-flex items-center justify-center w-7 h-full hover:bg-[#EFE7DA] text-[#5E5448] hover:text-[#142333] transition-colors cursor-pointer"
+                          >
+                            {isPhoneCopied ? (
+                              <Check className="w-3 h-3 text-emerald-700 shrink-0" />
+                            ) : (
+                              <Copy className="w-3 h-3 shrink-0" />
+                            )}
+                          </button>
+                        </div>
+                      )
                     )}
 
                     {!hasWebsiteOrSocialLinks && (
@@ -1230,6 +1193,43 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                           : actions.saveLabel || ui.hero.saveFavorites}
                       </span>
                     </button>
+
+                    {actions.compareAction && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => actions.compareAction?.onToggle()}
+                          id="listing-btn-compare-shop"
+                          className={cn(
+                            'inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[11px] font-semibold border transition-all duration-150 cursor-pointer active:scale-95 whitespace-nowrap shrink-0',
+                            actions.compareAction.isCompared
+                              ? 'bg-[#173042] text-white border-[#173042] shadow-2xs'
+                              : 'bg-[#FAF7F2] hover:bg-[#EFE7DA] text-[#1F241D] border-[#E6DCCB]'
+                          )}
+                        >
+                          {actions.compareAction.isCompared ? (
+                            <Check className="w-3 h-3 shrink-0 text-[#F5D782]" />
+                          ) : (
+                            <Scale className="w-3 h-3 shrink-0 text-[#5E5448]" />
+                          )}
+                          <span>
+                            {actions.compareAction.isCompared
+                              ? actions.compareAction.comparedLabel
+                              : actions.compareAction.compareLabel}
+                          </span>
+                        </button>
+
+                        {actions.compareAction.compareCount >= 1 && (
+                          <button
+                            type="button"
+                            onClick={() => actions.compareAction?.onOpenCompare()}
+                            className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-[#C85A32] hover:bg-[#B24B26] text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+                          >
+                            <span>({actions.compareAction.compareCount})</span>
+                          </button>
+                        )}
+                      </>
+                    )}
 
                     <button
                       type="button"

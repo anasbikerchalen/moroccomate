@@ -77,6 +77,45 @@ const ASPECT_LABELS: Record<HeroCategory, Record<AppLanguage, [string, string, s
   },
 };
 
+const ESSENTIALS_ASPECT_LABELS: Record<AppLanguage, [string, string, string, string]> = {
+  en: ['Stock & Quality', 'Fair Pricing', 'Service', 'Selection'],
+  fr: ['Stock & Qualité', 'Prix justes', 'Service', 'Choix'],
+  es: ['Stock y Calidad', 'Precios justos', 'Servicio', 'Variedad'],
+  de: ['Angebot & Qualität', 'Faire Preise', 'Service', 'Auswahl'],
+  ar: ['الجودة والتوفر', 'عدالة الأسعار', 'الخدمة', 'التنوع'],
+};
+
+const ESSENTIALS_SHOP_COPY: Record<
+  AppLanguage,
+  { placeTypeLabel: string; mascotCaption: string; scrollCueText: string }
+> = {
+  en: {
+    placeTypeLabel: 'Store & Essentials',
+    mascotCaption: 'Everyday essentials stop',
+    scrollCueText: 'Explore aisles, hours & info',
+  },
+  fr: {
+    placeTypeLabel: 'Magasin & Essentiels',
+    mascotCaption: 'Courses du quotidien',
+    scrollCueText: 'Voir rayons, horaires & infos',
+  },
+  es: {
+    placeTypeLabel: 'Tienda y Básicos',
+    mascotCaption: 'Compras del día a día',
+    scrollCueText: 'Explorar productos, horarios e info',
+  },
+  de: {
+    placeTypeLabel: 'Markt & Alltag',
+    mascotCaption: 'Einkauf für den Alltag',
+    scrollCueText: 'Sortiment, Zeiten & Infos ansehen',
+  },
+  ar: {
+    placeTypeLabel: 'المتجر والمستلزمات',
+    mascotCaption: 'مستلزمات يومية',
+    scrollCueText: 'استكشف الأقسام والساعات والمعلومات',
+  },
+};
+
 const HERO_EXTRA_I18N: Record<
   AppLanguage,
   {
@@ -235,19 +274,28 @@ const HERO_EXTRA_I18N: Record<
   },
 };
 
-export function getHeroCategoryCopy(category: HeroCategory, lang: AppLanguage = 'en'): HeroCategoryCopy {
+export function getHeroCategoryCopy(
+  category: HeroCategory,
+  lang: AppLanguage = 'en',
+  options?: { isEssentials?: boolean }
+): HeroCategoryCopy {
   const pack = HERO_EXTRA_I18N[lang] || HERO_EXTRA_I18N.en;
+  const essentialsOverride =
+    category === 'shop' && options?.isEssentials
+      ? ESSENTIALS_SHOP_COPY[lang] || ESSENTIALS_SHOP_COPY.en
+      : null;
+
   return {
-    mascotCaption: pack.mascotCaptions[category],
+    mascotCaption: essentialsOverride?.mascotCaption || pack.mascotCaptions[category],
     mascotAlt: (title) => `${title} — Moroccan Mate camel mascot`,
-    placeTypeLabel: pack.placeTypeLabels[category],
+    placeTypeLabel: essentialsOverride?.placeTypeLabel || pack.placeTypeLabels[category],
     overallScoreLabel: pack.overallScoreLabel,
     aspectsTitle: pack.aspectsTitle,
     outOfFive: '/ 5',
     visitAndBookTitle: pack.visitAndBookTitle,
     websiteSocialTitle: pack.websiteSocialTitle,
     platformsWord: pack.platformsWord,
-    scrollCueText: pack.scrollCues[category],
+    scrollCueText: essentialsOverride?.scrollCueText || pack.scrollCues[category],
     openNowFallback: pack.openNowFallback,
     closedNowFallback: pack.closedNowFallback,
     checkHoursFallback: pack.checkHoursFallback,
@@ -453,20 +501,6 @@ function scoreAspectFromReviews(
   return baseRating * (1 - weightOnReviews) + reviewAvg * weightOnReviews;
 }
 
-function getWorryToneDelta(listing: any, worryIds: string[]): number {
-  const worries = listing?.worries || listing?.ui?.worries;
-  if (!Array.isArray(worries)) return 0;
-  let delta = 0;
-  for (const w of worries) {
-    if (!w || typeof w !== 'object') continue;
-    if (w.state === 'pending' || w.tag === 'not available') continue;
-    if (!worryIds.includes(w.id)) continue;
-    if (w.tone === 'good') delta += 0.12;
-    if (w.tone === 'caution') delta -= 0.22;
-  }
-  return delta;
-}
-
 export function computeHeroRatingsAndAspects({
   category,
   listing,
@@ -515,8 +549,24 @@ export function computeHeroRatingsAndAspects({
     totalCount = Number(listing?.reviewCount || listing?.googleReviewCount || 0);
   }
 
-  const labels = (ASPECT_LABELS[category] || ASPECT_LABELS.eat)[lang] || ASPECT_LABELS[category].en;
-  const patterns = ASPECT_KEYWORDS[category];
+  const isEssentialsShop =
+    category === 'shop' &&
+    (listing?.shopDomain === 'essentials' ||
+      String(listing?.type || '').toLowerCase() === 'pharmacy' ||
+      String(listing?.type || '').toLowerCase() === 'supermarket');
+
+  const labels =
+    isEssentialsShop
+      ? ESSENTIALS_ASPECT_LABELS[lang] || ESSENTIALS_ASPECT_LABELS.en
+      : (ASPECT_LABELS[category] || ASPECT_LABELS.eat)[lang] || ASPECT_LABELS[category].en;
+
+  const essentialsPatterns: [RegExp, RegExp, RegExp, RegExp] = [
+    /fresh|stock|clean|pharmacy|medicine|sunscreen|quality|authentic|real|genuine/i,
+    /price|fixed|fair|value|affordable|cost|mad|receipt|card/i,
+    /staff|cashier|pharmacist|helpful|fast|friendly|english|service/i,
+    /selection|variety|aisle|grocer|snack|water|range|stock/i,
+  ];
+  const patterns = isEssentialsShop ? essentialsPatterns : ASPECT_KEYWORDS[category];
 
   const base = averageRating;
   const floor = Math.max(1.0, base - 0.65);
@@ -524,123 +574,51 @@ export function computeHeroRatingsAndAspects({
 
   const reviewDriven = patterns.map((pat) => scoreAspectFromReviews(allReviews, pat, base));
 
-  let rawScores: [number, number, number, number];
+  const aspectIds: Record<HeroCategory, [string, string, string, string]> = {
+    eat: ['food', 'service', 'atmosphere', 'value'],
+    sleep: ['cleanliness', 'location', 'comfort', 'hospitality'],
+    things: ['experience', 'organization', 'safety', 'value'],
+    shop: isEssentialsShop
+      ? ['quality', 'pricing', 'service', 'selection']
+      : ['authenticity', 'pricing', 'hospitality', 'selection'],
+  };
+
+  let verifiedAspectScores: Array<number | null>;
 
   if (category === 'sleep') {
     const ts = listing?.trustScores;
     const fromTrust = (val: unknown) =>
       typeof val === 'number' && val > 0 ? Math.min(5, Math.max(1, val > 5 ? val / 2 : val)) : null;
 
-    const cleanScore = fromTrust(ts?.cleanliness) ?? reviewDriven[0] ?? base + 0.1;
-    const locScore =
-      fromTrust(ts?.location) ??
-      reviewDriven[1] ??
-      base + (listing?.nearMedina || listing?.nearBeach ? 0.15 : 0);
-    const comfortScore =
-      fromTrust(ts?.comfort) ??
-      reviewDriven[2] ??
-      base + (listing?.hasAC && listing?.hasEnsuite ? 0.05 : -0.05);
-    const staffScore =
-      fromTrust(ts?.staff) ??
-      reviewDriven[3] ??
-      base + (listing?.has24hReception || listing?.hasBreakfast ? 0.1 : 0);
-
-    rawScores = [
-      clampScore(cleanScore, 1, 5),
-      clampScore(locScore, 1, 5),
-      clampScore(comfortScore, 1, 5),
-      clampScore(staffScore, 1, 5),
-    ];
-  } else if (category === 'eat') {
-    const filter = listing?.filter || listing || {};
-    const quiz = listing?.quiz || listing || {};
-    const nearScenic = Boolean(filter.nearMedina || filter.nearBeach || listing?.nearMedina || listing?.nearBeach);
-    const hasEnglish = Boolean(filter.hasEnglishStaff || listing?.hasEnglishStaff);
-    const lifestyle = quiz.lifestyle || listing?.lifestyle;
-
-    const foodScore =
-      (reviewDriven[0] ?? base + 0.1) +
-      getWorryToneDelta(listing, ['culinary-authenticity', 'health-safety']);
-    const serviceScore =
-      (reviewDriven[1] ?? base + (hasEnglish ? 0.05 : -0.1)) +
-      getWorryToneDelta(listing, ['service-expectations']);
-    const atmoScore =
-      (reviewDriven[2] ?? base + (nearScenic ? 0.12 : 0)) +
-      getWorryToneDelta(listing, ['comfort-environment']);
-    const valueFallback =
-      lifestyle === 'lean' ? Math.min(5, base + 0.2) : lifestyle === 'premium' ? base - 0.15 : base;
-    const valueScore =
-      (reviewDriven[3] ?? valueFallback) +
-      getWorryToneDelta(listing, ['financial-trust']);
-
-    rawScores = [
-      clampScore(foodScore, floor, ceil),
-      clampScore(serviceScore, floor, ceil),
-      clampScore(atmoScore, floor, ceil),
-      clampScore(valueScore, floor, ceil),
-    ];
-  } else if (category === 'things') {
-    const safetyLvl = typeof listing?.safetyLevel === 'number' ? listing.safetyLevel : 4;
-    const expScore =
-      (reviewDriven[0] ?? base + 0.1) +
-      getWorryToneDelta(listing, ['activity-authenticity']);
-    const orgScore =
-      (reviewDriven[1] ?? base + (listing?.hasEnglishGuide || listing?.hasLocalGuide ? 0.05 : -0.05)) +
-      getWorryToneDelta(listing, ['activity-scams']);
-    const safetyScore =
-      (reviewDriven[2] ?? (safetyLvl >= 5 ? Math.min(5, base + 0.1) : base - 0.1)) +
-      getWorryToneDelta(listing, ['activity-safety', 'activity-difficulty']);
-    const price = Number(listing?.pricing?.price ?? listing?.entryPrice ?? listing?.price ?? 0);
-    const valScore =
-      (reviewDriven[3] ?? (price === 0 ? Math.min(5, base + 0.25) : base)) +
-      getWorryToneDelta(listing, ['activity-pricing']);
-
-    rawScores = [
-      clampScore(expScore, floor, ceil),
-      clampScore(orgScore, floor, ceil),
-      clampScore(safetyScore, floor, ceil),
-      clampScore(valScore, floor, ceil),
-    ];
+    verifiedAspectScores = [
+      fromTrust(ts?.cleanliness) ?? reviewDriven[0],
+      fromTrust(ts?.location) ?? reviewDriven[1],
+      fromTrust(ts?.comfort) ?? reviewDriven[2],
+      fromTrust(ts?.staff) ?? reviewDriven[3],
+    ].map((s) => (s !== null ? clampScore(s, 1, 5) : null));
   } else {
-    // shop
-    const authScore =
-      (reviewDriven[0] ?? base + (listing?.isVerified || (listing?.authenticitySeals?.length || 0) > 0 ? 0.15 : 0)) +
-      getWorryToneDelta(listing, ['shop-authenticity', 'authenticity']);
-    const pricingModel = listing?.pricingModel;
-    const priceScore =
-      (reviewDriven[1] ?? base + (pricingModel === 'fixed' ? 0.18 : pricingModel === 'mixed' ? 0.04 : -0.12)) +
-      getWorryToneDelta(listing, ['shop-scams', 'shop-pricing']);
-    const hospScore =
-      (reviewDriven[2] ?? base + (listing?.isLocalFavorite ? 0.1 : 0)) +
-      getWorryToneDelta(listing, ['shop-pressure']);
-    const selCount = Array.isArray(listing?.productCategories) ? listing.productCategories.length : 0;
-    const selScore = reviewDriven[3] ?? base + (selCount >= 3 ? 0.1 : 0);
-
-    rawScores = [
-      clampScore(authScore, floor, ceil),
-      clampScore(priceScore, floor, ceil),
-      clampScore(hospScore, floor, ceil),
-      clampScore(selScore, floor, ceil),
-    ];
+    verifiedAspectScores = reviewDriven.map((s) => (s !== null ? clampScore(s, floor, ceil) : null));
   }
 
-  const aspectIds: Record<HeroCategory, [string, string, string, string]> = {
-    eat: ['food', 'service', 'atmosphere', 'value'],
-    sleep: ['cleanliness', 'location', 'comfort', 'hospitality'],
-    things: ['experience', 'organization', 'safety', 'value'],
-    shop: ['authenticity', 'pricing', 'hospitality', 'selection'],
-  };
+  // Strictly emit aspects backed by real review text or trust scores — never synthesize fake sub-scores
+  const aspects: HeroAspectScore[] = verifiedAspectScores
+    .map((score, i) =>
+      score !== null
+        ? {
+            id: aspectIds[category][i],
+            label: labels[i],
+            score,
+          }
+        : null
+    )
+    .filter((entry): entry is HeroAspectScore => entry !== null);
 
   return {
     hasRatings: true,
     averageRating: Math.round(averageRating * 10) / 10,
     totalCount,
     sources: unifiedSources,
-    aspects: rawScores.map((score, i) => ({
-      id: aspectIds[category][i],
-      label: labels[i],
-      score,
-    })),
+    aspects,
   };
 }
 
@@ -721,14 +699,16 @@ export function extractHeroPlaceTypes({
       );
     }
   } else if (category === 'shop') {
-    const shopType = listing.type
-      ? String(listing.type).replace(/_/g, ' ').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
-      : undefined;
-    pushUnique(shopType || listing.category);
     const products: string[] = Array.isArray(listing.productCategories) ? listing.productCategories : [];
     for (const p of products) {
       pushUnique(String(p));
       if (results.length >= 3) break;
+    }
+    if (results.length === 0) {
+      const shopType = listing.type
+        ? String(listing.type).replace(/_/g, ' ').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+        : undefined;
+      pushUnique(shopType || listing.category);
     }
   }
 

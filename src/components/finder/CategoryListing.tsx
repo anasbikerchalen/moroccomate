@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { SlidersHorizontal, ChevronDown, ChevronRight, MapPin, ExternalLink, Utensils, Home, ShoppingBag, Star, Heart } from 'lucide-react';
+import { SlidersHorizontal, ChevronDown, ChevronRight, MapPin, ExternalLink, Utensils, Home, ShoppingBag, Star, Heart, Scale, Check } from 'lucide-react';
 import { useExploreStore } from '../../state/exploreStore';
 import { cn } from '../../utils/cn';
 import { useParameterStore } from '../../state/parameterStore';
@@ -22,6 +22,18 @@ import {
   hasActiveStayFitProfile,
   useStayFitStore,
 } from '../../state/stayFitStore';
+import { evaluateShopFit } from '../../engine/shopFitEngine';
+import { getShopFitUiCopy } from '../../data/shopFitI18n';
+import {
+  getShopFitProfileInput,
+  hasActiveShopFitProfile,
+  useShopFitStore,
+} from '../../state/shopFitStore';
+import { getShopDomain } from '../../engine/shopTagRules';
+import { getPlaceUiCopy } from '../../data/placeUiI18n';
+import { useTranslation } from 'react-i18next';
+import { useShopCompareStore } from '../../state/shopCompareStore';
+import { ShopCompareFloatingBar } from './shop/ShopCompareModal';
 
 export default function CategoryListing() {
   const { filters, setFilters, activeCategory } = useExploreStore();
@@ -53,6 +65,41 @@ export default function CategoryListing() {
   );
 
   const stayFitCopy = useMemo(() => getStayFitUiCopy(lang), [lang]);
+
+  const shopFitSelectedBubbles = useShopFitStore((s) => s.selectedBubbles);
+  const shopFitQuickCheckMode = useShopFitStore((s) => s.quickCheckMode);
+  const shopFitAnswers = useShopFitStore((s) => s.answers);
+  const shopFitCompletedAt = useShopFitStore((s) => s.completedAt);
+
+  const hasShopFitProfile = useMemo(
+    () =>
+      activeCategory === 'shopping' &&
+      hasActiveShopFitProfile({
+        answers: shopFitAnswers,
+        completedAt: shopFitCompletedAt,
+      }),
+    [activeCategory, shopFitAnswers, shopFitCompletedAt]
+  );
+
+  const shopFitProfileInput = useMemo(
+    () =>
+      getShopFitProfileInput({
+        selectedBubbles: shopFitSelectedBubbles,
+        quickCheckMode: shopFitQuickCheckMode,
+        answers: shopFitAnswers,
+      }),
+    [shopFitSelectedBubbles, shopFitQuickCheckMode, shopFitAnswers]
+  );
+
+  const shopFitCopy = useMemo(() => getShopFitUiCopy(lang), [lang]);
+  const uiCopy = useMemo(() => getPlaceUiCopy(lang), [lang]);
+  const { t } = useTranslation();
+  const {
+    items: compareItems,
+    toggleCompare,
+    isCompared,
+    openCompareModal,
+  } = useShopCompareStore();
 
   // Open a listing on its own name-based page (/place/... or /things/...);
   // the legacy fallback keeps working if a URL cannot be resolved
@@ -91,6 +138,9 @@ export default function CategoryListing() {
         listings = listings.filter(item => (item.googleRating || item.rating || 0) >= filters.rating);
       }
       if (activeCategory === 'shopping') {
+        if (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials') {
+          listings = listings.filter(item => getShopDomain(item) === filters.shopDomain);
+        }
         if (filters.isVerified) {
           listings = listings.filter(item => !!item.isVerified);
         }
@@ -98,16 +148,26 @@ export default function CategoryListing() {
           listings = listings.filter(item => item.pricingModel === 'fixed');
         }
         if (filters.isNoHassle) {
-          listings = listings.filter(item => {
-            // "No-hassle" = fixed pricing or a verified local favorite (structured schema field)
-            return item.pricingModel === 'fixed' || !!item.isLocalFavorite;
-          });
+          listings = listings.filter(item =>
+            item.pricingModel === 'fixed' || !!item.hasNoPressure || !!item.isLocalFavorite
+          );
         }
         if (filters.isWorkshop) {
-          listings = listings.filter(item => !!item.workshopVisitable || (item.tags || []).includes('live-workshop'));
+          listings = listings.filter(item => !!item.workshopVisitable || (item.tags || []).includes('workshop'));
         }
         if (filters.isLocalFav) {
           listings = listings.filter(item => !!item.isLocalFavorite || (item.tags || []).includes('local-favorite'));
+        }
+        if (filters.acceptsCards) {
+          listings = listings.filter(item =>
+            Array.isArray(item.paymentMethods) &&
+            item.paymentMethods.some((m: string) =>
+              ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'card'].includes(String(m).toLowerCase())
+            )
+          );
+        }
+        if (filters.hasShipping) {
+          listings = listings.filter(item => !!item.shipping?.available);
         }
       }
       if (activeCategory === 'food') {
@@ -220,13 +280,61 @@ export default function CategoryListing() {
             </>
           )}
         </div>
-        <button 
-          onClick={() => setShowFilters(true)}
-          className="px-4 py-2 bg-white border border-stone-200 rounded-xl text-[10px] font-black uppercase tracking-widest text-stone-600 hover:border-stone-400 transition-all flex items-center gap-2"
-        >
-          <SlidersHorizontal className="w-3 h-3" /> Filters
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {isShoppingPage && (
+            <button
+              type="button"
+              onClick={openCompareModal}
+              className="px-3.5 py-2 bg-[#FAF7F2] border border-[#E6DCCB] hover:border-[#C85A32] rounded-xl text-[11px] font-bold text-[#173042] transition-all flex items-center gap-1.5 cursor-pointer"
+            >
+              <Scale className="w-3.5 h-3.5 text-[#C85A32]" />
+              <span>{t('favorites.compareTitle', { defaultValue: 'Compare Shops' })}</span>
+              {compareItems.length > 0 && (
+                <span className="px-1.5 py-0.5 rounded bg-[#C85A32] text-white text-[10px] tabular-nums">
+                  {compareItems.length}
+                </span>
+              )}
+            </button>
+          )}
+          <button 
+            onClick={() => setShowFilters(true)}
+            className="px-4 py-2 bg-white border border-stone-200 rounded-xl text-[10px] font-black uppercase tracking-widest text-stone-600 hover:border-stone-400 transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <SlidersHorizontal className="w-3 h-3" /> Filters
+          </button>
+        </div>
       </div>
+
+      {isShoppingPage && (
+        <div className="mb-6 flex flex-wrap items-center gap-1.5 p-1 bg-[#F5EFE6] rounded-xl w-fit border border-[#E6DCCB]">
+          {(
+            [
+              { id: 'all', key: 'results.sidebar.shopDomainAll', def: 'All' },
+              { id: 'artisan', key: 'results.sidebar.shopDomainArtisan', def: 'Artisan & Souks' },
+              { id: 'essentials', key: 'results.sidebar.shopDomainEssentials', def: 'Everyday Essentials' },
+            ] as const
+          ).map((opt) => {
+            const currentDomain = filters?.shopDomain || 'all';
+            const isSelected = currentDomain === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setFilters({ ...(filters || {}), shopDomain: opt.id })}
+                aria-pressed={isSelected}
+                className={cn(
+                  'px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap',
+                  isSelected
+                    ? 'bg-[#173042] text-white shadow-2xs'
+                    : 'text-[#5C4E3E] hover:text-[#173042]'
+                )}
+              >
+                {t(opt.key, { defaultValue: opt.def })}
+              </button>
+            );
+          })}
+        </div>
+      )}
       
       <AnimatePresence>
         {showFilters && (
@@ -269,7 +377,7 @@ export default function CategoryListing() {
           let shopStatusText = '';
           let shopStatusColorClass = '';
           if (isShopping && item.openingHours) {
-            const status = getShopStatus(item.openingHours, item.fridayHours, item.ramadanHours);
+            const status = getShopStatus(item.openingHours, item.fridayHours, item.ramadanHours, new Date(), lang);
             shopStatusText = status.label;
             
             const colorMap: Record<string, string> = {
@@ -285,11 +393,32 @@ export default function CategoryListing() {
 
           // Shop category: template-designed cards (sleep-shop-template design)
           const listingUrl = getListingUrl(item) || `/finder/${item.city || city || 'marrakech'}/${item.id}`;
-          const personalStayFit = hasStayFitProfile
+          const personalStayFit = activeCategory === 'sleep' && hasStayFitProfile
             ? evaluateStayFit(item, stayFitProfileInput, { includeAlternatives: false })
+            : null;
+          const personalShopFit = isShopping && hasShopFitProfile
+            ? evaluateShopFit(item, shopFitProfileInput, { includeAlternatives: false })
             : null;
 
           if (isShopping) {
+            const shopDomain = getShopDomain(item);
+            const shopTypeKey = String(item.type || '').toLowerCase();
+            const shopTypeLabel =
+              uiCopy.shop.shopTypes[shopTypeKey] ||
+              String(item.type || uiCopy.shop.domains[shopDomain]).replace(/_/g, ' ');
+            const pricingModelKey = String(item.pricingModel || '').toLowerCase() as keyof typeof uiCopy.shop.pricingModels;
+            const pricingModelLabel = uiCopy.shop.pricingModels[pricingModelKey];
+            const rawLevel = String(item.priceLevel || '').toLowerCase();
+            const priceLevelKey = (rawLevel === 'mid-range' ? 'midRange' : rawLevel) as keyof typeof uiCopy.shop.priceLevels;
+            const priceLevelLabel = uiCopy.shop.priceLevels[priceLevelKey];
+            const shopSummaryMeta = [
+              shopDomain === 'essentials' ? uiCopy.shop.domains.essentials : pricingModelLabel,
+              priceLevelLabel,
+              ...(Array.isArray(item.productCategories) ? item.productCategories.slice(0, 2) : []),
+            ]
+              .filter(Boolean)
+              .join(' · ');
+
             return (
               <LocalizedLink
                 key={item.id}
@@ -297,30 +426,81 @@ export default function CategoryListing() {
                 className="bg-white rounded-2xl border border-[#E8DDD0] overflow-hidden hover:shadow-md hover:border-[#C4973A] transition-all flex flex-col cursor-pointer group"
               >
                 <div className="p-5 flex-1 flex flex-col">
-                  {/* Header line: type badge + name */}
+                  {/* Header line: type label + name + Compare toggle */}
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <div>
-                      {item.type && (
-                        <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-[#FAF7F2] text-[#8C6218] border border-[#E8DDD0] inline-block mb-1">
-                          {String(item.type).replace(/_/g, ' ')}
-                        </span>
-                      )}
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-bold tracking-wider uppercase text-[#8C6218] block mb-1">
+                        {shopTypeLabel}
+                      </span>
                       <h3 className="font-serif font-bold text-lg text-[#1C1510] group-hover:text-[#8C6218] transition-colors leading-snug">
                         {item.name || item.title}
                       </h3>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleCompare({
+                          id: String(item.id),
+                          city: String(item.city || city || 'marrakech').toLowerCase(),
+                          name: String(item.name || item.title),
+                        });
+                      }}
+                      title={uiCopy.shop.actions.compareShop}
+                      aria-label={uiCopy.shop.actions.compareShop}
+                      className={cn(
+                        'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10.5px] font-bold border transition-colors shrink-0 cursor-pointer',
+                        isCompared(String(item.id))
+                          ? 'bg-[#173042] border-[#173042] text-white'
+                          : 'bg-[#FAF7F2] border-[#E6DCCB] text-[#5C4E3E] hover:border-[#173042]'
+                      )}
+                    >
+                      {isCompared(String(item.id)) ? (
+                        <Check className="w-3 h-3 text-[#F5D782]" />
+                      ) : (
+                        <Scale className="w-3 h-3" />
+                      )}
+                      <span>
+                        {isCompared(String(item.id))
+                          ? uiCopy.shop.actions.comparedShop
+                          : uiCopy.shop.actions.compareShop}
+                      </span>
+                    </button>
                   </div>
 
-                  {/* Neighborhood + open status */}
-                  <div className="flex items-center gap-1.5 text-xs text-[#7A6A55] mb-3 flex-wrap">
+                  {/* Neighborhood + open status + personal Shop Fit */}
+                  <div className="flex items-center gap-1.5 text-xs text-[#7A6A55] mb-2.5 flex-wrap">
                     <MapPin className="w-3.5 h-3.5 text-[#C4973A] shrink-0" />
-                    <span className="truncate">{item.neighborhood || 'Medina'}</span>
+                    <span className="truncate">{item.neighborhood || t('results.defaultNeighborhood')}</span>
+                    {personalShopFit && personalShopFit.confirmedCount > 0 && (
+                      <span
+                        className={cn(
+                          'inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold border tabular-nums',
+                          personalShopFit.verdictTier === 'excellent' || personalShopFit.verdictTier === 'good'
+                            ? 'bg-[#1F5A3B]/10 text-[#1F5A3B] border-[#1F5A3B]/25'
+                            : personalShopFit.verdictTier === 'mixed'
+                              ? 'bg-amber-50 text-amber-800 border-amber-200'
+                              : 'bg-rose-50 text-rose-800 border-rose-200'
+                        )}
+                      >
+                        {shopFitCopy.trigger.badgeMatch(personalShopFit.matchPercent)}
+                      </span>
+                    )}
                     {shopStatusText && (
                       <span className={cn('px-2 py-0.5 rounded-full text-[10px] font-bold border', shopStatusColorClass)}>
                         {shopStatusText}
                       </span>
                     )}
                   </div>
+
+                  {/* Concise pricing + product categories */}
+                  {shopSummaryMeta && (
+                    <p className="text-[11px] font-semibold text-[#7A6A55] mb-2.5 leading-snug">
+                      {shopSummaryMeta}
+                    </p>
+                  )}
 
                   {/* Description */}
                   {item.description && (
@@ -331,24 +511,28 @@ export default function CategoryListing() {
 
                   {/* Ratings */}
                   {item.googleRating && (
-                    <div className="flex items-center gap-1.5 bg-[#FAF7F2] p-2.5 rounded-xl border border-[#E8DDD0] mb-4 text-xs w-fit">
+                    <div className="flex items-center gap-1.5 bg-[#FAF7F2] px-2.5 py-1.5 rounded-xl border border-[#E8DDD0] mb-4 text-xs w-fit tabular-nums">
                       <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                       <span className="font-bold text-[#1C1510]">{item.googleRating}</span>
-                      <span className="text-[10px] text-[#A09880]">({item.googleReviewCount || 0} reviews)</span>
+                      {Number(item.googleReviewCount || 0) > 0 && (
+                        <span className="text-[10px] text-[#A09880]">({item.googleReviewCount})</span>
+                      )}
                     </div>
                   )}
 
-                  {/* Footer: local favorite + details */}
-                  <div className="mt-auto pt-3 border-t border-[#F0E6D8] flex items-center justify-between text-xs">
+                  {/* Footer: local favorite / verified + details */}
+                  <div className="mt-auto pt-3 border-t border-[#F0E6D8] flex items-center justify-between text-xs gap-2">
                     {item.isLocalFavorite ? (
                       <span className="inline-flex items-center gap-1 text-[#8C6218] font-bold">
-                        <Heart className="w-3.5 h-3.5" /> Local favorite
+                        <Heart className="w-3.5 h-3.5 shrink-0" /> {t('results.sidebar.localFavorite', { defaultValue: 'Local favorite' })}
                       </span>
+                    ) : item.isVerified ? (
+                      <span className="text-[#8C6218] font-semibold">{uiCopy.shop.trustChips.verified}</span>
                     ) : (
-                      <span className="text-[#A09880]">Verified listing</span>
+                      <span className="text-[#A09880]">{uiCopy.shop.domains[shopDomain]}</span>
                     )}
-                    <span className="flex items-center gap-1 text-[#8C6218] font-semibold">
-                      Details <ChevronRight className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1 text-[#8C6218] font-semibold whitespace-nowrap shrink-0">
+                      {t('favorites.viewDetails', { defaultValue: 'View details' })} <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                     </span>
                   </div>
                 </div>
@@ -474,6 +658,10 @@ export default function CategoryListing() {
             Showing {Math.min(visibleCount, items.length)} of {items.length} places
           </p>
         </div>
+      )}
+
+      {isShoppingPage && (
+        <ShopCompareFloatingBar defaultCity={String(city || 'marrakech').toLowerCase()} />
       )}
     </div>
   );

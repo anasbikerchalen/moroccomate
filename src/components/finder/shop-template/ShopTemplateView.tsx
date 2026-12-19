@@ -5,6 +5,9 @@ import { ShopProductsSection } from './ShopProductsSection';
 import { ShopPriceGuideSection } from './ShopPriceGuideSection';
 import { ShopHighlightsSection } from './ShopHighlightsSection';
 import { ShopNearbySection } from './ShopNearbySection';
+import { ShopWayfinderSection } from './ShopWayfinderSection';
+import { ShopMakerAuthSection } from './ShopMakerAuthSection';
+import { ShopBargainCompanion } from './ShopBargainCompanion';
 import {
   ShopHoursShippingStrip,
   ShopPricingPaymentLedger,
@@ -40,6 +43,8 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
       ? faqs
       : buildPlaceFaqs({ listing: shop, category: 'shopping', cityLabel: shop.city, lang });
 
+  const isEssentials = shop.shop_domain === 'essentials';
+
   const hasNearby =
     v.show_nearby !== false &&
     Array.isArray(shop.nearby_places) &&
@@ -57,6 +62,24 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
       (v.show_shipping !== false && shop.shipping && shop.shipping.available)
   );
 
+  const hasWayfinder = v.show_wayfinder !== false && Boolean(shop.medina_nav);
+  const hasMakerAuth = Boolean(
+    (v.show_seals !== false &&
+      !isEssentials &&
+      Array.isArray(shop.authenticity_seals) &&
+      shop.authenticity_seals.length > 0) ||
+      (v.show_maker_story !== false && shop.maker_details)
+  );
+
+  const hasProducts =
+    v.show_products !== false &&
+    Array.isArray(shop.product_categories) &&
+    shop.product_categories.length > 0;
+  const hasHighlights =
+    v.show_highlights !== false &&
+    Array.isArray(shop.highlights) &&
+    shop.highlights.length > 0;
+
   return (
     <div className="space-y-8 pb-10">
       {/* 1. "Things You're Worried About!" — strictly rendered when verified shop worries exist */}
@@ -64,30 +87,60 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
         <div id="shop-worries-section">
           <WorriesSection
             worries={shop.worries}
-            title="Things You're Worried About!"
-            subtitle="Honest answers to what usually worries shoppers — checked and verified, never guessed."
+            title={ui.shop.sections.worriesTitle}
+            subtitle={ui.shop.sections.worriesSubtitle}
           />
         </div>
       )}
 
       {/* 2. Row 1: "What you'll find" (Left) + "Why visit?" (Right) */}
-      <div id="shop-items-section" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-        <div className="lg:col-span-7">
-          {v.show_products !== false && (
-            <ShopProductsSection categories={shop.product_categories} />
+      {(hasProducts || hasHighlights) && (
+        <div id="shop-items-section" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          {hasProducts && (
+            <div className={hasHighlights ? 'lg:col-span-7' : 'lg:col-span-12'}>
+              <ShopProductsSection
+                categories={shop.product_categories}
+                shopDomain={shop.shop_domain}
+              />
+            </div>
+          )}
+          {hasHighlights && (
+            <div className={hasProducts ? 'lg:col-span-5' : 'lg:col-span-12'}>
+              <ShopHighlightsSection highlights={shop.highlights} />
+            </div>
           )}
         </div>
-        <div className="lg:col-span-5">
-          {v.show_highlights !== false && (
-            <ShopHighlightsSection highlights={shop.highlights} />
-          )}
-        </div>
-      </div>
+      )}
 
-      {/* 2b. Typical items & verified MAD price guide (Unboxed Atelier Ledger) */}
+      {/* 2b. Medina Door-Finder & Physical Landmarks */}
+      {hasWayfinder && (
+        <div id="shop-wayfinder-section">
+          <ShopWayfinderSection medinaNav={shop.medina_nav} />
+        </div>
+      )}
+
+      {/* 2c. Typical items & verified MAD price guide (Unboxed Atelier Ledger) */}
       {v.show_price_guide !== false && shop.price_guide && shop.price_guide.length > 0 && (
         <div id="shop-price-guide-section">
           <ShopPriceGuideSection items={shop.price_guide} />
+        </div>
+      )}
+
+      {/* 2d. Fair-Price & Bargain Companion (only for negotiable / mixed / market craft shops) */}
+      <ShopBargainCompanion
+        shopDomain={shop.shop_domain}
+        pricing={shop.pricing}
+        priceGuide={shop.price_guide}
+      />
+
+      {/* 2e. Authenticity Seals & Maker Story */}
+      {hasMakerAuth && (
+        <div id="shop-maker-auth-section">
+          <ShopMakerAuthSection
+            shopDomain={shop.shop_domain}
+            seals={shop.authenticity_seals}
+            makerDetails={shop.maker_details}
+          />
         </div>
       )}
 
@@ -98,6 +151,11 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
             <ShopNearbySection
               shopName={shop.name}
               nearbyPlaces={shop.nearby_places}
+              originCoords={
+                Number.isFinite(shop.latitude) && Number.isFinite(shop.longitude)
+                  ? { lat: shop.latitude, lng: shop.longitude }
+                  : undefined
+              }
             />
           )}
 
@@ -118,16 +176,11 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
         </div>
       )}
 
-      {/* 4. Row 3 & 4: Staggered Opening Hours, Spoken Languages & Shipping Broadsheet */}
+      {/* 4. Row 3 & 4: Full-Width Opening Hours, Spoken Languages & Shipping Broadsheet */}
       {hasHoursStripData && (
-        <StaggeredCamelSection
-          id="shop-hours-section"
-          align="left"
-          topic="schedule"
-          guideLabel={ui.sectionGuides.shopHours}
-          tone="olive"
-        >
+        <section id="shop-hours-section">
           <ShopHoursShippingStrip
+            shopDomain={shop.shop_domain}
             openingHours={shop.opening_hours}
             languages={shop.languages}
             shipping={shop.shipping}
@@ -135,7 +188,7 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
             showLanguages={v.show_languages !== false}
             showShipping={v.show_shipping !== false}
           />
-        </StaggeredCamelSection>
+        </section>
       )}
 
       {/* 5b. Frequently Asked Questions */}
@@ -144,7 +197,11 @@ export const ShopTemplateView: React.FC<ShopTemplateViewProps> = ({
           <PlaceFAQSection
             faqs={resolvedFaqs}
             placeName={shop.name}
-            subtitle="Verified answers on pricing policy, payment methods, shipping, and craft authenticity"
+            subtitle={
+              isEssentials
+                ? ui.shop.sections.faqSubtitleEssentials
+                : ui.shop.sections.faqSubtitleArtisan
+            }
           />
         </div>
       )}

@@ -1,3 +1,5 @@
+import { getShopDomain } from '../../engine/shopTagRules';
+
 export interface SearchIntent {
   slug: string;
   label: string;
@@ -361,6 +363,108 @@ export const FOOD_SEARCH_INTENTS: Record<string, SearchIntent> = {
   },
 };
 
+export const SHOPPING_SEARCH_INTENTS: Record<string, SearchIntent> = {
+  'fixed-price-shops': {
+    slug: 'fixed-price-shops',
+    label: 'Fixed-Price Shops',
+    icon: '🏷️',
+    category: 'shopping',
+    matchTags: ['fixed-price', 'no-haggling', 'no-pressure', 'cooperative'],
+    seoTitle: (city) => `Best Fixed-Price Shops in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Browse trusted fixed-price boutiques, cooperatives, and transparent stores in ${city} with no haggling required.`,
+    headerTitle: (city) => `Fixed-Price Shops in ${city}`,
+  },
+  'live-workshops': {
+    slug: 'live-workshops',
+    label: 'Live Artisan Workshops',
+    icon: '🛠️',
+    category: 'shopping',
+    matchTags: ['workshop', 'artisan', 'live-demo', 'maker'],
+    seoTitle: (city) => `Artisan Workshops You Can Visit in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Watch master weavers, potters, woodworkers, and metal smiths at work in verified studios across ${city}.`,
+    headerTitle: (city) => `Artisan Workshops in ${city}`,
+  },
+  'berber-rugs': {
+    slug: 'berber-rugs',
+    label: 'Berber Rugs & Carpets',
+    icon: '🧶',
+    category: 'shopping',
+    matchTags: ['carpets_rugs', 'rug', 'carpet', 'kilim', 'beni ourain'],
+    seoTitle: (city) => `Authentic Berber Rugs & Carpets in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Trusted rug cooperatives, certified weave galleries, and worldwide-shipping carpet dealers in ${city}.`,
+    headerTitle: (city) => `Berber Rugs & Carpets in ${city}`,
+  },
+  'leather-babouches': {
+    slug: 'leather-babouches',
+    label: 'Leather & Babouches',
+    icon: '👞',
+    category: 'shopping',
+    matchTags: ['leather_goods', 'leather', 'babouche', 'tannery'],
+    seoTitle: (city) => `Handmade Leather & Babouches in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Discover vegetable-tanned leather bags, belts, and traditional Moroccan babouches from verified makers in ${city}.`,
+    headerTitle: (city) => `Leather Goods & Babouches in ${city}`,
+  },
+  'argan-cooperatives': {
+    slug: 'argan-cooperatives',
+    label: 'Argan & Cooperatives',
+    icon: '🫒',
+    category: 'shopping',
+    matchTags: ['argan_cosmetics', 'cooperative', 'argan', 'saffron'],
+    seoTitle: (city) => `Certified Argan Oil & Women's Cooperatives in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Buy lab-tested cold-pressed argan oil, black soap, and botanicals directly from ethical cooperatives in ${city}.`,
+    headerTitle: (city) => `Argan Oil & Cooperatives in ${city}`,
+  },
+  'ceramics-pottery': {
+    slug: 'ceramics-pottery',
+    label: 'Ceramics & Pottery',
+    icon: '🏺',
+    category: 'shopping',
+    matchTags: ['ceramics_pottery', 'ceramic', 'pottery', 'zellige', 'tagine'],
+    seoTitle: (city) => `Hand-Painted Ceramics & Pottery in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Find hand-painted bowls, zellige mosaic trays, and artisanal pottery studios in ${city} with safe packing.`,
+    headerTitle: (city) => `Ceramics & Pottery in ${city}`,
+  },
+  'spices-apothecary': {
+    slug: 'spices-apothecary',
+    label: 'Spices & Apothecary',
+    icon: '🌿',
+    category: 'shopping',
+    matchTags: ['spices_herbs', 'tea_coffee', 'spice', 'herbal', 'apothecary'],
+    seoTitle: (city) => `Best Spice Shops & Herbalists in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Explore ras el hanout blends, Taliouine saffron, loose mint teas, and traditional herbalists in ${city}.`,
+    headerTitle: (city) => `Spice Shops & Apothecary in ${city}`,
+  },
+  'worldwide-shipping': {
+    slug: 'worldwide-shipping',
+    label: 'Worldwide Shipping',
+    icon: '📦',
+    category: 'shopping',
+    matchTags: ['shipping-available', 'worldwide-shipping', 'dhl', 'fedex'],
+    seoTitle: (city) => `Shops with Worldwide Shipping in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Shop rugs, ceramics, brass lanterns, and furniture in ${city} with verified insured DHL/FedEx shipping home.`,
+    headerTitle: (city) => `Shops with Worldwide Shipping in ${city}`,
+  },
+  'everyday-essentials': {
+    slug: 'everyday-essentials',
+    label: 'Pharmacies & Supermarkets',
+    icon: '🛒',
+    category: 'shopping',
+    matchTags: ['essentials', 'pharmacy', 'supermarket'],
+    seoTitle: (city) => `Pharmacies & Supermarkets in ${city} | Moroccan Mate`,
+    seoDescription: (city) =>
+      `Locate trusted supermarkets, neighborhood pharmacies, and travel-essential stops in ${city} with hours and cards info.`,
+    headerTitle: (city) => `Pharmacies & Supermarkets in ${city}`,
+  },
+};
+
 /**
  * Top high-intent search queries per city in priority order.
  * Grounded in the search volume documented in /people_search_for.md
@@ -385,6 +489,12 @@ export const CITY_SEARCH_INTENTS: Record<string, Record<string, string[]>> = {
       'breakfast-brunch',
       'seafood',
       'rooftop-dining'
+    ],
+    shopping: [
+      'fixed-price-shops',
+      'argan-cooperatives',
+      'spices-apothecary',
+      'everyday-essentials'
     ]
   },
   marrakech: {
@@ -399,7 +509,15 @@ export const CITY_SEARCH_INTENTS: Record<string, Record<string, string[]>> = {
       'spa',
       'swim-up-rooms'
     ],
-    food: ['halal-fine-dining', 'breakfast-brunch', 'rooftop-dining', 'dinner-shows-romantic']
+    food: ['halal-fine-dining', 'breakfast-brunch', 'rooftop-dining', 'dinner-shows-romantic'],
+    shopping: [
+      'fixed-price-shops',
+      'berber-rugs',
+      'leather-babouches',
+      'ceramics-pottery',
+      'live-workshops',
+      'worldwide-shipping'
+    ]
   },
   casablanca: {
     sleep: [
@@ -410,7 +528,8 @@ export const CITY_SEARCH_INTENTS: Record<string, Record<string, string[]>> = {
       'rooftop-bar',
       'spa'
     ],
-    food: ['halal-fine-dining', 'breakfast-brunch', 'seafood', 'rooftop-dining']
+    food: ['halal-fine-dining', 'breakfast-brunch', 'seafood', 'rooftop-dining'],
+    shopping: ['fixed-price-shops', 'everyday-essentials', 'worldwide-shipping']
   },
   fes: {
     sleep: [
@@ -422,7 +541,14 @@ export const CITY_SEARCH_INTENTS: Record<string, Record<string, string[]>> = {
       'heated-pools',
       'airport-shuttle'
     ],
-    food: ['halal-fine-dining', 'breakfast-brunch', 'rooftop-dining']
+    food: ['halal-fine-dining', 'breakfast-brunch', 'rooftop-dining'],
+    shopping: [
+      'live-workshops',
+      'leather-babouches',
+      'ceramics-pottery',
+      'berber-rugs',
+      'worldwide-shipping'
+    ]
   },
   essaouira: {
     sleep: [
@@ -435,7 +561,8 @@ export const CITY_SEARCH_INTENTS: Record<string, Record<string, string[]>> = {
       'spa',
       '5-star'
     ],
-    food: ['seafood', 'breakfast-brunch', 'rooftop-dining']
+    food: ['seafood', 'breakfast-brunch', 'rooftop-dining'],
+    shopping: ['argan-cooperatives', 'live-workshops', 'fixed-price-shops']
   },
   tangier: {
     sleep: [
@@ -448,7 +575,8 @@ export const CITY_SEARCH_INTENTS: Record<string, Record<string, string[]>> = {
       'in-medina',
       'airport-shuttle'
     ],
-    food: ['halal-fine-dining', 'breakfast-brunch', 'seafood', 'rooftop-dining']
+    food: ['halal-fine-dining', 'breakfast-brunch', 'seafood', 'rooftop-dining'],
+    shopping: ['fixed-price-shops', 'berber-rugs', 'everyday-essentials']
   },
   chefchaouen: {
     sleep: [
@@ -459,7 +587,8 @@ export const CITY_SEARCH_INTENTS: Record<string, Record<string, string[]>> = {
       'spa',
       '5-star',
       'airport-shuttle'
-    ]
+    ],
+    shopping: ['live-workshops', 'berber-rugs', 'spices-apothecary']
   },
   taghazout: {
     sleep: [
@@ -517,6 +646,8 @@ export function getSearchIntent(category: string, slug: string, lang: AppLanguag
     base = SLEEP_SEARCH_INTENTS[slug];
   } else if (category === 'food' || category === 'eat') {
     base = FOOD_SEARCH_INTENTS[slug];
+  } else if (category === 'shopping' || category === 'shop') {
+    base = SHOPPING_SEARCH_INTENTS[slug];
   }
   if (!base) return undefined;
   const tr = getSearchIntentTranslation(slug, lang);
@@ -540,14 +671,18 @@ export function getCityPopularIntents(cityId: string, category: string, lang: Ap
       ? 'sleep'
       : category === 'food' || category === 'eat'
         ? 'food'
-        : category;
+        : category === 'shopping' || category === 'shop'
+          ? 'shopping'
+          : category;
 
   const slugs = CITY_SEARCH_INTENTS[normCity]?.[normCat] || (
     normCat === 'sleep'
       ? Object.keys(SLEEP_SEARCH_INTENTS).slice(0, 7)
       : normCat === 'food'
         ? Object.keys(FOOD_SEARCH_INTENTS).slice(0, 6)
-        : []
+        : normCat === 'shopping'
+          ? Object.keys(SHOPPING_SEARCH_INTENTS).slice(0, 7)
+          : []
   );
 
   return slugs
@@ -560,6 +695,121 @@ export function getCityPopularIntents(cityId: string, category: string, lang: Ap
  */
 export function doesListingMatchIntent(item: any, intent: SearchIntent): boolean {
   if (!item || !intent) return false;
+
+  if (intent.category === 'shopping') {
+    const domain = getShopDomain(item);
+    const type = String(item.type || '').toLowerCase();
+    const cats: string[] = Array.isArray(item.productCategories)
+      ? item.productCategories.map((c: string) => String(c).toLowerCase())
+      : [];
+    const tags: string[] = Array.isArray(item.tags)
+      ? item.tags.map((t: string) => String(t).toLowerCase())
+      : [];
+    const seals: string[] = Array.isArray(item.authenticitySeals)
+      ? item.authenticitySeals.map((s: string) => String(s).toLowerCase())
+      : [];
+    const soldNames: string = Array.isArray(item.whatTheySell)
+      ? item.whatTheySell.map((w: any) => `${w?.name || ''} ${w?.craftNote || ''}`).join(' ')
+      : '';
+    const textBlob = [
+      item.name || '',
+      item.description || '',
+      item.craftOrigin || '',
+      item.neighborhood || '',
+      soldNames,
+      ...cats,
+      ...tags,
+      ...seals,
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    if (intent.slug === 'everyday-essentials') {
+      return domain === 'essentials' || type === 'pharmacy' || type === 'supermarket';
+    }
+
+    // Craft & shopping guides intentionally exclude supermarkets and pharmacies
+    if (domain === 'essentials') {
+      return false;
+    }
+
+    if (intent.slug === 'fixed-price-shops') {
+      return item.pricingModel === 'fixed' || item.hasNoPressure === true;
+    }
+
+    if (intent.slug === 'live-workshops') {
+      return (
+        item.workshopVisitable === true ||
+        type === 'artisan_workshop' ||
+        tags.some((t) => ['workshop', 'artisan', 'live-demo'].includes(t)) ||
+        textBlob.includes('workshop') ||
+        textBlob.includes('atelier')
+      );
+    }
+
+    if (intent.slug === 'berber-rugs') {
+      return (
+        cats.includes('carpets_rugs') ||
+        tags.some((t) => t.includes('rug') || t.includes('carpet') || t.includes('kilim')) ||
+        textBlob.includes('rug') ||
+        textBlob.includes('carpet') ||
+        textBlob.includes('kilim') ||
+        textBlob.includes('beni ourain')
+      );
+    }
+
+    if (intent.slug === 'leather-babouches') {
+      return (
+        cats.includes('leather_goods') ||
+        tags.some((t) => t.includes('leather') || t.includes('babouche')) ||
+        textBlob.includes('leather') ||
+        textBlob.includes('babouche') ||
+        textBlob.includes('tannery')
+      );
+    }
+
+    if (intent.slug === 'argan-cooperatives') {
+      return (
+        type === 'cooperative' ||
+        cats.includes('argan_cosmetics') ||
+        tags.some((t) => t.includes('argan') || t.includes('cooperative')) ||
+        textBlob.includes('argan') ||
+        textBlob.includes('cooperative')
+      );
+    }
+
+    if (intent.slug === 'ceramics-pottery') {
+      return (
+        cats.includes('ceramics_pottery') ||
+        tags.some((t) => t.includes('ceramic') || t.includes('pottery') || t.includes('zellige')) ||
+        textBlob.includes('ceramic') ||
+        textBlob.includes('pottery') ||
+        textBlob.includes('zellige') ||
+        textBlob.includes('tagine')
+      );
+    }
+
+    if (intent.slug === 'spices-apothecary') {
+      return (
+        cats.includes('spices_herbs') ||
+        cats.includes('tea_coffee') ||
+        tags.some((t) => t.includes('spice') || t.includes('herb') || t.includes('tea')) ||
+        textBlob.includes('spice') ||
+        textBlob.includes('herbal') ||
+        textBlob.includes('saffron') ||
+        textBlob.includes('apothecary') ||
+        textBlob.includes('ras el hanout')
+      );
+    }
+
+    if (intent.slug === 'worldwide-shipping') {
+      return Boolean(
+        item.shipping?.available ||
+          item.shipping?.international ||
+          tags.some((t) => ['shipping-available', 'worldwide-shipping'].includes(t))
+      );
+    }
+  }
 
   if (intent.category === 'food') {
     const foodStyles: string[] = Array.isArray(item.quiz?.foodStyles)

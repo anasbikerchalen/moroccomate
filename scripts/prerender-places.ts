@@ -633,7 +633,15 @@ for (const page of pages) {
   } else if (page.meta?.matchedPlaces && page.meta.matchedPlaces.length > 0) {
     const matched = page.meta.matchedPlaces;
     const introParagraph = page.meta.intentIntro || page.description;
-    const hasTableDetails = matched.some((p) => p.neighborhood || p.rating || p.price || (p.matchedTraits && p.matchedTraits.length > 0));
+    const hasAnyPrice = matched.some((p) => typeof p.price === 'number' && p.price > 0);
+    const intentCategory = page.meta?.category;
+    const formatIntentPrice = (price?: number) => {
+      if (!price || price <= 0) return '';
+      if (intentCategory === 'sleep') return ui.fromPrice(price);
+      if (intentCategory === 'food') return ui.avgPerson(price);
+      return `${price} MAD`;
+    };
+    const hasTableDetails = matched.some((p) => p.neighborhood || p.rating || (hasAnyPrice && p.price) || (p.matchedTraits && p.matchedTraits.length > 0));
     const areaHeader = lang === 'fr' ? 'Quartier' : lang === 'es' ? 'Zona' : lang === 'de' ? 'Viertel' : lang === 'ar' ? 'الحي' : 'Area';
     const ratingHeader = lang === 'fr' ? 'Note' : lang === 'es' ? 'Valoración' : lang === 'de' ? 'Bewertung' : lang === 'ar' ? 'التقييم' : 'Rating';
     const comparisonTableHtml = hasTableDetails
@@ -643,7 +651,7 @@ for (const page of pages) {
         `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">${esc(page.h1)}</th>` +
         `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">${esc(areaHeader)}</th>` +
         `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">${esc(ratingHeader)}</th>` +
-        `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">MAD</th>` +
+        (hasAnyPrice ? `<th style="padding:10px 12px;border-bottom:1px solid #E9D8C8;">MAD</th>` : '') +
         `</tr></thead><tbody>` +
         matched
           .slice(0, 10)
@@ -653,7 +661,7 @@ for (const page of pages) {
               `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;font-weight:600;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></td>` +
               `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#66757D;">${esc(p.neighborhood || cityLabel)}</td>` +
               `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#B45309;font-weight:600;">${p.rating ? `★ ${p.rating}` : '—'}</td>` +
-              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#29231F;">${p.price ? esc(ui.fromPrice(p.price)) : '—'}</td>` +
+              (hasAnyPrice ? `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#29231F;">${formatIntentPrice(p.price) ? esc(formatIntentPrice(p.price)) : '—'}</td>` : '') +
               `</tr>`
           )
           .join('') +
@@ -677,10 +685,11 @@ for (const page of pages) {
                 )
                 .join('')}</div>`
             : '';
+        const formattedPrice = formatIntentPrice(p.price);
         return (
           `<li style="margin-bottom:16px;padding:16px;border:1px solid #e9e1d4;border-radius:12px;background:#fff;">` +
           `<h3 style="margin:0 0 6px;font-size:18px;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></h3>` +
-          `<p style="margin:0;font-size:13px;color:#66757D;">${p.neighborhood ? esc(p.neighborhood) + ' · ' : ''}${p.rating ? '★ ' + p.rating + (p.reviewCount ? ` (${p.reviewCount})` : '') : ''}${p.price ? ' · ' + esc(ui.fromPrice(p.price)) : ''}</p>` +
+          `<p style="margin:0;font-size:13px;color:#66757D;">${p.neighborhood ? esc(p.neighborhood) + ' · ' : ''}${p.rating ? '★ ' + p.rating + (p.reviewCount ? ` (${p.reviewCount})` : '') : ''}${formattedPrice ? ' · ' + esc(formattedPrice) : ''}</p>` +
           (p.summary ? `<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#29231F;">${esc(p.summary)}</p>` : '') +
           prosHtml +
           traitsHtml +

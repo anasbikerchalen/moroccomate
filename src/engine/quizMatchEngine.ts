@@ -48,6 +48,7 @@ import {
 } from '../data/explore/shopQuiz';
 import type { AppLanguage } from '../utils/localeRouting';
 import type { StayFitAnswerMap, StayFitBubbleId } from '../types/stayFit';
+import type { ShopFitAnswerMap, ShopFitBubbleId } from '../types/shopFit';
 
 export type QuizMatchTier = 'strong' | 'good' | 'close' | 'low';
 
@@ -481,6 +482,74 @@ export function buildStayFitSeedFromSleepQuiz(sleepAnswers: Record<string, any>)
   if (mustHaves.includes('sleep-feat-freecancel')) {
     bubbles.add('booking');
     answers['cancellation_pref'] = { questionId: 'cancellation_pref', selectedOptionIds: ['free_cancel'] };
+  }
+
+  return {
+    bubbles: Array.from(bubbles),
+    answers,
+  };
+}
+
+/**
+ * Maps answers from the Shopping branching quiz into baseline seeds for
+ * Shop Fit (`useShopFitStore`) so travelers never repeat choices.
+ */
+export function buildShopFitSeedFromShopQuiz(shopAnswers: Record<string, any>): {
+  bubbles: ShopFitBubbleId[];
+  answers: ShopFitAnswerMap;
+} {
+  const bubbles = new Set<ShopFitBubbleId>();
+  const answers: ShopFitAnswerMap = {};
+
+  const pricing = shopAnswers['shop-pricing-style'];
+  if (pricing === 'shop-price-fixed') {
+    bubbles.add('pricing');
+    answers['shop_price_style'] = { questionId: 'shop_price_style', selectedOptionIds: ['strict_fixed'] };
+  } else if (pricing === 'shop-price-coop') {
+    bubbles.add('pricing');
+    answers['shop_price_style'] = { questionId: 'shop_price_style', selectedOptionIds: ['cooperative_fair'] };
+  } else if (pricing === 'shop-price-souk') {
+    bubbles.add('pricing');
+    answers['shop_price_style'] = { questionId: 'shop_price_style', selectedOptionIds: ['friendly_bargain'] };
+  }
+
+  const budget = shopAnswers['shop-budget'];
+  if (budget === 'shop-tier-budget') {
+    bubbles.add('pricing');
+    answers['shop_budget_tier'] = { questionId: 'shop_budget_tier', selectedOptionIds: ['budget'] };
+  } else if (budget === 'shop-tier-mid') {
+    bubbles.add('pricing');
+    answers['shop_budget_tier'] = { questionId: 'shop_budget_tier', selectedOptionIds: ['mid-range'] };
+  } else if (budget === 'shop-tier-premium') {
+    bubbles.add('pricing');
+    answers['shop_budget_tier'] = { questionId: 'shop_budget_tier', selectedOptionIds: ['premium'] };
+  }
+
+  const intent = shopAnswers['shop-intent'];
+  const craftFocus = shopAnswers['shop-crafts-focus'] || shopAnswers['shop-gifts-focus'] || shopAnswers['shop-fashion-focus'];
+  const workshopVibe = shopAnswers['shop-workshop-vibe'];
+
+  const craftGoals: string[] = [];
+  if (craftFocus === 'shop-item-rugs') craftGoals.push('rugs_textiles');
+  else if (craftFocus === 'shop-item-ceramics' || craftFocus === 'shop-item-woodbrass') craftGoals.push('ceramics_decor');
+  else if (craftFocus === 'shop-item-leather' || craftFocus === 'shop-item-apparel') craftGoals.push('leather_fashion');
+  else if (craftFocus === 'shop-item-argan' || craftFocus === 'shop-item-spices') craftGoals.push('argan_spices');
+  else if (craftFocus === 'shop-item-jewelry') craftGoals.push('jewelry_wood');
+  else if (intent === 'shop-branch-crafts') craftGoals.push('rugs_textiles', 'ceramics_decor');
+  else if (intent === 'shop-branch-gifts') craftGoals.push('argan_spices');
+  else if (intent === 'shop-branch-fashion') craftGoals.push('leather_fashion');
+
+  if (craftGoals.length > 0) {
+    bubbles.add('craft');
+    answers['shop_focus_goal'] = { questionId: 'shop_focus_goal', selectedOptionIds: craftGoals };
+  }
+
+  if (workshopVibe === 'shop-exp-live') {
+    bubbles.add('workshop');
+    answers['shop_workshop_visit'] = { questionId: 'shop_workshop_visit', selectedOptionIds: ['must_workshop'] };
+  } else if (workshopVibe === 'shop-exp-essentials') {
+    bubbles.add('essentials');
+    answers['shop_essentials_need'] = { questionId: 'shop_essentials_need', selectedOptionIds: ['essentials_required'] };
   }
 
   return {

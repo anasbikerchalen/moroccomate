@@ -39,6 +39,9 @@ export function scoreListingForIntent(item: any, slug: string, matchTags: string
   const foodStyles: string[] = Array.isArray(item?.quiz?.foodStyles || item?.foodStyles)
     ? (item.quiz?.foodStyles || item.foodStyles).map((f: any) => String(f).toLowerCase())
     : [];
+  const productCats: string[] = Array.isArray(item?.productCategories)
+    ? item.productCategories.map((p: any) => String(p).toLowerCase())
+    : [];
 
   const slugWords = slug.split('-').filter((w) => w.length > 2);
   for (const w of slugWords) {
@@ -47,6 +50,7 @@ export function scoreListingForIntent(item: any, slug: string, matchTags: string
   for (const tag of matchTags) {
     const nt = tag.toLowerCase();
     if (tags.some((t) => t === nt || t.includes(nt))) score += 5;
+    if (productCats.some((p) => p.includes(nt))) score += 5;
     if (amenities.some((a) => a.includes(nt))) score += 4;
     if (roomFeatures.some((r) => r.includes(nt))) score += 4;
     if (vibeTags.some((v) => v.includes(nt))) score += 3;
@@ -76,6 +80,19 @@ export function scoreListingForIntent(item: any, slug: string, matchTags: string
     score += 7;
   }
   if (slug === 'on-the-beach' && item?.nearBeach) score += 6;
+
+  // Shopping intent differentiation
+  if (slug === 'fixed-price-shops' && item?.pricingModel === 'fixed') score += 8;
+  if (slug === 'fixed-price-shops' && item?.hasNoPressure) score += 4;
+  if (slug === 'live-workshops' && item?.workshopVisitable) score += 8;
+  if (slug === 'live-workshops' && item?.type === 'cooperative') score += 4;
+  if (slug === 'worldwide-shipping' && item?.shipping?.international) score += 8;
+  if (slug === 'argan-cooperatives' && item?.type === 'cooperative') score += 6;
+  if (slug === 'everyday-essentials' && (item?.type === 'pharmacy' || item?.type === 'supermarket')) score += 8;
+  if (slug === 'berber-rugs' && (productCats.some((p) => p.includes('rug') || p.includes('carpet')) || desc.includes('rug') || desc.includes('carpet'))) score += 6;
+  if (slug === 'leather-babouches' && (productCats.some((p) => p.includes('leather') || p.includes('babouche')) || desc.includes('leather'))) score += 6;
+  if (slug === 'ceramics-pottery' && (productCats.some((p) => p.includes('ceramic') || p.includes('pottery')) || desc.includes('ceramic') || desc.includes('pottery'))) score += 6;
+  if (slug === 'spices-apothecary' && (productCats.some((p) => p.includes('spice') || p.includes('herb')) || desc.includes('spice'))) score += 6;
 
   const r = getListingRating(item);
   if (r?.averageRating) score += Math.min(r.averageRating, 5) * 0.5;

@@ -15,7 +15,6 @@ import {
   Mountain,
   Award,
   RotateCcw,
-  ImageOff,
   HelpCircle,
   type LucideIcon,
 } from 'lucide-react';
@@ -105,7 +104,7 @@ function WorryCard({ box, ui }: { box: WorryBoxData; ui: PlaceUiCopy }) {
           loading="lazy"
           onError={() => setImageError(true)}
         />
-      ) : box.state === 'verified' && !imageError ? (
+      ) : (
         <div
           className={`flex aspect-square w-full flex-col items-center justify-center gap-2 border-b ${
             box.tone === 'caution'
@@ -122,14 +121,6 @@ function WorryCard({ box, ui }: { box: WorryBoxData; ui: PlaceUiCopy }) {
           >
             <Icon className="h-8 w-8" strokeWidth={1.65} />
           </div>
-        </div>
-      ) : (
-        <div className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 border-b border-dashed border-[#e0d6c3] bg-[#FAF7F2] text-[#b3a78f]">
-          <Icon className="h-7 w-7" strokeWidth={1.5} />
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide">
-            <ImageOff className="h-3 w-3" />
-            {ui.worries.imagePending}
-          </span>
         </div>
       )}
 
@@ -171,11 +162,24 @@ export default function WorriesSection({
 
   if (!worries || !worries.length) return null;
 
-  // Only show if at least ONE worry has real verified data (not "not available" / "pending")
-  const hasRealData = worries.some(
-    (w) => w.state === 'verified' || (w.tag && !w.tag.toLowerCase().includes('not available'))
-  );
-  if (!hasRealData) return null;
+  // Render strictly verified worries so partial-data listings never expose unfinished placeholder cards
+  const verifiedWorries = worries.filter((w) => {
+    if (!w || w.state === 'pending') return false;
+    const tagLower = String(w.tag || '').toLowerCase();
+    return w.state === 'verified' || (tagLower.length > 0 && !tagLower.includes('not available'));
+  });
+  if (verifiedWorries.length === 0) return null;
+
+  const gridColsClass =
+    verifiedWorries.length === 1
+      ? 'grid-cols-1 max-w-sm'
+      : verifiedWorries.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl'
+        : verifiedWorries.length === 3
+          ? 'grid-cols-1 sm:grid-cols-3'
+          : verifiedWorries.length === 4
+            ? 'grid-cols-2 lg:grid-cols-4'
+            : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5';
 
   return (
     <section className={className} aria-labelledby="worries-section-title">
@@ -193,8 +197,8 @@ export default function WorriesSection({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {worries.map((box) => (
+      <div className={`grid gap-3 ${gridColsClass}`}>
+        {verifiedWorries.map((box) => (
           <WorryCard key={box.id} box={box} ui={ui} />
         ))}
       </div>

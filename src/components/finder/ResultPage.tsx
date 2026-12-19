@@ -24,7 +24,8 @@ import {
   Navigation,
   SlidersHorizontal,
   Filter,
-  Search
+  Search,
+  Scale,
 } from 'lucide-react';
 import { getListingLiveStatus } from '../../utils/timeEngine';
 import FilterPanel from './modals/FilterPanel';
@@ -80,11 +81,21 @@ import {
   hasActiveStayFitProfile,
   useStayFitStore,
 } from '../../state/stayFitStore';
+import { evaluateShopFit } from '../../engine/shopFitEngine';
+import { getShopFitUiCopy } from '../../data/shopFitI18n';
+import {
+  getShopFitProfileInput,
+  hasActiveShopFitProfile,
+  useShopFitStore,
+} from '../../state/shopFitStore';
 import { getStayPrice, getStayPriceMad } from '../../engine/stayAdapter';
 import { formatStayDualPrice } from '../../utils/stayAffiliate';
 import { getPlaceUiCopy } from '../../data/placeUiI18n';
+import { getShopDomain } from '../../engine/shopTagRules';
 import { getListingRating } from '../../listings/utils';
 import { getEatPriceMetrics } from '../../utils/eatPrice';
+import { useShopCompareStore } from '../../state/shopCompareStore';
+import { ShopCompareFloatingBar } from './shop/ShopCompareModal';
 
 const getHeroImage = (cat: string | null) => {
   if (cat === 'food' || cat === 'eat') return foodHeroBg;
@@ -168,6 +179,12 @@ export default function ResultPage() {
   }, [city]);
 
   const { toggleBookmark, isBookmarked } = useSavedStore();
+  const {
+    items: compareItems,
+    toggleCompare,
+    isCompared,
+    openCompareModal,
+  } = useShopCompareStore();
   const navigate = useNavigate();
 
   const stayFitSelectedBubbles = useStayFitStore((s) => s.selectedBubbles);
@@ -196,6 +213,33 @@ export default function ResultPage() {
   );
 
   const stayFitCopy = useMemo(() => getStayFitUiCopy(lang), [lang]);
+
+  const shopFitSelectedBubbles = useShopFitStore((s) => s.selectedBubbles);
+  const shopFitQuickCheckMode = useShopFitStore((s) => s.quickCheckMode);
+  const shopFitAnswers = useShopFitStore((s) => s.answers);
+  const shopFitCompletedAt = useShopFitStore((s) => s.completedAt);
+
+  const hasShopFitProfile = useMemo(
+    () =>
+      activeCategory === 'shopping' &&
+      hasActiveShopFitProfile({
+        answers: shopFitAnswers,
+        completedAt: shopFitCompletedAt,
+      }),
+    [activeCategory, shopFitAnswers, shopFitCompletedAt]
+  );
+
+  const shopFitProfileInput = useMemo(
+    () =>
+      getShopFitProfileInput({
+        selectedBubbles: shopFitSelectedBubbles,
+        quickCheckMode: shopFitQuickCheckMode,
+        answers: shopFitAnswers,
+      }),
+    [shopFitSelectedBubbles, shopFitQuickCheckMode, shopFitAnswers]
+  );
+
+  const shopFitCopy = useMemo(() => getShopFitUiCopy(lang), [lang]);
   
   const [visibleCount, setVisibleCount] = useState(5);
   const [showFilters, setShowFilters] = useState(false);
@@ -211,7 +255,7 @@ export default function ResultPage() {
 
   const [sortBy, setSortBy] = useState<'match' | 'smart' | 'rating' | 'verified' | 'price_low' | 'price_high' | 'distance'>(() => {
     if (filters.sortBy === 'distance') return 'distance';
-    if (hasActiveQuizAnswers || hasStayFitProfile) return 'match';
+    if (hasActiveQuizAnswers || hasStayFitProfile || hasShopFitProfile) return 'match';
     return 'smart';
   });
   const [expandedWhyId, setExpandedWhyId] = useState<string | null>(null);
@@ -220,12 +264,12 @@ export default function ResultPage() {
   useEffect(() => {
     if (filters.sortBy === 'distance') {
       setSortBy('distance');
-    } else if ((hasActiveQuizAnswers || hasStayFitProfile) && sortBy === 'smart') {
+    } else if ((hasActiveQuizAnswers || hasStayFitProfile || hasShopFitProfile) && sortBy === 'smart') {
       setSortBy('match');
-    } else if (!hasActiveQuizAnswers && !hasStayFitProfile && sortBy === 'match') {
+    } else if (!hasActiveQuizAnswers && !hasStayFitProfile && !hasShopFitProfile && sortBy === 'match') {
       setSortBy('smart');
     }
-  }, [filters.sortBy, hasActiveQuizAnswers, hasStayFitProfile]);
+  }, [filters.sortBy, hasActiveQuizAnswers, hasStayFitProfile, hasShopFitProfile]);
 
   // Hide the header close icon while any popup is open — only ONE close icon visible at a time
   useEffect(() => {
@@ -378,6 +422,10 @@ export default function ResultPage() {
     if (filters.isOpenNow) {
       base = base.filter(isItemOpenNow);
     }
+    // Shop Domain (hard filter): separate Artisan & Souks from Everyday Essentials
+    if (activeCategory === 'shopping' && (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials')) {
+      base = base.filter((item) => getShopDomain(item) === filters.shopDomain);
+    }
     const scored = base.map(item => {
       let matchScore = 0;
       let totalCriteria = 0;
@@ -401,9 +449,27 @@ export default function ResultPage() {
       if (filters.isFixedPrice) { totalCriteria++; if ((item as any).pricingModel === 'fixed') matchScore++; }
       if (filters.isNoHassle) {
         totalCriteria++;
-        // Data-driven "low pressure" signal: fixed-price shops never haggle-hassle.
-        // Replaces the old hardcoded 2-shop ID list so every city qualifies.
-        if ((item as any).pricingModel === 'fixed') matchScore++;
+        if (
+          (item as any).pricingModel === 'fixed' ||
+          (item as any).hasNoPressure === true ||
+          (item as any).isLocalFavorite === true
+        ) {
+          matchScore++;
+        }
+      }
+      if (filters.acceptsCards) {
+        totalCriteria++;
+        const methods = Array.isArray((item as any).paymentMethods) ? (item as any).paymentMethods : [];
+        const hasCard =
+          methods.some((m: string) =>
+            ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'card'].includes(String(m).toLowerCase())
+          ) ||
+          (Array.isArray(item.tags) && item.tags.some((t: string) => String(t).toLowerCase() === 'cards-accepted'));
+        if (hasCard) matchScore++;
+      }
+      if (filters.hasShipping) {
+        totalCriteria++;
+        if ((item as any).shipping?.available) matchScore++;
       }
 
       // Must-Have Features that were previously stored but never used
@@ -429,23 +495,36 @@ export default function ResultPage() {
       }
       if (filters.isWorkshop) {
         totalCriteria++;
-        const workshopOk = (Array.isArray(item.tags) && item.tags.some((t: string) => t.toLowerCase().includes('workshop')))
+        const workshopOk = (item as any).workshopVisitable === true
+          || (Array.isArray(item.tags) && item.tags.some((t: string) => t.toLowerCase().includes('workshop')))
           || (Array.isArray((item as any).experienceTypes) && (item as any).experienceTypes.some((t: any) => String(t).toLowerCase().includes('workshop')));
         if (workshopOk) matchScore++;
       }
       if (filters.isLocalFav) {
         totalCriteria++;
-        const localFavOk = (Array.isArray(item.tags) && item.tags.some((t: string) => t.toLowerCase().includes('local-favorite')))
+        const localFavOk = (item as any).isLocalFavorite === true
+          || (Array.isArray(item.tags) && item.tags.some((t: string) => t.toLowerCase().includes('local-favorite')))
           || (Array.isArray(item.vibeTags) && item.vibeTags.some((v: string) => v.toLowerCase().includes('local favorite')));
         if (localFavOk) matchScore++;
       }
       
       if (filters.vibes?.length > 0) {
         // Case-insensitive, word-based matching across all real data fields
-        // (tags, vibeTags, amenities, foodStyles, experienceTypes, mealTypes, cuisine)
+        // (tags, vibeTags, amenities, foodStyles, experienceTypes, mealTypes, cuisine, productCategories)
         const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         filters.vibes.forEach(vibe => {
           totalCriteria++;
+          if (activeCategory === 'shopping' && String(vibe).startsWith('price-')) {
+            const level = String((item as any).priceLevel || '').toLowerCase();
+            if (
+              (vibe === 'price-budget' && level === 'budget') ||
+              (vibe === 'price-mid' && level === 'mid-range') ||
+              (vibe === 'price-premium' && (level === 'premium' || level === 'luxury'))
+            ) {
+              matchScore++;
+              return;
+            }
+          }
           const v = String(vibe).toLowerCase().replace('a/c', 'ac').replace(/-/g, ' ');
           const words = v.split(' ').filter(Boolean);
           const pool = [
@@ -457,6 +536,7 @@ export default function ResultPage() {
             ...(Array.isArray((item as any).experienceTypes) ? (item as any).experienceTypes : []),
             ...(Array.isArray((item as any).mealTypes) ? (item as any).mealTypes : []),
             ...(Array.isArray((item as any).cuisine) ? (item as any).cuisine : []),
+            ...(Array.isArray((item as any).productCategories) ? (item as any).productCategories : []),
             ...((item as any).hasRooftop ? ['rooftop'] : []),
             String((item as any).locationSummary || ''),
             String(item.neighborhood || ''),
@@ -769,6 +849,13 @@ export default function ResultPage() {
           const scoreB = fitB.confirmedCount > 0 ? fitB.matchPercent : (b.matchPercentage ?? 0);
           if (scoreB !== scoreA) return scoreB - scoreA;
         }
+        if (activeCategory === 'shopping' && hasShopFitProfile) {
+          const fitA = evaluateShopFit(a, shopFitProfileInput, { includeAlternatives: false });
+          const fitB = evaluateShopFit(b, shopFitProfileInput, { includeAlternatives: false });
+          const scoreA = fitA.confirmedCount > 0 ? fitA.matchPercent : (a.matchPercentage ?? 0);
+          const scoreB = fitB.confirmedCount > 0 ? fitB.matchPercent : (b.matchPercentage ?? 0);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+        }
         const pctDiff = (b.matchPercentage ?? 0) - (a.matchPercentage ?? 0);
         if (pctDiff !== 0) return pctDiff;
         return b.sortedScore - a.sortedScore;
@@ -798,7 +885,7 @@ export default function ResultPage() {
       });
     }
 
-    if (activeSearchIntent && sortBy === 'smart' && !hasActiveQuizAnswers && !hasStayFitProfile) {
+    if (activeSearchIntent && sortBy === 'smart' && !hasActiveQuizAnswers && !hasStayFitProfile && !hasShopFitProfile) {
       return [...scoredWithDistance].sort((a: any, b: any) => {
         const scoreDiff =
           scoreListingForIntent(b, activeSearchIntent.slug, activeSearchIntent.matchTags || []) -
@@ -812,7 +899,7 @@ export default function ResultPage() {
     }
 
     return scoredWithDistance.sort((a, b) => b.sortedScore - a.sortedScore);
-  }, [realListings, filters, quizAnswers, archetype, secondaryArchetype, sortBy, context, city, lang, activeCategory, hasStayFitProfile, stayFitProfileInput, activeSearchIntent, hasActiveQuizAnswers]);
+  }, [realListings, filters, quizAnswers, archetype, secondaryArchetype, sortBy, context, city, lang, activeCategory, hasStayFitProfile, stayFitProfileInput, hasShopFitProfile, shopFitProfileInput, activeSearchIntent, hasActiveQuizAnswers]);
 
   const activeIntentGuide = useMemo(() => {
     if (!activeSearchIntent || recommendations.length === 0) return null;
@@ -905,6 +992,7 @@ export default function ResultPage() {
           // Also clear auto-filters that came from this answer
           if (questionId === 'base-group') setFilter('isKidFriendly', false);
           if (questionId === 'food-diet') setFilter('isHalal', false);
+          if (questionId === 'shop-workshop-vibe') setFilter('shopDomain', 'all');
         },
       });
     });
@@ -950,6 +1038,13 @@ export default function ResultPage() {
   // so no active filter can ever be invisible once the filter window closes
   const activeFilterPills = useMemo(() => {
     const pills: { key: string; label: string; onRemove: () => void }[] = [];
+    if (activeCategory === 'shopping' && (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials')) {
+      const domainLabel =
+        filters.shopDomain === 'artisan'
+          ? t('results.sidebar.shopDomainArtisan', { defaultValue: 'Artisan & Souks' })
+          : t('results.sidebar.shopDomainEssentials', { defaultValue: 'Everyday Essentials' });
+      pills.push({ key: 'shopDomain', label: domainLabel, onRemove: () => setFilter('shopDomain', 'all') });
+    }
     if (filters.isVegetarian) pills.push({ key: 'isVegetarian', label: `🥗 ${t('results.filterChips.vegetarian', { defaultValue: 'Vegetarian' })}`, onRemove: () => setFilter('isVegetarian', false) });
     if (filters.isHalal) pills.push({ key: 'isHalal', label: `🌙 ${t('results.filterChips.halal', { defaultValue: 'Halal' })}`, onRemove: () => setFilter('isHalal', false) });
     if (filters.servesAlcohol) pills.push({ key: 'servesAlcohol', label: `🍷 ${t('results.filterChips.servesAlcohol', { defaultValue: 'Serves Alcohol' })}`, onRemove: () => setFilter('servesAlcohol', false) });
@@ -958,6 +1053,10 @@ export default function ResultPage() {
     if (filters.isVerified) pills.push({ key: 'isVerified', label: `🛡️ ${t('results.filterChips.verified', { defaultValue: 'Verified' })}`, onRemove: () => setFilter('isVerified', false) });
     if (filters.isFixedPrice) pills.push({ key: 'isFixedPrice', label: `🏷️ ${t('results.filterChips.fixedPrice', { defaultValue: 'Fixed Price' })}`, onRemove: () => setFilter('isFixedPrice', false) });
     if (filters.isNoHassle) pills.push({ key: 'isNoHassle', label: `😌 ${t('results.filterChips.lowPressure', { defaultValue: 'Low Pressure' })}`, onRemove: () => setFilter('isNoHassle', false) });
+    if (filters.isWorkshop) pills.push({ key: 'isWorkshop', label: `🔨 ${t('results.sidebar.liveWorkshop', { defaultValue: 'Live Workshop' })}`, onRemove: () => setFilter('isWorkshop', false) });
+    if (filters.isLocalFav) pills.push({ key: 'isLocalFav', label: `❤️ ${t('results.sidebar.localFavorite', { defaultValue: 'Local Favorite' })}`, onRemove: () => setFilter('isLocalFav', false) });
+    if (filters.acceptsCards) pills.push({ key: 'acceptsCards', label: `💳 ${t('results.filterChips.cardsAccepted', { defaultValue: 'Cards Accepted' })}`, onRemove: () => setFilter('acceptsCards', false) });
+    if (filters.hasShipping) pills.push({ key: 'hasShipping', label: `📦 ${t('results.filterChips.shippingAvailable', { defaultValue: 'Shipping Available' })}`, onRemove: () => setFilter('hasShipping', false) });
     if (filters.isKidFriendly) pills.push({ key: 'isKidFriendly', label: `👶 ${t('results.filterChips.kidFriendly', { defaultValue: 'Kid Friendly' })}`, onRemove: () => setFilter('isKidFriendly', false) });
     if (filters.isWheelchairAccessible) pills.push({ key: 'isWheelchairAccessible', label: `♿ ${t('results.filterChips.accessible', { defaultValue: 'Accessible' })}`, onRemove: () => setFilter('isWheelchairAccessible', false) });
     if (filters.isOpenNow) pills.push({ key: 'isOpenNow', label: `🕐 ${t('results.filterChips.openNow', { defaultValue: 'Open Now' })}`, onRemove: () => setFilter('isOpenNow', false) });
@@ -971,7 +1070,7 @@ export default function ResultPage() {
       });
     });
     return pills;
-  }, [filters, setFilter, t]);
+  }, [filters, setFilter, t, activeCategory]);
 
   const clearAllFilters = () => {
     setFilter('isOpenNow', false);
@@ -985,6 +1084,11 @@ export default function ResultPage() {
     setFilter('isVerified', false);
     setFilter('isFixedPrice', false);
     setFilter('isNoHassle', false);
+    setFilter('isWorkshop', false);
+    setFilter('isLocalFav', false);
+    setFilter('acceptsCards', false);
+    setFilter('hasShipping', false);
+    setFilter('shopDomain', 'all');
     setFilter('isKidFriendly', false);
     setFilter('isWheelchairAccessible', false);
     if (activeCategory) {
@@ -1212,7 +1316,7 @@ export default function ResultPage() {
                 aria-label={t('results.sortLabel')}
                 className="font-bold text-stone-900 bg-transparent outline-none cursor-pointer"
               >
-                {(hasActiveQuizAnswers || hasStayFitProfile) && (
+                {(hasActiveQuizAnswers || hasStayFitProfile || hasShopFitProfile) && (
                   <option value="match">{t('results.sortBestMatch', { defaultValue: 'Best Match' })}</option>
                 )}
                 <option value="smart">{t('results.sortSmart')}</option>
@@ -1232,6 +1336,7 @@ export default function ResultPage() {
             activeCategory={activeCategory}
             filters={filters}
             onToggleFilterFlag={(key, nextValue) => setFilter(key as any, nextValue)}
+            onSetShopDomain={(domain) => setFilter('shopDomain', domain)}
             onToggleVibe={handleToggleSidebarVibe}
             onSetRating={(val) => setFilter('rating', val)}
             onOpenFullFilters={() => {
@@ -1292,6 +1397,59 @@ export default function ResultPage() {
           />
 
           <div className="flex-1 min-w-0 w-full space-y-4">
+            {/* Shopping Quick Domain Switcher (Artisan vs Essentials) & Live Compare Trigger */}
+            {activeCategory === 'shopping' && (
+              <div className="bg-white/95 border border-[#E6DCCB] rounded-2xl p-2.5 sm:px-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
+                <div className="inline-flex items-center gap-1 p-1 bg-[#F5EFE6] rounded-xl">
+                  {(
+                    [
+                      { id: 'all', key: 'results.sidebar.shopDomainAll', def: 'All' },
+                      { id: 'artisan', key: 'results.sidebar.shopDomainArtisan', def: 'Artisan & Souks' },
+                      { id: 'essentials', key: 'results.sidebar.shopDomainEssentials', def: 'Everyday Essentials' },
+                    ] as const
+                  ).map((opt) => {
+                    const currentDomain = filters.shopDomain || 'all';
+                    const isSelected = currentDomain === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setFilter('shopDomain', opt.id)}
+                        aria-pressed={isSelected}
+                        className={cn(
+                          'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap',
+                          isSelected
+                            ? 'bg-[#173042] text-white shadow-2xs'
+                            : 'text-[#5C4E3E] hover:text-[#173042]'
+                        )}
+                      >
+                        {t(opt.key, { defaultValue: opt.def })}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={openCompareModal}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap',
+                    compareItems.length >= 2
+                      ? 'bg-[#C85A32] border-[#C85A32] text-white'
+                      : 'bg-[#FAF7F2] border-[#DFD3C1] text-[#173042] hover:border-[#C85A32]'
+                  )}
+                >
+                  <Scale className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t('favorites.compareTitle', { defaultValue: 'Compare Shops' })}</span>
+                  {compareItems.length > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-md bg-black/15 text-[10px] tabular-nums">
+                      {compareItems.length}/3
+                    </span>
+                  )}
+                </button>
+              </div>
+            )}
+
             {/* Editorial Intent Guide Intro (mirrors prerendered HTML for full crawl parity) */}
             {activeSearchIntent && activeIntentGuide?.intro && (
               <div className="bg-white/90 border border-[#E6DCCB] rounded-2xl px-4 sm:px-5 py-3.5 text-sm text-[#3F372E] leading-relaxed shadow-2xs">
@@ -1384,6 +1542,10 @@ export default function ResultPage() {
 
             const personalStayFit = hasStayFitProfile
               ? evaluateStayFit(item, stayFitProfileInput, { includeAlternatives: false })
+              : null;
+
+            const personalShopFit = hasShopFitProfile
+              ? evaluateShopFit(item, shopFitProfileInput, { includeAlternatives: false })
               : null;
 
             const rawCardHref = (() => {
@@ -1505,12 +1667,65 @@ export default function ResultPage() {
                         );
                       }
 
+                      if (activeCategory === 'shopping') {
+                        const shopDomain = getShopDomain(item);
+                        const shopTypeKey = String(item.type || '').toLowerCase();
+                        const shopTypeLabel =
+                          uiCopy.shop.shopTypes[shopTypeKey] ||
+                          formatListingTypeDisplay(item.type, uiCopy.shop.domains[shopDomain]);
+                        const pricingModelKey = String((item as any).pricingModel || '').toLowerCase() as keyof typeof uiCopy.shop.pricingModels;
+                        const pricingModelLabel = uiCopy.shop.pricingModels[pricingModelKey];
+                        const rawLevel = String((item as any).priceLevel || '').toLowerCase();
+                        const priceLevelKey = (rawLevel === 'mid-range' ? 'midRange' : rawLevel) as keyof typeof uiCopy.shop.priceLevels;
+                        const priceLevelLabel = uiCopy.shop.priceLevels[priceLevelKey];
+                        const pricingHeadline = [
+                          shopDomain === 'essentials' ? uiCopy.shop.domains.essentials : pricingModelLabel,
+                          priceLevelLabel,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ');
+                        const topProducts = Array.isArray((item as any).productCategories)
+                          ? (item as any).productCategories.filter(Boolean).slice(0, 2)
+                          : [];
+
+                        return (
+                          <>
+                            <div className="relative z-10 flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/90 border border-[#DCCCB4] px-2.5 py-1 text-[11px] font-bold text-[#173042] shadow-2xs">
+                                <ShoppingBag className="w-3.5 h-3.5 text-[#C9A84C] shrink-0" />
+                                <span className="truncate">{shopTypeLabel}</span>
+                              </span>
+                            </div>
+
+                            <div className="relative z-10 my-3 space-y-1">
+                              <span className="block text-[11px] font-bold text-[#7A6855] uppercase tracking-wider truncate">
+                                {item.neighborhood || currentCityName}
+                              </span>
+                              {pricingHeadline && (
+                                <span className="block text-sm font-bold text-[#142333] leading-snug">
+                                  {pricingHeadline}
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="relative z-10 text-[11px] font-semibold text-[#5C4E3E] truncate">
+                              {topProducts.length > 0 ? (
+                                <span>{topProducts.join(' · ')}</span>
+                              ) : (
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="w-3 h-3 text-[#C85A32]" />
+                                  <span>{currentCityName}</span>
+                                </span>
+                              )}
+                            </div>
+                          </>
+                        );
+                      }
+
                       const fallbackLabel =
                         activeCategory === 'food'
                           ? t('results.fallbackTypeFood')
-                          : activeCategory === 'shopping'
-                            ? t('results.fallbackTypeShopping')
-                            : t('results.fallbackTypeThings');
+                          : t('results.fallbackTypeThings');
                       const typeDisplay = formatListingTypeDisplay(
                         item.type || item.primaryCuisine,
                         fallbackLabel
@@ -1522,8 +1737,6 @@ export default function ResultPage() {
                             <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/90 border border-[#DCCCB4] px-2.5 py-1 text-[11px] font-bold text-[#173042] capitalize shadow-2xs">
                               {activeCategory === 'food' ? (
                                 <Utensils className="w-3.5 h-3.5 text-[#C2613C]" />
-                              ) : activeCategory === 'shopping' ? (
-                                <ShoppingBag className="w-3.5 h-3.5 text-[#C9A84C]" />
                               ) : (
                                 <MapPin className="w-3.5 h-3.5 text-[#C2613C]" />
                               )}
@@ -1591,6 +1804,40 @@ export default function ResultPage() {
                             </div>
                           ) : null}
 
+                          {/* Shopping Compare Button */}
+                          {activeCategory === 'shopping' && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleCompare({
+                                  id: String(item.id),
+                                  city: String(item.city || targetCityKey).toLowerCase(),
+                                  name: String(item.name || item.title),
+                                });
+                              }}
+                              aria-label={t('favorites.compareTitle', { defaultValue: 'Compare Shops' })}
+                              title={t('favorites.compareTitle', { defaultValue: 'Compare Shops' })}
+                              className={cn(
+                                "inline-flex items-center gap-1 h-8 px-2.5 rounded-full text-[11px] font-bold border transition-colors cursor-pointer whitespace-nowrap",
+                                isCompared(String(item.id))
+                                  ? "bg-[#173042] border-[#173042] text-white"
+                                  : "bg-white border-[#E0D5C3] text-stone-600 hover:border-[#173042] hover:text-[#173042]"
+                              )}
+                            >
+                              {isCompared(String(item.id)) ? (
+                                <Check className="w-3 h-3 text-[#F5D782] shrink-0" />
+                              ) : (
+                                <Scale className="w-3 h-3 shrink-0" />
+                              )}
+                              <span className="hidden sm:inline">
+                                {isCompared(String(item.id))
+                                  ? getPlaceUiCopy(lang).shop.actions.comparedShop
+                                  : getPlaceUiCopy(lang).shop.actions.compareShop}
+                              </span>
+                            </button>
+                          )}
+
                           {/* Bookmark Button */}
                           <button
                             onClick={(e) => {
@@ -1629,7 +1876,23 @@ export default function ResultPage() {
                             {stayFitCopy.trigger.badgeMatch(personalStayFit.matchPercent)}
                           </span>
                         )}
-                        {!(personalStayFit && personalStayFit.confirmedCount > 0) && matchBadge && (
+                        {personalShopFit && personalShopFit.confirmedCount > 0 && (
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold normal-case tracking-normal border tabular-nums",
+                              personalShopFit.verdictTier === 'excellent' || personalShopFit.verdictTier === 'good'
+                                ? "bg-[#1F5A3B]/10 text-[#1F5A3B] border-[#1F5A3B]/25"
+                                : personalShopFit.verdictTier === 'mixed'
+                                  ? "bg-amber-50 text-amber-800 border-amber-200"
+                                  : "bg-rose-50 text-rose-800 border-rose-200"
+                            )}
+                          >
+                            {shopFitCopy.trigger.badgeMatch(personalShopFit.matchPercent)}
+                          </span>
+                        )}
+                        {!(personalStayFit && personalStayFit.confirmedCount > 0) &&
+                          !(personalShopFit && personalShopFit.confirmedCount > 0) &&
+                          matchBadge && (
                           <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold normal-case tracking-normal border tabular-nums", matchBadge.cls)}>
                             {t('results.matchPercentLabel', {
                               pct: matchBadge.pct,
@@ -1861,6 +2124,10 @@ export default function ResultPage() {
           />
         )}
       </AnimatePresence>
+
+      {activeCategory === 'shopping' && (
+        <ShopCompareFloatingBar defaultCity={targetCityKey} />
+      )}
     </div>
   );
 }

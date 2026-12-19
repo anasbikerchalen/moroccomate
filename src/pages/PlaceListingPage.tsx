@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, Heart, ChevronRight, MapPin, Compass, Stamp, Loader2 } from 'lucide-react';
+import { ArrowLeft, Heart, ChevronRight, MapPin, Compass, Stamp, Loader2, Scale, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
@@ -14,6 +14,7 @@ import { CATEGORY_LABELS_I18N } from '../data/seo/i18nSeo';
 import { buildPlaceSeo } from '../data/seo/seoEngine';
 import DetailView from '../components/finder/DetailView';
 import { useSavedStore } from '../state/savedStore';
+import { useShopCompareStore } from '../state/shopCompareStore';
 import FavoritesDrawer from '../components/finder/FavoritesDrawer';
 import {
   getPlaceBySlug,
@@ -71,6 +72,12 @@ export default function PlaceListingPage() {
   const backCleanupRef = useRef<(() => void) | null>(null);
 
   const bookmarks = useSavedStore((state) => state.bookmarks);
+  const {
+    items: compareItems,
+    toggleCompare,
+    isCompared,
+    openCompareModal,
+  } = useShopCompareStore();
   const passportEntries = usePassportStore((s) => s.entries);
   const recordVisit = usePassportStore((s) => s.recordVisit);
   const unlockStamp = usePassportStore((s) => s.unlockStamp);
@@ -200,16 +207,30 @@ export default function PlaceListingPage() {
     if (!cityKey || !category) return [];
     try {
       const index = getPlaceIndex(cityKey, category);
-      const siblings: Array<{ slug: string; name: string; neighborhood?: string; rating?: number }> = [];
+      const siblings: Array<{
+        id: string;
+        slug: string;
+        name: string;
+        neighborhood?: string;
+        rating?: number;
+        pricingModel?: 'fixed' | 'negotiable' | 'mixed' | 'market_price';
+      }> = [];
       for (const [s, rawEntry] of index.bySlug.entries()) {
         if (s !== slug) {
           const l = localizeListing(rawEntry, lang);
           const r = getListingRating(l);
+          const rawPm = rawEntry?.pricingModel;
+          const pricingModel =
+            rawPm === 'fixed' || rawPm === 'negotiable' || rawPm === 'mixed' || rawPm === 'market_price'
+              ? rawPm
+              : undefined;
           siblings.push({
+            id: String(rawEntry?.id || s),
             slug: s,
             name: l.name || l.title || 'Place',
             neighborhood: l.neighborhood,
             rating: r?.averageRating,
+            pricingModel,
           });
           if (siblings.length >= 6) break;
         }
@@ -658,52 +679,129 @@ export default function PlaceListingPage() {
                     {t('place.moreInCategory', { category: categoryLabel, city: cityLabel })}
                   </h2>
                 </div>
-                <LocalizedLink
-                  to={`/finder/${cityKey}/${category}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5E6D3B] hover:text-[#4B582E] transition-colors"
-                >
-                  <span>{t('place.viewAllInCity', { city: cityLabel, category: categoryLabel.toLowerCase() })}</span>
-                  <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                </LocalizedLink>
+                <div className="flex flex-wrap items-center gap-3">
+                  {category === 'shopping' && compareItems.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={openCompareModal}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#173042] text-white text-xs font-bold shadow-2xs hover:bg-[#1f3f56] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Scale className="w-3.5 h-3.5 text-[#F5D782]" />
+                      <span className="tabular-nums">
+                        {ui.shop.actions.compareShop} ({compareItems.length}/3)
+                      </span>
+                    </button>
+                  )}
+                  <LocalizedLink
+                    to={`/finder/${cityKey}/${category}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5E6D3B] hover:text-[#4B582E] transition-colors"
+                  >
+                    <span>{t('place.viewAllInCity', { city: cityLabel, category: categoryLabel.toLowerCase() })}</span>
+                    <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                  </LocalizedLink>
+                </div>
               </div>
 
               {/* Sibling place cards with 3D Tilt + Quick Peek */}
               {sisterPlaces.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {sisterPlaces.map((sibling) => (
-                    <TiltPeekCard
-                      key={sibling.slug}
-                      className="rounded-2xl"
-                      quickPeekLabel={ui.play.quickPeekAria(sibling.name)}
-                      onQuickPeek={() => {
-                        const full = category ? getDeckPlaceBySlug(cityKey, category, sibling.slug, lang) : null;
-                        if (full) setPeekPlace(full);
-                      }}
-                    >
-                      <LocalizedLink
-                        to={`/place/${cityKey}/${category}/${sibling.slug}`}
-                        onClick={() => playTactileSound('tick')}
-                        className="h-full p-4 mm-tactile-card mm-tactile-card-interactive !rounded-2xl flex flex-col justify-between group"
+                  {sisterPlaces.map((sibling) => {
+                    const siblingCompared = category === 'shopping' && isCompared(sibling.id);
+                    const pricingBadgeLabel = sibling.pricingModel
+                      ? ui.shop.pricingModels[sibling.pricingModel]
+                      : undefined;
+                    const pricingBadgeStyle =
+                      sibling.pricingModel === 'fixed'
+                        ? 'text-[#3E4A24] bg-[#EEF2E6] border-[#D4DEC2]'
+                        : sibling.pricingModel === 'negotiable'
+                          ? 'text-[#9A3F1F] bg-[#FAF0EA] border-[#E8CBB8]'
+                          : sibling.pricingModel === 'mixed'
+                            ? 'text-[#8C6218] bg-[#FAF6EC] border-[#E6D6B3]'
+                            : 'text-[#524639] bg-[#F5F1E9] border-[#E0D6C6]';
+
+                    return (
+                      <TiltPeekCard
+                        key={sibling.slug}
+                        className="rounded-2xl"
+                        quickPeekLabel={ui.play.quickPeekAria(sibling.name)}
+                        onQuickPeek={() => {
+                          const full = category ? getDeckPlaceBySlug(cityKey, category, sibling.slug, lang) : null;
+                          if (full) setPeekPlace(full);
+                        }}
                       >
-                        <div className="pr-14">
-                          <h3 className="font-serif text-base font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors line-clamp-1">
-                            {sibling.name}
-                          </h3>
-                          {sibling.neighborhood && (
-                            <p className="text-xs text-[#615B52] mt-1 flex items-center gap-1">
-                              <MapPin className="w-3 h-3 text-[#5E6D3B]" />
-                              <span>{sibling.neighborhood}</span>
-                            </p>
+                        <div className="h-full p-4 mm-tactile-card mm-tactile-card-interactive !rounded-2xl flex flex-col justify-between group">
+                          <LocalizedLink
+                            to={`/place/${cityKey}/${category}/${sibling.slug}`}
+                            onClick={() => playTactileSound('tick')}
+                            className="block flex-1 pr-14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E6D3B] rounded-lg"
+                          >
+                            <h3 className="font-serif text-base font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors line-clamp-1">
+                              {sibling.name}
+                            </h3>
+                            {sibling.neighborhood && (
+                              <p className="text-xs text-[#615B52] mt-1 flex items-center gap-1">
+                                <MapPin className="w-3 h-3 text-[#5E6D3B] shrink-0" />
+                                <span className="truncate">{sibling.neighborhood}</span>
+                              </p>
+                            )}
+                          </LocalizedLink>
+
+                          {(sibling.rating || (category === 'shopping' && (pricingBadgeLabel || sibling.id))) && (
+                            <div className="mt-3 pt-2.5 border-t border-[#E6DCCB]/70 flex items-center justify-between gap-2 flex-wrap">
+                              <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                                {sibling.rating && (
+                                  <span className="text-xs font-bold text-[#B77431] tabular-nums whitespace-nowrap">
+                                    ★ {sibling.rating}
+                                  </span>
+                                )}
+                                {category === 'shopping' && pricingBadgeLabel && (
+                                  <span
+                                    className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold whitespace-nowrap ${pricingBadgeStyle}`}
+                                  >
+                                    {pricingBadgeLabel}
+                                  </span>
+                                )}
+                              </div>
+
+                              {category === 'shopping' && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    playTactileSound('tick');
+                                    toggleCompare({
+                                      id: sibling.id,
+                                      city: cityKey,
+                                      name: sibling.name,
+                                    });
+                                  }}
+                                  aria-pressed={siblingCompared}
+                                  aria-label={`${siblingCompared ? ui.shop.actions.comparedShop : ui.shop.actions.compareShop} ${sibling.name}`}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors shrink-0 cursor-pointer whitespace-nowrap ${
+                                    siblingCompared
+                                      ? 'bg-[#173042] border-[#173042] text-white'
+                                      : 'bg-[#FAF7F2] border-[#E6DCCB] text-[#5C4E3E] hover:border-[#173042] hover:text-[#173042]'
+                                  }`}
+                                >
+                                  {siblingCompared ? (
+                                    <Check className="w-3 h-3 text-[#F5D782]" />
+                                  ) : (
+                                    <Scale className="w-3 h-3" />
+                                  )}
+                                  <span>
+                                    {siblingCompared
+                                      ? ui.shop.actions.comparedShop
+                                      : `+ ${ui.shop.actions.compareShop}`}
+                                  </span>
+                                </button>
+                              )}
+                            </div>
                           )}
                         </div>
-                        {sibling.rating && (
-                          <div className="mt-3 text-xs font-bold text-[#B77431] tabular-nums">
-                            ★ {sibling.rating}
-                          </div>
-                        )}
-                      </LocalizedLink>
-                    </TiltPeekCard>
-                  ))}
+                      </TiltPeekCard>
+                    );
+                  })}
                 </div>
               )}
             </div>

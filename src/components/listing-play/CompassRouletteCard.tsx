@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Compass, Eye, ArrowRight, Star, MapPin, RotateCw } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { LocalizedLink } from '../ui/LocalizedLink';
-import { useAppLanguage } from '../../utils/localeRouting';
+import { useAppLanguage, type AppLanguage } from '../../utils/localeRouting';
 import { getPlaceUiCopy } from '../../data/placeUiI18n';
 import {
   getDeckPlaceBySlug,
@@ -50,19 +50,54 @@ export const CompassRouletteCard: React.FC<CompassRouletteCardProps> = ({
   const entries = usePassportStore((s) => s.entries);
   const visitedKeys = useMemo(() => new Set(Object.keys(entries)), [entries]);
 
-  const [filterCat, setFilterCat] = useState<'all' | ListingPlayCategory>('all');
+  const resolveInitialCompassState = useCallback(
+    (cat: ListingPlayCategory, city: string, slug: string, activeLang: AppLanguage) => {
+      const preferred: 'all' | ListingPlayCategory = cat === 'shopping' ? 'shopping' : 'all';
+      let picked = pickCompassSuggestion({
+        cityKey: city,
+        filterCategory: preferred,
+        excludeSlug: slug,
+        excludeCategory: cat,
+        visitedKeys,
+        lang: activeLang,
+      });
+      let resolvedFilter: 'all' | ListingPlayCategory = preferred;
+      if (!picked && preferred !== 'all') {
+        resolvedFilter = 'all';
+        picked = pickCompassSuggestion({
+          cityKey: city,
+          filterCategory: 'all',
+          excludeSlug: slug,
+          excludeCategory: cat,
+          visitedKeys,
+          lang: activeLang,
+        });
+      }
+      return { resolvedFilter, picked };
+    },
+    [visitedKeys]
+  );
+
+  const [filterCat, setFilterCat] = useState<'all' | ListingPlayCategory>(
+    () => resolveInitialCompassState(currentCategory, cityKey, currentSlug, lang).resolvedFilter
+  );
   const [needleAngle, setNeedleAngle] = useState<number>(36);
   const [isSpinning, setIsSpinning] = useState<boolean>(false);
-  const [suggestion, setSuggestion] = useState<DeckPlaceItem | null>(() =>
-    pickCompassSuggestion({
-      cityKey,
-      filterCategory: 'all',
-      excludeSlug: currentSlug,
-      excludeCategory: currentCategory,
-      visitedKeys,
-      lang,
-    })
+  const [suggestion, setSuggestion] = useState<DeckPlaceItem | null>(
+    () => resolveInitialCompassState(currentCategory, cityKey, currentSlug, lang).picked
   );
+
+  // Sync default filter and suggestion when navigating to a different city/category/listing
+  useEffect(() => {
+    const { resolvedFilter, picked } = resolveInitialCompassState(
+      currentCategory,
+      cityKey,
+      currentSlug,
+      lang
+    );
+    setFilterCat(resolvedFilter);
+    setSuggestion(picked);
+  }, [cityKey, currentCategory, currentSlug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Re-localize active suggestion immediately when route language changes
   useEffect(() => {

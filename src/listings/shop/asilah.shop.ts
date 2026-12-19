@@ -5,61 +5,92 @@
  * MASTER TEMPLATE REFERENCE & ALLOWED ARRAY OPTIONS BIBLE
  * Canonical Bible File: src/listings/shop/template.shop.ts
  *
- * When updating or generating new artisan shop entries with external AI or web search,
- * you MUST strictly adhere to the following allowed array values:
+ * When updating or generating new shop entries with external AI or web search,
+ * follow these rules strictly and never invent unverified data:
  *
  * ALLOWED OPTIONS BIBLE:
- * - type:              'souk_stall' | 'boutique' | 'cooperative' | 'mall_store' | 'pharmacy' | 'supermarket' | 'designer_atelier' | 'concept_store'
+ * - shopDomain:        'artisan' | 'essentials' (auto-derived: pharmacy/supermarket -> 'essentials', else 'artisan')
+ * - type:              'souk_stall' | 'boutique' | 'cooperative' | 'designer_atelier' | 'concept_store' | 'mall_store' | 'pharmacy' | 'supermarket'
  * - priceLevel:        'budget' | 'mid-range' | 'premium' | 'luxury'
  * - pricingModel:      'fixed' | 'negotiable' | 'mixed' | 'market_price'
  * - authenticitySeals: 'label_artisanat' | 'wfto' | 'zellige_de_fes' | 'anou' | 'maalem_certified'
  * - paymentMethods:    'cash' | 'visa' | 'mastercard' | 'apple_pay' | 'google_pay' | 'amex'
- * - productCategories: 'Berber Rugs & Carpets' | 'Leather Goods & Babouches' | 'Ceramics & Pottery' | 'Spices & Apothecary' | 'Argan Oil & Cosmetics' | 'Jewelry & Silver' | 'Brass & Metal Lanterns' | 'Woodwork & Thuya Wood' | 'Textiles & Caftans' | 'Artisan Crafts'
+ * - productCategories: 'Berber Rugs & Carpets' | 'Leather Goods & Babouches' | 'Ceramics & Pottery' | 'Spices & Apothecary' | 'Argan Oil & Cosmetics' | 'Jewelry & Silver' | 'Brass & Metal Lanterns' | 'Woodwork & Thuya Wood' | 'Textiles & Caftans' | 'Artisan Crafts' | 'Groceries & Travel Snacks' | 'Pharmacy & Health Essentials'
  * - languagesSpoken:   'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
+ * - shipping.partner:  'dhl' | 'fedex' | 'la_poste' | 'shop_arranges'
  * - storeSize:         'boutique' | 'medium' | 'large' | 'department-store'
  * - crowdLevel:        'quiet' | 'moderate' | 'busy'
+ * - worries IDs (5):   'shop-scams' | 'shop-pricing' | 'shop-quality' | 'shop-authenticity' | 'shop-returns'
  *
  * BLANK COPY-PASTE TEMPLATE FOR NEW ENTRIES:
  * {
- *   id: 'sh-[city]-[slug]',
+ *   id: 'sh-asi-[slug]', // Keep existing IDs untouched if updating existing shops
  *   city: 'asilah',
  *   name: '',
  *   type: 'boutique',
+ *   shopDomain: 'artisan', // Use 'essentials' only for pharmacy/supermarket
  *   category: 'Artisan Crafts',
  *   neighborhood: 'Medina',
  *   description: '',
  *   priceLevel: 'mid-range',
  *   pricingModel: 'fixed',
  *   isVerified: true,
+ *   isLocalFavorite: false,
  *   isWheelchairAccessible: false,
  *   hasDelivery: false,
+ *   hasNoPressure: true, // Verified low-pressure / tout-free browsing
  *   googleMapsUrl: 'https://maps.google.com/?q=',
+ *   googlePlaceId: '', // Optional Google Place ID
  *   address: '',
- *   landmark: '',
+ *   landmark: '', // Key medina landmark for door-finding
+ *   what3words: '', // Optional 3-word address for medina alleys
  *   coordinates: { lat: 31.6295, lng: -7.9811 },
- *   distanceText: '',
- *   navSteps: [],
+ *   distanceText: '', // e.g. '4-min walk from Bab Bou Jeloud'
+ *   navSteps: [], // 2-4 clear walking turns when GPS drifts in alleys
  *   tags: ['artisan', 'fixed-price', 'authentic'],
- *   authenticitySeals: ['label_artisanat'],
+ *   authenticitySeals: ['label_artisanat'], // Omit for essentials
  *   paymentMethods: ['cash', 'visa', 'mastercard'],
  *   productCategories: ['Leather Goods & Babouches'],
  *   languagesSpoken: ['Arabic', 'French', 'English'],
  *   phoneNumber: '',
+ *   whatsappNumber: '', // International format e.g. '+212612345678' for 1-tap Fit Check & stock inquiries
  *   website: '',
  *   instagram: '',
- *   openingHours: [{ day: 'Monday', hours: '09:00 - 19:00' }],
+ *   openingHours: [
+ *     { day: 'Monday', hours: '09:00 - 19:00' }, // Midday breaks supported: '09:00 - 12:30, 15:00 - 19:00'
+ *   ],
  *   fridayHours: 'Friday prayer break 12:30 - 14:30',
- *   shipping: { available: false, partner: 'shop_arranges', details: '' },
+ *   ramadanHours: '',
+ *   shipping: { available: false, international: false, onRequest: false, partner: 'shop_arranges', details: '' },
  *   workshopVisitable: false,
  *   returnPolicy: '',
+ *   establishedYear: undefined,
  *   bestTimeToVisit: '',
- *   atmosphere: 'Relaxed browsing environment',
+ *   atmosphere: '',
  *   storeSize: 'boutique',
  *   crowdLevel: 'moderate',
- *   whatTheySell: [{ item: 'Handmade Babouches', range: '120 - 180 MAD', priceEstimate: '150 MAD' }],
+ *   tip: '',
+ *   history: '',
+ *   ownerName: '',
+ *   ownerBio: '',
+ *   // Optional for 'negotiable' / 'mixed' stalls:
+ *   // haggleGuide: { expectedCounterPct: '45-60% of first quote', typicalMarkup: '2x in peak hours', note: '' },
+ *   whatTheySell: [
+ *     { item: 'Handmade Babouches', range: '120 - 180 MAD', priceEstimate: '150 MAD', minMad: 120, maxMad: 180, unit: 'pair', carryOnSafe: true, fragile: false }
+ *   ],
+ *   // Only mark 'verified' if actually researched; keep 'pending' / 'not available' otherwise:
+ *   worries: [
+ *     { id: 'shop-scams', title: 'Scams', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-pricing', title: 'Pricing', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-quality', title: 'Quality', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-authenticity', title: 'Authenticity', tag: 'not available', description: 'not available', state: 'pending' },
+ *     { id: 'shop-returns', title: 'Returns', tag: 'not available', description: 'not available', state: 'pending' },
+ *   ],
  *   googleRating: 4.5,
- *   googleReviewCount: 100,
- *   reviewSummary: ''
+ *   googleReviewCount: 0,
+ *   reviewSummary: '',
+ *   reviewsData: { sources: [], reviews: [] },
+ *   faqs: []
  * }
  * =========================================================================
  */
@@ -71,6 +102,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'Galerie Hakim Art & Antiques',
     type: 'concept_store',
+    shopDomain: 'artisan',
     category: 'Art & Antiques',
     neighborhood: 'Médina Historique',
     description: 'Renowned medina art gallery showcasing original paintings by local Asilah mural artists alongside curated vintage Moroccan carpets, silver jewelry, and ceramics.',
@@ -79,7 +111,6 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'premium',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJGalerieHakimArtAntiquesAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Galerie+Hakim+Asilah',
     address: 'Rue Ibn Khaldoun, Medina, Asilah',
     landmark: 'Raissouni Palace / Medina Sea Ramparts',
@@ -90,16 +121,14 @@ export const asilahShops: ShopListing[] = [
       'Walk straight along the main rampart alley toward the sea view bastion',
       'Galerie Hakim is located on your right opposite Raissouni Palace'
     ],
-    what3words: 'mural.canvas.rampart',
     tags: ['Original Art', 'Asilah Murals', 'Fine Antiques', 'Coastal Gallery', 'fixed-price', 'local-favorite'],
     paymentMethods: ['cash', 'visa', 'mastercard', 'amex'],
-    productCategories: ['Asilah Seascape Paintings', 'Mural Sketches', 'Vintage Silver Jewelry', 'Coastal Rugs'],
+    productCategories: ['Artisan Crafts', 'Jewelry & Silver', 'Berber Rugs & Carpets'],
     languagesSpoken: ['Spanish', 'French', 'English', 'Arabic'],
-    phoneNumber: '+212 5394-17850',
+    phoneNumber: '+212 539 41 78 50',
     openingHours: [{ day: 'Mon-Sun', hours: '10:00 - 20:00' }],
     shipping: { available: true, partner: 'dhl' },
     isLocalFavorite: true,
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -107,6 +136,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'Bazar Asilah Medina Straw & Decor',
     type: 'boutique',
+    shopDomain: 'artisan',
     category: 'Basketry & Fashion',
     neighborhood: 'Médina Historique',
     description: 'Charming white-and-blue painted medina shop selling hand-decorated straw sun hats, woven beach totes with leather handles, flowy kaftans, and colorful ceramics.',
@@ -115,7 +145,6 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'mid-range',
     pricingModel: 'negotiable',
     isVerified: true,
-    googlePlaceId: 'ChIJBazarAsilahMedinaStrawDecorAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Bazar+Asilah+Medina',
     address: 'Rue Commerce, Medina, Asilah',
     landmark: 'Bab Homar Gate',
@@ -123,10 +152,9 @@ export const asilahShops: ShopListing[] = [
     distanceText: '1 min walk inside Bab Homar entrance',
     tags: ['Straw Hats', 'Beach Totes', 'Linen Kaftans', 'Coastal Decor', 'leather'],
     paymentMethods: ['cash', 'visa'],
-    productCategories: ['Custom Straw Sun Hats', 'Leather-handled Beach Totes', 'Linen Beach Wraps'],
+    productCategories: ['Artisan Crafts', 'Leather Goods & Babouches', 'Textiles & Caftans'],
     languagesSpoken: ['Spanish', 'French', 'English', 'Arabic'],
     openingHours: [{ day: 'Mon-Sun', hours: '09:30 - 21:00' }],
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -134,6 +162,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'Asilah Handwoven Rug Collective',
     type: 'cooperative',
+    shopDomain: 'artisan',
     category: 'Carpets & Textiles',
     neighborhood: 'Médina Historique',
     description: 'Artisan collective producing pastel-toned, lightweight coastal flat-weave carpets, cotton throws, striped wool blankets, and floor cushions.',
@@ -142,20 +171,18 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'mid-range',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJAsilahHandwovenRugCollectiveAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Asilah+Handwoven+Rugs',
     address: 'Rue Tijani, Medina, Asilah',
     landmark: 'Krikia Viewpoint Alley',
     coordinates: { lat: 35.4665, lng: -6.0380 },
     distanceText: '3 min walk from Krikia sea lookout',
     tags: ['Coastal Carpets', 'Pastel Kilims', 'Handwoven Throws', 'Cotton Blankets', 'fixed-price'],
-    authenticitySeals: ['wfto', 'label_artisanat'],
+    authenticitySeals: ['label_artisanat'],
     paymentMethods: ['cash', 'visa', 'mastercard'],
-    productCategories: ['Pastel Flat-weave Rugs', 'Striped Cotton Blankets', 'Floor Cushions'],
+    productCategories: ['Berber Rugs & Carpets', 'Textiles & Caftans'],
     languagesSpoken: ['Spanish', 'English', 'French', 'Arabic'],
     openingHours: [{ day: 'Mon-Sun', hours: '09:30 - 20:00' }],
     shipping: { available: true, partner: 'fedex' },
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -163,6 +190,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'Boutique Bohemian Chic Asilah',
     type: 'concept_store',
+    shopDomain: 'artisan',
     category: 'Fashion & Jewelry',
     neighborhood: 'Médina Historique',
     description: 'Photogenic, Instagram-favorite boutique featuring airy white linen dresses, handcrafted silver cowrie shell jewelry, woven sun umbrellas, and scented candles.',
@@ -171,7 +199,6 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'premium',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJBoutiqueBohemianChicAsilahAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Bohemian+Chic+Asilah',
     address: 'Place Al Kharcha, Medina, Asilah',
     landmark: 'Al Kharcha Medina Square',
@@ -179,11 +206,10 @@ export const asilahShops: ShopListing[] = [
     distanceText: '2 min walk from Bab Homar',
     tags: ['Bohemian Fashion', 'Linen Dresses', 'Shell Jewelry', 'Resort Wear', 'fixed-price', 'local-favorite'],
     paymentMethods: ['cash', 'visa', 'mastercard', 'apple_pay'],
-    productCategories: ['White Linen Tunics', 'Silver Shell Necklaces', 'Hand-poured Scented Candles'],
+    productCategories: ['Textiles & Caftans', 'Jewelry & Silver', 'Artisan Crafts'],
     languagesSpoken: ['French', 'English', 'Spanish', 'Arabic'],
     openingHours: [{ day: 'Mon-Sun', hours: '10:00 - 21:00' }],
     isLocalFavorite: true,
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -191,6 +217,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'Galerie d\'Art Aza',
     type: 'concept_store',
+    shopDomain: 'artisan',
     category: 'Art & Sculptures',
     neighborhood: 'Médina Historique',
     description: 'Contemporary gallery space exhibiting modern Moroccan pop art, recycled metal sea-creature sculptures, ceramics, and art books from the Asilah Cultural Arts Festival.',
@@ -199,7 +226,6 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'premium',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJGalerieDAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Galerie+Aza+Asilah',
     address: 'Rue de la Kasbah, Asilah',
     landmark: 'Asilah Cultural Center',
@@ -207,10 +233,9 @@ export const asilahShops: ShopListing[] = [
     distanceText: '3 min walk from Bab Al Kasbah',
     tags: ['Contemporary Art', 'Metal Sculptures', 'Asilah Festival Art', 'Art Books', 'fixed-price'],
     paymentMethods: ['cash', 'visa', 'mastercard'],
-    productCategories: ['Pop Art Canvas Prints', 'Metal Fish Sculptures', 'Festival Catalogues'],
+    productCategories: ['Artisan Crafts', 'Ceramics & Pottery'],
     languagesSpoken: ['Spanish', 'French', 'English', 'Arabic'],
     openingHours: [{ day: 'Mon-Sat', hours: '10:30 - 19:30' }],
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -218,6 +243,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'Marché Central d\'Asilah',
     type: 'souk_stall',
+    shopDomain: 'artisan',
     category: 'Fresh Seafood & Produce',
     neighborhood: 'Centre Ville',
     description: 'Vibrant local covered market outside the medina walls famous for fresh Atlantic catches—sardines, sea bream, sole—alongside local goat cheeses and regional olives.',
@@ -226,7 +252,6 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'budget',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJMarchCentralDAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Marche+Central+Asilah',
     address: 'Avenue Hassan II, Asilah',
     landmark: 'Asilah Grand Mosque (New Town)',
@@ -234,27 +259,26 @@ export const asilahShops: ShopListing[] = [
     distanceText: '3 min walk outside Bab Homar gate',
     tags: ['Fresh Atlantic Fish', 'Goat Cheese', 'Fresh Produce', 'Central Market', 'fixed-price', 'local-favorite'],
     paymentMethods: ['cash'],
-    productCategories: ['Fresh Sole & Sea Bream', 'Goat Cheese Rounds', 'Marinated Olives'],
+    productCategories: ['Groceries & Travel Snacks', 'Spices & Apothecary'],
     languagesSpoken: ['Arabic', 'Spanish', 'French'],
     openingHours: [{ day: 'Mon-Sun', hours: '08:00 - 18:00' }],
     isLocalFavorite: true,
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
     id: 'sh-asi-7',
     city: 'asilah',
     name: 'Herboristerie Sannaj',
-    type: 'pharmacy',
+    type: 'boutique',
+    shopDomain: 'artisan',
     category: 'Spices & Cosmetics',
     neighborhood: 'Médina Historique',
-    description: 'Aromatic medina pharmacy stocked with pure cosmetic argan oil, natural loofah sponges, red clay face masks, rose water, and culinary Atlantic sea salt blends.',
+    description: 'Aromatic medina herbalist stocked with pure cosmetic argan oil, natural loofah sponges, red clay face masks, rose water, and culinary Atlantic sea salt blends.',
     googleRating: 4.7,
     googleReviewCount: 190,
     priceLevel: 'mid-range',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJHerboristerieSannajAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Herboristerie+Sannaj+Asilah',
     address: 'Rue Bab Homar, Medina, Asilah',
     landmark: 'Bab Homar Entrance Alley',
@@ -262,10 +286,9 @@ export const asilahShops: ShopListing[] = [
     distanceText: '1 min walk from Bab Homar gate',
     tags: ['Argan Oil', 'Red Clay Mask', 'Natural Loofah', 'Atlantic Sea Salt', 'spices', 'fixed-price'],
     paymentMethods: ['cash', 'visa'],
-    productCategories: ['Cosmetic Argan Elixir', 'Red Ghassoul Masks', 'Sea Salt Herbs', 'Black Soap'],
+    productCategories: ['Argan Oil & Cosmetics', 'Spices & Apothecary'],
     languagesSpoken: ['Arabic', 'Spanish', 'French'],
     openingHours: [{ day: 'Mon-Sun', hours: '09:00 - 20:30' }],
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -273,6 +296,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'The Mural Photo Studio & Gallery',
     type: 'boutique',
+    shopDomain: 'artisan',
     category: 'Photography & Prints',
     neighborhood: 'Médina Historique',
     description: 'Studio shop selling professional fine-art photography prints, postcards, and canvas framing depicting Asilah’s famous annual street art murals and coastal sunsets.',
@@ -281,7 +305,6 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'mid-range',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJTheMuralPhotoStudioGalleryAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Mural+Photo+Studio+Asilah',
     address: 'Rue Al Hakam, Medina, Asilah',
     landmark: 'Asilah Ramparts Tower',
@@ -289,10 +312,9 @@ export const asilahShops: ShopListing[] = [
     distanceText: '4 min walk from Bab Al Kasbah',
     tags: ['Fine Art Photography', 'Mural Prints', 'Asilah Postcards', 'Canvas Prints', 'fixed-price'],
     paymentMethods: ['cash', 'visa', 'mastercard'],
-    productCategories: ['Framed Photo Prints', 'Postcard Packs', 'Art Canvas'],
+    productCategories: ['Artisan Crafts'],
     languagesSpoken: ['Spanish', 'English', 'French', 'Arabic'],
     openingHours: [{ day: 'Mon-Sun', hours: '10:00 - 20:00' }],
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -300,6 +322,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'Asilah Blue & White Linen Shop',
     type: 'boutique',
+    shopDomain: 'artisan',
     category: 'Fashion & Home Textiles',
     neighborhood: 'Médina Historique',
     description: 'Boutique embodying Asilah’s classic blue-and-white color palette with striped linen curtains, blue-rimmed ceramic mugs, cotton throws, and light summer robes.',
@@ -308,7 +331,6 @@ export const asilahShops: ShopListing[] = [
     priceLevel: 'mid-range',
     pricingModel: 'fixed',
     isVerified: true,
-    googlePlaceId: 'ChIJAsilahBlueWhiteLinenShopAsilah',
     googleMapsUrl: 'https://maps.google.com/?q=Blue+and+White+Asilah',
     address: 'Rue Moulay Ali Cherif, Medina, Asilah',
     landmark: 'Raissouni Palace Gate',
@@ -316,10 +338,9 @@ export const asilahShops: ShopListing[] = [
     distanceText: '2 min walk from central medina square',
     tags: ['Blue White Linens', 'Striped Curtains', 'Ceramic Mugs', 'Summer Robes', 'fixed-price'],
     paymentMethods: ['cash', 'visa'],
-    productCategories: ['Blue-rimmed Mugs', 'Striped Linen Robes', 'Cotton Throw Pillows'],
+    productCategories: ['Textiles & Caftans', 'Ceramics & Pottery'],
     languagesSpoken: ['Spanish', 'French', 'English', 'Arabic'],
     openingHours: [{ day: 'Mon-Sun', hours: '09:30 - 20:30' }],
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -327,6 +348,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'The Spice & Salt Garden Asilah',
     type: 'boutique',
+    shopDomain: 'artisan',
     category: 'Spices & Gourmet',
     neighborhood: 'Médina Historique',
     description: 'Spice and culinary boutique listed along Rue Ibn Batouta in Asilah’s historic medina, offering Moroccan spice blends, ras el hanout, Atlantic sea salt, herbal infusions, and amlou. Independent online listings are sparse, so confirm current storefront hours on arrival near Bab Al Bahr.',
@@ -340,7 +362,7 @@ export const asilahShops: ShopListing[] = [
     distanceText: '3 min walk from Bab Homar',
     tags: ['Atlantic Sea Salt', 'Organic Spices', 'Ras El Hanout', 'Almond Amlou', 'spices', 'fixed-price'],
     paymentMethods: ['cash', 'visa', 'mastercard'],
-    productCategories: ['Mineral Sea Salt Flakes', 'Custom Ras El Hanout', 'Wild Herb Teas', 'Fresh Amlou'],
+    productCategories: ['Spices & Apothecary', 'Groceries & Travel Snacks'],
     languagesSpoken: ['Spanish', 'French', 'English', 'Arabic'],
     openingHours: [{ day: 'Mon-Sun', hours: '09:30 - 20:00' }],
     tip: 'Small medina spice boutiques in Asilah keep flexible seasonal hours and minimal web presence — check freshness, aroma, and weight pricing before buying.',
@@ -349,7 +371,6 @@ export const asilahShops: ShopListing[] = [
         id: 'shop-scams',
         title: 'Scams',
         icon: 'warning',
-        // ── WORRY SUMMARY: SCAMS — independent verification & medina caution?
         tag: 'Verify Storefront',
         tagColor: 'alert',
         tone: 'caution',
@@ -361,7 +382,6 @@ export const asilahShops: ShopListing[] = [
         id: 'shop-pricing',
         title: 'Pricing',
         icon: 'tag',
-        // ── WORRY SUMMARY: PRICING — confirm price per 100g before scooping?
         tag: 'Check Unit Price',
         tagColor: 'money',
         tone: 'caution',
@@ -373,7 +393,6 @@ export const asilahShops: ShopListing[] = [
         id: 'shop-quality',
         title: 'Quality',
         icon: 'award',
-        // ── WORRY SUMMARY: QUALITY — smell/inspect freshness in person?
         tag: 'Smell Freshness',
         tagColor: 'food',
         tone: 'good',
@@ -385,7 +404,6 @@ export const asilahShops: ShopListing[] = [
         id: 'shop-authenticity',
         title: 'Authenticity',
         icon: 'gem',
-        // ── WORRY SUMMARY: AUTHENTICITY — avoid cheap dyed saffron substitutes?
         tag: 'Check Labels',
         tagColor: 'craft',
         tone: 'caution',
@@ -397,7 +415,6 @@ export const asilahShops: ShopListing[] = [
         id: 'shop-returns',
         title: 'Returns',
         icon: 'rotate',
-        // ── WORRY SUMMARY: RETURNS — food/spice sales are final?
         tag: 'Final Sale',
         tagColor: 'money',
         tone: 'caution',
@@ -406,7 +423,6 @@ export const asilahShops: ShopListing[] = [
         source: 'Standard food retail policy',
       },
     ],
-    // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: { sources: [], reviews: [] },
   },
   {
@@ -414,6 +430,7 @@ export const asilahShops: ShopListing[] = [
     city: 'asilah',
     name: 'BIM Asilah',
     type: 'supermarket',
+    shopDomain: 'essentials',
     category: 'Supermarket',
     neighborhood: 'Centre Ville',
     description: 'Centrally located discount market on Avenue Hassan II near the medina entrance. Quick stop for affordable chilled beverages, breakfast cookies, bottled water, and beach day staples.',
@@ -425,12 +442,11 @@ export const asilahShops: ShopListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/BIM+Avenue+Hassan+II+Asilah/@35.4645,-6.0330,13z',
     address: 'Avenue Hassan II, Centre Ville, Asilah',
     coordinates: { lat: 35.4645, lng: -6.033 },
-    tags: ["supermarket","discount-grocery","snacks","water","fixed-price","verified"],
-    paymentMethods: ["cash","visa","mastercard"],
-    productCategories: ["Mineral Water","Cookies","Dairy","Snacks","Basic Toiletries"],
-    languagesSpoken: ["Arabic","Spanish","French"],
-    openingHours: [{"day":"Mon-Sun","hours":"08:30 - 21:00"}],
-    // Multi-platform reviews holder (hidden on UI until populated)
+    tags: ['supermarket', 'discount-grocery', 'snacks', 'water', 'fixed-price', 'verified'],
+    paymentMethods: ['cash', 'visa', 'mastercard'],
+    productCategories: ['Groceries & Travel Snacks', 'Pharmacy & Health Essentials'],
+    languagesSpoken: ['Arabic', 'Spanish', 'French'],
+    openingHours: [{ day: 'Mon-Sun', hours: '08:30 - 21:00' }],
     reviewsData: { sources: [], reviews: [] },
   }
 ];

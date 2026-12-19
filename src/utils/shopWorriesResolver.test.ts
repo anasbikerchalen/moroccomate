@@ -58,12 +58,12 @@ test('deriveOpeningHours expands grouped day ranges into full 7-day schedules', 
 
 test('All 9 clicked GSC URLs resolve with verified facts, worries, and menus', () => {
   const shopTargets = [
-    { city: 'marrakech', slug: 'decathlon-marrakech-al-mazar', neighborhood: 'Agdal' },
+    { city: 'marrakech', slug: 'decathlon-marrakech-al-mazar', neighborhood: 'Sidi Youssef Ben Ali' },
     { city: 'asilah', slug: 'the-spice-salt-garden-asilah', neighborhood: 'Médina Historique' },
-    { city: 'ifrane_azrou', slug: 'carrefour-market-azrou', neighborhood: 'Ahadaf' },
-    { city: 'chefchaouen', slug: 'bim-chefchaouen', neighborhood: 'Avenue du Maghreb Arabe (Gare Routière)' },
-    { city: 'marrakech', slug: 'akbar-delights', neighborhood: 'Medina' },
-    { city: 'agadir', slug: 'marina-dagadir-luxury-boutiques', neighborhood: 'Marina' },
+    { city: 'ifrane_azrou', slug: 'carrefour-market-azrou', neighborhood: 'Hay Atlas' },
+    { city: 'chefchaouen', slug: 'bim-chefchaouen', neighborhood: 'Ain Haouzi' },
+    { city: 'marrakech', slug: 'akbar-delights', neighborhood: 'Jemaa el-Fna' },
+    { city: 'agadir', slug: 'marina-dagadir-luxury-boutiques', neighborhood: 'Marina Agadir' },
   ];
 
   for (const target of shopTargets) {
