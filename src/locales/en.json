@@ -144,8 +144,8 @@
   "home": {
     "brandTagline": "Real places. Local vibes.",
     "personalGuide": "Your personal Moroccan guide",
-    "heroTitleLine1": "What are you looking",
-    "heroTitleLine2": "for in Morocco?",
+    "heroTitleLine1": "Discover Morocco's best",
+    "heroTitleLine2": "restaurants, riads & experiences",
     "destinationLabel": "Destination:",
     "step2PickCity": "Step 2: Pick your city",
     "moreCities": "+24 More Cities",
@@ -158,6 +158,12 @@
     "pickCityAbove": "Pick a city above to start",
     "camelGuideDefault": "Start here! Pick a category below & a city above.",
     "camelGuidePickCity": "Nice! Now pick a city in the bar above.",
+    "camelGuideHover": {
+      "food": "Tagine, street food, or rooftop tea? Tap Food!",
+      "sleep": "Quiet riads & ocean stays—zero street noise.",
+      "things-to-do": "Monuments, hikes & local secrets—no scams.",
+      "shopping": "Real crafts & fair prices—skip tourist markups."
+    },
     "regions": {
       "all": "All (31)",
       "imperial": "🏰 Imperial & Heritage",
@@ -211,17 +217,17 @@
         {
           "kicker": "Worries Checked",
           "title": "Honest answers before you go",
-          "body": "Scams, tap water safety, haggling vs. fixed prices, dress code, and noise levels verified per place—never guessed."
+          "body": "Scams, water safety, dress code & noise verified per place."
         },
         {
           "kicker": "Local MAD Pricing",
           "title": "Real menus & entry prices",
-          "body": "Browse verified dishes in Moroccan Dirhams, official monument ticket fees, and transparent local price guides."
+          "body": "Verified dirham menus and official ticket fees—no guesswork."
         },
         {
           "kicker": "31 Destinations",
           "title": "Walking-distance precision",
-          "body": "Explore imperial medinas, Atlantic surf towns, and Sahara gateways with real GPS landmark distances."
+          "body": "Medinas, surf bays & desert hubs with real GPS distances."
         }
       ]
     },

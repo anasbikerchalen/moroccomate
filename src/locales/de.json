@@ -144,8 +144,8 @@
   "home": {
     "brandTagline": "Echte Orte. Lokales Flair.",
     "personalGuide": "Dein persönlicher Marokko-Guide",
-    "heroTitleLine1": "Wonach suchst du",
-    "heroTitleLine2": "in Marokko?",
+    "heroTitleLine1": "Die besten Restaurants,",
+    "heroTitleLine2": "Riads & Aktivitäten in Marokko",
     "destinationLabel": "Reiseziel:",
     "step2PickCity": "Schritt 2: Stadt wählen",
     "moreCities": "+24 weitere Städte",
@@ -158,6 +158,12 @@
     "pickCityAbove": "Wähle oben eine Stadt zum Starten",
     "camelGuideDefault": "Hier starten! Unten Kategorie & oben Stadt wählen.",
     "camelGuidePickCity": "Super! Wähle jetzt oben eine Stadt aus.",
+    "camelGuideHover": {
+      "food": "Tajine, Streetfood oder Dachterrasse? Tippe Essen!",
+      "sleep": "Ruhige Riads & Küstenstays ohne Straßenlärm.",
+      "things-to-do": "Highlights, Touren & Geheimtipps ohne Abzocke.",
+      "shopping": "Echtes Handwerk zu fairen Preisen statt Aufschlag."
+    },
     "regions": {
       "all": "Alle (31)",
       "imperial": "🏰 Königsstädte & Kultur",
@@ -211,17 +217,17 @@
         {
           "kicker": "Geprüfte Sorgen",
           "title": "Ehrliche Antworten vorab",
-          "body": "Abzocke, Wasserqualität, Festpreis vs. Handeln, Kleiderordnung und Lautstärke je Ort geprüft."
+          "body": "Abzocke, Wasser, Dresscode & Lärm je Ort geprüft."
         },
         {
           "kicker": "Echte MAD-Preise",
           "title": "Aktuelle Speisekarten & Tickets",
-          "body": "Echte Gerichte in marokkanischen Dirham, offizielle Eintrittspreise und faire Preisrichtwerte."
+          "body": "Echte Dirham-Karten und offizielle Eintritte ohne Rätsel."
         },
         {
           "kicker": "31 Reiseziele",
           "title": "Präzise Gehzeiten vor Ort",
-          "body": "Königsstädte, Surfspots und Wüstentore mit exakten GPS-Entfernungen zu wichtigen Punkten."
+          "body": "Medinas, Küste & Sahara mit echten GPS-Distanzen."
         }
       ]
     },

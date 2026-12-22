@@ -16,6 +16,13 @@ export const BLOG_IMAGE_PUBLIC_PATHS: Record<BlogImageKey, string> = {
   'agadir-seaview-sunset': '/images/blog/agadir-seaview-sunset.webp',
   'agadir-traditional-dining': '/images/blog/agadir-traditional-dining.webp',
   'agadir-seafood-dining': '/images/blog/agadir-seafood-dining.webp',
+  'marrakech-rooftop-dining': '/images/blog/marrakech-rooftop-dining.webp',
+  'marrakech-vegetarian-dining': '/images/blog/marrakech-vegetarian-dining.webp',
+  'marrakech-italian-dining': '/images/blog/marrakech-italian-dining.webp',
+  'marrakech-traditional-dining': '/images/blog/marrakech-traditional-dining.webp',
+  'marrakech-family-dining': '/images/blog/marrakech-family-dining.webp',
+  'marrakech-dinner-dining': '/images/blog/marrakech-dinner-dining.webp',
+  'marrakech-cheap-dining': '/images/blog/marrakech-cheap-dining.webp',
 };
 
 export function resolveBlogPublicImagePath(imageKey: string): string {

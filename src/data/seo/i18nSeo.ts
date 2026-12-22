@@ -40,42 +40,42 @@ export const HOME_SEO_I18N: Record<
   { title: string; description: string; h1: string; heroSubtitle: string }
 > = {
   en: {
-    title: 'Moroccan Mate | Morocco Food, Stays & Things to Do',
+    title: 'Morocco Food, Riads & Things to Do | Moroccan Mate',
     description:
-      'Pick your city in Morocco, take a quick quiz, and get curated local picks for restaurants, riads, activities, and authentic shopping.',
-    h1: 'Moroccan Mate — Eat, Sleep, Things & Shopping',
+      'Discover the best restaurants, riads, hotels, things to do and local shops across 31 destinations in Morocco. Compare MAD prices and real traveler tips.',
+    h1: 'Discover the Best Restaurants, Riads & Things to Do in Morocco',
     heroSubtitle:
-      'Discover personalized, authentic recommendations across Morocco. Pick your destination city, answer a short quiz, and explore handpicked places to eat, stays, activities, and local shops.',
+      'Discover personalized, authentic recommendations across Morocco. Pick your destination city, answer a short quiz, and explore handpicked places to eat, riads & hotels, activities, and local shops.',
   },
   fr: {
-    title: 'Moroccan Mate | Manger, Dormir & Activités au Maroc',
+    title: 'Guide Maroc : Restaurants, Riads & Activités',
     description:
-      'Choisissez votre ville au Maroc, répondez au quiz et obtenez des recommandations locales vérifiées : restaurants, riads, activités et shopping.',
-    h1: 'Moroccan Mate — Manger, Dormir, Activités & Shopping au Maroc',
+      'Découvrez les meilleurs restaurants, riads, hôtels, activités et boutiques dans 31 villes du Maroc. Comparez les prix en MAD et nos conseils locaux.',
+    h1: 'Découvrez les Meilleurs Restaurants, Riads et Activités au Maroc',
     heroSubtitle:
       'Découvrez des recommandations locales authentiques partout au Maroc. Choisissez votre ville, répondez à un court quiz et explorez les meilleurs restaurants, riads, activités et boutiques.',
   },
   es: {
-    title: 'Moroccan Mate | Comer, Dormir y Qué Hacer en Marruecos',
+    title: 'Guía Marruecos: Restaurantes, Riads y Planes',
     description:
-      'Elige tu ciudad en Marruecos, responde un breve test y descubre recomendaciones locales verificadas de restaurantes, riads, actividades y compras.',
-    h1: 'Moroccan Mate — Comer, Dormir, Qué Hacer y Comprar en Marruecos',
+      'Descubre los mejores restaurantes, riads, hoteles, qué hacer y tiendas en 31 destinos de Marruecos. Compara precios en MAD y consejos locales.',
+    h1: 'Descubre los Mejores Restaurantes, Riads y Planes en Marruecos',
     heroSubtitle:
       'Descubre recomendaciones locales auténticas en todo Marruecos. Elige tu destino, responde un breve test y explora los mejores restaurantes, riads, actividades y tiendas.',
   },
   de: {
-    title: 'Moroccan Mate | Essen, Hotels & Tipps für Marokko',
+    title: 'Marokko Guide: Restaurants, Riads & Tipps',
     description:
-      'Wähle deine Stadt in Marokko, mach das kurze Quiz und erhalte geprüfte Geheimtipps für Restaurants, Riads, Aktivitäten und Shopping.',
-    h1: 'Moroccan Mate — Essen, Übernachten, Aktivitäten & Shopping in Marokko',
+      'Entdecke die besten Restaurants, Riads, Hotels, Aktivitäten und Läden an 31 Orten in Marokko. Vergleiche Preise in MAD und echte Insidertipps.',
+    h1: 'Die besten Restaurants, Riads & Aktivitäten in Marokko',
     heroSubtitle:
       'Entdecke authentische Geheimtipps in ganz Marokko. Wähle dein Reiseziel, beantworte ein kurzes Quiz und finde handverlesene Restaurants, Riads, Aktivitäten und Läden.',
   },
   ar: {
-    title: 'Moroccan Mate | دليلك للمطاعم والإقامة والأنشطة بالمغرب',
+    title: 'دليل المغرب: مطاعم ورياضات وأنشطة',
     description:
-      'اختر مدينتك في المغرب وأجب عن اختبار قصير للحصول على توصيات محلية موثوقة لأفضل المطاعم والرياضات والأنشطة والتسوق.',
-    h1: 'Moroccan Mate — المطاعم والإقامة والأنشطة والتسوق في المغرب',
+      'اكتشف أفضل المطاعم والرياضات والفنادق والأنشطة والمتاجر في 31 وجهة بالمغرب، مع مقارنة الأسعار بالدرهم ونصائح السكان المحليين.',
+    h1: 'اكتشف أفضل المطاعم والرياضات والأنشطة في المغرب',
     heroSubtitle:
       'اكتشف أفضل التوصيات المحلية الأصيلة في مدن المغرب. اختر وجهتك وأجب عن اختبار قصير لاستكشاف المطاعم والرياضات والأنشطة والمتاجر المختارة بعناية.',
   },
@@ -115,43 +115,127 @@ export const FINDER_SEO_I18N: Record<AppLanguage, { title: string; description: 
 };
 
 export function getBrowseSeoI18n(cityLabel: string, segment: BrowseSegment, lang: AppLanguage) {
-  const catLabel = CATEGORY_LABELS_I18N[lang][segment];
   switch (lang) {
-    case 'fr':
+    case 'fr': {
+      const heading =
+        segment === 'food'
+          ? `Meilleurs restaurants à ${cityLabel}`
+          : segment === 'sleep'
+            ? `Meilleurs riads et hôtels à ${cityLabel}`
+            : segment === 'things-to-do'
+              ? `Que faire à ${cityLabel}`
+              : `Shopping et souks à ${cityLabel}`;
+      const desc =
+        segment === 'food'
+          ? `Découvrez les meilleurs restaurants à ${cityLabel}, Maroc : menus vérifiés, prix par personne en MAD, avis et conseils d'initiés.`
+          : segment === 'sleep'
+            ? `Comparez les meilleurs riads et hôtels à ${cityLabel}, Maroc : tarifs par nuit en MAD, quartiers, avis et conseils locaux.`
+            : segment === 'things-to-do'
+              ? `Explorez les meilleures activités et visites à ${cityLabel}, Maroc : prix en MAD, horaires, avis et conseils d'initiés.`
+              : `Découvrez les meilleures boutiques, coopératives et souks à ${cityLabel}, Maroc : adresses vérifiées et conseils d'initiés.`;
       return {
-        title: `${catLabel} à ${cityLabel}, Maroc`,
-        description: `Découvrez les meilleurs lieux (${catLabel.toLowerCase()}) à ${cityLabel}, Maroc : adresses vérifiées, tarifs en MAD, avis et conseils d'initiés.`,
-        h1: `${catLabel} à ${cityLabel}`,
+        title: `${heading}, Maroc`,
+        description: desc,
+        h1: heading,
         curatedHeading: `Recommandations sélectionnées à ${cityLabel}`,
       };
-    case 'es':
+    }
+    case 'es': {
+      const heading =
+        segment === 'food'
+          ? `Mejores restaurantes en ${cityLabel}`
+          : segment === 'sleep'
+            ? `Mejores riads y hoteles en ${cityLabel}`
+            : segment === 'things-to-do'
+              ? `Qué hacer en ${cityLabel}`
+              : `Compras y zocos en ${cityLabel}`;
+      const desc =
+        segment === 'food'
+          ? `Descubre los mejores restaurantes en ${cityLabel}, Marruecos: cartas verificadas, precios por persona en MAD, reseñas y consejos locales.`
+          : segment === 'sleep'
+            ? `Compara los mejores riads y hoteles en ${cityLabel}, Marruecos: tarifas por noche en MAD, barrios, reseñas y consejos locales.`
+            : segment === 'things-to-do'
+              ? `Explora las mejores actividades y tours en ${cityLabel}, Marruecos: precios en MAD, horarios, reseñas y consejos locales.`
+              : `Descubre las mejores tiendas, cooperativas y zocos en ${cityLabel}, Marruecos: sitios verificados y consejos locales.`;
       return {
-        title: `${catLabel} en ${cityLabel}, Marruecos`,
-        description: `Descubre los mejores sitios de ${catLabel.toLowerCase()} en ${cityLabel}, Marruecos: reseñas verificadas, precios en MAD y consejos locales.`,
-        h1: `${catLabel} en ${cityLabel}`,
+        title: `${heading}, Marruecos`,
+        description: desc,
+        h1: heading,
         curatedHeading: `Recomendaciones seleccionadas en ${cityLabel}`,
       };
-    case 'de':
+    }
+    case 'de': {
+      const heading =
+        segment === 'food'
+          ? `Beste Restaurants in ${cityLabel}`
+          : segment === 'sleep'
+            ? `Beste Riads & Hotels in ${cityLabel}`
+            : segment === 'things-to-do'
+              ? `Beste Aktivitäten in ${cityLabel}`
+              : `Shopping & Souks in ${cityLabel}`;
+      const desc =
+        segment === 'food'
+          ? `Entdecke die besten Restaurants in ${cityLabel}, Marokko: geprüfte Speisekarten, Preise pro Person in MAD, Bewertungen und Insidertipps.`
+          : segment === 'sleep'
+            ? `Vergleiche die besten Riads & Hotels in ${cityLabel}, Marokko: Preise pro Nacht in MAD, Viertel, Bewertungen und Insidertipps.`
+            : segment === 'things-to-do'
+              ? `Erlebe die besten Aktivitäten und Touren in ${cityLabel}, Marokko: Preise in MAD, Zeiten, Bewertungen und Insidertipps.`
+              : `Finde die besten Läden, Kooperativen & Souks in ${cityLabel}, Marokko: geprüfte Adressen und echte Insidertipps.`;
       return {
-        title: `${catLabel} in ${cityLabel}, Marokko`,
-        description: `Entdecke die besten Tipps für ${catLabel} in ${cityLabel}, Marokko: geprüfte Bewertungen, Preise in MAD und echte Insidertipps.`,
-        h1: `${catLabel} in ${cityLabel}`,
+        title: `${heading}, Marokko`,
+        description: desc,
+        h1: heading,
         curatedHeading: `Handverlesene Empfehlungen in ${cityLabel}`,
       };
-    case 'ar':
+    }
+    case 'ar': {
+      const heading =
+        segment === 'food'
+          ? `أفضل مطاعم ${cityLabel}`
+          : segment === 'sleep'
+            ? `أفضل الرياضات والفنادق في ${cityLabel}`
+            : segment === 'things-to-do'
+              ? `أفضل الأنشطة في ${cityLabel}`
+              : `أفضل أماكن التسوق والأسواق في ${cityLabel}`;
+      const desc =
+        segment === 'food'
+          ? `اكتشف أفضل المطاعم في ${cityLabel} بالمغرب: قوائم طعام موثوقة، متوسط الأسعار بالدرهم للشخص، التقييمات ونصائح محلية.`
+          : segment === 'sleep'
+            ? `قارن أفضل الرياضات والفنادق في ${cityLabel} بالمغرب: أسعار الليلة بالدرهم، الأحياء، التقييمات ونصائح محلية.`
+            : segment === 'things-to-do'
+              ? `استكشف أفضل الأنشطة والتجارب في ${cityLabel} بالمغرب: الأسعار بالدرهم، المواعيد، التقييمات ونصائح محلية.`
+              : `اكتشف أفضل المتاجر والتعاونيات والأسواق التقليدية في ${cityLabel} بالمغرب مع نصائح السكان المحليين.`;
       return {
-        title: `${catLabel} في ${cityLabel}، المغرب`,
-        description: `اكتشف أفضل خيارات ${catLabel} في ${cityLabel} بالمغرب: أماكن موثوقة مع الأسعار بالدرهم، التقييمات ونصائح السكان المحليين.`,
-        h1: `${catLabel} في ${cityLabel}`,
+        title: `${heading}، المغرب`,
+        description: desc,
+        h1: heading,
         curatedHeading: `توصيات مختارة في ${cityLabel}`,
       };
-    default:
+    }
+    default: {
+      const heading =
+        segment === 'food'
+          ? `Best Restaurants in ${cityLabel}`
+          : segment === 'sleep'
+            ? `Best Riads & Hotels in ${cityLabel}`
+            : segment === 'things-to-do'
+              ? `Best Things to Do in ${cityLabel}`
+              : `Best Shopping & Souks in ${cityLabel}`;
+      const desc =
+        segment === 'food'
+          ? `Explore the best restaurants in ${cityLabel}, Morocco—compare verified menus, real MAD meal prices per person, ratings, and neighborhood tips.`
+          : segment === 'sleep'
+            ? `Compare the best riads and hotels in ${cityLabel}, Morocco—real nightly MAD rates, neighborhoods, ratings, and local tips.`
+            : segment === 'things-to-do'
+              ? `Discover the best things to do in ${cityLabel}, Morocco—verified tours, hammams, activities, MAD prices, and local tips.`
+              : `Explore the best shopping, artisan cooperatives, and souks in ${cityLabel}, Morocco—verified spots and insider bargaining tips.`;
       return {
-        title: `${catLabel} in ${cityLabel}, Morocco`,
-        description: `Explore curated, verified ${catLabel.toLowerCase()} in ${cityLabel}, Morocco—compare real MAD prices, local ratings, photos, and neighborhood tips.`,
-        h1: `${catLabel} in ${cityLabel}`,
+        title: `${heading}, Morocco`,
+        description: desc,
+        h1: heading,
         curatedHeading: `Curated Recommendations in ${cityLabel}`,
       };
+    }
   }
 }
 
@@ -1230,6 +1314,7 @@ export const PRERENDER_UI_I18N: Record<
     shoppingDesc: string;
     fromPrice: (p: number) => string;
     avgPerson: (p: number) => string;
+    rangePerson: (range: string) => string;
     freeEntry: string;
     reviewsWord: string;
     addressLabel: string;
@@ -1269,6 +1354,7 @@ export const PRERENDER_UI_I18N: Record<
     shoppingDesc: 'Artisan cooperatives, spices, carpets, ceramics, and souvenirs.',
     fromPrice: (p) => `From ${p} MAD/night`,
     avgPerson: (p) => `Avg ${p} MAD/person`,
+    rangePerson: (r) => `${r}/person`,
     freeEntry: 'Free Entry',
     reviewsWord: 'reviews',
     addressLabel: 'Address',
@@ -1307,6 +1393,7 @@ export const PRERENDER_UI_I18N: Record<
     shoppingDesc: 'Coopératives artisanales, épices, tapis, céramiques et souvenirs.',
     fromPrice: (p) => `Dès ${p} MAD/nuit`,
     avgPerson: (p) => `Env. ${p} MAD/pers.`,
+    rangePerson: (r) => `${r}/pers.`,
     freeEntry: 'Entrée gratuite',
     reviewsWord: 'avis',
     addressLabel: 'Adresse',
@@ -1345,6 +1432,7 @@ export const PRERENDER_UI_I18N: Record<
     shoppingDesc: 'Cooperativas artesanales, especias, alfombras, cerámica y recuerdos.',
     fromPrice: (p) => `Desde ${p} MAD/noche`,
     avgPerson: (p) => `Media ${p} MAD/pers.`,
+    rangePerson: (r) => `${r}/pers.`,
     freeEntry: 'Entrada gratuita',
     reviewsWord: 'reseñas',
     addressLabel: 'Dirección',
@@ -1383,6 +1471,7 @@ export const PRERENDER_UI_I18N: Record<
     shoppingDesc: 'Kunsthandwerk-Kooperativen, Gewürze, Teppiche, Keramik und Souvenirs.',
     fromPrice: (p) => `Ab ${p} MAD/Nacht`,
     avgPerson: (p) => `Ca. ${p} MAD/Person`,
+    rangePerson: (r) => `${r}/Person`,
     freeEntry: 'Eintritt frei',
     reviewsWord: 'Bewertungen',
     addressLabel: 'Adresse',
@@ -1421,6 +1510,7 @@ export const PRERENDER_UI_I18N: Record<
     shoppingDesc: 'تعاونيات تقليدية، توابل، زرابي، خزف وهدايا تذكارية.',
     fromPrice: (p) => `ابتداءً من ${p} درهم/ليلة`,
     avgPerson: (p) => `متوسط ${p} درهم/شخص`,
+    rangePerson: (r) => `${r}/شخص`,
     freeEntry: 'دخول مجاني',
     reviewsWord: 'تقييم',
     addressLabel: 'العنوان',

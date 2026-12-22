@@ -1104,6 +1104,17 @@ export function buildHomeSeo(lang: AppLanguage): SeoBundle {
   const description = smartDescription(home.description, 155);
   const publisher = buildOrganizationRef();
 
+  const canonicalUrl = fullUrl || BASE_URL;
+  const searchTargetBase = localized === '/' ? `${BASE_URL}/` : canonicalUrl;
+  const potentialAction = {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${searchTargetBase}?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  };
+
   return {
     title,
     description,
@@ -1117,6 +1128,7 @@ export function buildHomeSeo(lang: AppLanguage): SeoBundle {
       alternateName: ['MoroccanMate'],
       inLanguage: lang,
       publisher,
+      potentialAction,
       about: {
         '@type': 'Country',
         name: 'Morocco',
@@ -1128,10 +1140,11 @@ export function buildHomeSeo(lang: AppLanguage): SeoBundle {
       '@id': `${BASE_URL}/#website`,
       name: SITE_NAME,
       alternateName: ['MoroccanMate'],
-      url: fullUrl || BASE_URL,
+      url: canonicalUrl,
       inLanguage: lang,
       description,
       publisher,
+      potentialAction,
       about: {
         '@type': 'Country',
         name: 'Morocco',

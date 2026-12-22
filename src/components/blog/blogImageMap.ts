@@ -13,6 +13,13 @@ import agadirSeafoodDiningImg from '../../assets/images/agadir_seafood_dining_17
 import marrakechAirportTransportImg from '../../assets/images/marrakech_ville_nouvelle_1796852072073.jpg';
 import marrakechBus19Img from '../../assets/images/marrakech_city_bus_1796852071275.jpg';
 import marrakechAirportTaxiImg from '../../assets/images/marrakech_petit_taxi_1796852070397.jpg';
+import marrakechRooftopDiningImg from '../../assets/images/quizzes/eat/eat_quiz_rooftop.webp';
+import marrakechVegetarianDiningImg from '../../assets/images/quizzes/eat/eat_quiz_veg.webp';
+import marrakechItalianDiningImg from '../../assets/images/quizzes/eat/eat_quiz_cuisine_international_fusion.webp';
+import marrakechTraditionalDiningImg from '../../assets/images/quizzes/eat/eat_quiz_cuisine_traditional_moroccan.webp';
+import marrakechFamilyDiningImg from '../../assets/images/garden_courtyard_dining_1791664460105.webp';
+import marrakechDinnerDiningImg from '../../assets/images/quizzes/eat/eat_quiz_dinner.webp';
+import marrakechCheapDiningImg from '../../assets/images/quizzes/eat/eat_quiz_street_food_1786297402997.webp';
 import type { BlogImageKey } from '../../data/blog/types';
 
 export interface BlogImageAsset {
@@ -96,5 +103,40 @@ export const BLOG_IMAGE_MAP: Record<BlogImageKey, BlogImageAsset> = {
     src: agadirSeafoodDiningImg,
     publicPath: '/images/blog/agadir-seafood-dining.webp',
     defaultAlt: 'Charcoal-grilled whole sea bream, Agadir sardines, calamari, prawns, and green chermoula overlooking the fishing harbor',
+  },
+  'marrakech-rooftop-dining': {
+    src: marrakechRooftopDiningImg,
+    publicPath: '/images/blog/marrakech-rooftop-dining.webp',
+    defaultAlt: 'Sunset terrace dining overlooking Marrakech medina rooftops with lanterns and warm terracotta walls',
+  },
+  'marrakech-vegetarian-dining': {
+    src: marrakechVegetarianDiningImg,
+    publicPath: '/images/blog/marrakech-vegetarian-dining.webp',
+    defaultAlt: 'Colorful plant-based Moroccan salads, vegetable tagines, and fresh herbs served on a sunlit Marrakech table',
+  },
+  'marrakech-italian-dining': {
+    src: marrakechItalianDiningImg,
+    publicPath: '/images/blog/marrakech-italian-dining.webp',
+    defaultAlt: 'Refined Mediterranean and Italian dishes plated in a warm candlelit Marrakech restaurant',
+  },
+  'marrakech-traditional-dining': {
+    src: marrakechTraditionalDiningImg,
+    publicPath: '/images/blog/marrakech-traditional-dining.webp',
+    defaultAlt: 'Traditional Moroccan clay-pot tagine, slow-cooked lamb, salads, and khobz bread in Marrakech',
+  },
+  'marrakech-family-dining': {
+    src: marrakechFamilyDiningImg,
+    publicPath: '/images/blog/marrakech-family-dining.webp',
+    defaultAlt: 'Spacious shaded garden courtyard table in Marrakech suited for relaxed family meals',
+  },
+  'marrakech-dinner-dining': {
+    src: marrakechDinnerDiningImg,
+    publicPath: '/images/blog/marrakech-dinner-dining.webp',
+    defaultAlt: 'Atmospheric candlelit evening dinner table in Marrakech with warm lighting and refined plating',
+  },
+  'marrakech-cheap-dining': {
+    src: marrakechCheapDiningImg,
+    publicPath: '/images/blog/marrakech-cheap-dining.webp',
+    defaultAlt: 'Affordable Marrakech street food grills, fresh khobz bread, and classic local snacks',
   },
 };

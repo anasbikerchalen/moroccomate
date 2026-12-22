@@ -325,3 +325,125 @@ test('SEO metadata and JSON-LD schema stay within length and structured-data rul
     }
   }
 });
+
+const REQUIRED_MARRAKECH_SLUGS = [
+  'best-rooftop-restaurants-in-marrakech',
+  'best-vegetarian-restaurants-in-marrakech',
+  'best-italian-restaurants-in-marrakech',
+  'best-traditional-moroccan-restaurants-in-marrakech',
+  'best-family-restaurants-in-marrakech',
+  'best-dinner-restaurants-in-marrakech',
+  'best-cheap-restaurants-in-marrakech',
+] as const;
+
+const EXPECTED_MARRAKECH_COUNTS: Record<
+  (typeof REQUIRED_MARRAKECH_SLUGS)[number],
+  { total: number; linked: number }
+> = {
+  'best-rooftop-restaurants-in-marrakech': { total: 9, linked: 5 },
+  'best-vegetarian-restaurants-in-marrakech': { total: 8, linked: 4 },
+  'best-italian-restaurants-in-marrakech': { total: 7, linked: 2 },
+  'best-traditional-moroccan-restaurants-in-marrakech': { total: 9, linked: 6 },
+  'best-family-restaurants-in-marrakech': { total: 7, linked: 5 },
+  'best-dinner-restaurants-in-marrakech': { total: 9, linked: 6 },
+  'best-cheap-restaurants-in-marrakech': { total: 8, linked: 3 },
+};
+
+test('All 7 Marrakech restaurant guides exist in 5 languages with web-sourced venues and listing cards only for on-site matches', () => {
+  for (const slug of REQUIRED_MARRAKECH_SLUGS) {
+    const article = getBlogArticleBySlug(slug);
+    assert.ok(article, `Missing Marrakech blog article: ${slug}`);
+    assert.equal(article.cityId, 'marrakech');
+    assert.equal(article.desk, 'food');
+    assert.equal(article.publishedAt, '2026-12-22');
+
+    const expected = EXPECTED_MARRAKECH_COUNTS[slug];
+    assert.equal(
+      article.linkedPlaces.length,
+      expected.linked,
+      `Expected ${expected.linked} linked on-site places in ${slug}`
+    );
+    assert.equal(
+      article.featuredRestaurants?.length,
+      expected.total,
+      `Expected ${expected.total} total web-sourced restaurants in ${slug}`
+    );
+
+    for (const lang of SUPPORTED_LANGS) {
+      const loc = getLocalizedArticleContent(article, lang);
+      assert.ok(loc.title.trim().length > 10, `Title too short for ${slug} [${lang}]`);
+      assert.ok(loc.deck.trim().length > 30, `Deck too short for ${slug} [${lang}]`);
+      assert.ok(Array.isArray(loc.seoKeywords) && loc.seoKeywords.length >= 4);
+      assert.ok(Array.isArray(loc.faqs) && loc.faqs.length >= 3);
+
+      const headings = loc.blocks.filter((b) => b.type === 'heading');
+      const subheadings = loc.blocks.filter((b) => b.type === 'subheading');
+      const quickFacts = loc.blocks.filter((b) => b.type === 'quick-facts');
+      const dispatches = loc.blocks.filter((b) => b.type === 'place-dispatch');
+      const tables = loc.blocks.filter((b) => b.type === 'comparison-table');
+      const jumpNavs = loc.blocks.filter((b) => b.type === 'jump-nav');
+
+      assert.ok(headings.length >= 5, `Expected >= 5 H2 headings in ${slug} [${lang}]`);
+      assert.equal(subheadings.length, expected.total);
+      assert.equal(quickFacts.length, expected.total);
+      assert.equal(
+        dispatches.length,
+        expected.linked,
+        `Expected ${expected.linked} dispatch cards (matching on-site venues only) in ${slug} [${lang}], got ${dispatches.length}`
+      );
+      assert.equal(tables.length, 1);
+      assert.equal(jumpNavs.length, 1);
+
+      const validIds = new Set<string>([
+        ...headings.map((h) => h.id),
+        ...subheadings.map((s) => s.id),
+      ]);
+      for (const nav of jumpNavs) {
+        for (const item of nav.items) {
+          assert.ok(validIds.has(item.targetId), `Broken jump-nav targetId "${item.targetId}" in ${slug} [${lang}]`);
+        }
+      }
+      for (const table of tables) {
+        for (const row of table.rows) {
+          for (const cell of row.cells) {
+            if (typeof cell !== 'string' && cell.targetId) {
+              assert.ok(validIds.has(cell.targetId), `Broken table targetId "${cell.targetId}" in ${slug} [${lang}]`);
+            }
+          }
+        }
+      }
+      loc.blocks.forEach((block, idx) => {
+        if (block.type === 'place-dispatch') {
+          assert.equal(block.compact, true);
+          const prevFacts = loc.blocks[idx - 1];
+          const prevPara = loc.blocks[idx - 2];
+          const prevSubheading = loc.blocks[idx - 3];
+          assert.equal(
+            prevFacts?.type === 'quick-facts' &&
+              prevPara?.type === 'paragraph' &&
+              prevSubheading?.type === 'subheading',
+            true,
+            `Dispatch card (${block.ref.slug}) not properly attached under H3 in ${slug} [${lang}]`
+          );
+        }
+      });
+
+      const seo = buildBlogArticleSeo({
+        slug: article.slug,
+        heroImageKey: article.heroImageKey,
+        publishedAt: article.publishedAt,
+        seoTitle: loc.seoTitle,
+        seoDescription: loc.seoDescription,
+        title: loc.title,
+        authorName: loc.authorName,
+        lang,
+        keywords: loc.seoKeywords,
+        aboutCity: loc.kickerCityLabel,
+        mentions: (article.featuredRestaurants ?? []).map((name) => ({ name })),
+        faqs: loc.faqs,
+      });
+      assert.ok(Array.isArray(seo.faq) && seo.faq.length >= 3);
+      assert.equal(seo.jsonLd?.mentions?.length, expected.total);
+    }
+  }
+});

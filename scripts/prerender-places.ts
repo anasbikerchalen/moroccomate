@@ -10,7 +10,7 @@
  *
  * Manual run (after a build):  npm run prerender
  */
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'fs';
 import { resolve, dirname, join } from 'path';
 import { collectAllPages, BASE_URL } from './page-data';
 import { SUPPORTED_LANGS, LANG_META, localizePath, type AppLanguage } from '../src/utils/localeRouting';
@@ -19,10 +19,49 @@ import { resolveGeoMeta } from '../src/data/seo/seoEngine';
 import { TRUST_PAGES_I18N } from '../src/data/trustPagesI18n';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
 import { resolveBlogPublicImagePath } from '../src/data/blog/imagePaths';
+import { cityMap } from '../src/data/cities';
+import { RECOMMENDED_CITY_IDS } from '../src/utils/homeGuides';
 import type { ArticleBlock, InlineSegment, PlaceRef } from '../src/data/blog/types';
 
 const dist = resolve(process.cwd(), 'dist');
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
+
+const distAssetFiles: string[] = (() => {
+  try {
+    return readdirSync(join(dist, 'assets'));
+  } catch {
+    return [];
+  }
+})();
+
+function resolveDistAsset(prefix: string, exts: string[], fallback = ''): string {
+  const match = distAssetFiles.find(
+    (name) => name.startsWith(prefix) && exts.some((ext) => name.endsWith(ext))
+  );
+  return match ? `/assets/${match}` : fallback;
+}
+
+const HOME_ASSETS = {
+  logo: resolveDistAsset('logo-', ['.png', '.webp'], '/logo192.png'),
+  hero: resolveDistAsset('finder_hero_matte_', ['.webp', '.png', '.jpg'], ''),
+  food: resolveDistAsset('home_category_food_circle-', ['.webp', '.png'], ''),
+  sleep: resolveDistAsset('home_category_sleep_circle-', ['.webp', '.png'], ''),
+  things: resolveDistAsset('home_category_things_circle-', ['.webp', '.png'], ''),
+  shopping: resolveDistAsset('home_category_shopping_circle-', ['.webp', '.png'], ''),
+  camel: resolveDistAsset('camel_guide_comfort-', ['.png', '.webp'], ''),
+};
+
+const LOCALE_COPY: Record<AppLanguage, any> = (() => {
+  const out = {} as Record<AppLanguage, any>;
+  for (const l of SUPPORTED_LANGS) {
+    try {
+      out[l] = JSON.parse(readFileSync(resolve(process.cwd(), 'src', 'locales', `${l}.json`), 'utf8'));
+    } catch {
+      out[l] = {};
+    }
+  }
+  return out;
+})();
 
 // Strip the generic head tags — each page gets its own
 const stripped = template
@@ -222,6 +261,247 @@ function renderTrustFooter(lang: AppLanguage): string {
   );
 }
 
+const HOME_PRERENDER_CSS = `<style data-mm-prerender="true">
+.mm-ph{min-height:100vh;background:#F5EFE6;color:#1F241D;font-family:'Plus Jakarta Sans','DM Sans','Inter',system-ui,-apple-system,sans-serif;}
+.mm-ph[dir="rtl"]{font-family:'Noto Sans Arabic','Plus Jakarta Sans',system-ui,sans-serif;}
+.mm-ph-serif{font-family:'Playfair Display',Georgia,serif;}
+.mm-ph[dir="rtl"] .mm-ph-serif{font-family:'Noto Sans Arabic','Playfair Display',Georgia,serif;}
+.mm-ph-hdr{position:relative;z-index:40;max-width:1400px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;}
+.mm-ph-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit;}
+.mm-ph-tile{background:#FFFDF9;border:1px solid #E6DCCB;border-radius:16px;box-shadow:0 6px 16px -4px rgba(68,52,34,.09),inset 0 1px 0 rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;color:#1F241D;text-decoration:none;white-space:nowrap;flex-shrink:0;}
+.mm-ph-logo-box{width:36px;height:36px;padding:6px;box-sizing:border-box;}
+.mm-ph-logo-txt{font-size:16px;font-weight:600;line-height:1;margin:0;color:#1F241D;white-space:nowrap;}
+.mm-ph-tagline{display:none;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:#615B52;margin:4px 0 0;}
+.mm-ph-nav{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.mm-ph-guide{display:none;font-size:12px;color:#615B52;margin-inline-end:4px;white-space:nowrap;}
+.mm-ph-nav-btn{gap:6px;padding:8px 10px;font-size:12px;font-weight:600;}
+.mm-ph-nav-label{display:none;}
+.mm-ph-hero{position:relative;overflow-x:clip;}
+.mm-ph-hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.mm-ph-hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.mm-ph-hero-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(245,239,230,.8),rgba(245,239,230,.4),#F5EFE6);}
+.mm-ph-inner{position:relative;z-index:20;max-width:1400px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;box-sizing:border-box;}
+.mm-ph-h1{margin:0;font-weight:500;font-size:26px;line-height:1.08;letter-spacing:-.02em;max-width:680px;color:#1F241D;text-wrap:balance;}
+.mm-ph-br{display:none;}
+.mm-ph-search{margin:16px auto 0;width:100%;max-width:600px;background:#FFFDF9;border:1px solid #E6DCCB;border-radius:9999px;padding:12px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 28px -10px rgba(68,52,34,.1),inset 0 1px 0 rgba(255,255,255,.95);box-sizing:border-box;color:#7E766B;font-size:13px;text-align:start;}
+.mm-ph-citybar-wrap{margin-top:12px;width:100%;max-width:980px;}
+.mm-ph-citybar{background:#FFFDF9;border:1px solid #E6DCCB;border-radius:16px;padding:6px 12px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;box-shadow:0 10px 28px -8px rgba(68,52,34,.09),inset 0 1px 0 rgba(255,255,255,.9);}
+.mm-ph-dest-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#615B52;margin-inline-end:2px;white-space:nowrap;}
+.mm-ph-city{padding:4px 10px;border-radius:12px;font-size:12px;font-weight:500;color:#1F241D;text-decoration:none;white-space:nowrap;}
+.mm-ph-city-more{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;color:#1F241D;background:#EFE7DA;border:1px solid #E6DCCB;white-space:nowrap;text-decoration:none;}
+.mm-ph-grid-wrap{position:relative;margin-top:12px;width:100%;max-width:1200px;}
+.mm-ph-camel{display:flex;justify-content:flex-end;align-items:flex-end;margin-bottom:-4px;position:relative;z-index:20;pointer-events:none;}
+.mm-ph-camel-in{display:flex;flex-direction:row;align-items:center;gap:8px;}
+.mm-ph-bubble{position:relative;max-width:195px;border-radius:16px;border:2px solid #C9A84C;background:rgba(255,253,249,.95);padding:6px 12px;text-align:start;box-shadow:0 8px 22px -6px rgba(68,52,34,.2);font-size:11px;font-weight:600;line-height:1.35;color:#1F241D;}
+.mm-ph-camel img{width:102px;max-height:104px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(68,52,34,.18));}
+.mm-ph[dir="rtl"] .mm-ph-camel img{transform:scaleX(-1);}
+.mm-ph-grid{display:grid;grid-template-columns:1fr;gap:14px;position:relative;z-index:20;}
+.mm-ph-card{position:relative;background:#FFFDF9;border:1px solid #E6DCCB;border-radius:24px;overflow:hidden;box-shadow:0 14px 32px -10px rgba(68,52,34,.1),inset 0 1px 0 rgba(255,255,255,.92);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;text-align:start;}
+.mm-ph-card-body{padding:14px;display:flex;gap:14px;align-items:center;flex:1;}
+.mm-ph-circle{width:74px;height:74px;border-radius:9999px;object-fit:cover;box-shadow:0 0 0 4px #F5EFE6;flex-shrink:0;display:block;background:#EFE7DA;}
+.mm-ph-kicker{margin:0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#B77431;}
+.mm-ph-card-h2{margin:2px 0 0;font-size:16px;font-weight:600;color:#1F241D;line-height:1.25;}
+.mm-ph-card-p{margin:4px 0 0;font-size:12px;line-height:1.35;color:#615B52;}
+.mm-ph-stub{position:relative;padding:10px 16px;border-top:1px dashed #E6DCCB;background:rgba(250,244,233,.85);display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;color:#5E6D3B;}
+.mm-ph-notch-l,.mm-ph-notch-r{position:absolute;top:-8px;width:16px;height:16px;border-radius:9999px;background:#F5EFE6;}
+.mm-ph-notch-l{left:-8px;border-right:1px solid #E6DCCB;}
+.mm-ph-notch-r{right:-8px;border-left:1px solid #E6DCCB;}
+.mm-ph-below{max-width:1200px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;}
+.mm-ph-trust-h{margin:8px 0 16px;font-size:22px;font-weight:600;color:#1F241D;text-align:center;}
+.mm-ph-trust-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+.mm-ph-trust-card{background:#FFFDF9;border:1px solid #E6DCCB;border-radius:20px;padding:18px;box-shadow:0 10px 26px -10px rgba(68,52,34,.08);}
+.mm-ph-sub{max-width:760px;margin:24px auto 0;text-align:center;font-size:14px;line-height:1.6;color:#615B52;}
+@media (min-width:640px){
+  .mm-ph-hdr{padding:16px 24px 0;gap:12px;}
+  .mm-ph-logo-box{width:40px;height:40px;}
+  .mm-ph-logo-txt{font-size:18px;}
+  .mm-ph-tagline{display:block;}
+  .mm-ph-nav{gap:10px;}
+  .mm-ph-nav-btn{padding:8px 14px;}
+  .mm-ph-nav-label{display:inline;}
+  .mm-ph-inner{padding:24px 24px 32px;}
+  .mm-ph-h1{font-size:34px;}
+  .mm-ph-br{display:inline;}
+  .mm-ph-search{margin-top:20px;}
+  .mm-ph-citybar-wrap{margin-top:14px;}
+  .mm-ph-citybar{padding:8px 16px;gap:6px;}
+  .mm-ph-dest-lbl{font-size:11px;margin-inline-end:4px;}
+  .mm-ph-city,.mm-ph-city-more{padding:4px 12px;}
+  .mm-ph-grid-wrap{margin-top:16px;}
+  .mm-ph-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .mm-ph-card{text-align:center;}
+  .mm-ph-card-body{padding:16px;flex-direction:column;gap:12px;align-items:stretch;}
+  .mm-ph-circle{width:118px;height:118px;margin:0 auto;}
+  .mm-ph-card-h2{font-size:18px;}
+  .mm-ph-trust-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (min-width:768px){
+  .mm-ph-hdr{padding:20px 40px 0;}
+  .mm-ph-logo-txt{font-size:20px;}
+  .mm-ph-inner{padding:28px 40px 32px;}
+  .mm-ph-h1{font-size:40px;line-height:1.05;}
+  .mm-ph-grid{gap:20px;}
+  .mm-ph-card-body{padding:20px;}
+  .mm-ph-circle{width:132px;height:132px;}
+  .mm-ph-card-h2{font-size:19px;}
+}
+@media (min-width:1024px){
+  .mm-ph-guide{display:inline-flex;}
+  .mm-ph-citybar{border-radius:9999px;width:fit-content;margin:0 auto;flex-wrap:nowrap;}
+  .mm-ph-city,.mm-ph-city-more{border-radius:9999px;}
+  .mm-ph-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .mm-ph-circle{width:140px;height:140px;}
+}
+@media (min-width:1180px){
+  .mm-ph-grid-wrap{margin-top:24px;}
+  .mm-ph-camel{position:absolute;bottom:calc(100% - 10px);inset-inline-end:-24px;margin-bottom:0;}
+  .mm-ph-camel-in{flex-direction:column;align-items:flex-start;gap:4px;}
+  .mm-ph-bubble{max-width:215px;font-size:12px;padding:8px 14px;}
+  .mm-ph-camel img{width:162px;max-height:164px;}
+}
+</style>`;
+
+function renderHomePrerender(
+  lang: AppLanguage,
+  dir: 'ltr' | 'rtl',
+  homeSeo: { h1: string; heroSubtitle: string }
+): string {
+  const loc = LOCALE_COPY[lang] || LOCALE_COPY.en || {};
+  const home = loc.home || {};
+  const common = loc.common || {};
+  const cats = home.categories || {};
+
+  const topCities = RECOMMENDED_CITY_IDS.map((id) => ({
+    id,
+    slug: id === 'tanger' ? 'tangier' : id,
+    name: (cityMap as Record<string, { name?: string }>)[id]?.name || id,
+  }));
+
+  const categoryCards: Array<{ id: 'food' | 'sleep' | 'things-to-do' | 'shopping'; img: string }> = [
+    { id: 'food', img: HOME_ASSETS.food },
+    { id: 'sleep', img: HOME_ASSETS.sleep },
+    { id: 'things-to-do', img: HOME_ASSETS.things },
+    { id: 'shopping', img: HOME_ASSETS.shopping },
+  ];
+
+  const langCode = lang.toUpperCase();
+  const blogHref = localizePath('/blog', lang);
+  const nearMeHref = localizePath('/eat/marrakech/near-me', lang);
+
+  const cityLinksHtml = topCities
+    .map(
+      (c) =>
+        `<a class="mm-ph-city" href="${esc(localizePath(`/finder/${c.slug}/food`, lang))}">${esc(c.name)}</a>`
+    )
+    .join('');
+
+  const cardsHtml = categoryCards
+    .map((c) => {
+      const copy = cats[c.id] || {};
+      const href = localizePath(`/finder/marrakech/${c.id}`, lang);
+      const title = copy.title || c.id;
+      const small = copy.smallLabel || title;
+      const desc = copy.description || '';
+      const imgHtml = c.img
+        ? `<img class="mm-ph-circle" src="${esc(c.img)}" alt="${esc(title)}" loading="eager" decoding="async" />`
+        : `<div class="mm-ph-circle" aria-hidden="true"></div>`;
+      return (
+        `<a class="mm-ph-card" href="${esc(href)}">` +
+        `<div class="mm-ph-card-body">${imgHtml}` +
+        `<div style="flex:1;min-width:0;">` +
+        `<p class="mm-ph-kicker">${esc(small)}</p>` +
+        `<h2 class="mm-ph-serif mm-ph-card-h2">${esc(title)}</h2>` +
+        `<p class="mm-ph-card-p">${esc(desc)}</p>` +
+        `</div></div>` +
+        `<div class="mm-ph-stub">` +
+        `<span class="mm-ph-notch-l" aria-hidden="true"></span>` +
+        `<span class="mm-ph-notch-r" aria-hidden="true"></span>` +
+        `<span>${esc(common.explore || 'Explore')} ${dir === 'rtl' ? '←' : '→'}</span>` +
+        `</div></a>`
+      );
+    })
+    .join('');
+
+  const trustItems: Array<{ kicker?: string; title?: string; body?: string }> =
+    Array.isArray(home.trustStrip?.items) ? home.trustStrip.items : [];
+  const trustHtml = trustItems.length
+    ? `<section aria-labelledby="mm-ph-trust-h" style="margin-top:16px;">` +
+      `<h2 id="mm-ph-trust-h" class="mm-ph-serif mm-ph-trust-h">${esc(home.trustStrip?.heading || '')}</h2>` +
+      `<div class="mm-ph-trust-grid">` +
+      trustItems
+        .map(
+          (item) =>
+            `<div class="mm-ph-trust-card">` +
+            `<p class="mm-ph-kicker">${esc(item.kicker || '')}</p>` +
+            `<h3 class="mm-ph-serif" style="margin:4px 0 6px;font-size:16px;font-weight:600;color:#1F241D;">${esc(item.title || '')}</h3>` +
+            `<p style="margin:0;font-size:13px;line-height:1.5;color:#615B52;">${esc(item.body || '')}</p>` +
+            `</div>`
+        )
+        .join('') +
+      `</div></section>`
+    : '';
+
+  const camelHtml = HOME_ASSETS.camel
+    ? `<div class="mm-ph-camel" aria-hidden="true">` +
+      `<div class="mm-ph-camel-in">` +
+      `<div class="mm-ph-bubble">${esc(home.camelGuideDefault || '')}</div>` +
+      `<img src="${esc(HOME_ASSETS.camel)}" alt="" loading="eager" />` +
+      `</div></div>`
+    : '';
+
+  const heroBgHtml = HOME_ASSETS.hero
+    ? `<div class="mm-ph-hero-bg" aria-hidden="true">` +
+      `<img src="${esc(HOME_ASSETS.hero)}" alt="" loading="eager" fetchpriority="high" />` +
+      `<div class="mm-ph-hero-scrim"></div></div>`
+    : '';
+
+  const svgBook = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B77431" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+  const svgCompass = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E6D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`;
+  const svgNav = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E6D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`;
+  const svgHeart = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#615B52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+  const svgSearch = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5E6D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+  const svgPin = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5E6D3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
+  return (
+    `<div class="mm-ph" dir="${dir}">` +
+    `<header class="mm-ph-hdr">` +
+    `<a class="mm-ph-brand" href="${esc(localizePath('/', lang))}">` +
+    `<div class="mm-ph-tile mm-ph-logo-box"><img src="${esc(HOME_ASSETS.logo)}" alt="Moroccan Mate" style="width:100%;height:100%;object-fit:contain;display:block;" /></div>` +
+    `<div style="min-width:0;">` +
+    `<p class="mm-ph-serif mm-ph-logo-txt">Moroccan Mate</p>` +
+    `<p class="mm-ph-tagline">${esc(home.brandTagline || '')}</p>` +
+    `</div></a>` +
+    `<nav class="mm-ph-nav" aria-label="Main">` +
+    `<span class="mm-ph-guide">${esc(home.personalGuide || '')}</span>` +
+    `<span class="mm-ph-tile mm-ph-nav-btn" aria-hidden="true">${esc(langCode)}</span>` +
+    `<a class="mm-ph-tile mm-ph-nav-btn" href="${esc(blogHref)}">${svgBook}<span class="mm-ph-nav-label">${esc(common.blog || 'Blog')}</span></a>` +
+    `<a class="mm-ph-tile mm-ph-nav-btn" href="${esc(nearMeHref)}">${svgCompass}<span class="mm-ph-nav-label">${esc(common.nearMe || 'Near Me')}</span></a>` +
+    `<a class="mm-ph-tile mm-ph-nav-btn" href="/move-around">${svgNav}<span class="mm-ph-nav-label">Move Around</span></a>` +
+    `<span class="mm-ph-tile mm-ph-nav-btn" aria-hidden="true">${svgHeart}<span class="mm-ph-nav-label">${esc(common.saved || 'Saved')}</span></span>` +
+    `</nav></header>` +
+    `<section class="mm-ph-hero">` +
+    heroBgHtml +
+    `<div class="mm-ph-inner">` +
+    `<h1 class="mm-ph-serif mm-ph-h1">${esc(home.heroTitleLine1 || homeSeo.h1)}<br class="mm-ph-br" /> ${esc(home.heroTitleLine2 || '')}</h1>` +
+    `<div class="mm-ph-search" aria-hidden="true">${svgSearch}<span>${esc(home.searchPlaceholder || '')}</span></div>` +
+    `<div class="mm-ph-citybar-wrap">` +
+    `<div class="mm-ph-citybar">` +
+    `${svgPin}<span class="mm-ph-dest-lbl">${esc(home.destinationLabel || '')}</span>` +
+    cityLinksHtml +
+    `<a class="mm-ph-city-more" href="${esc(localizePath('/finder/marrakech/sleep', lang))}">${esc(home.moreCities || '')}</a>` +
+    `</div></div>` +
+    `<div class="mm-ph-grid-wrap">` +
+    camelHtml +
+    `<div class="mm-ph-grid">${cardsHtml}</div>` +
+    `</div></div></section>` +
+    `<div class="mm-ph-below">` +
+    trustHtml +
+    `<p class="mm-ph-sub">${esc(homeSeo.heroSubtitle)}</p>` +
+    renderTrustFooter(lang) +
+    `</div></div>`
+  );
+}
+
 const PLACE_SECTION_I18N: Record<
   AppLanguage,
   {
@@ -415,6 +695,14 @@ for (const page of pages) {
               })),
             })
           )}</script>`,
+        ]
+      : []),
+    ...(page.basePath === '/'
+      ? [
+          ...(HOME_ASSETS.hero
+            ? [`<link rel="preload" as="image" href="${esc(HOME_ASSETS.hero)}" fetchpriority="high" data-mm-prerender="true" />`]
+            : []),
+          HOME_PRERENDER_CSS,
         ]
       : []),
   ].join('\n    ');
@@ -633,15 +921,25 @@ for (const page of pages) {
   } else if (page.meta?.matchedPlaces && page.meta.matchedPlaces.length > 0) {
     const matched = page.meta.matchedPlaces;
     const introParagraph = page.meta.intentIntro || page.description;
-    const hasAnyPrice = matched.some((p) => typeof p.price === 'number' && p.price > 0);
     const intentCategory = page.meta?.category;
-    const formatIntentPrice = (price?: number) => {
-      if (!price || price <= 0) return '';
-      if (intentCategory === 'sleep') return ui.fromPrice(price);
-      if (intentCategory === 'food') return ui.avgPerson(price);
-      return `${price} MAD`;
+    const formatIntentPrice = (p: { price?: number; priceRangeText?: string; isFree?: boolean }) => {
+      if (intentCategory === 'shopping') return '';
+      if (intentCategory === 'sleep') {
+        return typeof p.price === 'number' && p.price > 0 ? ui.fromPrice(p.price) : '';
+      }
+      if (intentCategory === 'food') {
+        if (p.priceRangeText) return ui.rangePerson(p.priceRangeText);
+        return typeof p.price === 'number' && p.price > 0 ? ui.avgPerson(p.price) : '';
+      }
+      if (intentCategory === 'things-to-do') {
+        if (p.isFree) return ui.freeEntry;
+        return typeof p.price === 'number' && p.price > 0 ? `${p.price} MAD` : '';
+      }
+      return '';
     };
-    const hasTableDetails = matched.some((p) => p.neighborhood || p.rating || (hasAnyPrice && p.price) || (p.matchedTraits && p.matchedTraits.length > 0));
+    const hasAnyPrice =
+      intentCategory !== 'shopping' && matched.some((p) => Boolean(formatIntentPrice(p)));
+    const hasTableDetails = matched.some((p) => p.neighborhood || p.rating || (hasAnyPrice && Boolean(formatIntentPrice(p))) || (p.matchedTraits && p.matchedTraits.length > 0));
     const areaHeader = lang === 'fr' ? 'Quartier' : lang === 'es' ? 'Zona' : lang === 'de' ? 'Viertel' : lang === 'ar' ? 'الحي' : 'Area';
     const ratingHeader = lang === 'fr' ? 'Note' : lang === 'es' ? 'Valoración' : lang === 'de' ? 'Bewertung' : lang === 'ar' ? 'التقييم' : 'Rating';
     const comparisonTableHtml = hasTableDetails
@@ -656,13 +954,17 @@ for (const page of pages) {
         matched
           .slice(0, 10)
           .map(
-            (p) =>
-              `<tr>` +
-              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;font-weight:600;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></td>` +
-              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#66757D;">${esc(p.neighborhood || cityLabel)}</td>` +
-              `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#B45309;font-weight:600;">${p.rating ? `★ ${p.rating}` : '—'}</td>` +
-              (hasAnyPrice ? `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#29231F;">${formatIntentPrice(p.price) ? esc(formatIntentPrice(p.price)) : '—'}</td>` : '') +
-              `</tr>`
+            (p) => {
+              const tablePrice = formatIntentPrice(p);
+              return (
+                `<tr>` +
+                `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;font-weight:600;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></td>` +
+                `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#66757D;">${esc(p.neighborhood || cityLabel)}</td>` +
+                `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#B45309;font-weight:600;">${p.rating ? `★ ${p.rating}` : '—'}</td>` +
+                (hasAnyPrice ? `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#29231F;">${tablePrice ? esc(tablePrice) : '—'}</td>` : '') +
+                `</tr>`
+              );
+            }
           )
           .join('') +
         `</tbody></table></section>`
@@ -685,7 +987,7 @@ for (const page of pages) {
                 )
                 .join('')}</div>`
             : '';
-        const formattedPrice = formatIntentPrice(p.price);
+        const formattedPrice = formatIntentPrice(p);
         return (
           `<li style="margin-bottom:16px;padding:16px;border:1px solid #e9e1d4;border-radius:12px;background:#fff;">` +
           `<h3 style="margin:0 0 6px;font-size:18px;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></h3>` +
@@ -1115,23 +1417,7 @@ for (const page of pages) {
       `</div>`;
   } else if (page.basePath === '/') {
     const homeSeo = HOME_SEO_I18N[lang];
-    preContent =
-      `<div dir="${dir}" style="max-width:840px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
-      `<h1 style="font-size:36px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(homeSeo.h1)}</h1>` +
-      `<p style="font-size:18px;line-height:1.5;color:#555;margin:0 0 24px;">${esc(homeSeo.heroSubtitle)}</p>` +
-      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:32px 0;">` +
-      `<div style="padding:16px;border:1px solid #e9e1d4;border-radius:12px;"><h3 style="margin:0 0 8px;color:#C2613C;">${esc(ui.whereToEat)}</h3><p style="margin:0;font-size:14px;color:#666;">${esc(ui.whereToEatDesc)}</p></div>` +
-      `<div style="padding:16px;border:1px solid #e9e1d4;border-radius:12px;"><h3 style="margin:0 0 8px;color:#C2613C;">${esc(ui.whereToStay)}</h3><p style="margin:0;font-size:14px;color:#666;">${esc(ui.whereToStayDesc)}</p></div>` +
-      `<div style="padding:16px;border:1px solid #e9e1d4;border-radius:12px;"><h3 style="margin:0 0 8px;color:#C2613C;">${esc(ui.thingsToDo)}</h3><p style="margin:0;font-size:14px;color:#666;">${esc(ui.thingsToDoDesc)}</p></div>` +
-      `<div style="padding:16px;border:1px solid #e9e1d4;border-radius:12px;"><h3 style="margin:0 0 8px;color:#C2613C;">${esc(ui.shopping)}</h3><p style="margin:0;font-size:14px;color:#666;">${esc(ui.shoppingDesc)}</p></div>` +
-      `</div>` +
-      `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:14px;">` +
-      `<a href="${esc(finderUrl)}" style="color:#C9A84C;font-weight:bold;margin-right:16px;">${esc(ui.launchFinder)}</a>` +
-      `<a href="${esc(localizePath('/finder/marrakech/food', lang))}" style="color:#71685F;margin-right:16px;">Marrakech</a>` +
-      `<a href="${esc(localizePath('/finder/fes/sleep', lang))}" style="color:#71685F;">Fès</a>` +
-      `</div>` +
-      renderTrustFooter(lang) +
-      `</div>`;
+    preContent = renderHomePrerender(lang, dir, homeSeo);
   } else if (page.basePath === '/move-around' || page.basePath.startsWith('/move-around/')) {
     const isCityMove = page.basePath !== '/move-around';
     const moveNav = isCityMove

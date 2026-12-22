@@ -17,7 +17,14 @@ export type BlogImageKey =
   | 'agadir-beachfront-table'
   | 'agadir-seaview-sunset'
   | 'agadir-traditional-dining'
-  | 'agadir-seafood-dining';
+  | 'agadir-seafood-dining'
+  | 'marrakech-rooftop-dining'
+  | 'marrakech-vegetarian-dining'
+  | 'marrakech-italian-dining'
+  | 'marrakech-traditional-dining'
+  | 'marrakech-family-dining'
+  | 'marrakech-dinner-dining'
+  | 'marrakech-cheap-dining';
 
 export type PlaceRef =
   | {

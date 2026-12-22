@@ -144,6 +144,8 @@ export interface IndexablePage {
       rating?: number;
       reviewCount?: number;
       price?: number;
+      priceRangeText?: string;
+      isFree?: boolean;
       neighborhood?: string;
       summary?: string;
       pros?: string[];
@@ -731,14 +733,26 @@ export function collectStaticPages(): IndexablePage[] {
       const label = cityLabel(city);
       const cityKey = city.toLowerCase();
 
-      const matchedPlaces: Array<{ name: string; url: string; rating?: number; price?: number; neighborhood?: string }> = [];
+      const matchedPlaces: Array<{
+        name: string;
+        url: string;
+        rating?: number;
+        price?: number;
+        priceRangeText?: string;
+        isFree?: boolean;
+        neighborhood?: string;
+      }> = [];
       try {
         if (segment === 'things-to-do') {
           for (const act of getAllActivities().filter((a: any) => String(a.city || '').toLowerCase() === cityKey)) {
             if (!act.slug) continue;
+            const actPrice = Number(act.pricing?.price ?? act.price ?? 0);
+            const isFree = act.pricing?.pricing_type === 'free';
             matchedPlaces.push({
               name: act.name || 'Experience',
               url: `/things/${cityKey}/${act.slug}`,
+              price: !isFree && actPrice > 0 ? actPrice : undefined,
+              isFree: isFree || undefined,
               neighborhood: act.neighborhood,
             });
           }
@@ -748,16 +762,18 @@ export function collectStaticPages(): IndexablePage[] {
           for (const [s, l] of index.bySlug.entries()) {
             const r = getListingRating(l);
             const isSleep = normCat === 'sleep';
+            const eatMetrics = normCat === 'food' ? getEatPriceMetrics(l) : null;
             const price = isSleep
               ? getStayPriceMad(Number(l.pricePerNight ?? 0))
               : normCat === 'food'
-                ? getEatPriceMetrics(l).avgPersonMad
+                ? (eatMetrics?.avgPersonMad ?? 0)
                 : 0;
             matchedPlaces.push({
               name: l.name || l.title || 'Place',
               url: `/place/${cityKey}/${normCat}/${s}`,
               rating: r?.averageRating,
               price: price > 0 ? price : undefined,
+              priceRangeText: eatMetrics?.perPersonRangeText || undefined,
               neighborhood: l.neighborhood,
             });
           }
@@ -795,7 +811,7 @@ export function collectStaticPages(): IndexablePage[] {
             meta: {
               city: label,
               citySlug: cityKey,
-              category: browseSeo.h1,
+              category: segment,
               matchedPlaces: localizedMatched,
             },
           });
@@ -861,11 +877,12 @@ export function collectSearchIntentPages(): IndexablePage[] {
             const localizedMatched = topMatches.map(({ slug: s, listing: raw }) => {
               const loc = localizeListing(raw, lang);
               const r = getListingRating(raw);
+              const eatMetrics = normCat === 'food' ? getEatPriceMetrics(raw) : null;
               const price =
                 normCat === 'sleep'
                   ? getStayPriceMad(Number(raw.pricePerNight ?? 0))
                   : normCat === 'food'
-                    ? getEatPriceMetrics(raw).avgPersonMad
+                    ? (eatMetrics?.avgPersonMad ?? 0)
                     : 0;
               const summary = trimIntentSnippet(
                 loc.short_description || loc.ui?.description || loc.description || loc.customStory || '',
@@ -894,6 +911,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
                 rating: r?.averageRating,
                 reviewCount: r?.totalReviews,
                 price: price > 0 ? price : undefined,
+                priceRangeText: eatMetrics?.perPersonRangeText || undefined,
                 neighborhood: loc.ui?.neighborhood || loc.neighborhood,
                 summary: summary || undefined,
                 pros: pros.length > 0 ? pros : undefined,

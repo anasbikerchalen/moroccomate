@@ -6,6 +6,7 @@ import {
   buildPlaceSeo,
   buildThingsSeo,
   buildHomeSeo,
+  buildBrowseSeo,
   buildBlogArticleSeo,
   buildMoveAroundSeo,
   resolveGeoMeta,
@@ -239,6 +240,39 @@ test('Home, BlogArticle, and MoveAround schemas use raster logo, typed mentions,
   assert.equal(home.jsonLd?.['@type'], 'WebSite');
   assert.equal(home.jsonLd?.publisher?.['@type'], 'Organization');
   assert.match(String(home.jsonLd?.publisher?.logo?.url || ''), /logo192\.png$/);
+  assert.equal(home.jsonLd?.potentialAction?.['@type'], 'SearchAction');
+  assert.equal(
+    home.jsonLd?.potentialAction?.target?.urlTemplate,
+    'https://www.moroccanmate.com/?q={search_term_string}'
+  );
+  assert.ok(home.title.length <= 60);
+  assert.match(home.title, /Morocco Food, Riads/i);
+
+  const homeFr = buildHomeSeo('fr');
+  assert.equal(
+    homeFr.jsonLd?.potentialAction?.target?.urlTemplate,
+    'https://www.moroccanmate.com/fr?q={search_term_string}'
+  );
+  assert.ok(homeFr.title.length <= 60);
+
+  const marrakechFood = buildBrowseSeo({
+    cityLabel: 'Marrakech',
+    cityKey: 'marrakech',
+    segment: 'food',
+    lang: 'en',
+  });
+  assert.equal(marrakechFood.h1, 'Best Restaurants in Marrakech');
+  assert.match(marrakechFood.title, /^Best Restaurants in Marrakech/i);
+  assert.ok(marrakechFood.title.length <= 60);
+
+  const marrakechSleepFr = buildBrowseSeo({
+    cityLabel: 'Marrakech',
+    cityKey: 'marrakech',
+    segment: 'sleep',
+    lang: 'fr',
+  });
+  assert.equal(marrakechSleepFr.h1, 'Meilleurs riads et hôtels à Marrakech');
+  assert.ok(marrakechSleepFr.title.length <= 60);
 
   const blog = buildBlogArticleSeo({
     slug: 'test-guide',

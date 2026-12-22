@@ -144,8 +144,8 @@
   "home": {
     "brandTagline": "Lieux vrais. Ambiance locale.",
     "personalGuide": "Votre guide personnel du Maroc",
-    "heroTitleLine1": "Que recherchez-vous",
-    "heroTitleLine2": "au Maroc ?",
+    "heroTitleLine1": "Les meilleurs restaurants,",
+    "heroTitleLine2": "riads & activités au Maroc",
     "destinationLabel": "Destination :",
     "step2PickCity": "Étape 2 : Choisissez votre ville",
     "moreCities": "+24 autres villes",
@@ -158,6 +158,12 @@
     "pickCityAbove": "Choisissez une ville ci-dessus pour commencer",
     "camelGuideDefault": "Par ici ! Choisissez une catégorie en bas et une ville en haut.",
     "camelGuidePickCity": "Parfait ! Choisissez maintenant votre ville ci-dessus.",
+    "camelGuideHover": {
+      "food": "Tajine, street food ou rooftop ? Cliquez ici !",
+      "sleep": "Riads calmes & séjours face à l'océan, sans bruit.",
+      "things-to-do": "Monuments, balades & secrets locaux, sans arnaque.",
+      "shopping": "Vrai artisanat & prix justes, sans piège à touristes."
+    },
     "regions": {
       "all": "Tout (31)",
       "imperial": "🏰 Impériales & Patrimoine",
@@ -211,17 +217,17 @@
         {
           "kicker": "Inquiétudes vérifiées",
           "title": "Des réponses honnêtes sur place",
-          "body": "Arnaques, eau, prix fixes ou négociables, tenue vestimentaire et bruit vérifiés pour chaque lieu."
+          "body": "Arnaques, eau, tenue et bruit vérifiés pour chaque lieu."
         },
         {
           "kicker": "Prix locaux en MAD",
           "title": "Vrais menus & tarifs d’entrée",
-          "body": "Consultez de vrais menus en dirhams marocains, les billets officiels et des repères de prix fiables."
+          "body": "Menus en dirhams et billets officiels, sans mauvaise surprise."
         },
         {
           "kicker": "31 destinations",
           "title": "Précision à pied & à proximité",
-          "body": "Médinas impériales, spots de surf et portes du Sahara avec temps de marche réels vers les repères."
+          "body": "Médinas, côte & Sahara avec temps de marche réels."
         }
       ]
     },

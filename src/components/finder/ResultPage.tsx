@@ -1266,8 +1266,14 @@ export default function ResultPage() {
               <h1 className="font-serif text-lg sm:text-2xl text-stone-900 tracking-tight leading-tight truncate">
                 {activeSearchIntent ? (
                   <span>{activeSearchIntent.headerTitle(currentCityName)}</span>
+                ) : resultSeoBundle.h1.includes(currentCityName) ? (
+                  <span>
+                    {resultSeoBundle.h1.slice(0, resultSeoBundle.h1.indexOf(currentCityName))}
+                    <span className="text-[#C2613C]">{currentCityName}</span>
+                    {resultSeoBundle.h1.slice(resultSeoBundle.h1.indexOf(currentCityName) + currentCityName.length)}
+                  </span>
                 ) : (
-                  <span>{t('results.placesFoundIn')} <span className="text-[#C2613C]">{currentCityName}</span></span>
+                  <span>{resultSeoBundle.h1}</span>
                 )}
               </h1>
               <p className="text-stone-500 text-xs font-medium mt-0.5 truncate">

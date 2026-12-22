@@ -1,7 +1,7 @@
-import { useState, useMemo, useRef, lazy, Suspense } from 'react';
+import { useState, useMemo, useRef, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, ShieldCheck, Receipt, MapPinned, BookOpen, Navigation } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, BookOpen, Navigation } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
@@ -27,7 +27,14 @@ import catFoodImg from '../assets/images/home/home_category_food_circle.webp';
 import catStaysImg from '../assets/images/home/home_category_sleep_circle.webp';
 import catThingsImg from '../assets/images/home/home_category_things_circle.webp';
 import catShoppingImg from '../assets/images/home/home_category_shopping_circle.webp';
-import camelRelaxGuideImg from '../assets/images/camel_relax_guide.webp';
+import camelComfortImg from '../assets/images/camel_guide_comfort.png';
+import camelHoursCostImg from '../assets/images/camel_guide_hours_cost.png';
+import camelFoodImg from '../assets/images/camel_guide_food.png';
+import camelPoliciesImg from '../assets/images/camel_guide_policies.png';
+import camelDirectionsImg from '../assets/images/camel_guide_directions.png';
+import camelShoppingImg from '../assets/images/camel_guide_shopping.png';
+
+const FINANCIAL_CAMEL_IMG = '/assets/aistudio/Financial__good_2f78229a.jpg';
 
 // Regional classification and tags for all 31 Touristic destinations
 const CITY_DESTINATIONS_META: Record<string, { region: 'imperial' | 'coast' | 'sahara' | 'atlas'; vibeLabel: string; icon: string }> = {
@@ -82,8 +89,10 @@ const CATEGORY_DEFS = [
 export default function HomePage() {
   const { t } = useTranslation();
   const { lang, lp, navigateLang } = useLangPath();
+  const prefersReducedMotion = useReducedMotion();
   const [selectedCity, setLocalCity] = useState<string>('');
   const [selectedCategory, setLocalCategory] = useState<string | null>(null);
+  const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const [cityPromptPulse, setCityPromptPulse] = useState(0);
   const [showAllCities, setShowAllCities] = useState(false);
   const [citySearchQuery, setCitySearchQuery] = useState('');
@@ -127,6 +136,64 @@ export default function HomePage() {
   }, [touristicCities, selectedRegion, citySearchQuery]);
 
   const isAwaitingCity = Boolean(selectedCategory && !selectedCity);
+
+  // Warm alternate 3D clay mascot poses after mount so category hover swaps feel instant
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    [camelHoursCostImg, camelFoodImg, camelPoliciesImg, camelDirectionsImg, camelShoppingImg].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
+
+  const heroCamelState = useMemo(() => {
+    if (hoveredCategory === 'food') {
+      return {
+        key: 'food',
+        src: camelFoodImg,
+        message: t('home.camelGuideHover.food'),
+        widthClass: 'w-[98px] sm:w-[116px] min-[1180px]:w-[150px] xl:w-[164px]',
+      };
+    }
+    if (hoveredCategory === 'sleep') {
+      return {
+        key: 'sleep',
+        src: camelPoliciesImg,
+        message: t('home.camelGuideHover.sleep'),
+        widthClass: 'w-[86px] sm:w-[104px] min-[1180px]:w-[138px] xl:w-[152px]',
+      };
+    }
+    if (hoveredCategory === 'things-to-do') {
+      return {
+        key: 'things-to-do',
+        src: camelDirectionsImg,
+        message: t('home.camelGuideHover.things-to-do'),
+        widthClass: 'w-[90px] sm:w-[108px] min-[1180px]:w-[144px] xl:w-[158px]',
+      };
+    }
+    if (hoveredCategory === 'shopping') {
+      return {
+        key: 'shopping',
+        src: camelShoppingImg,
+        message: t('home.camelGuideHover.shopping'),
+        widthClass: 'w-[88px] sm:w-[106px] min-[1180px]:w-[140px] xl:w-[154px]',
+      };
+    }
+    if (isAwaitingCity) {
+      return {
+        key: 'pick-city',
+        src: camelHoursCostImg,
+        message: t('home.camelGuidePickCity'),
+        widthClass: 'w-[88px] sm:w-[106px] min-[1180px]:w-[140px] xl:w-[154px]',
+      };
+    }
+    return {
+      key: 'default',
+      src: camelComfortImg,
+      message: t('home.camelGuideDefault'),
+      widthClass: 'w-[102px] sm:w-[122px] min-[1180px]:w-[162px] xl:w-[178px]',
+    };
+  }, [hoveredCategory, isAwaitingCity, t]);
 
   const toFinderCitySlug = (cityId: string) => {
     const lower = cityId.toLowerCase();
@@ -551,42 +618,77 @@ export default function HomePage() {
 
           {/* Category Explorer Pass Cards */}
           <div className="relative mt-3 sm:mt-4 min-[1180px]:mt-6 w-full max-w-[1200px]">
-            {/* Relaxing Kid Camel Guide: compact horizontal strip on mobile/tablet (<1180px), zero-push far-right overlay on desktop (>=1180px) */}
+            {/* Reactive 3D Clay Kid Camel Host: compact horizontal strip on mobile/tablet (<1180px), zero-push far-right overlay on desktop (>=1180px) */}
             {!showAllCities && (
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.28, ease: 'easeOut' }}
-                className="flex justify-end items-end mb-[-6px] sm:mb-[-8px] min-[1180px]:mb-0 min-[1180px]:absolute min-[1180px]:bottom-[calc(100%-10px)] min-[1180px]:end-[-24px] xl:end-[-44px] z-20 pointer-events-none"
+                className="flex justify-end items-end mb-[-4px] sm:mb-[-6px] min-[1180px]:mb-0 min-[1180px]:absolute min-[1180px]:bottom-[calc(100%-10px)] min-[1180px]:end-[-24px] xl:end-[-44px] z-20 pointer-events-none"
               >
-                <div className="flex flex-row min-[1180px]:flex-col items-center min-[1180px]:items-start gap-2 min-[1180px]:gap-0.5 relative">
+                <div className="flex flex-row min-[1180px]:flex-col items-center min-[1180px]:items-start gap-2 min-[1180px]:gap-1 relative">
                   <motion.div
-                    animate={{ y: [0, -3, 0] }}
-                    transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                    className="relative max-w-[185px] sm:max-w-[230px] min-[1180px]:max-w-[205px] rounded-2xl border-2 border-[#C9A84C] bg-[#FFFDF9]/95 px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-start shadow-[0_8px_20px_-6px_rgba(68,52,34,0.20)]"
+                    key={`bubble-${heroCamelState.key}`}
+                    initial={prefersReducedMotion ? false : { opacity: 0.85, y: 4, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 26 }
+                    }
+                    className={`relative max-w-[195px] sm:max-w-[235px] min-[1180px]:max-w-[215px] rounded-2xl border-2 px-3 py-1.5 sm:px-3.5 sm:py-2 text-start shadow-[0_8px_22px_-6px_rgba(68,52,34,0.20)] transition-colors duration-200 ${
+                      hoveredCategory
+                        ? 'border-[#5E6D3B] bg-[#FFFDF9]'
+                        : 'border-[#C9A84C] bg-[#FFFDF9]/95'
+                    }`}
                   >
                     <p className="font-sans text-[11px] sm:text-xs font-semibold leading-snug text-[#1F241D]">
-                      {isAwaitingCity ? t('home.camelGuidePickCity') : t('home.camelGuideDefault')}
+                      {heroCamelState.message}
                     </p>
                     {/* Side tail pointing at camel on mobile/tablet */}
                     <span
                       aria-hidden="true"
-                      className="min-[1180px]:hidden absolute end-[-6px] top-1/2 -translate-y-1/2 h-2.5 w-2.5 rotate-45 border-t-2 border-r-2 rtl:border-t-0 rtl:border-r-0 rtl:border-b-2 rtl:border-l-2 border-[#C9A84C] bg-[#FFFDF9]"
+                      className={`min-[1180px]:hidden absolute end-[-6px] top-1/2 -translate-y-1/2 h-2.5 w-2.5 rotate-45 border-t-2 border-r-2 rtl:border-t-0 rtl:border-r-0 rtl:border-b-2 rtl:border-l-2 bg-[#FFFDF9] transition-colors duration-200 ${
+                        hoveredCategory ? 'border-[#5E6D3B]' : 'border-[#C9A84C]'
+                      }`}
                     />
                     {/* Downward tail pointing at camel's head on desktop */}
                     <span
                       aria-hidden="true"
-                      className="hidden min-[1180px]:block absolute -bottom-[7px] start-9 h-3 w-3 rotate-45 border-b-2 border-r-2 border-[#C9A84C] bg-[#FFFDF9]"
+                      className={`hidden min-[1180px]:block absolute -bottom-[7px] start-9 h-3 w-3 rotate-45 border-b-2 border-r-2 bg-[#FFFDF9] transition-colors duration-200 ${
+                        hoveredCategory ? 'border-[#5E6D3B]' : 'border-[#C9A84C]'
+                      }`}
                     />
                   </motion.div>
 
-                  <img
-                    src={camelRelaxGuideImg}
-                    alt=""
-                    aria-hidden="true"
-                    referrerPolicy="no-referrer"
-                    className="w-[96px] sm:w-[118px] min-[1180px]:w-[162px] xl:w-[178px] h-auto shrink-0 object-contain select-none drop-shadow-[0_6px_14px_rgba(68,52,34,0.14)] rtl:-scale-x-100"
-                  />
+                  <div className="min-h-[82px] sm:min-h-[96px] min-[1180px]:min-h-[126px] flex items-end justify-center">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.img
+                        key={heroCamelState.key}
+                        src={heroCamelState.src}
+                        alt=""
+                        aria-hidden="true"
+                        referrerPolicy="no-referrer"
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0.7, y: 10, scale: 0.92, rotate: -3 }
+                        }
+                        animate={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 1, y: 0, scale: 1, rotate: 0 }
+                        }
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, y: 6, scale: 0.94 }
+                        }
+                        transition={{ type: 'spring', stiffness: 460, damping: 24 }}
+                        className={`${heroCamelState.widthClass} max-h-[104px] sm:max-h-[124px] min-[1180px]:max-h-[164px] w-auto shrink-0 object-contain select-none drop-shadow-[0_8px_16px_rgba(68,52,34,0.18)] rtl:-scale-x-100`}
+                      />
+                    </AnimatePresence>
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -608,12 +710,20 @@ export default function HomePage() {
                     whileHover={{ y: active ? -4 : -3 }}
                     whileTap={{ scale: 0.985 }}
                     onMouseEnter={() => {
+                      setHoveredCategory(cat.id);
                       prefetchExplorePage();
                       if (selectedCity) prefetchCityListingsLazy(selectedCity, cat.id);
                     }}
+                    onMouseLeave={() => {
+                      setHoveredCategory((prev) => (prev === cat.id ? null : prev));
+                    }}
                     onFocus={() => {
+                      setHoveredCategory(cat.id);
                       prefetchExplorePage();
                       if (selectedCity) prefetchCityListingsLazy(selectedCity, cat.id);
+                    }}
+                    onBlur={() => {
+                      setHoveredCategory((prev) => (prev === cat.id ? null : prev));
                     }}
                     onClick={(e) => {
                       e.preventDefault();
@@ -699,71 +809,88 @@ export default function HomePage() {
       </section>
 
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 pb-10">
-        {/* Why Travelers Check Moroccan Mate First — Tactile Olive & Sand Bento Strip */}
+        {/* Why Travelers Check Moroccan Mate First — Tactile Olive & Sand Bento Strip with Peeking 3D Clay Camels */}
         <section
           aria-labelledby="home-trust-heading"
           data-testid="home-trust-strip"
-          className="pt-8 pb-8 border-t border-[#E6DCCB]"
+          className="pt-8 pb-10 border-t border-[#E6DCCB]"
         >
           <h2
             id="home-trust-heading"
-            className="font-display text-lg sm:text-xl font-semibold text-[#1F241D] mb-5"
+            className="font-display text-lg sm:text-xl font-semibold text-[#1F241D] mb-6"
           >
             {t('home.trustStrip.heading')}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {/* Card 0: Tactile Ivory Card */}
-            <div className="mm-tactile-card p-5 flex flex-col gap-2.5">
-              <div className="flex items-center gap-3">
-                <span className="mm-icon-tile w-10 h-10 rounded-xl bg-[#EEF2E6] border-[#DCE4CC] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-[#5E6D3B]" aria-hidden="true" />
-                </span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-5">
+            {/* Card 0: Tactile Ivory Card + Key Camel */}
+            <div className="group relative overflow-visible mm-tactile-card p-5 sm:p-6 min-h-[146px] flex flex-col justify-between">
+              <div className="pe-24 sm:pe-28">
                 <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#5E6D3B]">
                   {t('home.trustStrip.items.0.kicker')}
                 </span>
+                <h3 className="font-display text-base sm:text-[17px] font-semibold leading-snug text-[#1F241D] mt-1">
+                  {t('home.trustStrip.items.0.title')}
+                </h3>
+                <p className="font-sans text-[13px] leading-snug text-[#615B52] mt-1.5">
+                  {t('home.trustStrip.items.0.body')}
+                </p>
               </div>
-              <h3 className="font-display text-base font-semibold text-[#1F241D] mt-0.5">
-                {t('home.trustStrip.items.0.title')}
-              </h3>
-              <p className="font-sans text-sm leading-relaxed text-[#615B52]">
-                {t('home.trustStrip.items.0.body')}
-              </p>
+              <img
+                src={camelPoliciesImg}
+                alt=""
+                aria-hidden="true"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="pointer-events-none select-none absolute -bottom-2 end-1.5 sm:end-2 w-[92px] sm:w-[104px] h-auto object-contain drop-shadow-[0_10px_18px_rgba(68,52,34,0.18)] transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:-rotate-2 rtl:-scale-x-100"
+              />
             </div>
 
-            {/* Card 1: Signature Olive Sage Widget */}
-            <div className="mm-olive-widget p-5 flex flex-col gap-2.5">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-                  <Receipt className="w-5 h-5 text-[#F5DFAA]" aria-hidden="true" />
-                </span>
+            {/* Card 1: Signature Olive Sage Widget + User's Calculator Camel Sticker */}
+            <div className="group relative overflow-visible mm-olive-widget p-5 sm:p-6 min-h-[146px] flex flex-col justify-between">
+              <div className="pe-24 sm:pe-28">
                 <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5DFAA]">
                   {t('home.trustStrip.items.1.kicker')}
                 </span>
+                <h3 className="font-display text-base sm:text-[17px] font-semibold leading-snug text-white mt-1">
+                  {t('home.trustStrip.items.1.title')}
+                </h3>
+                <p className="font-sans text-[13px] leading-snug text-white/90 mt-1.5">
+                  {t('home.trustStrip.items.1.body')}
+                </p>
               </div>
-              <h3 className="font-display text-base font-semibold text-white mt-0.5">
-                {t('home.trustStrip.items.1.title')}
-              </h3>
-              <p className="font-sans text-sm leading-relaxed text-white/90">
-                {t('home.trustStrip.items.1.body')}
-              </p>
+              <div className="pointer-events-none select-none absolute -bottom-3 end-2 sm:end-3 w-[88px] h-[88px] sm:w-[98px] sm:h-[98px] rounded-full bg-white ring-4 ring-[#F5DFAA]/85 shadow-[0_12px_24px_-6px_rgba(24,32,12,0.38)] overflow-hidden transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:rotate-3">
+                <img
+                  src={FINANCIAL_CAMEL_IMG}
+                  alt=""
+                  aria-hidden="true"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top scale-105"
+                />
+              </div>
             </div>
 
-            {/* Card 2: Signature Warm Sand Callout */}
-            <div className="mm-sand-callout p-5 flex flex-col gap-2.5">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-[#FFFDF9] border border-[#E3CDAA] flex items-center justify-center shrink-0 shadow-2xs">
-                  <MapPinned className="w-5 h-5 text-[#B77431]" aria-hidden="true" />
-                </span>
+            {/* Card 2: Signature Warm Sand Callout + Map Camel */}
+            <div className="group relative overflow-visible mm-sand-callout p-5 sm:p-6 min-h-[146px] flex flex-col justify-between">
+              <div className="pe-24 sm:pe-28">
                 <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A5A1F]">
                   {t('home.trustStrip.items.2.kicker')}
                 </span>
+                <h3 className="font-display text-base sm:text-[17px] font-semibold leading-snug text-[#1F241D] mt-1">
+                  {t('home.trustStrip.items.2.title')}
+                </h3>
+                <p className="font-sans text-[13px] leading-snug text-[#4C453C] mt-1.5">
+                  {t('home.trustStrip.items.2.body')}
+                </p>
               </div>
-              <h3 className="font-display text-base font-semibold text-[#1F241D] mt-0.5">
-                {t('home.trustStrip.items.2.title')}
-              </h3>
-              <p className="font-sans text-sm leading-relaxed text-[#4C453C]">
-                {t('home.trustStrip.items.2.body')}
-              </p>
+              <img
+                src={camelDirectionsImg}
+                alt=""
+                aria-hidden="true"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="pointer-events-none select-none absolute -bottom-2 end-1.5 sm:end-2 w-[94px] sm:w-[106px] h-auto object-contain drop-shadow-[0_10px_18px_rgba(96,68,30,0.20)] transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:rotate-2 rtl:-scale-x-100"
+              />
             </div>
           </div>
         </section>

@@ -319,7 +319,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -330,7 +330,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -341,7 +341,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -352,7 +352,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -363,7 +363,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -444,6 +444,326 @@
       <image:caption>طاولة مطلة مباشرة على أمواج المحيط الأطلسي على بُعد خطوات من رمال أكادير.</image:caption>
     </image:image>
     <lastmod>2026-11-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-cheap-dining.webp</image:loc>
+      <image:title>Best Cheap Restaurants in Marrakech: Local Eats Under 120 MAD</image:title>
+      <image:caption>Charcoal grills, fresh khobz bread, and honest local portions that keep Marrakech dining well under budget.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/best-cheap-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-cheap-dining.webp</image:loc>
+      <image:title>Meilleurs restaurants pas chers à Marrakech (moins de 120 MAD)</image:title>
+      <image:caption>Grillades au charbon, pain khobz chaud et portions généreuses à petit prix à Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/best-cheap-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-cheap-dining.webp</image:loc>
+      <image:title>Mejores restaurantes baratos en Marrakech (menos de 120 MAD)</image:title>
+      <image:caption>Parrillas al carbón, pan khobz caliente y raciones locales honestas en Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/best-cheap-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-cheap-dining.webp</image:loc>
+      <image:title>Beste günstige Restaurants in Marrakesch (unter 120 MAD)</image:title>
+      <image:caption>Holzkohlegrill, warmes Khobz-Brot und ehrliche Portionen zum kleinen Preis in Marrakesch.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/best-cheap-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-cheap-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-cheap-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-cheap-dining.webp</image:loc>
+      <image:title>أفضل المطاعم الرخيصة في مراكش (أقل من 120 درهم)</image:title>
+      <image:caption>مشاوي على الفحم وخبز دافئ وحصص محلية سخية تحافظ على ميزانيتك في مراكش.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-dinner-dining.webp</image:loc>
+      <image:title>Best Dinner Restaurants in Marrakech: Shows, Bistros &amp; Palaces</image:title>
+      <image:caption>Warm evening light and refined table service during Marrakech’s signature dinner hour.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/best-dinner-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-dinner-dining.webp</image:loc>
+      <image:title>Meilleurs restaurants où dîner à Marrakech : spectacles &amp; palaces</image:title>
+      <image:caption>Ambiance tamisée et service soigné à l’heure du dîner dans la ville rouge.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/best-dinner-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-dinner-dining.webp</image:loc>
+      <image:title>Mejores restaurantes para cenar en Marrakech</image:title>
+      <image:caption>Luz cálida nocturna y servicio elegante a la hora de la cena en Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/best-dinner-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-dinner-dining.webp</image:loc>
+      <image:title>Beste Dinner-Restaurants in Marrakesch für den Abend</image:title>
+      <image:caption>Warmes Abendlicht und feiner Service zur Dinner-Zeit in Marrakesch.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/best-dinner-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-dinner-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-dinner-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-dinner-dining.webp</image:loc>
+      <image:title>أفضل مطاعم العشاء في مراكش: عروض وقصور وبيسترو</image:title>
+      <image:caption>أجواء مسائية دافئة وخدمة راقية خلال وقت العشاء في مراكش.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-family-dining.webp</image:loc>
+      <image:title>Best Family Restaurants in Marrakech With Kids</image:title>
+      <image:caption>Shaded garden seating where children can relax away from busy Marrakech medina alleys.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/best-family-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-family-dining.webp</image:loc>
+      <image:title>Meilleurs restaurants en famille à Marrakech avec enfants</image:title>
+      <image:caption>Un patio ombragé à Marrakech où les enfants se détendent loin de l’agitation des souks.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/best-family-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-family-dining.webp</image:loc>
+      <image:title>Mejores restaurantes familiares en Marrakech con niños</image:title>
+      <image:caption>Patio sombreado en Marrakech perfecto para descansar en familia lejos del bullicio.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/best-family-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-family-dining.webp</image:loc>
+      <image:title>Beste Familienrestaurants in Marrakesch mit Kindern</image:title>
+      <image:caption>Ein schattiger Innenhof in Marrakesch zum Durchatmen mit der ganzen Familie.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/best-family-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-family-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-family-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-family-dining.webp</image:loc>
+      <image:title>أفضل المطاعم العائلية في مراكش مع الأطفال</image:title>
+      <image:caption>فناء حديقة ظليل في مراكش يمنح العائلات والأطفال استراحة مريحة بعيداً عن زحام الأسواق.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-italian-dining.webp</image:loc>
+      <image:title>Best Italian Restaurants in Marrakech: Pasta, Villas &amp; Palaces</image:title>
+      <image:caption>Warm candlelit dining celebrating handmade pasta and Mediterranean produce in Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/best-italian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-italian-dining.webp</image:loc>
+      <image:title>Meilleurs restaurants italiens à Marrakech : pâtes &amp; palaces</image:title>
+      <image:caption>Dîner feutré autour de pâtes fraîches et de saveurs méditerranéennes à Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/best-italian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-italian-dining.webp</image:loc>
+      <image:title>Mejores restaurantes italianos en Marrakech: pasta y villas</image:title>
+      <image:caption>Mesa cálida a la luz de las velas celebrando la pasta artesana en Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/best-italian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-italian-dining.webp</image:loc>
+      <image:title>Beste italienische Restaurants in Marrakesch: Pasta &amp; Villen</image:title>
+      <image:caption>Stimmungsvolles Kerzenlicht mit frischer Pasta und mediterranen Zutaten in Marrakesch.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/best-italian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-italian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-italian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-italian-dining.webp</image:loc>
+      <image:title>أفضل المطاعم الإيطالية في مراكش: باستا وفيلات فاخرة</image:title>
+      <image:caption>أجواء مسائية دافئة تحتفي بالمكرونة الطازجة والنكهات المتوسطية في مراكش.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -767,6 +1087,86 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-rooftop-dining.webp</image:loc>
+      <image:title>Best Rooftop Restaurants in Marrakech for Sunset Views</image:title>
+      <image:caption>Lantern-lit terrace tables rising above Marrakech’s terracotta medina rooftops at dusk.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/best-rooftop-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-rooftop-dining.webp</image:loc>
+      <image:title>Meilleurs restaurants rooftop à Marrakech pour le coucher du soleil</image:title>
+      <image:caption>Tables illuminées sur les toits ocre de la médina de Marrakech au crépuscule.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/best-rooftop-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-rooftop-dining.webp</image:loc>
+      <image:title>Mejores restaurantes con terraza en Marrakech al atardecer</image:title>
+      <image:caption>Azoteas iluminadas con faroles sobre los tejados rojizos de la medina de Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/best-rooftop-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-rooftop-dining.webp</image:loc>
+      <image:title>Beste Rooftop-Restaurants in Marrakesch für den Sonnenuntergang</image:title>
+      <image:caption>Laternenbeleuchtete Dachterrassen über den terrakottafarbenen Häusern der Medina.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/best-rooftop-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-rooftop-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-rooftop-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-rooftop-dining.webp</image:loc>
+      <image:title>أفضل مطاعم الروف توب في مراكش لإطلالات الغروب</image:title>
+      <image:caption>طاولات مضاءة بالفوانيس فوق أسطح المدينة العتيقة الحمراء في مراكش عند الغروب.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.moroccanmate.com/blog/best-seafood-restaurants-in-agadir-for-fresh-fish</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-seafood-restaurants-in-agadir-for-fresh-fish" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-seafood-restaurants-in-agadir-for-fresh-fish" />
@@ -924,6 +1324,166 @@
       <image:caption>طاجين فخار ساخن بجانب بسطيلة مقرمشة باللوز والقرفة وخبز تافرنوت وكأس شاي بالنعناع في أكادير.</image:caption>
     </image:image>
     <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-traditional-dining.webp</image:loc>
+      <image:title>Best Traditional Moroccan Restaurants in Marrakech (Local &amp; Authentic)</image:title>
+      <image:caption>Slow-cooked clay tagines, warm khobz bread, and classic Moroccan salads served in traditional Marrakech style.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/best-traditional-moroccan-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-traditional-dining.webp</image:loc>
+      <image:title>Meilleurs restaurants marocains traditionnels à Marrakech</image:title>
+      <image:caption>Tajines mijotés, pain khobz chaud et salades marocaines dans la grande tradition marrakchie.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/best-traditional-moroccan-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-traditional-dining.webp</image:loc>
+      <image:title>Mejores restaurantes marroquíes tradicionales en Marrakech</image:title>
+      <image:caption>Tajines lentos, pan khobz recién hecho y ensaladas marroquíes en la tradición de Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/best-traditional-moroccan-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-traditional-dining.webp</image:loc>
+      <image:title>Beste traditionelle marokkanische Restaurants in Marrakesch</image:title>
+      <image:caption>Langsam geschmorte Tajines, warmes Khobz-Brot und klassische marokkanische Salate.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/best-traditional-moroccan-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-traditional-moroccan-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-traditional-dining.webp</image:loc>
+      <image:title>أفضل المطاعم المغربية التقليدية والأصيلة في مراكش</image:title>
+      <image:caption>طواجن مطهوة على مهل وخبز مغربي دافئ وسلطات تقليدية على أصول مطبخ مراكش.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-vegetarian-dining.webp</image:loc>
+      <image:title>Best Vegetarian Restaurants in Marrakech (Plus Vegan Picks)</image:title>
+      <image:caption>Seasonal herbs, roasted vegetables, and plant-based Moroccan salads in a sunlit Marrakech dining room.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/best-vegetarian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-vegetarian-dining.webp</image:loc>
+      <image:title>Meilleurs restaurants végétariens à Marrakech (et options vegan)</image:title>
+      <image:caption>Salades marocaines colorées, légumes rôtis et herbes fraîches sur une table ensoleillée à Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/best-vegetarian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-vegetarian-dining.webp</image:loc>
+      <image:title>Mejores restaurantes vegetarianos en Marrakech (y veganos)</image:title>
+      <image:caption>Ensaladas marroquíes, verduras asadas y hierbas frescas en una mesa luminosa de Marrakech.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/best-vegetarian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-vegetarian-dining.webp</image:loc>
+      <image:title>Beste vegetarische Restaurants in Marrakesch (inkl. Vegan)</image:title>
+      <image:caption>Farbenfrohe marokkanische Salate, geröstetes Gemüse und frische Kräuter in Marrakesch.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/best-vegetarian-restaurants-in-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/best-vegetarian-restaurants-in-marrakech" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/best-vegetarian-restaurants-in-marrakech" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-vegetarian-dining.webp</image:loc>
+      <image:title>أفضل المطاعم النباتية في مراكش (مع خيارات فيغان)</image:title>
+      <image:caption>سلطات مغربية ملونة وخضار مشوية وأعشاب طازجة على طاولة مشمسة في مراكش.</image:caption>
+    </image:image>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

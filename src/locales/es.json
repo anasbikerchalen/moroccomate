@@ -144,8 +144,8 @@
   "home": {
     "brandTagline": "Lugares reales. Vibra local.",
     "personalGuide": "Tu guía personal de Marruecos",
-    "heroTitleLine1": "¿Qué estás buscando",
-    "heroTitleLine2": "en Marruecos?",
+    "heroTitleLine1": "Los mejores restaurantes,",
+    "heroTitleLine2": "riads y planes en Marruecos",
     "destinationLabel": "Destino:",
     "step2PickCity": "Paso 2: Elige tu ciudad",
     "moreCities": "+24 ciudades más",
@@ -158,6 +158,12 @@
     "pickCityAbove": "Elige una ciudad arriba para empezar",
     "camelGuideDefault": "¡Empieza aquí! Elige una categoría abajo y una ciudad arriba.",
     "camelGuidePickCity": "¡Genial! Ahora elige una ciudad arriba.",
+    "camelGuideHover": {
+      "food": "¿Tajín, comida callejera o azotea? ¡Toca Comer!",
+      "sleep": "Riads tranquilos y costa sin ruido nocturno.",
+      "things-to-do": "Monumentos, rutas y planes locales sin estafas.",
+      "shopping": "Artesanía real y precios justos sin sobrecargos."
+    },
     "regions": {
       "all": "Todos (31)",
       "imperial": "🏰 Imperiales e Historia",
@@ -211,17 +217,17 @@
         {
           "kicker": "Dudas verificadas",
           "title": "Respuestas honestas sin rodeos",
-          "body": "Estafas, agua segura, precios fijos o regateo, vestimenta y ruido comprobados para cada lugar."
+          "body": "Estafas, agua, vestimenta y ruido comprobados por lugar."
         },
         {
           "kicker": "Precios reales en MAD",
           "title": "Cartas y entradas verificadas",
-          "body": "Consulta menús reales en dirhams marroquíes, tarifas oficiales y guías claras de precios locales."
+          "body": "Menús en dírhams y entradas oficiales, sin sorpresas."
         },
         {
           "kicker": "31 destinos",
           "title": "Distancias a pie precisas",
-          "body": "Recorre medinas imperiales, playas de surf y oasis del Sáhara con tiempos reales a pie."
+          "body": "Medinas, costa y Sáhara con tiempos reales a pie."
         }
       ]
     },

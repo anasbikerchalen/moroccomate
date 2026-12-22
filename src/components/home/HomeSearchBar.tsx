@@ -58,6 +58,15 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
   };
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const initialQuery = new URLSearchParams(window.location.search).get('q')?.trim();
+    if (initialQuery) {
+      setQuery(initialQuery);
+      setIsOpen(true);
+    }
+  }, []);
+
+  useEffect(() => {
     if (query.trim().length > 0 && !searchFn) {
       ensureSearchLoaded();
     }
