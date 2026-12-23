@@ -47,3 +47,9 @@ Before committing or deploying any SEO, listing, blog, or routing change:
 1. Run `npm run sitemap` (also runs during `npm run build`) to regenerate `public/sitemap.xml` and `public/llms.txt` cleanly.
 2. Spot-check `public/sitemap.xml` to confirm no global fake `<lastmod>` date was injected and URL counts look expected.
 3. Run `npm run check` (`tsc --noEmit`, `check:i18n`, `npm test`, and `vite build`) so type-checking, i18n checks, unit tests, and pre-rendering stay green.
+
+---
+
+## 6. Communication Style
+* When replying to the user in chat, use **B1 or B2 level English only** — keep sentences clear and simple, and avoid hard developer jargon or advanced English words.
+

@@ -11,10 +11,10 @@ Your job is to research real, accurate, up-to-date tourist transport options, pr
 =====================================================================
 1. RESEARCH TARGET (EDIT THIS SECTION BEFORE SENDING)
 =====================================================================
-- Mode: [CHOOSE ONE OR ALL: City Profile / Neighborhood-to-Neighborhood / City-to-City]
-- Target City or Route: [e.g. "Marrakech" OR "Casablanca -> Marrakech"]
+- Mode: [CHOOSE ONE OR ALL: City Profile / Neighborhood-to-Neighborhood / Hub Route (Airport/Train/Bus) / City-to-City / Upgrade Existing Routes]
+- Target City or Route: [e.g. "Marrakech" OR "Marrakech Menara Airport (RAK) -> Jemaa el-Fna" OR "Casablanca -> Marrakech"]
 - City ID(s) to use: [e.g. "marrakech", "casablanca", "fes", "tangier", "chefchaouen", "essaouira", "agadir", "rabat"]
-- Neighborhoods to cover (for intra-city): [e.g. "Jemaa el-Fna, Mouassine, Mellah, Kasbah, Bab Doukkala, Guéliz, Hivernage, Majorelle, Palmeraie"]
+- Neighborhoods / Hubs to cover (for intra-city): [e.g. "Menara Airport (RAK), Marrakech Train Station, Jemaa el-Fna, Mouassine, Mellah, Kasbah, Bab Doukkala, Guéliz, Hivernage, Majorelle, Palmeraie"]
 
 =====================================================================
 2. STRICT RESEARCH & ACCURACY RULES
@@ -29,12 +29,17 @@ Your job is to research real, accurate, up-to-date tourist transport options, pr
    - Petit Taxi vs Grand Taxi vs Ride Apps (InDrive / Careem / Roby / Heetch): clearly state meter rules, night surcharge (typically +50% after 20:00), and whether ride apps are legal, tolerated, or risky/hostile around stations/airports.
    - Official Airport fixed-rate decrees or airport bus/train connections where applicable.
    - Common tourist scams or pitfalls (e.g., "meter is broken", unofficial luggage handlers, faux guides at drop-off gates, shared vs private grand taxi seat buyout).
-4. Write clear, tourist-friendly English copy that works across 4 place types:
+4. NEW REQUIRED DATA FOR INTERACTIVE FEATURES (VERY IMPORTANT):
+   - Fair Price Checker (`taxiFareCheck`): include realistic day fair min/max, night fair min/max (+50% after ~20:00), overcharge warning thresholds (`overchargeDayMad` / `overchargeNightMad`), and `officialFixedMad` if a city decree exists (like airport taxis).
+   - Driver Card (`driverCard`): provide exact, natural **French** AND **Moroccan Arabic (Darija)** text for a taxi driver to read in 1 second (`destinationFrench`, `destinationArabic`, `destinationPhonetic`, plus nearest car-accessible gate/landmark if the zone is pedestrian-only). Keep it short and clear.
+   - Day / Night & Group / Luggage Filter: on EVERY transport option, fill `maxPassengers` (e.g. `3` for petit taxi, `4`–`6` for grand taxi / minivan), `luggageFit` (`'hand-bag' | 'cabin' | 'large-suitcases'`), `recommendedForGroups` (`true` for 4+ people / big bags), and `nightMin` / `nightMax` / `nightSurchargePercent` inside `price`.
+   - Hub & Transfer Routes: when researching an airport, train station, or bus terminal route, set `isHubRoute: true`, `hubType: 'airport' | 'train-station' | 'bus-terminal' | 'port'`, and include a `'private-transfer'` option with `privateTransferRecommendedWhen` explaining when pre-booking makes sense (e.g., `"Late-night landings, 4+ passengers, or large suitcases"`). Do NOT invent fake booking URLs—leave `bookingUrl` omitted unless an official timetable URL is verified.
+5. Write clear, tourist-friendly English copy that works across 4 place types:
    - Stays (hotels/riads with luggage)
    - Eats (restaurants/cafés day & night)
    - Things to Do (attractions/activities)
    - Shops (souks/markets/boutiques)
-5. Output ONLY valid TypeScript matching the exact types below. No prose outside code blocks. Do not omit required fields. Use single quotes and clean formatting.
+6. Output ONLY valid TypeScript matching the exact types below. No prose outside code blocks. Do not omit required fields. Use single quotes and clean formatting.
 
 =====================================================================
 3. EXACT TYPESCRIPT SCHEMA TO FOLLOW
@@ -77,6 +82,8 @@ export type AvailabilityLevel =
 
 export type ComfortLevel = 1 | 2 | 3 | 4 | 5;
 
+export type LuggageFit = 'hand-bag' | 'cabin' | 'large-suitcases';
+
 export interface TransportPrice {
   currency: 'MAD';
   min?: number;
@@ -86,6 +93,32 @@ export interface TransportPrice {
   meterExpected?: boolean;
   priceNote?: string;
   nightSurchargeNote?: string;
+  nightSurchargePercent?: number; // e.g. 50
+  nightMin?: number;
+  nightMax?: number;
+  fairPriceThresholdMad?: number; // quote above this = likely overpriced
+}
+
+export interface TaxiFareCheck {
+  dayFairMinMad: number;
+  dayFairMaxMad: number;
+  nightFairMinMad: number;
+  nightFairMaxMad: number;
+  overchargeDayMad?: number;
+  overchargeNightMad?: number;
+  officialFixedMad?: number;
+  note?: string;
+}
+
+export interface DriverCardPhrases {
+  destinationFrench: string;      // e.g. "Place Jemaa el-Fna (côté Koutoubia)"
+  destinationArabic: string;      // e.g. "ساحة جامع الفنا (جهة الكتبية)"
+  destinationPhonetic?: string;   // e.g. "Sahat Jamaa el-Fna"
+  nearestGateFrench?: string;     // e.g. "Mosquée Koutoubia / Arset El Bilk"
+  nearestGateArabic?: string;     // e.g. "جامع الكتبية / عرصة البيلك"
+  meterPhraseFrench?: string;     // optional override
+  meterPhraseArabic?: string;     // optional override
+  landmarkTipFrench?: string;     // short tip for the driver
 }
 
 export interface TransportGuideStep {
@@ -123,6 +156,11 @@ export interface TransportOptionItem {
   guideSteps?: TransportGuideStep[];
   advices?: TransportAdvice[];
   bookingUrl?: string;
+  bookingLabel?: string;          // e.g. "Book private transfer" or "Official timetable"
+  isAffiliate?: boolean;          // true only for affiliate links
+  maxPassengers?: number;         // e.g. 3 for petit taxi, 6 for minivan
+  luggageFit?: LuggageFit;        // 'hand-bag' | 'cabin' | 'large-suitcases'
+  recommendedForGroups?: boolean; // true for 4+ passengers or families with bags
 }
 
 export interface CityTransportProfile {
@@ -183,6 +221,11 @@ export interface NeighborhoodRoute {
   guides?: TransportGuideStep[];
   advices?: TransportAdvice[];
   categoryNotes?: Partial<Record<PlaceCategory, string>>;
+  isHubRoute?: boolean;
+  hubType?: 'airport' | 'train-station' | 'bus-terminal' | 'port';
+  taxiFareCheck?: TaxiFareCheck;
+  driverCard?: DriverCardPhrases;
+  privateTransferRecommendedWhen?: string;
 }
 
 export interface CityToCityRoute {

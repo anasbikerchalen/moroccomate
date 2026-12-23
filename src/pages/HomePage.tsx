@@ -11,8 +11,11 @@ import { buildHomeSeo } from '../data/seo/seoEngine';
 import { useParameterStore } from '../state/parameterStore';
 import { useExploreStore } from '../state/exploreStore';
 import { useSavedStore } from '../state/savedStore';
-import { prefetchExplorePage } from '../utils/prefetch';
+import { prefetchExplorePage, prefetchResultPage } from '../utils/prefetch';
+import { sanitizeSearchTerm, trackEvent, trackSearchQuery } from '../utils/analytics';
+import { prefetchCityListings } from '../listings/asyncLoader';
 import HomeSearchBar from '../components/home/HomeSearchBar';
+import { SpinMyMoroccoStrip } from '../components/home/SpinMyMoroccoStrip';
 import { HomeBroadsheetSection } from '../components/blog/HomeBroadsheetSection';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { getPopularGuidesLocalized, orderTouristicCitiesByRecommendedId } from '../utils/homeGuides';
@@ -106,6 +109,7 @@ export default function HomePage() {
   const setExploreView = useExploreStore((state) => state.setView);
 
   const cityBarRef = useRef<HTMLDivElement | null>(null);
+  const lastCitySearchRef = useRef<string>('');
 
   // 31 Master Touristic Destinations (Rule 7) — matched by ID so accented Fès stays in top 7
   const touristicCities = useMemo(() => {
@@ -137,13 +141,36 @@ export default function HomePage() {
 
   const isAwaitingCity = Boolean(selectedCategory && !selectedCity);
 
-  // Warm alternate 3D clay mascot poses after mount so category hover swaps feel instant
+  // Track debounced searches inside the expanded 31-city explorer
+  useEffect(() => {
+    if (!showAllCities) return;
+    const safeTerm = sanitizeSearchTerm(citySearchQuery);
+    if (!safeTerm || safeTerm === lastCitySearchRef.current) return;
+    const timer = window.setTimeout(() => {
+      lastCitySearchRef.current = safeTerm;
+      trackSearchQuery(citySearchQuery, filteredExplorerCities.length, 'city_explorer');
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [showAllCities, citySearchQuery, filteredExplorerCities.length]);
+
+  // Warm alternate 3D clay mascot poses + finder/results chunks on idle so city+category opens instantly
   useEffect(() => {
     if (typeof window === 'undefined') return;
     [camelHoursCostImg, camelFoodImg, camelPoliciesImg, camelDirectionsImg, camelShoppingImg].forEach((src) => {
       const img = new Image();
       img.src = src;
     });
+    const win = window as any;
+    const warm = () => {
+      prefetchExplorePage();
+      prefetchResultPage();
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(warm, { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const tId = window.setTimeout(warm, 500);
+    return () => window.clearTimeout(tId);
   }, []);
 
   const heroCamelState = useMemo(() => {
@@ -201,22 +228,39 @@ export default function HomePage() {
   };
 
   const prefetchCityListingsLazy = (cityId: string, categoryId: string) => {
-    import('../listings/asyncLoader')
-      .then((mod) => mod.prefetchCityListings(cityId, categoryId))
-      .catch(() => {});
+    prefetchCityListings(toFinderCitySlug(cityId), categoryId);
   };
 
-  const goFinder = (cityId: string, categoryId: string) => {
+  const goFinder = (cityId: string, categoryId: string, startMode: 'browse' | 'quiz' = 'browse') => {
+    const citySlug = toFinderCitySlug(cityId);
+    trackEvent('category_select', {
+      category_id: categoryId,
+      city_id: citySlug,
+      start_mode: startMode,
+    });
     setCityInStore(cityId);
     setActiveCategory(categoryId as any);
-    setExploreView('quiz');
-    const citySlug = toFinderCitySlug(cityId);
-    navigateLang(`/finder/${citySlug}/${categoryId}?start=quiz`);
+    prefetchExplorePage();
+    if (startMode === 'quiz') {
+      prefetchCityListings(citySlug, categoryId);
+      setExploreView('quiz');
+      navigateLang(`/finder/${citySlug}/${categoryId}?start=quiz`);
+    } else {
+      prefetchResultPage();
+      prefetchCityListings(citySlug, categoryId);
+      setExploreView('results');
+      navigateLang(`/finder/${citySlug}/${categoryId}`);
+    }
   };
 
-  const handleCitySelect = (cityId: string) => {
+  const handleCitySelect = (cityId: string, source: 'quick_bar' | 'explorer' | 'search' = 'quick_bar') => {
     setLocalCity(cityId);
+    trackEvent('city_select', {
+      city_id: toFinderCitySlug(cityId),
+      source,
+    });
     prefetchExplorePage();
+    prefetchResultPage();
     if (selectedCategory) {
       prefetchCityListingsLazy(cityId, selectedCategory);
       goFinder(cityId, selectedCategory);
@@ -229,11 +273,17 @@ export default function HomePage() {
     setLocalCategory(nextCategory);
     if (!isSame) {
       prefetchExplorePage();
+      prefetchResultPage();
     }
     if (!isSame && selectedCity) {
       prefetchCityListingsLazy(selectedCity, categoryId);
       goFinder(selectedCity, categoryId);
     } else if (!isSame && !selectedCity) {
+      trackEvent('ui_click', {
+        button_name: 'category_card_wait_city',
+        location: 'home_hero',
+        category: categoryId,
+      });
       setCityPromptPulse((n) => n + 1);
       const prefersReduced =
         typeof window !== 'undefined' &&
@@ -288,6 +338,7 @@ export default function HomePage() {
           {/* Blog Navigation Link */}
           <LocalizedLink
             to="/blog"
+            onClick={() => trackEvent('ui_click', { button_name: 'header_blog', location: 'home_header' })}
             className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
             title={t('common.blogTitle')}
           >
@@ -298,6 +349,13 @@ export default function HomePage() {
           {/* Near Me Navigation Link */}
           <LocalizedLink
             to={`/${selectedCategory === 'sleep' ? 'sleep' : selectedCategory === 'things-to-do' ? 'things' : selectedCategory === 'shopping' ? 'shop' : 'eat'}/${toFinderCitySlug(selectedCity || 'marrakech')}/near-me`}
+            onClick={() =>
+              trackEvent('ui_click', {
+                button_name: 'header_near_me',
+                location: 'home_header',
+                city: toFinderCitySlug(selectedCity || 'marrakech'),
+              })
+            }
             className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
             title={t('common.nearMeTitle')}
           >
@@ -308,6 +366,7 @@ export default function HomePage() {
           {/* Move Around Transport Tool Link */}
           <Link
             to="/move-around"
+            onClick={() => trackEvent('ui_click', { button_name: 'header_move_around', location: 'home_header' })}
             className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
             title="Move Around Morocco — Taxi prices, ride apps & city transit"
           >
@@ -318,6 +377,7 @@ export default function HomePage() {
           <button
             type="button"
             onClick={() => {
+              trackEvent('ui_click', { button_name: 'header_saved', location: 'home_header' });
               setHasOpenedFavorites(true);
               setFavoritesOpen(true);
             }}
@@ -365,7 +425,7 @@ export default function HomePage() {
             transition={{ duration: 0.45, delay: 0.16, ease: 'easeOut' }}
             className="mt-4 sm:mt-5 w-full relative z-30"
           >
-            <HomeSearchBar onSelectCity={(cityId) => handleCitySelect(cityId)} />
+            <HomeSearchBar onSelectCity={(cityId) => handleCitySelect(cityId, 'search')} />
           </motion.div>
 
           <motion.div
@@ -442,15 +502,17 @@ export default function HomePage() {
                     href={lp(`/finder/${toFinderCitySlug(c.id)}/${selectedCategory || 'food'}`)}
                     onMouseEnter={() => {
                       prefetchExplorePage();
+                      prefetchResultPage();
                       if (selectedCategory) prefetchCityListingsLazy(c.id, selectedCategory);
                     }}
                     onFocus={() => {
                       prefetchExplorePage();
+                      prefetchResultPage();
                       if (selectedCategory) prefetchCityListingsLazy(c.id, selectedCategory);
                     }}
                     onClick={(e) => {
                       e.preventDefault();
-                      handleCitySelect(c.id);
+                      handleCitySelect(c.id, 'quick_bar');
                     }}
                     className={`px-2.5 py-1 sm:px-3 sm:py-1 rounded-xl sm:rounded-full text-xs font-sans transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                       isSelected
@@ -468,7 +530,14 @@ export default function HomePage() {
               {/* Expand all 31 cities button */}
               <button
                 type="button"
-                onClick={() => setShowAllCities(!showAllCities)}
+                onClick={() => {
+                  trackEvent('ui_click', {
+                    button_name: 'toggle_more_cities',
+                    location: 'home_city_bar',
+                    action: showAllCities ? 'close' : 'open',
+                  });
+                  setShowAllCities(!showAllCities);
+                }}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-xl sm:rounded-full text-xs font-sans font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   showAllCities
                     ? 'bg-[#5E6D3B] text-white shadow-xs'
@@ -548,7 +617,14 @@ export default function HomePage() {
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setSelectedRegion(tab.id as any)}
+                          onClick={() => {
+                            trackEvent('ui_click', {
+                              button_name: 'region_tab',
+                              location: 'city_explorer',
+                              action: tab.id,
+                            });
+                            setSelectedRegion(tab.id as any);
+                          }}
                           className={`px-3 py-1.5 rounded-xl text-xs font-sans whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                             isActive
                               ? 'bg-[#5E6D3B] text-white font-semibold shadow-xs'
@@ -577,7 +653,7 @@ export default function HomePage() {
                           href={lp(`/finder/${toFinderCitySlug(c.id)}/${selectedCategory || 'food'}`)}
                           onClick={(e) => {
                             e.preventDefault();
-                            handleCitySelect(c.id);
+                            handleCitySelect(c.id, 'explorer');
                             setShowAllCities(false);
                           }}
                           className={`group flex items-center justify-between p-2.5 rounded-2xl border transition-all duration-150 cursor-pointer ${
@@ -712,6 +788,7 @@ export default function HomePage() {
                     onMouseEnter={() => {
                       setHoveredCategory(cat.id);
                       prefetchExplorePage();
+                      prefetchResultPage();
                       if (selectedCity) prefetchCityListingsLazy(selectedCity, cat.id);
                     }}
                     onMouseLeave={() => {
@@ -720,6 +797,7 @@ export default function HomePage() {
                     onFocus={() => {
                       setHoveredCategory(cat.id);
                       prefetchExplorePage();
+                      prefetchResultPage();
                       if (selectedCity) prefetchCityListingsLazy(selectedCity, cat.id);
                     }}
                     onBlur={() => {
@@ -804,11 +882,61 @@ export default function HomePage() {
                 );
               })}
             </div>
+
+            {/* Quiet Optional Quiz Invite Row (browse-first flow) */}
+            <div className="mt-4 sm:mt-5 pt-3.5 border-t border-[#E6DCCB]/85 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xs sm:text-[13px] font-sans text-[#615B52]">
+              <span className="font-medium text-[#1F241D]">
+                {selectedCity
+                  ? t('home.quizInviteCityLabel', {
+                      city: cities.find((c: any) => c.id === selectedCity)?.name || selectedCity,
+                      defaultValue: `Quick quiz for ${cities.find((c: any) => c.id === selectedCity)?.name || selectedCity}:`,
+                    })
+                  : `${t('home.quizInviteLabel', { defaultValue: 'Not sure what to pick?' })} ${t('home.quizInvitePrefix', { defaultValue: 'Take a quick quiz:' })}`}
+              </span>
+              <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                {CATEGORY_DEFS.map((cat, idx) => {
+                  const quizCityId = selectedCity || 'marrakech';
+                  const quizHref = lp(`/finder/${toFinderCitySlug(quizCityId)}/${cat.id}?start=quiz`);
+                  return (
+                    <span key={`quiz-${cat.id}`} className="inline-flex items-center gap-2">
+                      {idx > 0 && (
+                        <span aria-hidden="true" className="text-[#C8B9A4]">
+                          ·
+                        </span>
+                      )}
+                      <a
+                        href={quizHref}
+                        onMouseEnter={() => {
+                          prefetchExplorePage();
+                          prefetchCityListingsLazy(quizCityId, cat.id);
+                        }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          prefetchCityListingsLazy(quizCityId, cat.id);
+                          goFinder(quizCityId, cat.id, 'quiz');
+                        }}
+                        className="font-semibold text-[#5E6D3B] hover:text-[#3E4925] underline decoration-[#5E6D3B]/35 underline-offset-4 hover:decoration-[#5E6D3B] transition-colors whitespace-nowrap shrink-0 min-h-[36px] inline-flex items-center cursor-pointer"
+                      >
+                        {t(`home.categories.${cat.id}.title`)}
+                      </a>
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 pb-10">
+        {/* Playful 3-slot Spin My Morocco reel bar */}
+        <SpinMyMoroccoStrip
+          selectedCityId={selectedCity}
+          onLaunchFinder={(cityId, categoryId, startMode = 'browse') =>
+            goFinder(cityId, categoryId, startMode)
+          }
+        />
+
         {/* Why Travelers Check Moroccan Mate First — Tactile Olive & Sand Bento Strip with Peeking 3D Clay Camels */}
         <section
           aria-labelledby="home-trust-heading"

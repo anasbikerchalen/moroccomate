@@ -91,7 +91,49 @@ export interface TransportPrice {
   /** Extra note on night tariffs, luggage fees, or negotiation */
   priceNote?: string;
   nightSurchargeNote?: string;
+  /** Typical night surcharge % (e.g. 50 after 20:00) */
+  nightSurchargePercent?: number;
+  /** Typical night fare range in MAD */
+  nightMin?: number;
+  nightMax?: number;
+  /** Above this MAD amount, a driver quote is likely overpriced */
+  fairPriceThresholdMad?: number;
 }
+
+export interface TaxiFareCheck {
+  /** Fair daytime range for a direct ride (MAD) */
+  dayFairMinMad: number;
+  dayFairMaxMad: number;
+  /** Fair nighttime range after ~20:00 (MAD) */
+  nightFairMinMad: number;
+  nightFairMaxMad: number;
+  /** Above this price, flag as likely overcharge (day / night) */
+  overchargeDayMad?: number;
+  overchargeNightMad?: number;
+  /** Official fixed government rate if any (e.g. airport arrivals) */
+  officialFixedMad?: number;
+  note?: string;
+}
+
+export interface DriverCardPhrases {
+  /** Short destination name in French for the driver */
+  destinationFrench: string;
+  /** Short destination name in Moroccan Arabic / Darija script */
+  destinationArabic: string;
+  /** Optional phonetic spelling so tourists can say it out loud */
+  destinationPhonetic?: string;
+  /** Nearest car-accessible gate or landmark in French */
+  nearestGateFrench?: string;
+  /** Nearest car-accessible gate or landmark in Arabic */
+  nearestGateArabic?: string;
+  /** Custom polite meter phrase (if different from default) */
+  meterPhraseFrench?: string;
+  meterPhraseArabic?: string;
+  /** Helpful short landmark cue for the driver */
+  landmarkTipFrench?: string;
+}
+
+export type LuggageFit = 'hand-bag' | 'cabin' | 'large-suitcases';
 
 export interface TransportGuideStep {
   stepNumber: number;
@@ -136,6 +178,16 @@ export interface TransportOptionItem {
   advices?: TransportAdvice[];
   /** Booking or official timetable link if applicable */
   bookingUrl?: string;
+  /** Optional button label for bookingUrl (e.g. "Book private transfer") */
+  bookingLabel?: string;
+  /** Mark affiliate partner links so UI adds rel="sponsored nofollow" */
+  isAffiliate?: boolean;
+  /** Max passengers comfortably fitting in this option (e.g. 3 for petit taxi) */
+  maxPassengers?: number;
+  /** Luggage suitability for day/night & group filter */
+  luggageFit?: LuggageFit;
+  /** True when option works well for 4+ people or families with bags */
+  recommendedForGroups?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -213,6 +265,15 @@ export interface NeighborhoodRoute {
   advices?: TransportAdvice[];
   /** Extra notes tailored by destination category if needed */
   categoryNotes?: Partial<Record<PlaceCategory, string>>;
+  /** True when route starts/ends at an airport, train station, bus hub, or port */
+  isHubRoute?: boolean;
+  hubType?: 'airport' | 'train-station' | 'bus-terminal' | 'port';
+  /** Data powering the "Am I Paying Too Much?" Fair Price Checker */
+  taxiFareCheck?: TaxiFareCheck;
+  /** Ready-to-show French & Arabic text for the "Show to the Driver" card */
+  driverCard?: DriverCardPhrases;
+  /** Short hint explaining when a private transfer is better (e.g. "4+ guests or late night") */
+  privateTransferRecommendedWhen?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -270,6 +331,10 @@ export interface MoveAroundResolution {
   guides: TransportGuideStep[];
   advices: TransportAdvice[];
   cityProfile?: CityTransportProfile;
+  /** Optional route-level fair price checker thresholds */
+  taxiFareCheck?: TaxiFareCheck;
+  /** Optional route-level French & Arabic phrases for the driver card */
+  driverCard?: DriverCardPhrases;
   /** True when the route has no filled entries yet */
   isEmptyDraft: boolean;
 }

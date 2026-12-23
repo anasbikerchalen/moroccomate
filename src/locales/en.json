@@ -164,6 +164,35 @@
       "things-to-do": "Monuments, hikes & local secrets—no scams.",
       "shopping": "Real crafts & fair prices—skip tourist markups."
     },
+    "spinner": {
+      "kicker": "Spin My Morocco",
+      "subtitle": "Lock what you want, spin the rest, and print a real finder pass.",
+      "slotCity": "City",
+      "slotCategory": "Category",
+      "slotVibe": "Vibe",
+      "lockSlot": "Lock {{slot}}",
+      "unlockSlot": "Unlock {{slot}}",
+      "spinCta": "Surprise Me",
+      "spinAgain": "Spin Again",
+      "spinning": "Spinning...",
+      "hintIdle": "Tip: lock Marrakech (or any reel) and keep spinning for fresh ideas.",
+      "passKicker": "Matched Finder Pass",
+      "passCta": "Open Finder",
+      "passQuizCta": "Start Quiz",
+      "spinCount": "Spin #{{count}}",
+      "loadingSpots": "Matching real local spots...",
+      "realPicksLabel": "Real picks inside:",
+      "freeEntry": "Free Entry",
+      "perPerson": "MAD/person",
+      "perNight": "MAD/night",
+      "madSuffix": "MAD",
+      "vibeFallback": {
+        "top-picks": "Top Highlights",
+        "hidden-gems": "Hidden Gems",
+        "first-time": "First-Time Picks",
+        "local-favorites": "Local Favorites"
+      }
+    },
     "regions": {
       "all": "All (31)",
       "imperial": "🏰 Imperial & Heritage",
@@ -231,7 +260,10 @@
         }
       ]
     },
-    "pickCityForCategory": "Now pick a city for {{category}}"
+    "pickCityForCategory": "Now pick a city for {{category}}",
+    "quizInviteLabel": "Not sure what to pick?",
+    "quizInvitePrefix": "Take a quick quiz:",
+    "quizInviteCityLabel": "Quick quiz for {{city}}:"
   },
   "finder": {
     "title": "Finder",
@@ -245,6 +277,10 @@
     "placesFoundIn": "Places we found for you in",
     "handpickedFor": "Handpicked for",
     "handpickedFromQuiz": "Handpicked from your quiz",
+    "curatedPlaces": "Curated local places",
+    "quizBannerTitle": "Not sure where to start?",
+    "quizBannerBody": "Answer a few quick questions and we will sort the best matches first.",
+    "quizBannerCta": "Take the quick quiz",
     "placesCount": "{{count}} places",
     "peopleAlsoSearchFor": "People Also Search For:",
     "oneActive": "1 Active",
@@ -281,6 +317,9 @@
     "showMorePlaces": "Show 5 More Places",
     "showingCountOf": "Showing {{shown}} of {{total}} curated places",
     "retakeQuiz": "Not finding what you want? Retake the quiz",
+    "retakeQuizTitle": "Not finding what you want?",
+    "retakeQuizBody": "Adjust your preferences in under a minute and reorder every spot in {{city}} around what matters to you.",
+    "retakeQuizCta": "Retake the quiz",
     "chooseDestinationCity": "Choose Destination City",
     "clickToEditAnswer": "Click to change quiz answer",
     "safetyScore": "Safety {{score}}/5",
@@ -385,7 +424,9 @@
     "singleSelectAutoHint": "Tap one to continue automatically",
     "skipStep": "Skip",
     "continueSelected": "Continue ({{count}})",
-    "seeClosestMatches": "See closest matches"
+    "seeClosestMatches": "See closest matches",
+    "skipAllLabel": "Prefer to browse on your own?",
+    "seeAllPlaces": "See all places"
   },
   "subcategory": {
     "backToFinder": "Back to Finder",

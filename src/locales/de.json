@@ -164,6 +164,35 @@
       "things-to-do": "Highlights, Touren & Geheimtipps ohne Abzocke.",
       "shopping": "Echtes Handwerk zu fairen Preisen statt Aufschlag."
     },
+    "spinner": {
+      "kicker": "Dreh mein Marokko",
+      "subtitle": "Sperre einen Wunsch, dreh den Rest und erhalte deinen Pass.",
+      "slotCity": "Stadt",
+      "slotCategory": "Kategorie",
+      "slotVibe": "Stimmung",
+      "lockSlot": "{{slot}} sperren",
+      "unlockSlot": "{{slot}} entsperren",
+      "spinCta": "Überrasch mich",
+      "spinAgain": "Nochmal drehen",
+      "spinning": "Dreht...",
+      "hintIdle": "Tipp: Sperre Marrakesch und drehe weiter für neue Ideen.",
+      "passKicker": "Dein Treffer-Pass",
+      "passCta": "Finder öffnen",
+      "passQuizCta": "Quiz starten",
+      "spinCount": "Dreh #{{count}}",
+      "loadingSpots": "Echte Orte werden geladen...",
+      "realPicksLabel": "Echte Tipps drin:",
+      "freeEntry": "Eintritt frei",
+      "perPerson": "MAD/Person",
+      "perNight": "MAD/Nacht",
+      "madSuffix": "MAD",
+      "vibeFallback": {
+        "top-picks": "Top-Highlights",
+        "hidden-gems": "Geheimtipps",
+        "first-time": "Erste Reise",
+        "local-favorites": "Lokale Favoriten"
+      }
+    },
     "regions": {
       "all": "Alle (31)",
       "imperial": "🏰 Königsstädte & Kultur",
@@ -231,7 +260,10 @@
         }
       ]
     },
-    "pickCityForCategory": "Wähle jetzt eine Stadt für {{category}}"
+    "pickCityForCategory": "Wähle jetzt eine Stadt für {{category}}",
+    "quizInviteLabel": "Nicht sicher, was passt?",
+    "quizInvitePrefix": "Mach ein kurzes Quiz:",
+    "quizInviteCityLabel": "Kurzes Quiz für {{city}}:"
   },
   "finder": {
     "title": "Finder",
@@ -245,6 +277,10 @@
     "placesFoundIn": "Passende Orte für dich in",
     "handpickedFor": "Ausgewählt für",
     "handpickedFromQuiz": "Ausgewählt nach deinem Quiz",
+    "curatedPlaces": "Ausgewählte Orte vor Ort",
+    "quizBannerTitle": "Nicht sicher, wo du anfangen sollst?",
+    "quizBannerBody": "Beantworte ein paar kurze Fragen und wir sortieren die besten Treffer zuerst.",
+    "quizBannerCta": "Kurzes Quiz starten",
     "placesCount": "{{count}} Orte",
     "peopleAlsoSearchFor": "Beliebte Suchen:",
     "oneActive": "1 aktiv",
@@ -281,6 +317,9 @@
     "showMorePlaces": "5 weitere Orte anzeigen",
     "showingCountOf": "Zeige {{shown}} von {{total}} kuratierten Orten",
     "retakeQuiz": "Nicht das Richtige dabei? Quiz neu starten",
+    "retakeQuizTitle": "Nicht das Richtige dabei?",
+    "retakeQuizBody": "Passe deine Wünsche in unter einer Minute an und sortiere alle Orte in {{city}} passend für dich.",
+    "retakeQuizCta": "Quiz neu starten",
     "chooseDestinationCity": "Reiseziel wählen",
     "clickToEditAnswer": "Klicken, um Antwort zu ändern",
     "safetyScore": "Sicherheit {{score}}/5",
@@ -385,7 +424,9 @@
     "singleSelectAutoHint": "Tippe auf eine Option, um automatisch fortzufahren",
     "skipStep": "Überspringen",
     "continueSelected": "Weiter ({{count}})",
-    "seeClosestMatches": "Ähnlichste ansehen"
+    "seeClosestMatches": "Ähnlichste ansehen",
+    "skipAllLabel": "Lieber selbst stöbern?",
+    "seeAllPlaces": "Alle Orte ansehen"
   },
   "subcategory": {
     "backToFinder": "Zurück zum Finder",

@@ -34,6 +34,7 @@ import {
   splitTextToBullets,
   TransportGraphicFrame,
 } from './transportGraphics';
+import DriverCardDialog from './DriverCardDialog';
 
 interface MoveAroundResultPanelProps {
   resolution: MoveAroundResolution;
@@ -192,6 +193,7 @@ export const MoveAroundResultPanel: React.FC<MoveAroundResultPanelProps> = ({
     '';
 
   const [activeOptionTab, setActiveOptionTab] = useState<string>(recommendedId);
+  const [driverCardOpen, setDriverCardOpen] = useState(false);
 
   useEffect(() => {
     setActiveOptionTab(recommendedId);
@@ -249,6 +251,8 @@ export const MoveAroundResultPanel: React.FC<MoveAroundResultPanelProps> = ({
   const effectiveTab = resolution.options.some((o) => o.id === activeOptionTab)
     ? activeOptionTab
     : recommendedId;
+
+  const activeOption = resolution.options.find((o) => o.id === effectiveTab);
 
   return (
     <div className="space-y-8">
@@ -583,17 +587,41 @@ export const MoveAroundResultPanel: React.FC<MoveAroundResultPanelProps> = ({
                       <h5 className="font-display text-2xl sm:text-[26px] font-semibold text-[#173042] leading-tight">
                         {option.label}
                       </h5>
-                      {option.bookingUrl && (
-                        <a
-                          href={option.bookingUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#C85A32] hover:underline whitespace-nowrap"
-                        >
-                          <span>Official timetable</span>
-                          <ArrowUpRight weight="bold" className="w-3.5 h-3.5" />
-                        </a>
-                      )}
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {(option.mode === 'petit-taxi' ||
+                          option.mode === 'grand-taxi' ||
+                          option.mode === 'ride-app' ||
+                          option.mode === 'private-transfer') && (
+                          <button
+                            type="button"
+                            onClick={() => setDriverCardOpen(true)}
+                            className="min-h-[40px] inline-flex items-center gap-1.5 rounded-full bg-[#173042] hover:bg-[#0F2230] px-4 py-2 text-xs font-bold text-white transition-colors whitespace-nowrap cursor-pointer"
+                          >
+                            <Taxi weight="duotone" className="w-4 h-4 text-[#F4D9C6]" />
+                            <span>Show to driver</span>
+                          </button>
+                        )}
+                        {option.bookingUrl && (
+                          <a
+                            href={option.bookingUrl}
+                            target="_blank"
+                            rel={
+                              option.isAffiliate
+                                ? 'sponsored nofollow noopener noreferrer'
+                                : 'noopener noreferrer'
+                            }
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#C85A32] hover:underline whitespace-nowrap"
+                          >
+                            <span>
+                              {option.bookingLabel ||
+                                (option.mode === 'private-transfer'
+                                  ? 'Book transfer'
+                                  : 'Official timetable')}
+                            </span>
+                            <ArrowUpRight weight="bold" className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -919,6 +947,13 @@ export const MoveAroundResultPanel: React.FC<MoveAroundResultPanelProps> = ({
           )}
         </div>
       )}
+
+      <DriverCardDialog
+        open={driverCardOpen}
+        onOpenChange={setDriverCardOpen}
+        resolution={resolution}
+        activeOption={activeOption}
+      />
     </div>
   );
 };

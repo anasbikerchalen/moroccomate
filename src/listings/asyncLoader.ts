@@ -63,7 +63,9 @@ function extractArray(mod: Record<string, any>): any[] {
 }
 
 function getCacheKey(city: string, focus?: string | null) {
-  return `${(city || 'marrakech').toLowerCase()}:${normalizeFocus(focus)}`;
+  const raw = (city || 'marrakech').toLowerCase();
+  const mapped = CITY_TO_LISTING_KEY_MAP[raw] || raw;
+  return `${mapped}:${normalizeFocus(focus)}`;
 }
 
 /** Instant synchronous lookup when a city + category was already prefetched. */

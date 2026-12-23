@@ -89,11 +89,47 @@ const MEDINA_QUARTERS = new Set([
   'sidi youssef ben ali',
 ]);
 
+export type ArrivalHubKind = 'airport' | 'train-station';
+
+export function getArrivalHubKind(name?: string): ArrivalHubKind | undefined {
+  const key = normalizeKey(name);
+  if (!key) return undefined;
+  if (key.includes('airport') || key.includes('aeroport') || key === 'rak') {
+    return 'airport';
+  }
+  if (key.includes('train station') || key.includes('gare oncf') || key.includes('gare de')) {
+    return 'train-station';
+  }
+  return undefined;
+}
+
 export function getNeighborhoodArtwork(neighborhood?: string): {
   src: string;
-  districtType: 'Medina Quarter' | 'Modern Avenue & Garden' | 'Oasis & Outer District';
+  districtType:
+    | 'Airport & Train Station'
+    | 'Medina Quarter'
+    | 'Modern Avenue & Garden'
+    | 'Oasis & Outer District';
   shortCue: string;
+  hubKind?: ArrivalHubKind;
 } {
+  const hubKind = getArrivalHubKind(neighborhood);
+  if (hubKind === 'airport') {
+    return {
+      src: villeNouvelleImg,
+      districtType: 'Airport & Train Station',
+      shortCue: 'Flights · RAK arrivals',
+      hubKind: 'airport',
+    };
+  }
+  if (hubKind === 'train-station') {
+    return {
+      src: villeNouvelleImg,
+      districtType: 'Airport & Train Station',
+      shortCue: 'ONCF rail · Avenue Hassan II',
+      hubKind: 'train-station',
+    };
+  }
   const key = normalizeKey(neighborhood);
   if (key.includes('palmeraie')) {
     return {

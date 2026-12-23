@@ -11,7 +11,6 @@ import { getSubCategoryQuestions, CATEGORY_QUESTIONS } from '../../data/explore/
 import { ExploreCategory, ThingsToDoSubCategory } from '../../types';
 import { getCachedCityListings, loadCityListings } from '../../listings/asyncLoader';
 import { prefetchResultPage } from '../../utils/prefetch';
-import CategoryQuiz from './CategoryQuiz';
 import type { ExploreView } from '../../state/exploreStore';
 import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../../utils/localeRouting';
@@ -20,7 +19,8 @@ import { CATEGORY_LABELS_I18N, type BrowseSegment } from '../../data/seo/i18nSeo
 import { getSearchIntent } from '../../data/seo/searchIntents';
 import { buildBrowseSeo, buildFinderHubSeo, buildSearchIntentSeo } from '../../data/seo/seoEngine';
 
-// Lazy-load non-quiz sibling views so opening a quiz never downloads ResultPage, DetailView, or the 4.5 MB all-Morocco registry upfront
+// Lazy-load finder views so browse-first navigation never downloads CategoryQuiz + 60+ images, and vice versa
+const CategoryQuiz = lazy(() => import('./CategoryQuiz'));
 const CategoryListing = lazy(() => import('./CategoryListing'));
 const ResultPage = lazy(() => import('./ResultPage'));
 const DetailView = lazy(() => import('./DetailView'));

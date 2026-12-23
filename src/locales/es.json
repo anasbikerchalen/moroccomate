@@ -164,6 +164,35 @@
       "things-to-do": "Monumentos, rutas y planes locales sin estafas.",
       "shopping": "Artesanía real y precios justos sin sobrecargos."
     },
+    "spinner": {
+      "kicker": "Gira mi Marruecos",
+      "subtitle": "Bloquea una opción, gira el resto y saca un pase real.",
+      "slotCity": "Ciudad",
+      "slotCategory": "Categoría",
+      "slotVibe": "Plan",
+      "lockSlot": "Bloquear {{slot}}",
+      "unlockSlot": "Desbloquear {{slot}}",
+      "spinCta": "Sorpréndeme",
+      "spinAgain": "Girar otra vez",
+      "spinning": "Girando...",
+      "hintIdle": "Consejo: bloquea Marrakech y sigue girando para nuevas ideas.",
+      "passKicker": "Pase de exploración",
+      "passCta": "Abrir buscador",
+      "passQuizCta": "Hacer test",
+      "spinCount": "Giro n.º {{count}}",
+      "loadingSpots": "Buscando sitios reales...",
+      "realPicksLabel": "Opciones reales:",
+      "freeEntry": "Entrada gratis",
+      "perPerson": "MAD/persona",
+      "perNight": "MAD/noche",
+      "madSuffix": "MAD",
+      "vibeFallback": {
+        "top-picks": "Imprescindibles",
+        "hidden-gems": "Joyas ocultas",
+        "first-time": "Primera vez",
+        "local-favorites": "Favoritos locales"
+      }
+    },
     "regions": {
       "all": "Todos (31)",
       "imperial": "🏰 Imperiales e Historia",
@@ -231,7 +260,10 @@
         }
       ]
     },
-    "pickCityForCategory": "Ahora elige una ciudad para {{category}}"
+    "pickCityForCategory": "Ahora elige una ciudad para {{category}}",
+    "quizInviteLabel": "¿No sabes qué elegir?",
+    "quizInvitePrefix": "Haz un test rápido:",
+    "quizInviteCityLabel": "Test rápido para {{city}}:"
   },
   "finder": {
     "title": "Buscador",
@@ -245,6 +277,10 @@
     "placesFoundIn": "Lugares encontrados para ti en",
     "handpickedFor": "Seleccionado para",
     "handpickedFromQuiz": "Seleccionado según tu test",
+    "curatedPlaces": "Lugares locales seleccionados",
+    "quizBannerTitle": "¿No sabes por dónde empezar?",
+    "quizBannerBody": "Responde unas preguntas rápidas y ordenaremos las mejores opciones primero.",
+    "quizBannerCta": "Hacer el test rápido",
     "placesCount": "{{count}} lugares",
     "peopleAlsoSearchFor": "La gente también busca:",
     "oneActive": "1 activo",
@@ -281,6 +317,9 @@
     "showMorePlaces": "Mostrar 5 lugares más",
     "showingCountOf": "Mostrando {{shown}} de {{total}} lugares seleccionados",
     "retakeQuiz": "¿No encuentras lo que buscas? Repetir el test",
+    "retakeQuizTitle": "¿No encuentras lo que buscas?",
+    "retakeQuizBody": "Ajusta tus preferencias en menos de un minuto y ordena todos los lugares en {{city}} según lo que te importa.",
+    "retakeQuizCta": "Repetir el test",
     "chooseDestinationCity": "Elegir ciudad de destino",
     "clickToEditAnswer": "Pulsa para cambiar esta respuesta",
     "safetyScore": "Seguridad {{score}}/5",
@@ -385,7 +424,9 @@
     "singleSelectAutoHint": "Toca una opción para continuar automáticamente",
     "skipStep": "Saltar",
     "continueSelected": "Continuar ({{count}})",
-    "seeClosestMatches": "Ver más cercanas"
+    "seeClosestMatches": "Ver más cercanas",
+    "skipAllLabel": "¿Prefieres explorar por tu cuenta?",
+    "seeAllPlaces": "Ver todos los lugares"
   },
   "subcategory": {
     "backToFinder": "Volver al buscador",

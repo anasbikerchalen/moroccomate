@@ -36,6 +36,7 @@ import {
 import MoveAroundResultPanel from '../components/move-around/MoveAroundResultPanel';
 import NeighborhoodCommandPicker from '../components/move-around/NeighborhoodCommandPicker';
 import {
+  getArrivalHubKind,
   splitTextToBullets,
   TRANSPORT_ARTWORK,
   TransportGraphicFrame,
@@ -93,6 +94,15 @@ export default function MoveAroundPage() {
   const isCityPage = Boolean(matchedSlugProfile);
   const cityId = matchedSlugProfile?.cityId || defaultCityId;
   const neighborhoods = useMemo(() => getNeighborhoodsForCity(cityId), [cityId]);
+  const airportHub = useMemo(
+    () => neighborhoods.find((n) => getArrivalHubKind(n) === 'airport'),
+    [neighborhoods]
+  );
+  const trainHub = useMemo(
+    () => neighborhoods.find((n) => getArrivalHubKind(n) === 'train-station'),
+    [neighborhoods]
+  );
+  const hasArrivalHubs = Boolean(airportHub || trainHub);
 
   const initialDest = searchParams.get('to') || 'Jemaa el-Fna';
   const initialFrom =
@@ -193,6 +203,15 @@ export default function MoveAroundPage() {
       return;
     }
     navigate(`/move-around/${nextValue}`);
+  };
+
+  const handleSelectArrivalHub = (hubName: string, targetOverride?: string) => {
+    setFromNeighborhood(hubName);
+    if (targetOverride) {
+      setToNeighborhood(targetOverride);
+    } else if (toNeighborhood === hubName) {
+      setToNeighborhood(neighborhoods.includes('Jemaa el-Fna') ? 'Jemaa el-Fna' : neighborhoods[0]);
+    }
   };
 
   return (
@@ -307,7 +326,7 @@ export default function MoveAroundPage() {
                   <option value="morocco">All Morocco (Overview)</option>
                   {cities.map((c) => (
                     <option key={c.cityId} value={c.cityId}>
-                      {c.cityName} (Live · 24 quarters)
+                      {c.cityName} (Live · 24 quarters + 2 hubs)
                     </option>
                   ))}
                 </select>
@@ -348,68 +367,151 @@ export default function MoveAroundPage() {
           </div>
         </section>
 
-        {/* Suggested Transport Blog Guide for Selected City (e.g. Marrakech) */}
-        {suggestedTransportGuides.length > 0 && (
-          <section
-            aria-label={`Suggested ${cityName} transport guide`}
-            className="rounded-2xl border border-[#DFD2BC] bg-[#FFFDF9] px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_rgba(80,55,35,0.04)]"
-          >
-            {(() => {
-              const primaryGuide = suggestedTransportGuides[0];
-              const loc = getLocalizedArticleContent(primaryGuide, lang);
-              return (
-                <>
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF3EA] border border-[#E5D9C5] flex items-center justify-center shrink-0 mt-0.5">
-                      <AirplaneTilt weight="duotone" className="w-5 h-5 text-[#C85A32]" />
-                    </div>
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E5B37]">
-                        <span className="inline-flex items-center gap-1">
-                          <BookOpenText weight="duotone" className="w-3.5 h-3.5 text-[#C85A32]" />
-                          <span>Suggested {cityName} Transport Guide</span>
+        {/* Section 2: Open Architectural Route Selector (Standout Arrival Hubs + cmdk Command Pickers + Radix Tabs) */}
+        <section id="route-planner" aria-label="Route Planner" className="space-y-6 scroll-mt-24">
+          {/* Standout Airport & Train Station Shortcut Bar */}
+          {hasArrivalHubs && (
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C85A32]">
+                  Arriving or Leaving? Start from a Main Hub
+                </p>
+                <span className="text-xs text-[#625950]">
+                  One tap to check taxi rates, shuttle bus & transfers
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-3">
+                {airportHub && (() => {
+                  const isActive = fromNeighborhood === airportHub || toNeighborhood === airportHub;
+                  const isOrigin = fromNeighborhood === airportHub;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArrivalHub(airportHub)}
+                      className={cn(
+                        'group relative text-left rounded-2xl border p-4 flex items-center gap-3.5 transition-all cursor-pointer',
+                        isActive
+                          ? 'bg-[#FDF0EA] border-[#C85A32] shadow-[0_8px_22px_rgba(200,90,50,0.14)]'
+                          : 'bg-[#FFFDF9] border-[#DFD2BC] hover:border-[#C85A32]/70 hover:bg-[#FAF3EA]'
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          'w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border transition-colors',
+                          isActive
+                            ? 'bg-[#C85A32] border-[#C85A32] text-white'
+                            : 'bg-[#FDF0EA] border-[#E5B8A6] text-[#C85A32]'
+                        )}
+                      >
+                        <AirplaneTilt weight="duotone" className="w-6 h-6" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C85A32]">
+                            Airport
+                          </span>
+                          {isActive && (
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#B24D27]">
+                              {isOrigin ? 'Selected · From' : 'Selected · To'}
+                            </span>
+                          )}
+                        </div>
+                        <span className="block font-display text-lg font-semibold text-[#173042] truncate">
+                          {airportHub}
                         </span>
-                        <span aria-hidden="true" className="text-[#C8BFB2]">·</span>
-                        <span className="text-[#625950] font-semibold">
-                          {primaryGuide.readTimeMinutes} min read
+                        <span className="block text-xs text-[#5E5448] truncate">
+                          Official taxi · Line 19 bus · Private transfer
                         </span>
                       </div>
-                      <h2 className="font-display text-lg sm:text-xl font-semibold text-[#173042] leading-snug">
-                        {loc.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-[#5E5448] leading-snug line-clamp-2">
-                        {loc.deck}
-                      </p>
-                    </div>
-                  </div>
+                    </button>
+                  );
+                })()}
 
-                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <LocalizedLink
-                      to={`/blog/${primaryGuide.slug}`}
-                      className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C85A32] hover:bg-[#B24D27] text-xs font-bold text-white transition-colors whitespace-nowrap"
+                {trainHub && (() => {
+                  const isActive = fromNeighborhood === trainHub || toNeighborhood === trainHub;
+                  const isOrigin = fromNeighborhood === trainHub;
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArrivalHub(trainHub)}
+                      className={cn(
+                        'group relative text-left rounded-2xl border p-4 flex items-center gap-3.5 transition-all cursor-pointer',
+                        isActive
+                          ? 'bg-[#EDF5F0] border-[#1F4B34] shadow-[0_8px_22px_rgba(31,75,52,0.12)]'
+                          : 'bg-[#FFFDF9] border-[#DFD2BC] hover:border-[#1F4B34]/70 hover:bg-[#F3F8F5]'
+                      )}
                     >
-                      <span>Read Airport Guide</span>
-                      <ArrowRight weight="bold" className="w-3.5 h-3.5 rtl:rotate-180" />
-                    </LocalizedLink>
-                    <LocalizedLink
-                      to={`/blog?city=${encodeURIComponent(cityId)}&desk=transport`}
-                      className="min-h-[40px] inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[#DFD2BC] bg-[#FAF7F2] hover:border-[#C85A32]/60 text-xs font-semibold text-[#173042] transition-colors whitespace-nowrap"
-                    >
-                      <span>All {cityName} Transport</span>
-                    </LocalizedLink>
-                  </div>
-                </>
-              );
-            })()}
-          </section>
-        )}
+                      <span
+                        className={cn(
+                          'w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border transition-colors',
+                          isActive
+                            ? 'bg-[#1F4B34] border-[#1F4B34] text-white'
+                            : 'bg-[#EDF5F0] border-[#B9D3C3] text-[#1F4B34]'
+                        )}
+                      >
+                        <Train weight="duotone" className="w-6 h-6" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1F4B34]">
+                            Train Station
+                          </span>
+                          {isActive && (
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#1F4B34]">
+                              {isOrigin ? 'Selected · From' : 'Selected · To'}
+                            </span>
+                          )}
+                        </div>
+                        <span className="block font-display text-lg font-semibold text-[#173042] truncate">
+                          {trainHub}
+                        </span>
+                        <span className="block text-xs text-[#5E5448] truncate">
+                          ONCF trains · Metered taxis · Supratours
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })()}
 
-        {/* Section 2: Open Architectural Route Selector (cmdk Command Pickers + Radix Tabs) */}
-        <section aria-label="Route Planner" className="space-y-5">
+                {airportHub && trainHub && (() => {
+                  const isLinkActive =
+                    (fromNeighborhood === airportHub && toNeighborhood === trainHub) ||
+                    (fromNeighborhood === trainHub && toNeighborhood === airportHub);
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArrivalHub(airportHub, trainHub)}
+                      className={cn(
+                        'rounded-2xl border px-4 py-3.5 flex sm:flex-col items-center justify-center gap-1.5 text-center transition-colors cursor-pointer sm:col-span-2 lg:col-span-1 lg:min-w-[144px]',
+                        isLinkActive
+                          ? 'bg-[#173042] border-[#173042] text-white'
+                          : 'bg-[#FFFDF9] border-[#DFD2BC] text-[#173042] hover:border-[#173042]/60 hover:bg-[#FAF7F2]'
+                      )}
+                    >
+                      <ArrowsLeftRight weight="bold" className="w-4 h-4 shrink-0" />
+                      <span className="text-xs font-bold whitespace-nowrap">
+                        Airport ↔ Train
+                      </span>
+                      <span
+                        className={cn(
+                          'text-[11px] whitespace-nowrap hidden sm:inline',
+                          isLinkActive ? 'text-white/80' : 'text-[#625950]'
+                        )}
+                      >
+                        Direct transfer
+                      </span>
+                    </button>
+                  );
+                })()}
+              </div>
+            </div>
+          )}
+
           {/* From -> Swap -> To Station Pickers */}
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-end">
             <NeighborhoodCommandPicker
-              label="From Quarter"
+              label="From — Hub or Quarter"
               value={fromNeighborhood}
               options={neighborhoods}
               onChange={setFromNeighborhood}
@@ -429,7 +531,7 @@ export default function MoveAroundPage() {
             </div>
 
             <NeighborhoodCommandPicker
-              label="To Quarter"
+              label="To — Hub or Quarter"
               value={toNeighborhood}
               options={neighborhoods}
               onChange={setToNeighborhood}
@@ -733,6 +835,12 @@ export default function MoveAroundPage() {
                   <dl className="border-y border-[#DFD2BC] divide-y divide-[#E5D9C5]">
                     {cityProfile.hubs.map((hub) => {
                       const shortInfo = splitTextToBullets(hub.info, 2);
+                      const matchedRouteHub =
+                        hub.type === 'airport'
+                          ? airportHub
+                          : hub.type === 'train-station'
+                            ? trainHub
+                            : undefined;
                       return (
                         <div
                           key={hub.id}
@@ -744,10 +852,26 @@ export default function MoveAroundPage() {
                               <dt className="text-sm font-bold text-[#173042]">
                                 {hub.name}
                               </dt>
-                              {hub.neighborhood && (
-                                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8E5B37]">
-                                  {hub.neighborhood}
-                                </span>
+                              {matchedRouteHub ? (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    handleSelectArrivalHub(matchedRouteHub);
+                                    document
+                                      .getElementById('route-planner')
+                                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                  }}
+                                  className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#C85A32] hover:text-[#9E4222] cursor-pointer"
+                                >
+                                  <span>Plan route</span>
+                                  <ArrowRight weight="bold" className="w-3 h-3" />
+                                </button>
+                              ) : (
+                                hub.neighborhood && (
+                                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8E5B37]">
+                                    {hub.neighborhood}
+                                  </span>
+                                )
                               )}
                             </div>
                             {shortInfo.length > 0 && (
@@ -838,6 +962,62 @@ export default function MoveAroundPage() {
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+
+        {/* Suggested Transport Blog Guide — shown at bottom only when a specific city is chosen */}
+        {isCityPage && suggestedTransportGuides.length > 0 && (
+          <section
+            aria-label={`Suggested ${cityName} transport guide`}
+            className="rounded-2xl border border-[#DFD2BC] bg-[#FFFDF9] px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_4px_18px_rgba(80,55,35,0.04)]"
+          >
+            {(() => {
+              const primaryGuide = suggestedTransportGuides[0];
+              const loc = getLocalizedArticleContent(primaryGuide, lang);
+              return (
+                <>
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF3EA] border border-[#E5D9C5] flex items-center justify-center shrink-0 mt-0.5">
+                      <AirplaneTilt weight="duotone" className="w-5 h-5 text-[#C85A32]" />
+                    </div>
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8E5B37]">
+                        <span className="inline-flex items-center gap-1">
+                          <BookOpenText weight="duotone" className="w-3.5 h-3.5 text-[#C85A32]" />
+                          <span>Suggested {cityName} Transport Guide</span>
+                        </span>
+                        <span aria-hidden="true" className="text-[#C8BFB2]">·</span>
+                        <span className="text-[#625950] font-semibold">
+                          {primaryGuide.readTimeMinutes} min read
+                        </span>
+                      </div>
+                      <h2 className="font-display text-lg sm:text-xl font-semibold text-[#173042] leading-snug">
+                        {loc.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#5E5448] leading-snug line-clamp-2">
+                        {loc.deck}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <LocalizedLink
+                      to={`/blog/${primaryGuide.slug}`}
+                      className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C85A32] hover:bg-[#B24D27] text-xs font-bold text-white transition-colors whitespace-nowrap"
+                    >
+                      <span>Read Airport Guide</span>
+                      <ArrowRight weight="bold" className="w-3.5 h-3.5 rtl:rotate-180" />
+                    </LocalizedLink>
+                    <LocalizedLink
+                      to={`/blog?city=${encodeURIComponent(cityId)}&desk=transport`}
+                      className="min-h-[40px] inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[#DFD2BC] bg-[#FAF7F2] hover:border-[#C85A32]/60 text-xs font-semibold text-[#173042] transition-colors whitespace-nowrap"
+                    >
+                      <span>All {cityName} Transport</span>
+                    </LocalizedLink>
+                  </div>
+                </>
+              );
+            })()}
           </section>
         )}
 

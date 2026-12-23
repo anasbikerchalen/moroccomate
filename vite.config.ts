@@ -86,6 +86,7 @@ export default defineConfig(() => {
   return {
     plugins: [devContactApiPlugin(), serveSitemapPlugin(), react(), tailwindcss()],
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, 'src'),
       },
@@ -109,15 +110,22 @@ export default defineConfig(() => {
         'src/pages/PlaceMenuPage.tsx',
         'src/pages/ThingsListingPage.tsx',
         'src/components/finder/NearMePage.tsx',
+        'src/pages/MoveAroundPage.tsx',
       ],
       include: [
         'react',
         'react-dom',
+        'react-dom/client',
         'react-router-dom',
         'react-helmet-async',
         'react-i18next',
         'i18next',
         'lucide-react',
+        '@phosphor-icons/react',
+        'react-aria-components',
+        '@radix-ui/react-tabs',
+        '@radix-ui/react-accordion',
+        'cmdk',
         'motion',
         'motion/react',
         'zustand',

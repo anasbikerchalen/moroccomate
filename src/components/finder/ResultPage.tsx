@@ -71,6 +71,7 @@ import shopHeroBg from '../../assets/images/finder/category_shop_matte_178629709
 import stayHeroBg from '../../assets/images/finder/category_stays_matte_1786297074546.webp';
 import thingsHeroBg from '../../assets/images/finder/category_things_matte_1786297086778.webp';
 import defaultHeroBg from '../../assets/images/finder/finder_hero_matte_1786297047661.webp';
+import { QuizPromptBlock } from './QuizPromptBlock';
 import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../../utils/localeRouting';
 import { translateQuizQuestion } from '../../data/explore/quizTranslations';
@@ -245,6 +246,7 @@ export default function ResultPage() {
   const [showFilters, setShowFilters] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [quizBannerDismissed, setQuizBannerDismissed] = useState(false);
   const hasActiveQuizAnswers = useMemo(
     () =>
       Object.values(quizAnswers).some((val) =>
@@ -1280,7 +1282,12 @@ export default function ResultPage() {
                 {activeSearchIntent ? (
                   <span>{t('results.handpickedFor')} <strong className="text-stone-700">{activeSearchIntent.label}</strong> · <span className="font-bold text-stone-700 tabular-nums">{t('results.placesCount', { count: recommendations.length })}</span></span>
                 ) : (
-                  <span>{t('results.handpickedFromQuiz')} · <span className="font-bold text-stone-700 tabular-nums">{t('results.placesCount', { count: recommendations.length })}</span></span>
+                  <span>
+                    {hasActiveQuizAnswers || hasStayFitProfile || hasShopFitProfile
+                      ? t('results.handpickedFromQuiz')
+                      : t('results.curatedPlaces', { defaultValue: 'Curated local places' })}{' '}
+                    · <span className="font-bold text-stone-700 tabular-nums">{t('results.placesCount', { count: recommendations.length })}</span>
+                  </span>
                 )}
               </p>
             </div>
@@ -1403,6 +1410,41 @@ export default function ResultPage() {
           />
 
           <div className="flex-1 min-w-0 w-full space-y-4">
+            {/* Optional Quick Quiz Helper Banner (shown only when browsing without quiz answers) */}
+            {!hasActiveQuizAnswers &&
+              !hasStayFitProfile &&
+              !hasShopFitProfile &&
+              !activeSearchIntent &&
+              !quizBannerDismissed && (
+                <QuizPromptBlock
+                  variant="compact"
+                  title={t('results.quizBannerTitle', { defaultValue: 'Not sure where to start?' })}
+                  body={t('results.quizBannerBody', {
+                    defaultValue: 'Answer a few quick questions and we will sort the best matches first.',
+                  })}
+                  ctaLabel={t('results.quizBannerCta', { defaultValue: 'Take the quick quiz' })}
+                  onStartQuiz={() => {
+                    trackEvent('ui_click', {
+                      button_name: 'results_quiz_banner_start',
+                      location: 'results_top',
+                      city: targetCityKey,
+                      category: activeCategory || undefined,
+                    });
+                    handleEditVibe();
+                  }}
+                  dismissLabel={t('common.close', { defaultValue: 'Close' })}
+                  onDismiss={() => {
+                    trackEvent('ui_click', {
+                      button_name: 'results_quiz_banner_dismiss',
+                      location: 'results_top',
+                      city: targetCityKey,
+                      category: activeCategory || undefined,
+                    });
+                    setQuizBannerDismissed(true);
+                  }}
+                />
+              )}
+
             {/* Shopping Quick Domain Switcher (Artisan vs Essentials) & Live Compare Trigger */}
             {activeCategory === 'shopping' && (
               <div className="bg-white/95 border border-[#E6DCCB] rounded-2xl p-2.5 sm:px-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
@@ -2067,16 +2109,50 @@ export default function ResultPage() {
               </div>
             )}
 
-            {/* Quiz Re-engagement — small quiet link */}
-            <div className="mt-10 flex justify-center">
-              <button
-                onClick={() => handleEditVibe()}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-stone-500 hover:text-[#C2613C] transition-colors cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>{t('results.retakeQuiz')}</span>
-              </button>
-            </div>
+            {/* High-Authority Quiz Re-engagement Band */}
+            <QuizPromptBlock
+              variant="authority"
+              contextLabel={currentCityName}
+              title={t('results.retakeQuizTitle', { defaultValue: 'Not finding what you want?' })}
+              body={t('results.retakeQuizBody', {
+                city: currentCityName,
+                defaultValue: `Adjust your preferences in under a minute and reorder every spot in ${currentCityName} around what matters to you.`,
+              })}
+              ctaLabel={
+                hasActiveQuizAnswers || hasStayFitProfile || hasShopFitProfile
+                  ? t('results.retakeQuizCta', { defaultValue: 'Retake the quiz' })
+                  : t('results.quizBannerCta', { defaultValue: 'Take the quick quiz' })
+              }
+              onStartQuiz={() => {
+                trackEvent('ui_click', {
+                  button_name: 'results_retake_quiz_cta',
+                  location: 'results_bottom',
+                  city: targetCityKey,
+                  category: activeCategory || undefined,
+                });
+                handleEditVibe();
+              }}
+              secondaryLabel={
+                activeControlsCount > 0 || hasActiveQuizAnswers
+                  ? t('results.clearAll', { defaultValue: 'Clear all' })
+                  : undefined
+              }
+              onSecondaryAction={
+                activeControlsCount > 0 || hasActiveQuizAnswers
+                  ? () => {
+                      trackEvent('ui_click', {
+                        button_name: 'results_retake_quiz_clear_all',
+                        location: 'results_bottom',
+                        city: targetCityKey,
+                        category: activeCategory || undefined,
+                      });
+                      clearAllFilters();
+                      if (activeCategory) clearCategoryProfile(activeCategory);
+                      else useExploreStore.setState({ quizAnswers: {} });
+                    }
+                  : undefined
+              }
+            />
           </div>
         </div>
       </div>

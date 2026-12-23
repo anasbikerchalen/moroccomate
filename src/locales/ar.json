@@ -164,6 +164,35 @@
       "things-to-do": "معالم وأنشطة محلية حقيقية بدون احتيال.",
       "shopping": "حرف أصيلة وأسعار عادلة بدون مبالغة."
     },
+    "spinner": {
+      "kicker": "أدِر رحلتك في المغرب",
+      "subtitle": "ثبّت اختياراً، وأدر الباقي لتحصل على تذكرة مقترحات حقيقية.",
+      "slotCity": "المدينة",
+      "slotCategory": "الفئة",
+      "slotVibe": "الأجواء",
+      "lockSlot": "تثبيت {{slot}}",
+      "unlockSlot": "إلغاء تثبيت {{slot}}",
+      "spinCta": "فاجئني",
+      "spinAgain": "أدِر مجدداً",
+      "spinning": "جارٍ الاختيار...",
+      "hintIdle": "تلميح: ثبّت مراكش وأدر الباقي لاكتشاف أفكار جديدة.",
+      "passKicker": "تذكرتك المختارة",
+      "passCta": "افتح الدليل",
+      "passQuizCta": "ابدأ الاختبار",
+      "spinCount": "محاولة رقم {{count}}",
+      "loadingSpots": "نجمع لك أماكن حقيقية...",
+      "realPicksLabel": "ترشيحات حقيقية:",
+      "freeEntry": "دخول مجاني",
+      "perPerson": "درهم/شخص",
+      "perNight": "درهم/ليلة",
+      "madSuffix": "درهم",
+      "vibeFallback": {
+        "top-picks": "أبرز المعالم",
+        "hidden-gems": "أماكن مخفية",
+        "first-time": "لأول زيارة",
+        "local-favorites": "مفضلات السكان"
+      }
+    },
     "regions": {
       "all": "الكل (31)",
       "imperial": "🏰 مدن عتيقة وتراث",
@@ -231,7 +260,10 @@
         }
       ]
     },
-    "pickCityForCategory": "اختر الآن مدينة لـ {{category}}"
+    "pickCityForCategory": "اختر الآن مدينة لـ {{category}}",
+    "quizInviteLabel": "غير متأكد مما تختار؟",
+    "quizInvitePrefix": "ابدأ اختبارًا سريعًا:",
+    "quizInviteCityLabel": "اختبار سريع لـ {{city}}:"
   },
   "finder": {
     "title": "المستكشف",
@@ -245,6 +277,10 @@
     "placesFoundIn": "أماكن وجدناها لك في",
     "handpickedFor": "مختارة لـ",
     "handpickedFromQuiz": "مختارة بناءً على إجاباتك",
+    "curatedPlaces": "أماكن محلية مختارة",
+    "quizBannerTitle": "غير متأكد من أين تبدأ؟",
+    "quizBannerBody": "أجب عن بضعة أسئلة سريعة وسنرتب لك أفضل الخيارات أولاً.",
+    "quizBannerCta": "ابدأ الاختبار السريع",
     "placesCount": "{{count}} مكان",
     "peopleAlsoSearchFor": "يبحث الزوار أيضاً عن:",
     "oneActive": "1 نشط",
@@ -281,6 +317,9 @@
     "showMorePlaces": "عرض 5 أماكن إضافية",
     "showingCountOf": "عرض {{shown}} من أصل {{total}} مكاناً مختاراً",
     "retakeQuiz": "لم تجد ما يناسبك؟ أعد الاختبار",
+    "retakeQuizTitle": "لم تجد ما يناسبك؟",
+    "retakeQuizBody": "عدّل تفضيلاتك في أقل من دقيقة وسنعيد ترتيب جميع الأماكن في {{city}} بما يناسبك.",
+    "retakeQuizCta": "أعد الاختبار",
     "chooseDestinationCity": "اختر مدينة الوجهة",
     "clickToEditAnswer": "اضغط لتعديل هذه الإجابة",
     "safetyScore": "الأمان {{score}}/5",
@@ -385,7 +424,9 @@
     "singleSelectAutoHint": "اضغط على خيار للمتابعة تلقائياً",
     "skipStep": "تخطي",
     "continueSelected": "متابعة ({{count}})",
-    "seeClosestMatches": "عرض أقرب الخيارات"
+    "seeClosestMatches": "عرض أقرب الخيارات",
+    "skipAllLabel": "هل تفضل التصفح بنفسك؟",
+    "seeAllPlaces": "عرض جميع الأماكن"
   },
   "subcategory": {
     "backToFinder": "العودة للمستكشف",

@@ -1,6 +1,7 @@
 import type { NeighborhoodRoute, NeighborhoodZoneGroup } from '../schema';
 import { MARRAKECH_JEMAA_EL_FNA_ROUTES, MARRAKECH_ZONES } from './marrakech.jemaaElFna.data';
 import { MARRAKECH_RESEARCHED_PAIR_ROUTES } from './marrakech.pairs.data';
+import { MARRAKECH_HUB_ROUTES } from './marrakech.hubs.data';
 
 /**
  * NEIGHBORHOOD ZONES (OPTIONAL GROUPING)
@@ -21,4 +22,5 @@ export const NEIGHBORHOOD_ZONES: NeighborhoodZoneGroup[] = [
 export const NEIGHBORHOOD_ROUTES: NeighborhoodRoute[] = [
   ...MARRAKECH_JEMAA_EL_FNA_ROUTES,
   ...MARRAKECH_RESEARCHED_PAIR_ROUTES,
+  ...MARRAKECH_HUB_ROUTES,
 ];

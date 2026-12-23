@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLangPath } from '../../utils/localeRouting';
+import { sanitizeSearchTerm, trackEvent, trackSearchQuery } from '../../utils/analytics';
 import type { HomeSearchKind, HomeSearchResult } from '../../utils/homeSearch';
 
 type SearchFn = (query: string, limit?: number) => HomeSearchResult[];
@@ -47,6 +48,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const lastTrackedTermRef = useRef<string>('');
 
   const ensureSearchLoaded = () => {
     if (searchFn) return;
@@ -82,6 +84,18 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
     setHighlightedIdx(0);
   }, [query]);
 
+  // Send one GA4 search event after the user stops typing (900ms debounce)
+  useEffect(() => {
+    if (!searchFn) return;
+    const safeTerm = sanitizeSearchTerm(query);
+    if (!safeTerm || safeTerm === lastTrackedTermRef.current) return;
+    const timer = window.setTimeout(() => {
+      lastTrackedTermRef.current = safeTerm;
+      trackSearchQuery(query, results.length, 'home_search');
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [query, results.length, searchFn]);
+
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -110,6 +124,18 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({ onSelectCity }) =>
   };
 
   const handleSelectResult = (item: HomeSearchResult) => {
+    const safeTerm = sanitizeSearchTerm(query);
+    if (safeTerm && safeTerm !== lastTrackedTermRef.current) {
+      lastTrackedTermRef.current = safeTerm;
+      trackSearchQuery(query, results.length, 'home_search');
+    }
+    trackEvent('select_search_result', {
+      search_term: safeTerm || undefined,
+      result_kind: item.kind,
+      result_title: item.title,
+      city_id: item.cityId,
+      search_source: 'home_search',
+    });
     setIsOpen(false);
     setQuery('');
     if (item.kind === 'city' && onSelectCity) {

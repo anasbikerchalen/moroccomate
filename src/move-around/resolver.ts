@@ -208,6 +208,8 @@ export function resolveMoveAroundForPlace(
       guides: localRoute?.guides ?? cityProfile?.generalGuides ?? [],
       advices: localRoute?.advices ?? cityProfile?.generalAdvices ?? [],
       cityProfile,
+      taxiFareCheck: localRoute?.taxiFareCheck,
+      driverCard: localRoute?.driverCard,
       isEmptyDraft: !hasOptions,
     };
   }
@@ -234,6 +236,8 @@ export function resolveMoveAroundForPlace(
       guides: intraRoute?.guides ?? cityProfile?.generalGuides ?? [],
       advices: intraRoute?.advices ?? cityProfile?.generalAdvices ?? [],
       cityProfile,
+      taxiFareCheck: intraRoute?.taxiFareCheck,
+      driverCard: intraRoute?.driverCard,
       isEmptyDraft: !hasOptions,
     };
   }

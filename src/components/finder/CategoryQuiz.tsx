@@ -948,6 +948,18 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
     }
   };
 
+  const handleSkipAllQuiz = () => {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+    setPulsingOptionId(null);
+    trackEvent('quiz_skip_all', { category: catKey, city: activeCity, step: stepIndex + 1 });
+    useExploreStore.getState().clearCategoryProfile(catKey);
+    useExploreStore.getState().resetFilters();
+    onComplete({});
+  };
+
   // Pre-Quiz City Category Picks handler
   const handleCategoryPickSelect = (pick: CityCategoryPick) => {
     trackEvent('quiz_shortcut_pick', { category: catKey, city: activeCity, pick_id: pick.id });
@@ -1001,7 +1013,21 @@ export default function CategoryQuiz({ questions, onComplete, onBack, listings =
       ref={quizTopRef}
       className="w-full max-w-6xl mx-auto space-y-3 py-1 px-1 sm:px-4 pb-24 sm:pb-1 font-sans text-stone-900 scroll-mt-4"
     >
-      
+      {/* Clear Browse-All Escape Row (visible from Step 1 on desktop & mobile) */}
+      <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 px-1 text-xs">
+        <span className="text-stone-500">
+          {t('quiz.skipAllLabel', { defaultValue: 'Prefer to browse on your own?' })}
+        </span>
+        <button
+          type="button"
+          onClick={handleSkipAllQuiz}
+          className="inline-flex items-center gap-1 font-semibold text-[#5E6D3B] hover:text-[#3E4925] underline decoration-[#5E6D3B]/40 underline-offset-4 hover:decoration-[#5E6D3B] transition-colors cursor-pointer whitespace-nowrap min-h-[36px]"
+        >
+          <span>{t('quiz.seeAllPlaces', { defaultValue: 'See all places' })}</span>
+          <NextArrow className="w-3.5 h-3.5 shrink-0" />
+        </button>
+      </div>
+
       {/* 0. Pre-Quiz Quick City Category Picks (Step 1 only) */}
       {stepIndex === 0 && categoryPicks.length > 0 && (
         <PreQuizShortcutBar

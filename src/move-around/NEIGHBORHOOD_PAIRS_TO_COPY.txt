@@ -280,6 +280,57 @@ Copy any city section below and paste it into your AI researcher prompt.
 275. Socoma <-> Azli
 276. Iziki <-> Azli
 
+=== Marrakech Airport & Train Station Hubs (cityId: marrakech) | 2 hubs | 49 pairs (ALREADY ADDED TO TOOL) ===
+277. Menara Airport (RAK) <-> Jemaa el-Fna
+278. Menara Airport (RAK) <-> Mouassine
+279. Menara Airport (RAK) <-> Mellah
+280. Menara Airport (RAK) <-> Kasbah
+281. Menara Airport (RAK) <-> Bab Doukkala
+282. Menara Airport (RAK) <-> Riad Laarous
+283. Menara Airport (RAK) <-> Kaat Benahid
+284. Menara Airport (RAK) <-> Guéliz
+285. Menara Airport (RAK) <-> Hivernage
+286. Menara Airport (RAK) <-> Majorelle
+287. Menara Airport (RAK) <-> Palmeraie
+288. Menara Airport (RAK) <-> Semlalia
+289. Menara Airport (RAK) <-> Victor Hugo
+290. Menara Airport (RAK) <-> Targa
+291. Menara Airport (RAK) <-> Sidi Youssef Ben Ali
+292. Menara Airport (RAK) <-> Bab Aylen
+293. Menara Airport (RAK) <-> Daoudiate
+294. Menara Airport (RAK) <-> Mabrouka
+295. Menara Airport (RAK) <-> Massira (1-3)
+296. Menara Airport (RAK) <-> Hay Hassani
+297. Menara Airport (RAK) <-> M’hamid
+298. Menara Airport (RAK) <-> Socoma
+299. Menara Airport (RAK) <-> Iziki
+300. Menara Airport (RAK) <-> Azli
+301. Marrakech Train Station (Gare ONCF) <-> Jemaa el-Fna
+302. Marrakech Train Station (Gare ONCF) <-> Mouassine
+303. Marrakech Train Station (Gare ONCF) <-> Mellah
+304. Marrakech Train Station (Gare ONCF) <-> Kasbah
+305. Marrakech Train Station (Gare ONCF) <-> Bab Doukkala
+306. Marrakech Train Station (Gare ONCF) <-> Riad Laarous
+307. Marrakech Train Station (Gare ONCF) <-> Kaat Benahid
+308. Marrakech Train Station (Gare ONCF) <-> Guéliz
+309. Marrakech Train Station (Gare ONCF) <-> Hivernage
+310. Marrakech Train Station (Gare ONCF) <-> Majorelle
+311. Marrakech Train Station (Gare ONCF) <-> Palmeraie
+312. Marrakech Train Station (Gare ONCF) <-> Semlalia
+313. Marrakech Train Station (Gare ONCF) <-> Victor Hugo
+314. Marrakech Train Station (Gare ONCF) <-> Targa
+315. Marrakech Train Station (Gare ONCF) <-> Sidi Youssef Ben Ali
+316. Marrakech Train Station (Gare ONCF) <-> Bab Aylen
+317. Marrakech Train Station (Gare ONCF) <-> Daoudiate
+318. Marrakech Train Station (Gare ONCF) <-> Mabrouka
+319. Marrakech Train Station (Gare ONCF) <-> Massira (1-3)
+320. Marrakech Train Station (Gare ONCF) <-> Hay Hassani
+321. Marrakech Train Station (Gare ONCF) <-> M’hamid
+322. Marrakech Train Station (Gare ONCF) <-> Socoma
+323. Marrakech Train Station (Gare ONCF) <-> Iziki
+324. Marrakech Train Station (Gare ONCF) <-> Azli
+325. Menara Airport (RAK) <-> Marrakech Train Station (Gare ONCF)
+
 === Essaouira (cityId: essaouira) | 10 neighborhoods | 45 pairs ===
 1. Médina Ancienne <-> Mellah
 2. Médina Ancienne <-> Bab Doukkala
