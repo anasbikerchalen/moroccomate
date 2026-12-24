@@ -61,6 +61,8 @@ export type ArticleBlock =
       text: string;
       subtitle?: string;
       ref?: PlaceRef;
+      address?: string;
+      mapsUrl?: string;
     }
   | {
       type: 'quick-facts';

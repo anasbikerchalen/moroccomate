@@ -90,9 +90,10 @@ const sortedPages = [...pages].sort((a, b) => {
 
 function renderUrlEntry(p: IndexablePage): string {
   const loc = `${BASE_URL}${p.path}`;
-  const alternates = p.hasLocalizedRoutes
+  const altLangs = p.availableLangs && p.availableLangs.length > 0 ? p.availableLangs : p.hasLocalizedRoutes ? SUPPORTED_LANGS : [];
+  const alternates = altLangs.length > 1
     ? '\n' +
-      SUPPORTED_LANGS.map((l) => {
+      altLangs.map((l) => {
         const href = `${BASE_URL}${localizePath(p.basePath, l)}`;
         return `    <xhtml:link rel="alternate" hreflang="${l}" href="${escapeXml(href)}" />`;
       }).join('\n') +
@@ -153,13 +154,23 @@ function buildLlmsTxt(): string {
   const enBrowsePages = sortedPages.filter(
     (p) => p.lang === 'en' && /^\/finder\/[^/]+\/(food|sleep|things-to-do|shopping)$/.test(p.basePath)
   );
+  const CITY_GROUP_ALIASES: Record<string, { groupKey: string; displayName: string }> = {
+    tangier: { groupKey: 'tangier', displayName: 'Tangier' },
+    tanger: { groupKey: 'tangier', displayName: 'Tangier' },
+    taroudant: { groupKey: 'taroudant', displayName: 'Taroudant & Tafraoute' },
+    taroudant_tafraoute: { groupKey: 'taroudant', displayName: 'Taroudant & Tafraoute' },
+    tetouan: { groupKey: 'tetouan', displayName: 'Tétouan' },
+    tetouan_martil: { groupKey: 'tetouan', displayName: 'Tétouan' },
+  };
   const cityLinksMap = new Map<string, { cityName: string; links: Map<string, string> }>();
   for (const p of enBrowsePages) {
     const parts = p.basePath.split('/');
-    const citySlug = parts[2];
+    const citySlug = parts[2].toLowerCase();
     const seg = parts[3];
-    const cityName = p.meta?.city || citySlug;
-    const groupKey = cityName.toLowerCase();
+    const alias = CITY_GROUP_ALIASES[citySlug];
+    const rawCityName = p.meta?.city || citySlug;
+    const cityName = alias ? alias.displayName : rawCityName;
+    const groupKey = alias ? alias.groupKey : cityName.toLowerCase();
     if (!cityLinksMap.has(groupKey)) {
       cityLinksMap.set(groupKey, { cityName, links: new Map() });
     }

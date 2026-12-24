@@ -17,8 +17,10 @@ import { SUPPORTED_LANGS, LANG_META, localizePath, type AppLanguage } from '../s
 import { HOME_SEO_I18N, PRERENDER_UI_I18N } from '../src/data/seo/i18nSeo';
 import { resolveGeoMeta } from '../src/data/seo/seoEngine';
 import { TRUST_PAGES_I18N } from '../src/data/trustPagesI18n';
+import { CREATOR_PROFILE } from '../src/data/creatorProfile';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
 import { resolveBlogPublicImagePath } from '../src/data/blog/imagePaths';
+import { BLOG_UI_I18N } from '../src/data/blog/blogUiI18n';
 import { cityMap } from '../src/data/cities';
 import { RECOMMENDED_CITY_IDS } from '../src/utils/homeGuides';
 import type { ArticleBlock, InlineSegment, PlaceRef } from '../src/data/blog/types';
@@ -79,13 +81,22 @@ const esc = (s: string) =>
     .replace(/"/g, '\u0026quot;');
 const jsonEsc = (s: string) => s.replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 
-function renderPlaceLink(ref: PlaceRef, label: string, lang: AppLanguage): string {
+function renderPlaceLink(
+  ref: PlaceRef,
+  label: string,
+  lang: AppLanguage,
+  safeHref: (rawPath: string) => string = (p) => localizePath(p, lang)
+): string {
   const resolved = resolveBlogPlace(ref, lang);
-  const href = localizePath(resolved.url, lang);
+  const href = safeHref(resolved.url);
   return `<a href="${esc(href)}" style="color:#C85A32;text-decoration:underline;">${esc(label)}</a>`;
 }
 
-function renderInlineSegments(segments: InlineSegment[], lang: AppLanguage): string {
+function renderInlineSegments(
+  segments: InlineSegment[],
+  lang: AppLanguage,
+  safeHref: (rawPath: string) => string = (p) => localizePath(p, lang)
+): string {
   return segments
     .map((seg) => {
       switch (seg.type) {
@@ -94,11 +105,11 @@ function renderInlineSegments(segments: InlineSegment[], lang: AppLanguage): str
         case 'strong':
           return `<strong style="color:#173042;">${esc(seg.text)}</strong>`;
         case 'place':
-          return renderPlaceLink(seg.ref, seg.label, lang);
+          return renderPlaceLink(seg.ref, seg.label, lang, safeHref);
         case 'blog':
-          return `<a href="${esc(localizePath(`/blog/${seg.slug}`, lang))}" style="color:#C85A32;text-decoration:underline;">${esc(seg.label)}</a>`;
+          return `<a href="${esc(safeHref(`/blog/${seg.slug}`))}" style="color:#C85A32;text-decoration:underline;">${esc(seg.label)}</a>`;
         case 'finder':
-          return `<a href="${esc(localizePath(`/finder/${seg.city}/${seg.category}`, lang))}" style="color:#C85A32;text-decoration:underline;">${esc(seg.label)}</a>`;
+          return `<a href="${esc(safeHref(`/finder/${seg.city}/${seg.category}`))}" style="color:#C85A32;text-decoration:underline;">${esc(seg.label)}</a>`;
         default:
           return '';
       }
@@ -106,23 +117,41 @@ function renderInlineSegments(segments: InlineSegment[], lang: AppLanguage): str
     .join('');
 }
 
-function renderArticleBlock(block: ArticleBlock, lang: AppLanguage): string {
+function renderArticleBlock(
+  block: ArticleBlock,
+  lang: AppLanguage,
+  safeHref: (rawPath: string) => string = (p) => localizePath(p, lang)
+): string {
   switch (block.type) {
     case 'paragraph':
-      return `<p style="font-size:16px;line-height:1.75;color:#29231F;margin:0 0 18px;">${renderInlineSegments(block.segments, lang)}</p>`;
+      return `<p style="font-size:16px;line-height:1.75;color:#29231F;margin:0 0 18px;">${renderInlineSegments(block.segments, lang, safeHref)}</p>`;
     case 'heading':
       return `<h2 id="${esc(block.id)}" style="font-size:24px;font-weight:700;color:#173042;margin:34px 0 12px;line-height:1.25;">${block.index ? `<span style="color:#C85A32;margin-inline-end:8px;font-size:14px;">${esc(block.index)}</span>` : ''}${esc(block.text)}</h2>`;
     case 'subheading': {
+      const ui = BLOG_UI_I18N[lang];
       const titleHtml = block.ref
-        ? renderPlaceLink(block.ref, block.text, lang)
+        ? renderPlaceLink(block.ref, block.text, lang, safeHref)
         : esc(block.text);
+      const locationHtml =
+        !block.ref && (block.address || block.mapsUrl)
+          ? `<p style="font-size:13px;color:#574F46;margin:4px 0 12px;">` +
+            (block.address
+              ? `<strong style="color:#173042;">${esc(ui.addressLabel)}:</strong> ${esc(block.address)}`
+              : '') +
+            (block.address && block.mapsUrl ? ' · ' : '') +
+            (block.mapsUrl
+              ? `<a href="${esc(block.mapsUrl)}" target="_blank" rel="noopener noreferrer" style="color:#C85A32;font-weight:600;text-decoration:underline;">${esc(ui.googleMapsDirections)}</a>`
+              : '') +
+            `</p>`
+          : '';
       return (
         `<h3 id="${esc(block.id)}" style="font-size:19px;font-weight:700;color:#173042;margin:26px 0 6px;line-height:1.3;">` +
         `${block.rank ? `<span style="color:#8A6D1F;margin-inline-end:6px;">${esc(block.rank)}</span>` : ''}${titleHtml}` +
         `</h3>` +
         (block.subtitle
-          ? `<p style="font-size:13px;color:#71685F;margin:0 0 12px;">${esc(block.subtitle)}</p>`
-          : '')
+          ? `<p style="font-size:13px;color:#71685F;margin:0 0 8px;">${esc(block.subtitle)}</p>`
+          : '') +
+        locationHtml
       );
     }
     case 'quick-facts':
@@ -169,7 +198,7 @@ function renderArticleBlock(block: ArticleBlock, lang: AppLanguage): string {
                     return `<td style="padding:10px 12px;border-bottom:1px solid #F3ECE1;color:#29231F;">${esc(cell)}</td>`;
                   }
                   if (cell.ref) {
-                    return `<td style="padding:10px 12px;border-bottom:1px solid #F3ECE1;font-weight:600;">${renderPlaceLink(cell.ref, cell.label, lang)}</td>`;
+                    return `<td style="padding:10px 12px;border-bottom:1px solid #F3ECE1;font-weight:600;">${renderPlaceLink(cell.ref, cell.label, lang, safeHref)}</td>`;
                   }
                   if (cell.targetId) {
                     return `<td style="padding:10px 12px;border-bottom:1px solid #F3ECE1;font-weight:600;"><a href="#${esc(cell.targetId)}" style="color:#173042;text-decoration:underline;">${esc(cell.label)}</a></td>`;
@@ -188,7 +217,7 @@ function renderArticleBlock(block: ArticleBlock, lang: AppLanguage): string {
         block.items
           .map(
             (item) =>
-              `<li style="margin-bottom:8px;">${item.lead ? `<strong style="color:#173042;">${esc(item.lead)} </strong>` : ''}${renderInlineSegments(item.segments, lang)}</li>`
+              `<li style="margin-bottom:8px;">${item.lead ? `<strong style="color:#173042;">${esc(item.lead)} </strong>` : ''}${renderInlineSegments(item.segments, lang, safeHref)}</li>`
           )
           .join('') +
         `</${tag}>`
@@ -212,7 +241,7 @@ function renderArticleBlock(block: ArticleBlock, lang: AppLanguage): string {
       );
     case 'place-dispatch': {
       const resolved = resolveBlogPlace(block.ref, lang);
-      const href = localizePath(resolved.url, lang);
+      const href = safeHref(resolved.url);
       return (
         `<aside style="margin:18px 0;padding:14px 16px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;">` +
         `<div style="font-size:15px;font-weight:700;color:#173042;">` +
@@ -246,11 +275,14 @@ function renderArticleBlock(block: ArticleBlock, lang: AppLanguage): string {
 
 function renderTrustFooter(lang: AppLanguage): string {
   const f = TRUST_PAGES_I18N[lang].footer;
+  const sitemapLabel =
+    lang === 'fr' ? 'Plan du site' : lang === 'es' ? 'Mapa del sitio' : lang === 'de' ? 'Übersicht' : lang === 'ar' ? 'خريطة الموقع' : 'Sitemap';
   return (
     `<footer style="margin-top:40px;padding-top:20px;border-top:1px solid #E9D8C8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:#71685F;">` +
     `<div style="display:flex;flex-wrap:wrap;gap:14px;">` +
     `<a href="${esc(localizePath('/', lang))}" style="color:#173042;font-weight:700;text-decoration:none;">Moroccan Mate</a>` +
     `<a href="${esc(localizePath('/blog', lang))}" style="color:#71685F;text-decoration:none;">Blog</a>` +
+    `<a href="${esc(localizePath('/sitemap', lang))}" style="color:#71685F;text-decoration:none;">${esc(sitemapLabel)}</a>` +
     `<a href="${esc(localizePath('/about', lang))}" style="color:#71685F;text-decoration:none;">${esc(f.about)}</a>` +
     `<a href="${esc(localizePath('/contact', lang))}" style="color:#71685F;text-decoration:none;">${esc(f.contact)}</a>` +
     `<a href="${esc(localizePath('/privacy', lang))}" style="color:#71685F;text-decoration:none;">${esc(f.privacy)}</a>` +
@@ -364,7 +396,10 @@ const HOME_PRERENDER_CSS = `<style data-mm-prerender="true">
 function renderHomePrerender(
   lang: AppLanguage,
   dir: 'ltr' | 'rtl',
-  homeSeo: { h1: string; heroSubtitle: string }
+  homeSeo: { h1: string; heroSubtitle: string },
+  homepageGuides: Array<{ title: string; deck: string; cityLabel: string; readTimeMinutes: number; publishedAt: string; url: string }> = [],
+  homepageCities: Array<{ cityKey: string; cityLabel: string; links: Array<{ label: string; url: string }> }> = [],
+  safeHref: (rawPath: string) => string = (p) => localizePath(p, lang)
 ): string {
   const loc = LOCALE_COPY[lang] || LOCALE_COPY.en || {};
   const home = loc.home || {};
@@ -386,19 +421,19 @@ function renderHomePrerender(
 
   const langCode = lang.toUpperCase();
   const blogHref = localizePath('/blog', lang);
-  const nearMeHref = localizePath('/eat/marrakech/near-me', lang);
+  const nearMeHref = '/eat/marrakech/near-me';
 
   const cityLinksHtml = topCities
     .map(
       (c) =>
-        `<a class="mm-ph-city" href="${esc(localizePath(`/finder/${c.slug}/food`, lang))}">${esc(c.name)}</a>`
+        `<a class="mm-ph-city" href="${esc(safeHref(`/finder/${c.slug}/food`))}">${esc(c.name)}</a>`
     )
     .join('');
 
   const cardsHtml = categoryCards
     .map((c) => {
       const copy = cats[c.id] || {};
-      const href = localizePath(`/finder/marrakech/${c.id}`, lang);
+      const href = safeHref(`/finder/marrakech/${c.id}`);
       const title = copy.title || c.id;
       const small = copy.smallLabel || title;
       const desc = copy.description || '';
@@ -488,7 +523,7 @@ function renderHomePrerender(
     `<div class="mm-ph-citybar">` +
     `${svgPin}<span class="mm-ph-dest-lbl">${esc(home.destinationLabel || '')}</span>` +
     cityLinksHtml +
-    `<a class="mm-ph-city-more" href="${esc(localizePath('/finder/marrakech/sleep', lang))}">${esc(home.moreCities || '')}</a>` +
+    `<a class="mm-ph-city-more" href="${esc(safeHref('/finder/marrakech/sleep'))}">${esc(home.moreCities || '')}</a>` +
     `</div></div>` +
     `<div class="mm-ph-grid-wrap">` +
     camelHtml +
@@ -496,7 +531,115 @@ function renderHomePrerender(
     `</div></div></section>` +
     `<div class="mm-ph-below">` +
     trustHtml +
+    (homepageGuides.length > 0
+      ? `<section aria-labelledby="mm-ph-guides-h" style="margin-top:34px;">` +
+        `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap;">` +
+        `<h2 id="mm-ph-guides-h" class="mm-ph-serif" style="margin:0;font-size:24px;font-weight:600;color:#1F241D;">${esc(
+          lang === 'fr'
+            ? 'Guides de voyage récents'
+            : lang === 'es'
+              ? 'Guías de viaje recientes'
+              : lang === 'de'
+                ? 'Aktuelle Reiseführer'
+                : lang === 'ar'
+                  ? 'أحدث أدلة السفر'
+                  : 'Featured Morocco Travel Guides'
+        )}</h2>` +
+        `<a href="${esc(blogHref)}" style="font-size:13px;font-weight:600;color:#B77431;text-decoration:underline;">${esc(
+          lang === 'fr'
+            ? 'Voir tous les guides'
+            : lang === 'es'
+              ? 'Ver todas las guías'
+              : lang === 'de'
+                ? 'Alle Reiseführer ansehen'
+                : lang === 'ar'
+                  ? 'عرض جميع الأدلة'
+                  : 'View all 21 guides'
+        )}</a>` +
+        `</div>` +
+        `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">` +
+        homepageGuides
+          .slice(0, 6)
+          .map(
+            (g) =>
+              `<article class="mm-ph-trust-card" style="display:flex;flex-direction:column;gap:8px;">` +
+              `<p class="mm-ph-kicker">${esc(g.cityLabel)} · ${g.readTimeMinutes} min</p>` +
+              `<h3 class="mm-ph-serif" style="margin:0;font-size:18px;font-weight:600;line-height:1.3;"><a href="${esc(g.url)}" style="color:#1F241D;text-decoration:none;">${esc(g.title)}</a></h3>` +
+              `<p style="margin:0;font-size:13px;line-height:1.55;color:#615B52;">${esc(g.deck)}</p>` +
+              `</article>`
+          )
+          .join('') +
+        `</div></section>`
+      : '') +
+    (homepageCities.length > 0
+      ? `<section aria-labelledby="mm-ph-cities-h" style="margin-top:34px;">` +
+        `<h2 id="mm-ph-cities-h" class="mm-ph-serif" style="margin:0 0 14px;font-size:22px;font-weight:600;color:#1F241D;">${esc(
+          lang === 'fr'
+            ? 'Explorer par ville au Maroc'
+            : lang === 'es'
+              ? 'Explorar por ciudad en Marruecos'
+              : lang === 'de'
+                ? 'Nach Stadt in Marokko entdecken'
+                : lang === 'ar'
+                  ? 'استكشف مدن المغرب'
+                  : 'Explore Morocco by Destination'
+        )}</h2>` +
+        `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">` +
+        homepageCities
+          .map(
+            (c) =>
+              `<div class="mm-ph-trust-card" style="padding:14px 16px;">` +
+              `<h3 class="mm-ph-serif" style="margin:0 0 8px;font-size:16px;font-weight:600;color:#1F241D;">${esc(c.cityLabel)}</h3>` +
+              `<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;">` +
+              c.links
+                .map(
+                  (lnk) =>
+                    `<a href="${esc(safeHref(lnk.url))}" style="color:#5E6D3B;text-decoration:underline;font-weight:500;">${esc(lnk.label)}</a>`
+                )
+                .join('') +
+              `</div></div>`
+          )
+          .join('') +
+        `</div>` +
+        `<p style="margin:16px 0 0;font-size:13px;color:#615B52;">` +
+        `<a href="${esc(localizePath('/sitemap', lang))}" style="color:#B77431;font-weight:600;text-decoration:underline;">${esc(
+          lang === 'fr'
+            ? 'Parcourir l’index complet des 31 destinations'
+            : lang === 'es'
+              ? 'Ver el directorio completo de 31 destinos'
+              : lang === 'de'
+                ? 'Alle 31 Reiseziele im Verzeichnis ansehen'
+                : lang === 'ar'
+                  ? 'تصفح دليل جميع الوجهات (31 مدينة)'
+                  : 'Browse the full HTML directory of all 31 destinations'
+        )}</a></p>` +
+        `</section>`
+      : '') +
     `<p class="mm-ph-sub">${esc(homeSeo.heroSubtitle)}</p>` +
+    `<section style="margin-top:24px;padding:18px 20px;border:1px solid #E6DCCB;border-radius:16px;background:#FFFDF9;font-size:14px;line-height:1.65;color:#4D463D;">` +
+    `<h2 class="mm-ph-serif" style="margin:0 0 8px;font-size:18px;color:#1F241D;">${esc(
+      lang === 'fr'
+        ? 'Comment Moroccan Mate vérifie ses guides'
+        : lang === 'es'
+          ? 'Cómo verificamos nuestras guías'
+          : lang === 'de'
+            ? 'So prüfen wir unsere Empfehlungen'
+            : lang === 'ar'
+              ? 'كيف يراجع موقع Moroccan Mate أدلته'
+              : 'How Moroccan Mate Researches Places & Prices'
+    )}</h2>` +
+    `<p style="margin:0;">${esc(
+      lang === 'fr'
+        ? 'Chaque sélection indique des fourchettes de prix réelles en dirhams marocains (MAD), le quartier exact, les horaires saisonniers et les points pratiques à connaître avant de réserver. Moroccan Mate est un guide indépendant financé par la publicité et des liens affiliés clairement signalés, sans classement payant.'
+        : lang === 'es'
+          ? 'Cada ficha incluye precios orientativos en dírhams marroquíes (MAD), el barrio exacto, horarios de temporada y avisos honestos para viajeros. Moroccan Mate es una guía independiente financiada por publicidad y enlaces de afiliados declarados, sin posiciones pagadas.'
+          : lang === 'de'
+            ? 'Jeder Eintrag nennt echte Richtpreise in marokkanischen Dirham (MAD), das konkrete Viertel, Saisonzeiten und ehrliche Hinweise für Reisende. Moroccan Mate ist ein unabhängiger Reiseführer ohne bezahlte Platzierungen.'
+            : lang === 'ar'
+              ? 'يعرض كل دليل أسعاراً واقعية بالدرهم المغربي، والحي الدقيق، والمواعيد الموسمية، ونصائح عملية صريحة للمسافرين قبل الحجز. موقع Moroccan Mate دليل مستقل لا يبيع الترتيبات المدفوعة.'
+              : 'Every guide and listing documents realistic Moroccan Dirham (MAD) price ranges, exact neighborhoods, seasonal hours, and honest traveler tips before you book or visit. Moroccan Mate is an independent travel publication: places never pay for higher rankings.'
+    )}</p>` +
+    `</section>` +
     renderTrustFooter(lang) +
     `</div></div>`
   );
@@ -586,6 +729,17 @@ const PLACE_SECTION_I18N: Record<
 };
 
 const pages = collectAllPages();
+const existingPaths = new Set(pages.map((p) => p.path));
+const resolveSafeHref = (rawPath: string, lang: AppLanguage): string => {
+  if (lang === 'en') return rawPath;
+  if (existingPaths.has(rawPath)) return rawPath;
+  const stripped = rawPath.replace(new RegExp(`^/${lang}(?=/|$)`), '') || '/';
+  if (stripped !== rawPath) {
+    return existingPaths.has(stripped) ? stripped : rawPath;
+  }
+  const candidate = localizePath(rawPath, lang);
+  return existingPaths.has(candidate) ? candidate : rawPath;
+};
 
 let count = 0;
 for (const page of pages) {
@@ -595,21 +749,33 @@ for (const page of pages) {
   const homeUrl = localizePath('/', lang);
   const finderUrl = homeUrl;
   const url = `${BASE_URL}${page.path === '/' ? '/' : page.path}`;
+  const safeHref = (rawPath: string) => resolveSafeHref(rawPath, lang);
 
-  const hreflangLinks = page.hasLocalizedRoutes
-    ? [
-        ...SUPPORTED_LANGS.map(
-          (l) => `<link rel="alternate" hreflang="${l}" href="${esc(`${BASE_URL}${localizePath(page.basePath, l)}`)}" data-mm-prerender="true" />`
-        ),
-        `<link rel="alternate" hreflang="x-default" href="${esc(`${BASE_URL}${localizePath(page.basePath, 'en')}`)}" data-mm-prerender="true" />`,
-      ]
-    : [];
+  const altLangs =
+    page.availableLangs && page.availableLangs.length > 0
+      ? page.availableLangs
+      : page.hasLocalizedRoutes
+        ? SUPPORTED_LANGS
+        : [];
 
-  const ogLocaleAlternates = page.hasLocalizedRoutes
-    ? SUPPORTED_LANGS.filter((l) => l !== lang).map(
-        (l) => `<meta property="og:locale:alternate" content="${LANG_META[l].ogLocale}" data-mm-prerender="true" />`
-      )
-    : [];
+  const hreflangLinks =
+    altLangs.length > 1
+      ? [
+          ...altLangs.map(
+            (l) => `<link rel="alternate" hreflang="${l}" href="${esc(`${BASE_URL}${localizePath(page.basePath, l)}`)}" data-mm-prerender="true" />`
+          ),
+          `<link rel="alternate" hreflang="x-default" href="${esc(`${BASE_URL}${localizePath(page.basePath, 'en')}`)}" data-mm-prerender="true" />`,
+        ]
+      : [];
+
+  const ogLocaleAlternates =
+    altLangs.length > 1
+      ? altLangs
+          .filter((l) => l !== lang)
+          .map(
+            (l) => `<meta property="og:locale:alternate" content="${LANG_META[l].ogLocale}" data-mm-prerender="true" />`
+          )
+      : [];
 
   const breadcrumbJsonLd =
     page.breadcrumbs && page.breadcrumbs.length > 0
@@ -625,10 +791,7 @@ for (const page of pages) {
         }
       : null;
 
-  const isArticlePage =
-    page.basePath.startsWith('/blog/') ||
-    page.basePath.startsWith('/place/') ||
-    page.basePath.startsWith('/things/');
+  const isArticlePage = page.basePath.startsWith('/blog/');
 
   const jsonLdCoords =
     page.jsonLd?.geo &&
@@ -716,9 +879,9 @@ for (const page of pages) {
     rawBrowseUrl = `/finder/${parts[2]}/things-to-do`;
   } else if (page.basePath.startsWith('/finder/')) {
     const parts = page.basePath.split('/'); // ['', 'finder', city, category, slug?]
-    rawBrowseUrl = parts[4] ? `/finder/${parts[2]}/${parts[3]}` : `/finder`;
+    rawBrowseUrl = parts[4] ? `/finder/${parts[2]}/${parts[3]}` : `/`;
   }
-  const browseUrl = rawBrowseUrl ? localizePath(rawBrowseUrl, lang) : null;
+  const browseUrl = rawBrowseUrl && existingPaths.has(rawBrowseUrl) ? safeHref(rawBrowseUrl) : null;
 
   const faqHtml =
     page.faq && page.faq.length > 0
@@ -730,16 +893,27 @@ for (const page of pages) {
   const citySlug = esc((page.meta?.citySlug || page.meta?.city || 'marrakech').toLowerCase().replace(/\s+/g, '_'));
   const cityLabel = page.meta?.city || 'Morocco';
 
+  const cityExploreCandidates = [
+    { path: `/finder/${citySlug}/food`, label: `🍽️ ${ui.foodInCity(cityLabel)}` },
+    { path: `/finder/${citySlug}/sleep`, label: `🛏️ ${ui.staysInCity(cityLabel)}` },
+    { path: `/finder/${citySlug}/things-to-do`, label: `✨ ${ui.thingsInCity(cityLabel)}` },
+    { path: `/finder/${citySlug}/shopping`, label: `🛍️ ${ui.shoppingInCity(cityLabel)}` },
+  ].filter((c) => existingPaths.has(c.path));
+
   const cityExploreLinks =
-    `<section style="margin-top:36px;padding-top:24px;border-top:1px solid #E9D8C8;">` +
-    `<h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#71685F;margin-bottom:12px;">${esc(ui.exploreMoreIn)} ${esc(cityLabel)}</h3>` +
-    `<div style="display:flex;flex-wrap:wrap;gap:10px;">` +
-    `<a href="${esc(localizePath(`/finder/${citySlug}/food`, lang))}" style="padding:6px 14px;border-radius:20px;background:#FAF7F2;border:1px solid #E9D8C8;color:#29231F;font-size:12px;font-weight:600;text-decoration:none;">🍽️ ${esc(ui.foodInCity(cityLabel))}</a>` +
-    `<a href="${esc(localizePath(`/finder/${citySlug}/sleep`, lang))}" style="padding:6px 14px;border-radius:20px;background:#FAF7F2;border:1px solid #E9D8C8;color:#29231F;font-size:12px;font-weight:600;text-decoration:none;">🛏️ ${esc(ui.staysInCity(cityLabel))}</a>` +
-    `<a href="${esc(localizePath(`/finder/${citySlug}/things-to-do`, lang))}" style="padding:6px 14px;border-radius:20px;background:#FAF7F2;border:1px solid #E9D8C8;color:#29231F;font-size:12px;font-weight:600;text-decoration:none;">✨ ${esc(ui.thingsInCity(cityLabel))}</a>` +
-    `<a href="${esc(localizePath(`/finder/${citySlug}/shopping`, lang))}" style="padding:6px 14px;border-radius:20px;background:#FAF7F2;border:1px solid #E9D8C8;color:#29231F;font-size:12px;font-weight:600;text-decoration:none;">🛍️ ${esc(ui.shoppingInCity(cityLabel))}</a>` +
-    `</div>` +
-    `</section>`;
+    cityExploreCandidates.length > 0
+      ? `<section style="margin-top:36px;padding-top:24px;border-top:1px solid #E9D8C8;">` +
+        `<h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#71685F;margin-bottom:12px;">${esc(ui.exploreMoreIn)} ${esc(cityLabel)}</h3>` +
+        `<div style="display:flex;flex-wrap:wrap;gap:10px;">` +
+        cityExploreCandidates
+          .map(
+            (c) =>
+              `<a href="${esc(safeHref(c.path))}" style="padding:6px 14px;border-radius:20px;background:#FAF7F2;border:1px solid #E9D8C8;color:#29231F;font-size:12px;font-weight:600;text-decoration:none;">${esc(c.label)}</a>`
+          )
+          .join('') +
+        `</div>` +
+        `</section>`
+      : '';
 
   let preContent = '';
   if (page.basePath.startsWith('/blog/')) {
@@ -747,7 +921,7 @@ for (const page of pages) {
     const art = m.blogArticle;
     const bodyHtml =
       art && art.blocks.length > 0
-        ? `<div style="margin:24px 0;">${art.blocks.map((b) => renderArticleBlock(b, lang)).join('')}</div>`
+        ? `<div style="margin:24px 0;">${art.blocks.map((b) => renderArticleBlock(b, lang, safeHref)).join('')}</div>`
         : '';
     const heroHtml = art
       ? `<figure style="margin:20px 0 28px;border:1px solid #E9D8C8;border-radius:14px;overflow:hidden;background:#fff;">` +
@@ -763,7 +937,7 @@ for (const page of pages) {
             .map(
               (p) =>
                 `<li style="padding:12px 14px;border:1px solid #e9e1d4;border-radius:12px;background:#fff;">` +
-                `<a href="${esc(p.url)}" style="color:#173042;font-weight:700;font-size:15px;text-decoration:none;">${esc(p.name)}</a>` +
+                `<a href="${esc(safeHref(p.url))}" style="color:#173042;font-weight:700;font-size:15px;text-decoration:none;">${esc(p.name)}</a>` +
                 `${p.neighborhood || p.rating ? `<p style="margin:4px 0 0;font-size:13px;color:#66757D;">${p.neighborhood ? esc(p.neighborhood) : ''}${p.rating ? ` · ★ ${p.rating}` : ''}</p>` : ''}` +
                 `</li>`
             )
@@ -782,7 +956,7 @@ for (const page of pages) {
       `<h1 style="font-size:34px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
       `<p style="font-size:18px;line-height:1.6;color:#555;margin:0 0 14px;">${esc(m.fullDescription || page.description)}</p>` +
       (art
-        ? `<p style="font-size:13px;color:#71685F;margin:0;">${esc(art.authorName)} · ${esc(art.authorRole)} · <time datetime="${esc(art.publishedAt)}">${esc(art.publishedAt)}</time> · ${art.readTimeMinutes} min</p>`
+        ? `<p style="font-size:13px;color:#71685F;margin:0;"><a href="${esc(localizePath('/about', lang))}" style="color:#173042;font-weight:600;text-decoration:underline;">${esc(art.authorName)}</a> · ${esc(art.authorRole)} · <time datetime="${esc(art.publishedAt)}">${esc(art.publishedAt)}</time> · ${art.readTimeMinutes} min</p>`
         : '') +
       `</header>` +
       heroHtml +
@@ -845,6 +1019,18 @@ for (const page of pages) {
       title = c.title;
       subtitle = c.subtitle;
       metaLine = c.metaLine;
+      const creatorHtml =
+        `<section style="margin-bottom:24px;padding:20px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;">` +
+        `<p style="margin:0 0 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#C85A32;">${esc(c.creatorHeading)}</p>` +
+        `<h2 style="margin:0 0 4px;font-size:24px;font-weight:700;color:#173042;">${esc(CREATOR_PROFILE.name)}</h2>` +
+        `<p style="margin:0 0 12px;font-size:13px;color:#71685F;">${esc(c.creatorRole)}</p>` +
+        `<p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:#29231F;">${esc(c.creatorBio)}</p>` +
+        `<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:600;">` +
+        `<a href="${esc(CREATOR_PROFILE.instagramUrl)}" target="_blank" rel="noopener noreferrer" style="color:#C85A32;text-decoration:underline;">${esc(c.instagramLabel)} (${esc(CREATOR_PROFILE.instagramHandle)})</a>` +
+        (CREATOR_PROFILE.publicEmail
+          ? `<a href="mailto:${esc(CREATOR_PROFILE.publicEmail)}" style="color:#173042;text-decoration:underline;">${esc(c.emailLabel)}: ${esc(CREATOR_PROFILE.publicEmail)}</a>`
+          : '') +
+        `</div></section>`;
       const principlesHtml =
         `<section style="padding:24px 0;border-bottom:1px solid #E9D8C8;">` +
         `<h2 style="font-size:22px;font-weight:700;color:#173042;margin:0 0 14px;">${esc(c.principlesHeading)}</h2>` +
@@ -867,15 +1053,36 @@ for (const page of pages) {
         `<a href="${esc(localizePath('/contact', lang))}" style="color:#C85A32;font-weight:700;margin-inline-end:16px;">${esc(c.ctaPrimary)}</a>` +
         `<a href="${esc(localizePath('/blog', lang))}" style="color:#173042;font-weight:600;">${esc(c.ctaSecondary)}</a>` +
         `</section>`;
-      bodyHtml = principlesHtml + renderSections(c.sections) + ctaHtml;
+      bodyHtml = creatorHtml + principlesHtml + renderSections(c.sections) + ctaHtml;
     } else if (key === 'contact') {
       const c = trustBundle.contact;
       kicker = c.kicker;
       title = c.title;
       subtitle = c.subtitle;
       metaLine = c.metaLine;
+      const directChannelsHtml =
+        `<section style="padding:20px 0;border-bottom:1px solid #E9D8C8;">` +
+        `<h2 style="font-size:20px;font-weight:700;color:#173042;margin:0 0 10px;">${esc(c.directChannelsHeading)}</h2>` +
+        `<ul style="margin:0;padding-inline-start:20px;font-size:15px;line-height:1.8;color:#29231F;">` +
+        `<li><strong>${esc(c.instagramLabel)}:</strong> <a href="${esc(CREATOR_PROFILE.instagramUrl)}" target="_blank" rel="noopener noreferrer" style="color:#C85A32;text-decoration:underline;">${esc(CREATOR_PROFILE.instagramHandle)}</a></li>` +
+        (CREATOR_PROFILE.publicEmail
+          ? `<li><strong>${esc(c.emailLabel)}:</strong> <a href="mailto:${esc(CREATOR_PROFILE.publicEmail)}" style="color:#173042;text-decoration:underline;">${esc(CREATOR_PROFILE.publicEmail)}</a></li>`
+          : '') +
+        `</ul></section>`;
       bodyHtml =
+        directChannelsHtml +
         `<section style="padding:24px 0;border-bottom:1px solid #E9D8C8;">` +
+        `<h2 style="font-size:20px;font-weight:700;color:#173042;margin:0 0 14px;">${esc(c.form.submitLabel)}</h2>` +
+        `<form action="/api/contact" method="post" style="display:grid;gap:14px;max-width:640px;padding:18px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;">` +
+        `<label style="display:grid;gap:4px;font-size:13px;font-weight:600;color:#173042;">${esc(c.form.nameLabel)}<input type="text" name="name" required placeholder="${esc(c.form.namePlaceholder)}" style="padding:10px 12px;border:1px solid #D8CBB8;border-radius:8px;font-size:14px;" /></label>` +
+        `<label style="display:grid;gap:4px;font-size:13px;font-weight:600;color:#173042;">${esc(c.form.emailLabel)}<input type="email" name="email" required placeholder="${esc(c.form.emailPlaceholder)}" style="padding:10px 12px;border:1px solid #D8CBB8;border-radius:8px;font-size:14px;" /></label>` +
+        `<label style="display:grid;gap:4px;font-size:13px;font-weight:600;color:#173042;">${esc(c.form.topicLabel)}<select name="topic" style="padding:10px 12px;border:1px solid #D8CBB8;border-radius:8px;font-size:14px;background:#fff;">${c.form.topics.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label>` +
+        `<label style="display:grid;gap:4px;font-size:13px;font-weight:600;color:#173042;">${esc(c.form.messageLabel)}<textarea name="message" rows="5" required placeholder="${esc(c.form.messagePlaceholder)}" style="padding:10px 12px;border:1px solid #D8CBB8;border-radius:8px;font-size:14px;"></textarea></label>` +
+        `<button type="submit" style="width:fit-content;padding:10px 18px;border:none;border-radius:8px;background:#29231F;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">${esc(c.form.submitLabel)}</button>` +
+        `</form>` +
+        `<p style="margin-top:12px;font-size:13px;color:#71685F;">${esc(c.privacyNotice)} <a href="${esc(localizePath('/privacy', lang))}" style="color:#C85A32;text-decoration:underline;">${esc(c.privacyLinkLabel)}</a>.</p>` +
+        `</section>` +
+        `<section style="padding:24px 0;">` +
         `<h2 style="font-size:20px;font-weight:700;color:#173042;margin:0 0 14px;">${esc(c.sidebarTitle)}</h2>` +
         `<dl style="margin:0;display:grid;gap:14px;">` +
         c.sidebarPoints
@@ -887,14 +1094,7 @@ for (const page of pages) {
               `</div>`
           )
           .join('') +
-        `</dl></section>` +
-        `<section style="padding:24px 0;">` +
-        `<h2 style="font-size:18px;font-weight:700;color:#173042;margin:0 0 10px;">${esc(c.form.topicLabel)}</h2>` +
-        `<ul style="margin:0 0 16px;padding-inline-start:20px;font-size:14px;line-height:1.7;color:#29231F;">` +
-        c.form.topics.map((t) => `<li>${esc(t)}</li>`).join('') +
-        `</ul>` +
-        `<p style="font-size:13px;color:#71685F;">${esc(c.privacyNotice)} <a href="${esc(localizePath('/privacy', lang))}" style="color:#C85A32;text-decoration:underline;">${esc(c.privacyLinkLabel)}</a>.</p>` +
-        `</section>`;
+        `</dl></section>`;
     } else {
       const c = key === 'privacy' ? trustBundle.privacy : trustBundle.terms;
       kicker = c.kicker;
@@ -958,7 +1158,7 @@ for (const page of pages) {
               const tablePrice = formatIntentPrice(p);
               return (
                 `<tr>` +
-                `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;font-weight:600;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></td>` +
+                `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;font-weight:600;"><a href="${esc(safeHref(p.url))}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></td>` +
                 `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#66757D;">${esc(p.neighborhood || cityLabel)}</td>` +
                 `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#B45309;font-weight:600;">${p.rating ? `★ ${p.rating}` : '—'}</td>` +
                 (hasAnyPrice ? `<td style="padding:9px 12px;border-bottom:1px solid #F3ECE2;color:#29231F;">${tablePrice ? esc(tablePrice) : '—'}</td>` : '') +
@@ -990,12 +1190,12 @@ for (const page of pages) {
         const formattedPrice = formatIntentPrice(p);
         return (
           `<li style="margin-bottom:16px;padding:16px;border:1px solid #e9e1d4;border-radius:12px;background:#fff;">` +
-          `<h3 style="margin:0 0 6px;font-size:18px;"><a href="${esc(p.url)}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></h3>` +
+          `<h3 style="margin:0 0 6px;font-size:18px;"><a href="${esc(safeHref(p.url))}" style="color:#173042;text-decoration:none;">${esc(p.name)}</a></h3>` +
           `<p style="margin:0;font-size:13px;color:#66757D;">${p.neighborhood ? esc(p.neighborhood) + ' · ' : ''}${p.rating ? '★ ' + p.rating + (p.reviewCount ? ` (${p.reviewCount})` : '') : ''}${formattedPrice ? ' · ' + esc(formattedPrice) : ''}</p>` +
           (p.summary ? `<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#29231F;">${esc(p.summary)}</p>` : '') +
           prosHtml +
           traitsHtml +
-          `<p style="margin:10px 0 0;"><a href="${esc(p.url)}" style="color:#C9A84C;font-weight:bold;font-size:13px;">${esc(ui.viewDetails)} &rarr;</a></p>` +
+          `<p style="margin:10px 0 0;"><a href="${esc(safeHref(p.url))}" style="color:#C9A84C;font-weight:bold;font-size:13px;">${esc(ui.viewDetails)} &rarr;</a></p>` +
           `</li>`
         );
       })
@@ -1073,6 +1273,19 @@ for (const page of pages) {
       (m.openingHours ? `<span>🕒 ${esc(m.openingHours)}</span>` : '') +
       `</div></header>` +
       `<p style="font-size:16px;line-height:1.65;color:#374151;border-top:1px solid #E9D8C8;padding-top:16px;">${esc(page.description)}</p>` +
+      (m.menuSummary && m.menuSummary.dishCount > 0
+        ? `<p style="font-size:14px;line-height:1.65;color:#44382C;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#FFFDF9;border:1px solid #E9D8C8;">${esc(
+            lang === 'fr'
+              ? `Cette carte répertorie ${m.menuSummary.dishCount} plats répartis en ${m.menuSummary.sectionCount} rubriques${m.menuSummary.minPrice && m.menuSummary.maxPrice ? `, avec des prix indicatifs de ${m.menuSummary.minPrice} à ${m.menuSummary.maxPrice} MAD` : ''}. Les tarifs et disponibilités peuvent évoluer selon la saison.`
+              : lang === 'es'
+                ? `Esta carta reúne ${m.menuSummary.dishCount} platos en ${m.menuSummary.sectionCount} secciones${m.menuSummary.minPrice && m.menuSummary.maxPrice ? `, con precios de ${m.menuSummary.minPrice} a ${m.menuSummary.maxPrice} MAD` : ''}. Los precios pueden variar según la temporada.`
+                : lang === 'de'
+                  ? `Diese Speisekarte listet ${m.menuSummary.dishCount} Gerichte in ${m.menuSummary.sectionCount} Kategorien${m.menuSummary.minPrice && m.menuSummary.maxPrice ? ` mit Preisen von ${m.menuSummary.minPrice} bis ${m.menuSummary.maxPrice} MAD` : ''}. Preise können sich saisonal ändern.`
+                  : lang === 'ar'
+                    ? `تعرض هذه القائمة ${m.menuSummary.dishCount} أطباق موزعة على ${m.menuSummary.sectionCount} أقسام${m.menuSummary.minPrice && m.menuSummary.maxPrice ? ` بأسعار تتراوح بين ${m.menuSummary.minPrice} و${m.menuSummary.maxPrice} درهم` : ''}. قد تتغير الأسعار حسب الموسم.`
+                    : `This verified menu lists ${m.menuSummary.dishCount} dishes across ${m.menuSummary.sectionCount} sections${m.menuSummary.minPrice && m.menuSummary.maxPrice ? `, with individual items ranging from ${m.menuSummary.minPrice} to ${m.menuSummary.maxPrice} MAD` : ''}. Prices and seasonal specials can change at the venue, so confirm with staff before ordering.`
+          )}</p>`
+        : '') +
       sectionsHtml +
       menuPhotosHtml +
       faqHtml +
@@ -1417,7 +1630,52 @@ for (const page of pages) {
       `</div>`;
   } else if (page.basePath === '/') {
     const homeSeo = HOME_SEO_I18N[lang];
-    preContent = renderHomePrerender(lang, dir, homeSeo);
+    preContent = renderHomePrerender(
+      lang,
+      dir,
+      homeSeo,
+      page.meta?.homepageGuides || [],
+      page.meta?.homepageCities || [],
+      safeHref
+    );
+  } else if (page.basePath === '/sitemap' && page.meta?.sitemapData) {
+    const sd = page.meta.sitemapData;
+    const guidesHtml = sd.guides
+      .map(
+        (g) =>
+          `<li style="margin-bottom:8px;"><a href="${esc(g.url)}" style="color:#173042;font-weight:600;text-decoration:underline;">${esc(g.title)}</a> <span style="color:#71685F;font-size:12px;">(${esc(g.cityLabel)})</span></li>`
+      )
+      .join('');
+    const citiesHtml = sd.cities
+      .map((c) => {
+        const links: string[] = [];
+        if (c.foodUrl) links.push(`<a href="${esc(safeHref(c.foodUrl))}" style="color:#5E6D3B;text-decoration:underline;">Food (${c.foodCount})</a>`);
+        if (c.sleepUrl) links.push(`<a href="${esc(safeHref(c.sleepUrl))}" style="color:#5E6D3B;text-decoration:underline;">Stays (${c.sleepCount})</a>`);
+        if (c.thingsUrl) links.push(`<a href="${esc(safeHref(c.thingsUrl))}" style="color:#5E6D3B;text-decoration:underline;">Things To Do (${c.thingsCount})</a>`);
+        if (c.shoppingUrl) links.push(`<a href="${esc(safeHref(c.shoppingUrl))}" style="color:#5E6D3B;text-decoration:underline;">Shopping (${c.shoppingCount})</a>`);
+        return `<li style="padding:12px 14px;border:1px solid #E9D8C8;border-radius:10px;background:#FFFDF9;"><strong style="display:block;margin-bottom:6px;color:#173042;">${esc(c.cityLabel)}</strong><div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;">${links.join('')}</div></li>`;
+      })
+      .join('');
+    preContent =
+      `<main dir="${dir}" style="max-width:920px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+      `<nav style="font-size:12px;color:#71685F;margin-bottom:16px;"><a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a> / <span>Sitemap</span></nav>` +
+      `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
+      `<p style="font-size:16px;line-height:1.6;color:#555;margin:0 0 28px;">${esc(page.description)}</p>` +
+      `<section style="margin-bottom:32px;"><h2 style="font-size:20px;color:#173042;margin:0 0 12px;">Editorial Travel Guides (${sd.guides.length})</h2><ul style="margin:0;padding-inline-start:20px;line-height:1.6;">${guidesHtml}</ul></section>` +
+      `<section style="margin-bottom:32px;"><h2 style="font-size:20px;color:#173042;margin:0 0 12px;">Destinations &amp; Categories (${sd.cities.length})</h2><ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">${citiesHtml}</ul></section>` +
+      `<section style="margin-bottom:24px;"><h2 style="font-size:18px;color:#173042;margin:0 0 10px;">Core Pages</h2><p style="font-size:14px;display:flex;flex-wrap:wrap;gap:14px;">` +
+      `<a href="${esc(homeUrl)}" style="color:#C85A32;text-decoration:underline;">Home</a>` +
+      `<a href="${esc(localizePath('/blog', lang))}" style="color:#C85A32;text-decoration:underline;">Blog</a>` +
+      `<a href="/move-around" style="color:#C85A32;text-decoration:underline;">Move Around Morocco</a>` +
+      `<a href="/move-around/marrakech" style="color:#C85A32;text-decoration:underline;">Move Around Marrakech</a>` +
+      `<a href="${esc(localizePath('/about', lang))}" style="color:#C85A32;text-decoration:underline;">About</a>` +
+      `<a href="${esc(localizePath('/contact', lang))}" style="color:#C85A32;text-decoration:underline;">Contact</a>` +
+      `<a href="${esc(localizePath('/privacy', lang))}" style="color:#C85A32;text-decoration:underline;">Privacy Policy</a>` +
+      `<a href="${esc(localizePath('/terms', lang))}" style="color:#C85A32;text-decoration:underline;">Terms of Use</a>` +
+      `<a href="/sitemap.xml" style="color:#71685F;text-decoration:underline;">XML Sitemap</a>` +
+      `</p></section>` +
+      renderTrustFooter(lang) +
+      `</main>`;
   } else if (page.basePath === '/move-around' || page.basePath.startsWith('/move-around/')) {
     const isCityMove = page.basePath !== '/move-around';
     const moveNav = isCityMove
@@ -1478,6 +1736,37 @@ for (const page of pages) {
 }
 
 console.log(`[prerender] wrote ${count} pre-rendered pages into dist/`);
+
+// Lightweight noindex fallback for the header "Near Me" link so bots never get the homepage shell
+try {
+  const nearMeHtml = stripped
+    .replace(/<html\s+lang="[^"]*"/i, '<html lang="en" dir="ltr"')
+    .replace(
+      '</head>',
+      `    <title>Nearby Restaurants in Marrakech | Moroccan Mate</title>\n` +
+        `    <meta name="robots" content="noindex, follow" />\n` +
+        `    <meta name="description" content="Explore nearby restaurants, cafés, and local food picks in Marrakech with interactive distance filters." />\n` +
+        `  </head>`
+    )
+    .replace(
+      /<!--app-root-start-->[\s\S]*?<!--app-root-end-->/i,
+      `<div id="root" style="min-height:100%;"><main style="max-width:760px;margin:32px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#29231F;">` +
+        `<h1 style="font-size:28px;color:#173042;">Explore Marrakech Restaurants Near You</h1>` +
+        `<p style="font-size:15px;line-height:1.6;">Allow location access when the interactive finder loads, or browse our curated Marrakech food guides below:</p>` +
+        `<ul><li><a href="/finder/marrakech/food">All Marrakech Restaurants</a></li>` +
+        `<li><a href="/finder/marrakech/sleep">Marrakech Riads &amp; Stays</a></li>` +
+        `<li><a href="/finder/marrakech/things-to-do">Things to Do in Marrakech</a></li>` +
+        `<li><a href="/blog/best-cheap-restaurants-in-marrakech">Best Cheap Restaurants in Marrakech</a></li></ul>` +
+        renderTrustFooter('en') +
+        `</main></div>`
+    );
+  const nearMeDir = join(dist, 'eat', 'marrakech', 'near-me');
+  mkdirSync(nearMeDir, { recursive: true });
+  writeFileSync(join(nearMeDir, 'index.html'), nearMeHtml);
+  writeFileSync(join(dist, 'eat', 'marrakech', 'near-me.html'), nearMeHtml);
+} catch (e) {
+  console.warn('[prerender] warning writing near-me fallback:', e);
+}
 
 try {
   copyFileSync(resolve(process.cwd(), 'public', 'robots.txt'), resolve(dist, 'robots.txt'));

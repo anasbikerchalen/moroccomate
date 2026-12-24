@@ -115,7 +115,7 @@ export default function PlaceMenuPage() {
         title={menuSeo.title}
         description={menuSeo.description}
         canonical={menuSeo.canonical}
-        type="article"
+        type="website"
         image={menuSeo.image}
         schemaType={menuSeo.schemaType}
         schemaData={menuSeo.schemaData}

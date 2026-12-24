@@ -18,6 +18,11 @@ export interface TrustPageCopy {
 }
 
 export interface AboutPageCopy extends TrustPageCopy {
+  creatorHeading: string;
+  creatorRole: string;
+  creatorBio: string;
+  instagramLabel: string;
+  emailLabel: string;
   principlesHeading: string;
   principles: Array<{ title: string; body: string }>;
   ctaTitle: string;
@@ -35,6 +40,9 @@ export interface ContactPageCopy {
   metaLine: string;
   sidebarTitle: string;
   sidebarPoints: Array<{ label: string; detail: string }>;
+  directChannelsHeading: string;
+  instagramLabel: string;
+  emailLabel: string;
   privacyNotice: string;
   privacyLinkLabel: string;
   form: {
@@ -135,14 +143,20 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       cancel: 'Cancel',
     },
     about: {
-      seoTitle: 'About Moroccan Mate — Independent Creator Travel Guide',
+      seoTitle: 'About Anas & Moroccan Mate — Independent Travel Guide',
       seoDescription:
-        'Learn how Moroccan Mate is independently researched and written to help travelers navigate 31 Moroccan destinations with honest pricing and local insight.',
+        'Meet Anas, the creator in Morocco behind Moroccan Mate. Learn how guides, prices, and tips are checked for tourists and locals across Morocco.',
       kicker: 'Independent Publication',
       title: 'About Moroccan Mate',
       subtitle:
-        'A solo-created editorial guide built to give travelers honest, practical context across 31 Moroccan cities—before they book, order, or step into the medina.',
-      metaLine: 'Independent solo creator · 31 Moroccan hubs · Updated 2026',
+        'Created by Anas in Morocco to help both tourists and locals find reliable places, real details, and practical trip tools across Morocco.',
+      metaLine: 'Created by Anas · Based in Morocco · Updated 2026',
+      creatorHeading: 'Meet the Creator',
+      creatorRole: 'Founder & Creator · Based in Morocco',
+      creatorBio:
+        'Hi, I am Anas, and I am from Morocco. I started Moroccan Mate to make it simple for tourists and locals to discover places across Morocco with enough real information to plan a trip with confidence. The website is still growing, and I keep adding new guides and planning tools over time.',
+      instagramLabel: 'Follow on Instagram',
+      emailLabel: 'Email',
       principlesHeading: 'How this guide is put together',
       principles: [
         {
@@ -151,7 +165,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
         },
         {
           title: 'Independent Curation',
-          body: 'Moroccan Mate is created and maintained independently as a personal editorial project. Places are never ranked higher in exchange for undisclosed payments.',
+          body: 'Moroccan Mate is built and maintained independently by Anas. Places are never ranked higher in exchange for undisclosed payments.',
         },
         {
           title: 'Transparent Pricing Signals',
@@ -163,16 +177,16 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'Why Moroccan Mate Exists',
           paragraphs: [
-            'Planning a trip across Morocco often means sifting through contradictory forum threads, generic top-ten lists, and outdated opening hours. Moroccan Mate was created as a single, calm workspace where you can pick a city, filter by your travel style, and compare verified restaurants, riads, artisan shops, and activities side by side.',
-            'Rather than overwhelming you with thousands of unvetted pins, the project focuses on curated picks across Morocco’s imperial cities, Atlantic surf towns, Atlas valleys, and Sahara gateways—published in English, French, Spanish, German, and Arabic.',
+            'I started Moroccan Mate because planning a trip in Morocco often means searching through many scattered posts, conflicting reviews, and outdated opening hours. My goal is to give both visitors and locals one clear place to find restaurants, riads, activities, and shops with enough useful information to plan easily.',
+            'This is an ongoing project. I am still building Moroccan Mate and adding new trip-planning tools, neighborhood insights, and destination guides across English, French, Spanish, German, and Arabic.',
           ],
         },
         {
           id: 'editorial',
-          title: 'Editorial Standards & Verification',
+          title: 'How I Research & Check Information',
           paragraphs: [
-            'Each guide and place profile is researched using real-world venue details, public traveler feedback, menu pricing, neighborhood proximity, and local cultural etiquette.',
-            'Because restaurants change menus, riads renovate, and seasonal hours shift (especially during Ramadan or winter), we continuously review listings and welcome direct corrections from travelers and local hosts through our contact form.',
+            'To keep listings useful and honest, I combine several methods: checking places myself when I visit or test them, reading recent guest reviews, verifying details online and directly with sources when possible, and using AI-assisted search to organize and cross-check facts across cities.',
+            'Because menus, opening hours, and prices change (especially during Ramadan or different seasons), I keep updating listings and always welcome direct corrections from travelers and local hosts through the contact form or Instagram.',
           ],
         },
         {
@@ -180,25 +194,25 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           title: 'How the Site Is Supported',
           paragraphs: [
             'Moroccan Mate is free to use without paywalls or mandatory accounts. To cover hosting, research, and ongoing translations across five languages, the site may display clearly labeled advertising (such as Google AdSense) and occasional clearly disclosed referral links.',
-            'Advertising never influences our editorial verdicts, local worry warnings, or city quiz recommendations.',
+            'Advertising never influences editorial verdicts, local worry warnings, or city quiz recommendations.',
           ],
         },
       ],
       ctaTitle: 'Spot something outdated or want to say hello?',
       ctaBody:
-        'Local tips, price updates, and reader feedback keep this independent guide sharp for everyone.',
+        'Local tips, price updates, and reader feedback help keep this guide accurate for everyone.',
       ctaPrimary: 'Send a Message',
       ctaSecondary: 'Explore the Blog',
     },
     contact: {
-      seoTitle: 'Contact Moroccan Mate — Corrections, Tips & Inquiries',
+      seoTitle: 'Contact Anas — Moroccan Mate Corrections & Inquiries',
       seoDescription:
-        'Send a message to Moroccan Mate to report outdated place hours or prices, suggest a local spot in Morocco, or ask a privacy question.',
+        'Send a message to Anas at Moroccan Mate to report outdated place hours or prices, suggest a local spot in Morocco, or ask a privacy question.',
       kicker: 'Get in Touch',
       title: 'Contact Moroccan Mate',
       subtitle:
-        'Found changed opening hours, a closed venue, or a neighborhood spot worth featuring? Use this private form to reach the creator directly.',
-      metaLine: 'Direct creator inbox · Replies usually within 2–3 business days',
+        'Found changed opening hours, a closed venue, or a great spot in Morocco worth adding? Write to Anas directly using this form or Instagram.',
+      metaLine: 'Direct inbox for Anas · Replies usually within 2–3 business days',
       sidebarTitle: 'What you can write about',
       sidebarPoints: [
         {
@@ -214,6 +228,9 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           detail: 'Ask about your data preferences, cookie choices, or content attribution.',
         },
       ],
+      directChannelsHeading: 'Direct Channels',
+      instagramLabel: 'Instagram',
+      emailLabel: 'Email',
       privacyNotice:
         'Your name, email address, and message are used strictly to reply to your inquiry. Review our',
       privacyLinkLabel: 'Privacy Policy',
@@ -261,7 +278,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'overview',
           title: '1. Who Operates This Website',
           paragraphs: [
-            'Moroccan Mate (moroccanmate.com) is an independent travel guide and discovery platform created and operated as a solo creator project. We respect your privacy and collect only the minimal data required to keep the website reliable, measure readership, and support free access through advertising.',
+            'Moroccan Mate (moroccanmate.com) is an independent travel guide created and operated by Anas, based in Morocco. We respect your privacy and collect only the minimal data required to keep the website reliable, measure readership, and support free access through advertising.',
           ],
         },
         {
@@ -411,14 +428,20 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       cancel: 'Annuler',
     },
     about: {
-      seoTitle: 'À propos de Moroccan Mate — Guide indépendant du Maroc',
+      seoTitle: 'À propos d’Anas et Moroccan Mate — Guide du Maroc',
       seoDescription:
-        'Découvrez comment Moroccan Mate est conçu de manière indépendante pour aider les voyageurs à explorer 31 destinations au Maroc.',
+        'Découvrez Anas, créateur basé au Maroc derrière Moroccan Mate, et sa méthode pour vérifier les lieux, prix et conseils de voyage.',
       kicker: 'Publication indépendante',
       title: 'À propos de Moroccan Mate',
       subtitle:
-        'Un guide éditorial indépendant créé par un créateur passionné pour offrir des repères honnêtes dans 31 villes et régions du Maroc.',
-      metaLine: 'Projet indépendant · 31 destinations marocaines · Mis à jour en 2026',
+        'Créé par Anas au Maroc pour aider les voyageurs et les locaux à trouver des adresses fiables et planifier leurs trajets facilement.',
+      metaLine: 'Créé par Anas · Basé au Maroc · Mis à jour en 2026',
+      creatorHeading: 'À propos du créateur',
+      creatorRole: 'Fondateur et créateur · Basé au Maroc',
+      creatorBio:
+        'Bonjour, je m’appelle Anas et je vis au Maroc. J’ai lancé Moroccan Mate pour aider les touristes et les locaux à découvrir des lieux au Maroc avec suffisamment d’informations utiles pour organiser leurs voyages simplement. Le site évolue en continu avec de nouveaux outils et guides.',
+      instagramLabel: 'Suivre sur Instagram',
+      emailLabel: 'E-mail',
       principlesHeading: 'Notre approche éditoriale',
       principles: [
         {
@@ -427,7 +450,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
         },
         {
           title: 'Sélection indépendante',
-          body: 'Moroccan Mate est géré en toute indépendance. Aucun établissement ne peut payer pour obtenir un meilleur classement.',
+          body: 'Moroccan Mate est géré en toute indépendance par Anas. Aucun établissement ne peut payer pour obtenir un meilleur classement.',
         },
         {
           title: 'Repères de prix en Dirhams (MAD)',
@@ -439,14 +462,14 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'Pourquoi Moroccan Mate existe',
           paragraphs: [
-            'Préparer un voyage au Maroc oblige souvent à trier des avis contradictoires et des listes génériques. Moroccan Mate rassemble en un seul endroit des sélections vérifiées dans 31 destinations—des médinas impériales à la côte atlantique et aux oasis du Sahara—disponibles en 5 langues.',
+            'J’ai créé Moroccan Mate pour permettre aux voyageurs comme aux locaux de trouver facilement des adresses au Maroc avec assez d’informations fiables pour planifier leurs sorties et voyages. Le projet continue de grandir et de nouveaux outils pratiques sont ajoutés régulièrement.',
           ],
         },
         {
           id: 'editorial',
           title: 'Vérification et mises à jour',
           paragraphs: [
-            'Les fiches s’appuient sur des informations locales vérifiées, des cartes de menus, les retours voyageurs et la géographie des quartiers. Les horaires et tarifs pouvant évoluer localement, les lecteurs peuvent signaler toute mise à jour via le formulaire de contact.',
+            'Pour garder les fiches utiles et honnêtes, je combine plusieurs méthodes : visites et tests sur place quand c’est possible, lecture d’avis récents, vérifications directes en ligne et recherche assistée par IA pour croiser et organiser les informations. Les lecteurs peuvent signaler toute mise à jour via le formulaire de contact ou Instagram.',
           ],
         },
         {
@@ -464,14 +487,14 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       ctaSecondary: 'Lire le blog',
     },
     contact: {
-      seoTitle: 'Contact — Moroccan Mate',
+      seoTitle: 'Contacter Anas — Moroccan Mate',
       seoDescription:
-        'Contactez Moroccan Mate via notre formulaire privé pour signaler une mise à jour, proposer une adresse locale ou poser une question.',
+        'Contactez Anas sur Moroccan Mate via le formulaire privé ou Instagram pour signaler une mise à jour ou proposer une adresse locale.',
       kicker: 'Nous écrire',
       title: 'Contacter Moroccan Mate',
       subtitle:
-        'Horaires modifiés, adresse fermée ou pépite locale à partager ? Envoyez votre message via ce formulaire sécurisé.',
-      metaLine: 'Boîte de réception privée · Réponse sous 2 à 3 jours ouvrés',
+        'Horaires modifiés, adresse fermée ou pépite locale à partager ? Écrivez directement à Anas via ce formulaire ou sur Instagram.',
+      metaLine: 'Boîte de réception d’Anas · Réponse sous 2 à 3 jours ouvrés',
       sidebarTitle: 'Sujets fréquents',
       sidebarPoints: [
         {
@@ -487,6 +510,9 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           detail: 'Questions sur vos données, cookies ou droits d’auteur.',
         },
       ],
+      directChannelsHeading: 'Contact direct',
+      instagramLabel: 'Instagram',
+      emailLabel: 'E-mail',
       privacyNotice:
         'Votre nom, adresse e-mail et message servent uniquement à vous répondre. Consultez notre',
       privacyLinkLabel: 'Politique de confidentialité',
@@ -534,7 +560,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'overview',
           title: '1. Éditeur du site',
           paragraphs: [
-            'Moroccan Mate (moroccanmate.com) est un guide de voyage indépendant géré par un créateur individuel. Nous limitons la collecte de données au strict nécessaire pour faire fonctionner le site et financer sa gratuité.',
+            'Moroccan Mate (moroccanmate.com) est un guide de voyage indépendant créé et géré par Anas, basé au Maroc. Nous limitons la collecte de données au strict nécessaire pour faire fonctionner le site et financer sa gratuité.',
           ],
         },
         {
@@ -678,14 +704,20 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       cancel: 'Cancelar',
     },
     about: {
-      seoTitle: 'Sobre Moroccan Mate — Guía independiente de Marruecos',
+      seoTitle: 'Sobre Anas y Moroccan Mate — Guía de Marruecos',
       seoDescription:
-        'Conoce cómo se investiga y edita Moroccan Mate para ofrecer guías honestas sobre 31 destinos de Marruecos.',
+        'Conoce a Anas, creador en Marruecos detrás de Moroccan Mate, y cómo se revisan los lugares, precios y consejos de viaje.',
       kicker: 'Publicación independiente',
       title: 'Sobre Moroccan Mate',
       subtitle:
-        'Una guía editorial independiente creada como proyecto personal para ofrecer contexto honesto y práctico en 31 destinos de Marruecos.',
-      metaLine: 'Creador independiente · 31 destinos en Marruecos · Actualizado 2026',
+        'Creado por Anas en Marruecos para ayudar a turistas y locales a encontrar lugares fiables y planificar sus viajes fácilmente.',
+      metaLine: 'Creado por Anas · Basado en Marruecos · Actualizado 2026',
+      creatorHeading: 'Sobre el creador',
+      creatorRole: 'Fundador y creador · Basado en Marruecos',
+      creatorBio:
+        'Hola, soy Anas y vivo en Marruecos. Empecé Moroccan Mate para que turistas y locales puedan encontrar sitios en Marruecos con información suficiente y útil para organizar sus viajes fácilmente. La web sigue creciendo y poco a poco voy añadiendo nuevas herramientas.',
+      instagramLabel: 'Seguir en Instagram',
+      emailLabel: 'Correo',
       principlesHeading: 'Cómo elaboramos la guía',
       principles: [
         {
@@ -694,7 +726,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
         },
         {
           title: 'Curación independiente',
-          body: 'Ningún restaurante, riad o tienda paga por aparecer mejor posicionado en nuestras recomendaciones.',
+          body: 'Moroccan Mate está gestionado de forma independiente por Anas. Ningún restaurante, riad o tienda paga por mejorar su posición.',
         },
         {
           title: 'Precios claros en Dirhams (MAD)',
@@ -706,14 +738,14 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'Por qué existe Moroccan Mate',
           paragraphs: [
-            'Planificar un viaje por Marruecos suele implicar leer consejos contradictorios y horarios desactualizados. Moroccan Mate reúne en un solo espacio guías seleccionadas en 31 ciudades y regiones, disponibles en cinco idiomas.',
+            'Creé Moroccan Mate para ofrecer a viajeros y locales un solo lugar con información clara sobre restaurantes, riads, actividades y tiendas en Marruecos. Es un proyecto en crecimiento al que sigo añadiendo nuevas guías y herramientas de viaje.',
           ],
         },
         {
           id: 'editorial',
           title: 'Criterio editorial y actualizaciones',
           paragraphs: [
-            'Revisamos continuamente menús, barrios, reseñas verificadas y etiquetas locales. Si detectas algún cambio, puedes avisarnos directamente mediante el formulario de contacto.',
+            'Para mantener la información útil y honesta, combino visitas y pruebas personales cuando es posible, lectura de reseñas recientes, verificación directa en línea y búsqueda asistida por IA para organizar y contrastar datos. Si ves algún cambio, avísame por el formulario de contacto o Instagram.',
           ],
         },
         {
@@ -731,14 +763,14 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       ctaSecondary: 'Explorar el blog',
     },
     contact: {
-      seoTitle: 'Contacto — Moroccan Mate',
+      seoTitle: 'Contactar con Anas — Moroccan Mate',
       seoDescription:
-        'Envía un mensaje privado a Moroccan Mate para reportar cambios de horario o precio, sugerir lugares o consultar sobre privacidad.',
+        'Envía un mensaje a Anas en Moroccan Mate por el formulario privado o Instagram para reportar cambios o sugerir lugares.',
       kicker: 'Escríbenos',
       title: 'Contactar con Moroccan Mate',
       subtitle:
-        '¿Cambiaron los horarios de un lugar o conoces una recomendación local imperdible? Usa este formulario privado.',
-      metaLine: 'Bandeja directa del creador · Respuesta habitual en 2–3 días',
+        '¿Cambiaron los horarios de un lugar o conoces una recomendación local imperdible? Escribe directamente a Anas mediante este formulario o Instagram.',
+      metaLine: 'Bandeja directa de Anas · Respuesta habitual en 2–3 días',
       sidebarTitle: 'Motivos de consulta',
       sidebarPoints: [
         {
@@ -754,6 +786,9 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           detail: 'Consultas sobre cookies, datos enviados o derechos de autor.',
         },
       ],
+      directChannelsHeading: 'Contacto directo',
+      instagramLabel: 'Instagram',
+      emailLabel: 'Correo',
       privacyNotice:
         'Tu nombre, correo y mensaje se usan únicamente para responderte. Consulta nuestra',
       privacyLinkLabel: 'Política de privacidad',
@@ -801,7 +836,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'overview',
           title: '1. Responsable del sitio',
           paragraphs: [
-            'Moroccan Mate (moroccanmate.com) es un proyecto editorial independiente operado por un creador individual. Recopilamos únicamente los datos mínimos necesarios para el funcionamiento del sitio.',
+            'Moroccan Mate (moroccanmate.com) es un proyecto editorial independiente creado y operado por Anas, basado en Marruecos. Recopilamos únicamente los datos mínimos necesarios para el funcionamiento del sitio.',
           ],
         },
         {
@@ -945,14 +980,20 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       cancel: 'Abbrechen',
     },
     about: {
-      seoTitle: 'Über Moroccan Mate — Unabhängiger Marokko-Reiseführer',
+      seoTitle: 'Über Anas & Moroccan Mate — Marokko-Reiseführer',
       seoDescription:
-        'Erfahren Sie, wie Moroccan Mate als unabhängiges Solo-Projekt ehrliche Reiseguides für 31 marokkanische Ziele erstellt.',
+        'Lerne Anas kennen, den Ersteller in Marokko hinter Moroccan Mate, und wie Orte, Preise und Reisetipps geprüft werden.',
       kicker: 'Unabhängige Publikation',
       title: 'Über Moroccan Mate',
       subtitle:
-        'Ein unabhängiger Reiseführer eines einzelnen Erstellers mit praktischem Kontext, ehrlichen Preisen und lokalen Tipps für 31 Reiseziele in Marokko.',
-      metaLine: 'Unabhängiges Projekt · 31 Reiseziele · Stand 2026',
+        'Von Anas in Marokko erstellt, um Touristen und Einheimischen verlässliche Orte und einfache Reiseplanung in Marokko zu bieten.',
+      metaLine: 'Erstellt von Anas · Standort Marokko · Stand 2026',
+      creatorHeading: 'Über den Ersteller',
+      creatorRole: 'Gründer & Ersteller · Standort Marokko',
+      creatorBio:
+        'Hallo, ich bin Anas aus Marokko. Ich habe Moroccan Mate gestartet, damit Reisende und Einheimische in Marokko leicht gute Orte mit allen wichtigen Infos finden und ihre Trips entspannt planen können. Die Website wächst ständig und bekommt laufend neue Tools.',
+      instagramLabel: 'Auf Instagram folgen',
+      emailLabel: 'E-Mail',
       principlesHeading: 'Unsere Redaktionsprinzipien',
       principles: [
         {
@@ -961,7 +1002,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
         },
         {
           title: 'Unabhängige Auswahl',
-          body: 'Kein Lokal, Riad oder Geschäft kann sich eine bessere Platzierung erkaufen.',
+          body: 'Moroccan Mate wird unabhängig von Anas geführt. Kein Lokal, Riad oder Geschäft kann sich eine bessere Platzierung erkaufen.',
         },
         {
           title: 'Transparente Preise in MAD',
@@ -973,14 +1014,14 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'Warum es Moroccan Mate gibt',
           paragraphs: [
-            'Bei der Marokko-Planung stößt man oft auf widersprüchliche Forenbeiträge. Moroccan Mate bündelt geprüfte Empfehlungen für 31 Städte und Regionen in fünf Sprachen an einem ruhigen Ort.',
+            'Ich habe Moroccan Mate gestartet, damit sowohl Touristen als auch Einheimische an einem ruhigen Ort alle wichtigen Informationen über Restaurants, Riads, Aktivitäten und Geschäfte in Marokko finden. Die Plattform wird weiter ausgebaut und laufend um neue Planungstools ergänzt.',
           ],
         },
         {
           id: 'editorial',
           title: 'Prüfung & Aktualisierungen',
           paragraphs: [
-            'Öffnungszeiten, Speisekarten und Preise ändern sich vor Ort – besonders rund um den Ramadan. Über unser Kontaktformular können Reisende und Gastgeber jederzeit Korrekturen melden.',
+            'Für verlässliche Tipps kombiniere ich eigene Besuche und Tests, aktuelle Bewertungen, direkte Online-Recherchen sowie KI-gestützte Suche, um Fakten zu ordnen und gegenzuprüfen. Änderungen kannst du jederzeit über das Kontaktformular oder Instagram melden.',
           ],
         },
         {
@@ -998,14 +1039,14 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       ctaSecondary: 'Blog entdecken',
     },
     contact: {
-      seoTitle: 'Kontakt — Moroccan Mate',
+      seoTitle: 'Kontakt zu Anas — Moroccan Mate',
       seoDescription:
-        'Senden Sie Moroccan Mate eine private Nachricht zu Korrekturen, lokalen Tipps oder Datenschutzfragen.',
+        'Sende Anas auf Moroccan Mate eine Nachricht über das private Formular oder Instagram für Korrekturen, lokale Tipps oder Datenschutzfragen.',
       kicker: 'Kontakt aufnehmen',
       title: 'Moroccan Mate kontaktieren',
       subtitle:
-        'Geänderte Öffnungszeiten, geschlossener Ort oder ein Geheimtipp? Nutzen Sie dieses private Kontaktformular.',
-      metaLine: 'Direktes Postfach · Antwort in der Regel innerhalb von 2–3 Werktagen',
+        'Geänderte Öffnungszeiten, geschlossener Ort oder ein Geheimtipp? Schreib Anas direkt über dieses Formular oder auf Instagram.',
+      metaLine: 'Direktes Postfach von Anas · Antwort in der Regel innerhalb von 2–3 Werktagen',
       sidebarTitle: 'Wobei wir helfen können',
       sidebarPoints: [
         {
@@ -1021,6 +1062,9 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           detail: 'Fragen zu Cookies, gesendeten Nachrichten oder Urheberrecht.',
         },
       ],
+      directChannelsHeading: 'Direkter Kontakt',
+      instagramLabel: 'Instagram',
+      emailLabel: 'E-Mail',
       privacyNotice:
         'Name, E-Mail-Adresse und Nachricht werden ausschließlich zur Beantwortung verwendet. Siehe unsere',
       privacyLinkLabel: 'Datenschutzerklärung',
@@ -1068,7 +1112,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'overview',
           title: '1. Verantwortlicher',
           paragraphs: [
-            'Moroccan Mate (moroccanmate.com) ist ein unabhängiger Reise-Guide, der als persönliches Einzelprojekt betrieben wird.',
+            'Moroccan Mate (moroccanmate.com) ist ein unabhängiger Reise-Guide, der von Anas (Standort Marokko) betrieben wird.',
           ],
         },
         {
@@ -1212,14 +1256,20 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       cancel: 'إلغاء',
     },
     about: {
-      seoTitle: 'عن Moroccan Mate — دليل سفر مستقل في المغرب',
+      seoTitle: 'عن أنس و Moroccan Mate — دليل سفر مستقل في المغرب',
       seoDescription:
-        'تعرّف على قصة Moroccan Mate وكيف نُعد أدلة السفر والأسعار والنصائح المحلية عبر 31 وجهة مغربية.',
+        'تعرّف على أنس، مؤسس Moroccan Mate المقيم في المغرب، وكيف نجمع ونراجع الأماكن والأسعار ونصائح السفر للسياح والسكان المحليين.',
       kicker: 'مشروع مستقل',
       title: 'عن Moroccan Mate',
       subtitle:
-        'دليل سفر مستقل يقدمه صانع محتوى فردي لمنح المسافرين صورة صادقة وعملية عبر 31 مدينة ووجهة في المغرب.',
-      metaLine: 'مشروع فردي مستقل · 31 وجهة مغربية · محدّث 2026',
+        'دليل سفر أنشأه أنس من المغرب لمساعدة السياح والسكان المحليين على اكتشاف الأماكن بمعلومات واضحة وتخطيط رحلاتهم بسهولة.',
+      metaLine: 'مؤسس الموقع: أنس · مقيم في المغرب · محدّث 2026',
+      creatorHeading: 'عن مؤسس الموقع',
+      creatorRole: 'المؤسس وصانع المحتوى · مقيم في المغرب',
+      creatorBio:
+        'مرحباً، أنا أنس من المغرب. أنشأت موقع Moroccan Mate ليسهّل على السياح والمحليين العثور على الأماكن في المغرب مع معلومات كافية تساعدهم على تخطيط رحلاتهم بسهولة. الموقع ما يزال ينمو، وأعمل باستمرار على إضافة أدلة وأدوات تخطيط جديدة.',
+      instagramLabel: 'تابعنا على إنستغرام',
+      emailLabel: 'البريد الإلكتروني',
       principlesHeading: 'منهجية إعداد الدليل',
       principles: [
         {
@@ -1228,7 +1278,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
         },
         {
           title: 'اختيارات مستقلة',
-          body: 'لا يُمنح أي مطعم أو رياض أو متجر ترتيباً أفضل مقابل دفع مالي غير معلن.',
+          body: 'يدير أنس الموقع بشكل مستقل، ولا يُمنح أي مطعم أو رياض أو متجر ترتيباً أفضل مقابل دفع مالي غير معلن.',
         },
         {
           title: 'مؤشرات أسعار بالدرهم المغربي',
@@ -1238,16 +1288,16 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       sections: [
         {
           id: 'story',
-          title: 'لماذا أنشأنا Moroccan Mate',
+          title: 'لماذا أنشأت Moroccan Mate',
           paragraphs: [
-            'التخطيط لرحلة في المغرب غالباً ما يفرض البحث بين نصائح متناقضة ومعلومات قديمة. يجمع Moroccan Mate في مكان واحد ترشيحات منتقاة عبر 31 مدينة ومنطقة في المغرب بخمس لغات.',
+            'بدأت هذا المشروع لأجمع في مكان واحد معلومات عملية وواضحة عن المطاعم، الرياضات، الأنشطة، والمتاجر في المغرب حتى يتمكن الزوار والمحليون من التخطيط بسهولة. الموقع مستمر في التطور وما زلت أضيف أدوات جديدة لخدمة المسافرين.',
           ],
         },
         {
           id: 'editorial',
-          title: 'المراجعة والتحديث المستمر',
+          title: 'كيف أبحث وأتحقق من المعلومات',
           paragraphs: [
-            'تُراجع البيانات استناداً إلى القوائم والأسعار الفعلية وملاحظات الزوار وخصوصية كل حي. وبما أن الأوقات تتغير محلياً (خاصة في رمضان والمواسم)، نرحب بأي تصحيح عبر صفحة الاتصال.',
+            'أعتمد على عدة طرق معاً: تجربة وزيارة بعض الأماكن بنفسي، قراءة التقييمات الحديثة، التحقق المباشر عبر الإنترنت والمصادر المتاحة، واستخدام البحث المدعوم بالذكاء الاصطناعي لتنظيم ومراجعة البيانات. أرحب دائماً بأي تصحيح عبر صفحة الاتصال أو إنستغرام.',
           ],
         },
         {
@@ -1265,14 +1315,14 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
       ctaSecondary: 'تصفح المدونة',
     },
     contact: {
-      seoTitle: 'اتصل بنا — Moroccan Mate',
+      seoTitle: 'تواصل مع أنس — Moroccan Mate',
       seoDescription:
-        'تواصل مع Moroccan Mate عبر النموذج الخاص لتحديث بيانات الأماكن أو اقتراح وجهة محلية أو للاستفسارات.',
+        'تواصل مع أنس عبر نموذج Moroccan Mate أو إنستغرام لتحديث بيانات الأماكن أو اقتراح وجهة محلية أو للاستفسارات.',
       kicker: 'تواصل معنا',
       title: 'تواصل مع Moroccan Mate',
       subtitle:
-        'هل تغيرت ساعات عمل مكان ما أو لديك توصية محلية مميزة؟ أرسل رسالتك عبر هذا النموذج الخاص.',
-      metaLine: 'صندوق رسائل خاص · الرد عادة خلال يومين إلى ثلاثة أيام عمل',
+        'هل تغيرت ساعات عمل مكان ما أو لديك توصية محلية مميزة؟ أرسل رسالتك مباشرة إلى أنس عبر النموذج أو إنستغرام.',
+      metaLine: 'صندوق رسائل أنس · الرد عادة خلال يومين إلى ثلاثة أيام عمل',
       sidebarTitle: 'كيف يمكننا مساعدتك',
       sidebarPoints: [
         {
@@ -1288,6 +1338,9 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           detail: 'أسئلة حول ملفات الارتباط أو بيانات التواصل أو حقوق النشر.',
         },
       ],
+      directChannelsHeading: 'التواصل المباشر',
+      instagramLabel: 'إنستغرام',
+      emailLabel: 'البريد الإلكتروني',
       privacyNotice:
         'يُستخدم اسمك وبريدك ورسالتك فقط للرد على استفسارك. راجع',
       privacyLinkLabel: 'سياسة الخصوصية',
@@ -1335,7 +1388,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'overview',
           title: '1. الجهة المشغّلة للموقع',
           paragraphs: [
-            'موقع Moroccan Mate (moroccanmate.com) هو دليل سفر مستقل يُدار كمشروع شخصي فردي. نحترم خصوصيتك ونقتصر على الحد الأدنى من البيانات اللازمة لتشغيل الموقع.',
+            'موقع Moroccan Mate (moroccanmate.com) هو دليل سفر مستقل أنشأه ويديره أنس، المقيم في المغرب. نحترم خصوصيتك ونقتصر على الحد الأدنى من البيانات اللازمة لتشغيل الموقع.',
           ],
         },
         {

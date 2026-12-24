@@ -442,7 +442,7 @@ const INTENT_TRANSLATIONS: Record<Exclude<AppLanguage, 'en'>, Record<string, Int
     },
     seafood: {
       label: 'Poissons & Fruits de mer',
-      seoTitle: (c) => `Meilleurs restaurants de poissons et fruits de mer à ${c} | Moroccan Mate`,
+      seoTitle: (c) => `Poissons et fruits de mer à ${c} | Moroccan Mate`,
       seoDescription: (c) => `Poissons grillés du jour, plateaux de fruits de mer et tables côtières vérifiées à ${c}.`,
       headerTitle: (c) => `Restaurants de poissons & fruits de mer à ${c}`,
     },

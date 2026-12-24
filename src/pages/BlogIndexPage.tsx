@@ -254,6 +254,7 @@ export default function BlogIndexPage() {
 
                     <div className="mt-5 pt-4 border-t border-[#E9D8C8]/70 flex flex-wrap items-center justify-between gap-3">
                       <span className="font-sans text-xs text-[#71685F]">
+                        <strong className="text-[#29231F] font-semibold">{loc.authorName}</strong> ·{' '}
                         {loc.authorRole} · {leadArticle.linkedPlaces.length}{' '}
                         {ui.placesReferencedCount}
                       </span>

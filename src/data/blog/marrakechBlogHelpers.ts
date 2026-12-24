@@ -323,7 +323,7 @@ export function buildMarrakechGuideTranslation(
     seoTitle: cfg.seoTitle,
     seoDescription: cfg.seoDescription,
     seoKeywords: cfg.seoKeywords,
-    authorName: 'Moroccan Mate',
+    authorName: 'Anas',
     authorRole: F.authorRole,
     kickerCityLabel: F.cityLabel,
     heroCaption: cfg.heroCaption,

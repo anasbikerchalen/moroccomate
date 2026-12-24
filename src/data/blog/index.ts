@@ -10,6 +10,8 @@ import { ARTICLES_MARRAKECH_FOOD_PART_1 } from './articlesMarrakechFoodPart1';
 import { ARTICLES_MARRAKECH_FOOD_PART_2 } from './articlesMarrakechFoodPart2';
 import { ARTICLES_MARRAKECH_FOOD_PART_3 } from './articlesMarrakechFoodPart3';
 import { ARTICLES_MARRAKECH_FOOD_PART_4 } from './articlesMarrakechFoodPart4';
+import { ARTICLES_CITY_TOP10_PART_1 } from './articlesCityTop10Part1';
+import { ARTICLES_CITY_TOP10_PART_2 } from './articlesCityTop10Part2';
 import type { BlogArticle, BlogDesk, LocalizedArticleContent } from './types';
 
 export * from './types';
@@ -20,6 +22,8 @@ const ALL_BLOG_ARTICLES: BlogArticle[] = [
   ...ARTICLES_MARRAKECH_FOOD_PART_3,
   ...ARTICLES_MARRAKECH_FOOD_PART_4,
   ...ARTICLES_MARRAKECH_TRANSPORT,
+  ...ARTICLES_CITY_TOP10_PART_1,
+  ...ARTICLES_CITY_TOP10_PART_2,
   ...ARTICLES_PART_1,
   ...ARTICLES_PART_2,
   ...ARTICLES_AGADIR_PART_1,

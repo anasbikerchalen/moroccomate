@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Clock, MapPin } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Clock, MapPin, Navigation } from 'lucide-react';
 import { localizePath, useLangPath } from '../utils/localeRouting';
 import {
   getAdjacentBlogArticles,
@@ -10,6 +9,7 @@ import {
   getLocalizedArticleContent,
   getRelatedBlogArticles,
   type ArticleBlock,
+  type BlogArticle,
   type InlineSegment,
 } from '../data/blog';
 import { BLOG_UI_I18N } from '../data/blog/blogUiI18n';
@@ -70,7 +70,6 @@ function renderInlineSegments(segments: InlineSegment[], lang: ReturnType<typeof
 }
 
 export default function BlogArticlePage() {
-  const { t } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLangPath();
   const ui = BLOG_UI_I18N[lang];
@@ -142,6 +141,20 @@ export default function BlogArticlePage() {
     );
   }
 
+  return <BlogArticleView article={article} lang={lang} ui={ui} readProgress={readProgress} />;
+}
+
+function BlogArticleView({
+  article,
+  lang,
+  ui,
+  readProgress,
+}: {
+  article: BlogArticle;
+  lang: ReturnType<typeof useLangPath>['lang'];
+  ui: (typeof BLOG_UI_I18N)[keyof typeof BLOG_UI_I18N];
+  readProgress: number;
+}) {
   const localized = getLocalizedArticleContent(article, lang);
   const mentionedPlaces = useMemo(
     () => article.linkedPlaces.map((ref) => resolveBlogPlace(ref, lang)),
@@ -279,8 +292,395 @@ export default function BlogArticlePage() {
   const { prev, next } = useMemo(() => getAdjacentBlogArticles(article.slug), [article.slug]);
   const related = useMemo(() => getRelatedBlogArticles(article, 3), [article]);
 
+  const DESK_THEME: Record<
+    typeof article.desk,
+    { accentText: string; surface: string; headerTint: string; barHex: string; border: string }
+  > = {
+    food: {
+      accentText: 'text-[#A14524]',
+      surface: 'bg-[#FDF5EF]',
+      headerTint: 'bg-[#F8EAE0]',
+      barHex: '#C85A32',
+      border: 'border-[#E7D0BE]',
+    },
+    stays: {
+      accentText: 'text-[#4A5A2F]',
+      surface: 'bg-[#F3F6EC]',
+      headerTint: 'bg-[#E7EEDB]',
+      barHex: '#5E6D3B',
+      border: 'border-[#D2DEC0]',
+    },
+    craft: {
+      accentText: 'text-[#845E12]',
+      surface: 'bg-[#FAF5E6]',
+      headerTint: 'bg-[#F2E7C9]',
+      barHex: '#C9A84C',
+      border: 'border-[#E3D3A6]',
+    },
+    routes: {
+      accentText: 'text-[#2A5463]',
+      surface: 'bg-[#EFF5F7]',
+      headerTint: 'bg-[#E0ECEF]',
+      barHex: '#3A6F82',
+      border: 'border-[#C6DAE0]',
+    },
+    transport: {
+      accentText: 'text-[#2A5463]',
+      surface: 'bg-[#EFF5F7]',
+      headerTint: 'bg-[#E0ECEF]',
+      barHex: '#3A6F82',
+      border: 'border-[#C6DAE0]',
+    },
+    etiquette: {
+      accentText: 'text-[#6B3A42]',
+      surface: 'bg-[#F8F0F1]',
+      headerTint: 'bg-[#EFE0E2]',
+      barHex: '#8C525B',
+      border: 'border-[#DFC8CB]',
+    },
+  };
+  const deskTheme = DESK_THEME[article.desk];
+
+  // Group sequential article blocks so every numbered pick renders inside its own
+  // visually separated, shadowed editorial card for fast human & AI scanning.
+  type BlockGroup =
+    | { kind: 'pick'; heading: Extract<ArticleBlock, { type: 'subheading' }>; body: ArticleBlock[]; key: string }
+    | { kind: 'single'; block: ArticleBlock; key: string };
+
+  const groupedBlocks = useMemo<BlockGroup[]>(() => {
+    const groups: BlockGroup[] = [];
+    const blocks = localized.blocks;
+    let i = 0;
+    while (i < blocks.length) {
+      const curr = blocks[i];
+      if (curr.type === 'subheading') {
+        const body: ArticleBlock[] = [];
+        let j = i + 1;
+        while (j < blocks.length) {
+          const nextBlock = blocks[j];
+          if (
+            nextBlock.type === 'heading' ||
+            nextBlock.type === 'subheading' ||
+            nextBlock.type === 'comparison-table' ||
+            nextBlock.type === 'figure' ||
+            nextBlock.type === 'field-ledger' ||
+            nextBlock.type === 'pullquote'
+          ) {
+            break;
+          }
+          body.push(nextBlock);
+          j += 1;
+        }
+        groups.push({ kind: 'pick', heading: curr, body, key: `pick-${curr.id}-${i}` });
+        i = j;
+      } else {
+        groups.push({ kind: 'single', block: curr, key: `single-${curr.type}-${i}` });
+        i += 1;
+      }
+    }
+    return groups;
+  }, [localized.blocks]);
+
+  const renderStandardBlock = (block: ArticleBlock, key: string) => {
+    if (block.type === 'paragraph') {
+      return (
+        <p
+          key={key}
+          className="font-sans text-[15.5px] sm:text-[16.5px] leading-[1.78] text-[#29231F] mb-4 last:mb-0"
+        >
+          {renderInlineSegments(block.segments, lang)}
+        </p>
+      );
+    }
+
+    if (block.type === 'jump-nav') {
+      return (
+        <nav
+          key={key}
+          aria-label={block.title}
+          className={`my-6 rounded-2xl border ${deskTheme.border} ${deskTheme.surface} p-5 shadow-[0_4px_16px_rgba(70,48,28,0.04)]`}
+        >
+          <p className={`font-sans text-[11px] font-bold tracking-[0.08em] ${deskTheme.accentText} mb-3`}>
+            {block.title}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {block.items.map((item) => (
+              <a
+                key={item.targetId}
+                href={`#${item.targetId}`}
+                className="inline-flex items-center px-3 py-1.5 rounded-lg border border-[#DFD2C3] bg-[#FFFDF9] hover:border-[#29231F] hover:text-[#1F241D] text-xs font-medium text-[#3B342C] shadow-[0_1px_4px_rgba(70,48,28,0.04)] transition-colors whitespace-nowrap"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      );
+    }
+
+    if (block.type === 'comparison-table') {
+      return (
+        <div
+          key={key}
+          className="my-7 w-full max-w-full rounded-2xl border border-[#DFD2C3] bg-[#FFFDF9] shadow-[0_6px_22px_rgba(70,48,28,0.06)] overflow-hidden"
+        >
+          <div className="w-full overflow-x-auto">
+            <table className="w-full text-start border-collapse text-xs sm:text-[13px]">
+              <thead>
+                <tr className={`${deskTheme.headerTint} border-b ${deskTheme.border}`}>
+                  {block.columns.map((col, cIdx) => (
+                    <th
+                      key={cIdx}
+                      scope="col"
+                      className="px-4 py-3 text-start font-sans text-[11px] font-bold tracking-[0.04em] text-[#29231F] whitespace-nowrap"
+                    >
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E9DDD0]">
+                {block.rows.map((row, rIdx) => (
+                  <tr
+                    key={rIdx}
+                    className={`${rIdx % 2 === 1 ? 'bg-[#FAF7F2]/75' : 'bg-[#FFFDF9]'} hover:bg-[#F3F6EC]/70 transition-colors`}
+                  >
+                    {row.cells.map((cell, cellIdx) => {
+                      if (typeof cell === 'string') {
+                        return (
+                          <td
+                            key={cellIdx}
+                            className={`px-4 py-3 text-[#574F46] align-top ${
+                              cellIdx === block.columns.length - 1
+                                ? 'tabular-nums font-semibold text-[#1F241D] min-w-[115px]'
+                                : ''
+                            }`}
+                          >
+                            {cell}
+                          </td>
+                        );
+                      }
+                      if (cell.targetId) {
+                        return (
+                          <td key={cellIdx} className="px-4 py-3 font-semibold text-[#1F241D] align-top">
+                            <a
+                              href={`#${cell.targetId}`}
+                              className={`${deskTheme.accentText} hover:underline underline-offset-4 transition-colors`}
+                            >
+                              {cell.label}
+                            </a>
+                          </td>
+                        );
+                      }
+                      if (cell.ref) {
+                        const resolved = resolveBlogPlace(cell.ref, lang);
+                        return (
+                          <td key={cellIdx} className="px-4 py-3 font-semibold text-[#1F241D] align-top">
+                            <LocalizedLink
+                              to={resolved.url}
+                              className={`${deskTheme.accentText} hover:underline underline-offset-4 transition-colors`}
+                            >
+                              {cell.label}
+                            </LocalizedLink>
+                          </td>
+                        );
+                      }
+                      return (
+                        <td key={cellIdx} className="px-4 py-3 font-semibold text-[#1F241D] align-top">
+                          {cell.label}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
+    }
+
+    if (block.type === 'heading') {
+      return (
+        <div
+          key={key}
+          id={block.id}
+          className="scroll-mt-10 mt-10 mb-5 pt-6 border-t border-[#DFD2C3]"
+        >
+          <div className="flex items-baseline gap-3">
+            <span
+              className={`font-sans text-xs font-bold tabular-nums px-2 py-0.5 rounded-md ${deskTheme.headerTint} ${deskTheme.accentText} shrink-0`}
+            >
+              {block.index}
+            </span>
+            <h2 className="font-display text-2xl sm:text-[27px] font-semibold leading-snug text-[#1F241D] text-balance">
+              {block.text}
+            </h2>
+          </div>
+        </div>
+      );
+    }
+
+    if (block.type === 'quick-facts') {
+      return (
+        <dl
+          key={key}
+          className="mt-4 mb-4 rounded-xl border border-[#E5D8C9] bg-[#FAF6EE] px-4 py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5"
+        >
+          {block.items.map((item, fIdx) => {
+            const isTrailingOdd =
+              block.items.length % 2 === 1 && fIdx === block.items.length - 1;
+            return (
+              <div
+                key={fIdx}
+                className={`min-w-0 ${
+                  isTrailingOdd ? 'sm:col-span-2 pt-2 border-t border-[#E5D8C9]/75' : ''
+                }`}
+              >
+                <dt className="font-sans text-[10.5px] font-bold tracking-[0.04em] text-[#6E6459]">
+                  {item.label}
+                </dt>
+                <dd className="font-sans text-[13px] font-medium text-[#1F241D] leading-snug mt-0.5 tabular-nums">
+                  {item.value}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      );
+    }
+
+    if (block.type === 'bullet-list') {
+      const ListTag = block.ordered ? 'ol' : 'ul';
+      return (
+        <div
+          key={key}
+          className="my-5 rounded-xl border border-[#E9DDD0] bg-[#FAF7F2]/80 px-5 py-4"
+        >
+          <ListTag
+            className={`space-y-2 ps-5 font-sans text-[15px] leading-relaxed text-[#29231F] ${
+              block.ordered
+                ? 'list-decimal marker:font-bold marker:text-[#5E6D3B]'
+                : 'list-disc marker:text-[#C9A84C]'
+            }`}
+          >
+            {block.items.map((item, bIdx) => (
+              <li key={bIdx}>
+                {item.lead && (
+                  <strong className="font-semibold text-[#1F241D] me-1.5">
+                    {item.lead}:
+                  </strong>
+                )}
+                {renderInlineSegments(item.segments, lang)}
+              </li>
+            ))}
+          </ListTag>
+        </div>
+      );
+    }
+
+    if (block.type === 'pullquote') {
+      return (
+        <blockquote
+          key={key}
+          className={`my-8 rounded-2xl border ${deskTheme.border} ${deskTheme.surface} p-6 sm:p-7 shadow-[0_4px_18px_rgba(70,48,28,0.05)]`}
+        >
+          <div className="h-[1px] w-12 mb-4" style={{ backgroundColor: deskTheme.barHex }} aria-hidden="true" />
+          <p className="font-display italic text-xl sm:text-2xl leading-snug text-[#1F241D]">
+            “{block.quote}”
+          </p>
+          {block.attribution && (
+            <footer className={`mt-3 font-sans text-xs font-semibold ${deskTheme.accentText}`}>
+              {block.attribution}
+            </footer>
+          )}
+        </blockquote>
+      );
+    }
+
+    if (block.type === 'figure') {
+      return (
+        <figure
+          key={key}
+          className="my-8 rounded-2xl border border-[#E5D6C5] bg-[#FFFDF9] p-3 shadow-[0_6px_22px_rgba(70,48,28,0.06)]"
+        >
+          <BroadsheetImage
+            imageKey={block.imageKey}
+            alt={block.caption}
+            aspectClass="aspect-[4/3]"
+          />
+          <figcaption className="mt-2.5 px-1.5 font-sans text-xs text-[#625950]">
+            {block.caption}
+          </figcaption>
+        </figure>
+      );
+    }
+
+    if (block.type === 'place-dispatch') {
+      return (
+        <InlinePlaceCard
+          key={key}
+          placeRef={block.ref}
+          note={block.note}
+          compact={block.compact}
+        />
+      );
+    }
+
+    if (block.type === 'field-ledger') {
+      const isCaution = block.tone === 'caution';
+      return (
+        <section
+          key={key}
+          className="my-8 rounded-2xl border border-[#DFD2C3] bg-[#FFFDF9] shadow-[0_6px_22px_rgba(70,48,28,0.06)] overflow-hidden"
+        >
+          <div
+            className={`px-5 py-3.5 border-b border-[#DFD2C3] flex items-center justify-between gap-3 ${
+              isCaution ? 'bg-[#FDF0EA]' : deskTheme.headerTint
+            }`}
+          >
+            <h3 className="font-display text-base sm:text-lg font-semibold text-[#1F241D]">
+              {block.title}
+            </h3>
+            <span
+              className={`font-sans text-[11px] font-bold ${
+                isCaution ? 'text-[#A14524]' : deskTheme.accentText
+              }`}
+            >
+              {isCaution ? ui.noteCautionLabel : ui.noteFieldLabel}
+            </span>
+          </div>
+          <dl className="divide-y divide-[#E9DDD0]">
+            {block.rows.map((row, rIdx) => (
+              <div
+                key={rIdx}
+                className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
+              >
+                <dt className="sm:col-span-5 font-sans text-xs font-semibold text-[#1F241D]">
+                  {row.label}
+                </dt>
+                <dd className="sm:col-span-7">
+                  <span className="font-sans text-xs font-bold text-[#A14524] block tabular-nums">
+                    {row.value}
+                  </span>
+                  {row.detail && (
+                    <span className="font-sans text-xs text-[#574F46] block mt-0.5">
+                      {row.detail}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      );
+    }
+
+    return null;
+  };
+
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#29231F] font-sans">
+    <div className="min-h-screen bg-[#F5F0E7] text-[#29231F] font-sans">
       <SEO
         title={seoBundle.title}
         description={seoBundle.description}
@@ -296,430 +696,232 @@ export default function BlogArticlePage() {
         section={localized.kickerCityLabel}
       />
 
-      {/* Reading Progress Gold Bar */}
+      {/* Reading Progress Bar */}
       <div
         aria-hidden="true"
         className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none"
       >
         <div
-          className="h-full bg-[#C9A84C] transition-[width] duration-75"
-          style={{ width: `${readProgress}%` }}
+          className="h-full transition-[width] duration-75"
+          style={{ width: `${readProgress}%`, backgroundColor: deskTheme.barHex }}
         />
       </div>
 
       <BroadsheetHeader active="article" />
 
-      <main className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 pb-10">
-        {/* Clean Breadcrumb Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#E9D8C8]/70">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#71685F]">
+      <main className="max-w-[1220px] mx-auto px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 pb-12">
+        {/* Clean Unboxed Breadcrumb Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DDD0C0]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#625950]">
             <LocalizedLink
               to="/blog"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFDF9] border border-[#EADBCE] text-[#29231F] hover:border-[#C9A84C] hover:text-[#C85A32] font-medium shadow-xs transition-all"
+              className="inline-flex items-center gap-1.5 text-[#1F241D] hover:text-[#A14524] font-semibold transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
               <span>{ui.backToDispatches}</span>
             </LocalizedLink>
             <span aria-hidden="true">/</span>
-            <span className="font-semibold text-[#C85A32]">{ui.desks[article.desk]}</span>
+            <span className={`font-semibold ${deskTheme.accentText}`}>{ui.desks[article.desk]}</span>
             <span aria-hidden="true">/</span>
-            <span className="inline-flex items-center gap-1 text-[#29231F] font-medium">
-              <MapPin className="w-3.5 h-3.5 text-[#C9A84C]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[#1F241D] font-medium">
+              <MapPin className="w-3.5 h-3.5 text-[#5E6D3B]" aria-hidden="true" />
               <span>{localized.kickerCityLabel}</span>
             </span>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 text-xs text-[#71685F] bg-[#FAF3EA] border border-[#E9D8C8] rounded-full px-3 py-1">
-            <Clock className="w-3.5 h-3.5 text-[#C9A84C]" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-xs text-[#625950] tabular-nums">
+            <Clock className="w-3.5 h-3.5 text-[#5E6D3B]" aria-hidden="true" />
             <span>
               {article.readTimeMinutes} {ui.minReadSuffix}
             </span>
-          </span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={article.publishedAt}>{article.publishedAt}</time>
+          </div>
         </div>
 
-        {/* Article Header Card */}
-        <header className="mt-6 rounded-[24px] border border-[#E9D8C8] bg-[#FFFDF9] p-5 sm:p-8 shadow-[0_6px_24px_rgba(80,55,35,0.06)]">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-1.5 bg-[#FAF3E0] text-[#8A6D1F] border border-[#C9A84C]/30 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em]">
-              <BookOpen className="w-3 h-3 text-[#C9A84C]" aria-hidden="true" />
-              <span>{ui.desks[article.desk]}</span>
+        {/* Article Header Card (Split Hero on Desktop) */}
+        <header className="mt-6 rounded-[24px] border border-[#DFD2C3] bg-[#FFFDF9] p-5 sm:p-8 shadow-[0_10px_30px_rgba(65,45,25,0.07)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+            <div className="lg:col-span-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-sans">
+                  <BookOpen className={`w-3.5 h-3.5 ${deskTheme.accentText}`} aria-hidden="true" />
+                  <span className={`font-bold ${deskTheme.accentText}`}>
+                    {ui.desks[article.desk]}
+                  </span>
+                  <span className="text-[#C4B6A6]" aria-hidden="true">·</span>
+                  <span className="text-[#625950] font-medium">{localized.kickerCityLabel}</span>
+                </div>
+
+                <h1 className="mt-3.5 font-display text-[28px] sm:text-[36px] md:text-[42px] font-semibold leading-[1.12] tracking-tight text-[#1F241D] text-balance">
+                  {localized.title}
+                </h1>
+
+                <p className="mt-4 font-sans text-[15.5px] sm:text-[17px] leading-relaxed text-[#574F46] max-w-xl">
+                  {localized.deck}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#E9DDD0] flex flex-wrap items-center gap-2 text-xs text-[#625950]">
+                <LocalizedLink
+                  to="/about"
+                  className="text-[#1F241D] font-semibold underline decoration-[#C9A84C]/60 underline-offset-4 hover:text-[#A14524] transition-colors"
+                >
+                  {localized.authorName}
+                </LocalizedLink>
+                <span aria-hidden="true">·</span>
+                <span>{localized.authorRole}</span>
+              </div>
             </div>
 
-            <h1 className="mt-4 font-display text-[28px] sm:text-[38px] md:text-[44px] font-semibold leading-[1.1] tracking-tight text-[#29231F] text-balance">
-              {localized.title}
-            </h1>
-
-            <p className="mt-3.5 font-sans text-base sm:text-lg leading-relaxed text-[#625950] max-w-3xl">
-              {localized.deck}
-            </p>
-
-            <div className="mt-5 pt-4 border-t border-[#E9D8C8]/70 flex flex-wrap items-center justify-between gap-4 text-xs text-[#71685F]">
-              <span className="text-[#29231F] font-semibold">{localized.authorRole}</span>
-              <time dateTime={article.publishedAt}>{article.publishedAt}</time>
-            </div>
+            <figure className="lg:col-span-6 flex flex-col">
+              <div className="rounded-2xl overflow-hidden border border-[#E5D8C9] shadow-[0_6px_20px_rgba(65,45,25,0.08)] flex-1">
+                <BroadsheetImage
+                  imageKey={article.heroImageKey}
+                  alt={localized.heroCaption}
+                  aspectClass="aspect-[16/10] lg:h-full"
+                  priority
+                />
+              </div>
+              <figcaption className="mt-2 font-sans text-[11.5px] text-[#6E6459]">
+                {localized.heroCaption}
+              </figcaption>
+            </figure>
           </div>
-
-          <figure className="mt-6">
-            <BroadsheetImage
-              imageKey={article.heroImageKey}
-              alt={localized.heroCaption}
-              aspectClass="aspect-[16/9]"
-              priority
-            />
-            <figcaption className="mt-2.5 font-sans text-xs text-[#71685F]">
-              {localized.heroCaption}
-            </figcaption>
-          </figure>
         </header>
 
-        {/* Main Reading Layout: Article Body + Sticky Sidebar */}
+        {/* Main Reading Layout: Split Article Sections + Sticky Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 mt-8 gap-8 items-start">
           {/* Primary Prose Column */}
-          <article className="min-w-0 lg:col-span-8 rounded-[24px] border border-[#E9D8C8] bg-[#FFFDF9] p-6 sm:p-8 md:p-10 shadow-[0_6px_24px_rgba(80,55,35,0.05)]">
-            {localized.blocks.map((block, index) => {
-              if (block.type === 'paragraph') {
-                return (
-                  <p
-                    key={index}
-                    className="font-sans text-[16px] sm:text-[17px] leading-[1.78] text-[#29231F] mb-5"
-                  >
-                    {renderInlineSegments(block.segments, lang)}
-                  </p>
-                );
-              }
-
-              if (block.type === 'jump-nav') {
-                return (
-                  <nav
-                    key={index}
-                    aria-label={block.title}
-                    className="my-6 rounded-xl border border-[#E9D8C8] bg-[#FAF7F2] p-4 sm:p-5"
-                  >
-                    <p className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#8A6D1F] mb-3">
-                      {block.title}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {block.items.map((item) => (
-                        <a
-                          key={item.targetId}
-                          href={`#${item.targetId}`}
-                          className="inline-flex items-center px-3 py-1.5 rounded-lg border border-[#E9D8C8] bg-[#FFFDF9] hover:border-[#C9A84C] hover:text-[#C85A32] text-xs font-medium text-[#29231F] transition-colors"
-                        >
-                          {item.label}
-                        </a>
-                      ))}
-                    </div>
-                  </nav>
-                );
-              }
-
-              if (block.type === 'comparison-table') {
-                return (
-                  <div
-                    key={index}
-                    className="my-6 w-full max-w-full rounded-xl border border-[#E9D8C8] bg-[#FFFDF9] overflow-hidden"
-                  >
-                    <div className="w-full overflow-x-auto">
-                      <table className="w-full text-start border-collapse text-xs sm:text-[13px]">
-                        <thead>
-                          <tr className="bg-[#FAF3EA] border-b border-[#E9D8C8]">
-                            {block.columns.map((col, cIdx) => (
-                              <th
-                                key={cIdx}
-                                scope="col"
-                                className="px-3.5 py-3 text-start font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[#71685F] whitespace-nowrap"
-                              >
-                                {col}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#E9D8C8]/70">
-                          {block.rows.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-[#FAF7F2]/70 transition-colors">
-                              {row.cells.map((cell, cellIdx) => {
-                                if (typeof cell === 'string') {
-                                  return (
-                                    <td
-                                      key={cellIdx}
-                                      className={`px-3.5 py-2.5 text-[#625950] align-top ${
-                                        cellIdx === block.columns.length - 1 ? 'tabular-nums font-medium text-[#29231F] min-w-[115px]' : ''
-                                      }`}
-                                    >
-                                      {cell}
-                                    </td>
-                                  );
-                                }
-                                if (cell.targetId) {
-                                  return (
-                                    <td key={cellIdx} className="px-3.5 py-2.5 font-semibold text-[#29231F] align-top">
-                                      <a
-                                        href={`#${cell.targetId}`}
-                                        className="text-[#C85A32] hover:text-[#9E4222] underline decoration-[#C85A32]/35 underline-offset-4 transition-colors"
-                                      >
-                                        {cell.label}
-                                      </a>
-                                    </td>
-                                  );
-                                }
-                                if (cell.ref) {
-                                  const resolved = resolveBlogPlace(cell.ref, lang);
-                                  return (
-                                    <td key={cellIdx} className="px-3.5 py-2.5 font-semibold text-[#29231F] align-top">
-                                      <LocalizedLink
-                                        to={resolved.url}
-                                        className="text-[#C85A32] hover:text-[#9E4222] underline decoration-[#C85A32]/35 underline-offset-4 transition-colors"
-                                      >
-                                        {cell.label}
-                                      </LocalizedLink>
-                                    </td>
-                                  );
-                                }
-                                return (
-                                  <td key={cellIdx} className="px-3.5 py-2.5 font-semibold text-[#29231F] align-top">
-                                    {cell.label}
-                                  </td>
-                                );
-                              })}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                );
-              }
-
-              if (block.type === 'heading') {
-                return (
-                  <h2
-                    key={index}
-                    id={block.id}
-                    className="scroll-mt-10 mt-10 mb-4 pt-6 border-t border-[#E9D8C8]/75 font-display text-2xl sm:text-[26px] font-semibold leading-snug text-[#29231F] flex items-baseline gap-2.5 text-balance"
-                  >
-                    <span className="font-sans text-xs font-bold tracking-[0.12em] text-[#C85A32] tabular-nums shrink-0">
-                      {block.index}
-                    </span>
-                    <span>{block.text}</span>
-                  </h2>
-                );
-              }
-
-              if (block.type === 'subheading') {
-                const resolvedRef = block.ref ? resolveBlogPlace(block.ref, lang) : null;
-                return (
-                  <div
-                    key={index}
-                    id={block.id}
-                    className="scroll-mt-10 mt-8 mb-3 pt-5 border-t border-[#E9D8C8]/60 flex flex-wrap items-baseline justify-between gap-2"
-                  >
-                    <div className="min-w-0">
-                      <h3 className="font-display text-xl sm:text-[22px] font-semibold leading-snug text-[#29231F] text-balance">
-                        {block.rank && (
-                          <span className="font-sans text-sm font-bold text-[#C85A32] tabular-nums me-2">
-                            {block.rank}.
-                          </span>
-                        )}
-                        <span>{block.text}</span>
-                      </h3>
-                      {block.subtitle && (
-                        <p className="mt-1 font-sans text-xs font-medium text-[#71685F]">
-                          {block.subtitle}
-                        </p>
-                      )}
-                    </div>
-                    {resolvedRef && !resolvedRef.isFallback && (
-                      <LocalizedLink
-                        to={resolvedRef.url}
-                        className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-[#C85A32] hover:text-[#9E4222] underline decoration-[#C85A32]/35 underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <span>{ui.viewListing}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" aria-hidden="true" />
-                      </LocalizedLink>
-                    )}
-                  </div>
-                );
-              }
-
-              if (block.type === 'quick-facts') {
-                return (
-                  <dl
-                    key={index}
-                    className="mt-3 mb-4 rounded-xl border border-[#E9D8C8] bg-[#FAF7F2]/75 px-4 py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5"
-                  >
-                    {block.items.map((item, fIdx) => {
-                      const isTrailingOdd =
-                        block.items.length % 2 === 1 && fIdx === block.items.length - 1;
-                      return (
-                        <div
-                          key={fIdx}
-                          className={`min-w-0 ${
-                            isTrailingOdd
-                              ? 'sm:col-span-2 pt-2 border-t border-[#E9D8C8]/65'
-                              : ''
-                          }`}
-                        >
-                          <dt className="font-sans text-[10px] font-bold uppercase tracking-[0.12em] text-[#71685F]">
-                            {item.label}
-                          </dt>
-                          <dd className="font-sans text-[13px] font-medium text-[#29231F] leading-snug mt-0.5 tabular-nums">
-                            {item.value}
-                          </dd>
-                        </div>
-                      );
-                    })}
-                  </dl>
-                );
-              }
-
-              if (block.type === 'bullet-list') {
-                const ListTag = block.ordered ? 'ol' : 'ul';
-                return (
-                  <ListTag
-                    key={index}
-                    className={`my-4 mb-6 space-y-2 ps-5 font-sans text-[15px] sm:text-[16px] leading-relaxed text-[#29231F] ${
-                      block.ordered ? 'list-decimal marker:font-semibold marker:text-[#C85A32]' : 'list-disc marker:text-[#C9A84C]'
-                    }`}
-                  >
-                    {block.items.map((item, bIdx) => (
-                      <li key={bIdx}>
-                        {item.lead && (
-                          <strong className="font-semibold text-[#29231F] me-1.5">
-                            {item.lead}:
-                          </strong>
-                        )}
-                        {renderInlineSegments(item.segments, lang)}
-                      </li>
-                    ))}
-                  </ListTag>
-                );
-              }
-
-              if (block.type === 'pullquote') {
-                return (
-                  <blockquote
-                    key={index}
-                    className="my-8 rounded-2xl bg-[#FAF3EA] border border-[#E9D8C8] p-6"
-                  >
-                    <p className="font-display italic text-xl sm:text-2xl leading-snug text-[#29231F]">
-                      “{block.quote}”
-                    </p>
-                    {block.attribution && (
-                      <footer className="mt-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6D1F]">
-                        {block.attribution}
-                      </footer>
-                    )}
-                  </blockquote>
-                );
-              }
-
-              if (block.type === 'figure') {
-                return (
-                  <figure key={index} className="my-8">
-                    <BroadsheetImage
-                      imageKey={block.imageKey}
-                      alt={block.caption}
-                      aspectClass="aspect-[4/3]"
-                    />
-                    <figcaption className="mt-2 font-sans text-xs text-[#71685F]">
-                      {block.caption}
-                    </figcaption>
-                  </figure>
-                );
-              }
-
-              if (block.type === 'place-dispatch') {
-                return (
-                  <InlinePlaceCard
-                    key={index}
-                    placeRef={block.ref}
-                    note={block.note}
-                    compact={block.compact}
-                  />
-                );
-              }
-
-              if (block.type === 'field-ledger') {
-                const isCaution = block.tone === 'caution';
+          <article className="min-w-0 lg:col-span-8 space-y-5">
+            {groupedBlocks.map((group, gIdx) => {
+              if (group.kind === 'pick') {
+                const sub = group.heading;
+                const resolvedRef = sub.ref ? resolveBlogPlace(sub.ref, lang) : null;
                 return (
                   <section
-                    key={index}
-                    className="my-8 rounded-2xl border border-[#E9D8C8] bg-[#FAF7F2] overflow-hidden"
+                    key={group.key}
+                    id={sub.id}
+                    className="scroll-mt-8 rounded-[20px] border border-[#DFD2C3] bg-[#FFFDF9] p-5 sm:p-6 shadow-[0_6px_22px_rgba(65,45,25,0.055)]"
                   >
-                    <div
-                      className={`px-5 py-3.5 border-b border-[#E9D8C8] flex items-center justify-between gap-3 ${
-                        isCaution ? 'bg-[#FDF1EC]' : 'bg-[#FAF3E0]'
-                      }`}
-                    >
-                      <h3 className="font-display text-base sm:text-lg font-semibold text-[#29231F]">
-                        {block.title}
-                      </h3>
-                      <span
-                        className={`font-sans text-[10px] font-bold uppercase tracking-[0.14em] ${
-                          isCaution ? 'text-[#C85A32]' : 'text-[#8A6D1F]'
-                        }`}
-                      >
-                        {isCaution ? ui.noteCautionLabel : ui.noteFieldLabel}
-                      </span>
-                    </div>
-                    <dl className="divide-y divide-[#E9D8C8]/70 bg-[#FFFDF9]">
-                      {block.rows.map((row, rIdx) => (
-                        <div
-                          key={rIdx}
-                          className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
-                        >
-                          <dt className="sm:col-span-5 font-sans text-xs font-semibold text-[#29231F]">
-                            {row.label}
-                          </dt>
-                          <dd className="sm:col-span-7">
-                            <span className="font-sans text-xs font-bold text-[#C85A32] block tabular-nums">
-                              {row.value}
-                            </span>
-                            {row.detail && (
-                              <span className="font-sans text-xs text-[#625950] block mt-0.5">
-                                {row.detail}
-                              </span>
-                            )}
-                          </dd>
+                    <div className="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-[#ECE1D5]">
+                      <div className="flex items-start gap-3 min-w-0">
+                        {sub.rank && (
+                          <span
+                            className={`inline-flex items-center justify-center w-9 h-9 rounded-xl font-display text-lg font-bold tabular-nums shrink-0 ${deskTheme.headerTint} ${deskTheme.accentText}`}
+                          >
+                            {sub.rank.padStart(2, '0')}
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <h3 className="font-display text-xl sm:text-[23px] font-semibold leading-snug text-[#1F241D] text-balance">
+                            {sub.text}
+                          </h3>
+                          {sub.subtitle && (
+                            <p className="mt-0.5 font-sans text-xs font-medium text-[#6E6459]">
+                              {sub.subtitle}
+                            </p>
+                          )}
                         </div>
-                      ))}
-                    </dl>
+                      </div>
+                      {resolvedRef && !resolvedRef.isFallback && (
+                        <LocalizedLink
+                          to={resolvedRef.url}
+                          className={`inline-flex items-center gap-1 text-xs font-sans font-semibold ${deskTheme.accentText} hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 mt-1`}
+                        >
+                          <span>{ui.viewListing}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                        </LocalizedLink>
+                      )}
+                    </div>
+
+                    <div className="pt-4">
+                      {group.body.map((innerBlock, bIdx) =>
+                        renderStandardBlock(innerBlock, `${group.key}-b-${bIdx}`)
+                      )}
+                      {(!resolvedRef || resolvedRef.isFallback) && (sub.address || sub.mapsUrl) && (
+                        <div className={`mt-4 rounded-xl border ${deskTheme.border} ${deskTheme.surface} px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
+                          <div className="flex items-start gap-2.5 min-w-0">
+                            <MapPin
+                              className={`w-4 h-4 shrink-0 mt-0.5 ${deskTheme.accentText}`}
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0">
+                              <span className="block font-sans text-[10.5px] font-bold tracking-[0.04em] text-[#6E6459]">
+                                {ui.addressLabel}
+                              </span>
+                              <span className="block font-sans text-[13px] font-medium text-[#1F241D] leading-snug mt-0.5">
+                                {sub.address || sub.text}
+                              </span>
+                            </div>
+                          </div>
+                          {sub.mapsUrl && (
+                            <a
+                              href={sub.mapsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#29231F] bg-[#29231F] hover:bg-[#1F241D] text-white px-3.5 py-2 text-xs font-sans font-semibold whitespace-nowrap shrink-0 transition-colors"
+                            >
+                              <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{ui.googleMapsDirections}</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </section>
                 );
               }
 
-              return null;
+              // Wrap standalone heading/paragraph/table blocks cleanly
+              const isCardWrapped =
+                group.block.type === 'paragraph' ||
+                group.block.type === 'bullet-list';
+              if (isCardWrapped) {
+                return (
+                  <div
+                    key={`${group.key}-${gIdx}`}
+                    className="rounded-2xl border border-[#E5D8C9] bg-[#FFFDF9] px-5 sm:px-7 py-5 shadow-[0_3px_14px_rgba(65,45,25,0.04)]"
+                  >
+                    {renderStandardBlock(group.block, group.key)}
+                  </div>
+                );
+              }
+
+              return renderStandardBlock(group.block, group.key);
             })}
 
             {localized.faqs && localized.faqs.length > 0 && (
               <section
                 id="article-faq"
                 aria-labelledby="article-faq-heading"
-                className="mt-10 pt-8 border-t border-[#E9D8C8]/70"
+                className="mt-10 rounded-[24px] border border-[#DFD2C3] bg-[#FFFDF9] p-6 sm:p-8 shadow-[0_8px_26px_rgba(65,45,25,0.06)]"
               >
-                <h2
-                  id="article-faq-heading"
-                  className="font-display text-2xl sm:text-[26px] font-semibold text-[#29231F] mb-5"
-                >
-                  {ui.faqHeading}
-                </h2>
-                <div className="space-y-3.5">
+                <div className="pb-4 border-b border-[#ECE1D5]">
+                  <h2
+                    id="article-faq-heading"
+                    className="font-display text-2xl sm:text-[26px] font-semibold text-[#1F241D]"
+                  >
+                    {ui.faqHeading}
+                  </h2>
+                </div>
+                <div className="mt-5 grid grid-cols-1 gap-3.5">
                   {localized.faqs.map((item, idx) => (
                     <details
                       key={idx}
-                      open={idx === 0}
-                      className="rounded-2xl border border-[#E9D8C8] bg-[#FAF7F2] p-4 sm:p-5 group"
+                      open
+                      className={`rounded-xl border ${deskTheme.border} ${deskTheme.surface} p-4 sm:p-5 group`}
                     >
-                      <summary className="cursor-pointer list-none font-display text-base sm:text-lg font-semibold text-[#29231F] flex items-center justify-between gap-3">
+                      <summary className="cursor-pointer list-none font-display text-base sm:text-lg font-semibold text-[#1F241D] flex items-center justify-between gap-3">
                         <span>{item.question}</span>
                         <span
                           aria-hidden="true"
-                          className="text-xs font-sans font-bold text-[#8A6D1F] shrink-0 group-open:rotate-45 transition-transform"
+                          className={`text-xs font-sans font-bold ${deskTheme.accentText} shrink-0 group-open:rotate-45 transition-transform`}
                         >
                           +
                         </span>
                       </summary>
-                      <p className="mt-3 font-sans text-sm sm:text-[15px] leading-relaxed text-[#625950]">
+                      <p className="mt-2.5 pt-2.5 border-t border-[#DFD2C3]/70 font-sans text-sm sm:text-[15px] leading-relaxed text-[#4C453D]">
                         {item.answer}
                       </p>
                     </details>

@@ -45,6 +45,8 @@ export interface BlogUiStrings {
   noteCautionLabel: string;
   noteFieldLabel: string;
   faqHeading: string;
+  addressLabel: string;
+  googleMapsDirections: string;
 }
 
 export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
@@ -99,6 +101,8 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     noteCautionLabel: 'Good to Know',
     noteFieldLabel: 'Quick Reference',
     faqHeading: 'Frequently Asked Questions',
+    addressLabel: 'Address',
+    googleMapsDirections: 'Google Maps Directions',
   },
   fr: {
     publicationTitle: 'Blog Moroccan Mate',
@@ -151,6 +155,8 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     noteCautionLabel: 'Conseil pratique',
     noteFieldLabel: 'Repères pratiques',
     faqHeading: 'Questions fréquentes',
+    addressLabel: 'Adresse',
+    googleMapsDirections: 'Itinéraire Google Maps',
   },
   es: {
     publicationTitle: 'Blog de Moroccan Mate',
@@ -203,6 +209,8 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     noteCautionLabel: 'Aviso práctico',
     noteFieldLabel: 'Referencia rápida',
     faqHeading: 'Preguntas frecuentes',
+    addressLabel: 'Dirección',
+    googleMapsDirections: 'Cómo llegar en Google Maps',
   },
   de: {
     publicationTitle: 'Moroccan Mate Blog',
@@ -255,6 +263,8 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     noteCautionLabel: 'Gut zu wissen',
     noteFieldLabel: 'Kurzübersicht',
     faqHeading: 'Häufig gestellte Fragen',
+    addressLabel: 'Adresse',
+    googleMapsDirections: 'Google Maps Route',
   },
   ar: {
     publicationTitle: 'مدونة Moroccan Mate',
@@ -307,5 +317,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     noteCautionLabel: 'معلومة مهمة',
     noteFieldLabel: 'ملخص سريع',
     faqHeading: 'الأسئلة الشائعة',
+    addressLabel: 'العنوان',
+    googleMapsDirections: 'الاتجاهات عبر خرائط Google',
   },
 };

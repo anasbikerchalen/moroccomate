@@ -2131,9 +2131,10 @@ export function buildBlogArticleSeo(params: {
       cssSelector: ['h1', 'article header p'],
     },
     author: {
-      '@type': 'Organization',
-      name: authorName || SITE_NAME,
-      url: BASE_URL,
+      '@type': 'Person',
+      name: authorName || CREATOR_PROFILE.name,
+      url: `${BASE_URL}${localizePath('/about', lang)}`,
+      sameAs: [CREATOR_PROFILE.instagramUrl],
     },
     publisher,
     mainEntityOfPage: {
@@ -2167,6 +2168,7 @@ export function buildBlogArticleSeo(params: {
 
 import { TRUST_PAGES_I18N } from '../trustPagesI18n';
 import { SITEMAP_PAGE_I18N } from '../sitemapI18n';
+import { CREATOR_PROFILE } from '../creatorProfile';
 
 export type TrustPageKey = 'about' | 'contact' | 'privacy' | 'terms';
 
@@ -2192,13 +2194,33 @@ export function buildTrustPageSeo(pageKey: TrustPageKey, lang: AppLanguage): Seo
         ? 'ContactPage'
         : 'WebPage';
 
+  const creatorEntity = {
+    '@type': 'Person',
+    name: CREATOR_PROFILE.name,
+    url: `${BASE_URL}${localizePath('/about', lang)}`,
+    sameAs: [CREATOR_PROFILE.instagramUrl],
+    nationality: {
+      '@type': 'Country',
+      name: CREATOR_PROFILE.country,
+    },
+    ...(CREATOR_PROFILE.publicEmail ? { email: `mailto:${CREATOR_PROFILE.publicEmail}` } : {}),
+  };
+
   const schemaData = {
     name: pageCopy.title,
     description: smartDescription(pageCopy.seoDescription, 155),
     url: fullUrl,
     inLanguage: lang,
-    publisher,
-    ...(pageKey === 'about' ? { mainEntity: publisher } : {}),
+    publisher: {
+      ...publisher,
+      sameAs: [CREATOR_PROFILE.instagramUrl],
+      founder: creatorEntity,
+    },
+    ...(pageKey === 'about'
+      ? {
+          mainEntity: creatorEntity,
+        }
+      : {}),
     isPartOf: {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#website`,

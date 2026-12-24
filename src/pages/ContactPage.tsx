@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Send, ExternalLink, Mail } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { TrustPageLayout } from '../components/layout/TrustPageLayout';
 import { useLangPath } from '../utils/localeRouting';
 import { TRUST_PAGES_I18N } from '../data/trustPagesI18n';
+import { CREATOR_PROFILE } from '../data/creatorProfile';
 import { buildTrustPageSeo } from '../data/seo/seoEngine';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -25,20 +26,50 @@ export default function ContactPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const sidebarExtra = (
-    <div className="rounded-2xl border border-[#EADBCE] bg-[#FFFDF9] p-5 space-y-4">
-      <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#C85A32] pb-3 border-b border-[#EADBCE]/70">
-        {copy.sidebarTitle}
-      </h2>
-      <dl className="space-y-4">
-        {copy.sidebarPoints.map((pt, idx) => (
-          <div key={idx}>
-            <dt className="font-sans text-xs font-semibold text-[#29231F]">{pt.label}</dt>
-            <dd className="mt-1 font-sans text-xs leading-relaxed text-[#625950]">
-              {pt.detail}
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <div className="space-y-4">
+      <div className="rounded-2xl border border-[#EADBCE] bg-[#FFFDF9] p-5 space-y-3">
+        <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#C85A32] pb-3 border-b border-[#EADBCE]/70">
+          {copy.directChannelsHeading}
+        </h2>
+        <div className="space-y-2.5 text-xs">
+          <a
+            href={CREATOR_PROFILE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-2 text-[#29231F] hover:text-[#C85A32] font-semibold transition-colors"
+          >
+            <span>
+              {copy.instagramLabel}: {CREATOR_PROFILE.instagramHandle}
+            </span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </a>
+          {CREATOR_PROFILE.publicEmail && (
+            <a
+              href={`mailto:${CREATOR_PROFILE.publicEmail}`}
+              className="flex items-center gap-2 text-[#29231F] hover:text-[#C85A32] font-semibold transition-colors break-all"
+            >
+              <Mail className="w-3.5 h-3.5 shrink-0 text-[#C85A32]" aria-hidden="true" />
+              <span>{CREATOR_PROFILE.publicEmail}</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-[#EADBCE] bg-[#FFFDF9] p-5 space-y-4">
+        <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#C85A32] pb-3 border-b border-[#EADBCE]/70">
+          {copy.sidebarTitle}
+        </h2>
+        <dl className="space-y-4">
+          {copy.sidebarPoints.map((pt, idx) => (
+            <div key={idx}>
+              <dt className="font-sans text-xs font-semibold text-[#29231F]">{pt.label}</dt>
+              <dd className="mt-1 font-sans text-xs leading-relaxed text-[#625950]">
+                {pt.detail}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   );
 

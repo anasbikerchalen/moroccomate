@@ -413,7 +413,7 @@ export default function PlaceListingPage() {
         title={seoBundle.title}
         description={seoBundle.description}
         canonical={seoBundle.canonical}
-        type="article"
+        type="website"
         image={seoBundle.image}
         schemaType={seoBundle.schemaType}
         schemaData={seoBundle.schemaData}

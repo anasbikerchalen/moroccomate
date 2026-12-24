@@ -26,7 +26,7 @@ export const ARTICLES_MARRAKECH_TRANSPORT: BlogArticle[] = [
           'bus from marrakech airport to medina',
           'marrakech airport taxi price',
         ],
-        authorName: 'Moroccan Mate',
+        authorName: 'Anas',
         authorRole: 'Transport Desk · Marrakech',
         kickerCityLabel: 'Marrakech',
         heroCaption:
@@ -647,7 +647,7 @@ export const ARTICLES_MARRAKECH_TRANSPORT: BlogArticle[] = [
           'bus 19 aéroport marrakech médina',
           'prix taxi aéroport marrakech',
         ],
-        authorName: 'Moroccan Mate',
+        authorName: 'Anas',
         authorRole: 'Rubrique Transport · Marrakech',
         kickerCityLabel: 'Marrakech',
         heroCaption:
@@ -1122,7 +1122,7 @@ export const ARTICLES_MARRAKECH_TRANSPORT: BlogArticle[] = [
           'bus 19 aeropuerto marrakech medina',
           'precio taxi aeropuerto marrakech',
         ],
-        authorName: 'Moroccan Mate',
+        authorName: 'Anas',
         authorRole: 'Sección Transporte · Marrakech',
         kickerCityLabel: 'Marrakech',
         heroCaption:
@@ -1466,7 +1466,7 @@ export const ARTICLES_MARRAKECH_TRANSPORT: BlogArticle[] = [
           'bus 19 flughafen marrakesch medina',
           'marrakesch flughafen taxi preise',
         ],
-        authorName: 'Moroccan Mate',
+        authorName: 'Anas',
         authorRole: 'Ressort Transport · Marrakesch',
         kickerCityLabel: 'Marrakesch',
         heroCaption:
@@ -1810,7 +1810,7 @@ export const ARTICLES_MARRAKECH_TRANSPORT: BlogArticle[] = [
           'حافلة مطار مراكش إلى المدينة القديمة',
           'سعر التاكسي من مطار مراكش',
         ],
-        authorName: 'Moroccan Mate',
+        authorName: 'Anas',
         authorRole: 'قسم المواصلات · مراكش',
         kickerCityLabel: 'مراكش',
         heroCaption:

@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { TrustPageLayout } from '../components/layout/TrustPageLayout';
 import { useLangPath } from '../utils/localeRouting';
 import { TRUST_PAGES_I18N } from '../data/trustPagesI18n';
+import { CREATOR_PROFILE } from '../data/creatorProfile';
 import { buildTrustPageSeo } from '../data/seo/seoEngine';
 
 export default function AboutPage() {
@@ -33,6 +34,50 @@ export default function AboutPage() {
         metaLine={copy.metaLine}
         tocItems={tocItems}
       >
+        {/* Meet the Creator */}
+        <section
+          aria-labelledby="about-creator-heading"
+          className="mb-8 rounded-2xl border border-[#EADBCE] bg-[#FFFDF9] p-6 sm:p-7"
+        >
+          <p className="font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-[#C85A32]">
+            {copy.creatorHeading}
+          </p>
+          <div className="mt-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <h2
+              id="about-creator-heading"
+              className="font-display text-2xl sm:text-3xl font-semibold text-[#29231F]"
+            >
+              {CREATOR_PROFILE.name}
+            </h2>
+            <p className="font-sans text-xs font-medium text-[#71685F]">{copy.creatorRole}</p>
+          </div>
+          <p className="mt-3 font-sans text-[15px] leading-[1.75] text-[#29231F] max-w-2xl">
+            {copy.creatorBio}
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a
+              href={CREATOR_PROFILE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#EADBCE] bg-white hover:bg-[#FAF7F2] text-[#29231F] text-xs font-semibold transition-colors"
+            >
+              <span>
+                {copy.instagramLabel} ({CREATOR_PROFILE.instagramHandle})
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#C85A32]" aria-hidden="true" />
+            </a>
+            {CREATOR_PROFILE.publicEmail && (
+              <a
+                href={`mailto:${CREATOR_PROFILE.publicEmail}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#EADBCE] bg-white hover:bg-[#FAF7F2] text-[#29231F] text-xs font-semibold transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C85A32]" aria-hidden="true" />
+                <span>{CREATOR_PROFILE.publicEmail}</span>
+              </a>
+            )}
+          </div>
+        </section>
+
         {/* Editorial Principles */}
         <section aria-labelledby="about-principles-heading" className="pb-8 border-b border-[#EADBCE]">
           <h2

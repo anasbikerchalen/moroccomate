@@ -68,6 +68,7 @@ export interface IndexablePage {
   basePath: string;      // Canonical unprefixed base path (e.g. "/", "/finder/marrakech/food")
   lang: AppLanguage;     // Language code for this page
   hasLocalizedRoutes?: boolean; // Whether 5-lang localized versions exist in sitemap/prerender
+  availableLangs?: AppLanguage[]; // Exact languages that have real prerendered HTML for this route
   priority: number;
   lastUpdated?: string;  // Real YYYY-MM-DD content date when known
   title: string;         // Final <= 60 char title ready for <title>
@@ -172,6 +173,40 @@ export interface IndexablePage {
       heroCaption: string;
       blocks: ArticleBlock[];
     };
+    menuSummary?: {
+      dishCount: number;
+      sectionCount: number;
+      minPrice?: number;
+      maxPrice?: number;
+    };
+    homepageGuides?: Array<{
+      title: string;
+      deck: string;
+      cityLabel: string;
+      readTimeMinutes: number;
+      publishedAt: string;
+      url: string;
+    }>;
+    homepageCities?: Array<{
+      cityKey: string;
+      cityLabel: string;
+      links: Array<{ label: string; url: string }>;
+    }>;
+    sitemapData?: {
+      guides: Array<{ title: string; cityLabel: string; url: string }>;
+      cities: Array<{
+        cityKey: string;
+        cityLabel: string;
+        foodUrl?: string;
+        foodCount: number;
+        sleepUrl?: string;
+        sleepCount: number;
+        thingsUrl?: string;
+        thingsCount: number;
+        shoppingUrl?: string;
+        shoppingCount: number;
+      }>;
+    };
   };
 }
 
@@ -193,25 +228,34 @@ function formatTokenList(arr: unknown): string {
 /** Pretty city label with graceful fallback for every data city id */
 function cityLabel(city: string): string {
   const key = String(city || '').toLowerCase();
+  if (key === 'taroudant_tafraoute') return 'Taroudant & Tafraoute';
   if (cityMap[key]?.name) return cityMap[key].name;
   return key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, ' ');
+}
+
+/** Word-boundary commodity/supermarket chain exclusion for sitemap & prerender */
+function isExcludedCommoditySlug(category: string, slug: string): boolean {
+  const lowerSlug = slug.toLowerCase();
+  if (lowerSlug === 'kam-kam-dunes-2') return true;
+  if (category === 'shopping') {
+    return /(?:^|-)(?:dominos|kfc|mcdonald|burger-king|pizza-hut|bim|decathlon|atacadao|marjane|carrefour|aswak-assalam|label-?vie|zara)(?:-|$)/i.test(
+      lowerSlug
+    );
+  }
+  return /(?:dominos|kfc-|mcdonald|burger-king|pizza-hut|bim-|decathlon-)/i.test(lowerSlug);
+}
+
+/** Builds a safe internal URL that only uses a non-EN prefix when that target HTML exists */
+function safeListingUrl(basePath: string, lang: AppLanguage, hasLocalizedHtml: boolean): string {
+  return hasLocalizedHtml && lang !== 'en' ? localizePath(basePath, lang) : basePath;
 }
 
 /** Eat / Sleep / Shopping place pages + /menu pages across all 5 languages */
 export function collectPlacePages(): IndexablePage[] {
   const pages: IndexablePage[] = [];
   for (const { city, category, slug, listing } of getAllPlacePages()) {
-    // Exclude global fast food & commodity supermarkets from indexable sitemap
-    const lowerSlug = slug.toLowerCase();
-    const isCommodityChain =
-      lowerSlug.includes('dominos') ||
-      lowerSlug.includes('kfc-') ||
-      lowerSlug.includes('mcdonald') ||
-      lowerSlug.includes('burger-king') ||
-      lowerSlug.includes('pizza-hut') ||
-      lowerSlug.includes('bim-') ||
-      lowerSlug.includes('decathlon-');
-    if (isCommodityChain) continue;
+    // Exclude global fast food, commodity supermarkets & duplicate entries from indexable sitemap
+    if (isExcludedCommoditySlug(category, slug)) continue;
 
     const label = cityLabel(city);
     const isSleep = category === 'sleep';
@@ -326,6 +370,15 @@ export function collectPlacePages(): IndexablePage[] {
         ownerAnswer: localizedOwnerAnswer,
       });
 
+      // Keep localized titles distinct when a very long English hotel name fills the 60-char budget
+      let resolvedPlaceTitle = seo.title;
+      if (lang !== 'en' && resolvedPlaceTitle.length >= 46 && !resolvedPlaceTitle.includes('(')) {
+        const langTag =
+          lang === 'fr' ? 'Avis' : lang === 'es' ? 'Guía' : lang === 'de' ? 'Guide' : 'دليل';
+        const shortBase = resolvedPlaceTitle.slice(0, Math.max(20, 60 - langTag.length - 3)).trim();
+        resolvedPlaceTitle = `${shortBase} (${langTag})`;
+      }
+
       const catLabel = CATEGORY_LABELS_I18N[lang]?.[category] || PLACE_CATEGORY_LABEL[category];
       const localizedMenuData = isEat || isSleep ? (localizedListing.ui?.menu || localizedListing.menu) : undefined;
       const fullMenuSections = hasMenu
@@ -339,18 +392,31 @@ export function collectPlacePages(): IndexablePage[] {
             })),
           }))
         : undefined;
+      const menuPrices = (fullMenuSections || [])
+        .flatMap((sec: any) => sec.items || [])
+        .map((it: any) => Number(it.price || 0))
+        .filter((p: number) => Number.isFinite(p) && p > 0);
+      const menuSummary = hasMenu
+        ? {
+            dishCount: totalMenuDishCount,
+            sectionCount: (fullMenuSections || []).length,
+            minPrice: menuPrices.length > 0 ? Math.min(...menuPrices) : undefined,
+            maxPrice: menuPrices.length > 0 ? Math.max(...menuPrices) : undefined,
+          }
+        : undefined;
 
       pages.push({
         path: localizePath(basePlacePath, lang),
         basePath: basePlacePath,
         lang,
         hasLocalizedRoutes: isFullyTranslated,
+        availableLangs: [...langsForListing],
         priority: 0.7,
         lastUpdated:
           (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated) ||
           (typeof listing.lastUpdated === 'string' && listing.lastUpdated) ||
           undefined,
-        title: seo.title,
+        title: resolvedPlaceTitle,
         description: seo.description,
         image: seo.image,
         jsonLd: seo.jsonLd,
@@ -483,8 +549,9 @@ export function collectPlacePages(): IndexablePage[] {
           nearbyDistances,
           sampleReviews,
           hasMenu,
-          menuUrl: hasMenu ? localizePath(`${basePlacePath}/menu`, lang) : undefined,
+          menuUrl: hasMenu ? safeListingUrl(`${basePlacePath}/menu`, lang, isFullyTranslated) : undefined,
           menuSections: fullMenuSections,
+          ...(menuSummary ? { menuSummary } : {}),
           ...(normalizedMenuPhotos.length > 0 ? { menuPhotos: normalizedMenuPhotos } : {}),
         },
       });
@@ -505,6 +572,7 @@ export function collectPlacePages(): IndexablePage[] {
           basePath: baseMenuPath,
           lang,
           hasLocalizedRoutes: isFullyTranslated,
+          availableLangs: [...langsForListing],
           priority: 0.8,
           lastUpdated:
             (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated) ||
@@ -543,8 +611,9 @@ export function collectPlacePages(): IndexablePage[] {
                 : undefined,
             openingHours: openingHoursStr,
             seasonalHoursNote,
-            placeUrl: localizePath(basePlacePath, lang),
+            placeUrl: safeListingUrl(basePlacePath, lang, isFullyTranslated),
             menuSections: fullMenuSections,
+            ...(menuSummary ? { menuSummary } : {}),
             ...(normalizedMenuPhotos.length > 0 ? { menuPhotos: normalizedMenuPhotos } : {}),
           },
         });
@@ -638,19 +707,37 @@ export function collectStaticPages(): IndexablePage[] {
   const segments: BrowseSegment[] = ['food', 'sleep', 'things-to-do', 'shopping'];
   const pages: IndexablePage[] = [];
 
+  const allArticles = getAllBlogArticles();
+  const sortedArticles = [...allArticles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
   for (const lang of SUPPORTED_LANGS) {
     const home = buildHomeSeo(lang);
+    const homepageGuides = sortedArticles.slice(0, 8).map((art) => {
+      const loc = getLocalizedArticleContent(art, lang);
+      return {
+        title: loc.title,
+        deck: loc.deck,
+        cityLabel: loc.kickerCityLabel,
+        readTimeMinutes: art.readTimeMinutes,
+        publishedAt: art.publishedAt,
+        url: localizePath(`/blog/${art.slug}`, lang),
+      };
+    });
     pages.push({
       path: localizePath('/', lang),
       basePath: '/',
       lang,
       hasLocalizedRoutes: true,
+      availableLangs: [...SUPPORTED_LANGS],
       priority: lang === 'en' ? 1.0 : 0.9,
       title: home.title,
       description: home.description,
       image: home.image,
       jsonLd: home.jsonLd,
       h1: home.h1,
+      meta: {
+        homepageGuides,
+      },
     });
 
     const trustKeys: TrustPageKey[] = ['about', 'contact', 'privacy', 'terms'];
@@ -728,12 +815,29 @@ export function collectStaticPages(): IndexablePage[] {
     });
   }
 
+  const browseCityMap = new Map<
+    string,
+    {
+      cityKey: string;
+      cityLabel: string;
+      foodUrl?: string;
+      foodCount: number;
+      sleepUrl?: string;
+      sleepCount: number;
+      thingsUrl?: string;
+      thingsCount: number;
+      shoppingUrl?: string;
+      shoppingCount: number;
+    }
+  >();
+
   for (const segment of segments) {
     for (const city of getBrowseCities(segment)) {
       const label = cityLabel(city);
       const cityKey = city.toLowerCase();
 
       const matchedPlaces: Array<{
+        id?: string;
         name: string;
         url: string;
         rating?: number;
@@ -741,6 +845,7 @@ export function collectStaticPages(): IndexablePage[] {
         priceRangeText?: string;
         isFree?: boolean;
         neighborhood?: string;
+        isTranslated: boolean;
       }> = [];
       try {
         if (segment === 'things-to-do') {
@@ -754,12 +859,14 @@ export function collectStaticPages(): IndexablePage[] {
               price: !isFree && actPrice > 0 ? actPrice : undefined,
               isFree: isFree || undefined,
               neighborhood: act.neighborhood,
+              isTranslated: false,
             });
           }
         } else {
           const normCat = segment === 'food' ? 'food' : segment === 'sleep' ? 'sleep' : 'shopping';
           const index = getPlaceIndex(cityKey, normCat as PlaceUrlCategory);
           for (const [s, l] of index.bySlug.entries()) {
+            if (isExcludedCommoditySlug(normCat, s)) continue;
             const r = getListingRating(l);
             const isSleep = normCat === 'sleep';
             const eatMetrics = normCat === 'food' ? getEatPriceMetrics(l) : null;
@@ -769,12 +876,14 @@ export function collectStaticPages(): IndexablePage[] {
                 ? (eatMetrics?.avgPersonMad ?? 0)
                 : 0;
             matchedPlaces.push({
+              id: l.id,
               name: l.name || l.title || 'Place',
               url: `/place/${cityKey}/${normCat}/${s}`,
               rating: r?.averageRating,
               price: price > 0 ? price : undefined,
               priceRangeText: eatMetrics?.perPersonRangeText || undefined,
               neighborhood: l.neighborhood,
+              isTranslated: hasListingTranslations(l.id),
             });
           }
         }
@@ -785,10 +894,40 @@ export function collectStaticPages(): IndexablePage[] {
       // Only index category browse pages that have at least 3 curated items
       if (matchedPlaces.length >= 3) {
         const basePath = `/finder/${city}/${segment}`;
-        for (const lang of SUPPORTED_LANGS) {
+        const translatedCount = matchedPlaces.filter((p) => p.isTranslated).length;
+        const majorityTranslated =
+          segment !== 'things-to-do' && translatedCount >= Math.ceil(matchedPlaces.length * 0.5);
+        const langsForBrowse: AppLanguage[] = majorityTranslated ? [...SUPPORTED_LANGS] : ['en'];
+
+        if (!browseCityMap.has(cityKey)) {
+          browseCityMap.set(cityKey, {
+            cityKey,
+            cityLabel: label,
+            foodCount: 0,
+            sleepCount: 0,
+            thingsCount: 0,
+            shoppingCount: 0,
+          });
+        }
+        const entry = browseCityMap.get(cityKey)!;
+        if (segment === 'food') {
+          entry.foodUrl = basePath;
+          entry.foodCount = matchedPlaces.length;
+        } else if (segment === 'sleep') {
+          entry.sleepUrl = basePath;
+          entry.sleepCount = matchedPlaces.length;
+        } else if (segment === 'things-to-do') {
+          entry.thingsUrl = basePath;
+          entry.thingsCount = matchedPlaces.length;
+        } else if (segment === 'shopping') {
+          entry.shoppingUrl = basePath;
+          entry.shoppingCount = matchedPlaces.length;
+        }
+
+        for (const lang of langsForBrowse) {
           const localizedMatched = matchedPlaces.map((p) => ({
             ...p,
-            url: localizePath(p.url, lang),
+            url: safeListingUrl(p.url, lang, p.isTranslated),
           }));
           const browseSeo = buildBrowseSeo({
             cityLabel: label,
@@ -801,7 +940,8 @@ export function collectStaticPages(): IndexablePage[] {
             path: localizePath(basePath, lang),
             basePath,
             lang,
-            hasLocalizedRoutes: true,
+            hasLocalizedRoutes: majorityTranslated,
+            availableLangs: langsForBrowse,
             priority: lang === 'en' ? 0.8 : 0.75,
             title: browseSeo.title,
             description: browseSeo.description,
@@ -819,6 +959,59 @@ export function collectStaticPages(): IndexablePage[] {
       }
     }
   }
+
+  // Enrich the HTML /sitemap and homepage city directory with real grouped links
+  const sortedCities = Array.from(browseCityMap.values()).sort((a, b) =>
+    a.cityLabel.localeCompare(b.cityLabel)
+  );
+  const topHomeCityKeys = [
+    'marrakech',
+    'agadir',
+    'fes',
+    'casablanca',
+    'tangier',
+    'essaouira',
+    'chefchaouen',
+    'rabat',
+    'merzouga',
+    'ouarzazate',
+    'taghazout',
+    'dakhla',
+  ];
+  for (const p of pages) {
+    if (p.basePath === '/') {
+      p.meta = {
+        ...p.meta,
+        homepageCities: topHomeCityKeys
+          .map((k) => browseCityMap.get(k))
+          .filter((c): c is NonNullable<typeof c> => Boolean(c))
+          .map((c) => {
+            const links: Array<{ label: string; url: string }> = [];
+            if (c.foodUrl) links.push({ label: CATEGORY_LABELS_I18N[p.lang].food, url: c.foodUrl });
+            if (c.sleepUrl) links.push({ label: CATEGORY_LABELS_I18N[p.lang].sleep, url: c.sleepUrl });
+            if (c.thingsUrl) links.push({ label: CATEGORY_LABELS_I18N[p.lang]['things-to-do'], url: c.thingsUrl });
+            if (c.shoppingUrl) links.push({ label: CATEGORY_LABELS_I18N[p.lang].shopping, url: c.shoppingUrl });
+            return { cityKey: c.cityKey, cityLabel: c.cityLabel, links };
+          }),
+      };
+    } else if (p.basePath === '/sitemap') {
+      p.meta = {
+        ...p.meta,
+        sitemapData: {
+          guides: sortedArticles.map((art) => {
+            const loc = getLocalizedArticleContent(art, p.lang);
+            return {
+              title: loc.title,
+              cityLabel: loc.kickerCityLabel,
+              url: localizePath(`/blog/${art.slug}`, p.lang),
+            };
+          }),
+          cities: sortedCities,
+        },
+      };
+    }
+  }
+
   return pages;
 }
 
@@ -840,6 +1033,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
           normCat = category === 'sleep' || category === 'stay' ? 'sleep' : category === 'food' || category === 'eat' ? 'food' : 'shopping';
           const index = getPlaceIndex(cityKey, normCat);
           for (const [s, l] of index.bySlug.entries()) {
+            if (isExcludedCommoditySlug(normCat, s)) continue;
             if (doesListingMatchIntent(l, enIntent)) {
               rawMatches.push({
                 slug: s,
@@ -869,12 +1063,16 @@ export function collectSearchIntentPages(): IndexablePage[] {
             .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
             .sort()
             .pop();
+          const translatedMatchCount = topMatches.filter((m) => hasListingTranslations(m.listing?.id)).length;
+          const majorityTranslated = translatedMatchCount >= Math.ceil(topMatches.length * 0.5);
+          const langsForIntent: AppLanguage[] = majorityTranslated ? [...SUPPORTED_LANGS] : ['en'];
 
-          for (const lang of SUPPORTED_LANGS) {
+          for (const lang of langsForIntent) {
             const intent = getSearchIntent(category, slug, lang);
             if (!intent) continue;
 
             const localizedMatched = topMatches.map(({ slug: s, listing: raw }) => {
+              const isTranslated = hasListingTranslations(raw?.id);
               const loc = localizeListing(raw, lang);
               const r = getListingRating(raw);
               const eatMetrics = normCat === 'food' ? getEatPriceMetrics(raw) : null;
@@ -907,7 +1105,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
 
               return {
                 name: loc.ui?.name || loc.name || loc.title || 'Place',
-                url: localizePath(`/place/${cityKey}/${normCat}/${s}`, lang),
+                url: safeListingUrl(`/place/${cityKey}/${normCat}/${s}`, lang, isTranslated),
                 rating: r?.averageRating,
                 reviewCount: r?.totalReviews,
                 price: price > 0 ? price : undefined,
@@ -940,7 +1138,8 @@ export function collectSearchIntentPages(): IndexablePage[] {
               path: localizePath(basePath, lang),
               basePath,
               lang,
-              hasLocalizedRoutes: true,
+              hasLocalizedRoutes: majorityTranslated,
+              availableLangs: langsForIntent,
               priority: lang === 'en' ? 0.85 : 0.8,
               ...(maxLastUpdated ? { lastUpdated: maxLastUpdated } : {}),
               title: intentSeo.title,
