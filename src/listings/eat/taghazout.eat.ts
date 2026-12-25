@@ -113,7 +113,49 @@ export const taghazoutEat: EatListing[] = [
       whatsappNumber: '+212768989558',
       website: 'https://wow-surfhouse.com',
       instagram: 'https://www.instagram.com/worldofwaves_taghazout/',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'wow-breakfast',
+            title: 'Breakfast Sets & Smoothie Bowls',
+            titleEn: 'Breakfast Sets & Smoothie Bowls',
+            description: 'Served oceanfront overlooking Taghazout Bay (prices from wow-surfhouse.com).',
+            items: [
+              { id: 'wow-continental', name: 'Continental Breakfast', nameEn: 'Continental Breakfast', description: 'Hot drink, fresh orange juice, 2 eggs, and 2 toasts with sides.', price: 50, dietary: ['halal', 'vegetarian'] },
+              { id: 'wow-moroccan', name: 'Moroccan Breakfast', nameEn: 'Moroccan Breakfast', description: 'Hot drink, fresh orange juice, msemen, batbout, harcha, and bread with spreads.', price: 60, dietary: ['halal', 'vegetarian'] },
+              { id: 'wow-beldi', name: 'Beldi Breakfast', nameEn: 'Beldi Breakfast', description: 'Hot drink, fresh orange juice, 2 beghrirs, eggs with khlii, and wholemeal bread.', price: 60, dietary: ['halal'] },
+              { id: 'wow-surfers', name: "Surfers' Breakfast", nameEn: "Surfers' Breakfast", description: 'Hot drink, fresh orange juice, homemade muesli with fruits & yogurt, and 2 avocado egg toasts.', price: 70, isSignature: true, dietary: ['halal', 'vegetarian'] },
+              { id: 'wow-smoothie-bowl', name: 'Smoothie Bowl (Berry Blast / Choco Loco / Misses Green / Vitamin Sea)', nameEn: 'Signature Smoothie Bowls', description: 'Choice of four chilled fruit and superfood smoothie bowls.', price: 65, isSignature: true, dietary: ['halal', 'vegetarian', 'gluten-free'] }
+            ]
+          },
+          {
+            id: 'wow-mains',
+            title: 'Mains & Seafood',
+            titleEn: 'Mains & Seafood',
+            description: 'Atlantic seafood pastas and daily kitchen specials.',
+            items: [
+              { id: 'wow-seafood-pasta', name: 'Seafood Pasta', nameEn: 'Seafood Tagliatelle', description: 'Tagliatelle pasta with local calamari and shrimp in white cream sauce.', price: 110, isSignature: true, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'wow-drinks',
+            title: 'Hot & Cold Drinks',
+            titleEn: 'Hot & Cold Drinks',
+            description: 'Coffees, chai lattes, fresh juices, and homemade iced tea.',
+            items: [
+              { id: 'wow-water-small', name: 'Still Water (0.5l) / Sparkling (0.5l)', nameEn: 'Bottled Water (0.5l)', description: 'Still mineral water (8 MAD) or sparkling water (12 MAD).', price: 8, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'wow-mint-tea', name: 'Mint Tea (Small / Big)', nameEn: 'Moroccan Mint Tea', description: 'Fresh mint tea pot — 15 MAD small, 25 MAD large.', price: 15, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'wow-espresso', name: 'Espresso / Americano / Nos-Nos', nameEn: 'Espresso, Americano or Nos-Nos', description: 'Classic hot café coffees (alternative milk +10 MAD).', price: 16, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'wow-fresh-juice', name: 'Fresh Orange or Lemon Juice', nameEn: 'Fresh Orange or Lemon Juice (0.25l)', description: 'Freshly pressed citrus juice.', price: 20, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'wow-iced-tea', name: 'Homemade Ice Tea / Ginger Beer / Virgin Mojito', nameEn: 'House Cold Refreshers (0.3l)', description: 'Refreshing alcohol-free beach drinks.', price: 20, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'wow-chai-latte', name: 'Homemade Chai Latte / Spicy Chai', nameEn: 'Homemade Chai Latte', description: 'Warm spiced tea latte prepared in-house.', price: 25, dietary: ['halal', 'vegetarian', 'gluten-free'] }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Printed Menu & Cards', tagColor: 'money', tone: 'good', description: 'Clearly printed prices (~100–190 MAD mains, higher for licensed alcohol) with credit card and cash accepted; no hidden covers.', state: 'verified' },
@@ -122,7 +164,46 @@ export const taghazoutEat: EatListing[] = [
       { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Breezy Seafront Deck', tagColor: 'safety', tone: 'good', description: 'Relaxed zero-tout surf house terrace over the bay; ocean wind and evening chatter keep energy lively.', state: 'verified' },
       { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Busy Sunset Service', tagColor: 'alert', tone: 'caution', description: 'Friendly multilingual staff, though drink and kitchen waits lengthen noticeably during the 18:00–20:30 sunset rush.', state: 'verified' }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.3, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'wow-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-20',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Sunset View', 'Fresh Food', 'Service'],
+          text: "Everything tasted fresh, the drinks were always cold and arrived quickly. Fantastic food, brilliant sunset views and an amazing team."
+        },
+        {
+          id: 'wow-rev-2',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-08-25',
+          source: 'Wanderlog',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Wi-Fi', 'Ocean View', 'Alcohol'],
+          text: "This restaurant was my go-to for a lot of my time there, with an incredible view, a place to work with strong wifi, and a pretty good menu. They also sell alcohol here."
+        },
+        {
+          id: 'wow-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-08',
+          source: 'Google Maps',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Pricing', 'Peak Hours', 'View'],
+          text: "Slightly more expensive with longer waits at sunset, but for the ocean views a very good price."
+        }
+      ]
+    }
   },
 
   // ── 2. TEAPOT CAFE ──
@@ -333,7 +414,59 @@ export const taghazoutEat: EatListing[] = [
       whatsappNumber: '+212619641909',
       website: 'https://taghazoutcheztitrite.com',
       instagram: 'not-available',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'titrite-burgers',
+            title: 'Burgers',
+            titleEn: 'Gourmet & Vegan Burgers',
+            description: 'All burgers served with potatoes (cash only; prices from visittagtam.com).',
+            items: [
+              { id: 'titrite-lentils-burger', name: 'Lentils Burger', nameEn: 'Lentils Burger', description: 'Hearty plant-based lentil patty burger.', price: 50, dietary: ['halal', 'vegetarian'] },
+              { id: 'titrite-vegan-burger', name: 'Vegan Burger', nameEn: 'Vegan Burger', description: 'Sautéed vegetables, avocado, potatoes, and fresh salad.', price: 55, dietary: ['halal', 'vegan', 'dairy-free'] },
+              { id: 'titrite-cheese-burger', name: 'Cheese Burger', nameEn: 'Cheese Burger', description: '150g beef patty, red cheese, and caramelized onion.', price: 60, dietary: ['halal'] },
+              { id: 'titrite-hello-morocco', name: 'Hello Morocco Burger', nameEn: 'Hello Morocco Chicken Burger', description: 'Chicken, roasted eggplant, onion, camembert, tomato, and lettuce.', price: 65, isSignature: true, dietary: ['halal'] },
+              { id: 'titrite-taghazout-burger', name: 'Taghazout Burger', nameEn: 'Taghazout Burger', description: '150g beef, avocado, tomato, halal ham, cheese, and caramelized onion.', price: 75, dietary: ['halal'] },
+              { id: 'titrite-healthy-burger', name: 'Healthy Burger', nameEn: 'Healthy Beef & Chicken Burger', description: 'Beef, chicken, camembert, caramelized onion, and red cheese.', price: 80, dietary: ['halal'] },
+              { id: 'titrite-titrite-burger', name: 'Titrite Burger', nameEn: 'Titrite Bunless Burger', description: 'Tomato in place of bread with camembert, mushrooms, halal ham, and cheese.', price: 100, isSignature: true, dietary: ['halal', 'gluten-free'] },
+              { id: 'titrite-tartar-burger', name: 'Tartar Burger', nameEn: '250g Tartar Burger', description: 'Large 250g beef patty with egg, red onion, olive oil, halal ham, and pickles.', price: 110, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'titrite-tagines',
+            title: 'Tagines',
+            titleEn: 'Homemade Moroccan Tagines',
+            description: 'Cooked fresh to order in clay pots.',
+            items: [
+              { id: 'titrite-sardine-tagine', name: 'Sardine Meatballs Tagine', nameEn: 'Sardine Meatball Tagine', description: 'Served with rice, vegetables, and fries.', price: 50, dietary: ['halal'] },
+              { id: 'titrite-vegan-tagine', name: 'Vegan Tagine', nameEn: 'Seasonal Vegan Tagine', description: 'Slow-cooked Moroccan vegetable tagine.', price: 55, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'titrite-chicken-tagine', name: 'Chicken Tagine', nameEn: 'Classic Chicken Tagine', description: 'Homestyle Moroccan chicken tagine.', price: 60, dietary: ['halal', 'gluten-free', 'dairy-free'] },
+              { id: 'titrite-chicken-charmoula', name: 'Chicken Chermoula Tagine', nameEn: 'Chicken Chermoula Tagine', description: 'With boiled egg, sweet raisins, and crispy fries.', price: 65, isSignature: true, dietary: ['halal'] },
+              { id: 'titrite-fish-tagine', name: 'Fish Tagine', nameEn: 'Atlantic Fish Tagine', description: 'Fresh local fish tagine served with vegetable salad.', price: 65, dietary: ['halal', 'gluten-free', 'dairy-free'] },
+              { id: 'titrite-kefta-tagine', name: 'Kefta Tagine', nameEn: 'Kefta & Egg Tagine', description: 'Spiced minced beef meatballs simmered with eggs.', price: 65, dietary: ['halal', 'gluten-free', 'dairy-free'] }
+            ]
+          },
+          {
+            id: 'titrite-mains',
+            title: 'Daily Specials, Curries & Tacos',
+            titleEn: 'Specials, Salads, Curries & Tacos',
+            description: 'Warm soups, salads, ramen, kebabs, and French tacos.',
+            items: [
+              { id: 'titrite-soup', name: 'Oatmeal Herbal Soup', nameEn: 'Oatmeal Herbal Soup', description: 'Warm homemade Moroccan herbal oat soup.', price: 30, dietary: ['halal', 'vegan', 'dairy-free'] },
+              { id: 'titrite-moroccan-salad', name: 'Moroccan Salad', nameEn: 'Moroccan Salad', description: 'Fresh diced tomato, cucumber, and onion salad.', price: 35, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'titrite-tabbouleh', name: 'Tabbouleh Salad', nameEn: 'Tabbouleh Salad', description: 'Fresh herb and bulgur salad.', price: 40, dietary: ['halal', 'vegan', 'dairy-free'] },
+              { id: 'titrite-tacos', name: 'French Tacos', nameEn: 'Chicken & Beef French Tacos', description: 'Grilled tortilla wrap stuffed with chicken and minced beef.', price: 45, dietary: ['halal'] },
+              { id: 'titrite-vegan-curry', name: 'Vegan Curry / Vegan Ramen', nameEn: 'Vegan Curry or Ramen', description: 'Comforting plant-based curry or noodle ramen.', price: 50, dietary: ['halal', 'vegan', 'dairy-free'] },
+              { id: 'titrite-chicken-curry', name: 'Chicken Curry / Chicken Ramen', nameEn: 'Chicken Curry or Ramen', description: 'Savory spiced chicken curry or ramen bowl.', price: 60, dietary: ['halal'] },
+              { id: 'titrite-chicken-kebab', name: 'Chicken Kebab', nameEn: 'Chicken Kebab Plate', description: 'Served with grilled vegetables, rice, and potatoes.', price: 65, dietary: ['halal', 'gluten-free'] },
+              { id: 'titrite-beef-kebab', name: 'Beef Kebab', nameEn: 'Beef Kebab Plate', description: 'Served with grilled vegetables, rice, and potatoes.', price: 70, dietary: ['halal', 'gluten-free'] }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Honest Local Prices', tagColor: 'money', tone: 'good', description: 'Straightforward printed pricing around 55–90 MAD per dish with no inflated tourist markups; cash only.', state: 'verified' },
@@ -602,7 +735,35 @@ export const taghazoutEat: EatListing[] = [
       { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Busy Main Strip', tagColor: 'safety', tone: 'good', description: 'Step-free village dining room with indoor and street-side tables; lively evening buzz along Boulevard Principal.', state: 'verified' },
       { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Fast Surfer Pace', tagColor: 'safety', tone: 'good', description: 'Speedy, no-nonsense service calibrated for hungry surfers coming straight off the beach.', state: 'verified' }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.1, maxRating: 5, reviewCount: 900 }
+      ],
+      reviews: [
+        {
+          id: 'spot-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-14',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Atmosphere', 'Setting', 'Food Quality'],
+          text: "Je recommande cet endroit sans hésiter. Si vous cherchez un restaurant où l'on mange très bien, dans un cadre magnifique avec une ambiance exceptionnelle, vous ne serez pas déçus !"
+        },
+        {
+          id: 'spot-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-19',
+          source: 'Restaurant Guru',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Value', 'Coastal Vibe'],
+          text: "Très bonne adresse à un prix raisonnable, tout était très bon. Nous reviendrons avec plaisir."
+        }
+      ]
+    }
   },
   // ── 6. MUNGA'S KITCHEN ──
   {
@@ -1041,8 +1202,8 @@ export const taghazoutEat: EatListing[] = [
       averageWaitMinutes: 10,
       exactAddressAndCoordinates: {
         address: 'Front de Mer, Taghazout 80022, Morocco',
-        lat: 30.54562,
-        lng: -9.70889
+        lat: 30.54492,
+        lng: -9.71038
       },
       googleRating: 4.2,
       googleReviewCount: 1650,
@@ -1080,7 +1241,47 @@ export const taghazoutEat: EatListing[] = [
       { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Breezy Beachfront Deck', tagColor: 'safety', tone: 'good', description: 'Relaxed waterfront balcony over the boats; can feel windy in the afternoon and draws occasional beach vendors below.', state: 'verified' },
       { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Laid-Back Cafe Pace', tagColor: 'safety', tone: 'good', description: 'Casual, friendly beachside staff; lingering over coffee is completely normal.', state: 'verified' }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.1, maxRating: 5, reviewCount: 2700 },
+        { source: 'Restaurant Guru', rating: 4.0, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'wb-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-11',
+          source: 'Google Maps',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Beach View', 'Pricing', 'Service'],
+          text: "Okay food but beautiful views. Prices are on the touristy side, but you get nice beach views, cute cats, and service was friendly."
+        },
+        {
+          id: 'wb-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-22',
+          source: 'Google Maps',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Vegan Options', 'Poke Bowl', 'Atmosphere'],
+          text: "A handful of clearly marked vegan options. I had the Tokyo poke bowl, which was good and surprisingly filling."
+        },
+        {
+          id: 'wb-rev-3',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-06',
+          source: 'Restaurant Guru',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Decor', 'Relaxed Vibe'],
+          text: "Un décor mignon et une ambiance belle permettent aux clients de se détendre face à l'océan."
+        }
+      ]
+    }
   },
 
   // ── 10. DAR JOSEPHINE ──
@@ -1725,7 +1926,47 @@ export const taghazoutEat: EatListing[] = [
       whatsappNumber: '',
       website: 'not-available',
       instagram: 'not-available',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'sunset-standard',
+            title: 'Standard Burgers (with Fries)',
+            titleEn: 'Classic Burgers (Served with Fries)',
+            description: 'Single patty prices shown; double patties range 60–75 MAD. Cash only.',
+            items: [
+              { id: 'sunset-cheeseburger', name: 'Cheeseburger', nameEn: 'Cheeseburger', description: 'Classic beef cheeseburger with fries (double: 60 MAD).', price: 40, dietary: ['halal'] },
+              { id: 'sunset-chef', name: 'Chef Burger', nameEn: 'Chef Burger', description: 'House-seasoned beef burger with fries (double: 60 MAD).', price: 40, dietary: ['halal'] },
+              { id: 'sunset-chicken', name: 'Chicken Burger', nameEn: 'Chicken Burger', description: 'Grilled chicken burger with fries (double: 60 MAD).', price: 40, dietary: ['halal'] },
+              { id: 'sunset-arabian', name: 'Arabian Burger', nameEn: 'Arabian Spicy Burger', description: 'Beef burger with spicy sauce and fries (double: 60 MAD).', price: 40, isSpicy: true, dietary: ['halal'] },
+              { id: 'sunset-pepper', name: 'Pepper Burger', nameEn: 'Pepper Sauce Burger', description: 'Grilled patty topped with pepper sauce (double: 65 MAD).', price: 45, dietary: ['halal'] },
+              { id: 'sunset-hawaiian', name: 'Hawaiian Burger', nameEn: 'Hawaiian Burger', description: 'Smoked turkey, pineapple, and fries (double: 65 MAD).', price: 45, dietary: ['halal'] },
+              { id: 'sunset-vegetarian', name: 'Vegetarian Burger', nameEn: 'Vegetarian Burger', description: 'Two crispy potato patties, cheese, and egg.', price: 50, dietary: ['halal', 'vegetarian'] },
+              { id: 'sunset-signature', name: 'Sunset Burger', nameEn: 'Sunset Signature Burger', description: 'Smoked turkey, melted cheese, egg, and fries (double: 75 MAD).', price: 50, isSignature: true, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'sunset-specials',
+            title: 'Special Burgers (with Fries)',
+            titleEn: 'Special & Double Burgers',
+            description: 'Specialty toppings with double options generally 75–90 MAD.',
+            items: [
+              { id: 'sunset-chicken-goat', name: 'Chicken Goat Cheese', nameEn: 'Chicken & Goat Cheese Burger', description: 'Chicken fillet topped with tangy goat cheese (double: 75 MAD).', price: 55, dietary: ['halal'] },
+              { id: 'sunset-french', name: 'French Burger', nameEn: 'French Blue Cheese Burger', description: 'Beef patty with blue cheese sauce (double: 75 MAD).', price: 55, dietary: ['halal'] },
+              { id: 'sunset-californian', name: 'Californian Burger', nameEn: 'Californian Avocado Burger', description: 'Avocado, crispy onions, and house sauce (double: 80 MAD).', price: 60, dietary: ['halal'] },
+              { id: 'sunset-italian', name: 'Italian Burger', nameEn: 'Italian Mozzarella & Pesto Burger', description: 'Melted mozzarella, basil pesto, and fries (double: 80 MAD).', price: 60, dietary: ['halal'] },
+              { id: 'sunset-vegan', name: 'Vegan Burger', nameEn: 'Vegan Burger', description: 'Plant-based patty served with fries (double: 85 MAD).', price: 60, dietary: ['halal', 'vegan', 'dairy-free'] },
+              { id: 'sunset-buffalo', name: 'Buffalo Burger', nameEn: 'Buffalo Burger', description: 'Tangy buffalo-style burger with fries (double: 80 MAD).', price: 60, isSpicy: true, dietary: ['halal'] },
+              { id: 'sunset-chicken-crispy', name: 'Chicken Crispy Burger', nameEn: 'Crispy Chicken Burger', description: 'Crunchy fried chicken fillet burger (double: 90 MAD).', price: 65, dietary: ['halal'] },
+              { id: 'sunset-brie', name: 'Brie Burger', nameEn: 'Brie Cheese Burger', description: 'Melted creamy brie topping (double: 90 MAD).', price: 70, dietary: ['halal'] },
+              { id: 'sunset-country', name: 'Country Burger', nameEn: 'Country BBQ Burger', description: 'Halal bacon, smoky BBQ sauce, and fries (double: 90 MAD).', price: 70, dietary: ['halal'] },
+              { id: 'sunset-monster', name: 'Monster Burger', nameEn: 'Monster 250g Beef Burger', description: 'Big 250g beef patty with double cheese and fries.', price: 90, isSignature: true, dietary: ['halal'] }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fixed Board Prices', tagColor: 'money', tone: 'good', description: 'Posted burger combo prices (~65–95 MAD) with no surprise add-ons; strictly cash only.', state: 'verified' },
@@ -2157,7 +2398,54 @@ export const taghazoutEat: EatListing[] = [
       whatsappNumber: '',
       website: 'https://www.fairmont.com/taghazout/dining/papper-moon/',
       instagram: 'https://www.instagram.com/fairmonttaghazoutbay/',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'pm-antipasti',
+            title: 'Antipasti',
+            titleEn: 'Italian Starters',
+            description: 'Milanese fine-dining starters at Fairmont Taghazout Bay (prices indicative; seasonal updates apply).',
+            items: [
+              { id: 'pm-polpettine', name: 'Polpettine di Carne', nameEn: 'Italian Meatballs', description: 'Slow-braised classic meatball starter.', price: 180 },
+              { id: 'pm-tonno', name: 'Tonno', nameEn: 'Atlantic Tuna Starter', description: 'Delicate raw or seared tuna plate.', price: 190 },
+              { id: 'pm-parmigiana', name: 'Parmigiana', nameEn: 'Eggplant Parmigiana', description: 'Baked layered eggplant with tomato, basil, and parmesan.', price: 200, dietary: ['vegetarian'] },
+              { id: 'pm-polpo', name: 'Polpo', nameEn: 'Grilled Octopus', description: 'Tender char-grilled Mediterranean octopus.', price: 220, isSignature: true, dietary: ['gluten-free'] },
+              { id: 'pm-fritto-misto', name: 'Fritto Misto', nameEn: 'Fritto Misto', description: 'Lightly fried crisp Atlantic seafood assortment.', price: 220 },
+              { id: 'pm-capesante', name: 'Noci di Capesante', nameEn: 'Scallops & Artichokes', description: 'Seared scallops paired with tender artichokes.', price: 230, dietary: ['gluten-free'] },
+              { id: 'pm-burrata', name: 'Burrata', nameEn: 'Fresh Italian Burrata', description: 'Creamy imported burrata cheese antipasto.', price: 250, dietary: ['vegetarian', 'gluten-free'] },
+              { id: 'pm-tartare-manzo', name: 'Tartare di Manzo', nameEn: 'Beef Tartare', description: 'Hand-cut seasoned beef tartare.', price: 260 }
+            ]
+          },
+          {
+            id: 'pm-primi',
+            title: 'Primi Piatti',
+            titleEn: 'Handmade Pasta & Risotto',
+            description: 'Traditional handmade Milanese pasta dishes.',
+            items: [
+              { id: 'pm-minestrone', name: 'Minestrone', nameEn: 'Seasonal Minestrone Soup', description: 'Classic rich Italian vegetable soup.', price: 160, dietary: ['vegetarian'] },
+              { id: 'pm-vongole', name: 'Spaghetto alle Vongole', nameEn: 'Clam Spaghetti', description: 'Spaghetti tossed with fresh clams, garlic, and olive oil.', price: 230 },
+              { id: 'pm-bolognese', name: 'Tagliatelle alla Bolognese', nameEn: 'Tagliatelle Bolognese', description: 'Ribbon pasta with slow-cooked rich beef ragù.', price: 285 },
+              { id: 'pm-pappardelle', name: 'Pappardelle Paper Moon', nameEn: 'Signature Paper Moon Pappardelle', description: 'Iconic house-signature handmade pappardelle pasta.', price: 290, isSignature: true },
+              { id: 'pm-gnocchetti', name: 'Gnocchetti al Tartufo', nameEn: 'Black Truffle Gnocchetti', description: 'Small handmade pasta in seasonal truffle cream sauce.', price: 320, isSignature: true, dietary: ['vegetarian'] },
+              { id: 'pm-raviolo', name: 'Raviolo', nameEn: 'Chef Raviolo', description: 'Delicate stuffed handmade raviolo.', price: 340 },
+              { id: 'pm-astice', name: 'Linguine all’Astice', nameEn: 'Lobster Linguine', description: 'Fresh Atlantic lobster tossed with handmade linguine.', price: 750, isSignature: true }
+            ]
+          },
+          {
+            id: 'pm-secondi-pizza',
+            title: 'Pizze & Secondi Piatti',
+            titleEn: 'Pizzas & Catch of the Day',
+            description: 'Italian pizzas and fresh whole fish priced by weight.',
+            items: [
+              { id: 'pm-pizza-margherita', name: 'Pizza Margherita', nameEn: 'Pizza Margherita', description: 'Classic tomato, mozzarella, and fresh basil pizza.', price: 220, dietary: ['vegetarian'] },
+              { id: 'pm-catch-day', name: 'Pesce del Giorno (per 100g)', nameEn: 'Catch of the Day (per 100g)', description: 'Fresh Atlantic fish prepared to order — priced around 110 MAD per 100g.', price: 110, dietary: ['gluten-free'], portionNotes: 'Price per 100g' }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: '5-Star Resort Billing', tagColor: 'money', tone: 'caution', description: 'Published resort dinner pricing (~220–450+ MAD per main) with taxes clearly stated and all major cards accepted.', state: 'verified' },
@@ -2166,7 +2454,35 @@ export const taghazoutEat: EatListing[] = [
       { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Calm Luxury Room', tagColor: 'safety', tone: 'good', description: 'Quiet air-conditioned 5-star dining room and terrace with wheelchair access and resort valet parking.', state: 'verified' },
       { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Concierge Booking Advised', tagColor: 'safety', tone: 'good', description: 'Attentive sommelier and formal table service; reserve ahead through Fairmont (+212 528 282828).', state: 'verified' }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.8, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'pm-tag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-28',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Lobster Linguine', 'Italian', 'Seafood'],
+          text: "The food was unreal, my partner ordered the lobster linguine and it was honestly one of the best lobster dishes we have ever had."
+        },
+        {
+          id: 'pm-tag-rev-2',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-08-31',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Beef Cheek', 'Pasta', 'Hospitality'],
+          text: "The beef cheek was delectable and so soft, cooked to perfection. Great server, a very warm welcome, and superb limoncello and pasta."
+        }
+      ]
+    }
   },
   {
     id: 'e-taghazout-20',

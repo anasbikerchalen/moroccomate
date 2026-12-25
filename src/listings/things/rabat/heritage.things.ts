@@ -1678,7 +1678,35 @@ export const rabatHeritageThings: ThingToDoListing[] = [
     coordinates: { lat: 34.0089, lng: -6.8488 },
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Jardin+d'Essais+Botaniques+Rabat",
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.5, maxRating: 5, reviewCount: 2000 }
+      ],
+      reviews: [
+        {
+          id: 'jeb-rab-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-19',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Peaceful', 'Botanical Garden', 'Shade'],
+          text: "Une véritable bulle de calme en plein cœur de la ville ! Bien qu'il se trouve en plein centre-ville, l'endroit est très calme, offrant un réel contraste avec l'animation environnante."
+        },
+        {
+          id: 'jeb-rab-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-06',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Walking Paths', 'Citrus Trees', 'Free Entry'],
+          text: "Shaded paths lined with Mediterranean trees, citrus groves, and labeled plant species make it a relaxing break in Rabat."
+        }
+      ]
+    },
   },
   {
     // ── CORE IDENTITY ───────────────────────────────────────

@@ -939,29 +939,31 @@ export const el_jadidaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-11-01",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
         sections: [
           {
             id: "seafood-platters",
             title: "Fresh Harbor Fish & Seafood Platters",
             titleEn: "Fresh Harbor Fish & Seafood Platters",
-            description: "Sourced steps from the El Jadida fishing port and served with fries, zaalouk, and spicy harissa.",
+            description: "Sourced steps from the El Jadida fishing port and served with fries, zaalouk, and spicy harissa (typical spend 50–100 MAD/person, cash only).",
             items: [
               { id: "aymane-mixed-grill", name: "Mixed Seafood Grill Platter", nameEn: "Mixed Harbor Seafood Grill Platter", translations: { ar: "طبق مشاوي ثمار البحر المشكل", en: "Mixed Harbor Seafood Grill Platter", es: "Parrillada Mixta de Mariscos", de: "Gemischte Meeresfrüchte-Grillplatte" }, description: "Char-grilled prawns, calamari, whiting, and sole served with fries, zaalouk, and harissa.", price: 110, isSignature: true, dietary: ["halal"] },
               { id: "aymane-fried-sole", name: "Fried Sole & Whiting", nameEn: "Crispy Fried Atlantic Sole & Whiting", localName: "Friture de Sole & Merlan", translations: { ar: "سمك الصول والميرلان المقلي المقرمش", en: "Crispy Fried Atlantic Sole & Whiting", es: "Lenguado y Pescadilla Frita", de: "Knusprig Gebratene Seezunge & Wittling" }, description: "Golden-fried daily catch sole and merlan fillets with fresh lemon wedges and crusty bread.", price: 85, isSignature: true, dietary: ["halal"] },
-              { id: "aymane-calamari-plate", name: "Fried or Grilled Calamari Plate", nameEn: "Fresh Atlantic Calamari Plate", translations: { ar: "طبق الكالمار المقلي أو المشوي", en: "Fresh Atlantic Calamari Plate", es: "Calamares Fritos o a la Plancha", de: "Gebratener oder Frittierter Tintenfisch" }, description: "Tender harbor squid rings served with crispy chips and roasted pepper salad.", price: 90, dietary: ["halal"] }
+              { id: "aymane-calamari-plate", name: "Fried or Grilled Calamari Plate", nameEn: "Fresh Atlantic Calamari Plate", translations: { ar: "طبق الكالمار المقلي أو المشوي", en: "Fresh Atlantic Calamari Plate", es: "Calamares Fritos o a la Plancha", de: "Gebratener oder Frittierter Tintenfisch" }, description: "Tender harbor squid rings served with crispy chips and roasted pepper salad.", price: 90, dietary: ["halal"] },
+              { id: "aymane-sardines-plate", name: "Grilled Port Sardines Plate", nameEn: "Grilled Atlantic Sardines", description: "Fresh local sardines with lemon, fries, and bread.", price: 50, portionNotes: "Indicative port price (~50–100 MAD meal range); cash only.", dietary: ["halal", "gluten-free"] }
             ]
           },
           {
             id: "salads-pizzas-pastas",
-            title: "Moroccan Salads, Pizzas & Pastas",
-            titleEn: "Moroccan Salads, Pizzas & Pastas",
-            description: "Fresh starter salads alongside seafood pizzas and calamari pasta.",
+            title: "Moroccan Salads, Pizzas, Pastas & Drinks",
+            titleEn: "Moroccan Salads, Pizzas, Pastas & Drinks",
+            description: "Fresh starter salads alongside seafood pizzas, calamari pasta, and cold drinks.",
             items: [
               { id: "aymane-tomato-salad", name: "Moroccan Tomato Salad & Zaalouk", nameEn: "Moroccan Tomato & Onion Salad", localName: "Salade Marocaine", translations: { ar: "سلطة مغربية بالطماطم وزعلوك", en: "Moroccan Tomato & Onion Salad", es: "Ensalada Marroquí de Tomate", de: "Marokkanischer Tomatensalat" }, description: "Finely diced tomatoes, green peppers, red onion, olive oil, and cumin served with warm bread.", price: 25, isSignature: true, dietary: ["halal", "vegan", "gluten-free"] },
               { id: "aymane-seafood-pizza", name: "Seafood Pizza", nameEn: "Harbor Seafood Pizza", translations: { ar: "بيتزا فواكه البحر", en: "Harbor Seafood Pizza", es: "Pizza de Mariscos", de: "Meeresfrüchte-Pizza" }, description: "Oven-baked pizza topped with tomato sauce, mozzarella, shrimp, and calamari.", price: 65, dietary: ["halal"] },
-              { id: "aymane-calamari-pasta", name: "Calamari & Prawn Pasta", nameEn: "Seafood Tomato & Garlic Pasta", translations: { ar: "باستا الكالمار والجمبري", en: "Seafood Tomato & Garlic Pasta", es: "Pasta con Calamares y Gambas", de: "Pasta mit Tintenfisch & Garnelen" }, description: "Penne or spaghetti sautéed with fresh harbor calamari, prawns, and herb tomato sauce.", price: 75, dietary: ["halal"] }
+              { id: "aymane-calamari-pasta", name: "Calamari & Prawn Pasta", nameEn: "Seafood Tomato & Garlic Pasta", translations: { ar: "باستا الكالمار والجمبري", en: "Seafood Tomato & Garlic Pasta", es: "Pasta con Calamares y Gambas", de: "Pasta mit Tintenfisch & Garnelen" }, description: "Penne or spaghetti sautéed with fresh harbor calamari, prawns, and herb tomato sauce.", price: 75, dietary: ["halal"] },
+              { id: "aymane-drinks", name: "Mint Tea, Soft Drinks & Bottled Water", nameEn: "Hot Tea & Cold Drinks", description: "Moroccan mint tea, chilled sodas, or still water.", price: 15, portionNotes: "Indicative port drink price (10–20 MAD); cash only.", dietary: ["halal", "vegan", "gluten-free"] }
             ]
           }
         ]
@@ -2267,18 +2269,19 @@ export const el_jadidaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-11-01",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
         sections: [
           {
             id: "raw-bar-starters",
             title: "Oualidia Raw Bar & Caviar Starters",
             titleEn: "Oualidia Raw Bar & Caviar Starters",
-            description: "Fine shellfish, lagoon oysters, and caviar appetizers at Mazagan Beach & Golf Resort.",
+            description: "Fine shellfish, lagoon oysters, and caviar appetizers at Mazagan Beach & Golf Resort (half-board credit typically ~390–410 MAD).",
             items: [
               { id: "seldemer-caviar-blinis", name: "Osetra Caviar and Blinis", nameEn: "Osetra Caviar & Warm Buckwheat Blinis", translations: { ar: "كافيار أوسيترا مع البيليني", en: "Osetra Caviar & Warm Buckwheat Blinis", es: "Caviar Osetra con Blinis", de: "Osetra-Kaviar mit Blinis" }, description: "Chilled Osetra caviar served over ice with warm blinis, crème fraîche, and traditional garnishes.", price: 950, isSignature: true, dietary: ["halal"] },
               { id: "seldemer-oualidia-oysters", name: "Oualidia Lagoon Oysters (6 pcs)", nameEn: "Fresh Oualidia Lagoon Oysters (6 pcs)", translations: { ar: "محار بحيرة الوليدية الطازج (6 قطع)", en: "Fresh Oualidia Lagoon Oysters (6 pcs)", es: "Ostras Frescas de Oualidia (6 uds)", de: "Frische Austern aus Oualidia (6 Stk.)" }, description: "Harvested from Oualidia's Atlantic lagoon, served over crushed ice with shallot mignonette and lemon.", price: 220, dietary: ["halal", "gluten-free"] },
-              { id: "seldemer-lobster-tartlet", name: "Oualidia Lobster & Citrus Tartlet", nameEn: "Poached Oualidia Lobster Tartlet", translations: { ar: "تارتليت كركند الوليدية بالحمضيات", en: "Poached Oualidia Lobster Tartlet", es: "Tartaleta de Bogavante y Cítricos", de: "Hummer-Törtchen mit Zitrusnote" }, description: "Delicate crisp pastry filled with sweet Atlantic lobster, avocado purée, and citrus emulsion.", price: 280, dietary: ["halal"] }
+              { id: "seldemer-lobster-tartlet", name: "Oualidia Lobster & Citrus Tartlet", nameEn: "Poached Oualidia Lobster Tartlet", translations: { ar: "تارتليت كركند الوليدية بالحمضيات", en: "Poached Oualidia Lobster Tartlet", es: "Tartaleta de Bogavante y Cítricos", de: "Hummer-Törtchen mit Zitrusnote" }, description: "Delicate crisp pastry filled with sweet Atlantic lobster, avocado purée, and citrus emulsion.", price: 280, dietary: ["halal"] },
+              { id: "seldemer-fish-soup", name: "Atlantic Fish Soup & Rouille", nameEn: "Coastal Fish Soup", description: "Rich saffron seafood velouté with toasted croutons and garlic rouille.", price: 200, portionNotes: "Indicative resort price (starters typically 200–300 MAD); confirm current seasonal menu.", dietary: ["halal"] }
             ]
           },
           {
@@ -2294,11 +2297,12 @@ export const el_jadidaEat: EatListing[] = [
           },
           {
             id: "desserts",
-            title: "Fine Pastry Desserts",
-            titleEn: "Fine Pastry Desserts",
-            description: "Artisanal plated desserts crafted by Mazagan's pastry kitchen.",
+            title: "Fine Pastry Desserts & Wine",
+            titleEn: "Fine Pastry Desserts & Wine",
+            description: "Artisanal plated desserts crafted by Mazagan's pastry kitchen alongside curated coastal wines.",
             items: [
-              { id: "seldemer-citrus-pavlova", name: "Moroccan Citrus Pavlova", nameEn: "Crisp Meringue & Moroccan Citrus Pavlova", translations: { ar: "بافلوفا الحمضيات المغربية", en: "Crisp Meringue & Moroccan Citrus Pavlova", es: "Pavlova de Cítricos Marroquíes", de: "Zitrus-Pavlova" }, description: "Light meringue layered with vanilla chantilly, blood orange segments, and passionfruit coulis.", price: 140, dietary: ["halal", "vegetarian", "gluten-free"] }
+              { id: "seldemer-citrus-pavlova", name: "Moroccan Citrus Pavlova", nameEn: "Crisp Meringue & Moroccan Citrus Pavlova", translations: { ar: "بافلوفا الحمضيات المغربية", en: "Crisp Meringue & Moroccan Citrus Pavlova", es: "Pavlova de Cítricos Marroquíes", de: "Zitrus-Pavlova" }, description: "Light meringue layered with vanilla chantilly, blood orange segments, and passionfruit coulis.", price: 140, dietary: ["halal", "vegetarian", "gluten-free"] },
+              { id: "seldemer-wine-glass", name: "Curated White or Rosé Wine (Glass)", nameEn: "Resort Sommelier Wine by the Glass", description: "Selected Moroccan or imported white and rosé wines paired for seafood.", price: 130, portionNotes: "Indicative 5-star resort starting price per glass." }
             ]
           }
         ]
@@ -2776,9 +2780,71 @@ export const el_jadidaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "dl-soups-salads",
+            title: "Soupes & Entrées",
+            titleEn: "Soups & Cold/Hot Starters",
+            description: "Fresh seafood salads and warm octopus starters (prices may differ slightly between dine-in and delivery).",
+            items: [
+              { id: "dl-fish-soup", name: "Soupe de Poisson", nameEn: "Fish Soup", description: "Traditional aromatic Atlantic fish soup.", price: 45, dietary: ["halal"] },
+              { id: "dl-moroccan-salad", name: "Salade Marocaine", nameEn: "Moroccan Salad", description: "Finely diced tomato, cucumber, and onion salad.", price: 45, dietary: ["halal", "vegan", "gluten-free", "dairy-free"] },
+              { id: "dl-russian-salad", name: "Salade Russe", nameEn: "Russian Potato Salad", description: "Chilled diced vegetable and potato salad.", price: 45, dietary: ["halal", "vegetarian"] },
+              { id: "dl-poulpe-gallega", name: "Poulpe à la Gallega", nameEn: "Galician-Style Octopus", description: "Sliced tender octopus over warm potatoes with olive oil and paprika.", price: 55, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "dl-salade-mixte", name: "Salade Mixte", nameEn: "Mixed Salad", description: "Generous fresh mixed house salad.", price: 58, dietary: ["halal", "vegetarian", "gluten-free"] },
+              { id: "dl-salade-pecheur", name: "Salade Pêcheur", nameEn: "Fisherman's Seafood Salad", description: "Mixed fresh seafood tossed over crisp greens.", price: 75, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "dl-salade-poulpe", name: "Salade de Poulpe", nameEn: "Octopus Salad", description: "Fresh octopus salad seasoned with lemon and herbs.", price: 83, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "dl-avocat-crevettes", name: "Salade d'Avocat aux Crevettes", nameEn: "Avocado & Shrimp Salad", description: "Chilled ripe avocado paired with Atlantic shrimp.", price: 90, dietary: ["halal", "gluten-free"] },
+              { id: "dl-salade-dar-lhout", name: "Salade Dar Lhout", nameEn: "House Signature Seafood Salad", description: "Loaded seafood platter salad with mixed local catch.", price: 95, isSignature: true, dietary: ["halal", "gluten-free"] },
+              { id: "dl-poulpe-pil-pil", name: "Poulpe Pil-Pil", nameEn: "Octopus Pil-Pil", description: "Sizzling garlic and chili octopus cazuela.", price: 166, isSpicy: true, dietary: ["halal", "gluten-free"] },
+              { id: "dl-cazuela-fruits-mer", name: "Cazuela de Fruits de Mer", nameEn: "Seafood Cassolette", description: "Rich sizzling pan of mixed seafood in spiced tomato-garlic sauce.", price: 166, isSignature: true, dietary: ["halal", "gluten-free"] }
+            ]
+          },
+          {
+            id: "dl-fish-grills",
+            title: "Poissons Frits & Grillés",
+            titleEn: "Fried & Grilled Fish",
+            description: "Typically served with two side garnishes.",
+            items: [
+              { id: "dl-friture-mixte", name: "Friture Mixte", nameEn: "Mixed Fried Fish Platter", description: "Crispy assortment of local fried fish.", price: 80, dietary: ["halal"] },
+              { id: "dl-brochette-poisson", name: "Brochette de Poisson", nameEn: "Grilled Fish Skewers", description: "Marinated Atlantic fish skewers grilled to order.", price: 80, dietary: ["halal", "gluten-free"] },
+              { id: "dl-friture-royale", name: "Friture Royale", nameEn: "Royal Fried Seafood Platter", description: "Generous house selection of fried fish, squid, and shrimp.", price: 100, isSignature: true, dietary: ["halal"] },
+              { id: "dl-calamar", name: "Calamar Frit ou Grillé", nameEn: "Fried or Grilled Calamari", description: "Fresh tender squid prepared fried or char-grilled.", price: 100, dietary: ["halal"] },
+              { id: "dl-espadon", name: "Filet d'Espadon", nameEn: "Grilled Swordfish Fillet", description: "Meaty grilled swordfish fillet with two sides.", price: 110, dietary: ["halal", "gluten-free"] },
+              { id: "dl-saumon", name: "Filet de Saumon", nameEn: "Grilled Salmon Fillet", description: "Seared salmon fillet served with two sides.", price: 125, dietary: ["halal", "gluten-free"] }
+            ]
+          },
+          {
+            id: "dl-tagines-oven",
+            title: "Tajines, Pâtes, Pastilla & Pizzas",
+            titleEn: "Fish Tagines, Pasta, Pastilla & Pizza",
+            description: "Classic Moroccan fish clay-pots and casual family dishes.",
+            items: [
+              { id: "dl-tajine-sardine", name: "Tajine Boulettes de Sardine", nameEn: "Sardine Meatball Tagine", description: "Traditional spiced sardine meatballs simmered in tomato sauce.", price: 50, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "dl-tajine-anchois", name: "Tajine d'Anchois", nameEn: "Anchovy Tagine", description: "Fresh local anchovies cooked in herb chermoula and tomato.", price: 70, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "dl-gratin-fruits-mer", name: "Gratin Fruits de Mer", nameEn: "Seafood Gratin", description: "Oven-baked creamy seafood pasta gratin.", price: 75, dietary: ["halal"] },
+              { id: "dl-pastilla", name: "Pastilla Individuelle Fruits de Mer", nameEn: "Individual Seafood Pastilla", description: "Flaky warqa pastry filled with spiced seafood and vermicelli.", price: 75, isSignature: true, dietary: ["halal"] },
+              { id: "dl-pizza-fruits-mer", name: "Pizza Fruits de Mer", nameEn: "Seafood Pizza", description: "Thin-crust pizza topped with tomato sauce, cheese, and seafood.", price: 80, dietary: ["halal"] },
+              { id: "dl-tajine-fruits-mer", name: "Tajine Fruits de Mer", nameEn: "Mixed Seafood Tagine", description: "Clay-pot seafood medley slow-cooked in spiced Moroccan sauce.", price: 110, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"] }
+            ]
+          },
+          {
+            id: "dl-desserts-drinks",
+            title: "Desserts & Boissons",
+            titleEn: "Desserts & Drinks",
+            description: "Sweet classics, hot tea, and refreshing non-alcoholic drinks.",
+            items: [
+              { id: "dl-tiramisu", name: "Tiramisu", nameEn: "Tiramisu", description: "Classic chilled coffee-mascarpone dessert.", price: 35, dietary: ["halal", "vegetarian"] },
+              { id: "dl-creme-brulee", name: "Crème Brûlée", nameEn: "Crème Brûlée", description: "Baked vanilla custard with caramelized sugar crust.", price: 35, dietary: ["halal", "vegetarian", "gluten-free"] },
+              { id: "dl-water", name: "Eau Minérale (50 cl)", nameEn: "Mineral Water (50 cl)", description: "Chilled bottled water.", price: 15, dietary: ["halal", "vegan", "gluten-free", "dairy-free"] },
+              { id: "dl-mint-tea", name: "Thé à la Menthe", nameEn: "Moroccan Mint Tea", description: "Traditional green tea steeped with fresh mint.", price: 16, dietary: ["halal", "vegan", "gluten-free", "dairy-free"] },
+              { id: "dl-orange-juice", name: "Jus d'Orange Frais", nameEn: "Fresh Orange Juice", description: "Freshly squeezed orange juice.", price: 21, dietary: ["halal", "vegan", "gluten-free", "dairy-free"] },
+              { id: "dl-virgin-mojito", name: "Virgin Mojito", nameEn: "Virgin Mojito", description: "Alcohol-free mint and lime refresher.", price: 34, dietary: ["halal", "vegan", "gluten-free", "dairy-free"] }
+            ]
+          }
+        ]
       }
     },
 

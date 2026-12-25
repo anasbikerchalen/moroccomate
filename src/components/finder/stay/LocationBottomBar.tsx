@@ -3,6 +3,7 @@ import { MapPin, ExternalLink } from 'lucide-react';
 import { PropertyLocation } from '../../../types/stay';
 import { useAppLanguage } from '../../../utils/localeRouting';
 import { getPlaceUiCopy } from '../../../data/placeUiI18n';
+import { buildDirectionsUrl } from '../../../utils/mapsUrls';
 
 interface LocationBottomBarProps {
   location: PropertyLocation;
@@ -17,14 +18,13 @@ export const LocationBottomBar: React.FC<LocationBottomBarProps> = ({
   const ui = getPlaceUiCopy(lang);
 
   const handleOpenMap = () => {
-    if (location.directions_url) {
-      window.open(location.directions_url, '_blank', 'noopener,noreferrer');
-    } else {
-      const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        `${propertyName}, ${location.exact_address}`
-      )}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
+    const url = buildDirectionsUrl({
+      googleMapsUrl: location.directions_url,
+      lat: location.latitude,
+      lng: location.longitude,
+      query: `${propertyName}, ${location.exact_address}`,
+    });
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (

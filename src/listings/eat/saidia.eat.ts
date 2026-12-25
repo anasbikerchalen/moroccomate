@@ -987,14 +987,28 @@ export const saidiaEat: EatListing[] = [
       instagram: 'https://www.instagram.com/bravo.univers.gourmand.saidia',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
-          { id: 'e-saidia-5-sec-1', title: 'Beachfront Pizzas & Grills',
+          {
+            id: 'e-saidia-5-sec-1',
+            title: 'Beachfront Pizzas, Pasta & Tacos',
+            description: 'Official itemized prices are not published online; prices below are indicative Saïdia Corniche estimates—confirm before ordering.',
             items: [
-              { id: 'e-saidia-5-item-1-1', name: 'Seafood Pizza', price: 95, description: 'Thin-crust pizza topped with shrimp, calamari, and mozzarella.' },
-              { id: 'e-saidia-5-item-1-2', name: 'Grilled Chicken Skewers', price: 110, description: 'Charcoal skewers served with fries and Moroccan salad.' },
-              { id: 'e-saidia-5-item-1-3', name: 'Mixed Seafood Friture', price: 150, description: 'Crispy fried Mediterranean fish and calamari platter.' }
+              { id: 'e-saidia-5-item-1-1', name: 'Seafood Pizza', price: 95, description: 'Thin-crust pizza topped with shrimp, calamari, and mozzarella.', portionNotes: 'Indicative seasonal price; confirm on physical menu.', dietary: ['halal'] },
+              { id: 'e-saidia-5-item-margherita', name: 'Classic Margherita / 4-Cheese Pizza', price: 80, description: 'Wood-fired tomato, mozzarella, and basil pizza.', portionNotes: 'Indicative beach-club price (~80–120 MAD pizza range).', dietary: ['halal', 'vegetarian'] },
+              { id: 'e-saidia-5-item-pasta', name: 'Seafood or Chicken Tagliatelle', price: 110, description: 'Ribbon pasta tossed in creamy or tomato seafood sauce.', portionNotes: 'Indicative seasonal price; confirm on physical menu.', dietary: ['halal'] },
+              { id: 'e-saidia-5-item-tacos', name: 'Grilled Chicken or Mixed French Tacos', price: 70, description: 'Pressed tortilla wrap with cheese sauce and fries.', portionNotes: 'Indicative seasonal price; confirm on physical menu.', dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'e-saidia-5-sec-2',
+            title: 'Seaside Grills, Fish & Drinks',
+            items: [
+              { id: 'e-saidia-5-item-1-2', name: 'Grilled Chicken Skewers', price: 110, description: 'Charcoal skewers served with fries and Moroccan salad.', portionNotes: 'Indicative seasonal price; confirm on physical menu.', dietary: ['halal'] },
+              { id: 'e-saidia-5-item-1-3', name: 'Mixed Seafood Friture', price: 150, description: 'Crispy fried Mediterranean fish and calamari platter.', portionNotes: 'Indicative seasonal price; confirm on physical menu.', dietary: ['halal'] },
+              { id: 'e-saidia-5-item-fish-grill', name: 'Catch of the Day Grilled Fish', price: 180, description: 'Whole grilled Mediterranean fish served with salad and fries.', portionNotes: 'Indicative seasonal price (~150–200+ MAD); confirm on site.', dietary: ['halal', 'gluten-free'] },
+              { id: 'e-saidia-5-item-mocktails', name: 'Fresh Juices, Smoothies & Virgin Cocktails', price: 45, description: 'Chilled beachfront mocktails and fruit juices (alcohol-free venue).', portionNotes: 'Indicative resort-beach price; confirm minimum-spend policy.', dietary: ['halal', 'vegan'] }
             ]
           }
         ]

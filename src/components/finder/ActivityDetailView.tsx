@@ -7,6 +7,7 @@ import {
   Sparkles, Compass, Video, AlertCircle, ShieldAlert, Accessibility, Sun, ShieldCheck, HelpCircle, MessageSquareText
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { buildDirectionsUrl } from '../../utils/mapsUrls';
 import { useSavedStore } from '../../state/savedStore';
 import { cityMap } from '../../data/cities';
 import PlaceSavvyProfile from '../savvy/PlaceSavvyProfile';
@@ -166,11 +167,14 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
   };
 
   const directionsUrl = useMemo(() => {
-    if (googleMapsUrl) return googleMapsUrl;
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${name} ${resolvedCityName} Morocco`
-    )}`;
-  }, [googleMapsUrl, name, resolvedCityName]);
+    return buildDirectionsUrl({
+      googleMapsUrl,
+      lat: item?.coordinates?.lat,
+      lng: item?.coordinates?.lng,
+      googlePlaceId: item?.googlePlaceId,
+      query: `${name} ${resolvedCityName} Morocco`,
+    });
+  }, [googleMapsUrl, item, name, resolvedCityName]);
 
   const activityCategoryLabel = useMemo(() => {
     if (Array.isArray(tags) && tags.length > 0) {
@@ -968,9 +972,9 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
                   {energyLevel === 'intense' && 'Steep stone steps or rugged paths. Highly active pace.'}
                 </p>
               </div>
-              {googleMapsUrl && (
+              {directionsUrl && (
                 <a
-                  href={googleMapsUrl}
+                  href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-between bg-[#C9A84C]/10 border border-[#C9A84C]/25 text-[#96700A] hover:bg-[#C9A84C]/15 rounded-2xl p-4 transition-all"

@@ -20,6 +20,7 @@ import {
   XCircle as PhXCircle,
 } from '@phosphor-icons/react';
 import { cn } from '../../utils/cn';
+import { buildDirectionsUrl } from '../../utils/mapsUrls';
 import { useSavedStore } from '../../state/savedStore';
 import { useParameterStore } from '../../state/parameterStore';
 import { useExploreStore } from '../../state/exploreStore';
@@ -301,10 +302,15 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
 
   // Directions URL
   const directionsUrl = useMemo(() => {
-    if (googleMapsUrl) return googleMapsUrl;
-    const query = encodeURIComponent(`${name} ${cityLabel} Morocco`);
-    return `https://www.google.com/maps/dir/?api=1&destination=${query}`;
-  }, [googleMapsUrl, name, cityLabel]);
+    const coords = item?.exactAddressAndCoordinates || item?.coordinates || item?.ui?.exactAddressAndCoordinates;
+    return buildDirectionsUrl({
+      googleMapsUrl,
+      lat: coords?.lat,
+      lng: coords?.lng,
+      googlePlaceId: item?.googlePlaceId || item?.ui?.googlePlaceId,
+      query: `${name} ${cityLabel} Morocco`,
+    });
+  }, [googleMapsUrl, item, name, cityLabel]);
 
   // Clean social links
   const cleanInstagram = useMemo(() => {

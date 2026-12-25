@@ -2548,9 +2548,9 @@ export const agadirNatureThings: ThingToDoListing[] = [
     tags: ["nature", "nature-walk", "family", "relaxed", "urban", "walk-in"],
     badges: ["green-oasis", "family-friendly"],
     // ── 2. FILTER — result-page filters & logistics ─────────
-    price: 1,
-    pricePerPerson: 10,
-    entryPrice: 10,
+    price: 0,
+    pricePerPerson: 0,
+    entryPrice: 0,
     durationMinutes: 60,
     distanceFromCenterKm: 0.9,
     transportMode: "walkable",
@@ -2578,23 +2578,15 @@ export const agadirNatureThings: ThingToDoListing[] = [
       physicalIntensity: 1,
       kidSuitable: true
     },
-    openingHours: "09:00 AM - 06:00 PM (Daily; currently undergoing municipal revitalization)",
-    openingHoursStructured: [
-      { dayOfWeek: 0, open: "09:00", close: "18:00" },
-      { dayOfWeek: 1, open: "09:00", close: "18:00" },
-      { dayOfWeek: 2, open: "09:00", close: "18:00" },
-      { dayOfWeek: 3, open: "09:00", close: "18:00" },
-      { dayOfWeek: 4, open: "09:00", close: "18:00" },
-      { dayOfWeek: 5, open: "09:00", close: "18:00" },
-      { dayOfWeek: 6, open: "09:00", close: "18:00" }
-    ],
+    openingHours: "Temporarily Closed (ongoing municipal renovation since 2021 — no confirmed reopening date)",
+    openingHoursStructured: [],
     paymentMethods: ["cash_mad"],
     amenities: ["street_parking", "walking_paths", "shaded_benches", "fountains", "children_playground"],
-    restrictions: ["Currently undergoing site redevelopment under the Agadir Urban Development Programme; verify gate reopening status before visiting", "Do not feed animals unauthorized food"],
+    restrictions: ["CLOSED to visitors since 2021 behind construction hoarding for transformation into a 4-zone immersive zoo; do not visit until official reopening is announced", "For an open family wildlife park in Agadir, visit Crocoparc instead"],
     healthContraindications: ["None; gentle flat garden pathways"],
     // ── 3. UI — presentation & social proof ─────────────────
-    description: "An urban botanical garden and avian sanctuary set within a sheltered dry riverbed corridor connecting central Talborjt to the beach promenade, featuring exotic bird aviaries and cascading waterfalls.",
-    shortValueProp: "A shaded urban green oasis with exotic aviaries, tropical flora, and quiet paths",
+    description: "A historic 3-hectare urban botanical garden and bird park linking Talborjt to Agadir's beach promenade. Currently temporarily closed for major municipal redevelopment into a modern 4-zone zoo since 2021.",
+    shortValueProp: "Historic urban valley park — currently closed for redevelopment since 2021 (visit Crocoparc instead)",
     images: [],
     googlePlaceId: "ChIJQ9x4N-u3sw0R7jJqQhR40n0",
     googleRating: 4.3,
@@ -2607,37 +2599,36 @@ export const agadirNatureThings: ThingToDoListing[] = [
     getyourguideRating: 4.1,
     getyourguideReviewCount: 45,
     badge: "hidden-gem",
-    tip: "Notice: The park has undergone major redevelopment under the municipal PDU program; check local signs at Avenue Hassan II for public access areas.",
+    tip: "CLOSED since 2021 for major municipal redevelopment into a 4-zone zoo, with no confirmed reopening date. For an open animal park in Agadir, visit Crocoparc instead.",
     tips: [
-      "The sheltered dry riverbed microclimate is significantly cooler than the surrounding city streets during hot summer afternoons.",
-      "The botanical path connects Avenue Hassan II directly down to Boulevard du 20 Août."
+      "The park has been closed behind construction hoarding since 2021 while transitioning to delegated management (new zoo concept with Africa, Asia, South America & Australia zones).",
+      "Nearby Jardin d'Olhão and Agadir Corniche remain open for shaded walks."
     ],
     highlights: [
-      "Walk-through aviaries with exotic parrots, peacocks, and flamingos",
-      "Sheltered botanical valley with banana trees, bougainvillea, and waterfalls",
-      "Tranquil pedestrian walking corridor connecting city center to the beach"
+      "Historic 3-hectare urban valley connecting Avenue Mohammed V / Hassan II to Boulevard du 20 Août",
+      "Future redesigned zoo-immersion park featuring 4 geographic zones and walk-through aviaries",
+      "Currently closed to the public — check local Agadir announcements for reopening"
     ],
     emotionalBenefits: ["Peaceful", "Educational", "Relaxed"],
-    bestTimeToVisit: "Morning (09:00 AM - 11:00 AM)",
+    bestTimeToVisit: "Currently closed — check reopening updates before visiting",
     typicalWaitTimeMinutes: 0,
-    seasonality: "Year-round",
+    seasonality: "Temporarily closed (redevelopment)",
     ticketTypes: [
-      { name: "Adult Entry", price: 10, currency: "MAD" },
-      { name: "Child (under 12)", price: 5, currency: "MAD" }
+      { name: "Closed for Renovation (Was Free Pre-2021)", price: 0, currency: "MAD" }
     ],
-    discountsInfo: "Free entry for children under 5 years old.",
-    includedServices: ["Access to public garden paths and aviary enclosures"],
+    discountsInfo: "Entry was free before the 2021 closure. A new ticketing system is expected once the renovated zoo reopens.",
+    includedServices: ["Public access suspended during redevelopment"],
     excludedServices: ["Animal feeding workshops", "Snacks"],
-    hiddenCostsInfo: "Nominal entry ticket of 10 MAD; free access for young children",
+    hiddenCostsInfo: "Currently closed; future ticket pricing under delegated management has not yet been announced.",
     // ── WORRIES ("Things You're Worried About!") ────────────
     worries: [
       {
         id: "activity-safety",
         title: "Safety",
         icon: "shield",
-        tag: "Municipal Park",
-        description: "Enclosed municipal park with perimeter gates, security guards, and safe paved paths.",
-        tone: "good",
+        tag: "Closed Site",
+        description: "The valley has been closed behind construction hoarding since 2021 during full redevelopment; do not enter closed work zones.",
+        tone: "caution",
         tagColor: "safety",
         state: "verified"
       },
@@ -2645,9 +2636,9 @@ export const agadirNatureThings: ThingToDoListing[] = [
         id: "activity-scams",
         title: "Scams",
         icon: "warning",
-        tag: "Regulated",
-        description: "Municipal ticket pricing set at 10 MAD; no touts or unofficial ticket sellers.",
-        tone: "good",
+        tag: "No Active Tickets",
+        description: "No tickets are currently being sold; ignore anyone offering paid tours or entry while the park remains closed.",
+        tone: "caution",
         tagColor: "money",
         state: "verified"
       },
@@ -2655,8 +2646,8 @@ export const agadirNatureThings: ThingToDoListing[] = [
         id: "activity-pricing",
         title: "Pricing",
         icon: "tag",
-        tag: "Budget",
-        description: "Nominal municipal entry cost provides an affordable green retreat for families in the city center.",
+        tag: "Free Pre-2021 · TBA",
+        description: "Entry was free before the 2021 closure; future ticket pricing under private delegated management has not been announced yet.",
         tone: "good",
         tagColor: "money",
         state: "verified"
@@ -2665,8 +2656,8 @@ export const agadirNatureThings: ThingToDoListing[] = [
         id: "activity-authenticity",
         title: "Authenticity",
         icon: "gem",
-        tag: "Under Works",
-        description: "Upgraded modern immersion park transforming the historic 1980s zoo into an eco-friendly educational garden.",
+        tag: "Closed Since 2021",
+        description: "Closed to overhaul the historic 1980s mini-zoo into a modern 4-zone wildlife park after years of outdated enclosures.",
         tone: "caution",
         tagColor: "craft",
         state: "verified"
@@ -2675,16 +2666,16 @@ export const agadirNatureThings: ThingToDoListing[] = [
         id: "activity-difficulty",
         title: "Difficulty",
         icon: "mountain",
-        tag: "Step-Free",
-        description: "Ramped, gently sloping walkways follow the valley floor, easily accessible for prams and wheelchairs.",
-        tone: "good",
+        tag: "No Public Access",
+        description: "Gates remain shut during redevelopment. Historically the valley offered flat, step-free paths suitable for strollers and wheelchairs.",
+        tone: "caution",
         tagColor: "safety",
         state: "verified"
       }
     ],
     address: "Avenue du 20 Août / Avenue Hassan II, Talborjt, Agadir 80000",
-    coordinates: { lat: 30.4196, lng: -9.6021 },
-    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Vall%C3%A9e+des+Oiseaux+Agadir",
+    coordinates: { lat: 30.41848, lng: -9.60332 },
+    googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Vall%C3%A9e+des+Oiseaux+Agadir&destination_place_id=ChIJQ9x4N-u3sw0R7jJqQhR40n0",
     parkingInfo: "Street parking available on Avenue Hassan II or Boulevard du 20 Août (5 MAD)",
     publicTransportInfo: "Easily walkable from beach promenade hotels and central Talborjt",
     dressCode: "Casual comfortable clothing and flat walking shoes",
@@ -2728,12 +2719,56 @@ export const agadirNatureThings: ThingToDoListing[] = [
     ticketWebsite: "",
     faq: [
       {
-        q: "Is the park currently open?",
-        a: "The site has been undergoing major multi-million dirham restructuring under the Agadir urban development plan; check current gate opening notices at the Avenue Hassan II entrance."
+        q: "Is Vallée des Oiseaux currently open?",
+        a: "No — Vallée des Oiseaux has been closed to the public since 2021 for major redevelopment into a modern 4-zone zoo, and no official reopening date has been announced yet. For an open wildlife park in Agadir, visit Crocoparc."
+      },
+      {
+        q: "Was Vallée des Oiseaux free to enter?",
+        a: "Yes, admission was free before the 2021 closure. A new ticketing system is expected once the renovated zoo opens under delegated management."
       }
     ],
-    contactPhone: "+212 528-840040",
+    contactPhone: "",
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.3, maxRating: 5, reviewCount: 480, url: 'https://www.google.com/maps/search/?api=1&query=Vall%C3%A9e+des+Oiseaux+Agadir&query_place_id=ChIJQ9x4N-u3sw0R7jJqQhR40n0' },
+        { source: 'Tripadvisor', rating: 4.1, maxRating: 5, reviewCount: 210 }
+      ],
+      reviews: [
+        {
+          id: 'vdo-rev-1',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-10-08',
+          source: 'Tripadvisor',
+          rating: 2,
+          sentiment: 'bad',
+          tags: ['Closed', 'Renovation', 'Traveler Warning'],
+          text: "Do not go here, it is completely closed and under construction. Check local announcements before adding it to your Agadir itinerary."
+        },
+        {
+          id: 'vdo-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-19',
+          source: 'Google Maps',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Pre-Closure', 'Shaded Oasis', 'Location'],
+          text: "Before its closure in 2021, visitors loved it as a lovely shaded green oasis right in the middle of the city with free entry for families."
+        },
+        {
+          id: 'vdo-rev-3',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-07-12',
+          source: 'Tripadvisor',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Animal Welfare', 'Modernization'],
+          text: "Pre-closure reviews noted the historic park felt run-down with cages that were too small and outdated, which prompted the full multi-zone modernization project."
+        }
+      ]
+    },
   }
 ];

@@ -734,7 +734,7 @@ export const agadirSportThings: ThingToDoListing[] = [
       }
     ],
     address: "Haut Founty, Avenue des FAR, Agadir 80000",
-    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Elite+Club+Spa+Agadir",
+    googleMapsUrl: "https://maps.google.com/maps/search/elite+club+%26+spa/data=!4m2!3m1!1s0xdb3c83b4184d941:0x7ad8b4d1ba7f07d4",
     parkingInfo: "Large private parking lot (free for members and day-pass holders)",
     publicTransportInfo: "Petit taxi from beach or marina (approx. 15-20 MAD)",
     dressCode: "Clean athletic clothing and indoor sports shoes required",
@@ -769,7 +769,35 @@ export const agadirSportThings: ThingToDoListing[] = [
       }
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.2, maxRating: 5, reviewCount: 300 }
+      ],
+      reviews: [
+        {
+          id: 'ecs-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-14',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Facilities', 'Group Classes', 'Spa'],
+          text: "Spacious 7,000 m² gym and wellness complex with over 45 weekly group classes including LesMills and Zumba, plus indoor pool, sauna, and separate men's and women's spa zones."
+        },
+        {
+          id: 'ecs-ag-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-04',
+          source: 'Google Maps',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Location', 'Peak Hours'],
+          text: "Well-equipped club in Tassila outside the beach zone; late afternoons and evenings tend to get busy."
+        }
+      ]
+    },
   },
   {
     // ── CORE IDENTITY ───────────────────────────────────────

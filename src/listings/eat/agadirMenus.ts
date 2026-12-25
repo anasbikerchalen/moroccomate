@@ -1442,7 +1442,7 @@ export const AGADIR_VERIFIED_MENUS: Record<string, EatMenu> = {
 
   'e-agadir-buddha-bar': {
     currency: 'MAD',
-    lastUpdated: 'December 2026',
+    lastUpdated: '2026-12-25',
     serviceChargeIncluded: true,
     sections: [
       {
@@ -1483,6 +1483,54 @@ export const AGADIR_VERIFIED_MENUS: Record<string, EatMenu> = {
         ],
       },
       {
+        id: 'buddha-sushi-mains',
+        title: 'Sushi Rolls & Plats Signature (Prix Indicatifs)',
+        titleEn: 'Sushi Rolls & Signature Mains (Indicative)',
+        description: 'Sélections pan-asiatiques; comptez généralement 500–900+ MAD par personne',
+        descriptionEn: 'Pan-Asian dining selections; typical dinner spend 500–900+ MAD per person',
+        items: [
+          {
+            id: 'buddha-sushi-rolls',
+            name: 'Assortiment Sushi & Signature Maki Rolls',
+            translations: {
+              ar: 'تشكيلة سوشي وماكي رولز مميزة',
+              en: 'Chef selection of fresh Atlantic nigiri and fusion maki rolls',
+              es: 'Selección de nigiris y rolls maki de autor',
+              de: 'Auswahl an Nigiri und Signature-Maki-Rollen',
+            },
+            price: 220,
+            portionNotes: 'Indicative fine-dining tier; confirm current printed menu on site.',
+            dietary: ['halal'],
+          },
+          {
+            id: 'buddha-asian-mains',
+            name: 'Plats Pan-Asiatiques (Black Cod / Bœuf Wok)',
+            translations: {
+              ar: 'أطباق آسيوية فاخرة (القد الأسود أو لحم بقري بالووك)',
+              en: 'Signature glazed fish or wok-seared beef tenderloin with aromatic rice',
+              es: 'Pescado glaseado o ternera al wok con arroz aromático',
+              de: 'Glasierter Fisch oder Wok-Rinderfilet mit Duftreis',
+            },
+            price: 380,
+            portionNotes: 'Indicative fine-dining tier (typical spend 500–900+ MAD/person).',
+            dietary: ['halal'],
+          },
+          {
+            id: 'buddha-desserts',
+            name: 'Desserts Signature Pan-Asiatiques',
+            translations: {
+              ar: 'حلويات بودا بار المميزة',
+              en: 'Plated fusion desserts crafted by The View pastry team',
+              es: 'Postres de autor de fusión asiática',
+              de: 'Signature-Fusionsdesserts',
+            },
+            price: 140,
+            portionNotes: 'Indicative tier; confirm on site.',
+            dietary: ['halal', 'vegetarian'],
+          },
+        ],
+      },
+      {
         id: 'buddha-experience-drinks',
         title: 'Formules Lounge, Vins & Expérience Soirée',
         titleEn: 'Lounge Experience, Wines & Bottle Service',
@@ -1500,6 +1548,7 @@ export const AGADIR_VERIFIED_MENUS: Record<string, EatMenu> = {
               de: 'Ausgewählter Wein im Glas oder Signature-Cocktail (ab)',
             },
             price: 100,
+            portionNotes: 'Indicative cocktails 100–170+ MAD range.',
           },
           {
             id: 'buddha-bottle-service',
@@ -1979,7 +2028,7 @@ export const AGADIR_VERIFIED_MENUS: Record<string, EatMenu> = {
 
   'e-agadir-el-toro': {
     currency: 'MAD',
-    lastUpdated: 'December 2026',
+    lastUpdated: '2026-12-25',
     serviceChargeIncluded: true,
     sections: [
       {
@@ -2078,6 +2127,54 @@ export const AGADIR_VERIFIED_MENUS: Record<string, EatMenu> = {
             },
             price: 180,
             dietary: ['gluten-free', 'halal'],
+          },
+        ],
+      },
+      {
+        id: 'eltoro-paella-seafood-tagines',
+        title: 'Paellas, Fruits de Mer & Tajines (Carte eltoroagadir.com)',
+        titleEn: 'Paellas, Seafood Platters & Tagines',
+        description: 'Catégories confirmées sur eltoroagadir.com (repas moyen ~500–600 MAD pour 2 personnes)',
+        descriptionEn: 'Confirmed categories from eltoroagadir.com (typical spend ~500–600 MAD for 2 guests)',
+        items: [
+          {
+            id: 'eltoro-paella',
+            name: 'Paella Royale Fruits de Mer / Mixte',
+            translations: {
+              ar: 'بايلا فواكه البحر أو مشكل على الطريقة الإسبانية',
+              en: 'Spanish saffron rice paella with fresh Atlantic shellfish, squid, and herbs',
+              es: 'Paella española de mariscos y azafrán',
+              de: 'Spanische Meeresfrüchte-Paella mit Safranreis',
+            },
+            price: 170,
+            portionNotes: 'Indicative price per person (typical dinner ~500–600 MAD for 2); confirm on site.',
+            dietary: ['halal', 'gluten-free'],
+          },
+          {
+            id: 'eltoro-seafood-platter',
+            name: 'Assortiment & Plateau de Fruits de Mer Grillés',
+            translations: {
+              ar: 'طبق ثمار البحر المشوي المشكل',
+              en: 'Grilled Atlantic seafood platter with prawns, calamari, and fresh fish fillet',
+              es: 'Parrillada de mariscos del Atlántico',
+              de: 'Gegrillte Atlantik-Meeresfrüchteplatte',
+            },
+            price: 200,
+            portionNotes: 'Indicative price; confirm on physical menu.',
+            dietary: ['halal', 'gluten-free'],
+          },
+          {
+            id: 'eltoro-tagines',
+            name: 'Tajines Marocains Traditionnels',
+            translations: {
+              ar: 'طواجن مغربية تقليدية',
+              en: 'Classic clay-pot Moroccan chicken, beef, or seafood tagine',
+              es: 'Tajines marroquíes tradicionales',
+              de: 'Traditionelle marokkanische Tajines',
+            },
+            price: 130,
+            portionNotes: 'Indicative price; confirm on physical menu.',
+            dietary: ['halal', 'gluten-free'],
           },
         ],
       },

@@ -5620,11 +5620,51 @@ export const marrakechSleep: SleepListing[] = [
       nomad: "Quiet 55m²+ rooms with desks and serene poolside lounging."
     },
     coordinates: {
-      lat: 31.5985,
-      lng: -7.9495
+      lat: 31.59159,
+      lng: -7.9349
     },
     tags: ["hotel", "5-star", "pool", "heated-pool", "spa", "hammam", "gym", "kids-club", "golf-course", "pet-friendly", "parking"],
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Booking.com', rating: 8.9, maxRating: 10 },
+        { source: 'Google Maps', rating: 4.8, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'ph-marr-rev-1',
+          author: 'Booking.com Guest',
+          gender: 'other',
+          postedDate: '2026-09-22',
+          source: 'Booking.com',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Rooms', 'Gardens', 'Service'],
+          text: "Everything about the hotel was 10/10 from the staff, rooms, gardens, pool and restaurants. Very large and welcoming rooms with standout service."
+        },
+        {
+          id: 'ph-marr-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-28',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Private Patio', 'Spacious Rooms', 'Design'],
+          text: "Although we booked a standard room, it was exceptionally spacious, elegantly appointed, and featured a lovely private patio."
+        },
+        {
+          id: 'ph-marr-rev-3',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-10-12',
+          source: 'Tripadvisor',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Location', 'Transport', 'Tranquility'],
+          text: "Gorgeous quiet retreat outside the city center, though expect a 15–20 minute drive whenever heading into the Medina."
+        }
+      ]
+    },
     hasHeatedPool: true,
     hasAirportTransfer: true,
     acceptsCmiCard: null,

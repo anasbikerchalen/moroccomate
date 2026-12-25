@@ -233,16 +233,9 @@ function cityLabel(city: string): string {
   return key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, ' ');
 }
 
-/** Word-boundary commodity/supermarket chain exclusion for sitemap & prerender */
-function isExcludedCommoditySlug(category: string, slug: string): boolean {
-  const lowerSlug = slug.toLowerCase();
-  if (lowerSlug === 'kam-kam-dunes-2') return true;
-  if (category === 'shopping') {
-    return /(?:^|-)(?:dominos|kfc|mcdonald|burger-king|pizza-hut|bim|decathlon|atacadao|marjane|carrefour|aswak-assalam|label-?vie|zara)(?:-|$)/i.test(
-      lowerSlug
-    );
-  }
-  return /(?:dominos|kfc-|mcdonald|burger-king|pizza-hut|bim-|decathlon-)/i.test(lowerSlug);
+/** Exclude only confirmed duplicate slug that 301-redirects in vercel.json */
+function isExcludedCommoditySlug(_category: string, slug: string): boolean {
+  return slug.toLowerCase() === 'kam-kam-dunes-2';
 }
 
 /** Builds a safe internal URL that only uses a non-EN prefix when that target HTML exists */
@@ -894,10 +887,7 @@ export function collectStaticPages(): IndexablePage[] {
       // Only index category browse pages that have at least 3 curated items
       if (matchedPlaces.length >= 3) {
         const basePath = `/finder/${city}/${segment}`;
-        const translatedCount = matchedPlaces.filter((p) => p.isTranslated).length;
-        const majorityTranslated =
-          segment !== 'things-to-do' && translatedCount >= Math.ceil(matchedPlaces.length * 0.5);
-        const langsForBrowse: AppLanguage[] = majorityTranslated ? [...SUPPORTED_LANGS] : ['en'];
+        const langsForBrowse: AppLanguage[] = [...SUPPORTED_LANGS];
 
         if (!browseCityMap.has(cityKey)) {
           browseCityMap.set(cityKey, {
@@ -940,7 +930,7 @@ export function collectStaticPages(): IndexablePage[] {
             path: localizePath(basePath, lang),
             basePath,
             lang,
-            hasLocalizedRoutes: majorityTranslated,
+            hasLocalizedRoutes: true,
             availableLangs: langsForBrowse,
             priority: lang === 'en' ? 0.8 : 0.75,
             title: browseSeo.title,
@@ -1063,9 +1053,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
             .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
             .sort()
             .pop();
-          const translatedMatchCount = topMatches.filter((m) => hasListingTranslations(m.listing?.id)).length;
-          const majorityTranslated = translatedMatchCount >= Math.ceil(topMatches.length * 0.5);
-          const langsForIntent: AppLanguage[] = majorityTranslated ? [...SUPPORTED_LANGS] : ['en'];
+          const langsForIntent: AppLanguage[] = [...SUPPORTED_LANGS];
 
           for (const lang of langsForIntent) {
             const intent = getSearchIntent(category, slug, lang);
@@ -1138,7 +1126,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
               path: localizePath(basePath, lang),
               basePath,
               lang,
-              hasLocalizedRoutes: majorityTranslated,
+              hasLocalizedRoutes: true,
               availableLangs: langsForIntent,
               priority: lang === 'en' ? 0.85 : 0.8,
               ...(maxLastUpdated ? { lastUpdated: maxLastUpdated } : {}),

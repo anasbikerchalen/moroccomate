@@ -4520,7 +4520,35 @@ export const casablancaEat: EatListing[] = [
       { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: '20–25 Min Bake Time', tagColor: 'safety', tone: 'good', description: 'Friendly service; pan pizzas are baked fresh to order so allow 20–25 minutes or order ahead.', state: 'verified' }
     ],
 
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 3.6, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'ph-maarif-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-05',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Cleanliness', 'Fast Food'],
+          text: "Merci pour le service excellent et propre — c'était excellent, bravo pour le service."
+        },
+        {
+          id: 'ph-maarif-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-21',
+          source: 'Restaurant Guru',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Delivery', 'Location', 'Consistency'],
+          text: "Convenient spot for quick pickups and combo deals, though some reviewers report delivery delays and inconsistent preparation during busy hours."
+        }
+      ]
+    }
   },
 
   {
@@ -4780,9 +4808,45 @@ export const casablancaEat: EatListing[] = [
       instagram: 'https://instagram.com/table3casablanca',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 't3-tasting-menus',
+            title: 'Menus Dégustation',
+            titleEn: 'Tasting & Set Menus',
+            description: 'Seasonal fine-dining menus by Chef Fayçal Bettioui; courses change with the Atlantic catch.',
+            items: [
+              { id: 't3-menu-decouverte', name: 'Menu Découverte', nameEn: 'Discovery Menu (3 Courses)', description: 'Seasonal starter, main course, and dessert.', price: 590, isSignature: true },
+              { id: 't3-menu-degustation', name: 'Menu Dégustation (6 Services)', nameEn: '6-Course Tasting Menu', description: 'Six-course culinary journey served for the whole table.', price: 900, isSignature: true },
+              { id: 't3-wine-pairing', name: 'Accord Mets et Vins', nameEn: 'Wine Pairing', description: 'Curated sommelier wine pairing matched to the tasting courses.', price: 450 }
+            ]
+          },
+          {
+            id: 't3-starters',
+            title: 'Entrées',
+            titleEn: 'Starters & Small Plates',
+            description: 'À la carte seasonal starters (availability varies).',
+            items: [
+              { id: 't3-tataki-boeuf', name: 'Tataki de Bœuf', nameEn: 'Beef Tataki', description: 'Seared beef tataki finished with bright ponzu sauce.', price: 150, dietary: ['dairy-free'] },
+              { id: 't3-burrata', name: 'Burrata Pêche & Basilic', nameEn: 'Burrata, Peach & Basil', description: 'Creamy burrata paired with ripe peach and fresh basil.', price: 160, dietary: ['vegetarian', 'gluten-free'] },
+              { id: 't3-crab-cake', name: 'Crab Cake', nameEn: 'Crab Cake', description: 'Golden crab cake served with whole-grain mustard and frisée salad.', price: 160 },
+              { id: 't3-thon-dashi', name: 'Thon, Avocat & Dashi Tomate', nameEn: 'Tuna, Avocado & Tomato Dashi', description: 'Fresh Atlantic tuna paired with creamy avocado and chilled tomato dashi.', price: 170, isSignature: true, dietary: ['gluten-free', 'dairy-free'] }
+            ]
+          },
+          {
+            id: 't3-mains',
+            title: 'Plats Principaux',
+            titleEn: 'Main Courses',
+            description: 'Precision-cooked seafood, poultry, and seasonal truffle plates.',
+            items: [
+              { id: 't3-gnocchi-truffe', name: 'Gnocchi Champignons & Truffe d\'Été', nameEn: 'Mushroom & Summer Truffle Gnocchi', description: 'Pillow-soft gnocchi with seasonal mushrooms and summer truffle.', price: 200, dietary: ['vegetarian'] },
+              { id: 't3-poulet-morilles', name: 'Poulet Fermier aux Morilles', nameEn: 'Free-Range Chicken & Morels', description: 'Roasted farm chicken served with wild morels and rich poultry jus.', price: 260, dietary: ['gluten-free'] },
+              { id: 't3-filet-bar', name: 'Filet de Bar au Yuzu', nameEn: 'Sea Bass Fillet with Yuzu Beurre Blanc', description: 'Crisp-skin sea bass with sweet green peas and yuzu beurre blanc.', price: 280, isSignature: true, dietary: ['gluten-free'] },
+              { id: 't3-paleron-boeuf', name: 'Paleron de Bœuf Confit', nameEn: 'Confit Beef Chuck & Celery', description: 'Slow-cooked tender beef chuck paired with silky celery purée.', price: 280, dietary: ['gluten-free'] }
+            ]
+          }
+        ]
       }
     },
 
@@ -5059,9 +5123,24 @@ export const casablancaEat: EatListing[] = [
       instagram: 'https://instagram.com/lepilotisbytbc',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'pilotis-seafood-highlights',
+            title: 'Spécialités de la Mer & Fusion',
+            titleEn: 'Seafood & Fusion Specialties',
+            description: 'Indicative menu highlights at Le Pilotis (Tahiti Beach Club). Exact daily prices vary by catch weight; average meal spend is roughly 200–400+ MAD per person.',
+            items: [
+              { id: 'pilotis-oysters', name: 'Huîtres Fraîches', nameEn: 'Fresh Atlantic Oysters', description: 'Chilled oysters served on crushed ice from the oceanfront bar.', price: 140, dietary: ['gluten-free', 'dairy-free'], portionNotes: 'Indicative price — confirm daily catch board' },
+              { id: 'pilotis-grilled-octopus', name: 'Poulpe Grillé', nameEn: 'Grilled Octopus', description: 'Char-grilled Atlantic octopus with Mediterranean herbs.', price: 220, isSignature: true, dietary: ['gluten-free'], portionNotes: 'Indicative price — confirm daily catch board' },
+              { id: 'pilotis-sole-meuniere', name: 'Sole Meunière', nameEn: 'Sole Meunière', description: 'Classic whole sole pan-seared in lemon butter.', price: 260, isSignature: true, dietary: ['gluten-free'], portionNotes: 'Indicative price — confirm weight rate' },
+              { id: 'pilotis-ceviche', name: 'Ceviche & Tataki', nameEn: 'Fish Ceviche & Tataki', description: 'Citrus-cured seafood ceviche and seared tataki fusion plates.', price: 180, dietary: ['gluten-free', 'dairy-free'], portionNotes: 'Indicative price' },
+              { id: 'pilotis-poke-sushi', name: 'Sushi & Poke Bowls', nameEn: 'Sushi Platters & Poke Bowls', description: 'Fresh Asian-fusion sushi selections and poke bowls.', price: 190, portionNotes: 'Indicative price' },
+              { id: 'pilotis-pavlova', name: 'Pavlova & Sorbet Yuzu', nameEn: 'Pavlova & Yuzu Sorbet', description: 'Crisp meringue dessert paired with bright citrus-yuzu sorbet.', price: 95, dietary: ['vegetarian', 'gluten-free'], portionNotes: 'Indicative price' }
+            ]
+          }
+        ]
       }
     },
 
@@ -5901,9 +5980,53 @@ export const casablancaEat: EatListing[] = [
       instagram: 'https://instagram.com/homu_casablancaofficial',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'homu-lunch-formulas',
+            title: 'Formules Déjeuner',
+            titleEn: 'Lunch Formulas',
+            description: 'Midday Japanese fusion set menus served at Homu Casablanca.',
+            items: [
+              { id: 'homu-menu-uramaki', name: 'Menu Uramaki', nameEn: 'Uramaki Lunch Set', description: 'Curated uramaki roll lunch combo.', price: 200 },
+              { id: 'homu-menu-wok', name: 'Menu Wok de Bœuf', nameEn: 'Beef Wok Lunch Set', description: 'Savory stir-fried beef wok lunch formula.', price: 220 },
+              { id: 'homu-menu-teppanyaki', name: 'Menu Teppan Yaki', nameEn: 'Teppan Yaki Lunch Set', description: 'Grilled teppanyaki lunch set menu.', price: 230 },
+              { id: 'homu-menu-sushi-mix', name: 'Menu Mix Sushi Sashimi', nameEn: 'Sushi & Sashimi Mix Set', description: 'Assorted fresh sushi and sashimi lunch selection.', price: 240, isSignature: true }
+            ]
+          },
+          {
+            id: 'homu-cold-starters',
+            title: 'Entrées Froides',
+            titleEn: 'Cold Starters & Raw Bar',
+            description: 'Fresh tuna, salmon, scallop, and truffle fusion starters.',
+            items: [
+              { id: 'homu-temaki', name: 'Crispy Fish Temaki (Thon / Crevette / Saumon)', nameEn: 'Crispy Fish Temaki', description: 'Hand-rolled crispy cone with your choice of tuna, shrimp, or salmon.', price: 50 },
+              { id: 'homu-salmon-tacos', name: 'Tacos Saumon Mangue', nameEn: 'Salmon & Mango Tacos', description: 'Crispy bite-sized tacos filled with salmon and sweet mango.', price: 70 },
+              { id: 'homu-goma-wakame', name: 'Goma Wakame', nameEn: 'Seaweed Salad (Goma Wakame)', description: 'Marinated Japanese sesame seaweed salad.', price: 70, dietary: ['vegan', 'dairy-free'] },
+              { id: 'homu-tofu-salad', name: 'Salade au Tofu', nameEn: 'Tofu Salad', description: 'Fresh greens dressed with silky tofu.', price: 80, dietary: ['vegetarian'] },
+              { id: 'homu-salmon-star', name: 'Salmon Star', nameEn: 'Salmon Star Roll', description: 'Shrimp tempura topped with salmon and cream cheese.', price: 90, isSignature: true },
+              { id: 'homu-scallops', name: 'Saint-Jacques au Ponzu & Tobiko', nameEn: 'Scallops with Ponzu & Tobiko', description: 'Delicate scallops dressed with citrus ponzu and tobiko caviar.', price: 90, dietary: ['gluten-free', 'dairy-free'] },
+              { id: 'homu-saumon-yuzu', name: 'Saumon Yuzu', nameEn: 'Yuzu Salmon', description: 'Thinly sliced salmon finished with bright yuzu dressing.', price: 100, dietary: ['gluten-free', 'dairy-free'] },
+              { id: 'homu-feuillete-truffe', name: 'Feuilleté à la Truffe', nameEn: 'Truffle Tuna Crisp', description: 'Tuna tartare and black truffle served on delicate crisp filo pastry.', price: 120, isSignature: true },
+              { id: 'homu-tartare', name: 'Tartare de Saumon ou Thon', nameEn: 'Salmon or Tuna Tartare', description: 'Hand-cut fresh salmon or tuna tartare.', price: 130, dietary: ['gluten-free', 'dairy-free'] },
+              { id: 'homu-tataki', name: 'Tataki de Saumon ou Thon', nameEn: 'Salmon or Tuna Tataki', description: 'Lightly seared salmon or tuna sliced tataki-style.', price: 160, dietary: ['gluten-free', 'dairy-free'] }
+            ]
+          },
+          {
+            id: 'homu-rice-noodles',
+            title: 'Riz, Nouilles & Plats Chauds',
+            titleEn: 'Rice, Noodles & Hot Dishes',
+            description: 'Japanese steamed rice, yakimeshi fried rice, and stir-fried udon.',
+            items: [
+              { id: 'homu-gohan', name: 'Gohan', nameEn: 'Steamed Japanese Rice', description: 'Warm plain Japanese short-grain rice.', price: 30, dietary: ['vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'homu-yasai-yakimeshi', name: 'Yasai Yakimeshi', nameEn: 'Vegetable Fried Rice', description: 'Wok-fried Japanese rice with crisp seasonal vegetables.', price: 130, dietary: ['vegetarian'] },
+              { id: 'homu-yakimeshi', name: 'Homu Yakimeshi (Crevettes & Ananas)', nameEn: 'Shrimp & Pineapple Yakimeshi', description: 'Signature fried rice with Atlantic shrimp and sweet pineapple.', price: 180, isSignature: true },
+              { id: 'homu-wagyu-rice', name: 'Riz Sauté au Bœuf Wagyu', nameEn: 'Wagyu Beef Fried Rice', description: 'Japanese fried rice tossed with tender Wagyu beef and vegetables.', price: 210, isSignature: true },
+              { id: 'homu-yaki-udon', name: 'Yaki Udon aux Crevettes', nameEn: 'Shrimp Yaki Udon', description: 'Thick wheat udon noodles stir-fried with prawns and vegetables.', price: 210 }
+            ]
+          }
+        ]
       }
     },
 
@@ -6753,9 +6876,60 @@ export const casablancaEat: EatListing[] = [
       instagram: 'https://instagram.com/koyacasaofficial',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'koya-tasting',
+            title: 'Menus Dégustation (Pour 2)',
+            titleEn: 'Tasting Menus for Two',
+            description: 'Signature shared dinner journeys at Kôya Casablanca.',
+            items: [
+              { id: 'koya-sango-1', name: 'Menu Sango 1 (pour 2)', nameEn: 'Sango 1 Tasting Menu (for 2)', description: 'Beef gyoza, Kôya chicken salad, 10-piece sushi assortment, Sarawak pepper beef wok, teriyaki salmon, frosted coconut, and chocolate tart.', price: 1100, isSignature: true },
+              { id: 'koya-sango-2', name: 'Menu Sango 2 (pour 2)', nameEn: 'Sango 2 Tasting Menu (for 2)', description: 'Higher-tier curated shared tasting menu for two guests.', price: 1200, isSignature: true }
+            ]
+          },
+          {
+            id: 'koya-sushi-rolls',
+            title: "Sushi & Rock N' Rolls",
+            titleEn: "Sushi & Signature Rolls",
+            description: 'Upscale Asian-Latin fusion rolls and crispy bites.',
+            items: [
+              { id: 'koya-black-cod-roll', name: 'Black Cod Roll', nameEn: 'Black Cod Roll', description: 'Signature miso-style black cod roll.', price: 150, isSignature: true },
+              { id: 'koya-lobster-roll', name: 'Lobster Roll', nameEn: 'Lobster Roll', description: 'Decadent fusion lobster sushi roll.', price: 150, isSignature: true },
+              { id: 'koya-mango-foie-gras', name: 'Mango Foie Gras Roll', nameEn: 'Mango & Foie Gras Roll', description: 'Sweet mango balanced with rich seared foie gras.', price: 150 },
+              { id: 'koya-crispy-volcano', name: 'Crispy Volcano (3 pcs)', nameEn: 'Crispy Volcano (3 pcs)', description: 'Three crunchy spicy seafood volcano bites.', price: 185, isSpicy: true },
+              { id: 'koya-crispy-tuna', name: 'Crispy Tuna (3 pcs)', nameEn: 'Crispy Tuna (3 pcs)', description: 'Three crispy rice bites topped with seasoned tuna.', price: 185 }
+            ]
+          },
+          {
+            id: 'koya-woks',
+            title: 'Woks & Nouilles',
+            titleEn: 'Woks & Noodles',
+            description: 'High-heat wok dishes infused with Thai basil, ginger, and Sarawak pepper.',
+            items: [
+              { id: 'koya-wok-veg', name: 'Wok de Légumes / Nouilles aux Légumes', nameEn: 'Vegetable Wok or Noodles', description: 'Crisp seasonal vegetables stir-fried with savory Asian aromatics.', price: 220, dietary: ['vegetarian'] },
+              { id: 'koya-wok-chicken', name: 'Wok de Poulet au Basilic Thaï', nameEn: 'Thai Basil Chicken Wok', description: 'Wok-seared chicken tossed with aromatic Thai basil.', price: 245 },
+              { id: 'koya-wok-salmon', name: 'Wok de Saumon Gingembre', nameEn: 'Ginger Salmon Wok', description: 'Salmon fillet cubes glazed with fresh ginger sauce.', price: 265 },
+              { id: 'koya-wok-lotte', name: "Wok de Lotte à l'Ail", nameEn: 'Garlic Monkfish Wok', description: 'Tender monkfish stir-fried in fragrant garlic sauce.', price: 270 },
+              { id: 'koya-wok-gambas', name: 'Wok de Gambas Tigrées', nameEn: 'Tiger Prawn Wok', description: 'Plump tiger prawns cooked over blazing wok flame.', price: 280, isSignature: true },
+              { id: 'koya-wok-beef', name: 'Wok de Bœuf au Poivre de Sarawak', nameEn: 'Sarawak Pepper Beef Wok', description: 'Sliced beef fillet tossed with bold Sarawak black pepper sauce.', price: 290, isSignature: true }
+            ]
+          },
+          {
+            id: 'koya-drinks',
+            title: 'Boissons & Cocktails',
+            titleEn: 'Drinks & Lounge Cocktails',
+            description: 'Full bar menu featuring signature cocktails and alcohol-free mocktails.',
+            items: [
+              { id: 'koya-coffee-tea', name: 'Café / Thé', nameEn: 'Coffee or Tea', description: 'Hot espresso, coffee, or infused tea.', price: 35, dietary: ['vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'koya-beer', name: 'Bières (Heineken / Casablanca / Corona)', nameEn: 'Bottled Beer', description: 'Selection of local and imported beers.', price: 100 },
+              { id: 'koya-mocktail', name: 'Signature Mocktail', nameEn: 'Kôya Signature Mocktail', description: 'Craft zero-proof botanical fruit mocktail.', price: 110, dietary: ['vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'koya-cocktail', name: 'Cocktail Classique (Mojito / Spritz)', nameEn: 'Classic Cocktail', description: 'Mojito, Margarita, or Aperol Spritz.', price: 130 },
+              { id: 'koya-sig-cocktail', name: 'Kôya Signature Cocktail', nameEn: 'Kôya Signature Cocktail', description: 'House lounge craft cocktail.', price: 140, isSignature: true }
+            ]
+          }
+        ]
       }
     },
 
@@ -7042,9 +7216,48 @@ export const casablancaEat: EatListing[] = [
       instagram: 'https://instagram.com/legatsbycasablanca',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'gatsby-breakfast',
+            title: 'Petits-Déjeuners & Brunch',
+            titleEn: 'Breakfast Sets & Brunch',
+            description: 'Famous mosque-view breakfast sets and artisan bakery items (prices may vary slightly by season).',
+            items: [
+              { id: 'gatsby-pdj-express', name: 'Petit-Déjeuner Express', nameEn: 'Express Breakfast', description: 'Hot drink, fresh juice, viennoiserie, and warm bread.', price: 60, dietary: ['halal', 'vegetarian'] },
+              { id: 'gatsby-pdj-casa', name: 'Petit-Déjeuner Casablanca', nameEn: 'Casablanca Breakfast', description: 'Hot drink, juice, khlii soufflé omelette, traditional breads, olives, and olive oil.', price: 60, isSignature: true, dietary: ['halal'] },
+              { id: 'gatsby-pdj-gourmand', name: 'Petit-Déjeuner Gourmand', nameEn: 'Gourmand Breakfast', description: 'Hearty French-Moroccan morning set with pastries and spreads.', price: 75, dietary: ['halal', 'vegetarian'] },
+              { id: 'gatsby-pdj-norvegien', name: 'Petit-Déjeuner Norvégien', nameEn: 'Norwegian Smoked Salmon Breakfast', description: 'Hot drink, dark toast, smoked salmon guacamole, herb cream cheese, eggs, pastries, and fruit salad.', price: 145, isSignature: true, dietary: ['halal'] },
+              { id: 'gatsby-brunch', name: 'Le Brunch du Gatsby', nameEn: 'The Gatsby Brunch', description: 'Hot drink, juice, mini-viennoiseries, bread basket, eggs to order, cheese, sausages, potatoes, yogurt, and fruit salad.', price: 165, isSignature: true, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'gatsby-starters',
+            title: 'Entrées & Salades',
+            titleEn: 'Starters, Salads & Bowls',
+            description: 'Light brasserie starters and Moroccan sharing salads.',
+            items: [
+              { id: 'gatsby-caesar', name: 'Salade César au Poulet', nameEn: 'Chicken Caesar Salad', description: 'Grilled chicken, crisp romaine, croutons, and parmesan dressing.', price: 70, dietary: ['halal'] },
+              { id: 'gatsby-nicoise', name: 'Salade Niçoise', nameEn: 'Niçoise Salad', description: 'Classic Mediterranean tuna, egg, olive, and vegetable salad.', price: 75, dietary: ['halal', 'gluten-free'] },
+              { id: 'gatsby-moroccan-salads', name: 'Assortiment de Salades Marocaines', nameEn: 'Moroccan Salads Assortment', description: 'Trio including zaalouk, taktouka, and cooked seasonal vegetables.', price: 90, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'gatsby-beef-carpaccio', name: 'Carpaccio de Bœuf', nameEn: 'Beef Carpaccio', description: 'Thinly sliced beef with mozzarella, tomato tartare, and pesto.', price: 95, dietary: ['halal', 'gluten-free'] },
+              { id: 'gatsby-gambas-pil-pil', name: 'Gambas Pil-Pil', nameEn: 'Prawns Pil-Pil', description: 'Sizzling Atlantic prawns sautéed with garlic, olive oil, and mild chili.', price: 95, isSpicy: true, dietary: ['halal', 'gluten-free'] },
+              { id: 'gatsby-salmon-tartare', name: 'Tartare de Saumon au Couteau', nameEn: 'Hand-Cut Salmon Tartare', description: 'Fresh salmon tartare served with avocado and warm blinis.', price: 105, isSignature: true, dietary: ['halal'] },
+              { id: 'gatsby-poke-bowl', name: 'Poke Bowl (Poulet / Saumon)', nameEn: 'Chicken or Salmon Poke Bowl', description: 'Fresh rice bowl topped with avocado, crisp veggies, and choice of protein.', price: 110, dietary: ['halal'] },
+              { id: 'gatsby-smoked-salmon', name: 'Assiette de Saumon Fumé', nameEn: 'Smoked Salmon Plate', description: 'Chilled smoked salmon served with classic accompaniments.', price: 110, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'gatsby-mains',
+            title: 'Plats Principaux',
+            titleEn: 'Bistro Mains',
+            description: 'Brasserie classics served opposite Hassan II Mosque (full menu also includes tagines, pasta, pizza, and burgers between 90–200+ MAD).',
+            items: [
+              { id: 'gatsby-escalope', name: "Escalope de Poulet à la Moutarde à l'Ancienne", nameEn: 'Chicken Escalope in Whole-Grain Mustard Sauce', description: 'Pan-seared chicken escalope served with creamy mustard sauce and basmati rice.', price: 140, isSignature: true, dietary: ['halal'] }
+            ]
+          }
+        ]
       }
     },
 
@@ -7742,9 +7955,44 @@ export const casablancaEat: EatListing[] = [
       instagram: 'https://instagram.com/blendgourmetburger',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'blend-classics',
+            title: 'Burgers Classiques',
+            titleEn: 'Classic Gourmet Burgers',
+            description: 'Hand-crafted halal gourmet burgers in Gauthier (in-store and delivery prices may vary slightly).',
+            items: [
+              { id: 'blend-mechant-boeuf', name: 'Méchant Bœuf', nameEn: 'Classic Beef Burger', description: 'Beef patty with cheddar, lettuce, tomato, and onions.', price: 85, dietary: ['halal'] },
+              { id: 'blend-caesar', name: 'Caesar', nameEn: 'Crispy Chicken Caesar Burger', description: 'Crispy chicken fillet, romaine lettuce, parmesan, and Caesar sauce.', price: 90, dietary: ['halal'] },
+              { id: 'blend-classique-moutarde', name: 'Classique Moutarde', nameEn: 'Mustard Classic Burger', description: 'Beef burger with whole-grain mustard, onions, and pickles.', price: 95, dietary: ['halal'] },
+              { id: 'blend-double-smash', name: 'The Double Smash', nameEn: 'The Double Smash', description: 'Double smashed beef patties, melted cheddar, caramelized onions, and house sauce.', price: 105, isSignature: true, dietary: ['halal'] },
+              { id: 'blend-signature', name: 'Blend', nameEn: 'Signature Blend Burger', description: 'House signature beef burger with cheddar, Blend sauce, and confit onions.', price: 105, isSignature: true, dietary: ['halal'] },
+              { id: 'blend-fish', name: 'Fish Burger', nameEn: 'Crispy Fish Burger', description: 'Breaded fish fillet with lettuce, tomato, and tartar sauce.', price: 105, dietary: ['halal'] },
+              { id: 'blend-mushental', name: 'Mushental', nameEn: 'Mushroom & Emmental Burger', description: 'Sautéed mushrooms, melted emmental cheese, and creamy sauce.', price: 105, dietary: ['halal'] },
+              { id: 'blend-cheesy', name: 'Cheesy', nameEn: 'Triple Cheese Burger', description: 'Beef burger loaded with cheddar, emmental, and mozzarella.', price: 105, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'blend-signature',
+            title: 'Burgers Signatures',
+            titleEn: 'Chef & Fusion Burgers',
+            description: 'Bold specialty combinations including black charcoal buns, camel steak, and truffle foie gras.',
+            items: [
+              { id: 'blend-dark', name: 'Dark Burger', nameEn: 'Black Charcoal BBQ Burger', description: 'Charcoal black bun with beef patty, black cheddar, and BBQ sauce.', price: 110, dietary: ['halal'] },
+              { id: 'blend-mafioso', name: 'IL Mafioso', nameEn: 'Italian Mafioso Burger', description: 'Mozzarella, cured beef ham, arugula, and basil pesto.', price: 115, dietary: ['halal'] },
+              { id: 'blend-chicken-bbq', name: 'Chicken BBQ', nameEn: 'Smoky BBQ Chicken Burger', description: 'Grilled chicken, smoky BBQ sauce, crispy onions, and cheddar.', price: 115, dietary: ['halal'] },
+              { id: 'blend-original-cheese', name: 'Original Cheese', nameEn: 'Original Double Cheese Burger', description: 'Beef patty, double cheddar, pickles, onions, and secret sauce.', price: 120, dietary: ['halal'] },
+              { id: 'blend-sushi', name: 'Sushi Burger', nameEn: 'Asian Fusion Sushi Burger', description: 'Beef patty with avocado, sesame, soy sauce, and wasabi notes.', price: 120, dietary: ['halal'] },
+              { id: 'blend-bergerac', name: 'Bergerac', nameEn: 'Goat Cheese, Walnut & Honey Burger', description: 'Rich goat cheese, crunchy walnuts, honey, and fresh arugula.', price: 125, dietary: ['halal'] },
+              { id: 'blend-gaulois', name: 'Le Gaulois', nameEn: 'Camembert Beef Burger', description: 'Juicy beef burger topped with melted French camembert.', price: 125, dietary: ['halal'] },
+              { id: 'blend-camel-trophy', name: 'Camel Trophy', nameEn: 'Berber Spiced Camel Burger', description: 'Camel steak burger with Berber spices, grilled vegetables, and harissa.', price: 130, isSignature: true, isSpicy: true, dietary: ['halal'] },
+              { id: 'blend-tcheuque', name: 'Tcheuque Naurice', nameEn: 'Spicy Signature Beef Burger', description: 'Loaded premium beef burger with spicy sauce and melted cheese.', price: 145, isSpicy: true, dietary: ['halal'] },
+              { id: 'blend-rossini', name: 'Rossini Remix', nameEn: 'Truffle & Foie Gras Beef Fillet Burger', description: 'Beef fillet burger with pan-seared foie gras, truffle shavings, and reduced sauce.', price: 155, isSignature: true, dietary: ['halal'] }
+            ]
+          }
+        ]
       }
     },
 
@@ -8936,7 +9184,7 @@ export const casablancaEat: EatListing[] = [
         { day: 'Sunday', openTime: '12:00', closeTime: '23:00', isClosed: false }
       ],
       seasonalHoursNote: '',
-      googleMapsUrl: 'https://maps.google.com/?q=33.5354,-7.6631',
+      googleMapsUrl: 'https://maps.google.com/maps/search/le+pavillon+cfc/data=!4m2!3m1!1s0xda7d3681d851eab:0x23f037f6054eaef2',
       reservationMethod: ['phone', 'whatsapp'],
       reservationContact: '+212529200800',
       bookingUrl: '',
@@ -9029,7 +9277,35 @@ export const casablancaEat: EatListing[] = [
       }
     ],
 
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.5, maxRating: 5, url: 'https://maps.google.com/maps/search/le+pavillon+cfc/data=!4m2!3m1!1s0xda7d3681d851eab:0x23f037f6054eaef2' }
+      ],
+      reviews: [
+        {
+          id: 'pav-cfc-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-26',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Garden Setting', 'Terrace', 'Atmosphere'],
+          text: "Le Pavillon offers an exceptional setting, a magnificent garden where you immediately feel transported away from the city."
+        },
+        {
+          id: 'pav-cfc-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-15',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Hospitality', 'Reservations'],
+          text: "Un véritable coup de cœur ! L'accueil est tout simplement extraordinaire, avec un service irréprochable et une équipe professionnelle. Réservation conseillée pour la terrasse."
+        }
+      ]
+    }
   },
 
   {

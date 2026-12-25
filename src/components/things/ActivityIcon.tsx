@@ -4,6 +4,8 @@ import {
   CreditCard, Backpack, Check, Minus, Star, Utensils, Leaf, ShoppingBasket,
   Tent, Mountain, Waves, Camera, Sun, Building2, Landmark, Music, Palette,
   Fish, Bike, Car, Hotel, Plane, Footprints, Sparkles, BookOpen, Tag, User,
+  Coffee, Trees, Palmtree, Castle, Anchor, Ship, Train, Bus, Flag, Trophy,
+  AlertTriangle, Gem, Eye, Droplets, Compass,
 } from 'lucide-react';
 
 interface ActivityIconProps {
@@ -42,10 +44,12 @@ export const ActivityIcon: React.FC<ActivityIconProps> = ({ name, className = 'w
     case 'food-tour':
     case 'meal':
     case 'eat':
+    case 'restaurant':
       return <Utensils size={size} className={className} strokeWidth={1.75} />;
     case 'market':
     case 'market-food-experience':
     case 'shop':
+    case 'shopping':
     case 'souk':
     case 'souks':
       return <ShoppingBasket size={size} className={className} strokeWidth={1.75} />;
@@ -53,7 +57,8 @@ export const ActivityIcon: React.FC<ActivityIconProps> = ({ name, className = 'w
     case 'tea-experience':
     case 'drinks':
     case 'cafe':
-      return <Waves size={size} className={className} strokeWidth={1.75} />;
+    case 'coffee':
+      return <Coffee size={size} className={className} strokeWidth={1.75} />;
     case 'hiking':
       return <Mountain size={size} className={className} strokeWidth={1.75} />;
     case 'leaf':
@@ -65,15 +70,26 @@ export const ActivityIcon: React.FC<ActivityIconProps> = ({ name, className = 'w
     case 'massage':
     case 'spices':
       return <Leaf size={size} className={className} strokeWidth={1.75} />;
+    case 'park':
+    case 'garden':
+      return <Trees size={size} className={className} strokeWidth={1.75} />;
+    case 'palm':
+      return <Palmtree size={size} className={className} strokeWidth={1.75} />;
     case 'waterfall':
     case 'waterfall-visit':
-      return <Waves size={size} className={className} strokeWidth={1.75} />;
+    case 'river':
+    case 'lake':
+    case 'spring':
+    case 'waterpark':
+      return <Droplets size={size} className={className} strokeWidth={1.75} />;
     case 'mountain':
     case 'mountain-experience':
     case 'climbing':
+    case 'gorge':
       return <Mountain size={size} className={className} strokeWidth={1.75} />;
     case 'desert':
     case 'desert-experience':
+    case 'dune':
     case 'tent':
     case 'campfire':
       return <Tent size={size} className={className} strokeWidth={1.75} />;
@@ -186,6 +202,46 @@ export const ActivityIcon: React.FC<ActivityIconProps> = ({ name, className = 'w
     case 'palette':
     case 'art-culture':
       return <Palette size={size} className={className} strokeWidth={1.75} />;
+    case 'city':
+    case 'village':
+    case 'palace':
+      return <Building2 size={size} className={className} strokeWidth={1.75} />;
+    case 'castle':
+    case 'gate':
+      return <Castle size={size} className={className} strokeWidth={1.75} />;
+    case 'mosque':
+    case 'church':
+      return <Landmark size={size} className={className} strokeWidth={1.75} />;
+    case 'marina':
+    case 'harbor':
+    case 'anchor':
+      return <Anchor size={size} className={className} strokeWidth={1.75} />;
+    case 'ship':
+      return <Ship size={size} className={className} strokeWidth={1.75} />;
+    case 'train':
+      return <Train size={size} className={className} strokeWidth={1.75} />;
+    case 'bus':
+      return <Bus size={size} className={className} strokeWidth={1.75} />;
+    case 'airport':
+      return <Plane size={size} className={className} strokeWidth={1.75} />;
+    case 'golf':
+      return <Flag size={size} className={className} strokeWidth={1.75} />;
+    case 'sports':
+      return <Trophy size={size} className={className} strokeWidth={1.75} />;
+    case 'viewpoint':
+    case 'visibility':
+      return <Eye size={size} className={className} strokeWidth={1.75} />;
+    case 'road':
+    case 'walk':
+      return <Compass size={size} className={className} strokeWidth={1.75} />;
+    case 'stars':
+      return <Sparkles size={size} className={className} strokeWidth={1.75} />;
+    case 'warning':
+      return <AlertTriangle size={size} className={className} strokeWidth={1.75} />;
+    case 'shield':
+      return <ShieldCheck size={size} className={className} strokeWidth={1.75} />;
+    case 'gem':
+      return <Gem size={size} className={className} strokeWidth={1.75} />;
 
     default:
       return <Sparkles size={size} className={className} strokeWidth={1.75} />;

@@ -290,8 +290,8 @@ export const essaouiraEat: EatListing[] = [
       averageWaitMinutes: 10,
       exactAddressAndCoordinates: {
         address: '32 Rue Ibn Rochd, Médina, Essaouira 44000',
-        lat: 31.5126,
-        lng: -9.7734
+        lat: 31.51385,
+        lng: -9.77229
       },
       googleRating: 3.9,
       googleReviewCount: 1904,
@@ -299,21 +299,21 @@ export const essaouiraEat: EatListing[] = [
       tripadvisorReviewCount: 274,
       theforkRating: 4,
       theforkReviewCount: 95,
-      restaurantguruRating: 3.8,
-      restaurantguruReviewCount: 1850,
+      restaurantguruRating: 4.9,
+      restaurantguruReviewCount: 2300,
       openTime: '12:00',
-      closeTime: '23:30',
+      closeTime: '23:00',
       weeklySchedule: [
-        { day: 'Monday', openTime: '12:00', closeTime: '23:30', isClosed: false },
-        { day: 'Tuesday', openTime: '12:00', closeTime: '23:30', isClosed: false },
-        { day: 'Wednesday', openTime: '12:00', closeTime: '23:30', isClosed: false },
-        { day: 'Thursday', openTime: '12:00', closeTime: '23:30', isClosed: false },
-        { day: 'Friday', openTime: '12:00', closeTime: '23:30', isClosed: false },
-        { day: 'Saturday', openTime: '12:00', closeTime: '23:30', isClosed: false },
-        { day: 'Sunday', openTime: '12:00', closeTime: '23:30', isClosed: false }
+        { day: 'Monday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Tuesday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Thursday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Saturday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:00', isClosed: false }
       ],
-      seasonalHoursNote: 'Breakfast also served earlier in the morning; rooftop open daily until 23:30.',
-      googleMapsUrl: 'https://maps.google.com/?q=Salut+Maroc+Essaouira',
+      seasonalHoursNote: 'Breakfast served 08:00–11:00; rooftop restaurant and Berber cocktail bar open daily 12:00–23:00 with live music 19:00–22:00 (daily in summer, weekends in winter).',
+      googleMapsUrl: 'https://maps.google.com/maps/search/salut+maroc!/data=!4m2!3m1!1s0xdad9bcdc8c523c9:0x2d3d672dc2807a9b',
       reservationMethod: ['phone', 'whatsapp', 'website', 'online'],
       reservationContact: '+212524475560',
       bookingUrl: 'https://www.salutmaroc.com/',
@@ -363,15 +363,96 @@ export const essaouiraEat: EatListing[] = [
 
     // ── 4. WORRIES ──
     worries: [
-      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'not available', tagColor: 'money', tone: 'good', description: 'not available', state: 'pending' },
-      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'not available', tagColor: 'water', tone: 'good', description: 'not available', state: 'pending' },
-      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'not available', tagColor: 'food', tone: 'good', description: 'not available', state: 'pending' },
-      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'not available', tagColor: 'safety', tone: 'good', description: 'not available', state: 'pending' },
-      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'not available', tagColor: 'safety', tone: 'good', description: 'not available', state: 'pending' }
+      { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'View-Priced Menu', tagColor: 'money', tone: 'caution', description: 'Higher prices than inland medina cafés to reflect the Atlantic rampart rooftop location; printed menu prices include service charge.', state: 'verified' },
+      { id: 'health-safety', title: 'Health & Safety', icon: 'droplets', tag: 'Fresh Catch & Alcohol', tagColor: 'water', tone: 'good', description: 'Boutique hotel kitchen serving fresh daily Atlantic seafood, filtered beverages, and licensed cocktails and Moroccan wines.', state: 'verified' },
+      { id: 'culinary-authenticity', title: 'Culinary Authenticity', icon: 'chef', tag: 'Modern Moroccan', tagColor: 'food', tone: 'good', description: 'Blends classic Moroccan dishes like seafood pastilla and lamb tagine with wood-grilled coastal plates and Berber herb cocktails.', state: 'verified' },
+      { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Windy Ocean Terrace', tagColor: 'safety', tone: 'caution', description: 'Multi-tiered open rooftop overlooking the ocean and ramparts—bring a layer for evening sea breezes or ask staff for a blanket.', state: 'verified' },
+      { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Book Sunset Early', tagColor: 'safety', tone: 'caution', description: 'Front-row sunset tables fill quickly and service can slow during peak evening hours; reserve ahead and allow a relaxed pace.', state: 'verified' }
     ],
 
     // ── 5. REVIEWS ──
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        {
+          source: 'Google Maps',
+          rating: 3.9,
+          maxRating: 5,
+          reviewCount: 1904,
+          url: 'https://maps.google.com/maps/search/salut+maroc!/data=!4m2!3m1!1s0xdad9bcdc8c523c9:0x2d3d672dc2807a9b'
+        },
+        {
+          source: 'Tripadvisor',
+          rating: 3.6,
+          maxRating: 5,
+          reviewCount: 274,
+          url: 'https://www.tripadvisor.com/Search?q=Salut+Maroc+Essaouira'
+        },
+        {
+          source: 'Restaurant Guru',
+          rating: 4.9,
+          maxRating: 5,
+          reviewCount: 2300,
+          url: 'https://restaurantguru.com/Salut-Maroc-Essaouira'
+        }
+      ],
+      reviews: [
+        {
+          id: 'salut-maroc-rev-1',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-12',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Ocean View', 'Live Music', 'Atmosphere'],
+          text: 'Such a beautiful experience at Salut Maroc! Amazing ocean views, delicious food, and a great atmosphere with live music.'
+        },
+        {
+          id: 'salut-maroc-rev-2',
+          author: 'Booking.com Guest',
+          gender: 'other',
+          postedDate: '2026-08-24',
+          source: 'Booking.com',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Sunset', 'Decor', 'Service'],
+          text: 'Location was ideal. Views were gorgeous - especially for sunset. Decor and colors were vibrant. Service was always friendly and attentive. Loved the nightly music that added to the vibe.'
+        },
+        {
+          id: 'salut-maroc-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-07-19',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Rooftop', 'Zellige', 'Ramparts'],
+          text: 'The quirky roof terrace offers great sea views, while the eclectic interiors are an ode to the tradition of Moroccan hand-cut tiles, with a frenzy of colourful, repeating geometric patterns and jazzy furniture.'
+        },
+        {
+          id: 'salut-maroc-rev-4',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-06-30',
+          source: 'Restaurant Guru',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Seafood', 'Wine', 'Ramparts'],
+          text: 'Fresh fish and seafood plates pair well with a glass of wine while watching the light change over the historic ramparts.'
+        },
+        {
+          id: 'salut-maroc-rev-5',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-06-05',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Pricing', 'Wait Time', 'View'],
+          text: 'You mainly pay for the standout sunset view and colorful decor; food and wait times can feel uneven during busy evening service.'
+        }
+      ]
+    }
   },
 
   {

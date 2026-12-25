@@ -1093,25 +1093,28 @@ export const agadirSleepDe: CityCategoryLangTranslations = {
       "Signature Mocktails & Cocktails am Patio Pool"
     ],
     menu: {
-      lastUpdated: "Verifizierte Hotel-Outlets & Preisrichtwert",
+      lastUpdated: "2026-12-25",
       sections: [
         {
           id: 'dominium-table-du-monde',
           title: "La Table Du Monde — Fine Dining & Frühstücksbuffet",
-          description: "Gourmet-Flaggschiff mit marokkanischen Zutaten, Atlantikfisch, edlen Fleischstücken und internationaler Fusion",
+          description: "Gourmet-Flaggschiff mit marokkanischen Zutaten, Atlantikfisch, edlen Fleischstücken und internationaler Fusion (typisches Abendessen ~200–450+ MAD als Richtwert)",
           items: [
             { id: 'dom-breakfast', name: "Palast-Gourmet-Frühstücksbuffet", portionNotes: "Bei B&B-Aufenthalt inklusive oder gegen Frühstückszuschlag" },
-            { id: 'dom-fusion-mains', name: "Marokkanische & internationale Fusion-Hauptgerichte (Atlantikfisch & Grillfleisch)", portionNotes: "Durchschnittspreis pro Mahlzeit ca. 150–200 MAD pro Person" },
+            { id: 'dom-starters', name: "Saisonale Gourmet-Vorspeisen & Salate", portionNotes: "Richtwert für Fine-Dining-Vorspeisen; vor Ort bestätigen." },
+            { id: 'dom-fusion-mains', name: "Marokkanische & internationale Fusion-Hauptgerichte (Atlantikfisch & Grillfleisch)", portionNotes: "Richtwert La Table du Monde ~200–450+ MAD pro Person." },
             { id: 'dom-kids-menu', name: "Eigenes Kindermenü (Pasta, Mini-Burger & knuspriges Hähnchen)", portionNotes: "Vor Ort verfügbar" }
           ]
         },
         {
           id: 'dominium-cafe',
           title: "Café Dominium — Kaffee, Gebäck, Crêpes & leichte Küche",
-          description: "Einladendes Innen- und Terrassencafé für Frühstückssets, Nachmittagsgenuss, Pizza und Pasta (~150–200 MAD im Schnitt)",
+          description: "Einladendes Innen- und Terrassencafé für Frühstückssets, Nachmittagsgenuss, Pizza und Pasta (Einzelpreise ~30–90 MAD; Mahlzeit ~100–150 MAD)",
           items: [
-            { id: 'dom-coffee-pastries', name: "Kaffeespezialitäten, frische Säfte, Crêpes, Waffeln & Gebäck", portionNotes: "À-la-carte-Cafépreise vor Ort" },
-            { id: 'dom-cafe-mains', name: "Pizzen, frische Pasta & leichte Grillgerichte", portionNotes: "Typische Mahlzeit 150–200 MAD pro Person" }
+            { id: 'dom-coffee-tea', name: "Espresso, Cappuccino & marokkanischer Minztee", portionNotes: "Café-Richtwert (~30–90 MAD)." },
+            { id: 'dom-pastries-crepes', name: "Handwerkliches Gebäck, Crêpes & Waffeln", portionNotes: "Café-Richtwert (~30–90 MAD)." },
+            { id: 'dom-fresh-juices', name: "Frisch gepresste Säfte & Smoothies", portionNotes: "Café-Richtwert (~30–90 MAD)." },
+            { id: 'dom-cafe-mains', name: "Pizzen, frische Pasta & leichte Grillgerichte", portionNotes: "Typische Mahlzeit 100–150 MAD pro Person." }
           ]
         },
         {
@@ -1119,7 +1122,7 @@ export const agadirSleepDe: CityCategoryLangTranslations = {
           title: "Les Terrasses Du Palace & Patio Poolbar",
           description: "Zwei Sonnenuntergangs-Terrassen und Mixologie-Poolbar mit Mocktails, Cocktails und Erfrischungen",
           items: [
-            { id: 'dom-mixology', name: "Spezial-Cocktails, Mocktails & frische Smoothies", portionNotes: "À-la-carte-Preise an der Poolbar" }
+            { id: 'dom-mixology', name: "Spezial-Cocktails, Mocktails & frische Smoothies", portionNotes: "Richtwert ab Poolbar-Einstiegspreis; vor Ort bestätigen." }
           ]
         }
       ]
@@ -1176,7 +1179,7 @@ export const agadirSleepDe: CityCategoryLangTranslations = {
       "Lounge-Snacks & Teeservice"
     ],
     menu: {
-      lastUpdated: "Verifizierte Hotelgastronomie & Preisspanne",
+      lastUpdated: "2026-12-25",
       sections: [
         {
           id: 'prestige-breakfast',
@@ -1187,21 +1190,39 @@ export const agadirSleepDe: CityCategoryLangTranslations = {
           ]
         },
         {
-          id: 'prestige-alacarte',
-          title: "À-la-carte-Restaurant — Marokkanisch & International",
-          description: "Saisonale Empfehlungen des Küchenchefs mit traditionellen marokkanischen sowie europäischen und mediterranen Gerichten",
+          id: 'prestige-starters',
+          title: "Vorspeisen, Briwates & Suppen",
+          description: "Verifizierte À-la-carte-Preise über yumlo.ma.",
           items: [
-            { id: 'prestige-moroccan', name: "Traditionelle marokkanische Tajines & Hausspezialitäten", portionNotes: "Typische Ausgaben Restaurant/Lounge: 100–250 MAD pro Person" },
-            { id: 'prestige-mediterranean', name: "Mediterrane & europäische Grillspezialitäten", portionNotes: "Typische Ausgaben Restaurant/Lounge: 100–250 MAD pro Person" }
+            { id: 'prestige-briwates-veg', name: "Vegetarische Briwates" },
+            { id: 'prestige-cigare-fromage', name: "Käse-Zigarrenröllchen" },
+            { id: 'prestige-briwates-viande', name: "Briwates mit Hackfleisch" },
+            { id: 'prestige-soupe-legumes', name: "Gemüsecremesuppe" },
+            { id: 'prestige-soupe-volaille', name: "Hähnchen-Champignon-Cremesuppe" }
           ]
         },
         {
-          id: 'prestige-lounge-roomservice',
-          title: "Lounge-Bar & Zimmerservice",
-          description: "Leichte Snacks, Erfrischungen, Shisha-Lounge-Service und privates Dining auf dem Zimmer",
+          id: 'prestige-alacarte',
+          title: "À-la-carte-Hauptgerichte, Burger & Grill",
+          description: "Preise laut yumlo.ma; im Restaurant, am Pool oder beim Zimmerservice leicht abweichend möglich.",
           items: [
-            { id: 'prestige-lounge-bites', name: "Leichte Lounge-Snacks, Shisha & frische Getränke", portionNotes: "Durchschnittliche Ausgaben 100–250 MAD pro Person" },
-            { id: 'prestige-room-service', name: "Zimmerservice-Auswahl", portionNotes: "Während der Küchenöffnungszeiten verfügbar" }
+            { id: 'prestige-club-sandwich', name: "Club-Sandwich" },
+            { id: 'prestige-cheeseburger', name: "Cheeseburger" },
+            { id: 'prestige-escalope', name: "Hähnchenschnitzel Valdostana" },
+            { id: 'prestige-emince-boeuf', name: "Rindergeschnetzeltes mit Pilzen" },
+            { id: 'prestige-entrecote', name: "Rinder-Entrecôte mit Kräuterbutter" },
+            { id: 'prestige-brochettes', name: "Marinierte Fleischspieße nach Charmoula-Art" }
+          ]
+        },
+        {
+          id: 'prestige-drinks',
+          title: "Heiße & kalte Getränke",
+          items: [
+            { id: 'prestige-water', name: "Mineralwasser (Aïn Saïss 33cl–1,5L)", portionNotes: "8–20 MAD je nach Flaschengröße." },
+            { id: 'prestige-sodas', name: "Softdrinks (33cl)" },
+            { id: 'prestige-espresso', name: "Espresso / Verlängerter", portionNotes: "Preisspanne 23–30 MAD." },
+            { id: 'prestige-cappuccino', name: "Milchkaffee / Cappuccino / Heiße Schokolade", portionNotes: "Preisspanne 23–35 MAD." },
+            { id: 'prestige-teas-juices', name: "Spezialtees & frische Säfte", portionNotes: "Preisspanne 30–45 MAD." }
           ]
         }
       ]

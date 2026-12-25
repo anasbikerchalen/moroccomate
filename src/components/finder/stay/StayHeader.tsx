@@ -2,6 +2,7 @@ import React from 'react';
 import { ExternalLink, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { StayListing } from '../../../types/stay';
 import { StayIcon } from './StayIcon';
+import { buildDirectionsUrl, buildMapsSearchUrl } from '../../../utils/mapsUrls';
 
 interface StayHeaderProps {
   stay: StayListing;
@@ -10,21 +11,24 @@ interface StayHeaderProps {
 export const StayHeader: React.FC<StayHeaderProps> = ({ stay }) => {
   const { name, type, tagline, location, contact_whatsapp, booking_url, phone } = stay;
 
-  const photosUrl = location.directions_url
-    || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${location.city}, Morocco`)}`;
+  const photosUrl = buildMapsSearchUrl({
+    googleMapsUrl: location.directions_url,
+    lat: location.latitude,
+    lng: location.longitude,
+    query: `${name}, ${location.city}, Morocco`,
+  });
 
   const cleanWhatsApp = contact_whatsapp ? contact_whatsapp.replace(/[^0-9]/g, '') : null;
   const cleanPhone = phone ? phone.replace(/[^0-9+]/g, '') : null;
 
   const handleDirectionsClick = () => {
-    if (location.directions_url) {
-      window.open(location.directions_url, '_blank', 'noopener,noreferrer');
-    } else {
-      const fallbackUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        `${name}, ${location.city}, Morocco`
-      )}`;
-      window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-    }
+    const targetUrl = buildDirectionsUrl({
+      googleMapsUrl: location.directions_url,
+      lat: location.latitude,
+      lng: location.longitude,
+      query: `${name}, ${location.city}, Morocco`,
+    });
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (

@@ -584,9 +584,67 @@ export const dakhlaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "wp-salads",
+            title: "Salades",
+            titleEn: "Salads",
+            description: "Fresh starter salads served overlooking the Atlantic.",
+            items: [
+              { id: "wp-caesar-chicken", name: "Salade César au Poulet", nameEn: "Chicken Caesar Salad", description: "Grilled chicken, croutons, lettuce, anchovies, boiled egg, cherry tomatoes, parmesan, and black olives.", price: 75, dietary: ["halal"] },
+              { id: "wp-caesar-prawns", name: "Salade César aux Gambas", nameEn: "Prawn Caesar Salad", description: "Classic Caesar salad topped with Atlantic prawns and parmesan shavings.", price: 90, isSignature: true, dietary: ["halal"] }
+            ]
+          },
+          {
+            id: "wp-cazuelas-tapas",
+            title: "Cazuelas & Tapas",
+            titleEn: "Cazuelas & Tapas",
+            description: "Warm Spanish-Moroccan sharing plates and local seafood cazuelas.",
+            items: [
+              { id: "wp-seafood-tagine", name: "Tajine Fruits de Mer", nameEn: "Seafood Tagine", description: "Traditional clay-pot seafood tagine simmered with local Dakhla herbs and spices.", price: 65, isSignature: true, dietary: ["halal", "gluten-free"] },
+              { id: "wp-beef-burger-tapa", name: "Burger au Viande Hachée", nameEn: "Minced Beef Burger", description: "Savory grilled beef patty burger from the tapas menu.", price: 65, dietary: ["halal"] },
+              { id: "wp-calamars-pil-pil", name: "Calamars Pil Pil", nameEn: "Sizzling Calamari Pil Pil", description: "Tender squid sautéed in garlic, olive oil, and gentle chili.", price: 83, isSpicy: true, dietary: ["halal", "gluten-free"] },
+              { id: "wp-briwatte-mix", name: "Assortiment de Briwatte", nameEn: "Assorted Moroccan Briouates", description: "Crispy folded pastry triangles with savory seasonal fillings.", price: 90, dietary: ["halal"] },
+              { id: "wp-gambas-pil-pil", name: "Gambas Pil Pil", nameEn: "Prawns Pil Pil", description: "Atlantic prawns sautéed with crushed tomato, garlic, and red olives.", price: 95, isSignature: true, isSpicy: true, dietary: ["halal", "gluten-free"] }
+            ]
+          },
+          {
+            id: "wp-pasta-snacking",
+            title: "Pâtes & Snacking",
+            titleEn: "Pasta & Casual Mains",
+            description: "Post-surf comfort dishes, sandwiches, and pastas.",
+            items: [
+              { id: "wp-chicken-gratin", name: "Gratin de Poulet", nameEn: "Chicken Gratin", description: "Baked creamy chicken gratin with melted cheese topping.", price: 60, dietary: ["halal"] },
+              { id: "wp-penne-carbonara", name: "Penne Carbonara", nameEn: "Penne Carbonara", description: "Creamy pasta dish served hot with parmesan.", price: 72, dietary: ["halal"] },
+              { id: "wp-sandwich-poulet", name: "Sandwich Poulet", nameEn: "Chicken Sandwich", description: "Hearty grilled chicken sandwich for a quick oceanfront lunch.", price: 74, dietary: ["halal"] },
+              { id: "wp-hamburger", name: "Hamburger", nameEn: "Classic Hamburger", description: "Grilled beef hamburger served fresh from the beachside kitchen.", price: 74, dietary: ["halal"] },
+              { id: "wp-penne-chicken-mushroom", name: "Penne Poulet aux Champignons", nameEn: "Chicken & Mushroom Penne", description: "Penne tossed with tender chicken pieces and creamy mushroom sauce.", price: 86, dietary: ["halal"] }
+            ]
+          },
+          {
+            id: "wp-seafood-woks",
+            title: "Côté Mer & Woks",
+            titleEn: "Seafood & Woks",
+            description: "Fresh fried Atlantic catch and hot wok bowls.",
+            items: [
+              { id: "wp-fried-calamari", name: "Friture de Calamars & Légumes", nameEn: "Fried Calamari with Vegetables", description: "Lightly battered crispy Dakhla squid served with sautéed vegetables.", price: 105, isSignature: true, dietary: ["halal"] },
+              { id: "wp-wok-special", name: "Wok Viande, Poisson ou Poulet", nameEn: "Beef, Fish, or Chicken Wok", description: "Stir-fried wok dish with your choice of meat, fresh fish, or chicken.", price: 110, dietary: ["halal"] }
+            ]
+          },
+          {
+            id: "wp-desserts",
+            title: "Desserts",
+            titleEn: "Desserts",
+            description: "Light sweet finishes after dinner.",
+            items: [
+              { id: "wp-creme-brulee", name: "Crème Brûlée", nameEn: "Crème Brûlée", description: "Classic vanilla custard with a crisp caramelized sugar top.", price: 25, dietary: ["halal", "vegetarian", "gluten-free"] },
+              { id: "wp-panna-cotta", name: "Panna Cotta", nameEn: "Panna Cotta", description: "Chilled silky Italian cream dessert.", price: 30, dietary: ["halal", "vegetarian", "gluten-free"] },
+              { id: "wp-fruit-salad", name: "Salade de Fruits", nameEn: "Fresh Fruit Salad", description: "Seasonal sliced fresh fruit bowl.", price: 30, dietary: ["halal", "vegan", "gluten-free", "dairy-free"] }
+            ]
+          }
+        ]
       }
     },
 
@@ -902,9 +960,34 @@ export const dakhlaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "octopus-starters",
+            title: "Entrées & Huîtres de Dakhla",
+            titleEn: "Starters & Dakhla Oysters",
+            description: "Verified starter prices from local listings; daily seafood availability varies.",
+            items: [
+              { id: "mo-pepper-salad", name: "Salade Tomates & Poivrons Grillés", nameEn: "Grilled Tomato & Pepper Salad", description: "Roasted peppers and sweet tomatoes dressed simply with olive oil.", price: 35, dietary: ["halal", "vegan", "gluten-free", "dairy-free"] },
+              { id: "mo-octopus-salad", name: "Salade de Poulpe", nameEn: "Octopus Salad", description: "Tender local Dakhla octopus tossed in a bright Mediterranean dressing.", price: 50, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "mo-caesar-salad", name: "Salade César", nameEn: "Caesar Salad", description: "Crisp romaine salad with parmesan, croutons, and house dressing.", price: 55, dietary: ["halal"] },
+              { id: "mo-dakhla-oysters", name: "Huîtres de Dakhla (6 pièces)", nameEn: "Dakhla Oysters (6 pieces)", description: "Half-dozen fresh oysters harvested from Dakhla's Atlantic lagoon.", price: 55, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"] }
+            ]
+          },
+          {
+            id: "octopus-mains",
+            title: "Plats & Spécialités de la Mer",
+            titleEn: "Seafood Mains & Octopus Specialties",
+            description: "Most seafood main courses are priced between 90 and 120 MAD depending on the daily catch; confirm exact board prices before ordering.",
+            items: [
+              { id: "mo-grilled-octopus", name: "Poulpe Grillé au Chimichurri", nameEn: "Signature Grilled Octopus", description: "Char-grilled local octopus glazed with herb chimichurri and creamy purée.", price: 110, isSignature: true, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price (mains typically 90–120 MAD)" },
+              { id: "mo-seafood-paella", name: "Paella aux Fruits de Mer", nameEn: "Seafood Paella", description: "Saffron rice pan cooked with fresh Dakhla seafood and aromatic spices.", price: 120, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"], portionNotes: "Indicative price (mains typically 90–120 MAD)" },
+              { id: "mo-octopus-tagine", name: "Tajine de Poulpe", nameEn: "Octopus Tagine", description: "Slow-simmered southern Moroccan octopus tagine with coastal spices.", price: 100, dietary: ["halal", "gluten-free", "dairy-free"], portionNotes: "Indicative price (mains typically 90–120 MAD)" },
+              { id: "mo-garlic-squid", name: "Calamars Sautés à l'Ail", nameEn: "Garlic Butter Squid", description: "Fresh local squid pan-seared with garlic, butter, and parsley.", price: 95, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price (mains typically 90–120 MAD)" }
+            ]
+          }
+        ]
       }
     },
 
@@ -1220,9 +1303,22 @@ export const dakhlaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "es-oysters-seafood",
+            title: "Dakhla Oysters & Lagoon Seafood",
+            titleEn: "Oysters, Seafood & Pizza",
+            description: "Eau & Sel does not publish exact line-item prices online (average meal spend ~240 MAD per person; cash only, dry). Confirm daily lagoon catch pricing when seated.",
+            items: [
+              { id: "es-oysters", name: "Fresh or Gratinée Dakhla Oysters", nameEn: "Lagoon Oysters (Raw or Baked)", description: "Harvested directly next to the TalhaMar oyster beds.", price: 75, isSignature: true, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price (confirm per dozen)" },
+              { id: "es-seafood-platter", name: "Royal Mixed Seafood Platter", nameEn: "Mixed Seafood Platter", description: "Assorted fresh lagoon fish, squid, and Atlantic shellfish.", price: 220, isSignature: true, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price (avg meal ~240 MAD)" },
+              { id: "es-seafood-tagine", name: "Seafood Tagine & Grilled Fish", nameEn: "Seafood Tagine or Catch of the Day", description: "Traditional southern Moroccan seafood tagine or daily grilled fish.", price: 140, dietary: ["halal", "gluten-free", "dairy-free"], portionNotes: "Indicative price" },
+              { id: "es-pizza", name: "Wood-Fired Pizzas", nameEn: "Seafood & Classic Pizzas", description: "Italian-style pizzas baked fresh overlooking the lagoon.", price: 95, dietary: ["halal"], portionNotes: "Indicative price" }
+            ]
+          }
+        ]
       }
     },
 
@@ -1856,9 +1952,22 @@ export const dakhlaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "sam-cafe-mains",
+            title: "Moroccan Mains, Pizzas & Seafood",
+            titleEn: "Tagines, Pizzas & Café Drinks",
+            description: "Samarkand does not publish exact line-item prices online. Typical ranges: drinks/breakfast 15–40 MAD, tagines/pizzas 70–130 MAD, fresh fish at market rate.",
+            items: [
+              { id: "sam-drinks", name: "Mint Tea, Coffee & Breakfast Items", nameEn: "Café Drinks & Breakfast", description: "Traditional mint tea, espresso, fresh juices, and morning plates.", price: 25, dietary: ["halal", "vegetarian"], portionNotes: "Indicative price (15–40 MAD)" },
+              { id: "sam-tagine", name: "Moroccan Tagines & Couscous", nameEn: "Tagines, Couscous & Pastilla", description: "Classic Moroccan staples prepared daily.", price: 95, isSignature: true, dietary: ["halal"], portionNotes: "Indicative price (70–130 MAD)" },
+              { id: "sam-pizza", name: "Pizzas & International Plates", nameEn: "Pizzas & Casual Mains", description: "Thin-crust pizzas and everyday international dishes.", price: 85, dietary: ["halal"], portionNotes: "Indicative price (70–130 MAD)" },
+              { id: "sam-fried-fish", name: "Fried Fish & Seafood Platter", nameEn: "Atlantic Fish & Seafood", description: "Daily catch from Dakhla lagoon (market price varies).", price: 120, dietary: ["halal"], portionNotes: "Indicative market price" }
+            ]
+          }
+        ]
       }
     },
 
@@ -2810,9 +2919,21 @@ export const dakhlaEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "mikmak-fast-food",
+            title: "Burgers, Tacos & Fast-Food Plates",
+            titleEn: "Burgers, Tacos & Plates",
+            description: "Mikmak does not publish exact line-item prices online. Typical Dakhla fast-food pricing applies — confirm board prices before ordering.",
+            items: [
+              { id: "mikmak-crispy-burger", name: "Crispy Chicken Burger", nameEn: "Crispy Chicken Burger", description: "House favorite crunchy chicken fillet burger.", price: 40, isSignature: true, dietary: ["halal"], portionNotes: "Indicative price (confirm on-site)" },
+              { id: "mikmak-tacos", name: "French Tacos (Chicken / Beef / Mixed)", nameEn: "Loaded French Tacos", description: "Toasted tortilla tacos with cheese sauce and fries.", price: 45, dietary: ["halal"], portionNotes: "Indicative price (confirm on-site)" },
+              { id: "mikmak-plates", name: "Fast-Food Combo Plates", nameEn: "Grill & Crispy Chicken Plates", description: "Hearty platter served with fries and sauces.", price: 60, dietary: ["halal"], portionNotes: "Indicative price (confirm on-site)" }
+            ]
+          }
+        ]
       }
     },
 

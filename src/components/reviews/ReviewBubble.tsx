@@ -64,6 +64,31 @@ function GenderAvatar({
     );
   }
 
+  if (gender !== 'man') {
+    return (
+      <div
+        className={cn(
+          'w-9 h-9 rounded-full border flex items-center justify-center shrink-0 shadow-2xs',
+          toneRing
+        )}
+        aria-hidden="true"
+      >
+        <svg
+          className="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="8.5" r="3.2" />
+          <path d="M6.2 19.5c0-3 2.6-5.2 5.8-5.2s5.8 2.2 5.8 5.2" />
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(

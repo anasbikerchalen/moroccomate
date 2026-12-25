@@ -767,16 +767,27 @@ export const rabatEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: 'heritage-medina-feast',
-            title: 'Heritage Medina Feast',
+            id: 'heritage-medina-pastilla-tagines',
+            title: 'Pastilla & Traditional Tagines',
+            description: 'Classic Rabat medina dining; typical full meal ~250 MAD per person (indicative prices where online menus list ranges).',
             items: [
-              { id: 'traditional-pigeon-pastilla', name: 'Traditional Pigeon Pastilla', price: 140, description: 'Delicate flaky warqa pie with spiced pigeon, roasted almonds, and cinnamon sugar.' },
-              { id: 'lamb-tagine-with-caramelized-figs', name: 'Lamb Tagine with Caramelized Figs', price: 145, description: 'Slow-braised lamb finished with figs, walnuts, and sesame.' },
-              { id: 'mint-tea-moroccan-pastries', name: 'Mint Tea & Moroccan Pastries', price: 45, description: 'Fresh mint tea pot paired with handmade almond pastries.' }
+              { id: 'traditional-pigeon-pastilla', name: 'Traditional Pigeon Pastilla', price: 140, isSignature: true, description: 'Delicate flaky warqa pie with spiced pigeon, roasted almonds, and cinnamon sugar.', dietary: ['halal'] },
+              { id: 'lamb-tagine-with-caramelized-figs', name: 'Lamb Tagine with Caramelized Figs', price: 145, isSignature: true, description: 'Slow-braised lamb finished with figs, walnuts, and sesame.', dietary: ['halal', 'gluten-free'] },
+              { id: 'darzaki-chicken-tagine', name: 'Chicken Tagine with Preserved Lemon & Olives', price: 130, description: 'Traditional clay-pot chicken tagine in saffron-ginger sauce.', portionNotes: 'Indicative price (~120–180 MAD tagine range); confirm on site.', dietary: ['halal', 'gluten-free'] },
+              { id: 'darzaki-veg-tagine', name: 'Seasonal Vegetable Tagine', price: 120, description: 'Slow-cooked Moroccan market vegetables with herbs and olive oil.', portionNotes: 'Indicative price (~120–180 MAD tagine range); confirm on site.', dietary: ['halal', 'vegan', 'gluten-free'] }
+            ]
+          },
+          {
+            id: 'darzaki-couscous',
+            title: 'Traditional Couscous & Tea',
+            items: [
+              { id: 'darzaki-couscous-veg', name: 'Vegetarian Couscous', price: 120, description: 'Steamed semolina topped with seven seasonal vegetables and caramelized onions.', portionNotes: 'Indicative price (~120 MAD reported online).', dietary: ['halal', 'vegetarian'] },
+              { id: 'darzaki-couscous-royal', name: 'Lamb, Chicken or Merguez Couscous', price: 180, isSignature: true, description: 'Generous platter of hand-rolled couscous with slow-braised meats and vegetable broth.', portionNotes: 'Indicative price (~180 MAD reported online).', dietary: ['halal'] },
+              { id: 'mint-tea-moroccan-pastries', name: 'Mint Tea & Moroccan Pastries', price: 45, description: 'Fresh mint tea pot paired with handmade almond pastries.', dietary: ['halal', 'vegetarian'] }
             ]
           }
         ]
@@ -974,16 +985,34 @@ export const rabatEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
+          {
+            id: 'goldenfish-starters',
+            title: 'Starters & Raw Bar',
+            description: 'Sofitel fine-dining seafood overlooking the Jardin des Roses (indicative lunch 200–250+ MAD; higher at dinner).',
+            items: [
+              { id: 'goldenfish-carpaccio', name: 'Seasonal Fish Tartare / Carpaccio', price: 190, description: 'Fresh Atlantic catch marinated with citrus and olive oil.', portionNotes: 'Indicative 5-star hotel price; confirm current seasonal menu on site.', dietary: ['halal', 'gluten-free'] },
+              { id: 'saint-jacques-scallops', name: 'Saint-Jacques Scallops', price: 320, isSignature: true, description: 'Pan-seared scallops with cauliflower purée and beurre blanc.', dietary: ['halal', 'gluten-free'] }
+            ]
+          },
           {
             id: 'atlantic-seafood-fine-dining',
             title: 'Atlantic Seafood Fine Dining',
             items: [
-              { id: 'atlantic-grilled-sea-bass', name: 'Atlantic Grilled Sea Bass', price: 340, description: 'Line-caught Atlantic sea bass grilled with fennel, citrus emulsion, and herbs.' },
-              { id: 'seafood-risotto', name: 'Seafood Risotto', price: 290, description: 'Creamy carnaroli risotto with Atlantic prawns, calamari, and saffron.' },
-              { id: 'saint-jacques-scallops', name: 'Saint-Jacques Scallops', price: 320, description: 'Pan-seared scallops with cauliflower purée and beurre blanc.' }
+              { id: 'atlantic-grilled-sea-bass', name: 'Atlantic Grilled Sea Bass', price: 340, isSignature: true, description: 'Line-caught Atlantic sea bass grilled with fennel, citrus emulsion, and herbs.', dietary: ['halal', 'gluten-free'] },
+              { id: 'seafood-risotto', name: 'Seafood Risotto', price: 290, isSignature: true, description: 'Creamy carnaroli risotto with Atlantic prawns, calamari, and saffron.', dietary: ['halal'] },
+              { id: 'goldenfish-swordfish', name: 'Grilled Swordfish Steak', price: 310, description: 'Char-grilled Atlantic swordfish served with seasonal vegetables and herb butter.', portionNotes: 'Indicative price; confirm current seasonal menu on site.', dietary: ['halal', 'gluten-free'] },
+              { id: 'goldenfish-salmon', name: 'Seared Salmon Fillet', price: 280, description: 'Crispy-skin salmon with crushed potatoes and lemon emulsion.', portionNotes: 'Indicative price; confirm current seasonal menu on site.', dietary: ['halal', 'gluten-free'] }
+            ]
+          },
+          {
+            id: 'goldenfish-desserts',
+            title: 'Desserts & Wine Pairing',
+            items: [
+              { id: 'goldenfish-tiramisu', name: 'Classic Tiramisu', price: 120, description: 'Italian mascarpone cream dessert with espresso-soaked sponge.', portionNotes: 'Indicative hotel dessert price; confirm on site.', dietary: ['vegetarian'] },
+              { id: 'goldenfish-wine-glass', name: 'Curated Moroccan or French Wine (Glass)', price: 110, description: 'Selected white or rosé pairing from the Sofitel cellar.', portionNotes: 'Indicative starting price per glass.' }
             ]
           }
         ]
@@ -1598,16 +1627,69 @@ export const rabatEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: 'damascus-mezes-shawarma-grills',
-            title: 'Damascus Mezes, Shawarma & Grills',
+            id: 'yamal-soups',
+            title: 'Soups',
+            description: 'Official Syrian menu prices verified via yamalacham.ma and Yassir.',
             items: [
-              { id: 'creamy-hummus-with-spiced-beef', name: 'Creamy Hummus with Spiced Beef', price: 45, description: 'Velvety chickpea hummus topped with sautéed pine nuts and spiced beef.' },
-              { id: 'gourmet-syrian-shawarma-plate', name: 'Gourmet Syrian Shawarma Plate', price: 75, description: 'Slow-roasted marinated chicken or beef shawarma with garlic toum and pickles.' },
-              { id: 'levantine-mixed-grill-skewers', name: 'Levantine Mixed Grill Skewers', price: 110, description: 'Charcoal-grilled kebab, shish tawook, and lamb skewers with warm flatbread.' }
+              { id: 'yamal-lentil-soup', name: 'Lentil Soup', price: 15, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'yamal-mushroom-soup', name: 'Mushroom Soup', price: 20, dietary: ['halal', 'vegetarian'] }
+            ]
+          },
+          {
+            id: 'yamal-mezzes',
+            title: 'Syrian Mezzés',
+            items: [
+              { id: 'yamal-houmous', name: 'Houmous', price: 25, isSignature: true, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'yamal-mtabal-aubergine', name: 'Mtabal d\'Aubergine', price: 26, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'yamal-mtabal-avocat', name: 'Mtabal Avocat', price: 30, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'yamal-labneh', name: 'Labneh', price: 20, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'yamal-feuilles-5', name: 'Feuilles de Vigne (5 pcs)', price: 18, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'yamal-feuilles-10', name: 'Feuilles de Vigne (10 pcs)', price: 30, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'yamal-falafel', name: 'Falafel (5 pcs)', price: 25, dietary: ['halal', 'vegan'] },
+              { id: 'yamal-kebbeh', name: 'Kebbeh (4 pcs)', price: 49, isSignature: true, dietary: ['halal'] },
+              { id: 'yamal-fatteh', name: 'Fatteh', price: 49, dietary: ['halal'] },
+              { id: 'yamal-feves', name: 'Fèves Syriennes', price: 40, dietary: ['halal', 'vegan', 'gluten-free'] }
+            ]
+          },
+          {
+            id: 'yamal-salads',
+            title: 'Salads',
+            items: [
+              { id: 'yamal-salade-verte', name: 'Salade Verte', price: 18, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'yamal-fattouche', name: 'Fattouche', price: 24, isSignature: true, dietary: ['halal', 'vegan'] },
+              { id: 'yamal-taboule', name: 'Taboulé', price: 26, dietary: ['halal', 'vegan'] },
+              { id: 'yamal-salade-jarjir', name: 'Salade Jarjir', price: 40, dietary: ['halal', 'vegan', 'gluten-free'] }
+            ]
+          },
+          {
+            id: 'yamal-shawarma-sandwiches',
+            title: 'Shawarma, Sandwiches & Grills',
+            items: [
+              { id: 'yamal-assiette-poulet', name: 'Assiette Shawarma Poulet', price: 42, isSignature: true, dietary: ['halal'] },
+              { id: 'yamal-assiette-viande', name: 'Assiette Shawarma Viande', price: 50, isSignature: true, dietary: ['halal'] },
+              { id: 'yamal-assiette-mixte', name: 'Assiette Shawarma Mixte', price: 52, dietary: ['halal'] },
+              { id: 'yamal-plat-du-jour', name: 'Plat du Jour', price: 52, dietary: ['halal'] },
+              { id: 'yamal-sandwich-falafel', name: 'Sandwich Falafel', price: 15, dietary: ['halal', 'vegan'] },
+              { id: 'yamal-sandwich-kebab', name: 'Sandwich Kebab Poulet / Viande', price: 22, dietary: ['halal'] },
+              { id: 'yamal-shawarma-poulet-half', name: 'Chicken Shawarma (1/2 kg Sharing Box)', price: 120, dietary: ['halal'] },
+              { id: 'yamal-shawarma-viande-half', name: 'Meat Shawarma (1/2 kg Sharing Box)', price: 155, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'yamal-desserts-drinks',
+            title: 'Oriental Desserts & Drinks',
+            items: [
+              { id: 'yamal-baklawa', name: 'Baklawa (Piece)', price: 7, dietary: ['halal', 'vegetarian'] },
+              { id: 'yamal-kounafa-creme', name: 'Kounafa à la Crème', price: 12, isSignature: true, dietary: ['halal', 'vegetarian'] },
+              { id: 'yamal-kounafa-fruits-secs', name: 'Kounafa aux Fruits Secs', price: 15, dietary: ['halal', 'vegetarian'] },
+              { id: 'yamal-mhalabiya', name: 'Mhalabiya', price: 18, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'yamal-the-cafe', name: 'Thé / Café Arabe', price: 15, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'yamal-jus-frais', name: 'Jus Frais', price: 15, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'yamal-avocado-panache', name: 'Avocado / Panaché Juice', price: 20, dietary: ['halal', 'vegetarian', 'gluten-free'] }
             ]
           }
         ]
@@ -2011,16 +2093,61 @@ export const rabatEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: 'brunch-bowls-toasts-coffee',
-            title: 'Brunch Bowls, Toasts & Coffee',
+            id: 'boho-brunch-sets',
+            title: 'Brunch Formulas',
+            description: 'Verified Boho Café Rabat prices from jbujb.ma / yumlo.ma.',
             items: [
-              { id: 'avocado-toast-with-poached-eggs', name: 'Avocado Toast with Poached Eggs', price: 65, description: 'Seeded sourdough topped with smashed avocado, poached eggs, and microgreens.' },
-              { id: 'organic-acai-bowl', name: 'Organic Açai Bowl', price: 70, description: 'Chilled açai smoothie base topped with granola, banana, and seeds.' },
-              { id: 'waffles-with-nutella', name: 'Waffles with Nutella', price: 50, description: 'Warm crisp waffle topped with hazelnut spread and fruit.' }
+              { id: 'boho-bohemian-lovers', name: 'Bohemian Lovers Brunch', price: 140, isSignature: true, dietary: ['halal'] },
+              { id: 'boho-classic-breakie', name: 'Classic Breakie', price: 100, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'boho-savory',
+            title: 'Savory Plates & Bowls',
+            items: [
+              { id: 'boho-sweet-potato-waffle', name: 'Sweet Potato Waffle', price: 70, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-rainbow-quinoa', name: 'Rainbow Quinoa Salad', price: 70, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'boho-salmon-bagel', name: 'Salmon Bagel', price: 70, isSignature: true, dietary: ['halal'] },
+              { id: 'boho-salty-pancakes', name: 'Salty Pancakes', price: 75, dietary: ['halal'] },
+              { id: 'boho-rustic-eggs', name: 'Rustic Eggs', price: 45, dietary: ['halal', 'vegetarian'] }
+            ]
+          },
+          {
+            id: 'boho-sweet',
+            title: 'Sweet Bowls, Pancakes & Pastries',
+            items: [
+              { id: 'boho-acai-bowl', name: 'Açaí Bowl', price: 40, isSignature: true, dietary: ['halal', 'vegan'] },
+              { id: 'boho-beghrir-pancakes', name: 'Beghrir Pancakes', price: 40, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-fluffy-pancakes', name: 'Fluffy Pancakes', price: 70, isSignature: true, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-chocoholic-pancakes', name: 'Chocoholic Pancakes', price: 65, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-granobowl', name: 'Granobowl / Chia Pudding', price: 40, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-maple-waffle', name: 'Maple Syrup Waffle', price: 55, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-mix-match', name: 'Mix & Match Sweet Plate', price: 60, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-pbj-tartines', name: 'PB&J Tartines', price: 35, dietary: ['halal', 'vegan'] },
+              { id: 'boho-banana-bread', name: 'Banana Bread', price: 29, dietary: ['halal', 'vegetarian'] }
+            ]
+          },
+          {
+            id: 'boho-drinks',
+            title: 'Specialty Coffee, Matcha & Cold Drinks',
+            items: [
+              { id: 'boho-espresso', name: 'Espresso', price: 16, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'boho-americano', name: 'Americano', price: 18, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'boho-latte', name: 'Latte', price: 23, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-cappuccino', name: 'Cappuccino', price: 25, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-chai-hotchoc', name: 'Chaï Latte / Hot Chocolate', price: 28, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-matcha-golden', name: 'Matcha Latte / Golden Milk', price: 35, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-mint-tea', name: 'Mint Tea', price: 15, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'boho-orange-lemonade', name: 'Fresh Orange Juice / Lemonade', price: 22, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'boho-fresh-juices', name: 'Specialty Fresh Juices', price: 35, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'boho-bubble-tea', name: 'Bubble Tea', price: 38, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-iced-latte', name: 'Iced Latte', price: 26, dietary: ['halal', 'vegetarian'] },
+              { id: 'boho-ice-tea', name: 'Ice Tea', price: 27, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'boho-bissap', name: 'Bissap (Hibiscus Iced Tea)', price: 25, dietary: ['halal', 'vegan', 'gluten-free'] }
             ]
           }
         ]
@@ -2220,16 +2347,25 @@ export const rabatEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: 'tea-salon-almond-pastries',
-            title: 'Tea Salon & Almond Pastries',
+            id: 'maure-drinks',
+            title: 'Hot Drinks (Cash Only, No Kitchen)',
+            description: 'Historic self-service terrace tea salon; no savory meals served. Carry small coins.',
             items: [
-              { id: 'traditional-mint-tea-glass-pot', name: 'Traditional Mint Tea Glass / Pot', price: 20, description: 'Steaming gunpowder green tea with fresh spearmint.' },
-              { id: 'kaab-el-ghazal-gazelle-horns', name: 'Kaab el Ghazal (Gazelle Horns)', price: 15, description: 'Crescent almond-paste pastry scented with orange blossom.' },
-              { id: 'assorted-almond-ghriba-cookies', name: 'Assorted Almond Ghriba Cookies', price: 25, description: 'Chewy almond-and-sesame cookies selected from the brass pastry tray.' }
+              { id: 'traditional-mint-tea-glass-pot', name: 'Traditional Moroccan Mint Tea', price: 15, isSignature: true, description: 'Steaming gunpowder green tea with fresh spearmint.', portionNotes: 'Indicative cash-only counter price (~15 MAD).', dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'maure-moroccan-coffee', name: 'Moroccan Coffee (Nouss-Nouss / Spiced Black)', price: 18, description: 'Hot coffee served in a glass.', portionNotes: 'Indicative price (~15–20 MAD); confirm at counter.', dietary: ['halal', 'vegetarian', 'gluten-free'] }
+            ]
+          },
+          {
+            id: 'tea-salon-almond-pastries',
+            title: 'Almond Pastries (Sold Per Piece)',
+            items: [
+              { id: 'kaab-el-ghazal-gazelle-horns', name: 'Kaab el Ghazal (Gazelle Horns)', price: 7, isSignature: true, description: 'Crescent almond-paste pastry scented with orange blossom.', portionNotes: 'Indicative price per piece (3–8 MAD pastry range); confirm price before taking from tray.', dietary: ['halal', 'vegetarian'] },
+              { id: 'assorted-almond-ghriba-cookies', name: 'Assorted Almond Ghriba & Honey Cookies', price: 5, description: 'Traditional almond, sesame, and honey cookies selected at the entrance cart.', portionNotes: 'Indicative price per piece (3–8 MAD range).', dietary: ['halal', 'vegetarian'] },
+              { id: 'maure-briouate-almond', name: 'Almond & Honey Briouate', price: 6, description: 'Crisp triangular warqa pastry dipped in orange-blossom honey.', portionNotes: 'Indicative price per piece (3–8 MAD range).', dietary: ['halal', 'vegetarian'] }
             ]
           }
         ]
@@ -2400,8 +2536,8 @@ export const rabatEat: EatListing[] = [
       averageWaitMinutes: 15,
       exactAddressAndCoordinates: {
         address: '39 Rue Youssef Ibn Tachfine (near Av. Moulay Hassan), Hassan, Rabat 10020',
-        lat: 34.01614,
-        lng: -6.83108
+        lat: 34.0130406,
+        lng: -6.8306797
       },
       googleRating: 4.8,
       googleReviewCount: 1250,
@@ -2713,7 +2849,46 @@ export const rabatEat: EatListing[] = [
         state: 'verified'
       }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.8, maxRating: 5, reviewCount: 1200 }
+      ],
+      reviews: [
+        {
+          id: 'kaa-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-23',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Moroccan Cuisine', 'Flavor', 'Authenticity'],
+          text: "The food was absolutely delicious, beautifully prepared, and bursting with authentic Moroccan flavors. Every dish felt thoughtfully crafted and incredibly satisfying."
+        },
+        {
+          id: 'kaa-rev-2',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-08-16',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Tagine', 'Seffa', 'Portions'],
+          text: "The tagine was fresh and the seffa medfouna had really good flavor. Portions were generous too."
+        },
+        {
+          id: 'kaa-rev-3',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-10',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Hospitality', 'Service', 'Cash Only'],
+          text: "From the moment we arrived, we were welcomed with genuine warmth, professionalism, and outstanding hospitality. Note that Friday couscous is popular and payment is cash only."
+        }
+      ]
+    }
   },
 
   {
@@ -5012,7 +5187,37 @@ export const rabatEat: EatListing[] = [
         state: 'verified'
       }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Restaurant Guru', rating: 4.8, maxRating: 5 },
+        { source: 'Google Maps', rating: 4.2, maxRating: 5 },
+        { source: 'Tripadvisor', rating: 4.1, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'bk-agdal-rev-1',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-09-07',
+          source: 'Tripadvisor',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Terrace', 'Design', 'Fast Food'],
+          text: "A nice terrace at the entrance and one of the sharpest-looking Burger King locations in Morocco."
+        },
+        {
+          id: 'bk-agdal-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-29',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Wait Time', 'Temperature', 'Service'],
+          text: "Classiest Burger King in all of Morocco, but very hot inside and service a little slower than other Morocco Burger King locations."
+        }
+      ]
+    }
   },
 
   {
@@ -5657,7 +5862,35 @@ export const rabatEat: EatListing[] = [
         state: 'caution'
       }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 3.6, maxRating: 5, reviewCount: 100 }
+      ],
+      reviews: [
+        {
+          id: 'jj-rabat-rev-1',
+          author: 'Reddit User',
+          gender: 'other',
+          postedDate: '2026-09-13',
+          source: 'Reddit',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Juices', 'Atmosphere', 'Occasional Treat'],
+          text: "I have been to the one in Rabat and I think it's nice every once in a while for fresh juices and the modern design."
+        },
+        {
+          id: 'jj-rabat-rev-2',
+          author: 'Reddit User',
+          gender: 'other',
+          postedDate: '2026-10-01',
+          source: 'Reddit',
+          rating: 3,
+          sentiment: 'bad',
+          tags: ['Pricing', 'Sandwiches', 'Value'],
+          text: "The sandwich is good but overpriced and overrated. Parking and crowds can also be tricky at peak hours."
+        }
+      ]
+    }
   },
   {
     id: 'e-rabat-21',

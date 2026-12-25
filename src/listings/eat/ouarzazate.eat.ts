@@ -1436,7 +1436,7 @@ export const ouarzazateEat: EatListing[] = [
         { day: 'Sunday', openTime: '09:30', closeTime: '23:30', isClosed: false }
       ],
       seasonalHoursNote: 'Open daily 09:30–23:30; terrace mist cooling runs through warm months.',
-      googleMapsUrl: 'https://maps.google.com/?q=Restaurant+The+Full+Sun+Ouarzazate',
+      googleMapsUrl: 'https://maps.google.com/maps/search/the+full+sun/data=!4m2!3m1!1s0xdbb11af5c33d9d1:0x1dd6d72562b6f877',
       reservationMethod: ['phone', 'website', 'walk-in'],
       reservationContact: '+212808588562',
       bookingUrl: 'https://www.the-fullsun.com',
@@ -1445,16 +1445,74 @@ export const ouarzazateEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
           {
-            id: 'salads-burgers-signature-tagines',
-            title: 'Salads, Burgers & Signature Tagines',
+            id: 'fullsun-moroccan',
+            title: 'Moroccan Tagines & Pastilla',
+            description: 'Verified items and MAD prices from The Full Sun delivery menu (Glovo).',
             items: [
-              { id: 'chicken-tagine-with-preserved-lemon', name: 'Chicken Tagine with Preserved Lemon', price: 85, description: 'Slow-cooked chicken with olives, preserved lemon, and warm khobz.' },
-              { id: 'build-your-own-fresh-salad', name: 'Build-Your-Own Fresh Salad', price: 65, description: 'Crisp seasonal greens, roasted vegetables, cheese, and house dressing.' },
-              { id: 'homemade-beef-burger', name: 'Homemade Beef Burger', price: 75, description: 'Seared beef patty with melted cheese, caramelized onions, and fries.' }
+              { id: 'fullsun-tajine-chevreau', name: 'Tajine de Chevreau (Kid Goat Tagine)', price: 156, isSignature: true, dietary: ['halal', 'gluten-free'] },
+              { id: 'fullsun-tajine-fruits-secs', name: 'Tajine Viande aux Fruits Secs', price: 150, dietary: ['halal', 'gluten-free'] },
+              { id: 'fullsun-tajine-kefta', name: 'Tajine Viande Hachée (Kefta)', price: 138, dietary: ['halal', 'gluten-free'] },
+              { id: 'fullsun-tajine-veg', name: 'Tajine Végétarienne', price: 114, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'fullsun-tajine-poulet', name: 'Tajine de Poulet aux Citrons Confits', price: 108, isSignature: true, dietary: ['halal', 'gluten-free'] },
+              { id: 'fullsun-pastilla-poulet', name: 'Pastilla Poulet', price: 96, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'fullsun-classics',
+            title: 'Classic Mains & Gambas',
+            items: [
+              { id: 'fullsun-gambas-pil-pil', name: 'Gambas Pil Pil', price: 120, isSignature: true, dietary: ['halal', 'gluten-free'] },
+              { id: 'fullsun-emince-boeuf', name: 'Plat Émincé de Bœuf', price: 120, dietary: ['halal'] },
+              { id: 'fullsun-cordon-bleu', name: 'Plat Cordon Bleu', price: 96, dietary: ['halal'] },
+              { id: 'fullsun-emince-poulet', name: 'Plat Émincé de Poulet', price: 90, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'fullsun-pasta',
+            title: 'Pasta',
+            items: [
+              { id: 'fullsun-pasta-bolognaise', name: 'Pasta Bolognaise', price: 96, dietary: ['halal'] },
+              { id: 'fullsun-pasta-carbonara', name: 'Pasta Carbonara', price: 96, dietary: ['halal'] },
+              { id: 'fullsun-pasta-poulet', name: 'Pasta Poulet', price: 90, dietary: ['halal'] },
+              { id: 'fullsun-pasta-veg', name: 'Pasta Végétarienne', price: 84, dietary: ['halal', 'vegetarian'] },
+              { id: 'fullsun-pasta-napolitaine', name: 'Pasta Napolitaine', price: 78, dietary: ['halal', 'vegetarian'] }
+            ]
+          },
+          {
+            id: 'fullsun-pizzas',
+            title: 'Pizzas',
+            items: [
+              { id: 'fullsun-pizza-signature', name: 'Pizza Full Sun', price: 108, isSignature: true, dietary: ['halal'] },
+              { id: 'fullsun-pizza-4fromages', name: 'Pizza 4 Fromages', price: 90, dietary: ['halal', 'vegetarian'] },
+              { id: 'fullsun-pizza-pepperoni', name: 'Pizza Pepperoni', price: 90, dietary: ['halal'] },
+              { id: 'fullsun-pizza-veg', name: 'Pizza Végétarienne', price: 84, dietary: ['halal', 'vegetarian'] }
+            ]
+          },
+          {
+            id: 'fullsun-tacos',
+            title: 'French Tacos',
+            items: [
+              { id: 'fullsun-tacos-signature', name: 'Tacos The Full Sun', price: 108, isSignature: true, dietary: ['halal'] },
+              { id: 'fullsun-tacos-mixte', name: 'Tacos Mixte', price: 72, dietary: ['halal'] },
+              { id: 'fullsun-tacos-kefta', name: 'Tacos Viande Hachée', price: 66, dietary: ['halal'] },
+              { id: 'fullsun-tacos-nuggets', name: 'Tacos Nuggets', price: 66, dietary: ['halal'] },
+              { id: 'fullsun-tacos-poulet', name: 'Tacos Poulet', price: 60, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'fullsun-drinks',
+            title: 'Coffee, Mocktails & Soft Drinks',
+            items: [
+              { id: 'fullsun-milkshakes', name: 'Milkshakes', price: 54, dietary: ['halal', 'vegetarian'] },
+              { id: 'fullsun-mojito', name: 'Mojitos / Piña Colada (Alcohol-Free)', price: 54, dietary: ['halal', 'vegan'] },
+              { id: 'fullsun-nespresso', name: 'Nespresso / Cappuccino', price: 30, dietary: ['halal', 'vegetarian'] },
+              { id: 'fullsun-mint-tea', name: 'Thé à la Menthe / Café au Lait', price: 24, dietary: ['halal', 'vegetarian'] },
+              { id: 'fullsun-sodas', name: 'Sodas', price: 24, dietary: ['halal', 'vegan'] },
+              { id: 'fullsun-water', name: 'Eau Minérale (50cl)', price: 18, dietary: ['halal', 'vegan', 'gluten-free'] }
             ]
           }
         ]
@@ -1519,7 +1577,124 @@ export const ouarzazateEat: EatListing[] = [
         state: 'verified'
       }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.7, maxRating: 5, reviewCount: 2400, url: 'https://maps.google.com/maps/search/the+full+sun/data=!4m2!3m1!1s0xdbb11af5c33d9d1:0x1dd6d72562b6f877' },
+        { source: 'Restaurant Guru', rating: 5.0, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'fs-oua-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-24',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Hospitality', 'Moroccan Food', 'Value'],
+          text: "Le meilleur restaurant à Ouarzazate ! Accueil chaleureux, tous les plats sont savoureux ! Allez y sans hésiter."
+        },
+        {
+          id: 'fs-oua-rev-2',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-08-23',
+          source: 'Tripadvisor',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Consistency', 'Staff'],
+          text: "Nous avons mangé plusieurs fois cette semaine dans ce restaurant, la nourriture est très bonne et le service irréprochable avec un personnel très souriant."
+        },
+        {
+          id: 'fs-oua-rev-3',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-13',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Burgers', 'International', 'Quality'],
+          text: "Ordered the burger and to our surprise it was one of the better burgers we have eaten in any country!"
+        },
+        {
+          id: 'fs-oua-rev-4',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-19',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Pasta', 'Salad', 'Western Dishes'],
+          text: "We had a fantastic dinner at The Full Sun Restaurant and can highly recommend it. We had a Niçoise salad, vegetarian Bolognese spaghetti, and another pasta dish — everything was fresh, perfectly seasoned, and beautifully prepared. Among the best Western meals I've had here."
+        },
+        {
+          id: 'fs-oua-rev-5',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-03',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Hospitality', 'Staff'],
+          text: "Our waiter was incredibly friendly, attentive, and made us feel very welcome throughout the evening."
+        },
+        {
+          id: 'fs-oua-rev-6',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-29',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Pizza', 'Thin Crust', 'French Review'],
+          text: "Nourriture vraiment délicieuse, pizza pâte fine exceptionnelle, avec une carte variée et de très bonnes options."
+        },
+        {
+          id: 'fs-oua-rev-7',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-04',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Terrace', 'View', 'Cleanliness'],
+          text: "Beautiful view kissed by sunshine, with indoor, outdoor terrace, and veranda seating. Restaurant propre, aimable, je recommande !"
+        },
+        {
+          id: 'fs-oua-rev-8',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-11',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Hospitality', 'Service', 'Convivial'],
+          text: "Service et cuisine excellents, très convivial avec un accueil chaleureux et une équipe souriante."
+        },
+        {
+          id: 'fs-oua-rev-9',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-09-28',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Fresh Juices', 'Mint Tea', 'Credit Card'],
+          text: "Outdoor terrace with views of the city and Atlas Mountains, delicious and healthy food options, fresh juices, refreshing mint tea, generous portions, reasonable prices, and credit card payments accepted."
+        },
+        {
+          id: 'fs-oua-rev-10',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-10-09',
+          source: 'Tripadvisor',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Tagine', 'Friday Couscous', 'Family Friendly'],
+          text: "Popular stop on Avenue Moulay Rachid near the Ibis Hotel blending traditional Moroccan tagines, Friday couscous, and pastillas with homemade pizzas, burgers, and pastas."
+        }
+      ]
+    }
   },
 
   {
@@ -2515,7 +2690,7 @@ export const ouarzazateEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-12-12',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
           {
@@ -2532,21 +2707,24 @@ export const ouarzazateEat: EatListing[] = [
             id: 'italian-moroccan-mains',
             title: 'Pastas, Tagines & Bistro Plates',
             titleEn: 'Pastas, Tagines & Bistro Plates',
-            description: 'Fair-priced Italian pastas, burgers, fresh salads, and traditional clay-pot tagines.',
+            description: 'Indicative cafe-bistro plates (typical meal spend 90–150 MAD per person; mains ~50–90 MAD).',
             items: [
               { id: 'terrasse-alfredo-penne', name: 'Alfredo Penne Pasta', nameEn: 'Creamy Chicken & Mushroom Alfredo Penne', translations: { ar: 'بيني باستا ألفريدو بالدجاج', en: 'Creamy Chicken & Mushroom Alfredo Penne', es: 'Penne Alfredo con Pollo y Champiñones', de: 'Penne Alfredo mit Hähnchen & Pilzen' }, description: 'Penne pasta coated in rich garlic parmesan cream with grilled chicken strips.', price: 65, isSignature: true, dietary: ['halal'] },
               { id: 'terrasse-tagine', name: 'Traditional Chicken or Beef Tagine', nameEn: 'Traditional Moroccan Tagine', translations: { ar: 'طاجين مغربي تقليدي', en: 'Traditional Moroccan Tagine', es: 'Tajín Marroquí Tradicional', de: 'Traditionelle Marokkanische Tajine' }, description: 'Slow-simmered clay-pot tagine with olives, seasonal vegetables, and warm bread.', price: 75, dietary: ['halal', 'gluten-free'] },
-              { id: 'terrasse-burger-salad', name: 'La Terrasse Burger & Crispy Fries', nameEn: 'Grilled Bistro Burger & Fries', translations: { ar: 'برغر لا تيراس مع البطاطس', en: 'Grilled Bistro Burger & Fries', es: 'Hamburguesa La Terrasse con Patatas', de: 'La Terrasse Burger mit Pommes' }, description: 'Seared beef or chicken patty on toasted brioche with cheddar, greens, and fries.', price: 60, dietary: ['halal'] }
+              { id: 'terrasse-burger-salad', name: 'La Terrasse Burger & Crispy Fries', nameEn: 'Grilled Bistro Burger & Fries', translations: { ar: 'برغر لا تيراس مع البطاطس', en: 'Grilled Bistro Burger & Fries', es: 'Hamburguesa La Terrasse con Patatas', de: 'La Terrasse Burger mit Pommes' }, description: 'Seared beef or chicken patty on toasted brioche with cheddar, greens, and fries.', price: 60, dietary: ['halal'] },
+              { id: 'terrasse-salad-starters', name: 'Moroccan & Mediterranean Salads', nameEn: 'Fresh Starter Salads', description: 'Seasonal vegetable salads, olives, and light starters.', price: 50, portionNotes: 'Indicative price (~40–60 MAD range online); confirm on site.', dietary: ['halal', 'vegetarian'] },
+              { id: 'terrasse-pizza-panini', name: 'Pizzas, Paninis & Light Grills', nameEn: 'Casual Pizzas & Grilled Plates', description: 'Classic cafe pizzas, paninis, and grilled chicken plates.', price: 70, portionNotes: 'Indicative price (~50–90 MAD range online); confirm on site.', dietary: ['halal'] }
             ]
           },
           {
             id: 'shakes-mocktails-coffee',
             title: 'Avocado Shakes, Mocktails & Espresso',
             titleEn: 'Avocado Shakes, Mocktails & Espresso',
-            description: 'Freshly blended Moroccan avocado shakes, iced coffees, and fruit mocktails.',
+            description: 'Freshly blended Moroccan avocado shakes, iced coffees, and fruit mocktails (drinks ~15–35 MAD).',
             items: [
               { id: 'terrasse-avocado-shake', name: 'Fresh Avocado Almond Shake', nameEn: 'Avocado, Date & Almond Smoothie', localName: "Zaâzaâ / Jus d'Avocat", translations: { ar: 'عصير الأفوكادو باللوز والتمر', en: 'Avocado, Date & Almond Smoothie', es: 'Batido de Aguacate y Almendras', de: 'Avocado-Mandel-Shake' }, description: 'Thick, creamy Moroccan avocado shake topped with roasted almonds and sweet dates.', price: 28, isSignature: true, dietary: ['halal', 'vegetarian', 'gluten-free'] },
-              { id: 'terrasse-espresso-mocktail', name: 'Double Espresso / Virgin Mojito', nameEn: 'Double Espresso or Fresh Mint Mojito', translations: { ar: 'إسبريسو مزدوج أو موهيتو منعش', en: 'Double Espresso or Fresh Mint Mojito', es: 'Espresso Doble o Mojito Sin Alcohol', de: 'Doppelter Espresso oder Virgin Mojito' }, description: 'Italian roast espresso (18 MAD) or chilled lime-mint mocktail (30 MAD).', price: 25, dietary: ['halal', 'vegan', 'gluten-free'] }
+              { id: 'terrasse-espresso-mocktail', name: 'Double Espresso / Virgin Mojito', nameEn: 'Double Espresso or Fresh Mint Mojito', translations: { ar: 'إسبريسو مزدوج أو موهيتو منعش', en: 'Double Espresso or Fresh Mint Mojito', es: 'Espresso Doble o Mojito Sin Alcohol', de: 'Doppelter Espresso oder Virgin Mojito' }, description: 'Italian roast espresso (18 MAD) or chilled lime-mint mocktail (30 MAD).', price: 25, dietary: ['halal', 'vegan', 'gluten-free'] },
+              { id: 'terrasse-mint-tea-juice', name: 'Moroccan Mint Tea & Fresh Orange Juice', nameEn: 'Mint Tea & Fresh Citrus Juice', description: 'Classic hot mint tea or freshly squeezed orange juice.', price: 20, portionNotes: 'Indicative price (~15–35 MAD drink range online).', dietary: ['halal', 'vegan', 'gluten-free'] }
             ]
           }
         ]

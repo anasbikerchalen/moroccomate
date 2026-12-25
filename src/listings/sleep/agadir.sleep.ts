@@ -2996,17 +2996,18 @@ export const agadirSleep: SleepListing[] = [
     ],
     menu: {
       currency: 'MAD',
-      lastUpdated: 'Verified Property Outlets & Price Guide',
+      lastUpdated: '2026-12-25',
       serviceChargeIncluded: true,
       sections: [
         {
           id: 'dominium-table-du-monde',
           title: 'La Table Du Monde — Fine Dining & Breakfast Buffet',
           titleEn: 'La Table Du Monde',
-          description: 'Flagship gourmet restaurant showcasing Moroccan ingredients, Atlantic seafood, fine cuts, and international fusion',
+          description: 'Flagship gourmet restaurant showcasing Moroccan ingredients, Atlantic seafood, fine cuts, and international fusion (typical dinner ~200–450+ MAD indicative)',
           items: [
             { id: 'dom-breakfast', name: 'Palace Gourmet Breakfast Buffet', price: 0, portionNotes: 'Included in B&B stays or daily breakfast supplement', dietary: ['vegetarian', 'halal'] },
-            { id: 'dom-fusion-mains', name: 'Moroccan & International Fusion Mains (Atlantic Seafood & Grilled Meats)', price: 180, isSignature: true, portionNotes: 'Average casual/dinner meal ~150–200 MAD per person', dietary: ['halal'] },
+            { id: 'dom-starters', name: 'Seasonal Gourmet Starters & Salads', price: 110, portionNotes: 'Indicative fine-dining starter tier; confirm on site.', dietary: ['halal'] },
+            { id: 'dom-fusion-mains', name: 'Moroccan & International Fusion Mains (Atlantic Seafood & Grilled Meats)', price: 240, isSignature: true, portionNotes: 'Indicative La Table du Monde range ~200–450+ MAD per person.', dietary: ['halal'] },
             { id: 'dom-kids-menu', name: 'Dedicated Kids Menu (Pasta, Mini Burgers & Crispy Chicken)', price: 0, portionNotes: 'Available on site', dietary: ['halal'] },
           ],
         },
@@ -3014,10 +3015,12 @@ export const agadirSleep: SleepListing[] = [
           id: 'dominium-cafe',
           title: 'Café Dominium — Coffees, Pastries, Crêpes & Light Bites',
           titleEn: 'Café Dominium',
-          description: 'Warm indoor and terrace café for breakfast sets, afternoon treats, pizzas, and pastas (~150–200 MAD meal average)',
+          description: 'Warm indoor and terrace café for breakfast sets, afternoon treats, pizzas, and pastas (individual items ~30–90 MAD; casual meal ~100–150 MAD)',
           items: [
-            { id: 'dom-coffee-pastries', name: 'Artisanal Coffees, Fresh Juices, Crêpes, Waffles & Pastries', price: 0, isSignature: true, portionNotes: 'À la carte café pricing on site', dietary: ['vegetarian'] },
-            { id: 'dom-cafe-mains', name: 'Pizzas, Fresh Pastas & Grilled Light Mains', price: 165, portionNotes: 'Typical casual meal 150–200 MAD per person', dietary: ['halal'] },
+            { id: 'dom-coffee-tea', name: 'Espresso, Cappuccino & Moroccan Mint Tea', price: 35, portionNotes: 'Indicative café price (~30–90 MAD range).', dietary: ['vegetarian', 'halal'] },
+            { id: 'dom-pastries-crepes', name: 'Artisanal Pastries, Crêpes & Waffles', price: 65, isSignature: true, portionNotes: 'Indicative café price (~30–90 MAD range).', dietary: ['vegetarian', 'halal'] },
+            { id: 'dom-fresh-juices', name: 'Freshly Squeezed Juices & Smoothies', price: 45, portionNotes: 'Indicative café price (~30–90 MAD range).', dietary: ['vegan', 'halal'] },
+            { id: 'dom-cafe-mains', name: 'Pizzas, Fresh Pastas & Grilled Light Mains', price: 130, portionNotes: 'Indicative casual meal 100–150 MAD per person.', dietary: ['halal'] },
           ],
         },
         {
@@ -3026,7 +3029,7 @@ export const agadirSleep: SleepListing[] = [
           titleEn: 'Terrasses & Pool Bar',
           description: 'Dual sunset terraces and poolside mixology bar serving mocktails, cocktails, and refreshments',
           items: [
-            { id: 'dom-mixology', name: 'Specialty Cocktails, Mocktails & Fresh Smoothies', price: 0, portionNotes: 'À la carte poolside bar pricing' },
+            { id: 'dom-mixology', name: 'Specialty Cocktails, Mocktails & Fresh Smoothies', price: 90, portionNotes: 'Indicative poolside bar starting tier; confirm on site.' },
           ],
         },
       ],
@@ -3147,7 +3150,7 @@ export const agadirSleep: SleepListing[] = [
     ],
     menu: {
       currency: 'MAD',
-      lastUpdated: 'Verified Property Dining & Price Range',
+      lastUpdated: '2026-12-25',
       serviceChargeIncluded: true,
       sections: [
         {
@@ -3160,23 +3163,42 @@ export const agadirSleep: SleepListing[] = [
           ],
         },
         {
-          id: 'prestige-alacarte',
-          title: 'À La Carte Restaurant — Moroccan & International',
-          titleEn: 'À La Carte Dining',
-          description: 'Seasonal chef specials pairing traditional Moroccan dishes with European and Mediterranean mains',
+          id: 'prestige-starters',
+          title: 'Appetizers, Briwates & Soups',
+          titleEn: 'Starters & Soups',
+          description: 'Verified à la carte restaurant and lounge prices via yumlo.ma.',
           items: [
-            { id: 'prestige-moroccan', name: 'Traditional Moroccan Tagines & House Specials', price: 160, isSignature: true, portionNotes: 'Typical dining/lounge spend 100–250 MAD per person', dietary: ['halal'] },
-            { id: 'prestige-mediterranean', name: 'Mediterranean & European Grill Selections', price: 180, portionNotes: 'Typical dining/lounge spend 100–250 MAD per person', dietary: ['halal'] },
+            { id: 'prestige-briwates-veg', name: 'Briwates Végétarienne', price: 50, dietary: ['halal', 'vegetarian'] },
+            { id: 'prestige-cigare-fromage', name: 'Cigare au Fromage', price: 50, dietary: ['halal', 'vegetarian'] },
+            { id: 'prestige-briwates-viande', name: 'Briwates de Viande Hachée', price: 65, dietary: ['halal'] },
+            { id: 'prestige-soupe-legumes', name: 'Soupe Crème de Légumes', price: 50, dietary: ['halal', 'vegetarian'] },
+            { id: 'prestige-soupe-volaille', name: 'Soupe Crème de Volaille aux Champignons', price: 75, dietary: ['halal'] },
           ],
         },
         {
-          id: 'prestige-lounge-roomservice',
-          title: 'Lounge Bar & Room Service',
-          titleEn: 'Lounge & Room Service',
-          description: 'Casual bites, refreshments, shisha lounge service, and in-room private dining',
+          id: 'prestige-alacarte',
+          title: 'À La Carte Mains, Burgers & Grills',
+          titleEn: 'Mains & Casual Bites',
+          description: 'Verified prices via yumlo.ma; dine-in, poolside, or room service rates may vary slightly.',
           items: [
-            { id: 'prestige-lounge-bites', name: 'Casual Lounge Snacks, Shisha & Fresh Drinks', price: 120, portionNotes: 'Average spend 100–250 MAD per person' },
-            { id: 'prestige-room-service', name: 'In-Room Dining Selection', price: 0, portionNotes: 'Available during kitchen operating hours' },
+            { id: 'prestige-club-sandwich', name: 'Club Sandwich', price: 95, dietary: ['halal'] },
+            { id: 'prestige-cheeseburger', name: 'Cheese Burger', price: 100, dietary: ['halal'] },
+            { id: 'prestige-escalope', name: 'Escalope de Poulet Valdostana', price: 95, dietary: ['halal'] },
+            { id: 'prestige-emince-boeuf', name: 'Émincé de Bœuf aux Champignons', price: 110, dietary: ['halal'] },
+            { id: 'prestige-entrecote', name: 'Entrecôte de Bœuf au Beurre', price: 120, isSignature: true, dietary: ['halal', 'gluten-free'] },
+            { id: 'prestige-brochettes', name: 'Brochettes de Viande à la Charmoula', price: 145, isSignature: true, dietary: ['halal', 'gluten-free'] },
+          ],
+        },
+        {
+          id: 'prestige-drinks',
+          title: 'Hot & Cold Beverages',
+          titleEn: 'Beverages & Lounge',
+          items: [
+            { id: 'prestige-water', name: 'Mineral Water (Aïn Saïss 33cl–1.5L)', price: 15, portionNotes: '8–20 MAD by bottle size.', dietary: ['halal', 'vegan', 'gluten-free'] },
+            { id: 'prestige-sodas', name: 'Sodas (33cl)', price: 20, dietary: ['halal', 'vegan', 'gluten-free'] },
+            { id: 'prestige-espresso', name: 'Espresso / Café Allongé', price: 25, portionNotes: '23–30 MAD range.', dietary: ['halal', 'vegan', 'gluten-free'] },
+            { id: 'prestige-cappuccino', name: 'Café Crème / Cappuccino / Hot Chocolate', price: 28, portionNotes: '23–35 MAD range.', dietary: ['halal', 'vegetarian'] },
+            { id: 'prestige-teas-juices', name: 'Specialty Teas & Fresh Juices', price: 35, portionNotes: '30–45 MAD range.', dietary: ['halal', 'vegan', 'gluten-free'] },
           ],
         },
       ],
@@ -4933,11 +4955,11 @@ export const agadirSleep: SleepListing[] = [
     pricePerNight: 30,
     lifestyle: 'lean',
     amenities: ['wifi', 'pool', 'ac', 'spa', 'restaurant', 'bar', 'breakfast', 'nightclub', 'elevator', 'room-service', 'parking', 'airport-transfer', '24h-reception', 'halal'],
-    googleRating: 3.2,
+    googleRating: 3.0,
     googleReviewCount: 464,
     tripadvisorRating: 2.4,
     tripadvisorReviewCount: 434,
-    bookingRating: 2.8,
+    bookingRating: 2.9,
     bookingReviewCount: 325,
     hotelguruRating: 2.9,
     hotelguruReviewCount: 464,
@@ -4970,7 +4992,7 @@ export const agadirSleep: SleepListing[] = [
     vibeTags: ['Ultra-Budget', '3-Star', 'Central Transit', 'Two Pools', 'Nightclub'],
     locationSummary: 'Secteur Balnéaire / Rue des Administrations Publiques',
     availabilityText: 'Available tonight',
-    googleMapsUrl: 'https://www.google.com/maps/place/30.42245,-9.60274/@30.42245,-9.60274,17z',
+    googleMapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=30.42245,-9.60274',
     affiliateLinks: { bookingCom: 'https://www.booking.com/hotel/ma/sud-bahia.html' },
     address: 'Rue des Administrations Publiques, Agadir 80000, Morocco',
     paymentMethods: ['card', 'cash'],
@@ -5024,7 +5046,99 @@ export const agadirSleep: SleepListing[] = [
     bestDishes: [
       'Traditional Moroccan Tagine (Evening Service)',
     ],
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        {
+          source: 'Google Maps',
+          rating: 3.0,
+          maxRating: 5,
+          reviewCount: 464,
+          url: 'https://www.google.com/maps/search/?api=1&query=Sud+Bahia+Agadir'
+        },
+        {
+          source: 'Tripadvisor',
+          rating: 2.4,
+          maxRating: 5,
+          reviewCount: 434,
+          url: 'https://www.tripadvisor.com/Search?q=Sud+Bahia+Agadir'
+        },
+        {
+          source: 'Booking.com',
+          rating: 5.8,
+          maxRating: 10,
+          reviewCount: 325,
+          url: 'https://www.booking.com/hotel/ma/sud-bahia.html'
+        }
+      ],
+      reviews: [
+        {
+          id: 'sud-bahia-rev-1',
+          author: 'Booking.com Guest',
+          gender: 'other',
+          postedDate: '2026-08-14',
+          source: 'Booking.com',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Location', 'Beach Access', 'Value'],
+          text: 'Good hotel stay. It was nice, close to the beach, shops, and local transport. Will stay again.'
+        },
+        {
+          id: 'sud-bahia-rev-2',
+          author: 'Booking.com Guest',
+          gender: 'other',
+          postedDate: '2026-07-22',
+          source: 'Booking.com',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Staff', 'Hospitality'],
+          text: "The people who worked there were very nice! The staff's friendliness and availability is the highlight of the hotel."
+        },
+        {
+          id: 'sud-bahia-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-06-18',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Pool'],
+          text: 'The pool was probably the only nice thing.'
+        },
+        {
+          id: 'sud-bahia-rev-4',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-05-09',
+          source: 'Tripadvisor',
+          rating: 1,
+          sentiment: 'bad',
+          tags: ['Cleanliness', 'Rooms', 'Maintenance'],
+          text: 'The hotel is very outdated and dirty, the shower curtain was full of mould, rusty bathroom, bedding had holes and stains, and there is an awful smell throughout the hotel.'
+        },
+        {
+          id: 'sud-bahia-rev-5',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-04-02',
+          source: 'Tripadvisor',
+          rating: 1,
+          sentiment: 'bad',
+          tags: ['Wi-Fi', 'Renovation'],
+          text: "Nightmarish. Hotel in great need of renovation, it's a return to the 80s. No Wi-Fi in the rooms so you have to stay in the common areas near the front desk."
+        },
+        {
+          id: 'sud-bahia-rev-6',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-03-11',
+          source: 'Tripadvisor',
+          rating: 2,
+          sentiment: 'bad',
+          tags: ['Noise', 'Breakfast', 'Facilities'],
+          text: 'Old hotel, worn out, with poor facilities and noisy at night up to 2:00 am. Does not deserve 3 stars. Basic breakfast with limited portions.'
+        }
+      ]
+    },
     hasHeatedPool: null,
     hasAirportTransfer: true,
     acceptsCmiCard: null,

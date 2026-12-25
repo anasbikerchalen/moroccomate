@@ -541,7 +541,35 @@ export const marrakechShops: ShopListing[] = [
     googleReviewCount: 940,
     reviewSummary:
       'An institution among Marrakech antique shops and a premier source for serious collectors and interior designers.',
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.5, maxRating: 5, reviewCount: 150 }
+      ],
+      reviews: [
+        {
+          id: 'mb-mar-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-15',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Zero Pressure', 'Design', 'Curated Treasures'],
+          text: "With all the stories of hard selling in the souks, this was the most incredible experience. An absolute cave of gorgeous treasures and a delightful team that left you to peruse without pressure."
+        },
+        {
+          id: 'mb-mar-rev-2',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-10-03',
+          source: 'Wanderlog',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Fixed Price', 'Atmosphere', 'Markup'],
+          text: "Great escape from the madness of the souk with no need to bargain, though showroom markups can be high compared to wholesale stalls."
+        }
+      ]
+    },
     faqs: []
   },
   {
@@ -1079,7 +1107,35 @@ export const marrakechShops: ShopListing[] = [
     ],
     googleRating: 4.1,
     googleReviewCount: 2950,
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 3.7, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'ata-mar-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-06',
+          source: 'Google Maps',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Wholesale Prices', 'Bulk Buying', 'Selection'],
+          text: "Great prices for buying in bulk, wide aisles, and a large selection of groceries and household goods including an alcohol section."
+        },
+        {
+          id: 'ata-mar-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-07',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Crowds', 'Checkout Queues', 'Weekends'],
+          text: "Can get crowded, especially during peak hours or weekends, with long checkout queues."
+        }
+      ]
+    },
     faqs: []
   },
   {

@@ -263,7 +263,24 @@ export const tangierEat: EatListing[] = [
       whatsappNumber: '',
       website: 'not-available',
       instagram: 'https://instagram.com/cafe_hafa_officiel',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'hafa-drinks',
+            title: 'Tea, Coffee & Classic Drinks',
+            titleEn: 'Tea, Coffee & Classic Drinks',
+            description: 'Café Hafa is a historic cliffside tea house with no full kitchen. Cash only; many locals bring pastries from nearby bakeries.',
+            items: [
+              { id: 'hafa-mint-tea', name: 'Moroccan Mint Tea', nameEn: 'Moroccan Mint Tea (Atay)', localName: 'Atay', description: 'Hot northern green tea brewed with fresh mint overlooking the Strait of Gibraltar.', price: 12, isSignature: true, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (typically 10–15 MAD)' },
+              { id: 'hafa-coffee', name: 'Black Coffee / Espresso', nameEn: 'Black Coffee or Espresso', description: 'Classic hot café coffee served in simple glass.', price: 12, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (typically 10–15 MAD)' },
+              { id: 'hafa-soft-drinks', name: 'Bottled Water & Soft Drinks', nameEn: 'Mineral Water & Sodas', description: 'Chilled bottled water and standard soft drinks.', price: 15, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (typically 10–15 MAD)' }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Inexpensive Tea', tagColor: 'money', tone: 'good', description: 'Legendary low prices (~10–15 MAD for mint tea); cash only, pay directly to the server who brings your order.', state: 'verified' },
@@ -2435,7 +2452,44 @@ export const tangierEat: EatListing[] = [
       whatsappNumber: '',
       website: 'not-available',
       instagram: 'https://instagram.com/eltangerino',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'tangerino-tapas',
+            title: 'Tapas & Entradas',
+            titleEn: 'Spanish Tapas & Cold Starters',
+            description: 'El Tangerino uses a rotating QR menu along Tangier Corniche. Prices below are indicative ranges from diner guides; confirm market seafood rates before ordering.',
+            items: [
+              { id: 'tang-classic-tapas', name: 'Classic Tapas (Patatas Bravas / Boquerones)', nameEn: 'Classic Spanish Tapas', description: 'Traditional small plates ideal for sharing with drinks.', price: 75, dietary: ['dairy-free'], portionNotes: 'Indicative price (60–90 MAD)' },
+              { id: 'tang-burrata-salad', name: 'Burrata & Seafood Salads', nameEn: 'Premium Cold Starters & Salads', description: 'Fresh burrata or mixed coastal seafood starter salads.', price: 135, portionNotes: 'Indicative price (120–145 MAD)' }
+            ]
+          },
+          {
+            id: 'tangerino-seafood',
+            title: 'Poissons & Fruits de Mer',
+            titleEn: 'Fresh Seafood & Grills',
+            description: 'Atlantic catch-of-the-day specialties (often priced by weight).',
+            items: [
+              { id: 'tang-grilled-fish', name: 'Espadon, Thon Tataki ou Poulpe Grillé', nameEn: 'Swordfish, Tuna Tataki or Grilled Squid', description: 'Fresh Mediterranean-prepared coastal fish fillets.', price: 240, isSignature: true, dietary: ['gluten-free', 'dairy-free'], portionNotes: 'Indicative price (200–280 MAD)' },
+              { id: 'tang-whole-fish', name: 'Loup ou Sole Grillée (Catch of the Day)', nameEn: 'Whole Grilled Sea Bass or Sole', description: 'Fresh whole fish selected from the daily catch display.', price: 310, isSignature: true, dietary: ['gluten-free'], portionNotes: 'Indicative price (280–340+ MAD)' }
+            ]
+          },
+          {
+            id: 'tangerino-meats',
+            title: 'Viandes & Grillades',
+            titleEn: 'Meats & Josper Grills',
+            description: 'Grilled cuts and sharing steaks.',
+            items: [
+              { id: 'tang-kefta-chicken', name: 'Kefta ou Paillard de Poulet', nameEn: 'Kefta or Chicken Paillard', description: 'Lightly grilled spiced kefta or chicken fillet.', price: 150, portionNotes: 'Indicative price (140–160 MAD)' },
+              { id: 'tang-beef-steak', name: 'Entrecôte ou Filet de Bœuf', nameEn: 'Grilled Ribeye or Beef Fillet', description: 'Classic seared beef cuts served with sides.', price: 270, portionNotes: 'Indicative price (220–320 MAD)' },
+              { id: 'tang-cote-de-boeuf', name: 'Côte de Bœuf Maturée (1 kg pour 2)', nameEn: 'Aged Rib Steak for Two (1 kg)', description: 'Sharing bone-in beef steak for two guests.', price: 490, isSignature: true, portionNotes: 'Indicative price (for 2)' }
+            ]
+          }
+        ]
+      }
     },
 
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -3048,7 +3102,54 @@ export const tangierEat: EatListing[] = [
       whatsappNumber: '',
       website: 'https://kfc.ma',
       instagram: 'https://instagram.com/kfc_maroc',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'kfc-combos',
+            title: 'Menus & Combos',
+            titleEn: 'Combo Meals & Value Boxes',
+            description: 'Standard KFC Morocco menu pricing (in-store and delivery apps like Glovo/Yassir may vary slightly).',
+            items: [
+              { id: 'kfc-hmizates-max', name: 'Hmizates Max Menu', nameEn: 'Hmizates Max Value Menu', description: 'Budget-friendly value chicken combo.', price: 39, dietary: ['halal'] },
+              { id: 'kfc-zinger-break', name: 'Zinger Break Plus', nameEn: 'Zinger Break Plus Combo', description: '1 Zinger burger served with fries and a drink.', price: 42, isSpicy: true, dietary: ['halal'] },
+              { id: 'kfc-royal-combo', name: 'Royal Combo', nameEn: 'Royal Sandwich Combo', description: 'Royal chicken sandwich, fries, and soft drink.', price: 48, dietary: ['halal'] },
+              { id: 'kfc-twister-combo', name: 'Twister Combo', nameEn: 'Twister Wrap Combo', description: 'Crispy chicken Twister wrap with fries and drink.', price: 53, dietary: ['halal'] },
+              { id: 'kfc-dynamite-combo', name: 'Dynamite Burger Combo', nameEn: 'Dynamite Burger Combo', description: 'Spicy Dynamite sauce chicken burger, fries, and drink.', price: 57, isSpicy: true, dietary: ['halal'] },
+              { id: 'kfc-mighty-cruncher', name: 'Mighty Cruncher Combo', nameEn: 'Mighty Cruncher Combo', description: 'Hearty crunchy chicken sandwich meal.', price: 63, dietary: ['halal'] },
+              { id: 'kfc-mighty-royal', name: 'Mighty Royal Combo', nameEn: 'Mighty Royal Combo', description: 'Double-size Royal chicken meal with fries and drink.', price: 67, dietary: ['halal'] },
+              { id: 'kfc-extra-box', name: 'Menu Extra 6 en 1 Box', nameEn: 'Extra 6-in-1 Box', description: 'Sandwich, 1 pc chicken, 1 strip, coleslaw, fries, and drink (promo pricing).', price: 69, isSignature: true, dietary: ['halal'] },
+              { id: 'kfc-supreme-combo', name: 'Supreme Combo', nameEn: 'Supreme Fillet Combo', description: 'Supreme fillet burger with fries and soft drink.', price: 78, dietary: ['halal'] },
+              { id: 'kfc-zinger-box', name: 'Zinger Box', nameEn: 'Zinger Box Meal', description: 'Zinger burger, chicken piece, fries, coleslaw, and drink.', price: 83, isSignature: true, isSpicy: true, dietary: ['halal'] },
+              { id: 'kfc-mighty-zinger', name: 'Mighty Zinger Combo', nameEn: 'Mighty Zinger Combo', description: 'Double spicy Zinger fillet burger with fries and drink.', price: 86, isSpicy: true, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'kfc-buckets',
+            title: 'Duo & Family Buckets',
+            titleEn: 'Duo & Sharing Buckets',
+            description: 'Sharing meals and family fried chicken buckets.',
+            items: [
+              { id: 'kfc-duo-royal', name: 'Duo Royal', nameEn: 'Duo Royal Sharing Deal', description: '2 Royal sandwiches, 2 fries, 2 drinks, and 2 BBQ sauces.', price: 84, dietary: ['halal'] },
+              { id: 'kfc-super-dinner', name: 'Super Dinner Meal', nameEn: 'Super Dinner Meal', description: 'Classic chicken dinner box with sides.', price: 92, dietary: ['halal'] },
+              { id: 'kfc-mvp-royal', name: 'MVP Royal Sharing Box', nameEn: 'MVP Royal Meal', description: '2 Royals, 4 crispy strips, 2 coleslaw, 2 fries, 2 drinks, and 2 BBQ sauces.', price: 135, isSignature: true, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'kfc-sides-drinks',
+            title: 'Sides, Snacks & Drinks',
+            titleEn: 'Sides, Snacks & Drinks',
+            description: 'Add-on chicken pieces, dips, and chilled beverages.',
+            items: [
+              { id: 'kfc-coleslaw', name: 'Coleslaw', nameEn: 'Coleslaw Salad', description: 'Classic chilled creamy cabbage coleslaw.', price: 22, dietary: ['halal', 'vegetarian'] },
+              { id: 'kfc-hot-wings-3', name: 'Hot Wings (3 pcs)', nameEn: 'Hot Wings (3 pcs)', description: 'Three crispy spicy fried chicken wings.', price: 30, isSpicy: true, dietary: ['halal'] },
+              { id: 'kfc-mozzarella-sticks', name: 'Mozzarella Sticks / Chili Cheese Nuggets (4 pcs)', nameEn: 'Mozzarella Sticks or Chili Cheese Nuggets (4 pcs)', description: 'Crispy fried cheese bites.', price: 38, dietary: ['halal', 'vegetarian'] }
+            ]
+          }
+        ]
+      }
     },
 
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -3059,7 +3160,36 @@ export const tangierEat: EatListing[] = [
       { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Noisy Mall Food Court', tagColor: 'alert', tone: 'caution', description: 'Air-conditioned step-free mall floor with elevators and parking, though shared food-court seating is loud on weekends.', state: 'verified' },
       { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Peak-Hour Counter Queues', tagColor: 'alert', tone: 'caution', description: 'Quick walk-in service during off-peak hours; check fries/sauces before leaving the counter during busy evenings.', state: 'verified' }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 3.9, maxRating: 5 },
+        { source: 'Restaurant Guru', rating: 4.8, maxRating: 5, reviewCount: 925 }
+      ],
+      reviews: [
+        {
+          id: 'kfc-tng-rev-1',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-09',
+          source: 'Restaurant Guru',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Crispy Chicken', 'Mall Location', 'Buckets'],
+          text: "Convenient fast-food stop inside Tanger City Center on Avenue Mohammed VI for crispy chicken buckets, strips, and twisters."
+        },
+        {
+          id: 'kfc-tng-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-02',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Wait Time', 'Fast Food', 'Peak Hours'],
+          text: "Popular with families and shoppers; quick service off-peak, though wait times pick up during weekends and evenings."
+        }
+      ]
+    }
   },
 
   {

@@ -2426,7 +2426,35 @@ export const meknesEat: EatListing[] = [
       whatsappNumber: '+212662187441',
       website: 'not-available',
       instagram: 'not-available',
-      menu: { currency: 'MAD', lastUpdated: '2026-01-01', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'baraka-starters',
+            title: 'Salades & Entrées',
+            titleEn: 'Moroccan Salads & Starters',
+            description: 'Verified starter prices from noma.ma (cash only; small family-run medina kitchen).',
+            items: [
+              { id: 'baraka-taktouka', name: 'Taktouka', nameEn: 'Taktouka (Pepper & Tomato Salad)', description: 'Slow-cooked roasted green pepper and sweet tomato salad.', price: 30, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'baraka-zaalouk', name: 'Zaalouk', nameEn: 'Zaalouk (Eggplant & Tomato Salad)', description: 'Warm spiced roasted eggplant and tomato dip.', price: 30, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] }
+            ]
+          },
+          {
+            id: 'baraka-mains',
+            title: 'Tajines, Couscous & Pastilla',
+            titleEn: 'Berber Tagines, Couscous & Pastilla',
+            description: 'Typical mains cost 50–95 MAD; confirm daily home-cooked dishes when seated.',
+            items: [
+              { id: 'baraka-veg-tagine', name: 'Vegetarian Tagine', nameEn: 'Vegetarian Tagine', description: 'Homestyle seasonal vegetables slow-cooked with Moroccan spices.', price: 65, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (range 20–95 MAD)' },
+              { id: 'baraka-camel-tagine', name: 'Camel Meat Tagine', nameEn: 'Traditional Camel Tagine', description: 'Signature Berber specialty slow-cooked until tender.', price: 90, isSignature: true, dietary: ['halal', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (confirm availability)' },
+              { id: 'baraka-couscous', name: 'Royal Berber Couscous', nameEn: 'Berber or Vegetarian Couscous', description: 'Steamed fluffy couscous served with seasonal vegetables and savory broth.', price: 75, dietary: ['halal'], portionNotes: 'Indicative price' },
+              { id: 'baraka-pastilla', name: 'Traditional Pastilla', nameEn: 'Sweet & Savory Moroccan Pastilla', description: 'Crispy phyllo pie filled with aromatic spiced filling.', price: 85, dietary: ['halal'], portionNotes: 'Indicative price' }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Home-Kitchen Pricing', tagColor: 'money', tone: 'good', description: 'Transparent medina pricing (~90–140 MAD/person); cash only.', state: 'verified' },

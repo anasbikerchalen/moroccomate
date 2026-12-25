@@ -45,7 +45,18 @@ import {
   DollarSign,
   Layers,
   ThermometerSun,
-  Bike
+  Bike,
+  Trees,
+  Music,
+  ParkingCircle,
+  Wine,
+  ConciergeBell,
+  ArrowUpDown,
+  Anchor,
+  Flag,
+  Castle,
+  Trophy,
+  Bus
 } from 'lucide-react';
 
 interface StayIconProps {
@@ -234,8 +245,19 @@ export const StayIcon: React.FC<StayIconProps> = ({ name, className = 'w-5 h-5',
       return <Waves size={size} className={className} />;
 
     case 'garden':
+    case 'garden-view':
     case 'oasis':
       return <Palmtree size={size} className={className} />;
+
+    case 'park':
+    case 'nature':
+      return <Trees size={size} className={className} />;
+
+    case 'pool-view':
+      return <Waves size={size} className={className} />;
+
+    case 'balcony':
+      return <Sun size={size} className={className} />;
 
     case 'campfire':
       return <Flame size={size} className={className} />;
@@ -368,8 +390,41 @@ export const StayIcon: React.FC<StayIconProps> = ({ name, className = 'w-5 h-5',
       return <Luggage size={size} className={className} />;
 
     case 'airport-shuttle':
+    case 'airport-transfer':
     case 'transfer':
       return <Plane size={size} className={className} />;
+
+    case 'parking':
+      return <ParkingCircle size={size} className={className} />;
+
+    case 'elevator':
+      return <ArrowUpDown size={size} className={className} />;
+
+    case 'room-service':
+      return <ConciergeBell size={size} className={className} />;
+
+    case 'bar':
+      return <Wine size={size} className={className} />;
+
+    case 'nightclub':
+    case 'entertainment':
+      return <Music size={size} className={className} />;
+
+    case 'halal':
+      return <ShieldCheck size={size} className={className} />;
+
+    case 'golf':
+      return <Flag size={size} className={className} />;
+
+    case 'sport':
+    case 'sports':
+      return <Trophy size={size} className={className} />;
+
+    case 'surf':
+      return <Waves size={size} className={className} />;
+
+    case 'marina':
+      return <Anchor size={size} className={className} />;
 
     case 'guided-tours':
     case 'tour':
@@ -431,9 +486,44 @@ export const StayIcon: React.FC<StayIconProps> = ({ name, className = 'w-5 h-5',
         </svg>
       );
 
+    case 'mosque':
+      return (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+        >
+          <path d="M12 2v2" />
+          <path d="M7 11c0-3.2 2.2-6 5-7 2.8 1 5 3.8 5 7" />
+          <path d="M4 11h16v10H4z" />
+          <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+        </svg>
+      );
+
+    case 'castle':
+    case 'gate':
+      return <Castle size={size} className={className} />;
+
+    case 'museum':
+    case 'building':
+      return <Landmark size={size} className={className} />;
+
+    case 'shopping':
+      return <Store size={size} className={className} />;
+
     case 'taxi':
     case 'taxi-station':
       return <Car size={size} className={className} />;
+
+    case 'transport':
+    case 'bus':
+      return <Bus size={size} className={className} />;
 
     case 'train':
     case 'train-station':
@@ -454,6 +544,7 @@ export const StayIcon: React.FC<StayIconProps> = ({ name, className = 'w-5 h-5',
     case 'late-arrivals':
     case 'host':
     case 'reception-24h':
+    case '24h-reception':
       return <UserCheck size={size} className={className} />;
 
     case 'payment':

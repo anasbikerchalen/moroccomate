@@ -18,6 +18,7 @@ import { cityMap } from '../data/cities';
 import type { AppLanguage } from '../utils/localeRouting';
 import { getPlaceUiCopy, localizeCityName } from '../data/placeUiI18n';
 import { isOtaBookingUrl } from '../utils/stayAffiliate';
+import { buildDirectionsUrl } from '../utils/mapsUrls';
 
 // ---------------------------------------------------------------
 // Property type mapping (old AccommodationType → template PropertyType)
@@ -734,7 +735,13 @@ export function adaptToStayListing(listing: any, lang: AppLanguage = 'en'): Stay
       exact_address: listing?.address || `${listing?.neighborhood || 'Medina'}, ${cityName}`,
       latitude: coordinates.lat,
       longitude: coordinates.lng,
-      directions_url: listing?.googleMapsUrl || undefined,
+      directions_url: buildDirectionsUrl({
+        googleMapsUrl: listing?.googleMapsUrl,
+        lat: coordinates.lat,
+        lng: coordinates.lng,
+        googlePlaceId: listing?.googlePlaceId,
+        query: `${listing?.name || ''} ${cityName} Morocco`,
+      }),
       directions_label: ui.hero.getDirections
     },
     walking_distance: walking,

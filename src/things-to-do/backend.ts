@@ -13,6 +13,7 @@
  */
 
 import type { ThingToDoListing, CityId } from '../listings/types';
+import { buildDirectionsUrl } from '../utils/mapsUrls';
 import type {
   ActivityListing,
   ActivityQueryFilters,
@@ -561,9 +562,13 @@ export function toActivityListing(t: ThingToDoListing): ActivityListing {
     coordinates: t.coordinates || undefined,
     latitude: t.coordinates?.lat,
     longitude: t.coordinates?.lng,
-    directions_url: t.coordinates
-      ? `https://www.google.com/maps/search/?api=1&query=${t.coordinates.lat},${t.coordinates.lng}`
-      : t.googleMapsUrl,
+    directions_url: buildDirectionsUrl({
+      googleMapsUrl: t.googleMapsUrl,
+      lat: t.coordinates?.lat,
+      lng: t.coordinates?.lng,
+      googlePlaceId: t.googlePlaceId,
+      query: `${t.name} ${t.city} Morocco`,
+    }),
     googlePlaceId: t.googlePlaceId,
 
     // Duration

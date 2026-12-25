@@ -26,7 +26,8 @@
   "redirects": [
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
     { "source": "/terms-of-use", "destination": "/terms", "permanent": true },
-    { "source": "/finder/tanger/:path*", "destination": "/finder/tangier/:path*", "permanent": true }
+    { "source": "/finder/tanger/:path*", "destination": "/finder/tangier/:path*", "permanent": true },
+    { "source": "/place/merzouga/sleep/kam-kam-dunes-2", "destination": "/place/merzouga/sleep/kam-kam-dunes", "permanent": true }
   ],
   "rewrites": [
     {

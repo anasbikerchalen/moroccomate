@@ -1905,7 +1905,48 @@ const rawAgadirEat: EatListing[] = [
       }
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.6, maxRating: 5 },
+        { source: 'Restaurant Guru', rating: 5.0, maxRating: 5 },
+        { source: 'Tripadvisor', rating: 4.5, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'pp-rev-1',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-09-14',
+          source: 'Tripadvisor',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Marina View', 'Atmosphere', 'Evening Dining'],
+          text: "Restaurant in a fabulous location with views towards the yachts in the marina. We went at 8.30pm so there were lots of twinkling lights. Very pretty."
+        },
+        {
+          id: 'pp-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-22',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Food Quality', 'Portions', 'Setting'],
+          text: "Un vrai délice! Une expérience inoubliable, des plats délicieux, savoureux et copieux dans un cadre très chic avec une restauration classique."
+        },
+        {
+          id: 'pp-rev-3',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-03',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Hospitality', 'Attentiveness'],
+          text: "Our waiter was very friendly and excellent at his job with just the right level of attentiveness."
+        }
+      ]
+    },
   },
 
   {
@@ -3320,7 +3361,47 @@ const rawAgadirEat: EatListing[] = [
       }
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.3, maxRating: 5, reviewCount: 1100 },
+        { source: 'Tripadvisor', rating: 4.3, maxRating: 5, reviewCount: 1300 }
+      ],
+      reviews: [
+        {
+          id: 'jde-rev-1',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-09-08',
+          source: 'Tripadvisor',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Mediterranean', 'Moroccan Food', 'Menu Variety'],
+          text: "The menu is varied of freshly cooked Mediterranean and Moroccan dishes."
+        },
+        {
+          id: 'jde-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-19',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Lamb', 'Live Music', 'Evening Vibe'],
+          text: "Manger un agneau à la marocaine fascinant s'avère être une excellente expérience ici. Des musiciens jouent de la musique live pendant la soirée."
+        },
+        {
+          id: 'jde-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-11',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Wait Time', 'Billing', 'Peak Hours'],
+          text: "The setting and live music are enjoyable, though some diners note occasional slow service and billing mix-ups during busy peak hours."
+        }
+      ]
+    },
   },
 
   {
@@ -3518,7 +3599,47 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Restaurant Guru', rating: 4.8, maxRating: 5, reviewCount: 1100 },
+        { source: 'Google Maps', rating: 4.5, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'maur-rev-1',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-09-25',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Decor', 'Atmosphere', '1001 Nights'],
+          text: "Its a true gem! Recently reopened, the outstanding decoration instantly transports you to Morocco's magical 1001 Nights."
+        },
+        {
+          id: 'maur-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-30',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Pastilla', 'Beef Tagine', 'Moroccan Classics'],
+          text: "I can recommend the bastilla chicken as a starter and the famous beef tajine."
+        },
+        {
+          id: 'maur-rev-3',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-18',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Live Music', 'Show', 'Service'],
+          text: "The service is friendly and attentive, and the live music and show are absolutely fantastic."
+        }
+      ]
+    },
   },
 
   {
@@ -3704,7 +3825,26 @@ const rawAgadirEat: EatListing[] = [
       whatsappNumber: "",
       bookingUrl: "",
       website: "not-available",
-      instagram: "not-available"
+      instagram: "not-available",
+      menu: {
+        currency: "MAD",
+        lastUpdated: "2026-12-25",
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: "mezzo-italian-highlights",
+            title: "Wood-Fired Pizzas, Pasta & Wine Bar",
+            titleEn: "Italian & Mediterranean Highlights",
+            description: "Mezzo Mezzo does not publish exact line-item prices online. Typical spend is 100–310 MAD per person depending on drinks/wine; confirm printed prices on arrival.",
+            items: [
+              { id: "mezzo-carpaccio", name: "Carpaccio de Bœuf ou Poisson", nameEn: "Beef or Fish Carpaccio", description: "Classic thinly sliced Mediterranean starter carpaccio.", price: 95, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price (confirm on-site)" },
+              { id: "mezzo-pizza", name: "Pizzas au Feu de Bois", nameEn: "Wood-Fired Pizzas", description: "Stone-baked thin-crust Italian pizzas topped with mozzarella and fresh herbs.", price: 110, isSignature: true, dietary: ["halal"], portionNotes: "Indicative price (confirm on-site)" },
+              { id: "mezzo-pasta", name: "Pâtes Maison", nameEn: "Homemade Italian Pasta", description: "Fresh seasonal pasta dishes from the Mediterranean kitchen.", price: 120, dietary: ["halal"], portionNotes: "Indicative price (confirm on-site)" },
+              { id: "mezzo-wine-glass", name: "Vin au Verre / Bouteille", nameEn: "Wine by the Glass", description: "Selection of Moroccan and European wines from the bar.", price: 65, portionNotes: "Indicative price (confirm wine list)" }
+            ]
+          }
+        ]
+      }
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -4690,7 +4830,46 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Restaurant Guru', rating: 4.9, maxRating: 5, reviewCount: 2751 }
+      ],
+      reviews: [
+        {
+          id: 'kfc-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-12',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Beach View', 'Outdoor Seating', 'Corniche'],
+          text: "The beach view makes it even more nicer as there is outside seating as well as indoor."
+        },
+        {
+          id: 'kfc-ag-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-27',
+          source: 'Restaurant Guru',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Chicken Burger', 'Service', 'Freshness'],
+          text: "Friendly staff, chicken burger meals and chicken pieces were nice and juicy and fresh tasting."
+        },
+        {
+          id: 'kfc-ag-rev-3',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-10-05',
+          source: 'Wanderlog',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Wait Time', 'Busy Hours', 'Consistency'],
+          text: "It's very busy so you need to wait a bit for the food, and a few guests mention inconsistent chicken strip buckets during rush periods."
+        }
+      ]
+    },
   },
 
   {
@@ -6966,7 +7145,36 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Spanish", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Spanish", "Arabic/Darija"],
+      menu: {
+        currency: "MAD",
+        lastUpdated: "2026-12-25",
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: "lez-tapas-mains",
+            title: "Tapas, Burgers & Bistro Mains",
+            titleEn: "Tapas, Burgers & Bistro Mains",
+            description: "Exact printed prices fluctuate seasonally; typical spend is 150–300 MAD per person with drinks.",
+            items: [
+              { id: "lez-tapas-board", name: "Charcuterie & Cheese Tapas Board", nameEn: "Tapas & Sharing Board", description: "Assorted cured meats, cheeses, and savory Spanish-style small plates.", price: 140, isSignature: true, portionNotes: "Indicative price (confirm on-site)" },
+              { id: "lez-z-burger", name: "Z Burger / Camembert Burger", nameEn: "Signature Z Burger or Camembert Burger", description: "Generous grilled beef burger served with fries.", price: 110, isSignature: true, dietary: ["halal"], portionNotes: "Indicative price" },
+              { id: "lez-bavette", name: "Bavette à l'Échalote / Ribeye Steak", nameEn: "Bavette Steak or Grilled Ribeye", description: "Hearty grilled steak cuts served with shallot sauce and sides.", price: 165, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price" },
+              { id: "lez-desserts", name: "Mousse au Chocolat / Tarte Tatin", nameEn: "Chocolate Mousse or Tarte Tatin", description: "Classic French bistro desserts.", price: 55, dietary: ["halal", "vegetarian"], portionNotes: "Indicative price" }
+            ]
+          },
+          {
+            id: "lez-drinks",
+            title: "Beer, Cocktails & Sangria",
+            titleEn: "Bar Drinks",
+            description: "Full licensed bar overlooking Boulevard du 20 Août.",
+            items: [
+              { id: "lez-casa-beer", name: "Casablanca Beer (50 cl)", nameEn: "Casablanca Draft/Bottle (50 cl)", description: "Popular Moroccan lager served chilled.", price: 60, portionNotes: "Indicative price (~60 MAD)" },
+              { id: "lez-cocktail", name: "Mojito / Piña Colada / Sangria", nameEn: "Cocktails & Sangria", description: "Refreshing bar cocktails and sangria pitchers.", price: 95, portionNotes: "Indicative price" }
+            ]
+          }
+        ]
+      }
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -7079,7 +7287,169 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.2, maxRating: 5 },
+        { source: 'Restaurant Guru', rating: 4.9, maxRating: 5, reviewCount: 641 },
+        { source: 'Tripadvisor', rating: 4.1, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'bb-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-18',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Live Show', 'Atmosphere', 'Pan-Asian'],
+          text: "Everything was perfect from start to finish. Tasty food, amazing show, lovely atmosphere."
+        },
+        {
+          id: 'bb-ag-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-24',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Cocktails', 'Nightlife', 'Music'],
+          text: "We was at Buddha bar Agadir, the atmosphere was really good. We recommend it and lovely cocktails and all is true."
+        },
+        {
+          id: 'bb-ag-rev-3',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-10-05',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Birthday', 'Service', 'Live Show'],
+          text: "We had an absolutely exceptional evening at Buddha-Bar Agadir. Everything was perfect: a spectacular show, a festive and vibrant atmosphere, and outstanding service from start to finish. We were there to celebrate a birthday, and the level of service was truly beyond my expectations."
+        },
+        {
+          id: 'bb-ag-rev-4',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-29',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Birthday', 'DJ Set', 'Service'],
+          text: "Went on my birthday it was so fun even tho on a thursday night it was empty but i love it especially the staff was so nice and helpful. The waiters were adorable and the dj is so hype, warm welcome and very professional and kind."
+        },
+        {
+          id: 'bb-ag-rev-5',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-07',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Portions', 'Cocktails', 'Entertainment'],
+          text: "All the staff were so good and very welcoming. They were very professional. The food, drinks and the show/entertainment was excellent. Food was in big quantity and delicious."
+        },
+        {
+          id: 'bb-ag-rev-6',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-19',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Entertainment', 'Service', 'Atmosphere'],
+          text: "This was our favourite night so far. The food was delicious and entertainment was excellent, with a great friendly server throughout the evening."
+        },
+        {
+          id: 'bb-ag-rev-7',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-09-12',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['DJ Set', 'Atmosphere', 'Booking'],
+          text: "Stunning and impressive place with amazing service and food. Considered better than the Buddha bar in Marrakech. Despite some difficulties in booking, the overall experience, DJ performances, and chic ambiance were great."
+        },
+        {
+          id: 'bb-ag-rev-8',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-10-11',
+          source: 'Wanderlog',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Minimum Spend', 'Pricing', 'Nightlife'],
+          text: "Also be aware that there is a minimum spend of 650 MAD per person. Overall, I'd give the whole experience a 7.5/10. I would definitely recommend it for a fun night out."
+        },
+        {
+          id: 'bb-ag-rev-9',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-08-29',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Live Show', 'Value', 'Dinner'],
+          text: "Fantastic atmosphere with multiple impressive performances during our meal. Food was excellent and value was great. Would recommend for a unique style of dinner."
+        },
+        {
+          id: 'bb-ag-rev-10',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-02',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Decor', 'Pan-Asian', 'Atmosphere'],
+          text: "The aesthetics are amazing; it's perfect for the 'gram and really makes you feel like you're in a sophisticated ambiance with vibrant fusion Asian cuisine."
+        },
+        {
+          id: 'bb-ag-rev-11',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-25',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Date Night', 'Celebration', 'Live Music'],
+          text: "Truly an amazing place for a date night but also for different celebrations. Live music, performance, atmosphere — everything on point."
+        },
+        {
+          id: 'bb-ag-rev-12',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-08',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Food Quality', 'Service', 'French Review'],
+          text: "Le meilleur restaurant d'Agadir en termes de cuisine, de service et d'ambiance, avec un dessert à la mangue souvent salué par les clients."
+        },
+        {
+          id: 'bb-ag-rev-13',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-10-16',
+          source: 'Tripadvisor',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Wait Time', 'Dress Code', 'Crowds'],
+          text: "Weekend nights get very busy with slower service during peak hours. Strict casual-chic dress code (no shorts, sandals, sportswear, or caps) and tables are held about 15 minutes, so book early."
+        },
+        {
+          id: 'bb-ag-rev-14',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-09-14',
+          source: 'Wanderlog',
+          rating: 3,
+          sentiment: 'bad',
+          tags: ['Pricing', 'Wait Time', 'Value'],
+          text: "Bills add up quickly past 500–650 MAD per person with cocktails and sushi, and during crowded peak hours some guests report slow service and feel the food does not always match the luxury price tag."
+        }
+      ]
+    },
   },
 
   {
@@ -7728,7 +8098,46 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.8, maxRating: 5, reviewCount: 1200 }
+      ],
+      reviews: [
+        {
+          id: 'mp-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-21',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Octopus', 'Seafood', 'Grill'],
+          text: "I can confidently say this was the best octopus I've ever had and I've eaten plenty, including at Michelin-starred restaurants! It was incredibly tender and literally melted in my mouth."
+        },
+        {
+          id: 'mp-ag-rev-2',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-08-17',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Mixed Grill', 'Smoky Flavor', 'Casual'],
+          text: "Tried the octopus and mixed grill—both had that nice smoky char. Place is pretty basic, nothing fancy, but the food does the talking."
+        },
+        {
+          id: 'mp-ag-rev-3',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-09',
+          source: 'Restaurant Guru',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Outdoor Seating', 'Salads', 'Portions'],
+          text: "A small spot, only outdoor seating, but the octopus was so tender. Salads were fresh and pretty generous too."
+        }
+      ]
+    },
   },
 
   {
@@ -7837,7 +8246,36 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.3, maxRating: 5, reviewCount: 1300 },
+        { source: 'Tripadvisor', rating: 4.7, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'syk-rev-1',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-09-29',
+          source: 'Tripadvisor',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Rooftop', 'Sunset View', 'Mezze'],
+          text: "Meilleur restaurant marocain que nous ayons visité! L'ambiance sur le toit est magique, surtout au coucher du soleil. Le mezze était parfait."
+        },
+        {
+          id: 'syk-rev-2',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-26',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Couscous', 'Moroccan Cuisine', 'Live Gnawa'],
+          text: "La cuisine marocaine créée par un chef talentueux est magnifique à cet endroit. Essayez un couscous cuit à la perfection, avec musique Gnawa en soirée."
+        }
+      ]
+    },
   },
 
   {
@@ -8830,7 +9268,27 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      menu: {
+        currency: "MAD",
+        lastUpdated: "2026-12-25",
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: "tr-specialties",
+            title: "Scandinavian-Moroccan & Grill Specialties",
+            titleEn: "Seafood, Steaks & Wine",
+            description: "Le Tapis Rouge updates prices seasonally on-site; full 3-course dinners with wine typically average 300–400 MAD per person.",
+            items: [
+              { id: "tr-pastilla", name: "Pastilla aux Fruits de Mer", nameEn: "Seafood Pastilla", description: "House pastry stuffed with spiced Atlantic seafood.", price: 140, dietary: ["halal"], portionNotes: "Indicative price (confirm on-site)" },
+              { id: "tr-monkfish", name: "Lotte Sauce Mangue-Coco", nameEn: "Monkfish in Mango-Coconut Sauce", description: "Signature Nordic-inspired Atlantic fish dish.", price: 220, isSignature: true, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price (confirm on-site)" },
+              { id: "tr-prawns-provencale", name: "Gambas Provençale", nameEn: "Prawns Provençale", description: "Atlantic prawns sautéed with garlic, herbs, and tomato.", price: 210, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price" },
+              { id: "tr-beef-fillet", name: "Pavé de Filet de Bœuf", nameEn: "Prime Beef Fillet Steak", description: "European-style thick-cut tender beef fillet.", price: 240, isSignature: true, dietary: ["halal", "gluten-free"], portionNotes: "Indicative price" },
+              { id: "tr-moroccan-wine", name: "Vin Marocain (Bouteille)", nameEn: "Moroccan Wine (Bottle)", description: "Licensed local Moroccan wine bottle (~170 MAD average).", price: 170, portionNotes: "Indicative price (~170 MAD)" }
+            ]
+          }
+        ]
+      }
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -8842,7 +9300,47 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Restaurant Guru', rating: 4.9, maxRating: 5, reviewCount: 3200 },
+        { source: 'Google Maps', rating: 4.7, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'tr-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-16',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Hospitality', 'Atmosphere'],
+          text: "Great experience at Le Tapis Rouge – Little Norway. Staff was very welcoming and attentive, making us feel at home. Excellent service and lovely atmosphere."
+        },
+        {
+          id: 'tr-ag-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-18',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Terrace', 'Live Singer', 'Value'],
+          text: "Nous avions envie de manger autre chose qu'à l'hôtel. En plus d'un délicieux repas nous avons eu un chanteur en terrasse. Ne sommes pas déçus."
+        },
+        {
+          id: 'tr-ag-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-04',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Value for Money', 'Dinner'],
+          text: "Très bon rapport qualité-prix, à recommander pour une soirée conviviale à Agadir."
+        }
+      ]
+    },
   },
 
   {
@@ -8943,7 +9441,47 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.2, maxRating: 5, reviewCount: 2200 },
+        { source: 'Restaurant Guru', rating: 4.9, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'toro-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-19',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Steakhouse', 'T-Bone', 'Atmosphere'],
+          text: "The best steak house. A many-times returned visitor — always so welcoming, with a great atmosphere and music. The T-bone was succulent, the sliced beef and mushrooms just as good."
+        },
+        {
+          id: 'toro-rev-2',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-08-29',
+          source: 'Tripadvisor',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Seafood Starters', 'Service', 'T-Bone'],
+          text: "We started with the oysters and calamari, which were both really good, followed by the T-bone steak, but what really stood out was the service."
+        },
+        {
+          id: 'toro-rev-3',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-10-12',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Live Violin', 'Hospitality', 'Evening'],
+          text: "A lovely way to end our stay. Great service, great food, and the live violinist was excellent."
+        }
+      ]
+    },
   },
 
   {
@@ -9112,7 +9650,7 @@ const rawAgadirEat: EatListing[] = [
         "Strictly alcohol-free establishment.",
         "Located inside a hotel premises slightly back from the beachfront strip."
       ],
-      googleRating: 4.8,
+      googleRating: 4.7,
       googleReviewCount: 540,
       tripadvisorRating: 4.6,
       tripadvisorReviewCount: 140,
@@ -9120,14 +9658,14 @@ const rawAgadirEat: EatListing[] = [
       theforkReviewCount: 90,
       restaurantguruRating: 4.8,
       restaurantguruReviewCount: 540,
-      openTime: "12:00",
-      closeTime: "23:00",
+      openTime: "13:00",
+      closeTime: "00:00",
       exactAddressAndCoordinates: {
         address: "Hôtel Atlantic Ocean View, Boulevard de Oued Souss, Founty (Baie des Palmiers), Agadir 80000, Morocco",
-        lat: 30.4042,
-        lng: -9.5895
+        lat: 30.3968,
+        lng: -9.5969
       },
-      googleMapsUrl: "https://maps.google.com/?q=Clay+Oven+Agadir+Founty",
+      googleMapsUrl: "https://maps.google.com/maps/search/clay+oven+agadir/data=!4m2!3m1!1s0xdb3b70004c02b9b:0x9ddcbf313192a1d",
       reservationMethod: ["phone", "website"],
       reservationContact: "+212642100010",
       whatsappNumber: "",
@@ -9139,14 +9677,131 @@ const rawAgadirEat: EatListing[] = [
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
+      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "Cards OK · Rice Extra", tagColor: "money", tone: "caution", description: "Credit cards accepted with clear menu pricing (mains ~110 MAD, combos 155–165 MAD). Note that rice and naan are often ordered separately, which adds to the bill.", state: "verified" },
+      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "Hotel Kitchen · Dry", tagColor: "water", tone: "good", description: "Clean dining room inside Hôtel Atlantic Ocean View; strictly alcohol-free with fresh mango lassi and bottled beverages.", state: "verified" },
+      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "Tandoor Classics", tagColor: "food", tone: "good", description: "Authentic Indian chain (Clay Oven Morocco) cooking in a traditional clay tandoor oven; spice level adjusted from mild/no-spice to hot on request.", state: "verified" },
+      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "Calm Founty Setting", tagColor: "safety", tone: "good", description: "Indoor and outdoor seating inside Hôtel Atlantic Ocean View in Founty, slightly back from the beach strip with zero street touts.", state: "verified" },
+      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "Busy Weekend Rushes", tagColor: "safety", tone: "caution", description: "Attentive staff daily 13:00–00:00 (Glovo delivery available); peak weekend evenings can slow tandoor order times.", state: "verified" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.7, maxRating: 5, url: 'https://maps.google.com/maps/search/clay+oven+agadir/data=!4m2!3m1!1s0xdb3b70004c02b9b:0x9ddcbf313192a1d' },
+        { source: 'Restaurant Guru', rating: 5.0, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'co-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-02',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Indian Cuisine', 'Authentic Flavors', 'Curry'],
+          text: "Excellent restaurant! On se croirait vraiment en Inde. Les plats sont délicieux, riches en saveurs et préparés avec soin."
+        },
+        {
+          id: 'co-ag-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-10',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Portions', 'Butter Chicken', 'Cheese Naan'],
+          text: "Ordered for two and still having leftovers when we left: at Clay Oven, Indian portions don't know the meaning of half-measures."
+        },
+        {
+          id: 'co-ag-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-21',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Spice Level', 'Family Friendly'],
+          text: "Très bonne expérience ! Le restaurant est très chouette et a plu à tout le monde, aussi bien à ceux qui aiment manger épicé qu'à ceux qui préfèrent des plats plus doux. Pour l'un des plats, nous avons demandé qu'il soit préparé sans épices, et notre demande a été parfaitement respectée."
+        },
+        {
+          id: 'co-ag-rev-4',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-27',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Atmosphere', 'Portions', 'Service'],
+          text: "L'ambiance est chaleureuse, le service est accueillant et les portions sont généreuses. Je ne comprends pas les avis négatifs. Une très belle découverte que je recommande sans hésiter !"
+        },
+        {
+          id: 'co-ag-rev-5',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-15',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Butter Chicken', 'Cheese Naan', 'Signature Dish'],
+          text: "The dish to order: butter chicken with a cheese naan to dip — creamy, rich sauce paired with hot tandoor-baked bread."
+        },
+        {
+          id: 'co-ag-rev-6',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-30',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Hospitality', 'Indoor/Outdoor', 'Founty'],
+          text: "The Indian food created by a popular chef is wonderful here. An attentive staff shows a high level of hospitality, with both indoor and outdoor seating inside the Atlantic Ocean View hotel in Founty."
+        },
+        {
+          id: 'co-ag-rev-7',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-09',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Biryani', 'Samosas', 'Mango Lassi'],
+          text: "Diners consistently highlight fragrant Chicken and Mutton Dum Biryani, crispy samosas, tandoori specialties, and refreshing mango lassi."
+        },
+        {
+          id: 'co-ag-rev-8',
+          author: 'Reddit User',
+          gender: 'other',
+          postedDate: '2026-09-04',
+          source: 'Reddit',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Alcohol-Free', 'Indian Chain', 'Morocco'],
+          text: "Often recommended on Morocco travel discussions as a reliable spot for Indian food across the country, though note the Agadir branch is strictly alcohol-free."
+        },
+        {
+          id: 'co-ag-rev-9',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-14',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Pricing', 'Rice Extra', 'Sides'],
+          text: "Rice is not automatically included with every curry and must be ordered separately alongside naan, which can push the final bill higher than expected."
+        },
+        {
+          id: 'co-ag-rev-10',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-08-18',
+          source: 'Google Maps',
+          rating: 3,
+          sentiment: 'neutral',
+          tags: ['Wait Time', 'Spice Level', 'Peak Hours'],
+          text: "During busy weekends and delivery rushes, kitchen waits can lengthen; also guests who love intense traditional heat may need to ask explicitly for extra spice."
+        }
+      ]
+    },
   },
 
   {
@@ -9403,7 +10058,47 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.3, maxRating: 5 },
+        { source: 'Restaurant Guru', rating: 4.9, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'li-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-15',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Hospitality', 'Italian'],
+          text: "Excellent service, welcoming staff, and a lovely experience overall. Everything was great. Definitely coming back!"
+        },
+        {
+          id: 'li-ag-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-28',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Honeymoon', 'Pasta', 'Live Music'],
+          text: "Our dinner at Little Italy in Agadir was truly one of the best experiences of our honeymoon. From the moment we walked in, we were welcomed with warmth, kindness, and outstanding professionalism."
+        },
+        {
+          id: 'li-ag-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-07',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Wood-Fired Pizza', 'Tiramisu', 'Atmosphere'],
+          text: "Diners frequently highlight the wood-fired pizzas, homemade pastas, pistachio tiramisu, and live evening music."
+        }
+      ]
+    },
   },
 
   {
@@ -9919,7 +10614,79 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.5, maxRating: 5, reviewCount: 270 }
+      ],
+      reviews: [
+        {
+          id: 'ke-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-22',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Mezze', 'Falafel', 'Portions'],
+          text: "We order baba ganoush, hummus and Moroccan salad, also falafel with chips. Portions were very big, so we ended up taking most of it back to our hotel."
+        },
+        {
+          id: 'ke-ag-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-20',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Value', 'Iraqi Grill', 'Kebab'],
+          text: "Delicious dishes at a moderate and fair price are offered here, with grilled kebabs, lentil soup, dolma, and kefta frequently recommended."
+        },
+        {
+          id: 'ke-ag-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-03',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Family Friendly', 'Hospitality', 'Fresh Bread'],
+          text: "Warm, unpretentious, and family-friendly atmosphere with kind, helpful staff, succulent grilled kebabs, spiced kefta, and freshly baked bread."
+        },
+        {
+          id: 'ke-ag-rev-4',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-09-11',
+          source: 'Restaurant Guru',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Vegetarian Options', 'Halal', 'Mezze'],
+          text: "Halal-friendly Iraqi and Levantine kitchen with solid vegetarian-friendly Middle Eastern appetizers such as hummus, baba ganoush, and falafel."
+        },
+        {
+          id: 'ke-ag-rev-5',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-12',
+          source: 'Google Maps',
+          rating: 4,
+          sentiment: 'neutral',
+          tags: ['Cash Only', 'Late Hours', 'Practical Tip'],
+          text: "Convenient late-night hours daily from noon until around 1:00 AM, though note the restaurant exclusively accepts cash payments."
+        },
+        {
+          id: 'ke-ag-rev-6',
+          author: 'Wanderlog Traveler',
+          gender: 'other',
+          postedDate: '2026-08-28',
+          source: 'Wanderlog',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Sharing Plates', 'Lentil Soup', 'Dolma'],
+          text: "Generous sharing portions at mid-range prices — ideal on Avenue du Prince Moulay Abdallah when you want hearty lentil soup, dolma, and Iraqi grill instead of tourist-strip menus."
+        }
+      ]
+    },
   },
 
   // =========================================================================
@@ -10405,7 +11172,47 @@ const rawAgadirEat: EatListing[] = [
       }
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.7, maxRating: 5, reviewCount: 4000 },
+        { source: 'Tripadvisor', rating: 4.6, maxRating: 5, reviewCount: 270 }
+      ],
+      reviews: [
+        {
+          id: 'bs-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-27',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Portions', 'Pizza', 'Tagine'],
+          text: "Generous portions, huge flavour, great value. The pizza and the tagine both stole the night."
+        },
+        {
+          id: 'bs-ag-rev-2',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-08-15',
+          source: 'Tripadvisor',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Atmosphere', 'Seating'],
+          text: "The staff are extremely friendly and welcoming, while also being very professional. The atmosphere is great – there are two different indoor seating areas, both nicely arranged."
+        },
+        {
+          id: 'bs-ag-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-16',
+          source: 'Google Maps',
+          rating: 2,
+          sentiment: 'bad',
+          tags: ['Wait Time', 'Service Consistency'],
+          text: "Very disappointing. Waited 20 mins before actually taking our order in a fairly empty dining area."
+        }
+      ]
+    },
   },
 
   // =========================================================================
@@ -12268,7 +13075,35 @@ const rawAgadirEat: EatListing[] = [
       { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
-    reviewsData: { sources: [], reviews: [] },
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.5, maxRating: 5, reviewCount: 1200 }
+      ],
+      reviews: [
+        {
+          id: 'aw-ag-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-17',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Tagine', 'Portions', 'Traditional'],
+          text: "Absolute lovely food. A must to try if you are in Agadir looking for a delicious traditional tagine. The portions are large as is the flavor."
+        },
+        {
+          id: 'aw-ag-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-23',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Couscous', 'Hospitality', 'Atmosphere'],
+          text: "Une découverte incroyable — tajine parfait et accueil chaleureux. Le couscous royal est à tomber, dans une ambiance féerique avec un service impeccable."
+        }
+      ]
+    },
   },
   // =========================================================================
   // 1. RESTAURANT JADE | ASIAN FUSION

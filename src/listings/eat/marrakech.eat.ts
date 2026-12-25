@@ -378,15 +378,15 @@ export const marrakechEat: EatListing[] = [
       closeTime: "23:00",
       exactAddressAndCoordinates: {
         address: "32 Souk Jeld Sidi Abdelaziz, Médina, Marrakech 40000, Morocco",
-        lat: 31.6315,
-        lng: -7.9875
+        lat: 31.63205,
+        lng: -7.98876
       },
       address: "32 Souk Jeld Sidi Abdelaziz, Médina, Marrakech 40000, Morocco",
       coordinates: {
-        lat: 31.6315,
-        lng: -7.9875
+        lat: 31.63205,
+        lng: -7.98876
       },
-      googleMapsUrl: "https://maps.google.com/?q=Le+Jardin+Marrakech",
+      googleMapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Le+Jardin+Marrakech&destination_place_id=ChIJ_1XbVGjurw0RHNXyrVPvcwc",
       reservationMethod: ["website", "phone"],
       reservationContact: "+212524378295",
       whatsappNumber: "+212524378295",
@@ -449,38 +449,31 @@ export const marrakechEat: EatListing[] = [
       sources: [
         {
           source: 'Google Maps',
-          rating: 4.6,
+          rating: 4.1,
           maxRating: 5,
           reviewCount: 6480,
-          url: 'https://maps.google.com/?q=Le+Jardin+Marrakech'
+          url: 'https://www.google.com/maps/search/?api=1&query=Le+Jardin+Marrakech&query_place_id=ChIJ_1XbVGjurw0RHNXyrVPvcwc'
         },
         {
           source: 'Tripadvisor',
-          rating: 4.5,
+          rating: 4.0,
           maxRating: 5,
           reviewCount: 2930,
           url: 'https://www.tripadvisor.com/Restaurant_Review-g293734-d2508871-Reviews-Le_Jardin-Marrakech_Marrakech_Safi.html'
         },
         {
           source: 'TheFork',
-          rating: 8.8,
+          rating: 8.2,
           maxRating: 10,
           reviewCount: 450,
           url: 'https://www.thefork.com'
         },
         {
-          source: 'Wanderlog',
-          rating: 4.7,
+          source: 'Restaurant Guru',
+          rating: 4.1,
           maxRating: 5,
-          reviewCount: 320,
-          url: 'https://wanderlog.com'
-        },
-        {
-          source: 'Reddit',
-          rating: 4.4,
-          maxRating: 5,
-          reviewCount: 85,
-          url: 'https://www.reddit.com/r/Morocco'
+          reviewCount: 10990,
+          url: 'https://restaurantguru.com/Le-Jardin-Marrakech'
         }
       ],
       reviews: [
@@ -2864,7 +2857,47 @@ export const marrakechEat: EatListing[] = [
       bestTimeToVisit: "Early evening around 18:30 for sunset",
       averageWaitMinutes: 5,
       googlePlaceId: "ChIJ7eXqP2furw0R6pG1vN3z0bQ",
-      nonCopyrightImage: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80"
+      nonCopyrightImage: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+      menu: {
+        currency: "MAD",
+        lastUpdated: "2026-12-25",
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: "atay-drinks",
+            title: "Teas, Coffee & Fresh Juices",
+            titleEn: "Moroccan Tea & Drinks",
+            description: "Rooftop medina café drinks (typical spend 100–200 MAD/person for a full meal).",
+            items: [
+              { id: "atay-mint-tea", name: "Moroccan Mint Tea", nameEn: "Moroccan Mint Tea", description: "Traditional fresh mint tea served on the rooftop terrace.", price: 20, isSignature: true, dietary: ["halal", "vegan", "gluten-free", "dairy-free"], portionNotes: "Indicative price (15–25 MAD)" },
+              { id: "atay-coffee-soda", name: "Coffees & Soft Drinks", nameEn: "Coffee or Soft Drinks", description: "Espresso, café crème, and chilled sodas.", price: 25, dietary: ["halal", "vegetarian", "gluten-free"], portionNotes: "Indicative price (20–30 MAD)" },
+              { id: "atay-fresh-juice", name: "Orange-Cinnamon & Fresh Fruit Juices", nameEn: "Fresh Fruit Juices", description: "Freshly squeezed local juices including orange-cinnamon.", price: 30, dietary: ["halal", "vegan", "gluten-free", "dairy-free"], portionNotes: "Indicative price (25–35 MAD)" }
+            ]
+          },
+          {
+            id: "atay-starters",
+            title: "Starters & Small Plates",
+            titleEn: "Moroccan Salads & Briouates",
+            description: "Classic sharing starters before sunset.",
+            items: [
+              { id: "atay-moroccan-salads", name: "Moroccan Salad Assortment", nameEn: "Moroccan Mezzes & Salads", description: "Trio of cooked and fresh traditional medina salads.", price: 55, dietary: ["halal", "vegan", "gluten-free", "dairy-free"], portionNotes: "Indicative price (40–70 MAD)" },
+              { id: "atay-briouates", name: "Trio of Briouates", nameEn: "Crispy Briouates Trio", description: "Savory folded pastry triangles.", price: 60, dietary: ["halal"], portionNotes: "Indicative price (50–70 MAD)" }
+            ]
+          },
+          {
+            id: "atay-mains",
+            title: "Tagines, Couscous & Casual Bites",
+            titleEn: "Moroccan Mains & Atay Burger",
+            description: "Traditional clay-pots plus the signature batbout burger.",
+            items: [
+              { id: "atay-burger", name: "Atay Burger (on Batbout Bread)", nameEn: "Signature Atay Burger", description: "Minced beef patty with caramelized onions served on soft Moroccan batbout bread.", price: 95, isSignature: true, dietary: ["halal"], portionNotes: "Indicative price (~95 MAD)" },
+              { id: "atay-tagines", name: "Chicken, Lamb or Veg Tagine", nameEn: "Moroccan Tagines", description: "Lamb with prunes, chicken with preserved lemon, or seasonal vegetable tagine.", price: 105, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"], portionNotes: "Indicative price (80–130 MAD)" },
+              { id: "atay-couscous", name: "Vegetarian or Royal Couscous", nameEn: "Moroccan Couscous", description: "Steamed semolina topped with vegetables and tender meats.", price: 115, dietary: ["halal"], portionNotes: "Indicative price (90–140 MAD)" },
+              { id: "atay-pastilla", name: "Chicken Pastilla", nameEn: "Chicken Pastilla", description: "Flaky sweet-savory spiced chicken pie with almonds and cinnamon.", price: 110, dietary: ["halal"], portionNotes: "Indicative price (90–130 MAD)" }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },

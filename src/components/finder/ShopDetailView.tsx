@@ -3,6 +3,7 @@
 // consolidated ShopTemplateView without eagerly pulling all 27 shop city bundles.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import { buildDirectionsUrl } from '../../utils/mapsUrls';
 import {
   MapPin,
   ShoppingBag,
@@ -256,11 +257,13 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
   };
 
   const directionsUrl = useMemo(() => {
-    if (shop.directions_url) return shop.directions_url;
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${shop.name}, ${shop.city}, Morocco`
-    )}`;
-  }, [shop.directions_url, shop.name, shop.city]);
+    return buildDirectionsUrl({
+      googleMapsUrl: shop.directions_url,
+      lat: shop.latitude,
+      lng: shop.longitude,
+      query: `${shop.name}, ${shop.city}, Morocco`,
+    });
+  }, [shop.directions_url, shop.latitude, shop.longitude, shop.name, shop.city]);
 
   const handleDirectionsClick = () => {
     window.open(directionsUrl, '_blank', 'noopener,noreferrer');

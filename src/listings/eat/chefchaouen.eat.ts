@@ -1061,9 +1061,22 @@ export const chefchaouenEat: EatListing[] = [
       instagram: "not-available",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "ch-tagines",
+            title: "Farm-to-Table Moroccan Classics",
+            titleEn: "Moroccan Tagines, Pastilla & Couscous",
+            description: "Cooked with organic Rif farm produce (Restaurant Tissemlal at Casa Hassan). Exact printed prices change seasonally; average spend is 90–150 MAD per person.",
+            items: [
+              { id: "ch-veg-tagine", name: "Vegetable Tagine", nameEn: "Organic Rif Vegetable Tagine", description: "Slow-cooked seasonal vegetables sourced from Casa Hassan's own Rif farm.", price: 85, dietary: ["halal", "vegan", "gluten-free", "dairy-free"], portionNotes: "Indicative price (tagines 80–110 MAD)" },
+              { id: "ch-chicken-pastilla", name: "Chicken or Vegetable Pastilla", nameEn: "Chicken or Vegetable Pastilla", description: "Crispy golden warqa pastry dusted with cinnamon and toasted almonds.", price: 90, isSignature: true, dietary: ["halal"], portionNotes: "Indicative price (80–100 MAD)" },
+              { id: "ch-meat-tagine", name: "Traditional Meat Tagine", nameEn: "Slow-Cooked Beef or Lamb Tagine", description: "Warming Moroccan tagine prepared over the open kitchen hearth.", price: 105, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"], portionNotes: "Indicative price (80–110 MAD)" },
+              { id: "ch-friday-couscous", name: "Traditional Friday Couscous", nameEn: "Friday Couscous", description: "Hand-rolled semolina couscous with tender meat and seven vegetables (Fridays).", price: 100, dietary: ["halal"], portionNotes: "Indicative price (served Fridays)" }
+            ]
+          }
+        ]
       }
     },
 
@@ -1758,7 +1771,47 @@ export const chefchaouenEat: EatListing[] = [
     ],
 
     // ── 5. REVIEWS ──
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.7, maxRating: 5, reviewCount: 1500 },
+        { source: 'Restaurant Guru', rating: 5.0, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'ec-chf-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-16',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Garden Setting', 'Ambience', 'Medina'],
+          text: "This restaurant is literally a secret garden. In a blue city like Chefchaouen, I didn't expect such gorgeous greenery to lie in one of these narrow alleys."
+        },
+        {
+          id: 'ec-chf-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-26',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Food Quality', 'Ambience'],
+          text: "Most places like this are known more for the ambience than the food, but El Cielo has surprisingly great food too."
+        },
+        {
+          id: 'ec-chf-rev-3',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-10-14',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Service', 'Hospitality', 'Evening Comfort'],
+          text: "The service is fast and professional, and the staff are incredibly kind and attentive. When it got cold in the evening, they even brought us blankets."
+        }
+      ]
+    }
   },
 
   {
@@ -3128,9 +3181,34 @@ export const chefchaouenEat: EatListing[] = [
       instagram: "https://instagram.com/fornaccio.coffeeshop",
       menu: {
         currency: "MAD",
-        lastUpdated: "2026-12-11",
+        lastUpdated: "2026-12-25",
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: "fornaccio-tagines",
+            title: "Tagines & Warm Dishes",
+            titleEn: "Moroccan Tagines & Coastal Pans",
+            description: "Near Bab Souk in Chefchaouen medina (prices from Restaurant Guru; may shift slightly by season).",
+            items: [
+              { id: "forn-kefta-tagine", name: "Kefta, Tomato Sauce & Egg Tagine", nameEn: "Kefta & Egg Tagine", description: "Spiced beef meatballs simmered in tomato sauce with eggs.", price: 60, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "forn-garlic-shrimps", name: "Shrimps with Olive Oil & Garlic", nameEn: "Garlic & Olive Oil Shrimp", description: "Sizzling pan of shrimp cooked in fragrant olive oil and garlic.", price: 70, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "forn-chicken-tagine", name: "Chicken with Olives & Lemon Tagine", nameEn: "Chicken, Lemon & Olive Tagine", description: "Classic Moroccan preserved-lemon and green-olive chicken tagine.", price: 80, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "forn-octopus-shrimps", name: "Octopus & Shrimps", nameEn: "Octopus & Shrimp Pan", description: "Tender coastal octopus and shrimp cooked in savory olive oil.", price: 80, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "forn-fish-tagine", name: "Fish & Tomato Sauce Tagine", nameEn: "Fish & Tomato Tagine", description: "Local fish fillet simmered in spiced tomato sauce.", price: 90, dietary: ["halal", "gluten-free", "dairy-free"] },
+              { id: "forn-goat-figs", name: "Goat & Figs Tagine", nameEn: "Rif Goat & Fig Tagine", description: "Regional mountain specialty pairing tender goat meat with sweet figs.", price: 100, isSignature: true, dietary: ["halal", "gluten-free", "dairy-free"] }
+            ]
+          },
+          {
+            id: "fornaccio-pastillas",
+            title: "Pastillas",
+            titleEn: "Crispy Moroccan Pastillas",
+            description: "Flaky savory-sweet pies baked golden to order.",
+            items: [
+              { id: "forn-chicken-pastilla", name: "Chicken Pastilla", nameEn: "Chicken Pastilla", description: "Spiced shredded chicken, almonds, and cinnamon wrapped in crisp pastry.", price: 80, dietary: ["halal"] },
+              { id: "forn-fish-pastilla", name: "Fish Pastilla", nameEn: "Seafood Pastilla", description: "Savory fresh fish and vermicelli baked in flaky warqa pastry.", price: 100, isSignature: true, dietary: ["halal"] }
+            ]
+          }
+        ]
       }
     },
 

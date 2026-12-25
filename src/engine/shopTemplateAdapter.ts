@@ -8,6 +8,7 @@
  *   highlights, authenticity_seals, maker_details, nearby_places, pricing,
  *   payment, opening_hours schedule, languages, shipping, visibility.
  */
+import { buildDirectionsUrl } from '../utils/mapsUrls';
 import type {
   ShopListing,
   ShopType,
@@ -624,10 +625,13 @@ export function adaptToTemplateShop(listing: any, lang: AppLanguage = 'en'): Sho
     address: String(listing?.address || `${listing?.neighborhood || 'Medina'}, ${cityName}`),
     latitude: coordinates.lat,
     longitude: coordinates.lng,
-    directions_url: String(
-      listing?.googleMapsUrl ||
-        `https://maps.google.com/?q=${encodeURIComponent(`${listing?.name || ''} ${cityName}`)}`
-    ),
+    directions_url: buildDirectionsUrl({
+      googleMapsUrl: listing?.googleMapsUrl,
+      lat: coordinates.lat,
+      lng: coordinates.lng,
+      googlePlaceId: listing?.googlePlaceId,
+      query: `${listing?.name || ''} ${cityName} Morocco`,
+    }),
     medina_nav: medinaNav,
     media: deriveMedia(listing),
     product_categories: products,

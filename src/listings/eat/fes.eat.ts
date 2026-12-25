@@ -328,9 +328,42 @@ export const fesEat: EatListing[] = [
       instagram: 'https://instagram.com/riadandgarden',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'rg-starters',
+            title: 'Soups, Salads & Starters',
+            titleEn: 'Soups, Salads & Small Plates',
+            description: 'Seasonal garden menu changes daily (typical spend 100–200 MAD per person). Check ruinedgarden.com for today’s specials.',
+            items: [
+              { id: 'rg-harira', name: 'Traditional Harira Soup', nameEn: 'Harira Soup', description: 'Hearty tomato, lentil, and chickpea Moroccan soup.', price: 50, dietary: ['halal', 'vegan', 'dairy-free'], portionNotes: 'Indicative price (40–80 MAD)' },
+              { id: 'rg-moroccan-salads', name: 'Moroccan Salads & Zaalouk', nameEn: 'Seasonal Salad Selection', description: 'Fresh herb salads, cooked eggplant zaalouk, and market dips.', price: 65, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (40–80 MAD)' },
+              { id: 'rg-briouates', name: 'Crispy Briouates', nameEn: 'Assorted Moroccan Briouates', description: 'Golden folded pastry triangles with seasonal fillings.', price: 70, dietary: ['halal'], portionNotes: 'Indicative price (40–80 MAD)' }
+            ]
+          },
+          {
+            id: 'rg-mains',
+            title: 'Tagines, Couscous & Slow-Cooked Specials',
+            titleEn: 'Tagines & Garden Mains',
+            description: 'Advance booking advised for 7-hour slow-cooked lamb mechoui.',
+            items: [
+              { id: 'rg-kefta-tagine', name: 'Kefta Tagine', nameEn: 'Spiced Kefta Tagine', description: 'Minced beef meatballs simmered in spiced tomato sauce.', price: 110, dietary: ['halal', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (90–160 MAD)' },
+              { id: 'rg-lamb-prune-tagine', name: 'Lamb Tagine with Prunes & Apricots', nameEn: 'Lamb, Prune & Apricot Tagine', description: 'Tender slow-cooked lamb with sweet dried fruits and spices.', price: 140, isSignature: true, dietary: ['halal', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (90–160 MAD)' },
+              { id: 'rg-couscous', name: 'Chicken or Vegetable Couscous', nameEn: 'House Couscous', description: 'Steamed semolina topped with seasonal market vegetables.', price: 120, dietary: ['halal'], portionNotes: 'Indicative price (90–160 MAD)' }
+            ]
+          },
+          {
+            id: 'rg-drinks-desserts',
+            title: 'Drinks & Desserts',
+            titleEn: 'Garden Drinks & Desserts',
+            description: 'Signature lemonades, orange-blossom milk, and homemade cakes.',
+            items: [
+              { id: 'rg-lemonade', name: 'Fresh Lemonade / Orange Blossom Milk', nameEn: 'House Refreshers', description: 'Signature chilled garden drinks.', price: 35, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (30–60 MAD)' },
+              { id: 'rg-house-dessert', name: 'Homemade Cake / Mousse', nameEn: 'Daily House Dessert', description: 'Rotating homemade cakes and light mousses.', price: 50, dietary: ['halal', 'vegetarian'], portionNotes: 'Indicative price (30–60 MAD)' }
+            ]
+          }
+        ]
       }
     },
 

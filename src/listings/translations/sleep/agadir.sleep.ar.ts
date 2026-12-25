@@ -1093,25 +1093,28 @@ export const agadirSleepAr: CityCategoryLangTranslations = {
       "موكتيلات وكوكتيلات المسبح المميزة"
     ],
     menu: {
-      lastUpdated: "منافذ الطعام ودليل الأسعار الموثقان",
+      lastUpdated: "2026-12-25",
       sections: [
         {
           id: 'dominium-table-du-monde',
           title: "لا تابل دو موند — عشاء راقٍ وبوفيه الفطور",
-          description: "المطعم الفاخر الرئيسي الذي يبرز المكونات المغربية وأسماك الأطلسي واللحوم الفاخرة والفيوجن الدولي",
+          description: "المطعم الفاخر الرئيسي الذي يبرز المكونات المغربية وأسماك الأطلسي واللحوم الفاخرة والفيوجن الدولي (العشاء المعتاد نحو 200–450+ درهم تقديرياً)",
           items: [
             { id: 'dom-breakfast', name: "بوفيه فطور القصر الفاخر", portionNotes: "مشمول في إقامة المبيت والفطور أو مقابل رسوم يومية" },
-            { id: 'dom-fusion-mains', name: "أطباق فيوجن مغربية ودولية (أسماك الأطلسي ولحوم مشوية)", portionNotes: "متوسط تكلفة الوجبة نحو 150–200 درهم للشخص" },
+            { id: 'dom-starters', name: "مقبلات فاخرة وسلطات موسمية", portionNotes: "سعر تقديري لفئة المقبلات الفاخرة؛ يُرجى التأكيد في الموقع." },
+            { id: 'dom-fusion-mains', name: "أطباق فيوجن مغربية ودولية (أسماك الأطلسي ولحوم مشوية)", portionNotes: "النطاق التقديري في لا تابل دو موند نحو 200–450+ درهم للشخص." },
             { id: 'dom-kids-menu', name: "قائمة مخصصة للأطفال (باستا وميني برغر ودجاج مقرمش)", portionNotes: "متوفرة في الموقع" }
           ]
         },
         {
           id: 'dominium-cafe',
           title: "كافيه دومينيوم — قهوة وحلويات وكريب ووجبات خفيفة",
-          description: "مقهى داخلي وتراس دافئ للفطور والحلويات والبيتزا والباستا (~150–200 درهم متوسط الوجبة)",
+          description: "مقهى داخلي وتراس دافئ للفطور والحلويات والبيتزا والباستا (الطلبات الفردية 30–90 درهماً؛ الوجبة 100–150 درهماً)",
           items: [
-            { id: 'dom-coffee-pastries', name: "قهوة حرفية وعصائر طازجة وكريب ووافل وحلويات", portionNotes: "أسعار المقهى حسب الطلب في الموقع" },
-            { id: 'dom-cafe-mains', name: "بيتزا وباستا طازجة وأطباق مشوية خفيفة", portionNotes: "الوجبة المعتادة 150–200 درهم للشخص" }
+            { id: 'dom-coffee-tea', name: "إسبريسو وكابتشينو وشاي مغربي بالنعناع", portionNotes: "سعر تقديري للمقهى (~30–90 درهماً)." },
+            { id: 'dom-pastries-crepes', name: "حلويات حرفية وكريب ووافل", portionNotes: "سعر تقديري للمقهى (~30–90 درهماً)." },
+            { id: 'dom-fresh-juices', name: "عصائر طازجة وسموذي", portionNotes: "سعر تقديري للمقهى (~30–90 درهماً)." },
+            { id: 'dom-cafe-mains', name: "بيتزا وباستا طازجة وأطباق مشوية خفيفة", portionNotes: "الوجبة التقديرية 100–150 درهماً للشخص." }
           ]
         },
         {
@@ -1119,7 +1122,7 @@ export const agadirSleepAr: CityCategoryLangTranslations = {
           title: "لي تيراس دو بالاس وبار مسبح الفناء",
           description: "شرفات مزدوجة للغروب وبار ميكسولوجي بجانب المسبح للموكتيلات والكوكتيلات والمرطبات",
           items: [
-            { id: 'dom-mixology', name: "كوكتيلات مختصة وموكتيلات وسموذي طازج", portionNotes: "أسعار حسب الطلب ببار المسبح" }
+            { id: 'dom-mixology', name: "كوكتيلات مختصة وموكتيلات وسموذي طازج", portionNotes: "سعر ابتدائي تقديري ببار المسبح؛ يُرجى التأكيد في الموقع." }
           ]
         }
       ]
@@ -1176,7 +1179,7 @@ export const agadirSleepAr: CityCategoryLangTranslations = {
       "وجبات لاونج خفيفة وخدمة الشاي"
     ],
     menu: {
-      lastUpdated: "خدمات الطعام ونطاق الأسعار الموثقان",
+      lastUpdated: "2026-12-25",
       sections: [
         {
           id: 'prestige-breakfast',
@@ -1187,21 +1190,39 @@ export const agadirSleepAr: CityCategoryLangTranslations = {
           ]
         },
         {
-          id: 'prestige-alacarte',
-          title: "مطعم حسب الطلب — مغربي ودولي",
-          description: "أطباق موسمية من الشيف تجمع بين الأطباق المغربية التقليدية والأطباق الأوروبية والمتوسطية",
+          id: 'prestige-starters',
+          title: "مقبلات وبريوات وشوربات",
+          description: "أسعار حسب الطلب موثقة عبر yumlo.ma.",
           items: [
-            { id: 'prestige-moroccan', name: "طواجن مغربية تقليدية وأطباق البيت الخاصة", portionNotes: "متوسط الإنفاق في المطعم/اللاونج: 100–250 درهماً للشخص" },
-            { id: 'prestige-mediterranean', name: "مختارات المشويات المتوسطية والأوروبية", portionNotes: "متوسط الإنفاق في المطعم/اللاونج: 100–250 درهماً للشخص" }
+            { id: 'prestige-briwates-veg', name: "بريوات بالخضار" },
+            { id: 'prestige-cigare-fromage', name: "سيغار بالجبن" },
+            { id: 'prestige-briwates-viande', name: "بريوات باللحم المفروم" },
+            { id: 'prestige-soupe-legumes', name: "شوربة كريمة الخضار" },
+            { id: 'prestige-soupe-volaille', name: "شوربة كريمة الدجاج بالفطر" }
           ]
         },
         {
-          id: 'prestige-lounge-roomservice',
-          title: "بار اللاونج وخدمة الغرف",
-          description: "وجبات خفيفة ومرطبات وخدمة لاونج شيشة وطعام خاص داخل الغرفة",
+          id: 'prestige-alacarte',
+          title: "أطباق رئيسية وبرغر ومشويات حسب الطلب",
+          description: "أسعار موثقة عبر yumlo.ma؛ قد تختلف قليلاً بين المطعم والمسبح وخدمة الغرف.",
           items: [
-            { id: 'prestige-lounge-bites', name: "سناكس لاونج خفيفة وشيشة ومشروبات طازجة", portionNotes: "متوسط الإنفاق 100–250 درهماً للشخص" },
-            { id: 'prestige-room-service', name: "قائمة خدمة الغرف", portionNotes: "متوفرة خلال ساعات عمل المطبخ" }
+            { id: 'prestige-club-sandwich', name: "كلوب ساندويتش" },
+            { id: 'prestige-cheeseburger', name: "تشيز برغر" },
+            { id: 'prestige-escalope', name: "إسكالوب دجاج فالدستانا" },
+            { id: 'prestige-emince-boeuf', name: "شرائح لحم بقري بالفطر" },
+            { id: 'prestige-entrecote', name: "أنتريكوت لحم بقري بالزبدة" },
+            { id: 'prestige-brochettes', name: "أسياخ لحم بالشرمولة" }
+          ]
+        },
+        {
+          id: 'prestige-drinks',
+          title: "مشروبات ساخنة وباردة",
+          items: [
+            { id: 'prestige-water', name: "ماء معدني (عين سايس 33cl–1.5L)", portionNotes: "8–20 درهماً حسب الحجم." },
+            { id: 'prestige-sodas', name: "مشروبات غازية (33cl)" },
+            { id: 'prestige-espresso', name: "إسبريسو / قهوة طويلة", portionNotes: "النطاق 23–30 درهماً." },
+            { id: 'prestige-cappuccino', name: "قهوة كريم / كابتشينو / شوكولاتة ساخنة", portionNotes: "النطاق 23–35 درهماً." },
+            { id: 'prestige-teas-juices', name: "شاي مختص وعصائر طازجة", portionNotes: "النطاق 30–45 درهماً." }
           ]
         }
       ]

@@ -149,7 +149,7 @@ export const ifrane_azrouEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-11',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
         sections: [
           {
@@ -164,12 +164,53 @@ export const ifrane_azrouEat: EatListing[] = [
             ]
           },
           {
+            id: 'lapaix-sandwiches-paninis',
+            title: 'Sandwiches & Paninis',
+            titleEn: 'Sandwiches & Paninis',
+            description: 'Casual toasted paninis and hot baguette sandwiches served all day.',
+            items: [
+              { id: 'lapaix-sandwich-merguez', name: 'Sandwich Merguez / Viande Hachée', nameEn: 'Merguez or Minced Beef Sandwich', description: 'Grilled spiced merguez sausage or seasoned beef sandwich.', price: 50, dietary: ['halal'] },
+              { id: 'lapaix-sandwich-poulet-mixte', name: 'Sandwich Poulet / Mixte', nameEn: 'Chicken or Mixed Grill Sandwich', description: 'Classic chicken or mixed-meat baguette sandwich.', price: 50, dietary: ['halal'] },
+              { id: 'lapaix-panini-mixte', name: 'Panini Dinde, Viande Hachée ou Mixte', nameEn: 'Toasted Turkey, Beef, or Mixed Panini', description: 'Pressed warm panini with cheese and choice of turkey, minced beef, or mixed filling.', price: 50, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'lapaix-burgers',
+            title: 'Burgers',
+            titleEn: 'Burgers',
+            description: 'Generous bistro burgers available dine-in and via delivery (dine-in prices may vary slightly).',
+            items: [
+              { id: 'lapaix-burger-poulet', name: 'Burger au Poulet / Champignons', nameEn: 'Chicken or Mushroom Burger', description: 'Choice of crispy chicken or sautéed mushroom burger.', price: 65, dietary: ['halal'] },
+              { id: 'lapaix-burger-bbq', name: 'Burger Barbecue Bœuf & Bacon', nameEn: 'BBQ Beef & Halal Bacon Burger', description: 'Grilled beef patty topped with smoky barbecue sauce and beef bacon.', price: 75, dietary: ['halal'] },
+              { id: 'lapaix-burger-classique', name: 'Burger Classique / Double Classique', nameEn: 'Classic or Double Classic Burger', description: 'House classic beef burger with melted cheddar and fresh toppings.', price: 80, dietary: ['halal'] },
+              { id: 'lapaix-burger-poulet-parmesan', name: 'Burger Poulet Parmesan', nameEn: 'Parmesan Chicken Burger', description: 'Chicken fillet burger finished with savory parmesan cheese.', price: 85, dietary: ['halal'] },
+              { id: 'lapaix-burger-gourmet', name: 'Burger Gourmet La Paix', nameEn: 'La Paix Gourmet Double Burger', description: 'Double beef, double halal bacon, double cheddar, and parmesan.', price: 100, isSignature: true, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'lapaix-pasta-lasagna',
+            title: 'Pasta & Lasagna',
+            titleEn: 'Pasta & Lasagna',
+            description: 'Hot baked pastas and Italian comfort classics.',
+            items: [
+              { id: 'lapaix-pasta-pesto', name: 'Pâtes Pesto', nameEn: 'Pesto Pasta', description: 'Al dente pasta tossed with fresh basil pesto.', price: 50, dietary: ['halal', 'vegetarian'] },
+              { id: 'lapaix-pasta-bolognese', name: 'Pâtes Fajitas / Bolognaise / Primavera', nameEn: 'Fajita, Bolognese, or Primavera Pasta', description: 'Choice of beef bolognese, spiced fajita chicken, or vegetable primavera sauce.', price: 60, dietary: ['halal'] },
+              { id: 'lapaix-lasagna-bolognese', name: 'Lasagnes Bolognaise', nameEn: 'Beef Bolognese Lasagna', description: 'Layered baked pasta with seasoned beef sauce and melted cheese.', price: 60, dietary: ['halal'] },
+              { id: 'lapaix-pasta-carbonara', name: 'Pâtes Carbonara', nameEn: 'Creamy Carbonara Pasta', description: 'Rich cream sauce pasta finished with black pepper and cheese.', price: 65, dietary: ['halal'] },
+              { id: 'lapaix-pasta-seafood', name: 'Pâtes / Lasagnes aux Fruits de Mer', nameEn: 'Seafood Pasta or Lasagna', description: 'Hearty seafood pasta or baked seafood lasagna.', price: 80, dietary: ['halal'] },
+              { id: 'lapaix-penne-pepperoni', name: 'Pennes Gratinées au Jambon & Pepperoni', nameEn: 'Baked Penne with Halal Ham & Pepperoni', description: 'Oven-baked gratinated penne topped with bubbling cheese.', price: 90, dietary: ['halal'] },
+              { id: 'lapaix-pasta-salmon', name: 'Pâtes au Saumon', nameEn: 'Creamy Salmon Pasta', description: 'Silky cream sauce pasta with salmon flakes.', price: 100, isSignature: true, dietary: ['halal'] }
+            ]
+          },
+          {
             id: 'soups-moroccan-mains',
             title: 'Warming Soups, Tagines & Bistro Mains',
             titleEn: 'Warming Soups, Tagines & Bistro Mains',
             description: 'Hearty Atlas mountain comfort food for cool Ifrane evenings.',
             items: [
               { id: 'lapaix-french-onion-soup', name: 'French Onion Soup', nameEn: 'Gratinated French Onion Soup', translations: { ar: 'شوربة البصل الفرنسية بالجبن', en: 'Gratinated French Onion Soup', es: 'Sopa de Cebolla Gratinada', de: 'Französische Zwiebelsuppe Überbacken' }, description: 'Caramelized onion beef broth topped with crusty baguette and melted bubbling gruyère cheese.', price: 65, isSignature: true, dietary: ['halal'] },
+              { id: 'lapaix-hargma', name: 'Hargma de Veau aux Pois Chiches', nameEn: 'Veal Hargma with Chickpeas', description: 'Slow-simmered traditional Moroccan veal foot and chickpea stew.', price: 85, dietary: ['halal', 'gluten-free'] },
+              { id: 'lapaix-rabbit-tagine', name: 'Tajine de Lapin aux Raisins Secs', nameEn: 'Rabbit Tagine with Raisins', description: 'Slow-cooked rabbit tagine flavored with sweet raisins and warm Atlas spices.', price: 90, isSignature: true, dietary: ['halal', 'gluten-free'] },
               { id: 'lapaix-lamb-prune-tagine', name: 'Lamb Tagine with Prunes', nameEn: 'Slow-Cooked Lamb, Prune & Almond Tagine', localName: 'Tajine Agneau Pruneaux', translations: { ar: 'طاجين اللحم بالبرقوق واللوز', en: 'Slow-Cooked Lamb, Prune & Almond Tagine', es: 'Tajín de Cordero con Ciruelas', de: 'Lamm-Tajine mit Pflaumen & Mandeln' }, description: 'Middle Atlas lamb simmered in saffron and cinnamon with sweet prunes and toasted sesame almonds.', price: 145, isSignature: true, dietary: ['halal', 'gluten-free'] },
               { id: 'lapaix-woodfired-pizza', name: 'Wood-Fired Pizza / Spaghetti Bolognese', nameEn: 'Wood-Fired Margherita or Beef Spaghetti', translations: { ar: 'بيتزا على الحطب أو سباغيتي بولونيز', en: 'Wood-Fired Margherita or Beef Spaghetti', es: 'Pizza a la Leña o Espaguetis', de: 'Holzofen-Pizza oder Spaghetti Bolognese' }, description: 'Stone-baked pizza or classic beef tomato spaghetti served piping hot.', price: 95, dietary: ['halal'] }
             ]
@@ -357,9 +398,52 @@ export const ifrane_azrouEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'mamma-pizzas',
+            title: 'Pizzas',
+            titleEn: 'Stone-Baked Pizzas',
+            description: 'Popular casual Italian pizzas on Rue des Églantiers (cash only; prices indicative).',
+            items: [
+              { id: 'mamma-focaccia', name: 'Focaccia', nameEn: 'Focaccia Bread', description: 'Warm Italian olive oil focaccia.', price: 20, dietary: ['halal', 'vegan', 'dairy-free'] },
+              { id: 'mamma-margherita', name: 'Pizza Margherita', nameEn: 'Pizza Margherita', description: 'Tomato sauce, mozzarella, and basil.', price: 45, dietary: ['halal', 'vegetarian'] },
+              { id: 'mamma-pepperoni', name: 'Pizza Pepperoni / Tonno', nameEn: 'Pepperoni or Tuna Pizza', description: 'Choice of halal pepperoni or tuna with mozzarella.', price: 50, dietary: ['halal'] },
+              { id: 'mamma-quattro', name: 'La Mamma / Quattro Formaggi', nameEn: 'La Mamma or Four Cheese Pizza', description: 'Cream base, mozzarella, turkey ham, artichokes, and ricotta.', price: 55, isSignature: true, dietary: ['halal'] },
+              { id: 'mamma-pollo-funghi', name: 'Pollo con Funghi', nameEn: 'Chicken & Mushroom Pizza', description: 'Mushroom emulsion topped with chicken breast and cheese.', price: 60, dietary: ['halal'] },
+              { id: 'mamma-vegetariana', name: 'Vegetariana', nameEn: 'Vegetarian Pizza', description: 'Seasonal roasted vegetables and melted mozzarella.', price: 65, dietary: ['halal', 'vegetarian'] },
+              { id: 'mamma-speciale', name: 'La Speciale', nameEn: 'House Special Pizza', description: 'Four-cheese Italian house specialty.', price: 70, dietary: ['halal'] },
+              { id: 'mamma-pere-noci', name: 'Pere e Noci', nameEn: 'Pear, Walnut & Beef Pizza', description: 'Cheese cream base, sweet pear, walnuts, and ground beef.', price: 75, isSignature: true, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'mamma-pasta-salads',
+            title: 'Pâtes, Salades & Pannuzo',
+            titleEn: 'Pasta, Salads & Sandwiches',
+            description: 'Comforting homemade pastas and stuffed Italian sandwiches.',
+            items: [
+              { id: 'mamma-pasta-classic', name: 'Carbonara / Tre Formaggi', nameEn: 'Carbonara or Three Cheese Pasta', description: 'Creamy Italian pasta classic.', price: 50, dietary: ['halal'] },
+              { id: 'mamma-bolognese', name: 'Pâtes Bolognaise', nameEn: 'Bolognese Pasta', description: 'Slow-cooked tomato sauce, minced beef, carrots, onions, and basil.', price: 50, dietary: ['halal'] },
+              { id: 'mamma-forestieres', name: 'Pâtes Forestières', nameEn: 'Chicken & Mushroom Cream Pasta', description: 'Mushroom cream sauce with chicken supreme.', price: 50, dietary: ['halal'] },
+              { id: 'mamma-burrata-salad', name: 'Perle di Mozzarella / Salade Burrata', nameEn: 'Mozzarella or Burrata Salad', description: 'Fresh Italian cheese salad with tomatoes.', price: 58, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'mamma-pannuzo', name: 'Pannuzo Sandwich', nameEn: 'Stuffed Pannuzo Flatbread', description: 'Baked focaccia sandwich with mozzarella, garlic, cherry tomatoes, arugula, and choice of filling.', price: 80, dietary: ['halal'] }
+            ]
+          },
+          {
+            id: 'mamma-desserts-drinks',
+            title: 'Desserts & Boissons',
+            titleEn: 'Desserts & Drinks',
+            description: 'Classic Italian desserts and refreshing soft drinks.',
+            items: [
+              { id: 'mamma-water', name: 'Eau / Eau Gazeuse', nameEn: 'Mineral or Sparkling Water', description: 'Bottled water.', price: 10, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'mamma-soda', name: 'Boissons Gazeuses', nameEn: 'Soft Drinks', description: 'Standard chilled sodas.', price: 15, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'mamma-panna-cotta', name: 'Panna Cotta', nameEn: 'Panna Cotta', description: 'Chilled silky vanilla cream dessert.', price: 25, dietary: ['halal', 'vegetarian', 'gluten-free'] },
+              { id: 'mamma-mocktail', name: 'Virgin Mojito / Mocktail', nameEn: 'Virgin Mojito or Mocktail', description: 'Alcohol-free citrus-mint refresher.', price: 32, dietary: ['halal', 'vegan', 'gluten-free', 'dairy-free'] },
+              { id: 'mamma-tiramisu', name: 'Tiramisu della Mamma', nameEn: 'Homemade Tiramisu', description: 'Signature house coffee-mascarpone tiramisu.', price: 35, isSignature: true, dietary: ['halal', 'vegetarian'] }
+            ]
+          }
+        ]
       }
     },
 
@@ -537,7 +621,7 @@ export const ifrane_azrouEat: EatListing[] = [
         { day: 'Sunday', openTime: '12:00', closeTime: '03:00', isClosed: false }
       ],
       seasonalHoursNote: 'Extended late-night hours until 04:00 on Fridays and Saturdays.',
-      googleMapsUrl: 'https://maps.google.com/?q=Foodies+Ifrane',
+      googleMapsUrl: 'https://maps.google.com/maps/search/foodies+ifrane/data=!4m2!3m1!1s0xda1d7f1d3c9fb75:0x2650ba01f42aad7a',
       reservationMethod: ['walk-in', 'online', 'phone'],
       reservationContact: '+212670820928',
       bookingUrl: 'https://www.foodies.ma',
@@ -546,9 +630,23 @@ export const ifrane_azrouEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'foodies-mains',
+            title: 'Burgers, Wraps, Tacos & Bowls',
+            titleEn: 'Burgers, Wraps, Tacos & Bowls',
+            description: 'Menu highlights from foodies.ma. Exact itemized prices vary by combo and delivery app; average spend is 50–100 MAD per person (mains typically 40–80 MAD).',
+            items: [
+              { id: 'foodies-burger', name: 'Signature Homemade Burgers', nameEn: 'Signature Homemade Burgers', description: 'Fresh-grilled beef or chicken burgers with melted cheese and house sauces.', price: 65, isSignature: true, dietary: ['halal'], portionNotes: 'Indicative price (mains 40–80 MAD)' },
+              { id: 'foodies-wings', name: 'Crispy Chicken Wings', nameEn: 'Crispy Chicken Wings', description: 'Golden crispy fried chicken wings with dipping sauces.', price: 55, dietary: ['halal'], portionNotes: 'Indicative price' },
+              { id: 'foodies-wraps-tacos', name: 'Loaded Wraps & French Tacos', nameEn: 'Loaded Wraps & Tacos', description: 'Toasted wraps and hearty fast-casual tacos.', price: 55, dietary: ['halal'], portionNotes: 'Indicative price' },
+              { id: 'foodies-burrito-bowl', name: 'Burrito Bowls & Fresh Salads', nameEn: 'Burrito Bowls & Salads', description: 'Customizable rice burrito bowls and crisp salads.', price: 60, dietary: ['halal'], portionNotes: 'Indicative price' },
+              { id: 'foodies-mozzarella-sticks', name: 'Mozzarella Sticks & Potato Sides', nameEn: 'Mozzarella Sticks & Sides', description: 'Shareable crispy cheese sticks and seasoned fries.', price: 35, dietary: ['halal', 'vegetarian'], portionNotes: 'Indicative price' }
+            ]
+          }
+        ]
       }
     },
 
@@ -605,7 +703,36 @@ export const ifrane_azrouEat: EatListing[] = [
         state: 'verified'
       }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.5, maxRating: 5, reviewCount: 1500, url: 'https://maps.google.com/maps/search/foodies+ifrane/data=!4m2!3m1!1s0xda1d7f1d3c9fb75:0x2650ba01f42aad7a' },
+        { source: 'Tripadvisor', rating: 4.0, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'foodies-if-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-18',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Cozy Decor', 'Service', 'Food Quality'],
+          text: "A nice and cozy restaurant with really nice decoration all wooden themed. The service is amazing, and the food here is well done and delicious."
+        },
+        {
+          id: 'foodies-if-rev-2',
+          author: 'Restaurant Guru Diner',
+          gender: 'other',
+          postedDate: '2026-08-24',
+          source: 'Restaurant Guru',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Atmosphere', 'Prompt Service', 'Staff'],
+          text: "The intimate atmosphere of this place allows visitors to relax, and the professional staff and prompt service make it stand out."
+        }
+      ]
+    }
   },
 
   {
@@ -1680,9 +1807,21 @@ export const ifrane_azrouEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'empreinte-cafe-bakery',
+            title: 'Bakery, Café & Casual Plates',
+            titleEn: 'Bakery, Café & Casual Plates',
+            description: 'Itemized prices are not published online; guests typically spend 50–100 MAD per person (pastries under 30–50 MAD). Confirm exact printed prices before ordering.',
+            items: [
+              { id: 'emp-pastries', name: 'Viennoiseries & Pâtisseries', nameEn: 'Fresh Pastries & Baked Goods', description: 'Daily selection of croissants, cakes, and French-style bakery items.', price: 30, dietary: ['halal', 'vegetarian'], portionNotes: 'Indicative price (under 30–50 MAD)' },
+              { id: 'emp-breakfast', name: 'Petit-Déjeuner / Café & Jus', nameEn: 'Café Breakfast & Hot Drinks', description: 'Morning coffee, mint tea, juice, and bakery breads.', price: 55, dietary: ['halal', 'vegetarian'], portionNotes: 'Indicative price' },
+              { id: 'emp-casual-mains', name: 'Plats Bistro & Tagines', nameEn: 'Casual Meals & Tagines', description: 'Light café lunches, sandwiches, and Moroccan tagines.', price: 85, dietary: ['halal'], portionNotes: 'Indicative price (50–100 MAD/person)' }
+            ]
+          }
+        ]
       }
     },
 
@@ -2246,9 +2385,21 @@ export const ifrane_azrouEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'ghi-world-cuisine',
+            title: 'World Cuisine & Hotel Classics',
+            titleEn: 'International & Hotel Dining',
+            description: 'Grand Hôtel Ifrane does not publish exact line-item prices online. Typical hotel world-cuisine mains range 120–250+ MAD; confirm current printed menu on arrival.',
+            items: [
+              { id: 'ghi-pizza', name: 'Pizzas Artisanales', nameEn: 'Italian Pizzas', description: 'Classic oven-baked pizzas served in the hotel restaurant.', price: 120, dietary: ['halal'], portionNotes: 'Indicative price (confirm on-site)' },
+              { id: 'ghi-beef-fillet', name: 'Filet de Bœuf Grillé', nameEn: 'Grilled Beef Fillet', description: 'Tender grilled beef fillet from the French-inspired grill menu.', price: 220, isSignature: true, dietary: ['halal', 'gluten-free'], portionNotes: 'Indicative price (120–250+ MAD)' },
+              { id: 'ghi-fish', name: 'Poisson du Jour / Spécialités Asiatiques', nameEn: 'Fresh Fish & Asian Selections', description: 'Rotating seafood catches and international dishes.', price: 185, dietary: ['halal'], portionNotes: 'Indicative price (120–250+ MAD)' }
+            ]
+          }
+        ]
       }
     },
 

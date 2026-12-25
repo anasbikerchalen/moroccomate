@@ -2094,9 +2094,32 @@ export const asilahEat: EatListing[] = [
       instagram: 'not-available',
       menu: {
         currency: 'MAD',
-        lastUpdated: '2026-01-01',
+        lastUpdated: '2026-12-25',
         serviceChargeIncluded: true,
-        sections: []
+        sections: [
+          {
+            id: 'daya-breakfast',
+            title: 'Petits-Déjeuners',
+            titleEn: 'Breakfast Sets',
+            description: 'Served overlooking the Atlantic oceanfront terrace (check cafedaya.com QR menu for daily seafood rates).',
+            items: [
+              { id: 'daya-pdj-marocain', name: 'Petit-Déjeuner Marocain', nameEn: 'Moroccan Breakfast Set', description: 'Traditional Moroccan morning platter with breads, spreads, and hot drink.', price: 52, isSignature: true, dietary: ['halal', 'vegetarian'] },
+              { id: 'daya-pdj-daya', name: 'Petit-Déjeuner Daya', nameEn: 'Daya Signature Breakfast', description: 'House breakfast assortment served on the seafront terrace.', price: 55, dietary: ['halal', 'vegetarian'], portionNotes: 'Indicative price (typically 40–55 MAD)' }
+            ]
+          },
+          {
+            id: 'daya-mains',
+            title: 'Pizza, Pasta, Sandwiches & Seafood',
+            titleEn: 'Casual Mains & Fresh Fish',
+            description: 'Full menu spans pizza, pasta, omelettes, salads, crepes, and fresh catch priced per kg.',
+            items: [
+              { id: 'daya-sandwich-omelette', name: 'Sandwiches, Snacks & Omelettes', nameEn: 'Snacks, Sandwiches & Omelettes', description: 'Light café lunches and toasted sandwiches.', price: 45, dietary: ['halal'], portionNotes: 'Indicative price (confirm on-site)' },
+              { id: 'daya-pizza-pasta', name: 'Pizza & Pasta', nameEn: 'Italian Pizza & Pasta', description: 'Baked pizzas and hot pasta plates.', price: 80, dietary: ['halal'], portionNotes: 'Indicative price (confirm on-site)' },
+              { id: 'daya-fish-kg', name: 'Fish & Seafood (per kg)', nameEn: 'Daily Catch Seafood (Market Rate)', description: 'Fresh local Asilah fish grilled or fried to order — priced by weight.', price: 180, isSignature: true, dietary: ['halal', 'gluten-free'], portionNotes: 'Indicative market price per kg' },
+              { id: 'daya-crepes-drinks', name: 'Crêpes, Ice Cream & Fresh Juices', nameEn: 'Crêpes, Sweets & Drinks', description: 'Afternoon sweet crêpes, ice cream, coffee, and mint tea.', price: 35, dietary: ['halal', 'vegetarian'], portionNotes: 'Indicative price' }
+            ]
+          }
+        ]
       }
     },
 

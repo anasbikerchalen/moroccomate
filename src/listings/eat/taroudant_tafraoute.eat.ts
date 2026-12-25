@@ -374,7 +374,24 @@ export const taroudant_tafraouteEat: EatListing[] = [
       whatsappNumber: '',
       website: 'https://darzitoune.com',
       instagram: 'not-available',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'dz-moroccan-french',
+            title: 'Moroccan & French Hotel Cuisine',
+            titleEn: 'Moroccan Classics & Bistro Plates',
+            description: 'Hôtel Dar Zitoune updates menus seasonally and does not publish exact line-item prices online (typical spend 250–380 MAD/person).',
+            items: [
+              { id: 'dz-tagines', name: 'Signature Moroccan Tagines & Couscous', nameEn: 'Seasonal Tagines & Couscous', description: 'Refined local Souss olive-oil and saffron tagines (advance notice advised for mechoui/pastilla).', price: 185, isSignature: true, dietary: ['halal'], portionNotes: 'Indicative price (confirm on-site)' },
+              { id: 'dz-steak-tartare', name: 'Steak Tartare & French Mains', nameEn: 'French Bistro Steaks & Seafood', description: 'Continental beef tartare, seasonal fish, and classic French plates.', price: 210, portionNotes: 'Indicative price (confirm on-site)' },
+              { id: 'dz-desserts', name: 'Gourmet Desserts & Moroccan Wine', nameEn: 'Desserts & Wine Pairing', description: 'Patisserie desserts and local/European wines from the hotel cellar.', price: 95, portionNotes: 'Indicative price' }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Resort Transparent Billing', tagColor: 'money', tone: 'good', description: 'Printed hotel menus and itemized bills (~250–380 MAD) with card payment accepted.', state: 'verified' },
@@ -484,7 +501,24 @@ export const taroudant_tafraouteEat: EatListing[] = [
       whatsappNumber: '',
       website: 'not-available',
       instagram: 'not-available',
-      menu: { currency: 'MAD', lastUpdated: '2026-12-12', serviceChargeIncluded: true, sections: [] }
+      menu: {
+        currency: 'MAD',
+        lastUpdated: '2026-12-25',
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: 'js-souss-mains',
+            title: 'Traditional Moroccan Tagines, Couscous & Mechoui',
+            titleEn: 'Tagines, Couscous & Grills',
+            description: 'Average spend is 150–300 MAD per person (main dishes typically 140–220 MAD). Confirm exact printed prices when seated.',
+            items: [
+              { id: 'js-tagine', name: 'Traditional Moroccan Tagine', nameEn: 'Meat or Chicken Tagine', description: 'Slow-cooked Souss-style tagines served in the garden restaurant.', price: 155, isSignature: true, dietary: ['halal', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (140–220 MAD)' },
+              { id: 'js-couscous', name: 'House Couscous', nameEn: 'Traditional Couscous', description: 'Fluffy semolina couscous with tender meat and seasonal vegetables.', price: 150, dietary: ['halal'], portionNotes: 'Indicative price (140–220 MAD)' },
+              { id: 'js-mechoui-grills', name: 'Mixed Grills / Lamb Mechoui', nameEn: 'Grilled Meats & Mechoui', description: 'Wood-fired lamb and grilled skewers (pre-order advised for whole mechoui).', price: 210, isSignature: true, dietary: ['halal', 'gluten-free', 'dairy-free'], portionNotes: 'Indicative price (140–220+ MAD)' }
+            ]
+          }
+        ]
+      }
     },
     worries: [
       { id: 'financial-trust', title: 'Financial Trust', icon: 'receipt', tag: 'Fair Local Rates', tagColor: 'money', tone: 'good', description: 'Straightforward family-restaurant pricing (~110–180 MAD) matching domestic Moroccan clientele standards.', state: 'verified' },
@@ -1114,8 +1148,8 @@ export const taroudant_tafraouteEat: EatListing[] = [
       averageWaitMinutes: 10,
       exactAddressAndCoordinates: {
         address: 'Centre Ville, Avenue Hassan II, Tafraoute 85000, Morocco',
-        lat: 29.72120,
-        lng: -8.97480
+        lat: 29.72076,
+        lng: -8.97515
       },
       googleRating: 4.5,
       googleReviewCount: 380,
@@ -1153,7 +1187,36 @@ export const taroudant_tafraouteEat: EatListing[] = [
       { id: 'comfort-environment', title: 'Comfort & Atmosphere', icon: 'megaphone', tag: 'Old-World Berber Lounge', tagColor: 'safety', tone: 'good', description: 'Spacious heritage dining hall with terrace views and zero street pressure.', state: 'verified' },
       { id: 'service-expectations', title: 'Service Expectations', icon: 'clock', tag: 'Tour-Group Lunch Peaks', tagColor: 'safety', tone: 'caution', description: 'Friendly multilingual veterans; kitchen slows slightly when hiking tour groups dine at noon.', state: 'verified' }
     ],
-    reviewsData: { sources: [], reviews: [] }
+    reviewsData: {
+      sources: [
+        { source: 'Google Maps', rating: 4.7, maxRating: 5, reviewCount: 250 },
+        { source: 'Tripadvisor', rating: 3.9, maxRating: 5 }
+      ],
+      reviews: [
+        {
+          id: 'eds-taf-rev-1',
+          author: 'Google Maps Guest',
+          gender: 'other',
+          postedDate: '2026-09-11',
+          source: 'Google Maps',
+          rating: 5,
+          sentiment: 'good',
+          tags: ['Chicken Tagine', 'Couscous', 'Dessert'],
+          text: "C'est exactement la tajine au poulet, citron et olives que j'espérais. Le couscous royal également très bon, et le yaourt aux fruits est copieux avec des vrais fruits."
+        },
+        {
+          id: 'eds-taf-rev-2',
+          author: 'Tripadvisor Traveler',
+          gender: 'other',
+          postedDate: '2026-08-19',
+          source: 'Tripadvisor',
+          rating: 4,
+          sentiment: 'good',
+          tags: ['Decor', 'Location', 'Hospitality'],
+          text: "Welcoming staff and a cozy Berber khaïma interior right on the central square in Tafraoute."
+        }
+      ]
+    }
   },
 
   // ── 10. CHEZ SABIR (TAFRAOUTE — CENTRE-VILLE) ──

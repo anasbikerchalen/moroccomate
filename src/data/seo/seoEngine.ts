@@ -530,28 +530,31 @@ function buildConditionalPlaceTitle(params: {
 }): string {
   const { name, cityLabel, shortCat, inWord, category, lang, hasMenu, hasReviews } = params;
   const baseTitle = `${name} — ${shortCat} ${inWord} ${cityLabel}`;
+  const nameHasCity = name.toLowerCase().includes(cityLabel.toLowerCase());
+  const nameWithCity = nameHasCity ? name : `${name} ${cityLabel}`;
+  const nameDashCity = nameHasCity ? name : `${name} — ${cityLabel}`;
 
   const localized: Record<AppLanguage, () => string[]> = {
     en: () => {
       if (category === 'food') {
         if (hasMenu && hasReviews) {
           return [
-            `${name} ${cityLabel}: Menu, Prices & Reviews`,
-            `${name} — ${cityLabel} Menu & Reviews`,
+            `${nameWithCity}: Menu, Prices & Reviews`,
+            `${nameDashCity} Menu & Reviews`,
             `${name}: Menu & Reviews`,
           ];
         }
         if (hasMenu) {
           return [
-            `${name} ${cityLabel}: Menu & Prices`,
-            `${name} — ${cityLabel} Menu`,
+            `${nameWithCity}: Menu & Prices`,
+            `${nameDashCity} Menu`,
             `${name}: Menu`,
           ];
         }
         if (hasReviews) {
           return [
-            `${name} ${cityLabel}: Prices & Reviews`,
-            `${name} — ${cityLabel} Reviews`,
+            `${nameWithCity}: Prices & Reviews`,
+            `${nameDashCity} Reviews`,
             `${name}: Reviews`,
           ];
         }
@@ -560,14 +563,14 @@ function buildConditionalPlaceTitle(params: {
       if (hasReviews) {
         if (category === 'sleep') {
           return [
-            `${name} ${cityLabel}: Prices & Reviews`,
-            `${name} — ${cityLabel} Reviews`,
+            `${nameWithCity}: Prices & Reviews`,
+            `${nameDashCity} Reviews`,
             `${name}: Reviews`,
           ];
         }
         return [
-          `${name} ${cityLabel}: Guide & Reviews`,
-          `${name} — ${cityLabel} Reviews`,
+          `${nameWithCity}: Guide & Reviews`,
+          `${nameDashCity} Reviews`,
           `${name}: Reviews`,
         ];
       }
@@ -577,22 +580,22 @@ function buildConditionalPlaceTitle(params: {
       if (category === 'food') {
         if (hasMenu && hasReviews) {
           return [
-            `${name} ${cityLabel} : Carte, Prix & Avis`,
-            `${name} — ${cityLabel} Carte & Avis`,
+            `${nameWithCity} : Carte, Prix & Avis`,
+            `${nameDashCity} Carte & Avis`,
             `${name} : Carte & Avis`,
           ];
         }
         if (hasMenu) {
           return [
-            `${name} ${cityLabel} : Carte & Prix`,
-            `${name} — ${cityLabel} Carte`,
+            `${nameWithCity} : Carte & Prix`,
+            `${nameDashCity} Carte`,
             `${name} : Carte`,
           ];
         }
         if (hasReviews) {
           return [
-            `${name} ${cityLabel} : Prix & Avis`,
-            `${name} — ${cityLabel} Avis`,
+            `${nameWithCity} : Prix & Avis`,
+            `${nameDashCity} Avis`,
             `${name} : Avis`,
           ];
         }
@@ -600,8 +603,8 @@ function buildConditionalPlaceTitle(params: {
       }
       if (hasReviews) {
         return [
-          `${name} ${cityLabel} : Tarifs & Avis`,
-          `${name} — ${cityLabel} Avis`,
+          `${nameWithCity} : Tarifs & Avis`,
+          `${nameDashCity} Avis`,
           `${name} : Avis`,
         ];
       }
@@ -611,22 +614,22 @@ function buildConditionalPlaceTitle(params: {
       if (category === 'food') {
         if (hasMenu && hasReviews) {
           return [
-            `${name} ${cityLabel}: Carta, Precios y Reseñas`,
-            `${name} — ${cityLabel} Carta y Reseñas`,
+            `${nameWithCity}: Carta, Precios y Reseñas`,
+            `${nameDashCity} Carta y Reseñas`,
             `${name}: Carta y Reseñas`,
           ];
         }
         if (hasMenu) {
           return [
-            `${name} ${cityLabel}: Carta y Precios`,
-            `${name} — ${cityLabel} Carta`,
+            `${nameWithCity}: Carta y Precios`,
+            `${nameDashCity} Carta`,
             `${name}: Carta`,
           ];
         }
         if (hasReviews) {
           return [
-            `${name} ${cityLabel}: Precios y Reseñas`,
-            `${name} — ${cityLabel} Reseñas`,
+            `${nameWithCity}: Precios y Reseñas`,
+            `${nameDashCity} Reseñas`,
             `${name}: Reseñas`,
           ];
         }
@@ -634,8 +637,8 @@ function buildConditionalPlaceTitle(params: {
       }
       if (hasReviews) {
         return [
-          `${name} ${cityLabel}: Precios y Reseñas`,
-          `${name} — ${cityLabel} Reseñas`,
+          `${nameWithCity}: Precios y Reseñas`,
+          `${nameDashCity} Reseñas`,
           `${name}: Reseñas`,
         ];
       }
@@ -645,22 +648,22 @@ function buildConditionalPlaceTitle(params: {
       if (category === 'food') {
         if (hasMenu && hasReviews) {
           return [
-            `${name} ${cityLabel}: Speisekarte & Bewertungen`,
-            `${name} — ${cityLabel} Menü & Bewertungen`,
+            `${nameWithCity}: Speisekarte & Bewertungen`,
+            `${nameDashCity} Menü & Bewertungen`,
             `${name}: Menü & Bewertungen`,
           ];
         }
         if (hasMenu) {
           return [
-            `${name} ${cityLabel}: Speisekarte & Preise`,
-            `${name} — ${cityLabel} Speisekarte`,
+            `${nameWithCity}: Speisekarte & Preise`,
+            `${nameDashCity} Speisekarte`,
             `${name}: Speisekarte`,
           ];
         }
         if (hasReviews) {
           return [
-            `${name} ${cityLabel}: Preise & Bewertungen`,
-            `${name} — ${cityLabel} Bewertungen`,
+            `${nameWithCity}: Preise & Bewertungen`,
+            `${nameDashCity} Bewertungen`,
             `${name}: Bewertungen`,
           ];
         }
@@ -668,8 +671,8 @@ function buildConditionalPlaceTitle(params: {
       }
       if (hasReviews) {
         return [
-          `${name} ${cityLabel}: Preise & Bewertungen`,
-          `${name} — ${cityLabel} Bewertungen`,
+          `${nameWithCity}: Preise & Bewertungen`,
+          `${nameDashCity} Bewertungen`,
           `${name}: Bewertungen`,
         ];
       }
@@ -679,22 +682,22 @@ function buildConditionalPlaceTitle(params: {
       if (category === 'food') {
         if (hasMenu && hasReviews) {
           return [
-            `${name} ${cityLabel}: المنيو، الأسعار والتقييمات`,
-            `${name} — ${cityLabel} منيو وتقييمات`,
+            `${nameWithCity}: المنيو، الأسعار والتقييمات`,
+            `${nameDashCity} منيو وتقييمات`,
             `${name}: منيو وتقييمات`,
           ];
         }
         if (hasMenu) {
           return [
-            `${name} ${cityLabel}: المنيو والأسعار`,
-            `${name} — ${cityLabel} المنيو`,
+            `${nameWithCity}: المنيو والأسعار`,
+            `${nameDashCity} المنيو`,
             `${name}: المنيو`,
           ];
         }
         if (hasReviews) {
           return [
-            `${name} ${cityLabel}: الأسعار والتقييمات`,
-            `${name} — ${cityLabel} التقييمات`,
+            `${nameWithCity}: الأسعار والتقييمات`,
+            `${nameDashCity} التقييمات`,
             `${name}: التقييمات`,
           ];
         }
@@ -702,8 +705,8 @@ function buildConditionalPlaceTitle(params: {
       }
       if (hasReviews) {
         return [
-          `${name} ${cityLabel}: الأسعار والتقييمات`,
-          `${name} — ${cityLabel} التقييمات`,
+          `${nameWithCity}: الأسعار والتقييمات`,
+          `${nameDashCity} التقييمات`,
           `${name}: التقييمات`,
         ];
       }
