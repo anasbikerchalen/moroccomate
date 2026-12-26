@@ -210,18 +210,28 @@ export const MoveAroundResultPanel: React.FC<MoveAroundResultPanelProps> = ({
           Route Corridor Not Researched Yet
         </h3>
         <p className="font-sans text-sm text-[#625950] max-w-md mx-auto">
-          180+ Marrakech corridors (all Medina quarters, Guéliz, Hivernage, and Majorelle routes) are live now—pick a quick hub route below.
+          {resolution.destination.cityId.toLowerCase() === 'agadir'
+            ? 'All 153 Agadir corridors (16 quarters plus AGA Airport and Bus Station) are live—pick a quick beachfront route below.'
+            : 'All 325 Marrakech corridors (all Medina quarters, Guéliz, Hivernage, and hubs) are live—pick a quick hub route below.'}
         </p>
         {onSelectFallbackOrigin && (
           <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            {['Guéliz', 'Hivernage', 'Majorelle', 'Kasbah'].map((q) => (
+            {(resolution.destination.cityId.toLowerCase() === 'agadir'
+              ? ['Marina Agadir', 'Founty (Baie des Palmiers)', 'Talborjt', 'Anza Plage']
+              : ['Guéliz', 'Hivernage', 'Majorelle', 'Kasbah']
+            ).map((q) => (
               <button
                 key={q}
                 type="button"
                 onClick={() => onSelectFallbackOrigin(q)}
                 className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1F4B34] hover:text-[#C85A32] border-b border-[#1F4B34]/40 hover:border-[#C85A32] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>{q} → Jemaa el-Fna</span>
+                <span>
+                  {q} →{' '}
+                  {resolution.destination.cityId.toLowerCase() === 'agadir'
+                    ? 'Secteur Balnéaire'
+                    : 'Jemaa el-Fna'}
+                </span>
                 <ArrowRight weight="bold" className="w-3.5 h-3.5" />
               </button>
             ))}

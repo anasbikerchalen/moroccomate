@@ -18,7 +18,7 @@ import {
   WarningOctagon,
 } from '@phosphor-icons/react';
 import { SEO } from '../components/ui/SEO';
-import { buildMoveAroundSeo } from '../data/seo/seoEngine';
+import { buildMoveAroundSeo, buildMoveAroundRouteSeo } from '../data/seo/seoEngine';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { cn } from '../utils/cn';
@@ -28,9 +28,12 @@ import logoImg from '../assets/images/logo.png';
 import {
   UPCOMING_MOROCCO_CITIES,
   findCityTransportProfile,
+  findCanonicalRoutePathForPair,
   getAvailableCitiesWithTransport,
+  getIndexableRoutesForCity,
   getNeighborhoodsForCity,
   resolveMoveAroundForPlace,
+  shortPlaceName,
   type PlaceCategory,
 } from '../move-around';
 import MoveAroundResultPanel from '../components/move-around/MoveAroundResultPanel';
@@ -49,15 +52,30 @@ const CATEGORY_MODES: Array<{ id: PlaceCategory; label: string }> = [
   { id: 'shops', label: 'Shop / Souk' },
 ];
 
-const QUICK_ROUTES: Array<{ from: string; to: string; label: string }> = [
-  { from: 'Guéliz', to: 'Jemaa el-Fna', label: 'Guéliz → Jemaa el-Fna' },
-  { from: 'Majorelle', to: 'Jemaa el-Fna', label: 'Majorelle → Jemaa el-Fna' },
-  { from: 'Hivernage', to: 'Jemaa el-Fna', label: 'Hivernage → Jemaa el-Fna' },
-  { from: 'Palmeraie', to: 'Jemaa el-Fna', label: 'Palmeraie → Jemaa el-Fna' },
-  { from: 'Kasbah', to: 'Jemaa el-Fna', label: 'Kasbah → Jemaa el-Fna' },
-  { from: 'Mellah', to: 'Jemaa el-Fna', label: 'Mellah → Jemaa el-Fna' },
-  { from: 'M’hamid', to: 'Jemaa el-Fna', label: 'M’hamid → Jemaa el-Fna' },
-];
+const CITY_QUICK_ROUTES: Record<string, Array<{ from: string; to: string; label: string }>> = {
+  marrakech: [
+    { from: 'Guéliz', to: 'Jemaa el-Fna', label: 'Guéliz → Jemaa el-Fna' },
+    { from: 'Majorelle', to: 'Jemaa el-Fna', label: 'Majorelle → Jemaa el-Fna' },
+    { from: 'Hivernage', to: 'Jemaa el-Fna', label: 'Hivernage → Jemaa el-Fna' },
+    { from: 'Palmeraie', to: 'Jemaa el-Fna', label: 'Palmeraie → Jemaa el-Fna' },
+    { from: 'Kasbah', to: 'Jemaa el-Fna', label: 'Kasbah → Jemaa el-Fna' },
+    { from: 'Mellah', to: 'Jemaa el-Fna', label: 'Mellah → Jemaa el-Fna' },
+    { from: 'M’hamid', to: 'Jemaa el-Fna', label: 'M’hamid → Jemaa el-Fna' },
+  ],
+  agadir: [
+    { from: 'Marina Agadir', to: 'Secteur Balnéaire', label: 'Marina → Secteur Balnéaire' },
+    { from: 'Founty (Baie des Palmiers)', to: 'Secteur Balnéaire', label: 'Founty → Secteur Balnéaire' },
+    { from: 'Nouveau Talborjt', to: 'Secteur Balnéaire', label: 'Nouveau Talborjt → Secteur Balnéaire' },
+    { from: 'Talborjt', to: 'Secteur Balnéaire', label: 'Talborjt → Secteur Balnéaire' },
+    { from: 'Anza Plage', to: 'Secteur Balnéaire', label: 'Anza Plage → Secteur Balnéaire' },
+    { from: 'Dakhla', to: 'Secteur Balnéaire', label: 'Dakhla → Secteur Balnéaire' },
+  ],
+};
+
+const CITY_DEFAULTS: Record<string, { from: string; to: string }> = {
+  marrakech: { from: 'Guéliz', to: 'Jemaa el-Fna' },
+  agadir: { from: 'Marina Agadir', to: 'Secteur Balnéaire' },
+};
 
 function getHubIcon(type: string) {
   switch (type) {
@@ -73,7 +91,7 @@ function getHubIcon(type: string) {
 }
 
 export default function MoveAroundPage() {
-  const { citySlug } = useParams<{ citySlug?: string }>();
+  const { citySlug, routeSlug } = useParams<{ citySlug?: string; routeSlug?: string }>();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { lang } = useLangPath();
@@ -93,37 +111,75 @@ export default function MoveAroundPage() {
 
   const isCityPage = Boolean(matchedSlugProfile);
   const cityId = matchedSlugProfile?.cityId || defaultCityId;
+
+  const routeSeoBundle = useMemo(
+    () => (isCityPage && routeSlug ? buildMoveAroundRouteSeo(cityId, routeSlug) : null),
+    [isCityPage, cityId, routeSlug]
+  );
+  const activeRouteContent = routeSeoBundle?.routeContent ?? null;
+
+  const cityRouteEntries = useMemo(() => getIndexableRoutesForCity(cityId), [cityId]);
+  const hubRouteEntries = useMemo(
+    () => cityRouteEntries.filter((e) => e.route.isHubRoute),
+    [cityRouteEntries]
+  );
+  const popularRouteEntries = useMemo(
+    () => cityRouteEntries.filter((e) => !e.route.isHubRoute && e.indexable),
+    [cityRouteEntries]
+  );
+  const otherRouteEntries = useMemo(
+    () => cityRouteEntries.filter((e) => !e.route.isHubRoute && !e.indexable),
+    [cityRouteEntries]
+  );
+
   const neighborhoods = useMemo(() => getNeighborhoodsForCity(cityId), [cityId]);
   const airportHub = useMemo(
     () => neighborhoods.find((n) => getArrivalHubKind(n) === 'airport'),
     [neighborhoods]
   );
-  const trainHub = useMemo(
-    () => neighborhoods.find((n) => getArrivalHubKind(n) === 'train-station'),
+  const secondaryHub = useMemo(
+    () =>
+      neighborhoods.find((n) => getArrivalHubKind(n) === 'train-station') ??
+      neighborhoods.find((n) => getArrivalHubKind(n) === 'bus-terminal'),
     [neighborhoods]
   );
-  const hasArrivalHubs = Boolean(airportHub || trainHub);
+  const secondaryHubKind = secondaryHub ? getArrivalHubKind(secondaryHub) : undefined;
+  const hasArrivalHubs = Boolean(airportHub || secondaryHub);
+  const cityDefaults = CITY_DEFAULTS[cityId] ?? {
+    from: neighborhoods[0] || '',
+    to: neighborhoods[1] || neighborhoods[0] || '',
+  };
+  const quickRoutes = CITY_QUICK_ROUTES[cityId] ?? CITY_QUICK_ROUTES.marrakech;
+  const isAgadirCity = cityId === 'agadir';
 
-  const initialDest = searchParams.get('to') || 'Jemaa el-Fna';
+  const initialDest =
+    activeRouteContent?.toLabel || searchParams.get('to') || cityDefaults.to;
   const initialFrom =
+    activeRouteContent?.fromLabel ||
     searchParams.get('from') ||
-    (neighborhoods.includes('Guéliz') ? 'Guéliz' : neighborhoods[0] || 'Guéliz');
+    (neighborhoods.includes(cityDefaults.from) ? cityDefaults.from : neighborhoods[0] || cityDefaults.from);
 
   const [fromNeighborhood, setFromNeighborhood] = useState<string>(initialFrom);
   const [toNeighborhood, setToNeighborhood] = useState<string>(initialDest);
   const [placeCategory, setPlaceCategory] = useState<PlaceCategory>('stays');
 
   useEffect(() => {
+    if (!activeRouteContent) return;
+    setFromNeighborhood(activeRouteContent.fromLabel);
+    setToNeighborhood(activeRouteContent.toLabel);
+  }, [activeRouteContent?.canonicalPath]);
+
+  useEffect(() => {
     if (neighborhoods.length === 0) return;
     if (!neighborhoods.includes(fromNeighborhood)) {
-      setFromNeighborhood(neighborhoods.includes('Guéliz') ? 'Guéliz' : neighborhoods[0]);
+      setFromNeighborhood(neighborhoods.includes(cityDefaults.from) ? cityDefaults.from : neighborhoods[0]);
     }
     if (!neighborhoods.includes(toNeighborhood)) {
       setToNeighborhood(
-        neighborhoods.includes('Jemaa el-Fna') ? 'Jemaa el-Fna' : neighborhoods[0]
+        neighborhoods.includes(cityDefaults.to) ? cityDefaults.to : neighborhoods[0]
       );
     }
-  }, [neighborhoods, fromNeighborhood, toNeighborhood]);
+  }, [neighborhoods, fromNeighborhood, toNeighborhood, cityDefaults.from, cityDefaults.to]);
 
   const cityProfile = useMemo(() => findCityTransportProfile(cityId), [cityId]);
   const cityName = cityProfile?.cityName || 'Marrakech';
@@ -169,13 +225,28 @@ export default function MoveAroundPage() {
   );
 
   const moveAroundSeo = useMemo(
-    () => buildMoveAroundSeo(isCityPage ? cityId : undefined),
-    [isCityPage, cityId]
+    () => routeSeoBundle ?? buildMoveAroundSeo(isCityPage ? cityId : undefined),
+    [routeSeoBundle, isCityPage, cityId]
+  );
+
+  const currentPairCanonicalPath = useMemo(
+    () => findCanonicalRoutePathForPair(cityId, fromNeighborhood, toNeighborhood),
+    [cityId, fromNeighborhood, toNeighborhood]
   );
 
   // Unknown or unpopulated city route redirects cleanly to the Morocco hub to avoid soft-404s
   if (citySlug && !matchedSlugProfile) {
     return <Navigate to="/move-around" replace />;
+  }
+
+  // Unknown route slug under a live city redirects cleanly to that city's Move Around hub
+  if (isCityPage && routeSlug && !routeSeoBundle) {
+    return <Navigate to={`/move-around/${cityId}`} replace />;
+  }
+
+  // Reverse route slug (B-to-A) canonicalizes to the single canonical URL (A-to-B)
+  if (routeSeoBundle && routeSeoBundle.isReverse) {
+    return <Navigate to={routeSeoBundle.canonical} replace />;
   }
 
   // Canonicalize legacy ?city=<liveCity> links on the root hub to /move-around/<city>
@@ -210,7 +281,7 @@ export default function MoveAroundPage() {
     if (targetOverride) {
       setToNeighborhood(targetOverride);
     } else if (toNeighborhood === hubName) {
-      setToNeighborhood(neighborhoods.includes('Jemaa el-Fna') ? 'Jemaa el-Fna' : neighborhoods[0]);
+      setToNeighborhood(neighborhoods.includes(cityDefaults.to) ? cityDefaults.to : neighborhoods[0]);
     }
   };
 
@@ -227,6 +298,7 @@ export default function MoveAroundPage() {
         faq={moveAroundSeo.faq}
         cityKey={isCityPage ? cityId : undefined}
         cityName={isCityPage ? cityName : 'Morocco'}
+        noIndex={activeRouteContent ? !activeRouteContent.indexable : false}
         disableHreflang
       />
 
@@ -258,8 +330,21 @@ export default function MoveAroundPage() {
                 <span className="hidden md:inline text-[#D6CEBE]" aria-hidden="true">
                   /
                 </span>
-                <span className="hidden md:inline text-xs font-semibold text-[#173042] whitespace-nowrap">
+                <Link
+                  to={`/move-around/${cityId}`}
+                  className="hidden md:inline text-xs font-semibold text-[#173042] hover:text-[#C85A32] whitespace-nowrap transition-colors"
+                >
                   {cityName}
+                </Link>
+              </>
+            )}
+            {activeRouteContent && (
+              <>
+                <span className="hidden lg:inline text-[#D6CEBE]" aria-hidden="true">
+                  /
+                </span>
+                <span className="hidden lg:inline text-xs font-medium text-[#5E5448] truncate max-w-[260px]">
+                  {activeRouteContent.shortFrom} to {activeRouteContent.shortTo}
                 </span>
               </>
             )}
@@ -292,23 +377,31 @@ export default function MoveAroundPage() {
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#C85A32]">
                 <NavigationArrow weight="duotone" className="w-4 h-4 shrink-0" />
                 <span>
-                  {isCityPage
-                    ? `City Transit Planner · ${cityName}`
-                    : 'Morocco Transit Planner · Nationwide Guide'}
+                  {activeRouteContent
+                    ? `${cityName} Route Guide · ${activeRouteContent.isHubRoute ? 'Hub Transfer' : 'Neighborhood Pair'}`
+                    : isCityPage
+                      ? `City Transit Planner · ${cityName} (${cityRouteEntries.length} routes)`
+                      : 'Morocco Transit Planner · Nationwide Guide'}
                 </span>
               </div>
               <h1
                 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#173042] tracking-tight leading-[1.08]"
                 style={{ textWrap: 'balance' }}
               >
-                {isCityPage
-                  ? `How to Move Around ${cityName}`
-                  : 'How to Move Around Morocco'}
+                {activeRouteContent
+                  ? activeRouteContent.h1
+                  : isCityPage
+                    ? `How to Move Around ${cityName}`
+                    : 'How to Move Around Morocco'}
               </h1>
               <p className="text-sm sm:text-base text-[#5E5448] leading-snug">
-                {isCityPage
-                  ? `Compare ${cityName} petit taxi meters, ride apps, city buses, and car-free Medina gates side by side.`
-                  : 'Compare petit taxi meters, ride-hailing apps, city buses, and car-free medina gates across Morocco—live now for Marrakech and expanding nationwide.'}
+                {activeRouteContent
+                  ? activeRouteContent.summary
+                  : isCityPage
+                    ? isAgadirCity
+                      ? `Compare orange petit taxi meters, AGA Airport grand taxis, AE Aerobus, ride apps, and the Amalway BHNS Busway across ${cityRouteEntries.length} dedicated route guides.`
+                      : `Compare ${cityName} petit taxi meters, ride apps, city buses, and car-free Medina gates across ${cityRouteEntries.length} dedicated route guides.`
+                    : 'Compare petit taxi meters, ride-hailing apps, city buses, and hub transfers across Morocco—live now for Marrakech (325 routes) and Agadir (153 routes).'}
               </p>
             </div>
 
@@ -324,11 +417,14 @@ export default function MoveAroundPage() {
                   className="min-h-[40px] border-b border-[#173042]/30 bg-transparent pr-4 py-1 text-sm font-bold text-[#173042] focus:outline-none focus:border-[#C85A32] cursor-pointer"
                 >
                   <option value="morocco">All Morocco (Overview)</option>
-                  {cities.map((c) => (
-                    <option key={c.cityId} value={c.cityId}>
-                      {c.cityName} (Live · 24 quarters + 2 hubs)
-                    </option>
-                  ))}
+                  {cities.map((c) => {
+                    const count = getIndexableRoutesForCity(c.cityId).length;
+                    return (
+                      <option key={c.cityId} value={c.cityId}>
+                        {c.cityName} (Live · {count} routes)
+                      </option>
+                    );
+                  })}
                 </select>
               </label>
             </div>
@@ -421,20 +517,23 @@ export default function MoveAroundPage() {
                           {airportHub}
                         </span>
                         <span className="block text-xs text-[#5E5448] truncate">
-                          Official taxi · Line 19 bus · Private transfer
+                          {isAgadirCity
+                            ? 'Grand taxi · AE Aerobus · Private transfer'
+                            : 'Official taxi · Line 19 bus · Private transfer'}
                         </span>
                       </div>
                     </button>
                   );
                 })()}
 
-                {trainHub && (() => {
-                  const isActive = fromNeighborhood === trainHub || toNeighborhood === trainHub;
-                  const isOrigin = fromNeighborhood === trainHub;
+                {secondaryHub && (() => {
+                  const isActive = fromNeighborhood === secondaryHub || toNeighborhood === secondaryHub;
+                  const isOrigin = fromNeighborhood === secondaryHub;
+                  const isBus = secondaryHubKind === 'bus-terminal';
                   return (
                     <button
                       type="button"
-                      onClick={() => handleSelectArrivalHub(trainHub)}
+                      onClick={() => handleSelectArrivalHub(secondaryHub)}
                       className={cn(
                         'group relative text-left rounded-2xl border p-4 flex items-center gap-3.5 transition-all cursor-pointer',
                         isActive
@@ -450,12 +549,16 @@ export default function MoveAroundPage() {
                             : 'bg-[#EDF5F0] border-[#B9D3C3] text-[#1F4B34]'
                         )}
                       >
-                        <Train weight="duotone" className="w-6 h-6" />
+                        {isBus ? (
+                          <Bus weight="duotone" className="w-6 h-6" />
+                        ) : (
+                          <Train weight="duotone" className="w-6 h-6" />
+                        )}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1F4B34]">
-                            Train Station
+                            {isBus ? 'Bus Station' : 'Train Station'}
                           </span>
                           {isActive && (
                             <span className="text-[10px] font-bold uppercase tracking-wider text-[#1F4B34]">
@@ -464,24 +567,26 @@ export default function MoveAroundPage() {
                           )}
                         </div>
                         <span className="block font-display text-lg font-semibold text-[#173042] truncate">
-                          {trainHub}
+                          {secondaryHub}
                         </span>
                         <span className="block text-xs text-[#5E5448] truncate">
-                          ONCF trains · Metered taxis · Supratours
+                          {isBus
+                            ? 'Intercity coaches · Orange taxi · BHNS'
+                            : 'ONCF trains · Metered taxis · Supratours'}
                         </span>
                       </div>
                     </button>
                   );
                 })()}
 
-                {airportHub && trainHub && (() => {
+                {airportHub && secondaryHub && (() => {
                   const isLinkActive =
-                    (fromNeighborhood === airportHub && toNeighborhood === trainHub) ||
-                    (fromNeighborhood === trainHub && toNeighborhood === airportHub);
+                    (fromNeighborhood === airportHub && toNeighborhood === secondaryHub) ||
+                    (fromNeighborhood === secondaryHub && toNeighborhood === airportHub);
                   return (
                     <button
                       type="button"
-                      onClick={() => handleSelectArrivalHub(airportHub, trainHub)}
+                      onClick={() => handleSelectArrivalHub(airportHub, secondaryHub)}
                       className={cn(
                         'rounded-2xl border px-4 py-3.5 flex sm:flex-col items-center justify-center gap-1.5 text-center transition-colors cursor-pointer sm:col-span-2 lg:col-span-1 lg:min-w-[144px]',
                         isLinkActive
@@ -491,7 +596,7 @@ export default function MoveAroundPage() {
                     >
                       <ArrowsLeftRight weight="bold" className="w-4 h-4 shrink-0" />
                       <span className="text-xs font-bold whitespace-nowrap">
-                        Airport ↔ Train
+                        {secondaryHubKind === 'bus-terminal' ? 'Airport ↔ Bus' : 'Airport ↔ Train'}
                       </span>
                       <span
                         className={cn(
@@ -573,7 +678,7 @@ export default function MoveAroundPage() {
               <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6A5E52] mr-1">
                 Corridors:
               </span>
-              {QUICK_ROUTES.map((qr, idx) => {
+              {quickRoutes.map((qr, idx) => {
                 const isSelected =
                   fromNeighborhood === qr.from && toNeighborhood === qr.to;
                 return (
@@ -596,7 +701,7 @@ export default function MoveAroundPage() {
                           : 'text-[#4C4339] hover:text-[#173042] font-medium'
                       )}
                     >
-                      {qr.from}
+                      {shortPlaceName(qr.from)}
                     </button>
                   </React.Fragment>
                 );
@@ -606,14 +711,107 @@ export default function MoveAroundPage() {
         </section>
 
         {/* Section 3: Editorial Transit Board Result */}
-        <section aria-label="Route Transport Options">
+        <section aria-label="Route Transport Options" className="space-y-4">
+          {currentPairCanonicalPath &&
+            (!activeRouteContent || activeRouteContent.canonicalPath !== currentPairCanonicalPath) && (
+              <div className="rounded-xl border border-[#DFD2BC] bg-[#FFFDF9] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-[#4C4339]">
+                  Viewing <strong className="text-[#173042]">{fromNeighborhood}</strong> to{' '}
+                  <strong className="text-[#173042]">{toNeighborhood}</strong>
+                </span>
+                <Link
+                  to={currentPairCanonicalPath}
+                  className="inline-flex items-center gap-1 font-bold text-[#C85A32] hover:text-[#9E4222] underline underline-offset-2"
+                >
+                  <span>Open full route page &amp; fare table</span>
+                  <ArrowRight weight="bold" className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            )}
+
           <MoveAroundResultPanel
             resolution={resolution}
             onSelectFallbackOrigin={(originQ) => {
               setFromNeighborhood(originQ);
-              setToNeighborhood('Jemaa el-Fna');
+              setToNeighborhood(cityDefaults.to);
             }}
           />
+
+          {/* Quick Comparison Table & Related Routes on Dedicated Route Pages */}
+          {activeRouteContent && (
+            <div className="pt-6 space-y-6">
+              <div className="space-y-3">
+                <h2 className="font-display text-2xl font-semibold text-[#173042]">
+                  {activeRouteContent.shortFrom} to {activeRouteContent.shortTo}: Side-by-Side Comparison
+                </h2>
+                <div className="overflow-x-auto rounded-2xl border border-[#DFD2BC] bg-[#FFFDF9]">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr className="border-b border-[#E5D9C5] bg-[#FAF3EA] text-[#173042]">
+                        <th className="py-3 px-4 font-bold">Option</th>
+                        <th className="py-3 px-4 font-bold">Day Price</th>
+                        <th className="py-3 px-4 font-bold">Night (20:00+)</th>
+                        <th className="py-3 px-4 font-bold">Time</th>
+                        <th className="py-3 px-4 font-bold">Luggage</th>
+                        <th className="py-3 px-4 font-bold">Capacity</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#EFE7D9]">
+                      {activeRouteContent.comparisonRows.map((row) => (
+                        <tr key={`${row.mode}-${row.label}`}>
+                          <td className="py-3 px-4">
+                            <span className="font-semibold text-[#173042] block">{row.label}</span>
+                            {row.tag && (
+                              <span className="text-[11px] font-semibold text-[#C85A32]">{row.tag}</span>
+                            )}
+                          </td>
+                          <td className="py-3 px-4 font-semibold text-[#173042] whitespace-nowrap">
+                            {row.dayPriceText}
+                          </td>
+                          <td className="py-3 px-4 text-[#4C4339] whitespace-nowrap">
+                            {row.nightPriceText}
+                          </td>
+                          <td className="py-3 px-4 text-[#4C4339] whitespace-nowrap">
+                            {row.durationText}
+                          </td>
+                          <td className="py-3 px-4 text-[#4C4339] whitespace-nowrap">
+                            {row.luggageText}
+                          </td>
+                          <td className="py-3 px-4 text-[#4C4339] whitespace-nowrap">
+                            {row.maxPassengersText}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {activeRouteContent.relatedRoutes.length > 0 && (
+                <div className="space-y-3">
+                  <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#173042]">
+                    Related {cityName} Routes
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    {activeRouteContent.relatedRoutes.map((rel) => (
+                      <Link
+                        key={rel.path}
+                        to={rel.path}
+                        className="rounded-xl border border-[#DFD2BC] bg-[#FFFDF9] hover:border-[#C85A32]/60 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm transition-colors"
+                      >
+                        <span className="font-medium text-[#173042] truncate">{rel.label}</span>
+                        {rel.distanceText && (
+                          <span className="text-[11px] text-[#6A5E52] shrink-0 tabular-nums">
+                            {rel.distanceText}
+                          </span>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </section>
 
         {/* Section 4: Editorial Broadsheet Matrix — Marrakech Transport Ground Rules (Selected Element) */}
@@ -776,10 +974,10 @@ export default function MoveAroundPage() {
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="font-display text-xl font-semibold text-[#173042] flex items-center gap-2">
                       <Bus weight="duotone" className="w-5 h-5 text-[#C85A32]" />
-                      <span>City Bus (Hafila)</span>
+                      <span>{isAgadirCity ? 'BHNS & ALSA Bus' : 'City Bus (Hafila)'}</span>
                     </h3>
                     <span className="text-xs text-[#625950]">
-                      {cityProfile.publicTransit.hasTram ? 'Tramway + Bus' : 'No tramway'}
+                      {cityProfile.publicTransit.hasTram ? 'Tramway + Bus' : isAgadirCity ? 'Dedicated Busway' : 'No tramway'}
                     </span>
                   </div>
 
@@ -787,18 +985,18 @@ export default function MoveAroundPage() {
                   <dl className="grid grid-cols-2 border-y border-[#EFE7D9] py-2.5 text-center tabular-nums divide-x divide-[#EFE7D9]">
                     <div>
                       <dt className="text-[10px] uppercase tracking-wider text-[#71685F]">
-                        Urban Lines
+                        {isAgadirCity ? 'BHNS / ALSA' : 'Urban Lines'}
                       </dt>
                       <dd className="font-display text-lg font-bold text-[#173042]">
-                        4–{cityProfile.publicTransit.ticketPriceMad ?? 5} MAD
+                        {isAgadirCity ? '4–5.5 MAD' : `4–${cityProfile.publicTransit.ticketPriceMad ?? 5} MAD`}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-[10px] uppercase tracking-wider text-[#71685F]">
-                        Line 19 Airport
+                        {isAgadirCity ? 'AE Aerobus' : 'Line 19 Airport'}
                       </dt>
                       <dd className="font-display text-lg font-bold text-[#173042]">
-                        30 MAD
+                        {isAgadirCity ? '50 MAD' : '30 MAD'}
                       </dd>
                     </div>
                   </dl>
@@ -838,8 +1036,8 @@ export default function MoveAroundPage() {
                       const matchedRouteHub =
                         hub.type === 'airport'
                           ? airportHub
-                          : hub.type === 'train-station'
-                            ? trainHub
+                          : hub.type === 'train-station' || hub.type === 'bus-terminal'
+                            ? secondaryHub
                             : undefined;
                       return (
                         <div
@@ -962,6 +1160,83 @@ export default function MoveAroundPage() {
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+
+        {/* Section 5B: All Dedicated Route Guides Directory (always mounted in DOM for crawlability) */}
+        {cityRouteEntries.length > 0 && (
+          <section
+            aria-label={`All ${cityName} route guides`}
+            className="pt-8 border-t-2 border-[#173042]/15 space-y-5"
+          >
+            <div className="space-y-1">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8E5B37]">
+                Full Route Index
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#173042]">
+                All {cityRouteEntries.length} {cityName} Transport Routes
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5E5448] max-w-3xl">
+                Every neighborhood-to-neighborhood and arrival hub pair has its own dedicated page with day and night taxi fares, ride-app tips, bus lines, and French/Darija driver cards.
+              </p>
+            </div>
+
+            {hubRouteEntries.length > 0 && (
+              <details open={!activeRouteContent} className="rounded-2xl border border-[#DFD2BC] bg-[#FFFDF9] p-4 sm:p-5">
+                <summary className="cursor-pointer font-display text-lg font-semibold text-[#173042]">
+                  {isAgadirCity ? 'Airport & Bus Station Transfers' : 'Airport & Train Station Transfers'} ({hubRouteEntries.length})
+                </summary>
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {hubRouteEntries.map((entry) => (
+                    <Link
+                      key={entry.path}
+                      to={entry.path}
+                      className="text-xs sm:text-sm text-[#173042] hover:text-[#C85A32] hover:underline py-1 truncate"
+                    >
+                      {shortPlaceName(entry.route.fromNeighborhood)} → {shortPlaceName(entry.route.toNeighborhood)}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            )}
+
+            {popularRouteEntries.length > 0 && (
+              <details open={!activeRouteContent} className="rounded-2xl border border-[#DFD2BC] bg-[#FFFDF9] p-4 sm:p-5">
+                <summary className="cursor-pointer font-display text-lg font-semibold text-[#173042]">
+                  Popular Tourist Routes ({popularRouteEntries.length})
+                </summary>
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {popularRouteEntries.map((entry) => (
+                    <Link
+                      key={entry.path}
+                      to={entry.path}
+                      className="text-xs sm:text-sm text-[#173042] hover:text-[#C85A32] hover:underline py-1 truncate"
+                    >
+                      {shortPlaceName(entry.route.fromNeighborhood)} → {shortPlaceName(entry.route.toNeighborhood)}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            )}
+
+            {otherRouteEntries.length > 0 && (
+              <details className="rounded-2xl border border-[#DFD2BC] bg-[#FFFDF9] p-4 sm:p-5">
+                <summary className="cursor-pointer font-display text-lg font-semibold text-[#173042]">
+                  More Local Neighborhood Pairs ({otherRouteEntries.length})
+                </summary>
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {otherRouteEntries.map((entry) => (
+                    <Link
+                      key={entry.path}
+                      to={entry.path}
+                      className="text-xs sm:text-sm text-[#173042] hover:text-[#C85A32] hover:underline py-1 truncate"
+                    >
+                      {shortPlaceName(entry.route.fromNeighborhood)} → {shortPlaceName(entry.route.toNeighborhood)}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            )}
           </section>
         )}
 

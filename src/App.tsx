@@ -137,6 +137,7 @@ function AppRoutes() {
       <Route path="/sitemap" element={<SitemapPage />} />
       <Route path="/move-around" element={<MoveAroundPage />} />
       <Route path="/move-around/:citySlug" element={<MoveAroundPage />} />
+      <Route path="/move-around/:citySlug/:routeSlug" element={<MoveAroundPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

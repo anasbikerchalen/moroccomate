@@ -43,6 +43,8 @@ function buildAgadir15Translation(
     bayLinkLabel: string;
     beachLinkLabel: string;
     seaViewsLinkLabel: string;
+    traditionalLinkLabel: string;
+    seafoodLinkLabel: string;
     venues: StructuredVenueInput[];
     faqs: Array<{ question: string; answer: string }>;
   }
@@ -170,6 +172,8 @@ function buildAgadir15Translation(
           { segments: [{ type: 'blog', label: cfg.bayLinkLabel, slug: 'best-restaurants-in-agadir-bay' }] },
           { segments: [{ type: 'blog', label: cfg.beachLinkLabel, slug: 'best-beachfront-restaurants-in-agadir' }] },
           { segments: [{ type: 'blog', label: cfg.seaViewsLinkLabel, slug: 'best-restaurants-in-agadir-with-sea-views' }] },
+          { segments: [{ type: 'blog', label: cfg.traditionalLinkLabel, slug: 'best-traditional-moroccan-restaurants-in-agadir' }] },
+          { segments: [{ type: 'blog', label: cfg.seafoodLinkLabel, slug: 'best-seafood-restaurants-in-agadir-for-fresh-fish' }] },
         ],
       },
     ],
@@ -397,6 +401,8 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
         bayLinkLabel: 'Best Restaurants in Agadir Bay (Founty, Sonaba & Resort Beach Clubs)',
         beachLinkLabel: 'Best Beachfront Restaurants in Agadir (Promenade & Sand-Step Decks)',
         seaViewsLinkLabel: 'Best Restaurants in Agadir With Stunning Sea Views (Sunset Terraces)',
+        traditionalLinkLabel: 'Best Traditional Moroccan Restaurants in Agadir (Tagines, Tanjia & Couscous)',
+        seafoodLinkLabel: 'Best Seafood Restaurants in Agadir for Fresh Fish & Grilled Catch',
         venues: [
           {
             id: 'pure-passion',
@@ -692,6 +698,8 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
         bayLinkLabel: 'Meilleurs Restaurants à Agadir Bay (Founty & Sonaba)',
         beachLinkLabel: 'Meilleurs Restaurants en Front de Mer à Agadir',
         seaViewsLinkLabel: 'Meilleurs Restaurants avec Vue Mer à Agadir',
+        traditionalLinkLabel: 'Meilleurs Restaurants Marocains Traditionnels à Agadir',
+        seafoodLinkLabel: 'Meilleurs Restaurants de Poissons et Fruits de Mer à Agadir',
         venues: [
           {
             id: 'pure-passion',
@@ -957,6 +965,8 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
         bayLinkLabel: 'Mejores Restaurantes en Agadir Bay (Founty y Sonaba)',
         beachLinkLabel: 'Mejores Restaurantes en Primera Línea de Playa',
         seaViewsLinkLabel: 'Restaurantes en Agadir con Vistas al Mar',
+        traditionalLinkLabel: 'Mejores Restaurantes Marroquíes Tradicionales en Agadir',
+        seafoodLinkLabel: 'Mejores Marisquerías y Restaurantes de Pescado Fresco en Agadir',
         venues: [
           {
             id: 'pure-passion',
@@ -1222,6 +1232,8 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
         bayLinkLabel: 'Beste Restaurants in Agadir Bay (Founty & Sonaba)',
         beachLinkLabel: 'Beste Strandrestaurants direkt am Meer in Agadir',
         seaViewsLinkLabel: 'Beste Restaurants in Agadir mit Meerblick',
+        traditionalLinkLabel: 'Beste Traditionelle Marokkanische Restaurants in Agadir',
+        seafoodLinkLabel: 'Beste Fisch- und Meeresfrüchte-Restaurants in Agadir',
         venues: [
           {
             id: 'pure-passion',
@@ -1487,6 +1499,8 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
         bayLinkLabel: 'أفضل مطاعم خليج أكادير (فونتي وسونابا)',
         beachLinkLabel: 'أفضل مطاعم الشاطئ والصف الأول في أكادير',
         seaViewsLinkLabel: 'أفضل مطاعم أكادير بإطلالة بحرية ساحرة',
+        traditionalLinkLabel: 'أفضل المطاعم المغربية التقليدية في أكادير (الطاجين والطنجية والكسكس)',
+        seafoodLinkLabel: 'أفضل مطاعم السمك والمأكولات البحرية الطازجة في أكادير',
         venues: [
           {
             id: 'pure-passion',

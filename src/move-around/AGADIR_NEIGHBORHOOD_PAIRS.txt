@@ -1,0 +1,166 @@
+AGADIR NEIGHBORHOOD-TO-NEIGHBORHOOD PAIRS (cityId: agadir)
+Source: touristic_organization.md (Section 4.1 Agadir)
+Copy any section below and paste it into your AI researcher prompt.
+======================================================================
+
+Neighborhoods (16):
+- Touristic (6): Secteur Balnéaire, Marina Agadir, Founty (Baie des Palmiers), Secteur Résidentiel (Suisse), Nouveau Talborjt, Talborjt
+- Mid-Touristic (3): Charaf, Anza Plage, Bensergao
+- Low-Touristic (7): Dakhla, Salam, Al Houda, Tilila, Hay Mohammadi, Al Wifaq, Tikiouine
+
+=== Agadir (cityId: agadir) | 16 neighborhoods | 120 pairs ===
+1. Secteur Balnéaire <-> Marina Agadir
+2. Secteur Balnéaire <-> Founty (Baie des Palmiers)
+3. Secteur Balnéaire <-> Secteur Résidentiel (Suisse)
+4. Secteur Balnéaire <-> Nouveau Talborjt
+5. Secteur Balnéaire <-> Talborjt
+6. Secteur Balnéaire <-> Charaf
+7. Secteur Balnéaire <-> Anza Plage
+8. Secteur Balnéaire <-> Bensergao
+9. Secteur Balnéaire <-> Dakhla
+10. Secteur Balnéaire <-> Salam
+11. Secteur Balnéaire <-> Al Houda
+12. Secteur Balnéaire <-> Tilila
+13. Secteur Balnéaire <-> Hay Mohammadi
+14. Secteur Balnéaire <-> Al Wifaq
+15. Secteur Balnéaire <-> Tikiouine
+16. Marina Agadir <-> Founty (Baie des Palmiers)
+17. Marina Agadir <-> Secteur Résidentiel (Suisse)
+18. Marina Agadir <-> Nouveau Talborjt
+19. Marina Agadir <-> Talborjt
+20. Marina Agadir <-> Charaf
+21. Marina Agadir <-> Anza Plage
+22. Marina Agadir <-> Bensergao
+23. Marina Agadir <-> Dakhla
+24. Marina Agadir <-> Salam
+25. Marina Agadir <-> Al Houda
+26. Marina Agadir <-> Tilila
+27. Marina Agadir <-> Hay Mohammadi
+28. Marina Agadir <-> Al Wifaq
+29. Marina Agadir <-> Tikiouine
+30. Founty (Baie des Palmiers) <-> Secteur Résidentiel (Suisse)
+31. Founty (Baie des Palmiers) <-> Nouveau Talborjt
+32. Founty (Baie des Palmiers) <-> Talborjt
+33. Founty (Baie des Palmiers) <-> Charaf
+34. Founty (Baie des Palmiers) <-> Anza Plage
+35. Founty (Baie des Palmiers) <-> Bensergao
+36. Founty (Baie des Palmiers) <-> Dakhla
+37. Founty (Baie des Palmiers) <-> Salam
+38. Founty (Baie des Palmiers) <-> Al Houda
+39. Founty (Baie des Palmiers) <-> Tilila
+40. Founty (Baie des Palmiers) <-> Hay Mohammadi
+41. Founty (Baie des Palmiers) <-> Al Wifaq
+42. Founty (Baie des Palmiers) <-> Tikiouine
+43. Secteur Résidentiel (Suisse) <-> Nouveau Talborjt
+44. Secteur Résidentiel (Suisse) <-> Talborjt
+45. Secteur Résidentiel (Suisse) <-> Charaf
+46. Secteur Résidentiel (Suisse) <-> Anza Plage
+47. Secteur Résidentiel (Suisse) <-> Bensergao
+48. Secteur Résidentiel (Suisse) <-> Dakhla
+49. Secteur Résidentiel (Suisse) <-> Salam
+50. Secteur Résidentiel (Suisse) <-> Al Houda
+51. Secteur Résidentiel (Suisse) <-> Tilila
+52. Secteur Résidentiel (Suisse) <-> Hay Mohammadi
+53. Secteur Résidentiel (Suisse) <-> Al Wifaq
+54. Secteur Résidentiel (Suisse) <-> Tikiouine
+55. Nouveau Talborjt <-> Talborjt
+56. Nouveau Talborjt <-> Charaf
+57. Nouveau Talborjt <-> Anza Plage
+58. Nouveau Talborjt <-> Bensergao
+59. Nouveau Talborjt <-> Dakhla
+60. Nouveau Talborjt <-> Salam
+61. Nouveau Talborjt <-> Al Houda
+62. Nouveau Talborjt <-> Tilila
+63. Nouveau Talborjt <-> Hay Mohammadi
+64. Nouveau Talborjt <-> Al Wifaq
+65. Nouveau Talborjt <-> Tikiouine
+66. Talborjt <-> Charaf
+67. Talborjt <-> Anza Plage
+68. Talborjt <-> Bensergao
+69. Talborjt <-> Dakhla
+70. Talborjt <-> Salam
+71. Talborjt <-> Al Houda
+72. Talborjt <-> Tilila
+73. Talborjt <-> Hay Mohammadi
+74. Talborjt <-> Al Wifaq
+75. Talborjt <-> Tikiouine
+76. Charaf <-> Anza Plage
+77. Charaf <-> Bensergao
+78. Charaf <-> Dakhla
+79. Charaf <-> Salam
+80. Charaf <-> Al Houda
+81. Charaf <-> Tilila
+82. Charaf <-> Hay Mohammadi
+83. Charaf <-> Al Wifaq
+84. Charaf <-> Tikiouine
+85. Anza Plage <-> Bensergao
+86. Anza Plage <-> Dakhla
+87. Anza Plage <-> Salam
+88. Anza Plage <-> Al Houda
+89. Anza Plage <-> Tilila
+90. Anza Plage <-> Hay Mohammadi
+91. Anza Plage <-> Al Wifaq
+92. Anza Plage <-> Tikiouine
+93. Bensergao <-> Dakhla
+94. Bensergao <-> Salam
+95. Bensergao <-> Al Houda
+96. Bensergao <-> Tilila
+97. Bensergao <-> Hay Mohammadi
+98. Bensergao <-> Al Wifaq
+99. Bensergao <-> Tikiouine
+100. Dakhla <-> Salam
+101. Dakhla <-> Al Houda
+102. Dakhla <-> Tilila
+103. Dakhla <-> Hay Mohammadi
+104. Dakhla <-> Al Wifaq
+105. Dakhla <-> Tikiouine
+106. Salam <-> Al Houda
+107. Salam <-> Tilila
+108. Salam <-> Hay Mohammadi
+109. Salam <-> Al Wifaq
+110. Salam <-> Tikiouine
+111. Al Houda <-> Tilila
+112. Al Houda <-> Hay Mohammadi
+113. Al Houda <-> Al Wifaq
+114. Al Houda <-> Tikiouine
+115. Tilila <-> Hay Mohammadi
+116. Tilila <-> Al Wifaq
+117. Tilila <-> Tikiouine
+118. Hay Mohammadi <-> Al Wifaq
+119. Hay Mohammadi <-> Tikiouine
+120. Al Wifaq <-> Tikiouine
+
+=== Agadir Main Arrival Hubs (cityId: agadir) | 2 hubs | 33 pairs ===
+121. Agadir Al Massira Airport (AGA) <-> Secteur Balnéaire
+122. Agadir Al Massira Airport (AGA) <-> Marina Agadir
+123. Agadir Al Massira Airport (AGA) <-> Founty (Baie des Palmiers)
+124. Agadir Al Massira Airport (AGA) <-> Secteur Résidentiel (Suisse)
+125. Agadir Al Massira Airport (AGA) <-> Nouveau Talborjt
+126. Agadir Al Massira Airport (AGA) <-> Talborjt
+127. Agadir Al Massira Airport (AGA) <-> Charaf
+128. Agadir Al Massira Airport (AGA) <-> Anza Plage
+129. Agadir Al Massira Airport (AGA) <-> Bensergao
+130. Agadir Al Massira Airport (AGA) <-> Dakhla
+131. Agadir Al Massira Airport (AGA) <-> Salam
+132. Agadir Al Massira Airport (AGA) <-> Al Houda
+133. Agadir Al Massira Airport (AGA) <-> Tilila
+134. Agadir Al Massira Airport (AGA) <-> Hay Mohammadi
+135. Agadir Al Massira Airport (AGA) <-> Al Wifaq
+136. Agadir Al Massira Airport (AGA) <-> Tikiouine
+137. Agadir Bus Station (Gare Routière / Al Massira) <-> Secteur Balnéaire
+138. Agadir Bus Station (Gare Routière / Al Massira) <-> Marina Agadir
+139. Agadir Bus Station (Gare Routière / Al Massira) <-> Founty (Baie des Palmiers)
+140. Agadir Bus Station (Gare Routière / Al Massira) <-> Secteur Résidentiel (Suisse)
+141. Agadir Bus Station (Gare Routière / Al Massira) <-> Nouveau Talborjt
+142. Agadir Bus Station (Gare Routière / Al Massira) <-> Talborjt
+143. Agadir Bus Station (Gare Routière / Al Massira) <-> Charaf
+144. Agadir Bus Station (Gare Routière / Al Massira) <-> Anza Plage
+145. Agadir Bus Station (Gare Routière / Al Massira) <-> Bensergao
+146. Agadir Bus Station (Gare Routière / Al Massira) <-> Dakhla
+147. Agadir Bus Station (Gare Routière / Al Massira) <-> Salam
+148. Agadir Bus Station (Gare Routière / Al Massira) <-> Al Houda
+149. Agadir Bus Station (Gare Routière / Al Massira) <-> Tilila
+150. Agadir Bus Station (Gare Routière / Al Massira) <-> Hay Mohammadi
+151. Agadir Bus Station (Gare Routière / Al Massira) <-> Al Wifaq
+152. Agadir Bus Station (Gare Routière / Al Massira) <-> Tikiouine
+153. Agadir Al Massira Airport (AGA) <-> Agadir Bus Station (Gare Routière / Al Massira)

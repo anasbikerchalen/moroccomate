@@ -29,12 +29,14 @@ import {
   buildHomeSeo,
   buildMenuSeo,
   buildMoveAroundSeo,
+  buildMoveAroundRouteSeo,
   buildPlaceSeo,
   buildSearchIntentSeo,
   buildThingsSeo,
   buildTrustPageSeo,
   buildSitemapPageSeo,
   extractListingReviewsData,
+  hasSubstantialListingMenu,
   type BreadcrumbItem,
   type FaqItem,
   type TrustPageKey,
@@ -43,12 +45,19 @@ import {
   trimIntentSnippet,
   scoreListingForIntent,
   buildIntentIntroAndFaqs,
+  buildCategoryGuideContent,
 } from '../src/data/seo/intentGuideHelpers';
 import { getAllBlogArticles, getLocalizedArticleContent, type ArticleBlock } from '../src/data/blog';
 import { resolveBlogPublicImagePath } from '../src/data/blog/imagePaths';
 import { resolveBlogPlace } from '../src/data/blog/placeResolver';
 import { getEatPriceMetrics } from '../src/utils/eatPrice';
-import { getAvailableCitiesWithTransport } from '../src/move-around';
+import {
+  getAvailableCitiesWithTransport,
+  getIndexableRoutesForCity,
+  shortPlaceName,
+  UPCOMING_MOROCCO_CITIES,
+  type MoveAroundRouteRichContent,
+} from '../src/move-around';
 import { getWalkingDistancePlaces, formatNearbyTravelLabel } from '../src/engine/proximityEngine';
 import {
   getLocalizedSectionTitle,
@@ -69,6 +78,7 @@ export interface IndexablePage {
   lang: AppLanguage;     // Language code for this page
   hasLocalizedRoutes?: boolean; // Whether 5-lang localized versions exist in sitemap/prerender
   availableLangs?: AppLanguage[]; // Exact languages that have real prerendered HTML for this route
+  noIndex?: boolean;     // When true, pre-render with <meta name="robots" content="noindex, follow"> and exclude from sitemap.xml
   priority: number;
   lastUpdated?: string;  // Real YYYY-MM-DD content date when known
   title: string;         // Final <= 60 char title ready for <title>
@@ -153,7 +163,27 @@ export interface IndexablePage {
       matchedTraits?: string[];
     }>;
     intentIntro?: string;
+    relatedLinks?: Array<{ label: string; url: string; kind: 'intent' | 'blog' }>;
+    lastUpdatedDisplay?: string;
     trustPageKey?: TrustPageKey;
+    moveAroundRoute?: MoveAroundRouteRichContent;
+    moveAroundHub?: {
+      isCity: boolean;
+      cityName?: string;
+      citySlug?: string;
+      petitTaxiNotes?: string;
+      rideAppsList?: string[];
+      rideAppsNote?: string;
+      publicTransitNotes?: string;
+      hubs?: Array<{ name: string; type: string; info?: string }>;
+      generalGuides?: Array<{ stepNumber: number; title: string; description: string }>;
+      generalAdvices?: Array<{ title: string; message: string }>;
+      hubRoutes?: Array<{ label: string; path: string; distanceText: string }>;
+      popularRoutes?: Array<{ label: string; path: string; distanceText: string }>;
+      neighborhoodRoutes?: Array<{ label: string; path: string; distanceText: string }>;
+      upcomingCities?: Array<{ cityName: string; transitHighlight: string }>;
+      liveCities?: Array<{ cityName: string; path: string; routeCount: number }>;
+    };
     blogIndexArticles?: Array<{
       slug: string;
       title: string;
@@ -269,12 +299,7 @@ export function collectPlacePages(): IndexablePage[] {
             0
           )
         : 0;
-    const hasMenu = Boolean(
-      menuData &&
-        (totalMenuDishCount >= 3 ||
-          (Array.isArray(menuData.menuPhotos) && menuData.menuPhotos.some((p: any) => Boolean(p?.url))) ||
-          (Array.isArray(menuData.scannedMenuPhotos) && menuData.scannedMenuPhotos.some(Boolean)))
-    );
+    const hasMenu = (isEat || isSleep) && hasSubstantialListingMenu(listing);
     const rawMenuPhotos = (isEat || isSleep) && menuData
       ? (Array.isArray(menuData.menuPhotos) && menuData.menuPhotos.length > 0
           ? menuData.menuPhotos
@@ -544,6 +569,10 @@ export function collectPlacePages(): IndexablePage[] {
           hasMenu,
           menuUrl: hasMenu ? safeListingUrl(`${basePlacePath}/menu`, lang, isFullyTranslated) : undefined,
           menuSections: fullMenuSections,
+          lastUpdatedDisplay:
+            (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated.trim()) ||
+            (typeof listing.lastUpdated === 'string' && listing.lastUpdated.trim()) ||
+            undefined,
           ...(menuSummary ? { menuSummary } : {}),
           ...(normalizedMenuPhotos.length > 0 ? { menuPhotos: normalizedMenuPhotos } : {}),
         },
@@ -770,6 +799,7 @@ export function collectStaticPages(): IndexablePage[] {
     });
   }
 
+  const liveTransportCities = getAvailableCitiesWithTransport();
   const moveAroundSeo = buildMoveAroundSeo();
   pages.push({
     path: '/move-around',
@@ -784,10 +814,25 @@ export function collectStaticPages(): IndexablePage[] {
     breadcrumbs: moveAroundSeo.breadcrumbs,
     faq: moveAroundSeo.faq,
     h1: moveAroundSeo.h1,
+    meta: {
+      moveAroundHub: {
+        isCity: false,
+        liveCities: liveTransportCities.map((c) => ({
+          cityName: c.cityName,
+          path: `/move-around/${c.cityId.toLowerCase()}`,
+          routeCount: getIndexableRoutesForCity(c.cityId).length,
+        })),
+        upcomingCities: UPCOMING_MOROCCO_CITIES.map((u) => ({
+          cityName: u.cityName,
+          transitHighlight: u.transitHighlight,
+        })),
+      },
+    },
   });
 
-  for (const transportCity of getAvailableCitiesWithTransport()) {
+  for (const transportCity of liveTransportCities) {
     const citySeo = buildMoveAroundSeo(transportCity.cityId);
+    const cityRouteEntries = getIndexableRoutesForCity(transportCity.cityId);
     pages.push({
       path: citySeo.canonical,
       basePath: citySeo.canonical,
@@ -804,8 +849,77 @@ export function collectStaticPages(): IndexablePage[] {
       meta: {
         city: transportCity.cityName,
         citySlug: transportCity.cityId.toLowerCase(),
+        moveAroundHub: {
+          isCity: true,
+          cityName: transportCity.cityName,
+          citySlug: transportCity.cityId.toLowerCase(),
+          petitTaxiNotes: transportCity.petitTaxi?.notes,
+          rideAppsList: transportCity.rideApps?.apps,
+          rideAppsNote: transportCity.rideApps?.statusNote,
+          publicTransitNotes: transportCity.publicTransit?.notes,
+          hubs: transportCity.hubs?.map((h) => ({
+            name: h.name,
+            type: h.type,
+            info: h.info,
+          })),
+          generalGuides: transportCity.generalGuides?.map((g) => ({
+            stepNumber: g.stepNumber,
+            title: g.title,
+            description: g.description,
+          })),
+          generalAdvices: transportCity.generalAdvices?.map((a) => ({
+            title: a.title,
+            message: a.message,
+          })),
+          hubRoutes: cityRouteEntries
+            .filter((e) => e.route.isHubRoute)
+            .map((e) => ({
+              label: `${shortPlaceName(e.route.fromNeighborhood)} → ${shortPlaceName(e.route.toNeighborhood)}`,
+              path: e.path,
+              distanceText: e.route.estimatedDistanceKm ? `${e.route.estimatedDistanceKm} km` : '',
+            })),
+          popularRoutes: cityRouteEntries
+            .filter((e) => !e.route.isHubRoute && e.indexable)
+            .map((e) => ({
+              label: `${shortPlaceName(e.route.fromNeighborhood)} → ${shortPlaceName(e.route.toNeighborhood)}`,
+              path: e.path,
+              distanceText: e.route.estimatedDistanceKm ? `${e.route.estimatedDistanceKm} km` : '',
+            })),
+          neighborhoodRoutes: cityRouteEntries
+            .filter((e) => !e.route.isHubRoute && !e.indexable)
+            .map((e) => ({
+              label: `${shortPlaceName(e.route.fromNeighborhood)} → ${shortPlaceName(e.route.toNeighborhood)}`,
+              path: e.path,
+              distanceText: e.route.estimatedDistanceKm ? `${e.route.estimatedDistanceKm} km` : '',
+            })),
+        },
       },
     });
+
+    for (const entry of cityRouteEntries) {
+      const routeSeo = buildMoveAroundRouteSeo(transportCity.cityId, entry.routeSlug);
+      if (!routeSeo) continue;
+      pages.push({
+        path: routeSeo.canonical,
+        basePath: routeSeo.canonical,
+        lang: 'en',
+        hasLocalizedRoutes: false,
+        noIndex: !entry.indexable,
+        priority: entry.route.isHubRoute ? 0.8 : entry.indexable ? 0.7 : 0.4,
+        title: routeSeo.title,
+        description: routeSeo.description,
+        image: routeSeo.image,
+        jsonLd: routeSeo.jsonLd,
+        breadcrumbs: routeSeo.breadcrumbs,
+        faq: routeSeo.faq,
+        h1: routeSeo.h1,
+        meta: {
+          city: transportCity.cityName,
+          citySlug: transportCity.cityId.toLowerCase(),
+          moveAroundRoute: routeSeo.routeContent,
+        },
+      });
+    }
   }
 
   const browseCityMap = new Map<
@@ -831,13 +945,18 @@ export function collectStaticPages(): IndexablePage[] {
 
       const matchedPlaces: Array<{
         id?: string;
+        rawListing?: any;
         name: string;
         url: string;
         rating?: number;
+        reviewCount?: number;
         price?: number;
         priceRangeText?: string;
         isFree?: boolean;
         neighborhood?: string;
+        summary?: string;
+        pros?: string[];
+        matchedTraits?: string[];
         isTranslated: boolean;
       }> = [];
       try {
@@ -846,12 +965,14 @@ export function collectStaticPages(): IndexablePage[] {
             if (!act.slug) continue;
             const actPrice = Number(act.pricing?.price ?? act.price ?? 0);
             const isFree = act.pricing?.pricing_type === 'free';
+            const actSummary = trimIntentSnippet(act.short_description || act.description || '', 155);
             matchedPlaces.push({
               name: act.name || 'Experience',
               url: `/things/${cityKey}/${act.slug}`,
               price: !isFree && actPrice > 0 ? actPrice : undefined,
               isFree: isFree || undefined,
               neighborhood: act.neighborhood,
+              summary: actSummary || undefined,
               isTranslated: false,
             });
           }
@@ -870,9 +991,11 @@ export function collectStaticPages(): IndexablePage[] {
                 : 0;
             matchedPlaces.push({
               id: l.id,
+              rawListing: l,
               name: l.name || l.title || 'Place',
               url: `/place/${cityKey}/${normCat}/${s}`,
               rating: r?.averageRating,
+              reviewCount: r?.totalReviews,
               price: price > 0 ? price : undefined,
               priceRangeText: eatMetrics?.perPersonRangeText || undefined,
               neighborhood: l.neighborhood,
@@ -914,11 +1037,83 @@ export function collectStaticPages(): IndexablePage[] {
           entry.shoppingCount = matchedPlaces.length;
         }
 
+        const cityIntentSlugs: string[] =
+          CITY_SEARCH_INTENTS[cityKey]?.[segment] ||
+          (cityKey === 'tangier' ? CITY_SEARCH_INTENTS.tanger?.[segment] || [] : []);
+        const cityBlogArticles = sortedArticles.filter(
+          (art) => String(art.cityId || '').toLowerCase() === cityKey
+        );
+
         for (const lang of langsForBrowse) {
-          const localizedMatched = matchedPlaces.map((p) => ({
-            ...p,
-            url: safeListingUrl(p.url, lang, p.isTranslated),
-          }));
+          const localizedMatched = matchedPlaces.map((p) => {
+            const loc = p.rawListing ? localizeListing(p.rawListing, lang) : null;
+            const summary =
+              p.summary ||
+              (loc
+                ? trimIntentSnippet(
+                    loc.short_description || loc.ui?.description || loc.description || loc.customStory || '',
+                    150
+                  )
+                : '');
+            const rawPros: string[] = loc
+              ? Array.isArray(loc.ui?.pros)
+                ? loc.ui.pros
+                : Array.isArray(loc.pros)
+                  ? loc.pros
+                  : []
+              : [];
+            const pros = rawPros.map((item) => String(item || '').trim()).filter(Boolean).slice(0, 2);
+            const traitPool: string[] = loc
+              ? [
+                  ...(Array.isArray(loc.amenities) ? loc.amenities : []),
+                  ...(Array.isArray(loc.quiz?.foodStyles || loc.foodStyles) ? (loc.quiz?.foodStyles || loc.foodStyles) : []),
+                  ...(Array.isArray(loc.productCategories) ? loc.productCategories : []),
+                  ...(segment === 'shopping' && loc.pricingModel ? [loc.pricingModel === 'fixed' ? 'Fixed Price' : 'Negotiable'] : []),
+                ].map((tr) => formatToken(tr)).filter(Boolean)
+              : [];
+            const matchedTraits = Array.from(new Set(traitPool)).slice(0, 3);
+
+            return {
+              name: loc ? (loc.ui?.name || loc.name || loc.title || p.name) : p.name,
+              url: safeListingUrl(p.url, lang, p.isTranslated),
+              rating: p.rating,
+              reviewCount: p.reviewCount,
+              price: p.price,
+              priceRangeText: p.priceRangeText,
+              isFree: p.isFree,
+              neighborhood: loc ? (loc.ui?.neighborhood || loc.neighborhood || p.neighborhood) : p.neighborhood,
+              summary: summary || undefined,
+              pros: pros.length > 0 ? pros : undefined,
+              matchedTraits: matchedTraits.length > 0 ? matchedTraits : undefined,
+            };
+          });
+
+          const { intro, faqs } = buildCategoryGuideContent({
+            cityLabel: label,
+            segment,
+            lang,
+            places: localizedMatched,
+          });
+
+          const relatedLinks: Array<{ label: string; url: string; kind: 'intent' | 'blog' }> = [];
+          for (const intentSlug of cityIntentSlugs.slice(0, 8)) {
+            const intentObj = getSearchIntent(segment, intentSlug, lang);
+            if (!intentObj) continue;
+            relatedLinks.push({
+              label: intentObj.headerTitle(label),
+              url: localizePath(`/finder/${cityKey}/${segment}/${intentSlug}`, lang),
+              kind: 'intent',
+            });
+          }
+          for (const art of cityBlogArticles.slice(0, 4)) {
+            const locArt = getLocalizedArticleContent(art, lang);
+            relatedLinks.push({
+              label: locArt.title,
+              url: localizePath(`/blog/${art.slug}`, lang),
+              kind: 'blog',
+            });
+          }
+
           const browseSeo = buildBrowseSeo({
             cityLabel: label,
             cityKey,
@@ -937,11 +1132,15 @@ export function collectStaticPages(): IndexablePage[] {
             description: browseSeo.description,
             image: browseSeo.image,
             jsonLd: browseSeo.jsonLd,
+            breadcrumbs: browseSeo.breadcrumbs,
+            faq: faqs,
             h1: browseSeo.h1,
             meta: {
               city: label,
               citySlug: cityKey,
               category: segment,
+              intentIntro: intro,
+              relatedLinks: relatedLinks.length > 0 ? relatedLinks : undefined,
               matchedPlaces: localizedMatched,
             },
           });
@@ -1160,7 +1359,6 @@ export function collectBlogPages(): IndexablePage[] {
   const allArticles = getAllBlogArticles();
 
   for (const lang of SUPPORTED_LANGS) {
-    const indexSeo = buildBlogIndexSeo(lang);
     const blogIndexArticles = allArticles.map((art) => {
       const loc = getLocalizedArticleContent(art, lang);
       return {
@@ -1173,6 +1371,10 @@ export function collectBlogPages(): IndexablePage[] {
         url: localizePath(`/blog/${art.slug}`, lang),
       };
     });
+    const indexSeo = buildBlogIndexSeo(
+      lang,
+      blogIndexArticles.map((a) => ({ title: a.title, url: a.url }))
+    );
     pages.push({
       path: localizePath('/blog', lang),
       basePath: '/blog',

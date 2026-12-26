@@ -7,6 +7,7 @@ import { CITY_SEARCH_INTENTS, getSearchIntent } from '../../data/seo/searchInten
 import { scoreListingForIntent } from '../../data/seo/intentGuideHelpers';
 import { loadCityListings } from '../../listings/asyncLoader';
 import { getEatPriceMetrics } from '../../utils/eatPrice';
+import { getStayPriceMad } from '../../engine/stayAdapter';
 import { slugify } from '../../utils/slugify';
 import { useLangPath } from '../../utils/localeRouting';
 import { LocalizedLink } from '../ui/LocalizedLink';
@@ -451,9 +452,9 @@ export function SpinMyMoroccoStrip({ selectedCityId, onLaunchFinder }: SpinMyMor
       return null;
     }
     if (cat === 'sleep') {
-      const nightly = Number(item?.pricePerNight ?? 0);
-      if (Number.isFinite(nightly) && nightly > 0) {
-        return `${Math.round(nightly).toLocaleString()} ${t('home.spinner.perNight')}`;
+      const nightlyMad = getStayPriceMad(item);
+      if (Number.isFinite(nightlyMad) && nightlyMad > 0) {
+        return `${nightlyMad.toLocaleString()} ${t('home.spinner.perNight')}`;
       }
       return null;
     }

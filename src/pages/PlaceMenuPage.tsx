@@ -8,7 +8,7 @@ import { useLangPath } from '../utils/localeRouting';
 import InteractiveRestaurantMenu from '../components/menu/InteractiveRestaurantMenu';
 import { getPlaceBySlug, getPlaceSlugById, type PlaceUrlCategory } from '../listings/placeRoutes';
 import { cityMap } from '../data/cities';
-import { buildMenuSeo } from '../data/seo/seoEngine';
+import { buildMenuSeo, hasSubstantialListingMenu } from '../data/seo/seoEngine';
 import logoImg from '../assets/images/logo.png';
 import { hasListingTranslations, localizeListing } from '../listings/translations';
 
@@ -98,16 +98,7 @@ export default function PlaceMenuPage() {
     lang,
   });
 
-  const totalMenuDishCount = Array.isArray(menu?.sections)
-    ? menu.sections.reduce(
-        (sum: number, sec: any) => sum + (Array.isArray(sec?.items) ? sec.items.length : 0),
-        0
-      )
-    : 0;
-  const totalMenuPhotoCount =
-    (Array.isArray(menu?.menuPhotos) ? menu.menuPhotos.filter((p: any) => Boolean(p?.url)).length : 0) +
-    (Array.isArray(menu?.scannedMenuPhotos) ? menu.scannedMenuPhotos.filter(Boolean).length : 0);
-  const isSubstantialMenu = totalMenuDishCount >= 3 || totalMenuPhotoCount > 0;
+  const isSubstantialMenu = hasSubstantialListingMenu(listing);
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-stone-900 flex flex-col font-sans">

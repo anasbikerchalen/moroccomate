@@ -15,9 +15,10 @@ import { SUPPORTED_LANGS, localizePath } from '../src/utils/localeRouting';
 
 const rawPages = collectAllPages();
 
-// Deduplicate strictly by full path while preserving section priority
+// Deduplicate strictly by full path while excluding explicitly noindex pages
 const dedupedByPath = new Map<string, IndexablePage>();
 for (const p of rawPages) {
+  if (p.noIndex) continue;
   if (!dedupedByPath.has(p.path)) {
     dedupedByPath.set(p.path, p);
   }
@@ -229,7 +230,8 @@ function buildLlmsTxt(): string {
     '## Core Sections',
     `- [Moroccan Mate Home](${BASE_URL}/): Interactive city and category picker (Eat, Stay, Things To Do, Shopping)`,
     `- [Move Around Morocco](${BASE_URL}/move-around): Interactive Morocco transport planner comparing petit taxi meters, ride apps, buses, and car-free medina gates`,
-    `- [Move Around Marrakech](${BASE_URL}/move-around/marrakech): Marrakech neighborhood route planner with 180+ corridors, beige petit taxi tariffs, inDrive pickup rules, and Hafila buses`,
+    `- [Move Around Marrakech](${BASE_URL}/move-around/marrakech): Marrakech transport planner featuring 85 indexed airport, train station, and core tourist route guides (plus 240 interactive local pairs), petit taxi tariffs, ride apps, and Hafila buses`,
+    `- [Move Around Agadir](${BASE_URL}/move-around/agadir): Agadir transport planner featuring 48 indexed AGA Airport, Bus Station, and core tourist route guides (plus 105 interactive local pairs), orange petit taxis, Amalway BHNS Busway, ALSA buses, and AE Aerobus`,
     `- [Moroccan Mate Travel Journal](${BASE_URL}/blog): Long-form city food, riad, and neighborhood guides`,
     `- [HTML Site Directory](${BASE_URL}/sitemap): Full human-browsable index of cities, guides, and listings`,
     `- [About & Editorial Methodology](${BASE_URL}/about): How places are vetted, updated, and verified`,

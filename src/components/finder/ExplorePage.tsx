@@ -605,6 +605,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
         canonical={seoBundle.canonical}
         schemaType={seoBundle.schemaType}
         schemaData={seoBundle.schemaData}
+        breadcrumbs={seoBundle.breadcrumbs}
         noIndex={isQuizOrParamView}
       />
       

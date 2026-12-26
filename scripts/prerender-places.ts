@@ -836,6 +836,9 @@ for (const page of pages) {
     `<meta name="twitter:title" content="${esc(page.title)}" data-mm-prerender="true" />`,
     `<meta name="twitter:description" content="${esc(page.description)}" data-mm-prerender="true" />`,
     `<meta name="twitter:image" content="${esc(page.image)}" data-mm-prerender="true" />`,
+    ...(page.noIndex
+      ? [`<meta name="robots" content="noindex, follow" data-mm-prerender="true" />`]
+      : []),
     ...(page.jsonLd
       ? [`<script type="application/ld+json" data-mm-prerender="true">${jsonEsc(JSON.stringify(page.jsonLd))}</script>`]
       : []),
@@ -1201,6 +1204,49 @@ for (const page of pages) {
       })
       .join('');
 
+    const relatedList = (page.meta?.relatedLinks || []).filter((lnk) => {
+      const clean = lnk.url.replace(/^\/(fr|es|de|ar)(?=\/|$)/, '') || '/';
+      return existingPaths.has(lnk.url) || existingPaths.has(clean);
+    });
+    const relatedIntentLinks = relatedList.filter((l) => l.kind === 'intent');
+    const relatedBlogLinks = relatedList.filter((l) => l.kind === 'blog');
+    const relatedHeading =
+      lang === 'fr'
+        ? 'Recherches populaires & guides locaux'
+        : lang === 'es'
+          ? 'Búsquedas populares y guías locales'
+          : lang === 'de'
+            ? 'Beliebte Filter & lokale Guides'
+            : lang === 'ar'
+              ? 'عمليات بحث شائعة وأدلة محلية'
+              : 'Popular Searches & Local Guides';
+    const relatedLinksHtml =
+      relatedList.length > 0
+        ? `<section style="margin-top:28px;padding:18px 20px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;">` +
+          `<h2 style="margin:0 0 12px;font-size:18px;color:#173042;">${esc(relatedHeading)}</h2>` +
+          (relatedIntentLinks.length > 0
+            ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:${relatedBlogLinks.length > 0 ? '14px' : '0'};">` +
+              relatedIntentLinks
+                .map(
+                  (lnk) =>
+                    `<a href="${esc(safeHref(lnk.url))}" style="padding:6px 12px;border-radius:10px;background:#FAF3EA;border:1px solid #E9D8C8;color:#173042;font-size:12px;font-weight:600;text-decoration:none;">${esc(lnk.label)}</a>`
+                )
+                .join('') +
+              `</div>`
+            : '') +
+          (relatedBlogLinks.length > 0
+            ? `<ul style="margin:0;padding-inline-start:18px;font-size:14px;line-height:1.7;">` +
+              relatedBlogLinks
+                .map(
+                  (lnk) =>
+                    `<li><a href="${esc(safeHref(lnk.url))}" style="color:#C85A32;font-weight:600;text-decoration:underline;">${esc(lnk.label)}</a></li>`
+                )
+                .join('') +
+              `</ul>`
+            : '') +
+          `</section>`
+        : '';
+
     preContent =
       `<div dir="${dir}" style="max-width:860px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
       `<nav style="font-size:12px;color:#71685F;margin-bottom:16px;">` +
@@ -1210,6 +1256,7 @@ for (const page of pages) {
       `<p style="font-size:16px;line-height:1.6;color:#44382C;margin:0 0 20px;">${esc(introParagraph)}</p>` +
       comparisonTableHtml +
       `<ul style="list-style:none;padding:0;margin:0;">${itemsHtml}</ul>` +
+      relatedLinksHtml +
       faqHtml +
       `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:13px;">` +
       `<a href="${esc(browseUrl || finderUrl)}" style="color:#C9A84C;font-weight:bold;margin-right:16px;">${esc(ui.exploreMoreIn)} ${esc(cityLabel)}</a>` +
@@ -1511,7 +1558,9 @@ for (const page of pages) {
 
     const priceLabel = page.basePath.includes('/sleep/')
       ? (m.price ? ui.fromPrice(m.price) : '')
-      : (m.priceRangeText || (m.price ? ui.avgPerson(m.price) : ''));
+      : page.basePath.includes('/food/')
+        ? (m.priceRangeText || (m.price ? ui.avgPerson(m.price) : ''))
+        : '';
 
     const leadDescription =
       m.fullDescription && m.fullDescription.trim().length > 0
@@ -1559,6 +1608,40 @@ for (const page of pages) {
       tipHtml +
       sampleReviewsHtml +
       faqHtml +
+      `<section style="margin:24px 0 0;padding:14px 18px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;font-size:13px;color:#574F46;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">` +
+      `<span>${esc(
+        m.lastUpdatedDisplay
+          ? lang === 'fr'
+            ? `Dernière mise à jour vérifiée : ${m.lastUpdatedDisplay}`
+            : lang === 'es'
+              ? `Última actualización verificada: ${m.lastUpdatedDisplay}`
+              : lang === 'de'
+                ? `Zuletzt geprüft: ${m.lastUpdatedDisplay}`
+                : lang === 'ar'
+                  ? `آخر تحديث موثق: ${m.lastUpdatedDisplay}`
+                  : `Last updated: ${m.lastUpdatedDisplay}`
+          : lang === 'fr'
+            ? 'Guide éditorial indépendant Moroccan Mate'
+            : lang === 'es'
+              ? 'Guía editorial independiente de Moroccan Mate'
+              : lang === 'de'
+                ? 'Unabhängiger Reiseführer von Moroccan Mate'
+                : lang === 'ar'
+                  ? 'دليل تحريري مستقل من Moroccan Mate'
+                  : 'Independent Moroccan Mate editorial listing'
+      )}</span>` +
+      `<a href="${esc(localizePath('/contact', lang))}" style="color:#C85A32;font-weight:600;text-decoration:underline;">${esc(
+        lang === 'fr'
+          ? 'Signaler une mise à jour ou erreur'
+          : lang === 'es'
+            ? 'Reportar un cambio o error'
+            : lang === 'de'
+              ? 'Änderung oder Fehler melden'
+              : lang === 'ar'
+                ? 'الإبلاغ عن تحديث أو خطأ'
+                : 'Report an update or correction'
+      )}</a>` +
+      `</section>` +
       cityExploreLinks +
       renderTrustFooter(lang) +
       `</div>`;
@@ -1668,6 +1751,7 @@ for (const page of pages) {
       `<a href="${esc(localizePath('/blog', lang))}" style="color:#C85A32;text-decoration:underline;">Blog</a>` +
       `<a href="/move-around" style="color:#C85A32;text-decoration:underline;">Move Around Morocco</a>` +
       `<a href="/move-around/marrakech" style="color:#C85A32;text-decoration:underline;">Move Around Marrakech</a>` +
+      `<a href="/move-around/agadir" style="color:#C85A32;text-decoration:underline;">Move Around Agadir</a>` +
       `<a href="${esc(localizePath('/about', lang))}" style="color:#C85A32;text-decoration:underline;">About</a>` +
       `<a href="${esc(localizePath('/contact', lang))}" style="color:#C85A32;text-decoration:underline;">Contact</a>` +
       `<a href="${esc(localizePath('/privacy', lang))}" style="color:#C85A32;text-decoration:underline;">Privacy Policy</a>` +
@@ -1677,21 +1761,177 @@ for (const page of pages) {
       renderTrustFooter(lang) +
       `</main>`;
   } else if (page.basePath === '/move-around' || page.basePath.startsWith('/move-around/')) {
-    const isCityMove = page.basePath !== '/move-around';
-    const moveNav = isCityMove
-      ? `<p style="font-size:13px;margin:0 0 18px;"><a href="/move-around" style="color:#C85A32;font-weight:600;text-decoration:underline;">← Move Around Morocco (All Cities Hub)</a></p>`
-      : `<p style="font-size:13px;margin:0 0 18px;">Live city guides: <a href="/move-around/marrakech" style="color:#C85A32;font-weight:600;text-decoration:underline;">Move Around Marrakech (180+ routes)</a></p>`;
-    preContent =
-      `<div dir="${dir}" style="max-width:840px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
-      `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
-      `<p style="font-size:16px;line-height:1.5;color:#555;margin:0 0 20px;">${esc(page.description)}</p>` +
-      moveNav +
-      faqHtml +
-      `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:13px;">` +
-      `<a href="${esc(browseUrl || finderUrl)}" style="color:#C9A84C;font-weight:bold;margin-right:16px;">${esc(ui.launchFinder)}</a>` +
-      `<a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a>` +
-      `</div>` +
-      `</div>`;
+    const routeData = page.meta?.moveAroundRoute;
+    const hubData = page.meta?.moveAroundHub;
+    if (routeData) {
+      const statsHtml = routeData.quickStats
+        .map(
+          (s) =>
+            `<div style="padding:12px 14px;border:1px solid #E5D9C5;border-radius:10px;background:#FFFDF9;">` +
+            `<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#8E5B37;font-weight:700;">${esc(s.label)}</div>` +
+            `<div style="font-size:15px;font-weight:700;color:#173042;margin-top:4px;">${esc(s.value)}</div></div>`
+        )
+        .join('');
+      const rowsHtml = routeData.comparisonRows
+        .map(
+          (row) =>
+            `<tr>` +
+            `<td style="padding:10px 12px;border-bottom:1px solid #EFE7D9;"><strong>${esc(row.label)}</strong>${row.tag ? ` <span style="font-size:11px;color:#C85A32;font-weight:600;">(${esc(row.tag)})</span>` : ''}${row.info ? `<div style="font-size:12px;color:#5E5448;margin-top:3px;">${esc(row.info)}</div>` : ''}</td>` +
+            `<td style="padding:10px 12px;border-bottom:1px solid #EFE7D9;white-space:nowrap;"><strong>${esc(row.dayPriceText)}</strong></td>` +
+            `<td style="padding:10px 12px;border-bottom:1px solid #EFE7D9;white-space:nowrap;">${esc(row.nightPriceText)}</td>` +
+            `<td style="padding:10px 12px;border-bottom:1px solid #EFE7D9;white-space:nowrap;">${esc(row.durationText)}</td>` +
+            `<td style="padding:10px 12px;border-bottom:1px solid #EFE7D9;">${esc(row.luggageText)} · ${esc(row.maxPassengersText)}</td>` +
+            `</tr>`
+        )
+        .join('');
+      const fareCheckHtml = routeData.taxiFareCheck
+        ? `<section style="margin-top:24px;padding:16px;border:1px solid #E5D9C5;border-radius:12px;background:#FFFDF9;">` +
+          `<h2 style="font-size:20px;color:#173042;margin:0 0 8px;">Fair Taxi Price Check (${esc(routeData.shortFrom)} to ${esc(routeData.shortTo)})</h2>` +
+          `<p style="font-size:14px;color:#29231F;margin:0 0 6px;">Day (06:00–20:00): <strong>${routeData.taxiFareCheck.dayFairMinMad}–${routeData.taxiFareCheck.dayFairMaxMad} MAD</strong> · Night (after 20:00): <strong>${routeData.taxiFareCheck.nightFairMinMad}–${routeData.taxiFareCheck.nightFairMaxMad} MAD</strong></p>` +
+          (routeData.taxiFareCheck.overchargeDayMad
+            ? `<p style="font-size:13px;color:#8E2B14;margin:0 0 6px;">Likely overpriced above <strong>${routeData.taxiFareCheck.overchargeDayMad} MAD</strong> day / <strong>${routeData.taxiFareCheck.overchargeNightMad ?? ''} MAD</strong> night.</p>`
+            : '') +
+          (routeData.taxiFareCheck.note ? `<p style="font-size:13px;color:#5E5448;margin:0;">${esc(routeData.taxiFareCheck.note)}</p>` : '') +
+          `</section>`
+        : '';
+      const driverCardHtml = routeData.driverCard
+        ? `<section style="margin-top:20px;padding:16px;border:1px solid #DFD2BC;border-radius:12px;background:#FAF3EA;">` +
+          `<h2 style="font-size:20px;color:#173042;margin:0 0 8px;">Show to Your Taxi Driver (French &amp; Moroccan Darija)</h2>` +
+          `<p style="font-size:15px;margin:0 0 4px;"><strong>French:</strong> ${esc(routeData.driverCard.destinationFrench)}</p>` +
+          `<p dir="rtl" style="font-size:17px;margin:0 0 4px;text-align:right;"><strong>${esc(routeData.driverCard.destinationArabic)}</strong></p>` +
+          (routeData.driverCard.destinationPhonetic
+            ? `<p style="font-size:13px;color:#5E5448;margin:0 0 6px;">Say: ${esc(routeData.driverCard.destinationPhonetic)}</p>`
+            : '') +
+          (routeData.driverCard.meterPhraseFrench
+            ? `<p style="font-size:13px;color:#173042;margin:0;"><strong>Meter phrase:</strong> "${esc(routeData.driverCard.meterPhraseFrench)}" / "${esc(routeData.driverCard.meterPhraseArabic || '')}"</p>`
+            : '') +
+          `</section>`
+        : '';
+      const guidesHtml = routeData.guides.length
+        ? `<section style="margin-top:24px;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Step-by-Step: How to Go from ${esc(routeData.shortFrom)} to ${esc(routeData.shortTo)}</h2><ol style="margin:0;padding-left:20px;line-height:1.65;">` +
+          routeData.guides
+            .map((g) => `<li style="margin-bottom:8px;"><strong>${esc(g.title)}:</strong> ${esc(g.description)}</li>`)
+            .join('') +
+          `</ol></section>`
+        : '';
+      const advicesHtml = routeData.advices.length
+        ? `<section style="margin-top:24px;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Local Tips &amp; Warnings</h2><ul style="margin:0;padding-left:20px;line-height:1.6;">` +
+          routeData.advices
+            .map((a) => `<li style="margin-bottom:8px;"><strong>${esc(a.title)}:</strong> ${esc(a.message)}</li>`)
+            .join('') +
+          `</ul></section>`
+        : '';
+      const categoryNotesHtml = routeData.categoryNotes
+        ? `<section style="margin-top:24px;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Tips by Place Type</h2><ul style="margin:0;padding-left:20px;line-height:1.6;">` +
+          (routeData.categoryNotes.stays ? `<li><strong>Stays / Riads:</strong> ${esc(routeData.categoryNotes.stays)}</li>` : '') +
+          (routeData.categoryNotes.eats ? `<li><strong>Restaurants / Cafés:</strong> ${esc(routeData.categoryNotes.eats)}</li>` : '') +
+          (routeData.categoryNotes['things-to-do'] ? `<li><strong>Attractions / Activities:</strong> ${esc(routeData.categoryNotes['things-to-do'])}</li>` : '') +
+          (routeData.categoryNotes.shops ? `<li><strong>Shops / Souks:</strong> ${esc(routeData.categoryNotes.shops)}</li>` : '') +
+          `</ul></section>`
+        : '';
+      const relatedHtml = routeData.relatedRoutes.length
+        ? `<section style="margin-top:26px;padding-top:18px;border-top:1px solid #E5D9C5;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Related ${esc(routeData.cityName)} Routes</h2><ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">` +
+          routeData.relatedRoutes
+            .map(
+              (r) =>
+                `<li><a href="${esc(r.path)}" style="color:#C85A32;text-decoration:underline;font-size:14px;">${esc(r.label)}</a>${r.distanceText ? ` <span style="color:#6A5E52;font-size:12px;">(${esc(r.distanceText)})</span>` : ''}</li>`
+            )
+            .join('') +
+          `</ul></section>`
+        : '';
+      const cityPath = `/move-around/${esc((page.meta?.citySlug || 'marrakech').toLowerCase())}`;
+      preContent =
+        `<main dir="${dir}" style="max-width:920px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+        `<nav style="font-size:12px;color:#71685F;margin-bottom:16px;"><a href="/" style="color:#71685F;">Home</a> / <a href="/move-around" style="color:#71685F;">Move Around Morocco</a> / <a href="${cityPath}" style="color:#71685F;">${esc(routeData.cityName)}</a> / <span>${esc(routeData.shortFrom)} to ${esc(routeData.shortTo)}</span></nav>` +
+        `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(routeData.h1)}</h1>` +
+        `<p style="font-size:16px;line-height:1.6;color:#4C4339;margin:0 0 20px;">${esc(routeData.summary)}</p>` +
+        `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:24px;">${statsHtml}</div>` +
+        `<section><h2 style="font-size:22px;color:#173042;margin:0 0 10px;">Transport Options &amp; Prices</h2><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:14px;border:1px solid #DFD2BC;background:#FFFDF9;"><thead><tr style="background:#FAF3EA;text-align:left;"><th style="padding:10px 12px;border-bottom:1px solid #E5D9C5;">Option</th><th style="padding:10px 12px;border-bottom:1px solid #E5D9C5;">Day</th><th style="padding:10px 12px;border-bottom:1px solid #E5D9C5;">Night</th><th style="padding:10px 12px;border-bottom:1px solid #E5D9C5;">Time</th><th style="padding:10px 12px;border-bottom:1px solid #E5D9C5;">Luggage / Pax</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></section>` +
+        fareCheckHtml +
+        driverCardHtml +
+        guidesHtml +
+        advicesHtml +
+        categoryNotesHtml +
+        faqHtml +
+        relatedHtml +
+        `<div style="margin-top:28px;padding-top:16px;border-top:1px solid #e9e1d4;font-size:13px;"><a href="${cityPath}" style="color:#C85A32;font-weight:700;margin-right:16px;">← All ${esc(routeData.cityName)} Routes</a><a href="/move-around" style="color:#71685F;">Move Around Morocco</a></div>` +
+        `</main>`;
+    } else if (hubData?.isCity) {
+      const renderLinkGrid = (items?: Array<{ label: string; path: string; distanceText: string }>) =>
+        items && items.length
+          ? `<ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 14px;">` +
+            items
+              .map(
+                (i) =>
+                  `<li><a href="${esc(i.path)}" style="color:#173042;text-decoration:underline;font-size:13px;">${esc(i.label)}</a>${i.distanceText ? ` <span style="color:#6A5E52;font-size:11px;">(${esc(i.distanceText)})</span>` : ''}</li>`
+              )
+              .join('') +
+            `</ul>`
+          : '';
+      const cityRulesHtml =
+        `<section style="margin:22px 0;padding:18px;border:1px solid #E5D9C5;border-radius:12px;background:#FFFDF9;">` +
+        `<h2 style="font-size:20px;color:#173042;margin:0 0 10px;">${esc(hubData.cityName || '')} Transport Basics</h2>` +
+        (hubData.petitTaxiNotes ? `<p style="font-size:14px;line-height:1.6;margin:0 0 10px;"><strong>Petit Taxis:</strong> ${esc(hubData.petitTaxiNotes)}</p>` : '') +
+        (hubData.rideAppsNote ? `<p style="font-size:14px;line-height:1.6;margin:0 0 10px;"><strong>Ride Apps (${esc((hubData.rideAppsList || []).join(', '))}):</strong> ${esc(hubData.rideAppsNote)}</p>` : '') +
+        (hubData.publicTransitNotes ? `<p style="font-size:14px;line-height:1.6;margin:0;"><strong>City Buses:</strong> ${esc(hubData.publicTransitNotes)}</p>` : '') +
+        `</section>`;
+      const hubsHtml = hubData.hubs?.length
+        ? `<section style="margin:22px 0;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Main Transit Hubs</h2><ul style="margin:0;padding-left:20px;line-height:1.6;">` +
+          hubData.hubs.map((h) => `<li><strong>${esc(h.name)}:</strong> ${esc(h.info || '')}</li>`).join('') +
+          `</ul></section>`
+        : '';
+      const guidesHtml = hubData.generalGuides?.length
+        ? `<section style="margin:22px 0;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">How to Move Around Step by Step</h2><ol style="margin:0;padding-left:20px;line-height:1.6;">` +
+          hubData.generalGuides.map((g) => `<li><strong>${esc(g.title)}:</strong> ${esc(g.description)}</li>`).join('') +
+          `</ol></section>`
+        : '';
+      preContent =
+        `<main dir="${dir}" style="max-width:960px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+        `<nav style="font-size:12px;color:#71685F;margin-bottom:16px;"><a href="/" style="color:#71685F;">Home</a> / <a href="/move-around" style="color:#71685F;">Move Around Morocco</a> / <span>${esc(hubData.cityName || '')}</span></nav>` +
+        `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
+        `<p style="font-size:16px;line-height:1.6;color:#555;margin:0 0 18px;">${esc(page.description)}</p>` +
+        cityRulesHtml +
+        hubsHtml +
+        guidesHtml +
+        (hubData.hubRoutes?.length
+          ? `<section style="margin:26px 0;"><h2 style="font-size:22px;color:#173042;margin:0 0 12px;">Airport &amp; Station Transfers (${hubData.hubRoutes.length})</h2>${renderLinkGrid(hubData.hubRoutes)}</section>`
+          : '') +
+        (hubData.popularRoutes?.length
+          ? `<section style="margin:26px 0;"><h2 style="font-size:22px;color:#173042;margin:0 0 12px;">Popular ${esc(hubData.cityName || '')} Tourist Routes (${hubData.popularRoutes.length})</h2>${renderLinkGrid(hubData.popularRoutes)}</section>`
+          : '') +
+        (hubData.neighborhoodRoutes?.length
+          ? `<details style="margin:26px 0;padding:14px 16px;border:1px solid #DFD2BC;border-radius:12px;background:#FFFDF9;"><summary style="font-size:16px;font-weight:700;color:#173042;cursor:pointer;">More Local Neighborhood Pairs (${hubData.neighborhoodRoutes.length})</summary><div style="margin-top:12px;">${renderLinkGrid(hubData.neighborhoodRoutes)}</div></details>`
+          : '') +
+        faqHtml +
+        `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:13px;"><a href="/move-around" style="color:#C85A32;font-weight:bold;margin-right:16px;">← Move Around Morocco</a><a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a></div>` +
+        `</main>`;
+    } else {
+      const liveLinks = hubData?.liveCities?.length
+        ? `<ul style="margin:0 0 20px;padding-left:20px;line-height:1.7;">` +
+          hubData.liveCities
+            .map(
+              (c) =>
+                `<li><a href="${esc(c.path)}" style="color:#C85A32;font-weight:700;text-decoration:underline;">Move Around ${esc(c.cityName)} (${c.routeCount} route guides)</a></li>`
+            )
+            .join('') +
+          `</ul>`
+        : `<p style="font-size:14px;margin:0 0 18px;">Live city guides: <a href="/move-around/marrakech" style="color:#C85A32;font-weight:600;text-decoration:underline;">Move Around Marrakech (325 routes)</a> · <a href="/move-around/agadir" style="color:#C85A32;font-weight:600;text-decoration:underline;">Move Around Agadir (153 routes)</a></p>`;
+      const upcomingHtml = hubData?.upcomingCities?.length
+        ? `<section style="margin:20px 0;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Expanding Next Across Morocco</h2><ul style="margin:0;padding-left:20px;line-height:1.6;">` +
+          hubData.upcomingCities.map((u) => `<li><strong>${esc(u.cityName)}:</strong> ${esc(u.transitHighlight)}</li>`).join('') +
+          `</ul></section>`
+        : '';
+      preContent =
+        `<main dir="${dir}" style="max-width:860px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+        `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
+        `<p style="font-size:16px;line-height:1.6;color:#555;margin:0 0 20px;">${esc(page.description)}</p>` +
+        `<h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Live City Transport Planners</h2>` +
+        liveLinks +
+        upcomingHtml +
+        faqHtml +
+        `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:13px;"><a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a></div>` +
+        `</main>`;
+    }
   } else {
     preContent =
       `<div dir="${dir}" style="max-width:840px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +

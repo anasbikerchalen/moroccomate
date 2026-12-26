@@ -27,7 +27,19 @@
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
     { "source": "/terms-of-use", "destination": "/terms", "permanent": true },
     { "source": "/finder/tanger/:path*", "destination": "/finder/tangier/:path*", "permanent": true },
-    { "source": "/place/merzouga/sleep/kam-kam-dunes-2", "destination": "/place/merzouga/sleep/kam-kam-dunes", "permanent": true }
+    { "source": "/place/merzouga/sleep/kam-kam-dunes-2", "destination": "/place/merzouga/sleep/kam-kam-dunes", "permanent": true },
+    { "source": "/things/casablanca/museum-of-moroccan-judaism", "destination": "/things/casablanca/museum-of-moroccan-judaism-musee-du-judaisme-marocain", "permanent": true },
+    { "source": "/place/taroudant_tafraoute/shopping/cooperative-argan-souss-taroudant", "destination": "/place/taroudant/shopping/cooperative-argan-souss-taroudant", "permanent": true },
+    { "source": "/place/tetouan/shopping/complexe-artisanal-de-tetouan", "destination": "/place/tetouan/shopping/ensemble-artisanal-de-tetouan", "permanent": true },
+    { "source": "/things/essaouira/coffee-pastries-at-patisserie-driss", "destination": "/things/essaouira/patisserie-driss-since-1928", "permanent": true },
+    { "source": "/things/rabat/museum-of-history-and-civilisations", "destination": "/things/rabat/musee-de-lhistoire-et-des-civilisations", "permanent": true },
+    { "source": "/things/fes/jnan-sbil-gardens", "destination": "/things/fes/jardin-jnan-sbil-bou-jeloud-gardens", "permanent": true },
+    { "source": "/things/meknes/volubilis-day-trip", "destination": "/things/meknes/volubilis-oualili-roman-ruins", "permanent": true },
+    { "source": "/things/el_jadida/church-of-the-assumption", "destination": "/things/el_jadida/church-of-the-assumption-igreja-de-nossa-senhora-da-assuncao", "permanent": true },
+    { "source": "/things/asilah/asilah-seawall-historic-cemetery", "destination": "/things/asilah/asilah-seawall-promenade", "permanent": true },
+    { "source": "/place/marrakech/food/shirvan-cafe-metisse-mandarin-oriental/menu", "destination": "/place/marrakech/food/amensi-ex-shirvan-cafe-metisse-mandarin-oriental/menu", "permanent": true },
+    { "source": "/place/marrakech/food/shirvan-cafe-metisse-mandarin-oriental", "destination": "/place/marrakech/food/amensi-ex-shirvan-cafe-metisse-mandarin-oriental", "permanent": true },
+    { "source": "/place/agadir/food/burger-king-front-de-mer", "destination": "/place/agadir/food/burger-king-unverified", "permanent": true }
   ],
   "rewrites": [
     {

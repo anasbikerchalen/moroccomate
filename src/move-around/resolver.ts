@@ -11,6 +11,7 @@ import { CITY_TRANSPORT_PROFILES } from './data/cities.data';
 import { NEIGHBORHOOD_ROUTES, NEIGHBORHOOD_ZONES } from './data/neighborhoodRoutes.data';
 import { CITY_TO_CITY_ROUTES } from './data/cityToCityRoutes.data';
 import { PLACE_TRANSPORT_CTA_PRESETS } from './data/placeCtaPresets.data';
+import { findNeighborhoodDriverHint } from './driverCardPhrases';
 
 const JEMAA_EL_FNA_ALIASES = new Set([
   'jemaa el fna',
@@ -220,6 +221,41 @@ export function resolveMoveAroundForPlace(
       : undefined;
 
     const hasOptions = Boolean(intraRoute && intraRoute.options.length > 0);
+    const isReversed = Boolean(
+      intraRoute &&
+        originNeighborhood &&
+        intraRoute.fromNeighborhood !== '*' &&
+        intraRoute.toNeighborhood !== '*' &&
+        normalizeNeighborhoodForMatch(originNeighborhood) ===
+          normalizeNeighborhoodForMatch(intraRoute.toNeighborhood) &&
+        normalizeNeighborhoodForMatch(destination.neighborhood) ===
+          normalizeNeighborhoodForMatch(intraRoute.fromNeighborhood)
+    );
+
+    // Never return a forward-direction driverCard when the user travels in reverse
+    // (otherwise the card tells the driver to go to the user's starting neighborhood).
+    let resolvedDriverCard = intraRoute?.driverCard;
+    if (isReversed && intraRoute) {
+      const reverseHint = findNeighborhoodDriverHint(
+        destination.cityId,
+        destination.neighborhood
+      );
+      if (reverseHint) {
+        resolvedDriverCard = {
+          destinationFrench: reverseHint.fr,
+          destinationArabic: reverseHint.ar,
+          destinationPhonetic: reverseHint.phonetic,
+          nearestGateFrench: reverseHint.gateFr,
+          nearestGateArabic: reverseHint.gateAr,
+          meterPhraseFrench: intraRoute.driverCard?.meterPhraseFrench,
+          meterPhraseArabic: intraRoute.driverCard?.meterPhraseArabic,
+          landmarkTipFrench: reverseHint.landmarkTipFrench,
+        };
+      } else {
+        // Let DriverCardDialog fall back to the actual destination label/phrases
+        resolvedDriverCard = undefined;
+      }
+    }
 
     return {
       scope: hasOptions ? 'intra-city' : 'unfilled',
@@ -237,7 +273,7 @@ export function resolveMoveAroundForPlace(
       advices: intraRoute?.advices ?? cityProfile?.generalAdvices ?? [],
       cityProfile,
       taxiFareCheck: intraRoute?.taxiFareCheck,
-      driverCard: intraRoute?.driverCard,
+      driverCard: resolvedDriverCard,
       isEmptyDraft: !hasOptions,
     };
   }

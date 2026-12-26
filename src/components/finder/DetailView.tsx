@@ -143,14 +143,19 @@ export default function DetailView({ item: rawItem, onBack, category }: DetailVi
   const displayRating = googleRating || rating || 0;
 
   const finalLifestyle = Array.isArray(lifestyle) ? lifestyle[0] : lifestyle;
-  const eatMetrics = pricePerPerson ? getEatPriceMetrics(item) : null;
-  const displayPrice = pricePerNight
-    ? `~${getStayPriceMad(Number(pricePerNight)).toLocaleString('en-US')} MAD/night`
-    : eatMetrics?.perPersonRangeText
-      ? `${eatMetrics.perPersonRangeText}/person`
-      : price
-        ? `${price} MAD`
-        : null;
+  const isStrictSleep = cat === 'sleep' || cat === 'stay';
+  const isStrictFood = cat === 'food' || cat === 'eat';
+  const isStrictShop = cat === 'shopping' || cat === 'shop';
+  const eatMetrics = isStrictFood || (!cat && pricePerPerson) ? getEatPriceMetrics(item) : null;
+  const displayPrice = isStrictShop
+    ? null
+    : isStrictSleep && pricePerNight
+      ? `~${getStayPriceMad(Number(pricePerNight)).toLocaleString('en-US')} MAD/night`
+      : eatMetrics?.perPersonRangeText
+        ? `${eatMetrics.perPersonRangeText}/person`
+        : !isStrictFood && price
+          ? `${price} MAD`
+          : null;
 
   // Compile feature pills from booleans
   const featurePills: string[] = [

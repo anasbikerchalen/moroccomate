@@ -12,6 +12,7 @@ import {
 import driverCardBg from '../../assets/images/moroccan_driver_card_bg_1798041480440.jpg';
 import { cn } from '../../utils/cn';
 import { downloadDriverCard, type CardExportFormat } from './driverCardExport';
+import { findNeighborhoodDriverHint } from '../../move-around/driverCardPhrases';
 import type {
   DriverCardPhrases,
   MoveAroundResolution,
@@ -28,197 +29,6 @@ interface DriverCardDialogProps {
 type DisplayMode = 'both' | 'ar' | 'fr';
 type PriceMode = 'meter' | 'fixed';
 
-interface LocalizedPlaceHint {
-  fr: string;
-  ar: string;
-  gateFr?: string;
-  gateAr?: string;
-  phonetic?: string;
-}
-
-const MARRAKECH_QUARTER_PHRASES: Record<string, LocalizedPlaceHint> = {
-  'jemaa el fna': {
-    fr: 'Place Jemaa el-Fna',
-    ar: 'ساحة جامع الفنا',
-    gateFr: 'Côté Koutoubia / Arset El Bilk',
-    gateAr: 'جهة الكتبية / عرصة البيلك',
-    phonetic: 'Sahat Jamaa el-Fna',
-  },
-  mouassine: {
-    fr: 'Quartier Mouassine',
-    ar: 'حي المواسين',
-    gateFr: 'Rue Dar El Bacha / Koutoubia',
-    gateAr: 'دار الباشا أو الكتبية',
-    phonetic: 'El-Mouassine',
-  },
-  mellah: {
-    fr: 'Le Mellah',
-    ar: 'الملاح',
-    gateFr: 'Place des Ferblantiers / Bab Mellah',
-    gateAr: 'ساحة القزادرية / باب الملاح',
-    phonetic: 'El-Mellah',
-  },
-  kasbah: {
-    fr: 'La Kasbah',
-    ar: 'القصبة',
-    gateFr: 'Bab Agnaou / Place Moulay Yazid',
-    gateAr: 'باب أكناو / مولاي يزيد',
-    phonetic: 'El-Kasbah',
-  },
-  'bab doukkala': {
-    fr: 'Place Bab Doukkala',
-    ar: 'ساحة باب دكالة',
-    phonetic: 'Bab Doukkala',
-  },
-  'riad laarous': {
-    fr: 'Place Riad Laarous',
-    ar: 'ساحة رياض العروس',
-    phonetic: 'Riad Laarous',
-  },
-  'kaat benahid': {
-    fr: 'Kaat Benahid',
-    ar: 'قاعة بناهيض',
-    gateFr: 'Dar El Bacha / Bab Taghzout',
-    gateAr: 'دار الباشا / باب تغزوت',
-    phonetic: 'Kaat Benahid',
-  },
-  gueliz: {
-    fr: 'Guéliz',
-    ar: 'كليز',
-    gateFr: 'Av. Mohammed V / Place 16 Novembre',
-    gateAr: 'شارع محمد الخامس / 16 نونبر',
-    phonetic: 'Gueliz',
-  },
-  hivernage: {
-    fr: 'L’Hivernage',
-    ar: 'الحي الشتوي (إيفرناج)',
-    gateFr: 'Avenue Echouhada / Menara Mall',
-    gateAr: 'شارع الشهداء',
-    phonetic: 'L’Hivernage',
-  },
-  majorelle: {
-    fr: 'Jardin Majorelle',
-    ar: 'حديقة ماجوريل',
-    gateFr: 'Rue Yves Saint Laurent',
-    gateAr: 'شارع إيف سان لوران',
-    phonetic: 'Majorelle',
-  },
-  semlalia: {
-    fr: 'Quartier Semlalia',
-    ar: 'حي السملالية',
-    gateFr: 'Faculté des Sciences',
-    gateAr: 'كلية العلوم',
-    phonetic: 'Semlalia',
-  },
-  'victor hugo': {
-    fr: 'Lycée Victor Hugo',
-    ar: 'ثانوية فيكتور هيغو',
-    gateFr: 'Route de Targa',
-    gateAr: 'طريق تاركة',
-    phonetic: 'Victor Hugo',
-  },
-  targa: {
-    fr: 'Quartier Targa',
-    ar: 'حي تاركة',
-    gateFr: 'Route de Targa',
-    gateAr: 'طريق تاركة',
-    phonetic: 'Targa',
-  },
-  palmeraie: {
-    fr: 'La Palmeraie',
-    ar: 'النخيل (لا بالميري)',
-    gateFr: 'Circuit de la Palmeraie',
-    gateAr: 'مدار النخيل',
-    phonetic: 'La Palmeraie',
-  },
-  'bab aylen': {
-    fr: 'Bab Aylan',
-    ar: 'باب أيلان',
-    gateFr: 'Porte est de la Médina',
-    gateAr: 'الباب الشرقي للمدينة',
-    phonetic: 'Bab Aylan',
-  },
-  'sidi youssef ben ali': {
-    fr: 'Sidi Youssef Ben Ali',
-    ar: 'سيدي يوسف بن علي',
-    gateFr: 'SYBA / Bab Aghmat',
-    gateAr: 'باب أغمات',
-    phonetic: 'Sidi Youssef Ben Ali',
-  },
-  daoudiate: {
-    fr: 'Daoudiate',
-    ar: 'الداوديات',
-    gateFr: 'Avenue Allal El Fassi',
-    gateAr: 'شارع علال الفاسي',
-    phonetic: 'Daoudiate',
-  },
-  mabrouka: {
-    fr: 'Hay Mabrouka',
-    ar: 'حي مبروكة',
-    gateFr: 'Route de Safi',
-    gateAr: 'طريق آسفي',
-    phonetic: 'Hay Mabrouka',
-  },
-  'massira (1 3)': {
-    fr: 'Hay Massira (1–3)',
-    ar: 'حي المسيرة',
-    phonetic: 'El-Massira',
-  },
-  'hay hassani': {
-    fr: 'Hay Hassani',
-    ar: 'الحي الحسني',
-    gateFr: 'Avenue d’Essaouira',
-    gateAr: 'شارع الصويرة',
-    phonetic: 'Hay Hassani',
-  },
-  azli: {
-    fr: 'Quartier Azli',
-    ar: 'حي أزلي',
-    phonetic: 'Azli',
-  },
-  iziki: {
-    fr: 'Quartier Iziki',
-    ar: 'حي إيزيكي',
-    phonetic: 'Iziki',
-  },
-  socoma: {
-    fr: 'Quartier Socoma',
-    ar: 'حي صوكوما',
-    phonetic: 'Socoma',
-  },
-  mhamid: {
-    fr: 'Quartier M’hamid',
-    ar: 'حي المحاميد',
-    phonetic: 'El-Mhamid',
-  },
-  'menara airport rak': {
-    fr: 'Aéroport Marrakech-Ménara (RAK)',
-    ar: 'مطار مراكش المنارة',
-    gateFr: 'Hall des départs / Taxi officiel',
-    gateAr: 'باب المغادرة / طاكسي رسمي',
-    phonetic: 'Matar Marrakech el-Menara',
-  },
-  'marrakech train station gare oncf': {
-    fr: 'Gare ONCF de Marrakech',
-    ar: 'محطة القطار مراكش',
-    gateFr: 'Avenue Hassan II / Supratours',
-    gateAr: 'شارع الحسن الثاني / سوبراتور',
-    phonetic: 'Mahattat el-Qitar Marrakech',
-  },
-};
-
-function normalizeLookup(value?: string): string {
-  return (value ?? '')
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[’'`]/g, '')
-    .replace(/[-–—_/()]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function buildDriverCard(
   resolution: MoveAroundResolution,
   activeOption?: TransportOptionItem
@@ -229,7 +39,10 @@ function buildDriverCard(
 
   const rawDest =
     resolution.destination.neighborhood || resolution.destination.placeName;
-  const known = MARRAKECH_QUARTER_PHRASES[normalizeLookup(rawDest)];
+  const known = findNeighborhoodDriverHint(
+    resolution.destination.cityId || resolution.cityProfile?.cityId,
+    rawDest
+  );
   const fallbackGate =
     resolution.destination.nearestDropOffPoint ||
     resolution.zone?.nearestDropOffGates?.[0];

@@ -22,7 +22,13 @@ import {
 import { hasPopulatedReviewsData, type PlaceReviewsData } from '../../types/reviews';
 import { cityMap } from '../cities';
 import { resolveBlogPublicImagePath } from '../blog/imagePaths';
-import { findCityTransportProfile, getMoveAroundFaqs } from '../../move-around';
+import {
+  findCityTransportProfile,
+  getMoveAroundFaqs,
+  findRouteEntryBySlug,
+  buildMoveAroundRouteRichContent,
+  type MoveAroundRouteRichContent,
+} from '../../move-around';
 
 export const SITE_NAME = 'Moroccan Mate';
 export const BASE_URL = 'https://www.moroccanmate.com';
@@ -468,6 +474,22 @@ export function hasListingMenu(listing: any): boolean {
     (Array.isArray(menu.menuPhotos) && menu.menuPhotos.some((p) => Boolean(p?.url))) ||
     (Array.isArray(menu.scannedMenuPhotos) && menu.scannedMenuPhotos.some(Boolean));
   return hasSections || hasPhotos;
+}
+
+/** True only when the listing has a substantial standalone /menu page (>= 3 dishes or menu photos) */
+export function hasSubstantialListingMenu(listing: any): boolean {
+  const menu: EatMenu | undefined = listing?.ui?.menu || listing?.menu;
+  if (!menu) return false;
+  const totalDishCount = Array.isArray(menu.sections)
+    ? menu.sections.reduce(
+        (sum, sec) => sum + (Array.isArray(sec?.items) ? sec.items.length : 0),
+        0
+      )
+    : 0;
+  const hasPhotos =
+    (Array.isArray(menu.menuPhotos) && menu.menuPhotos.some((p) => Boolean(p?.url))) ||
+    (Array.isArray(menu.scannedMenuPhotos) && menu.scannedMenuPhotos.some(Boolean));
+  return totalDishCount >= 3 || hasPhotos;
 }
 
 /** Builds up to 5 Schema.org Review objects from real populated listing reviews */
@@ -1239,6 +1261,13 @@ export function buildBrowseSeo(params: {
     ...schemaData,
   };
 
+  const homeLabel =
+    lang === 'fr' ? 'Accueil' : lang === 'es' ? 'Inicio' : lang === 'de' ? 'Startseite' : lang === 'ar' ? 'الرئيسية' : 'Home';
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: homeLabel, item: '/' },
+    { name: browse.h1, item: canonical },
+  ];
+
   return {
     title,
     description,
@@ -1248,6 +1277,7 @@ export function buildBrowseSeo(params: {
     schemaType: 'CollectionPage',
     schemaData,
     jsonLd,
+    breadcrumbs,
   };
 }
 
@@ -1359,6 +1389,7 @@ export function buildPlaceSeo(params: {
   const rating = getListingRating(listing);
   const rawDesc = String(listing?.ui?.description || listing?.description || listing?.short_description || '');
   const hasMenu = (isEat || isSleep) && hasListingMenu(listing);
+  const hasSubstantialMenu = (isEat || isSleep) && hasSubstantialListingMenu(listing);
   const hasReviews = hasListingReviews(listing);
   const reviewSchemas = hasReviews ? extractReviewSchemaEntries(listing, 5) : [];
 
@@ -1499,12 +1530,14 @@ export function buildPlaceSeo(params: {
                 })),
               }
             : {}),
-          ...(eatMenu
+          ...(hasMenu
             ? {
                 hasMenu: {
                   '@type': 'Menu',
                   name: `${name} ${copy.menuWord}`,
-                  url: `${BASE_URL}${localizePath(`${canonical}/menu`, lang)}`,
+                  ...(hasSubstantialMenu
+                    ? { url: `${BASE_URL}${localizePath(`${canonical}/menu`, lang)}` }
+                    : {}),
                   inLanguage: lang,
                   ...(eatMenuSections.length > 0 ? { hasMenuSection: eatMenuSections } : {}),
                   ...(eatMenuMediaSchema.length > 0 ? { associatedMedia: eatMenuMediaSchema } : {}),
@@ -1526,12 +1559,14 @@ export function buildPlaceSeo(params: {
           ...((listing?.ui?.reservationMethod || listing?.reservationMethod)?.length > 0
             ? { acceptsReservations: true }
             : {}),
-          ...(eatMenu
+          ...(hasMenu
             ? {
                 hasMenu: {
                   '@type': 'Menu',
                   name: `${name} ${copy.menuWord}`,
-                  url: `${BASE_URL}${localizePath(`${canonical}/menu`, lang)}`,
+                  ...(hasSubstantialMenu
+                    ? { url: `${BASE_URL}${localizePath(`${canonical}/menu`, lang)}` }
+                    : {}),
                   inLanguage: lang,
                   ...(eatMenuSections.length > 0 ? { hasMenuSection: eatMenuSections } : {}),
                   ...(eatMenuMediaSchema.length > 0 ? { associatedMedia: eatMenuMediaSchema } : {}),
@@ -1986,7 +2021,10 @@ export function buildNearMeSeo(params: {
   };
 }
 
-export function buildBlogIndexSeo(lang: AppLanguage): SeoBundle {
+export function buildBlogIndexSeo(
+  lang: AppLanguage,
+  articles?: Array<{ title: string; url: string }>
+): SeoBundle {
   const copy: Record<AppLanguage, { title: string; desc: string; h1: string; home: string; blog: string }> = {
     en: {
       title: 'Moroccan Mate Blog — Morocco Travel Guides & Tips',
@@ -2030,10 +2068,27 @@ export function buildBlogIndexSeo(lang: AppLanguage): SeoBundle {
   const fullUrl = `${BASE_URL}${localizePath(canonical, lang)}`;
   const image = `${BASE_URL}/images/blog/marrakech-courtyard.webp`;
 
-  const schemaData = {
+  const mainEntity =
+    articles && articles.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: articles.length,
+            itemListElement: articles.slice(0, 30).map((a, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: a.title,
+              url: a.url.startsWith('http') ? a.url : `${BASE_URL}${a.url}`,
+            })),
+          },
+        }
+      : {};
+
+  const schemaData: Record<string, any> = {
     name: c.h1,
     inLanguage: lang,
     publisher: buildOrganizationRef(),
+    ...mainEntity,
   };
 
   return {
@@ -2042,11 +2097,11 @@ export function buildBlogIndexSeo(lang: AppLanguage): SeoBundle {
     canonical,
     image,
     h1: c.h1,
-    schemaType: 'Blog',
+    schemaType: 'CollectionPage',
     schemaData,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'Blog',
+      '@type': 'CollectionPage',
       ...schemaData,
       description: smartDescription(c.desc, 155),
       url: fullUrl,
@@ -2313,8 +2368,10 @@ export function buildMoveAroundSeo(citySlug?: string): SeoBundle {
 
     const cityDesc =
       slug === 'marrakech'
-        ? 'Marrakech transport planner: compare beige petit taxi meters, inDrive pickup zones, Hafila buses, Line 19 airport shuttle, and car-free Medina gates.'
-        : `${cityName} transport planner: compare petit taxi fares, ride apps, city transit routes, main stations, and neighborhood pickup tips in ${cityName}.`;
+        ? 'Marrakech transport guide: 85 featured airport, train station & tourist route pages plus 240 local pairs with taxi fares, apps & buses.'
+        : slug === 'agadir'
+          ? 'Agadir transport guide: 48 featured AGA Airport, Bus Station & tourist route pages plus 105 local pairs with orange taxis, BHNS & AE Aerobus.'
+          : `${cityName} transport planner: compare petit taxi fares, ride apps, city transit routes, main stations, and neighborhood pickup tips in ${cityName}.`;
     const description = smartDescription(cityDesc, 155);
     const cityGeo = resolveGeoMeta({ cityKey: slug, cityName });
     const faq = getMoveAroundFaqs(slug);
@@ -2376,7 +2433,7 @@ export function buildMoveAroundSeo(citySlug?: string): SeoBundle {
   const rawTitle = 'Move Around Morocco — Taxis, Apps & Routes';
   const title = composeTitle(rawTitle, SITE_NAME, 60);
   const description = smartDescription(
-    'Interactive Morocco transport planner: compare petit taxi meters, ride apps, city buses, trams, and car-free medina gates, starting with Marrakech.',
+    'Interactive Morocco transport planner: compare petit taxi meters, ride apps, city buses, BHNS, and hubs—live for Marrakech and Agadir.',
     155
   );
   const moroccoGeo = resolveGeoMeta({ path: canonical });
@@ -2428,6 +2485,90 @@ export function buildMoveAroundSeo(citySlug?: string): SeoBundle {
       { name: 'Move Around Morocco', item: canonical },
     ],
     faq,
+  };
+}
+
+export function buildMoveAroundRouteSeo(
+  citySlug: string,
+  routeSlug: string
+): (SeoBundle & { routeContent: MoveAroundRouteRichContent; isReverse: boolean }) | null {
+  const normalizedCity = citySlug.trim().toLowerCase();
+  const cityProfile = findCityTransportProfile(normalizedCity);
+  if (!cityProfile) return null;
+
+  const match = findRouteEntryBySlug(cityProfile.cityId, routeSlug);
+  if (!match) return null;
+
+  const cityName = cityProfile.cityName;
+  const content = buildMoveAroundRouteRichContent(match.entry, cityName);
+  const fullUrl = `${BASE_URL}${content.canonicalPath}`;
+  const cityGeo = resolveGeoMeta({ cityKey: cityProfile.cityId, cityName });
+
+  const hasSteps = content.guides.length > 0;
+  const schemaType = hasSteps ? 'HowTo' : 'WebPage';
+  const schemaData = hasSteps
+    ? {
+        name: content.h1,
+        description: content.description,
+        inLanguage: 'en',
+        url: fullUrl,
+        ...(content.comparisonRows[0]
+          ? {
+              estimatedCost: {
+                '@type': 'MonetaryAmount',
+                currency: 'MAD',
+                value: content.comparisonRows[0].dayPriceText,
+              },
+            }
+          : {}),
+        step: content.guides.map((s) => ({
+          '@type': 'HowToStep',
+          position: s.stepNumber,
+          name: s.title,
+          text: s.description,
+        })),
+        publisher: buildOrganizationRef(),
+      }
+    : {
+        name: content.h1,
+        description: content.description,
+        inLanguage: 'en',
+        url: fullUrl,
+        about: {
+          '@type': 'City',
+          name: cityName,
+          addressCountry: 'MA',
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: cityGeo.lat,
+            longitude: cityGeo.lng,
+          },
+        },
+        publisher: buildOrganizationRef(),
+      };
+
+  return {
+    title: content.title,
+    description: content.description,
+    canonical: content.canonicalPath,
+    image: DEFAULT_OG_IMAGE,
+    h1: content.h1,
+    schemaType,
+    schemaData,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': schemaType,
+      ...schemaData,
+    },
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Move Around Morocco', item: '/move-around' },
+      { name: cityName, item: `/move-around/${cityProfile.cityId.toLowerCase()}` },
+      { name: `${content.shortFrom} to ${content.shortTo}`, item: content.canonicalPath },
+    ],
+    faq: content.faq,
+    routeContent: content,
+    isReverse: match.isReverse,
   };
 }
 

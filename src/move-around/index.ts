@@ -12,3 +12,20 @@ export {
   type MoveAroundFaqItem,
   type UpcomingMoveAroundCity,
 } from './data/faqs.data';
+export {
+  toRouteSegmentSlug,
+  shortPlaceName,
+  buildMoveAroundRouteSlug,
+  getCanonicalRoutePath,
+  isSelfNeighborhoodRoute,
+  isRouteIndexable,
+  getIndexableRoutesForCity,
+  findRouteEntryBySlug,
+  findCanonicalRoutePathForPair,
+  buildMoveAroundRouteRichContent,
+  type MoveAroundRouteEntry,
+  type MoveAroundRouteComparisonRow,
+  type MoveAroundRouteFaq,
+  type MoveAroundRelatedRouteLink,
+  type MoveAroundRouteRichContent,
+} from './routeSeo';

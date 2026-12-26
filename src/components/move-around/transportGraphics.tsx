@@ -89,16 +89,19 @@ const MEDINA_QUARTERS = new Set([
   'sidi youssef ben ali',
 ]);
 
-export type ArrivalHubKind = 'airport' | 'train-station';
+export type ArrivalHubKind = 'airport' | 'train-station' | 'bus-terminal';
 
 export function getArrivalHubKind(name?: string): ArrivalHubKind | undefined {
   const key = normalizeKey(name);
   if (!key) return undefined;
-  if (key.includes('airport') || key.includes('aeroport') || key === 'rak') {
+  if (key.includes('airport') || key.includes('aeroport') || key === 'rak' || key.includes('aga')) {
     return 'airport';
   }
   if (key.includes('train station') || key.includes('gare oncf') || key.includes('gare de')) {
     return 'train-station';
+  }
+  if (key.includes('bus station') || key.includes('gare routiere')) {
+    return 'bus-terminal';
   }
   return undefined;
 }
@@ -114,11 +117,13 @@ export function getNeighborhoodArtwork(neighborhood?: string): {
   hubKind?: ArrivalHubKind;
 } {
   const hubKind = getArrivalHubKind(neighborhood);
+  const norm = normalizeKey(neighborhood);
   if (hubKind === 'airport') {
+    const isAga = norm.includes('agadir') || norm.includes('massira') || norm.includes('aga');
     return {
       src: villeNouvelleImg,
       districtType: 'Airport & Train Station',
-      shortCue: 'Flights · RAK arrivals',
+      shortCue: isAga ? 'Flights · AGA arrivals' : 'Flights · RAK arrivals',
       hubKind: 'airport',
     };
   }
@@ -128,6 +133,14 @@ export function getNeighborhoodArtwork(neighborhood?: string): {
       districtType: 'Airport & Train Station',
       shortCue: 'ONCF rail · Avenue Hassan II',
       hubKind: 'train-station',
+    };
+  }
+  if (hubKind === 'bus-terminal') {
+    return {
+      src: cityBusImg,
+      districtType: 'Airport & Train Station',
+      shortCue: 'Intercity coaches · Al Massira',
+      hubKind: 'bus-terminal',
     };
   }
   const key = normalizeKey(neighborhood);

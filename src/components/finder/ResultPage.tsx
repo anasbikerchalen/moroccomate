@@ -1253,6 +1253,7 @@ export default function ResultPage() {
         canonical={resultSeoBundle.canonical}
         schemaType={resultSeoBundle.schemaType}
         schemaData={resultSeoBundle.schemaData}
+        breadcrumbs={resultSeoBundle.breadcrumbs}
         faq={activeIntentGuide?.faqs}
         noIndex={hasQueryDuplicateParams}
       />

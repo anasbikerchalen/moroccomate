@@ -130,9 +130,19 @@ export function buildIntentIntroAndFaqs(params: {
             : lang === 'ar'
               ? 'درهم / ليلة'
               : 'MAD / night'
-      : lang === 'ar'
-        ? 'درهم'
-        : 'MAD';
+      : category === 'food'
+        ? lang === 'fr'
+          ? 'MAD / pers.'
+          : lang === 'es'
+            ? 'MAD / persona'
+            : lang === 'de'
+              ? 'MAD / Person'
+              : lang === 'ar'
+                ? 'درهم / شخص'
+                : 'MAD / person'
+        : lang === 'ar'
+          ? 'درهم'
+          : 'MAD';
   const priceSpan =
     minPrice > 0
       ? maxPrice > minPrice
@@ -251,6 +261,248 @@ export function buildIntentIntroAndFaqs(params: {
       {
         question: `What are the highest-rated ${intentLabel.toLowerCase()} picks in ${cityLabel}?`,
         answer: `Standout traveler favorites include ${topText}, selected for verified amenities and consistent guest feedback.`,
+      },
+    ],
+  };
+}
+
+/**
+ * Generates data-derived introductory copy and FAQs for main category browse hubs
+ * (`/finder/:city/:category`), strictly using real listing counts, neighborhoods,
+ * category-appropriate MAD price units, and top-rated picks.
+ */
+export function buildCategoryGuideContent(params: {
+  cityLabel: string;
+  segment: 'sleep' | 'food' | 'shopping' | 'things-to-do';
+  lang: AppLanguage;
+  places: IntentGuidePlaceSummary[];
+}): { intro: string; faqs: FaqItem[] } {
+  const { cityLabel, segment, lang, places } = params;
+  const count = places.length;
+
+  const areaCounts = new Map<string, number>();
+  for (const p of places) {
+    const area = String(p.neighborhood || '').trim();
+    if (!area || area.toLowerCase() === cityLabel.toLowerCase()) continue;
+    areaCounts.set(area, (areaCounts.get(area) || 0) + 1);
+  }
+  const topAreas = Array.from(areaCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([area]) => area);
+  const areaText = topAreas.length > 0 ? topAreas.join(', ') : cityLabel;
+
+  const topNames = [...places]
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+    .slice(0, 3)
+    .map((p) => p.name);
+  const topText = topNames.join(', ');
+
+  const prices =
+    segment === 'shopping'
+      ? []
+      : places.map((p) => p.price || 0).filter((p) => Number.isFinite(p) && p > 0);
+  const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
+  const maxPrice = prices.length > 0 ? Math.max(...prices) : 0;
+
+  const unit =
+    segment === 'sleep'
+      ? lang === 'fr'
+        ? 'MAD / nuit'
+        : lang === 'es'
+          ? 'MAD / noche'
+          : lang === 'de'
+            ? 'MAD / Nacht'
+            : lang === 'ar'
+              ? 'درهم / ليلة'
+              : 'MAD / night'
+      : segment === 'food'
+        ? lang === 'fr'
+          ? 'MAD / pers.'
+          : lang === 'es'
+            ? 'MAD / persona'
+            : lang === 'de'
+              ? 'MAD / Person'
+              : lang === 'ar'
+                ? 'درهم / شخص'
+                : 'MAD / person'
+        : lang === 'ar'
+          ? 'درهم'
+          : 'MAD';
+
+  const priceSpan =
+    minPrice > 0
+      ? maxPrice > minPrice
+        ? `${minPrice}–${maxPrice} ${unit}`
+        : `${minPrice} ${unit}`
+      : '';
+
+  if (lang === 'fr') {
+    const noun =
+      segment === 'food'
+        ? 'restaurants et cafés'
+        : segment === 'sleep'
+          ? 'riads et hôtels'
+          : segment === 'things-to-do'
+            ? 'activités et expériences'
+            : 'boutiques, coopératives et souks';
+    return {
+      intro:
+        `Ce guide rassemble ${count} ${noun} vérifiés à ${cityLabel}, répartis principalement entre ${areaText}.` +
+        (priceSpan ? ` Les tarifs observés varient généralement autour de ${priceSpan}.` : '') +
+        ` Comparez les quartiers, les points forts réels, les avis et les conseils pratiques avant de choisir.`,
+      faqs: [
+        {
+          question: `Quels sont les meilleurs quartiers pour les ${noun} à ${cityLabel} ?`,
+          answer: `Notre sélection vérifiée se concentre surtout autour de ${areaText}, avec des adresses appréciées comme ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `Combien coûtent les ${noun} à ${cityLabel} ?`,
+                answer: `D’après nos ${count} adresses vérifiées à ${cityLabel}, prévoyez en moyenne ${priceSpan} selon la saison et l’adresse.`,
+              },
+            ]
+          : []),
+        {
+          question: `Quelles sont les adresses les mieux notées à ${cityLabel} ?`,
+          answer: `Parmi les lieux les plus plébiscités figurent ${topText}.`,
+        },
+      ],
+    };
+  }
+  if (lang === 'es') {
+    const noun =
+      segment === 'food'
+        ? 'restaurantes y cafés'
+        : segment === 'sleep'
+          ? 'riads y hoteles'
+          : segment === 'things-to-do'
+            ? 'actividades y planes'
+            : 'tiendas, cooperativas y zocos';
+    return {
+      intro:
+        `Esta guía reúne ${count} ${noun} verificados en ${cityLabel}, repartidos principalmente en ${areaText}.` +
+        (priceSpan ? ` Los precios habituales oscilan entre ${priceSpan}.` : '') +
+        ` Compara barrios, ventajas reales, valoraciones y consejos locales antes de reservar o visitar.`,
+      faqs: [
+        {
+          question: `¿Qué zonas de ${cityLabel} son mejores para ${noun}?`,
+          answer: `Las opciones mejor valoradas se concentran en ${areaText}, con referentes como ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `¿Cuánto cuestan los ${noun} en ${cityLabel}?`,
+                answer: `Según nuestras ${count} fichas verificadas en ${cityLabel}, los precios suelen situarse entre ${priceSpan}.`,
+              },
+            ]
+          : []),
+        {
+          question: `¿Cuáles son los lugares mejor valorados en ${cityLabel}?`,
+          answer: `Entre los favoritos destacan ${topText}.`,
+        },
+      ],
+    };
+  }
+  if (lang === 'de') {
+    const noun =
+      segment === 'food'
+        ? 'Restaurants und Cafés'
+        : segment === 'sleep'
+          ? 'Riads und Hotels'
+          : segment === 'things-to-do'
+            ? 'Aktivitäten und Erlebnisse'
+            : 'Läden, Kooperativen und Souks';
+    return {
+      intro:
+        `Dieser Guide bündelt ${count} geprüfte ${noun} in ${cityLabel}, schwerpunktmäßig in ${areaText}.` +
+        (priceSpan ? ` Die Richtpreise liegen meist bei ${priceSpan}.` : '') +
+        ` Vergleiche Stadtteile, echte Stärken, Bewertungen und lokale Tipps vor deinem Besuch.`,
+      faqs: [
+        {
+          question: `Welche Viertel in ${cityLabel} sind am besten für ${noun}?`,
+          answer: `Die stärkste Auswahl liegt rund um ${areaText}, darunter beliebte Adressen wie ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `Was kosten ${noun} in ${cityLabel}?`,
+                answer: `Auf Basis unserer ${count} geprüften Einträge in ${cityLabel} liegen die Preise typischerweise bei ${priceSpan}.`,
+              },
+            ]
+          : []),
+        {
+          question: `Welche Orte in ${cityLabel} sind am besten bewertet?`,
+          answer: `Zu den Top-Empfehlungen zählen ${topText}.`,
+        },
+      ],
+    };
+  }
+  if (lang === 'ar') {
+    const noun =
+      segment === 'food'
+        ? 'المطاعم والمقاهي'
+        : segment === 'sleep'
+          ? 'الرياضات والفنادق'
+          : segment === 'things-to-do'
+            ? 'الأنشطة والتجارب'
+            : 'المتاجر والتعاونيات والأسواق';
+    return {
+      intro:
+        `يجمع هذا الدليل ${count} من ${noun} الموثوقة في ${cityLabel}، موزعة خصوصاً في ${areaText}.` +
+        (priceSpan ? ` وتتراوح الأسعار الشائعة عادةً بين ${priceSpan}.` : '') +
+        ` قارن الأحياء والمميزات الفعلية والتقييمات والنصائح المحلية قبل الزيارة أو الحجز.`,
+      faqs: [
+        {
+          question: `ما أفضل الأحياء في ${cityLabel} لـ ${noun}؟`,
+          answer: `تتركز أبرز الخيارات في ${areaText}، ومن بينها: ${topText}.`,
+        },
+        ...(priceSpan
+          ? [
+              {
+                question: `كم تبلغ أسعار ${noun} في ${cityLabel}؟`,
+                answer: `استناداً إلى ${count} أماكن موثوقة في ${cityLabel}، تتراوح الأسعار عادةً بين ${priceSpan}.`,
+              },
+            ]
+          : []),
+        {
+          question: `ما أعلى الأماكن تقييماً في ${cityLabel}؟`,
+          answer: `من أبرز الأماكن الأعلى تقييماً: ${topText}.`,
+        },
+      ],
+    };
+  }
+
+  const noun =
+    segment === 'food'
+      ? 'restaurants and cafés'
+      : segment === 'sleep'
+        ? 'riads and hotels'
+        : segment === 'things-to-do'
+          ? 'things to do and local experiences'
+          : 'artisan shops, cooperatives, and souks';
+  return {
+    intro:
+      `Explore ${count} vetted ${noun} across ${cityLabel}, centered around ${areaText}.` +
+      (priceSpan ? ` Verified MAD pricing typically spans ${priceSpan} depending on venue and season.` : '') +
+      ` Compare neighborhoods, standout features, honest traveler notes, and real local tips below.`,
+    faqs: [
+      {
+        question: `What are the best neighborhoods for ${noun} in ${cityLabel}?`,
+        answer: `Our vetted ${cityLabel} picks cluster around ${areaText}, featuring standout places like ${topText}.`,
+      },
+      ...(priceSpan
+        ? [
+            {
+              question: `How much do ${noun} typically cost in ${cityLabel}?`,
+              answer: `Based on ${count} verified listings in ${cityLabel}, typical pricing ranges from ${priceSpan} depending on season and tier.`,
+            },
+          ]
+        : []),
+      {
+        question: `Which ${noun} in ${cityLabel} are highest rated?`,
+        answer: `Top-rated choices include ${topText}, selected for verified quality, neighborhood access, and consistent guest feedback.`,
       },
     ],
   };

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, BookOpen, MapPin, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useLangPath } from '../utils/localeRouting';
+import { useLangPath, localizePath } from '../utils/localeRouting';
 import {
   BLOG_DESKS,
   getAllBlogArticles,
@@ -23,7 +23,20 @@ export default function BlogIndexPage() {
   const [searchParams] = useSearchParams();
   const ui = BLOG_UI_I18N[lang];
   const allArticles = useMemo(() => getAllBlogArticles(), []);
-  const seoBundle = useMemo(() => buildBlogIndexSeo(lang), [lang]);
+  const seoBundle = useMemo(
+    () =>
+      buildBlogIndexSeo(
+        lang,
+        allArticles.map((art) => {
+          const loc = getLocalizedArticleContent(art, lang);
+          return {
+            title: loc.title,
+            url: localizePath(`/blog/${art.slug}`, lang),
+          };
+        })
+      ),
+    [allArticles, lang]
+  );
 
   const initialDeskParam = searchParams.get('desk');
   const initialDesk: 'all' | BlogDesk =

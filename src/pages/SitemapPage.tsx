@@ -14,7 +14,7 @@ import { SiteFooter } from '../components/layout/SiteFooter';
 import { BLOG_IMAGE_MAP } from '../components/blog/blogImageMap';
 import { useLangPath } from '../utils/localeRouting';
 import { SITEMAP_PAGE_I18N } from '../data/sitemapI18n';
-import { buildSitemapPageSeo } from '../data/seo/seoEngine';
+import { buildSitemapPageSeo, hasSubstantialListingMenu } from '../data/seo/seoEngine';
 import { localizeCityName } from '../data/placeUiI18n';
 import { CATEGORY_LABELS_I18N } from '../data/seo/i18nSeo';
 import { cityMap } from '../data/cities';
@@ -70,13 +70,7 @@ function rawCityLabel(cityKey: string): string {
 }
 
 function hasPlaceMenu(listing: any): boolean {
-  const menuData = listing?.ui?.menu || listing?.menu;
-  return Boolean(
-    menuData &&
-      ((Array.isArray(menuData.sections) && menuData.sections.length > 0) ||
-        (Array.isArray(menuData.menuPhotos) && menuData.menuPhotos.length > 0) ||
-        (Array.isArray(menuData.scannedMenuPhotos) && menuData.scannedMenuPhotos.length > 0))
-  );
+  return hasSubstantialListingMenu(listing);
 }
 
 const FEATURED_CITY_ORDER = [

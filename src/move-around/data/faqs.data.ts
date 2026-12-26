@@ -31,11 +31,6 @@ export const UPCOMING_MOROCCO_CITIES: UpcomingMoveAroundCity[] = [
     transitHighlight: 'Rabat-Salé Tramway · Blue Petit Taxis',
   },
   {
-    cityId: 'agadir',
-    cityName: 'Agadir',
-    transitHighlight: 'Alsa Bus · Orange Petit Taxis · Airport Shuttle',
-  },
-  {
     cityId: 'essaouira',
     cityName: 'Essaouira',
     transitHighlight: 'Blue Petit Taxis · Walkable Coastal Medina',
@@ -66,7 +61,7 @@ export const MOVE_AROUND_MOROCCO_FAQS: MoveAroundFaqItem[] = [
   {
     question: 'Which Moroccan cities currently have live neighborhood routes in Move Around?',
     answer:
-      'Marrakech is currently live with 180+ researched neighborhood-to-neighborhood routes, official petit taxi meter tariffs, ride-app pickup advice, and Hafila bus details. Dedicated city transport profiles for Casablanca, Fès, Tangier, Rabat, Agadir, and Essaouira are being added next.',
+      'Marrakech (325 researched routes) and Agadir (153 researched routes, including 33 AGA Airport and Bus Station transfers) are currently live with official petit taxi meter rules, ride-app pickup advice, and local bus networks. Dedicated city transport guides for Casablanca, Fès, Tangier, Rabat, and Essaouira are being added next.',
   },
 ];
 
@@ -96,6 +91,33 @@ export const MOVE_AROUND_CITY_FAQS: Record<string, MoveAroundFaqItem[]> = {
       question: 'Can a taxi take me directly to my riad inside the Marrakech Medina?',
       answer:
         'Most inner Medina alleys in Mouassine, the souks, and inner Mellah are closed to cars. Taxis drop guests at perimeter gates and squares such as Arset El Bilk (Koutoubia), Bab Doukkala, Dar El Bacha, Place des Ferblantiers, or Bab Agnaou, leaving a 2–10 minute walk (or 20–30 MAD handcart porter for heavy luggage).',
+    },
+  ],
+  agadir: [
+    {
+      question: 'How do I get from Agadir Al Massira Airport (AGA) to the beach or city center?',
+      answer:
+        'Orange petit taxis cannot pick up arrivals at AGA Airport. Use an official fixed-rate white/cream grand taxi (~200–220 MAD per car to central Agadir, confirming it covers the whole car), the AE Aerobus shuttle (50 MAD one-way / 80 MAD round trip to Vallée des Oiseaux), or a pre-booked private transfer for families, surfboards, or late arrivals.',
+    },
+    {
+      question: 'How much does an orange petit taxi cost in Agadir?',
+      answer:
+        'Orange petit taxis carry up to 3 passengers inside city limits on a meter (standard city hops ~15–30 MAD by day, with a legal +50% night surcharge from 20:00 to 06:00). Skip parked cabs outside beachfront hotels and Marina Agadir if they refuse the meter—wave down a moving taxi and say "Chaal el-countour, afak."',
+    },
+    {
+      question: 'How does the Amalway BHNS Busway and ALSA bus network work in Agadir?',
+      answer:
+        'The dedicated Amalway BHNS Busway (~5 MAD, replacing legacy line L22) runs along traffic-free lanes from Le Port and La Marina through Mohammed V, Place Al Amal, Souk El Had, Dakhla, Salam, and Al Houda to Tikiouine. Regular ALSA buses cost 4.00–5.50 MAD cash (or ~3.60 MAD with a 15 MAD reloadable Ikhlas card).',
+    },
+    {
+      question: 'Do inDrive, Uber, or Roby work in Agadir?',
+      answer:
+        'Yes. inDrive is the most widely used app (cash bidding—step 1–2 blocks away from official taxi ranks before ordering), Roby dispatches official metered orange taxis plus a small booking fee, and Uber (UberX / UberXL) operates with licensed drivers and upfront card pricing.',
+    },
+    {
+      question: 'How should I get back to central Agadir from Anza Plage or Tikiouine at night?',
+      answer:
+        'After 20:00, orange petit taxis are less frequent in outer districts like Anza Plage, Tikiouine, Al Wifaq, Tilila, and Al Houda. Book inDrive, Roby, or Uber, or check the Amalway BHNS Busway if you are traveling along the eastern corridor.',
     },
   ],
 };

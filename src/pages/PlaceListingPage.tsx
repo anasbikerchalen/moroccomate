@@ -837,6 +837,53 @@ export default function PlaceListingPage() {
               ))}
             </div>
           </div>
+
+          {/* Editorial verification & correction notice */}
+          <div className="mm-tactile-card !rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#615B52]">
+            <span>
+              {(() => {
+                const rawUpdated =
+                  (typeof listing?.ui?.menu?.lastUpdated === 'string' && listing.ui.menu.lastUpdated.trim()) ||
+                  (typeof listing?.menu?.lastUpdated === 'string' && listing.menu.lastUpdated.trim()) ||
+                  (typeof listing?.lastUpdated === 'string' && listing.lastUpdated.trim()) ||
+                  '';
+                if (rawUpdated) {
+                  return lang === 'fr'
+                    ? `Dernière mise à jour : ${rawUpdated}`
+                    : lang === 'es'
+                      ? `Última actualización: ${rawUpdated}`
+                      : lang === 'de'
+                        ? `Zuletzt aktualisiert: ${rawUpdated}`
+                        : lang === 'ar'
+                          ? `آخر تحديث: ${rawUpdated}`
+                          : `Last updated: ${rawUpdated}`;
+                }
+                return lang === 'fr'
+                  ? 'Fiche éditoriale indépendante Moroccan Mate'
+                  : lang === 'es'
+                    ? 'Ficha editorial independiente de Moroccan Mate'
+                    : lang === 'de'
+                      ? 'Unabhängiger Eintrag von Moroccan Mate'
+                      : lang === 'ar'
+                        ? 'دليل تحريري مستقل من Moroccan Mate'
+                        : 'Independent Moroccan Mate editorial listing';
+              })()}
+            </span>
+            <LocalizedLink
+              to="/contact"
+              className="font-semibold text-[#5E6D3B] hover:text-[#4B582E] underline underline-offset-2 transition-colors"
+            >
+              {lang === 'fr'
+                ? 'Signaler une mise à jour ou erreur'
+                : lang === 'es'
+                  ? 'Reportar un cambio o error'
+                  : lang === 'de'
+                    ? 'Änderung oder Fehler melden'
+                    : lang === 'ar'
+                      ? 'الإبلاغ عن تحديث أو خطأ'
+                      : 'Report an update or correction'}
+            </LocalizedLink>
+          </div>
         </section>
       </motion.main>
 
