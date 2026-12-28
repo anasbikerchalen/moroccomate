@@ -396,13 +396,13 @@ export const ARTICLES_AGADIR_PART_4: BlogArticle[] = [
             subtitle: 'Marina d’Agadir · Yacht Basin Promenade',
             ref: SEAFOOD_AGADIR_REFS.purePassion,
             review: [
-              { type: 'text', text: 'For white-tablecloth Atlantic seafood overlooking the yacht masts in Agadir Marina, Pure Passion remains the standout address—especially now that legacy neighbor La Madrague has closed. Expect Dakhla oysters, seared scallops, tuna tataki, roasted wild sea bass, and lobster paired with a full wine and cocktail cellar.' },
+              { type: 'text', text: 'For white-tablecloth Atlantic seafood overlooking the yacht masts at Marina Agadir (distinct from the Taghazout Bay branch), Pure Passion remains the standout address—especially now that legacy neighbor La Madrague has closed. Expect Dakhla oysters (150 MAD), seared scallops & prawns (260 MAD), tuna tataki (150 MAD), and Dover sole (260 MAD) paired with a full wine and cocktail cellar.' },
             ],
             cuisine: 'Upscale Euro-Moroccan Seafood & Grill (Licensed)',
-            mustTry: 'Roasted sea bass filet, Dakhla oysters, seared scallops, tuna tataki & grilled lobster',
-            price: '350 – 500+ MAD',
-            locationHours: 'Marina d’Agadir · Daily 12:00–00:00',
-            tip: 'Book a waterside terrace table before sunset for golden light over the yachts and attentive fine-dining service.',
+            mustTry: 'Dakhla oysters, Dover sole, seared scallops & prawns, tuna tataki, Tiger Cry beef',
+            price: '250 – 500 MAD/person (+ wine)',
+            locationHours: 'Marina Agadir (Résidence N°02 M1) · Daily 12:00–00:00',
+            tip: 'Book 1–2 days ahead for Marina yacht-side sunset tables (distinct from Taghazout Bay).',
           },
           {
             id: 'sea-le-flore',

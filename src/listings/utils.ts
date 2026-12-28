@@ -1,5 +1,26 @@
 import type { ActivityListing, VisitListing, ThingToDoListing } from './types'
 
+const HIDDEN_VERIFICATION_STATUSES = new Set([
+  'unverified',
+  'possibly-closed',
+  'wrong-city',
+]);
+
+/**
+ * Shared guard for excluding unverified, possibly-closed, wrong-city,
+ * or temporarily hidden listings from recommendations, peer cards, and indexing.
+ */
+export function isListingHiddenOrUnverified(listing: any): boolean {
+  if (!listing) return false;
+  const status = String(
+    listing?.filter?.verificationStatus ?? listing?.verificationStatus ?? ''
+  ).toLowerCase();
+  const hidden = Boolean(
+    listing?.filter?.isTemporarilyHidden ?? listing?.isTemporarilyHidden
+  );
+  return hidden || HIDDEN_VERIFICATION_STATUSES.has(status);
+}
+
 export function mapToThingToDo(listing: ActivityListing | VisitListing): ThingToDoListing {
   return listing as ThingToDoListing;
 }
@@ -15,9 +36,16 @@ export interface ConsolidatedRating {
   bookingReviewCount?: number;
 }
 
+function normalizeToFiveStar(value: unknown): number | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return undefined;
+  const scaled = value > 5 && value <= 10 ? value / 2 : value;
+  return Number(Math.min(5, scaled).toFixed(2));
+}
+
 /**
  * LI-05: Consolidated rating computation across multiple rating sources.
- * Computes a weighted average rating and total review count across Google, TripAdvisor, and Booking.
+ * Computes a weighted average rating (strictly normalized to the 0–5 scale)
+ * and total review count across Google, TripAdvisor, and Booking.
  */
 export function getListingRating(listing: any): ConsolidatedRating {
   if (!listing) {
@@ -27,39 +55,47 @@ export function getListingRating(listing: any): ConsolidatedRating {
   let totalWeightedScore = 0;
   let totalReviews = 0;
 
-  if (typeof listing.googleRating === 'number' && listing.googleRating > 0) {
-    const count = listing.googleReviewCount || 1;
-    totalWeightedScore += listing.googleRating * count;
+  const gRating = normalizeToFiveStar(listing.googleRating ?? listing.ui?.googleRating);
+  const gCount = listing.googleReviewCount ?? listing.ui?.googleReviewCount;
+  const taRating = normalizeToFiveStar(listing.tripadvisorRating ?? listing.ui?.tripadvisorRating);
+  const taCount = listing.tripadvisorReviewCount ?? listing.ui?.tripadvisorReviewCount;
+  const bkRating = normalizeToFiveStar(listing.bookingRating ?? listing.ui?.bookingRating);
+  const bkCount = listing.bookingReviewCount ?? listing.ui?.bookingReviewCount;
+
+  if (typeof gRating === 'number' && gRating > 0) {
+    const count = gCount || 1;
+    totalWeightedScore += gRating * count;
     totalReviews += count;
   }
 
-  if (typeof listing.tripadvisorRating === 'number' && listing.tripadvisorRating > 0) {
-    const count = listing.tripadvisorReviewCount || 1;
-    totalWeightedScore += listing.tripadvisorRating * count;
+  if (typeof taRating === 'number' && taRating > 0) {
+    const count = taCount || 1;
+    totalWeightedScore += taRating * count;
     totalReviews += count;
   }
 
-  if (typeof listing.bookingRating === 'number' && listing.bookingRating > 0) {
-    const count = listing.bookingReviewCount || 1;
-    totalWeightedScore += listing.bookingRating * count;
+  if (typeof bkRating === 'number' && bkRating > 0) {
+    const count = bkCount || 1;
+    totalWeightedScore += bkRating * count;
     totalReviews += count;
   }
 
+  const fallbackRating = normalizeToFiveStar(listing.rating ?? listing.ui?.rating ?? gRating);
   const averageRating = totalReviews > 0
-    ? Number((totalWeightedScore / totalReviews).toFixed(1))
-    : (listing.rating || listing.googleRating || 4.5);
+    ? Number(Math.min(5, totalWeightedScore / totalReviews).toFixed(1))
+    : (fallbackRating ?? 4.5);
 
-  const finalReviewCount = totalReviews > 0 ? totalReviews : (listing.reviewCount || listing.googleReviewCount || 0);
+  const finalReviewCount = totalReviews > 0 ? totalReviews : (listing.reviewCount || listing.ui?.reviewCount || gCount || 0);
 
   return {
     averageRating,
     totalReviews: finalReviewCount,
-    googleRating: listing.googleRating,
-    googleReviewCount: listing.googleReviewCount,
-    tripadvisorRating: listing.tripadvisorRating,
-    tripadvisorReviewCount: listing.tripadvisorReviewCount,
-    bookingRating: listing.bookingRating,
-    bookingReviewCount: listing.bookingReviewCount,
+    googleRating: gRating,
+    googleReviewCount: gCount,
+    tripadvisorRating: taRating,
+    tripadvisorReviewCount: taCount,
+    bookingRating: bkRating,
+    bookingReviewCount: bkCount,
   };
 }
 

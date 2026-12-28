@@ -202,6 +202,11 @@ export default function MenuItemCard({
                     {dish.price} DH
                   </span>
                 )}
+                {dish.isEstimated && (
+                  <span className="block text-[10px] font-semibold text-amber-800">
+                    {routeLang === 'fr' ? 'Estimé' : routeLang === 'es' ? 'Estimado' : routeLang === 'de' ? 'Schätzpreis' : routeLang === 'ar' ? 'تقديري' : 'Est.'}
+                  </span>
+                )}
               </>
             ) : (
               <span className="inline-block px-2 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-[11px] font-semibold text-stone-700">

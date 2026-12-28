@@ -44,7 +44,11 @@ export default function CamelRating({
   return (
     <div className={cn("inline-flex items-center gap-2", className)}>
       {/* 5 Kid Camel Logo Heads */}
-      <div className="flex items-center gap-1">
+      <div
+        className="flex items-center gap-1"
+        role="img"
+        aria-label={`Rated ${clampedRating.toFixed(1)} out of ${maxRating}`}
+      >
         {Array.from({ length: maxRating }).map((_, index) => {
           const starValue = index + 1;
           const isFull = starValue <= Math.floor(clampedRating);
@@ -57,11 +61,12 @@ export default function CamelRating({
                 "relative flex items-center justify-center transition-transform hover:scale-110",
                 sizeMap[size]
               )}
-              title={`${starValue} of ${maxRating}`}
+              aria-hidden="true"
             >
               <img
                 src={logoImg}
-                alt={`Rating camel ${starValue}`}
+                alt=""
+                aria-hidden="true"
                 className={cn(
                   "w-full h-full object-contain select-none transition-all duration-200",
                   isFull 

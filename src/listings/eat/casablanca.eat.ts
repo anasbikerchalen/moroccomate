@@ -443,7 +443,7 @@ export const casablancaEat: EatListing[] = [
     },
 
     filter: {
-      pricePerPerson: 38,
+      pricePerPerson: 50,
       isHalal: true,
       halalStatus: 'likely-halal-food',
       isVegetarianFriendly: true,
@@ -491,10 +491,12 @@ export const casablancaEat: EatListing[] = [
 
     ui: {
       name: "Rick's Café",
+      seoTitle: "Rick's Café Casablanca: Menu, Prices & Dress Code",
+      menuSeoTitle: "Rick's Café Casablanca Menu & Prices (2026)",
       neighborhood: 'Ancienne Médina',
-      description: 'Iconic cinematic dining salon and cocktail bar set inside a 1930s riad against the old medina walls, recreating the timeless elegance and live acoustic piano jazz of the 1942 film classic.',
-      customStory: 'Founded in 2004 inside a restored 1930s courtyard mansion along Boulevard Sour Jdid, Rick’s Café brings the 1942 film’s nostalgic saloon and live grand piano to life.',
-      tip: "Book the second evening seating (21:00) to savor dinner while resident pianist Issam Chabaa performs 'As Time Goes By'. Strict smart-casual dress code is enforced at the door.",
+      description: 'Iconic dining salon, courtyard restaurant, and piano bar set inside a restored 1930s riad along Casablanca’s Old Medina walls. Inspired by—but not used to film—the 1942 movie classic, it serves French-Moroccan seafood, prime steaks, and cocktails with typical dinner spend around 300–600 MAD per person (400–700+ MAD with drinks) and nightly live grand piano jazz.',
+      customStory: 'Opened in 2004 by former diplomat Kathy Kriger inside a restored 1930s courtyard mansion on Boulevard Sour Jdid, Rick’s Café recreates the atmosphere of the movie saloon. Note for film fans: the 1942 movie Casablanca was shot entirely on a Hollywood studio soundstage, not here.',
+      tip: "Book dinner 1–2 weeks ahead—especially for the 21:00 seating to hear resident pianist Issam Chabaa perform 'As Time Goes By' on the Pleyel grand piano. Strict smart-casual dress code is enforced at the door (no flip-flops, beachwear, or athletic shorts).",
       badge: 'splurge',
       bestDishes: [
         'Grilled Sea Bass with Curry Sauce',
@@ -505,15 +507,47 @@ export const casablancaEat: EatListing[] = [
       pros: [
         'Atmospheric live acoustic piano jazz every evening in a restored 1930s riad',
         'Faithful 1940s cinema-inspired decor with alcoves, brass lamps, and working fireplaces',
-        'Complimentary valet parking at the door right outside the Ancienne Médina ramparts'
+        'Full licensed bar, wine cellar, and complimentary valet parking outside the medina ramparts'
       ],
       cons: [
-        'Strict smart-casual dress code enforced (no shorts, flip-flops, or sportswear)',
-        'Tourist-tier fine dining prices; heavily booked for dinner without advance reservation'
+        'Strict smart-casual dress code enforced (entry may be refused in shorts, flip-flops, or sportswear)',
+        'Upscale international prices (300–600 MAD/person typical meal; 400–700+ MAD with drinks); advance booking essential'
       ],
       knowBeforeYouGo: [
-        'Lunch runs 12:00–15:00; dinner runs 18:30–00:30.',
-        'Smart-casual attire is strictly required at the door.'
+        'Lunch runs 12:00–15:00; dinner runs 18:30–00:30 daily.',
+        'Typical spend is 300–600 MAD per person (400–700+ MAD with starters and cocktails/wine).',
+        'Smart-casual dress code is strictly enforced—no flip-flops, beachwear, athletic shorts, tank tops, or graphic tees.',
+        'The 1942 film Casablanca was NOT filmed here; it was shot on a Hollywood soundstage. This café opened in 2004.'
+      ],
+      quickFacts: [
+        { label: 'Typical Spend', value: '300–600 MAD/person (400–700+ MAD with drinks)' },
+        { label: 'Dress Code', value: 'Strict smart-casual (no flip-flops, shorts, tank tops, or beachwear)' },
+        { label: 'Live Piano', value: 'Nightly Pleyel grand piano jazz (~18:30–00:00, no cover charge)' },
+        { label: 'Reservations', value: 'Book 1–2 weeks ahead via rickscafe.ma or +212 522 27 42 07' },
+        { label: 'Alcohol & Bar', value: 'Full licensed bar, cocktails & wine cellar' },
+        { label: '1942 Movie Fact', value: 'Inspired by the film (opened 2004); movie was filmed in Hollywood' }
+      ],
+      faqs: [
+        {
+          question: "What is the dress code at Rick's Café Casablanca?",
+          answer: "Rick's Café enforces a strict smart-casual dress code. Guests should wear collared shirts, tailored trousers, dresses, or smart shoes. Flip-flops, slides, beachwear, athletic shorts, tank tops, and graphic logo tees are not allowed, and entry can be refused at the door."
+        },
+        {
+          question: "How far in advance should I book Rick's Café?",
+          answer: "Reserve at least 1–2 weeks ahead for dinner—especially for prime 20:30–21:00 tables near the grand piano. Lunch (12:00–15:00) is easier to book, but advance reservations via rickscafe.ma or +212 522 27 42 07 are still strongly recommended."
+        },
+        {
+          question: "How much does dinner at Rick's Café Casablanca cost?",
+          answer: "Expect around 300–600 MAD per person for food, or 400–700+ MAD with starters, dessert, and cocktails or wine. Starters range from 130–185 MAD, mains from 190–490 MAD, and cheesecake is 70 MAD."
+        },
+        {
+          question: "Does Rick's Café have live piano music and serve alcohol?",
+          answer: "Yes. A resident pianist plays classic jazz and movie favorites nightly on the Pleyel grand piano from around 18:30 until midnight with no cover charge (plus Sunday Moroccan acoustic sets). Rick's Café has a full licensed bar serving classic cocktails, spirits, beer, and wine."
+        },
+        {
+          question: "Was the 1942 movie Casablanca filmed at Rick's Café?",
+          answer: "No. The 1942 film Casablanca was shot entirely on a Hollywood studio soundstage. This real-life Rick's Café opened in 2004 inside a restored 1930s riad along Casablanca's Old Medina walls."
+        }
       ],
       viewType: 'courtyard',
       languagesSpoken: ['French', 'English', 'Arabic'],
@@ -553,13 +587,15 @@ export const casablancaEat: EatListing[] = [
       instagram: 'https://instagram.com/rickscafe_casablanca',
       menu: {
         currency: 'MAD',
-        lastUpdated: 'November 2026',
+        lastUpdated: '2026-12',
         serviceChargeIncluded: true,
         sections: [
           {
             id: 'starters-salads',
             title: 'Starters & Crisp Salads (Entrées)',
+            titleEn: 'Starters & Crisp Salads',
             description: 'Fresh Atlantic oysters and bistro-inspired salads prepared daily',
+            descriptionEn: 'Fresh Atlantic oysters and bistro-inspired salads prepared daily',
             items: [
               {
                 id: 'ricks-oysters',
@@ -632,7 +668,9 @@ export const casablancaEat: EatListing[] = [
           {
             id: 'mains-steaks-seafood',
             title: 'Atlantic Seafood & Prime Cuts (Plats)',
+            titleEn: 'Atlantic Seafood & Prime Cuts',
             description: 'Fresh daily port catches and signature char-grilled steaks',
+            descriptionEn: 'Fresh daily port catches and signature char-grilled steaks',
             items: [
               {
                 id: 'ricks-seabass-curry',
@@ -706,7 +744,9 @@ export const casablancaEat: EatListing[] = [
           {
             id: 'desserts-classic',
             title: 'Classic Bistro Desserts (Desserts)',
+            titleEn: 'Classic Bistro Desserts',
             description: 'Signature house-made sweets enjoyed alongside evening piano jazz',
+            descriptionEn: 'Signature house-made sweets enjoyed alongside evening piano jazz',
             items: [
               {
                 id: 'ricks-cheesecake',

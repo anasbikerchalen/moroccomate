@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Drawer } from 'vaul';
 import { AirplaneTilt, ArrowRight, MapPinLine, NavigationArrow, X } from '@phosphor-icons/react';
@@ -24,16 +24,27 @@ interface MoveAroundDrawerProps {
   ctaLabel?: string;
 }
 
-const POPULAR_QUICK_ORIGINS = [
-  'Guéliz',
-  'Hivernage',
-  'Majorelle',
-  'Palmeraie',
-  'Mellah',
-  'Kasbah',
-  'Bab Doukkala',
-  'Jemaa el-Fna',
-];
+const POPULAR_QUICK_ORIGINS_BY_CITY: Record<string, string[]> = {
+  marrakech: [
+    'Guéliz',
+    'Hivernage',
+    'Majorelle',
+    'Palmeraie',
+    'Mellah',
+    'Kasbah',
+    'Bab Doukkala',
+    'Jemaa el-Fna',
+  ],
+  agadir: [
+    'Marina Agadir',
+    'Secteur Balnéaire',
+    'Founty (Baie des Palmiers)',
+    'Talborjt',
+    'Dakhla',
+    'Salam',
+    'Hay Mohammadi',
+  ],
+};
 
 export const MoveAroundDrawer: React.FC<MoveAroundDrawerProps> = ({
   isOpen,
@@ -45,18 +56,41 @@ export const MoveAroundDrawer: React.FC<MoveAroundDrawerProps> = ({
   category,
   ctaLabel = 'How to Get Here',
 }) => {
+  const normCity = normalizeKey(cityId);
+  const isMarrakech = normCity === 'marrakech';
+
   const availableOrigins = useMemo(() => {
     const origins = getAvailableOriginNeighborhoods(cityId, neighborhood);
-    if (!origins.some((n) => n.toLowerCase().includes('jemaa'))) {
+    if (isMarrakech && !origins.some((n) => n.toLowerCase().includes('jemaa'))) {
       return ['Jemaa el-Fna', ...origins];
     }
     return origins;
-  }, [cityId, neighborhood]);
+  }, [cityId, neighborhood, isMarrakech]);
 
-  const [originNeighborhood, setOriginNeighborhood] = useState<string>(() => {
-    if (availableOrigins.includes('Guéliz')) return 'Guéliz';
-    return availableOrigins.find((n) => n !== 'Jemaa el-Fna') || availableOrigins[0] || 'Guéliz';
-  });
+  const quickOriginList = POPULAR_QUICK_ORIGINS_BY_CITY[normCity] || [];
+
+  const defaultOrigin = useMemo(() => {
+    if (isMarrakech && availableOrigins.includes('Guéliz')) return 'Guéliz';
+    const preferred = quickOriginList.find(
+      (q) =>
+        availableOrigins.includes(q) &&
+        normalizeKey(q) !== normalizeKey(neighborhood)
+    );
+    return (
+      preferred ||
+      availableOrigins.find((n) => normalizeKey(n) !== normalizeKey(neighborhood)) ||
+      availableOrigins[0] ||
+      (isMarrakech ? 'Guéliz' : neighborhood)
+    );
+  }, [isMarrakech, availableOrigins, quickOriginList, neighborhood]);
+
+  const [originNeighborhood, setOriginNeighborhood] = useState<string>(defaultOrigin);
+
+  useEffect(() => {
+    setOriginNeighborhood((prev) =>
+      availableOrigins.includes(prev) ? prev : defaultOrigin
+    );
+  }, [availableOrigins, defaultOrigin]);
 
   const resolution = useMemo(
     () =>
@@ -78,7 +112,9 @@ export const MoveAroundDrawer: React.FC<MoveAroundDrawerProps> = ({
     [cityId, cityName, originNeighborhood, placeName, category, neighborhood]
   );
 
-  const quickButtons = POPULAR_QUICK_ORIGINS.filter((q) => availableOrigins.includes(q));
+  const quickButtons = (quickOriginList.length > 0 ? quickOriginList : availableOrigins.slice(0, 6)).filter(
+    (q) => availableOrigins.includes(q)
+  );
 
   return (
     <Drawer.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -130,7 +166,7 @@ export const MoveAroundDrawer: React.FC<MoveAroundDrawerProps> = ({
                 value={originNeighborhood}
                 options={availableOrigins}
                 onChange={setOriginNeighborhood}
-                highlightLabel="Search 24 quarters"
+                highlightLabel={`Search ${availableOrigins.length} areas`}
               />
 
               {quickButtons.length > 0 && (
@@ -149,7 +185,7 @@ export const MoveAroundDrawer: React.FC<MoveAroundDrawerProps> = ({
                             : 'border-transparent text-[#625950] hover:text-[#173042]'
                         )}
                       >
-                        {q === 'Jemaa el-Fna' ? 'Already here' : q}
+                        {normalizeKey(q) === normalizeKey(neighborhood) ? 'Already here' : q}
                       </button>
                     );
                   })}
@@ -168,7 +204,11 @@ export const MoveAroundDrawer: React.FC<MoveAroundDrawerProps> = ({
           <div className="shrink-0 bg-[#FFFDF9] border-t border-[#E5D9C5] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="font-sans text-xs text-[#625950]">
-                Meter tariffs · pickup zones · 2026 Al Azzouzia bus hub
+                {isMarrakech
+                  ? 'Meter tariffs · pickup zones · 2026 Al Azzouzia bus hub'
+                  : normCity === 'agadir'
+                    ? 'Metered orange petit taxis · ride apps · Amalway BHNS & ALSA buses'
+                    : 'Local taxi fares · ride apps · pickup guidance'}
               </span>
               {normalizeKey(cityId) === 'marrakech' && (
                 <LocalizedLink

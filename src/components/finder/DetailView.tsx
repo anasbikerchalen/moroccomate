@@ -41,15 +41,23 @@ const BADGE_COLOR: Record<string, string> = {
 };
 
 function RatingStars({ rating }: { rating: number }) {
+  const safeRating = Number.isFinite(rating) ? rating : 0;
   return (
-    <div className="flex items-center gap-1">
+    <div
+      className="flex items-center gap-1"
+      role="img"
+      aria-label={`Rated ${safeRating.toFixed(1)} out of 5`}
+    >
       {[1, 2, 3, 4, 5].map((star) => (
         <Star
           key={star}
-          className={cn('w-4 h-4', star <= Math.round(rating) ? 'fill-[#C9A84C] text-[#C9A84C]' : 'fill-stone-200 text-stone-200')}
+          aria-hidden="true"
+          className={cn('w-4 h-4', star <= Math.round(safeRating) ? 'fill-[#C9A84C] text-[#C9A84C]' : 'fill-stone-200 text-stone-200')}
         />
       ))}
-      <span className="text-sm font-bold text-stone-700 ml-1">{rating?.toFixed(1)}</span>
+      <span className="text-sm font-bold text-stone-700 ml-1" aria-hidden="true">
+        {safeRating.toFixed(1)}
+      </span>
     </div>
   );
 }
@@ -150,7 +158,7 @@ export default function DetailView({ item: rawItem, onBack, category }: DetailVi
   const displayPrice = isStrictShop
     ? null
     : isStrictSleep && pricePerNight
-      ? `~${getStayPriceMad(Number(pricePerNight)).toLocaleString('en-US')} MAD/night`
+      ? `~${getStayPriceMad(item).toLocaleString('en-US')} MAD/night`
       : eatMetrics?.perPersonRangeText
         ? `${eatMetrics.perPersonRangeText}/person`
         : !isStrictFood && price
@@ -372,7 +380,7 @@ export default function DetailView({ item: rawItem, onBack, category }: DetailVi
           >
             <img
               src={camelInsiderPointerImg}
-              alt="Moroccan Mate camel pointing to Insider Tip"
+              alt={ui.insiderTip.camelAlt}
               referrerPolicy="no-referrer"
               className="w-[74px] h-[76px] sm:w-[108px] sm:h-[112px] object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.28)]"
             />

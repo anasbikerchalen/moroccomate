@@ -29,6 +29,7 @@ import {
 } from '../../data/menuTranslations';
 import { useAppLanguage } from '../../utils/localeRouting';
 import { getPlaceUiCopy } from '../../data/placeUiI18n';
+import { formatMenuLastUpdated } from '../../data/seo/seoEngine';
 import type { EatMenu, MenuItem, MenuPhoto } from '../../listings/types';
 import type { MoroccanDishGlossaryEntry } from '../../data/culinaryGlossary';
 
@@ -206,9 +207,11 @@ export default function InteractiveRestaurantMenu({
         if (filteredItems.length === 0) return null;
         return {
           ...section,
-          title: keepFrenchHeadings ? section.title : getLocalizedSectionTitle(section, menuLanguage),
+          title: keepFrenchHeadings
+            ? section.titleFr || getLocalizedSectionTitle(section, 'fr')
+            : getLocalizedSectionTitle(section, menuLanguage),
           description: keepFrenchHeadings
-            ? section.description || ''
+            ? section.descriptionFr || getLocalizedSectionDescription(section, 'fr')
             : getLocalizedSectionDescription(section, menuLanguage),
           items: filteredItems,
         };
@@ -255,42 +258,77 @@ export default function InteractiveRestaurantMenu({
       {/* Title on Main Listing Page */}
       {!isStandalonePage && (
         <div className="pb-4 mb-4 border-b border-stone-200">
-          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-[#C2613C] border border-amber-500/25">
-              <UtensilsCrossed className="w-3.5 h-3.5" />
-              {ui.menu.verifiedMenuPrices}
-            </span>
-            {recommendedCount > 0 && (
-              <button
-                type="button"
-                onClick={() => setDietaryFilter(dietaryFilter === 'signature' ? 'all' : 'signature')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer border ${
-                  dietaryFilter === 'signature'
-                    ? 'bg-[#C2613C] text-white border-[#C2613C] shadow-2xs'
-                    : 'bg-amber-500/10 hover:bg-amber-500/20 text-[#A0522D] border-amber-500/25'
-                }`}
-                title={ui.menu.highlyRecommendedFilterTitle}
-              >
-                <span>{ui.menu.highlyRecommendedCount(recommendedCount)}</span>
-              </button>
-            )}
-            {menu?.lastUpdated && (
-              <span className="text-[11px] text-stone-500 font-medium ms-auto">
-                {menu.lastUpdated}
+          {totalDishCount > 0 && (
+            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-[#C2613C] border border-amber-500/25">
+                <UtensilsCrossed className="w-3.5 h-3.5" />
+                {ui.menu.verifiedMenuPrices}
               </span>
-            )}
-          </div>
+              {recommendedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setDietaryFilter(dietaryFilter === 'signature' ? 'all' : 'signature')}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer border ${
+                    dietaryFilter === 'signature'
+                      ? 'bg-[#C2613C] text-white border-[#C2613C] shadow-2xs'
+                      : 'bg-amber-500/10 hover:bg-amber-500/20 text-[#A0522D] border-amber-500/25'
+                  }`}
+                  title={ui.menu.highlyRecommendedFilterTitle}
+                >
+                  <span>{ui.menu.highlyRecommendedCount(recommendedCount)}</span>
+                </button>
+              )}
+              {menu?.lastUpdated && (
+                <span className="text-[11px] text-stone-600 font-medium ms-auto">
+                  {routeLang === 'fr'
+                    ? `Prix et horaires vérifiés : ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+                    : routeLang === 'es'
+                      ? `Precios y horarios verificados: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+                      : routeLang === 'de'
+                        ? `Preise & Zeiten geprüft: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+                        : routeLang === 'ar'
+                          ? `تم التحقق من الأسعار والمواعيد: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+                          : `Prices & hours verified: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`}
+                </span>
+              )}
+            </div>
+          )}
           <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
-            {ui.menu.menuAndPricesTitle(restaurantName)}
+            {totalDishCount > 0
+              ? ui.menu.menuAndPricesTitle(restaurantName)
+              : routeLang === 'fr'
+                ? `Carte de ${restaurantName}`
+                : routeLang === 'es'
+                  ? `Carta de ${restaurantName}`
+                  : routeLang === 'de'
+                    ? `Speisekarte von ${restaurantName}`
+                    : routeLang === 'ar'
+                      ? `قائمة ${restaurantName}`
+                      : `${restaurantName} Menu`}
           </h2>
-          <p className="text-xs sm:text-sm text-stone-600 font-medium mt-1">
-            {ui.menu.menuIntroPrefix(totalDishCount)}
-            <span className="font-bold text-[#C2613C]">{ui.menu.recommendedCue}</span>
-            {ui.menu.menuIntroMiddle}
-            <span className="font-bold text-[#D4863A]">(+)</span>
-            {ui.menu.menuIntroSuffix}
-          </p>
+          {totalDishCount > 0 && (
+            <p className="text-xs sm:text-sm text-stone-600 font-medium mt-1">
+              {ui.menu.menuIntroPrefix(totalDishCount)}
+              <span className="font-bold text-[#C2613C]">{ui.menu.recommendedCue}</span>
+              {ui.menu.menuIntroMiddle}
+              <span className="font-bold text-[#D4863A]">(+)</span>
+              {ui.menu.menuIntroSuffix}
+            </p>
+          )}
         </div>
+      )}
+      {isStandalonePage && menu?.lastUpdated && (
+        <p className="text-[11px] text-stone-600 font-medium mb-2">
+          {routeLang === 'fr'
+            ? `Prix et horaires vérifiés : ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+            : routeLang === 'es'
+              ? `Precios y horarios verificados: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+              : routeLang === 'de'
+                ? `Preise & Zeiten geprüft: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+                : routeLang === 'ar'
+                  ? `تم التحقق من الأسعار والمواعيد: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`
+                  : `Prices & hours verified: ${formatMenuLastUpdated(menu.lastUpdated, routeLang)}`}
+        </p>
       )}
 
       {/* Sleek inline control bar: Search + View Mode + Language + Currency + Dietary */}
@@ -480,7 +518,10 @@ export default function InteractiveRestaurantMenu({
                       : 'text-stone-600 hover:bg-stone-100'
                   }`}
                 >
-                  {keepFrenchHeadings ? sec.title : getLocalizedSectionTitle(sec, menuLanguage)} ({sec.items.length})
+                  {keepFrenchHeadings
+                    ? sec.titleFr || getLocalizedSectionTitle(sec, 'fr')
+                    : getLocalizedSectionTitle(sec, menuLanguage)}{' '}
+                  ({sec.items.length})
                 </button>
               ))}
             </div>
@@ -590,12 +631,14 @@ export default function InteractiveRestaurantMenu({
             )
           ) : (() => {
             const isUnfiltered = activeCategory === 'all' && !searchQuery.trim() && dietaryFilter === 'all';
-            const isTruncatedOnListing = !isStandalonePage && !showAllSections && isUnfiltered && filteredSections.length > 2;
+            const isTruncatedOnListing =
+              !isStandalonePage && !showAllSections && isUnfiltered && filteredSections.length > 2 && totalDishCount > 35;
             const hiddenSectionsCount = isTruncatedOnListing ? filteredSections.length - 2 : 0;
             const hiddenDishesCount = isTruncatedOnListing
               ? filteredSections.slice(2).reduce((sum, s) => sum + s.items.length, 0)
               : 0;
-            const canShowLess = !isStandalonePage && showAllSections && isUnfiltered && filteredSections.length > 2;
+            const canShowLess =
+              !isStandalonePage && showAllSections && isUnfiltered && filteredSections.length > 2 && totalDishCount > 35;
 
             return (
               <div className="space-y-4">
@@ -605,10 +648,10 @@ export default function InteractiveRestaurantMenu({
                       const isHiddenByTruncation = isTruncatedOnListing && sectionIdx >= 2;
                       const isOpen = !collapsedIds.has(section.id);
                       const sectionTitle = keepFrenchHeadings
-                        ? section.title
+                        ? section.titleFr || getLocalizedSectionTitle(section, 'fr')
                         : getLocalizedSectionTitle(section, menuLanguage);
                       const sectionDesc = keepFrenchHeadings
-                        ? section.description || ''
+                        ? section.descriptionFr || getLocalizedSectionDescription(section, 'fr')
                         : getLocalizedSectionDescription(section, menuLanguage);
                       return (
                         <div

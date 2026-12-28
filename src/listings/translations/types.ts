@@ -84,6 +84,8 @@ export interface ListingLocaleOverride {
   bestTimeToVisit?: string;
   seasonalHoursNote?: string;
   customStory?: string;
+  branchNote?: string;
+  quickFacts?: { label: string; value: string }[];
   editorialGuide?: TranslatableEditorialPart[];
   knowBeforeYouGo?: string[];
   faqs?: TranslatableFaqOverride[];

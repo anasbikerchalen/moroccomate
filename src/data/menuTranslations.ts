@@ -817,6 +817,25 @@ const SECTION_DESC_EN_MAP: Record<string, string> = {
   'Desserts signatures et douceurs préparées sur place': 'House signature sweets including Dubai 24K Pistachio Chocolate and warm lava cake.',
 };
 
+const SECTION_TITLE_FR_MAP: Record<string, string> = {
+  'Marina Starters & Atlantic Raw Bar': 'Entrées de la Marina & Bar à Fruits de Mer',
+  'Fine Cuts, Scallops & Fresh Catch': 'Pièces Nobles, Saint-Jacques & Pêche du Jour',
+  'Soups & Fresh Salads': 'Soupes & Salades Fraîches',
+  'Fresh Fish & Seafood Platters': 'Poissons Frais & Plateaux de Fruits de Mer',
+  'Pasta, Risotto & Vegetarian Plates': 'Pâtes, Risotto & Assiettes Végétariennes',
+  'Cocktails, Wines & Cellar Drinks': 'Cocktails, Vins & Cave',
+};
+
+const SECTION_DESC_FR_MAP: Record<string, string> = {
+  'Fresh Dakhla oysters, Atlantic crab, and refined French starters': 'Huîtres fraîches de Dakhla, crabe de l’Atlantique et entrées françaises raffinées.',
+  'Signature beef fillets, honey-thyme braised lamb, and Agadir port fish': 'Filets de bœuf signature, souris d’agneau au miel et thym, et poissons frais du port d’Agadir.',
+  'Artisanal French patisserie finished overlooking the marina yachts': 'Pâtisserie française artisanale face aux yachts de la Marina.',
+  'Fresh daily fish soups, crisp salads, and light starters': 'Soupes de poissons du jour, salades fraîches et entrées légères.',
+  'Grilled Atlantic catches and seafood platters (prices shown in MAD; market fish priced by weight)': 'Poissons de l’Atlantique grillés et plateaux de fruits de mer (prix en MAD ; poissons du jour au poids).',
+  'Mediterranean pasta, creamy risottos, and vegetarian-friendly choices': 'Pâtes méditerranéennes, risottos crémeux et options végétariennes.',
+  'Indicative cocktail and wine bottle ranges from the Marina bar and cellar': 'Fourchettes indicatives des cocktails et bouteilles de vin du bar et de la cave.',
+};
+
 export function getLocalizedSectionTitle(section: MenuSection, lang: MenuLanguage): string {
   if ((section as any)._localizedLang === lang) {
     return section.title;
@@ -833,6 +852,10 @@ export function getLocalizedSectionTitle(section: MenuSection, lang: MenuLanguag
       }
     }
   }
+  if (lang === 'fr') {
+    if (section.titleFr) return section.titleFr;
+    if (SECTION_TITLE_FR_MAP[section.title]) return SECTION_TITLE_FR_MAP[section.title];
+  }
   return section.title;
 }
 
@@ -844,6 +867,13 @@ export function getLocalizedSectionDescription(section: MenuSection, lang: MenuL
     if (section.descriptionEn) return section.descriptionEn;
     if (section.description && SECTION_DESC_EN_MAP[section.description]) {
       return SECTION_DESC_EN_MAP[section.description];
+    }
+    return section.description || '';
+  }
+  if (lang === 'fr') {
+    if (section.descriptionFr) return section.descriptionFr;
+    if (section.description && SECTION_DESC_FR_MAP[section.description]) {
+      return SECTION_DESC_FR_MAP[section.description];
     }
     return section.description || '';
   }

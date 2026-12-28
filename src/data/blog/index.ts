@@ -12,11 +12,15 @@ import { ARTICLES_MARRAKECH_FOOD_PART_3 } from './articlesMarrakechFoodPart3';
 import { ARTICLES_MARRAKECH_FOOD_PART_4 } from './articlesMarrakechFoodPart4';
 import { ARTICLES_CITY_TOP10_PART_1 } from './articlesCityTop10Part1';
 import { ARTICLES_CITY_TOP10_PART_2 } from './articlesCityTop10Part2';
+import { ARTICLES_PRACTICAL_PART_1 } from './articlesPracticalPart1';
+import { ARTICLES_PRACTICAL_PART_2 } from './articlesPracticalPart2';
 import type { BlogArticle, BlogDesk, LocalizedArticleContent } from './types';
 
 export * from './types';
 
 const ALL_BLOG_ARTICLES: BlogArticle[] = [
+  ...ARTICLES_PRACTICAL_PART_1,
+  ...ARTICLES_PRACTICAL_PART_2,
   ...ARTICLES_MARRAKECH_FOOD_PART_1,
   ...ARTICLES_MARRAKECH_FOOD_PART_2,
   ...ARTICLES_MARRAKECH_FOOD_PART_3,
@@ -78,4 +82,4 @@ export function getAdjacentBlogArticles(slug: string): {
   };
 }
 
-export const BLOG_DESKS: BlogDesk[] = ['food', 'stays', 'craft', 'routes', 'transport', 'etiquette'];
+export const BLOG_DESKS: BlogDesk[] = ['guides', 'food', 'stays', 'craft', 'routes', 'transport', 'etiquette'];

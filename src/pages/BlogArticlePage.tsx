@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import * as Accordion from '@radix-ui/react-accordion';
+import { CaretDown } from '@phosphor-icons/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Clock, MapPin, Navigation } from 'lucide-react';
 import { localizePath, useLangPath } from '../utils/localeRouting';
 import {
@@ -52,6 +54,17 @@ function renderInlineSegments(segments: InlineSegment[], lang: ReturnType<typeof
           key={i}
           to={`/blog/${seg.slug}`}
           className="text-[#C85A32] font-semibold underline decoration-[#C85A32]/40 underline-offset-4 hover:decoration-[#C85A32] hover:text-[#9E4222] transition-colors"
+        >
+          {seg.label}
+        </LocalizedLink>
+      );
+    }
+    if (seg.type === 'link') {
+      return (
+        <LocalizedLink
+          key={i}
+          to={seg.to}
+          className="text-[#5E6D3B] font-semibold underline decoration-[#5E6D3B]/45 underline-offset-4 hover:decoration-[#5E6D3B] hover:text-[#4B582E] transition-colors"
         >
           {seg.label}
         </LocalizedLink>
@@ -296,6 +309,13 @@ function BlogArticleView({
     typeof article.desk,
     { accentText: string; surface: string; headerTint: string; barHex: string; border: string }
   > = {
+    guides: {
+      accentText: 'text-[#C85A32]',
+      surface: 'bg-[#FAF6F0]',
+      headerTint: 'bg-[#FDF0EA]',
+      barHex: '#C85A32',
+      border: 'border-[#DFD2BC]',
+    },
     food: {
       accentText: 'text-[#A14524]',
       surface: 'bg-[#FDF5EF]',
@@ -895,38 +915,43 @@ function BlogArticleView({
               <section
                 id="article-faq"
                 aria-labelledby="article-faq-heading"
-                className="mt-10 rounded-[24px] border border-[#DFD2C3] bg-[#FFFDF9] p-6 sm:p-8 shadow-[0_8px_26px_rgba(65,45,25,0.06)]"
+                className="mt-10 border-t-2 border-[#173042]/15 pt-8"
               >
-                <div className="pb-4 border-b border-[#ECE1D5]">
-                  <h2
-                    id="article-faq-heading"
-                    className="font-display text-2xl sm:text-[26px] font-semibold text-[#1F241D]"
-                  >
-                    {ui.faqHeading}
-                  </h2>
-                </div>
-                <div className="mt-5 grid grid-cols-1 gap-3.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8E5B37]">
+                  Quick Answers
+                </p>
+                <h2
+                  id="article-faq-heading"
+                  className="mt-1 font-display text-2xl sm:text-[28px] font-semibold text-[#173042] pb-5"
+                >
+                  {ui.faqHeading}
+                </h2>
+                <Accordion.Root
+                  type="multiple"
+                  defaultValue={localized.faqs.map((_, idx) => `faq-${idx}`)}
+                  className="border-y border-[#DFD2BC] divide-y divide-[#E5D9C5]"
+                >
                   {localized.faqs.map((item, idx) => (
-                    <details
-                      key={idx}
-                      open
-                      className={`rounded-xl border ${deskTheme.border} ${deskTheme.surface} p-4 sm:p-5 group`}
-                    >
-                      <summary className="cursor-pointer list-none font-display text-base sm:text-lg font-semibold text-[#1F241D] flex items-center justify-between gap-3">
-                        <span>{item.question}</span>
-                        <span
-                          aria-hidden="true"
-                          className={`text-xs font-sans font-bold ${deskTheme.accentText} shrink-0 group-open:rotate-45 transition-transform`}
-                        >
-                          +
-                        </span>
-                      </summary>
-                      <p className="mt-2.5 pt-2.5 border-t border-[#DFD2C3]/70 font-sans text-sm sm:text-[15px] leading-relaxed text-[#4C453D]">
+                    <Accordion.Item key={idx} value={`faq-${idx}`}>
+                      <Accordion.Header>
+                        <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-4 text-start font-display text-base sm:text-lg font-semibold text-[#173042] hover:text-[#C85A32] transition-colors cursor-pointer">
+                          <span>{item.question}</span>
+                          <CaretDown
+                            weight="bold"
+                            aria-hidden="true"
+                            className="w-4 h-4 shrink-0 text-[#C85A32] transition-transform duration-200 group-data-[state=open]:rotate-180"
+                          />
+                        </Accordion.Trigger>
+                      </Accordion.Header>
+                      <Accordion.Content
+                        forceMount
+                        className="pb-4 font-sans text-sm sm:text-[15px] leading-relaxed text-[#4C4339] data-[state=closed]:hidden"
+                      >
                         {item.answer}
-                      </p>
-                    </details>
+                      </Accordion.Content>
+                    </Accordion.Item>
                   ))}
-                </div>
+                </Accordion.Root>
               </section>
             )}
           </article>

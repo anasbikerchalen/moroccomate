@@ -2039,22 +2039,98 @@ export const marrakechEat: EatListing[] = [
     // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "Cafe Clock",
+      seoTitle: "Cafe Clock Marrakech Menu, Prices & Storytelling",
+      menuSeoTitle: "Cafe Clock Marrakech Menu & Cooking Classes (2026)",
       neighborhood: "Kasbah",
-      description: "A cross-cultural oasis in the historic Kasbah. Famous for camel burgers, traditional Moroccan storytelling nights (Hikayat), and calligraphy classes in a student-friendly, hybrid Moroccan setting.",
-      tip: "Hosts live traditional Moroccan storytelling in English on Thursday evenings and Gnawa jams on Sundays.",
+      description: "A cross-cultural café and community arts hub in Marrakech's historic Kasbah, just steps from the Saadian Tombs. Famous for its Camel Burger (110 MAD), alcohol-free rooftop terrace, hands-on Moroccan cooking classes (600 MAD group), free Thursday Hikayat storytelling in English and Darija, and Sunday sunset Gnawa jams.",
+      customStory: "Located at 224 Derb Chtouka in the southern Kasbah near the Saadian Tombs, Cafe Clock Marrakech blends casual dining with daily Moroccan cultural exchange—from storytelling and live Gnawa music to calligraphy and oud workshops.",
+      tip: "Strictly alcohol-free (dry). Arrive before 19:00 on Thursdays for free Hikayat storytelling (English & Darija) or Sundays at 19:00 for live Gnawa sunset music. Book cooking classes (600 MAD group / 1,000 MAD private) in advance.",
       badge: "local-favorite",
       bestDishes: [
-        "Camel Burger with Spiced Wedges",
-        "Spiced Date Shake",
-        "Falafel & Hummus Bowl"
+        "Famous Clock Camel Burger",
+        "Smashed Beef Burger",
+        "Spiced Date Milkshake",
+        "Falafel Super Bowl",
+        "Sharing Mezze Platter"
       ],
       pros: [
-        "Unique cultural programming including Hikayat storytelling and Gnawa jams",
-        "Great Kasbah rooftop and famous camel burger"
+        "Weekly free Hikayat storytelling (Thu 19:00) and Sunday Gnawa sunset concerts (19:00)",
+        "Relaxed Kasbah rooftop near the Saadian Tombs serving the famous 110 MAD Camel Burger",
+        "Hands-on Moroccan cooking classes plus vegetarian, vegan, and halal options"
       ],
       cons: [
-        "No air conditioning; stairs to rooftop terrace",
-        "Strictly dry (no alcohol)"
+        "Strictly alcohol-free (dry) café—no beer or wine served",
+        "No air conditioning; stairs climb to the rooftop terrace"
+      ],
+      knowBeforeYouGo: [
+        "Address: 224 Derb Chtouka, Kasbah, Marrakech 40000 (a short walk from the Saadian Tombs and Kasbah Mosque).",
+        "Open daily 09:00–22:00. Strictly dry (alcohol-free).",
+        "Cooking classes: 600 MAD/person (group), 1,000 MAD/person (private), or 150 MAD/person (non-cooking lunch companion).",
+        "Thursday 19:00 Hikayat storytelling and Sunday 19:00 Gnawa concerts are free to attend (just order food or a drink)."
+      ],
+      quickFacts: [
+        { label: "Location & Landmark", value: "224 Derb Chtouka, Kasbah (near Saadian Tombs)" },
+        { label: "Camel Burger Price", value: "110 MAD (with spiced wedges)" },
+        { label: "Cooking Classes", value: "600 MAD group · 1,000 MAD private · 150 MAD lunch companion" },
+        { label: "Alcohol Policy", value: "Strictly dry / alcohol-free (juices, teas, coffees & shakes)" },
+        { label: "Thursday Storytelling", value: "19:00 Hikayat (Free entry · English & Darija)" },
+        { label: "Sunday Live Music", value: "19:00 Gnawa Sunset Concert (Free entry · food/drink order)" }
+      ],
+      culturalSchedule: [
+        {
+          day: "Thursday",
+          time: "19:00",
+          event: "Hikayat Storytelling Night",
+          price: "Free",
+          language: "English & Darija",
+          note: "Traditional Moroccan oral storytelling in the courtyard; arrive 20 min early for seating."
+        },
+        {
+          day: "Sunday",
+          time: "19:00",
+          event: "Gnawa Sunset Concert",
+          price: "Free*",
+          language: "Live music",
+          note: "Regular Gnawa acoustic jam session (*order food or a drink)."
+        },
+        {
+          day: "Daily",
+          time: "On booking",
+          event: "Moroccan Cooking Class",
+          price: "600 / 1,000 MAD",
+          language: "English / French / Darija",
+          note: "Group 600 MAD · Private 1,000 MAD · Non-cooking companion lunch 150 MAD."
+        },
+        {
+          day: "Weekly",
+          time: "Check venue",
+          event: "Calligraphy & Oud Workshops",
+          price: "On request",
+          language: "English & Arabic",
+          note: "Small-group Arabic calligraphy, oud lessons, and open-mic / acoustic nights."
+        }
+      ],
+      faqs: [
+        {
+          question: "How much is the Camel Burger at Cafe Clock Marrakech?",
+          answer: "The famous Clock Camel Burger is 110 MAD and comes with spiced potato wedges. The smashed beef burger is 100 MAD, and most vegetarian bowls and Moroccan mains cost 80–100 MAD."
+        },
+        {
+          question: "When is Cafe Clock Marrakech storytelling and Gnawa music?",
+          answer: "Traditional Hikayat storytelling runs on Thursdays at 19:00 in English and Darija with free entry. Live Gnawa sunset concerts run on Sundays at 19:00 (free entry—simply order food or a drink). Other acoustic nights and workshops run weekly."
+        },
+        {
+          question: "How much do Cafe Clock cooking classes cost?",
+          answer: "Group Moroccan cooking classes cost 600 MAD per person, private classes cost 1,000 MAD per person, and non-cooking companions joining for lunch pay 150 MAD."
+        },
+        {
+          question: "Does Cafe Clock Marrakech serve alcohol?",
+          answer: "No. Cafe Clock is strictly dry (alcohol-free). It serves Moroccan mint tea, spiced coffees (15–25 MAD), fresh juices and smoothies (20–30 MAD), and spiced date milkshakes."
+        },
+        {
+          question: "Where is Cafe Clock Marrakech located?",
+          answer: "It is at 224 Derb Chtouka in the historic Kasbah district, a short walk from the Saadian Tombs and Kasbah Mosque. Open daily from 09:00 to 22:00."
+        }
       ],
       googleRating: 4.4,
       googleReviewCount: 2500,
@@ -2066,25 +2142,387 @@ export const marrakechEat: EatListing[] = [
       restaurantguruReviewCount: 3000,
       openTime: "09:00",
       closeTime: "22:00",
+      weeklySchedule: [
+        { day: "Monday", openTime: "09:00", closeTime: "22:00", isClosed: false },
+        { day: "Tuesday", openTime: "09:00", closeTime: "22:00", isClosed: false },
+        { day: "Wednesday", openTime: "09:00", closeTime: "22:00", isClosed: false },
+        { day: "Thursday", openTime: "09:00", closeTime: "22:00", isClosed: false },
+        { day: "Friday", openTime: "09:00", closeTime: "22:00", isClosed: false },
+        { day: "Saturday", openTime: "09:00", closeTime: "22:00", isClosed: false },
+        { day: "Sunday", openTime: "09:00", closeTime: "22:00", isClosed: false }
+      ],
+      exactAddressAndCoordinates: {
+        address: "224 Derb Chtouka, Kasbah, Marrakech 40000, Morocco",
+        lat: 31.6164,
+        lng: -7.9888
+      },
+      address: "224 Derb Chtouka, Kasbah, Marrakech 40000, Morocco",
+      coordinates: {
+        lat: 31.6164,
+        lng: -7.9888
+      },
+      languagesSpoken: ["English", "Arabic/Darija", "French"],
       googleMapsUrl: "https://maps.google.com/?q=Cafe+Clock+Marrakech",
-      reservationMethod: ["walk-in"],
+      reservationMethod: ["walk-in", "phone"],
       reservationContact: "+212524378367",
       bookingUrl: "",
       whatsappNumber: "",
       website: "https://cafeclock.com",
       instagram: "https://instagram.com/cafeclock",
       viewType: "city",
-      bestTimeToVisit: "Early evening around 18:30 for sunset",
+      bestTimeToVisit: "Early evening around 18:30 for sunset, or Thu/Sun at 19:00 for live culture",
       averageWaitMinutes: 10,
       googlePlaceId: "ChIJwSg88mzurw0RDh5G3N6s_10",
-      nonCopyrightImage: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80"
+      nonCopyrightImage: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80",
+      menu: {
+        currency: "MAD",
+        lastUpdated: "2026-12",
+        serviceChargeIncluded: true,
+        sections: [
+          {
+            id: "clock-burgers-signatures",
+            title: "Burgers & Signature Plates",
+            description: "The famous Kasbah camel burger and hearty house plates served with spiced wedges",
+            items: [
+              {
+                id: "clock-camel-burger",
+                name: "Famous Clock Camel Burger",
+                price: 110,
+                isSignature: true,
+                dietary: ["halal"],
+                translations: {
+                  en: "Seasoned lean camel patty grilled to order with herbs, salad, and spiced potato wedges"
+                }
+              },
+              {
+                id: "clock-smashed-beef-burger",
+                name: "Smashed Beef Burger",
+                price: 100,
+                dietary: ["halal"],
+                translations: {
+                  en: "Classic seared beef burger on a toasted bun with house sauce and wedges"
+                }
+              }
+            ]
+          },
+          {
+            id: "clock-breakfast",
+            title: "Berber & Clock Breakfast",
+            description: "All-day café breakfasts served in the Kasbah courtyard and rooftop",
+            items: [
+              {
+                id: "clock-scrambled-eggs",
+                name: "Scrambled Eggs on Toast",
+                price: 55,
+                dietary: ["vegetarian", "halal"],
+                translations: {
+                  en: "Fluffy free-range scrambled eggs served with rustic Moroccan bread and herbs"
+                }
+              },
+              {
+                id: "clock-pancake-stack",
+                name: "Clock Pancake Stack",
+                price: 55,
+                dietary: ["vegetarian", "halal"],
+                translations: {
+                  en: "Warm golden pancakes topped with seasonal fruit and honey"
+                }
+              },
+              {
+                id: "clock-granola",
+                name: "Clock Granola Bowl",
+                price: 55,
+                dietary: ["vegetarian", "halal"],
+                translations: {
+                  en: "House-toasted nut and oat granola served with yogurt and fresh fruit"
+                }
+              },
+              {
+                id: "clock-avocado-toast",
+                name: "Avocado Toast",
+                price: 55,
+                dietary: ["vegetarian", "vegan", "halal"],
+                translations: {
+                  en: "Crushed ripe avocado with lemon, chili flakes, and seeds on toasted sourdough"
+                }
+              }
+            ]
+          },
+          {
+            id: "clock-tapas-starters",
+            title: "Tapas & Sharing Starters",
+            description: "Light Moroccan mezze and small plates ideal during sunset and storytelling",
+            items: [
+              {
+                id: "clock-zaalouk",
+                name: "Smoky Zaalouk Dip",
+                price: 35,
+                dietary: ["vegetarian", "vegan", "gluten-free", "halal"],
+                isEstimated: true,
+                portionNotes: "Indicative range 35–55 MAD for small tapas plates.",
+                translations: {
+                  en: "Charred eggplant and tomato salad spiced with cumin, garlic, and olive oil"
+                }
+              },
+              {
+                id: "clock-briouats",
+                name: "J'ben Cheese Briouats",
+                price: 45,
+                dietary: ["vegetarian", "halal"],
+                isEstimated: true,
+                portionNotes: "Indicative range 35–55 MAD for small tapas plates.",
+                translations: {
+                  en: "Crisp filo pastry triangles filled with fresh Moroccan goat cheese and herbs"
+                }
+              },
+              {
+                id: "clock-sweet-potato-wedges",
+                name: "Sweet Potato Wedges",
+                price: 45,
+                dietary: ["vegetarian", "vegan", "gluten-free", "halal"],
+                isEstimated: true,
+                portionNotes: "Indicative range 35–55 MAD for small tapas plates.",
+                translations: {
+                  en: "Oven-roasted spiced sweet potato wedges served with dipping sauce"
+                }
+              },
+              {
+                id: "clock-sharing-mezze",
+                name: "Sharing Mezze & Tapas Platter",
+                price: 85,
+                isSignature: true,
+                dietary: ["vegetarian", "halal"],
+                translations: {
+                  en: "Generous platter of Moroccan salads, dips, briouats, and warm flatbread to share"
+                }
+              }
+            ]
+          },
+          {
+            id: "clock-veg-moroccan-mains",
+            title: "Vegetarian, Vegan & Moroccan Mains",
+            description: "Plant-forward bowls and slow-cooked Moroccan comfort classics",
+            items: [
+              {
+                id: "clock-falafel-bowl",
+                name: "Falafel Super Bowl",
+                price: 85,
+                isSignature: true,
+                dietary: ["vegetarian", "vegan", "halal"],
+                isEstimated: true,
+                portionNotes: "Public mains range 80–100 MAD; confirm exact daily price on site.",
+                translations: {
+                  en: "Crisp herb falafel over hummus, seasonal roasted vegetables, grains, and tahini"
+                }
+              },
+              {
+                id: "clock-couscous-boohloo",
+                name: "Couscous Boohloo",
+                price: 90,
+                dietary: ["vegetarian", "halal"],
+                isEstimated: true,
+                portionNotes: "Public mains range 80–100 MAD.",
+                translations: {
+                  en: "Signature steamed semolina couscous with spiced seasonal vegetables and caramelized onions"
+                }
+              },
+              {
+                id: "clock-madfouna",
+                name: "Berber Madfouna",
+                price: 95,
+                dietary: ["halal"],
+                isEstimated: true,
+                portionNotes: "Public mains range 80–100 MAD.",
+                translations: {
+                  en: "Traditional stuffed flatbread inspired by the desert oasis towns of southern Morocco"
+                }
+              },
+              {
+                id: "clock-veg-pastilla",
+                name: "Vegetarian Pastilla",
+                price: 90,
+                dietary: ["vegetarian", "halal"],
+                isEstimated: true,
+                portionNotes: "Public mains range 80–100 MAD.",
+                translations: {
+                  en: "Crisp savory-sweet pastry layered with spiced vegetables, almonds, and cinnamon"
+                }
+              }
+            ]
+          },
+          {
+            id: "clock-desserts",
+            title: "Cakes & Moroccan Pastries",
+            description: "Daily baked cakes and traditional sweets to pair with mint tea",
+            items: [
+              {
+                id: "clock-carrot-cake",
+                name: "Spiced Carrot Cake",
+                price: 40,
+                dietary: ["vegetarian", "halal"],
+                isEstimated: true,
+                portionNotes: "Public dessert range 35–45 MAD.",
+                translations: {
+                  en: "Moist spiced walnut carrot cake with smooth cream frosting"
+                }
+              },
+              {
+                id: "clock-cheesecake",
+                name: "House Cheesecake",
+                price: 45,
+                dietary: ["vegetarian", "halal"],
+                isEstimated: true,
+                portionNotes: "Public dessert range 35–45 MAD.",
+                translations: {
+                  en: "Chilled creamy cheesecake served with fruit topping"
+                }
+              },
+              {
+                id: "clock-moroccan-pastries",
+                name: "Assorted Moroccan Pastries",
+                price: 35,
+                dietary: ["vegetarian", "halal"],
+                isEstimated: true,
+                portionNotes: "Public dessert range 35–45 MAD.",
+                translations: {
+                  en: "Small plate of honeyed almond and sesame Moroccan pastries"
+                }
+              }
+            ]
+          },
+          {
+            id: "clock-drinks",
+            title: "Date Milkshakes, Juices & Teas (Alcohol-Free)",
+            description: "Strictly dry bar serving spiced Moroccan coffees, mint tea, juices, and shakes",
+            items: [
+              {
+                id: "clock-mint-tea-coffee",
+                name: "Moroccan Mint Tea or Spiced Coffee",
+                price: 20,
+                dietary: ["vegan", "vegetarian", "gluten-free", "halal"],
+                isEstimated: true,
+                portionNotes: "Typical coffee & tea range 15–25 MAD.",
+                translations: {
+                  en: "Fresh nana mint tea or traditional spiced espresso/nous-nous"
+                }
+              },
+              {
+                id: "clock-fresh-juice",
+                name: "Fresh Juice or Seasonal Smoothie",
+                price: 25,
+                dietary: ["vegan", "vegetarian", "gluten-free", "halal"],
+                isEstimated: true,
+                portionNotes: "Typical juice & smoothie range 20–30 MAD.",
+                translations: {
+                  en: "Freshly squeezed orange, lemon-mint, or seasonal fruit smoothie"
+                }
+              },
+              {
+                id: "clock-date-shake",
+                name: "Spiced Date Milkshake",
+                price: 35,
+                isSignature: true,
+                dietary: ["vegetarian", "gluten-free", "halal"],
+                isEstimated: true,
+                portionNotes: "Estimated house special price; confirm at counter.",
+                translations: {
+                  en: "Thick blended Moroccan Medjool dates, milk, cinnamon, and orange blossom"
+                }
+              }
+            ]
+          },
+          {
+            id: "clock-cooking-classes",
+            title: "Moroccan Cooking Classes & Workshops",
+            description: "Market-to-table cooking sessions led by local Marrakech chefs",
+            items: [
+              {
+                id: "clock-cooking-group",
+                name: "Group Moroccan Cooking Class",
+                price: 600,
+                isSignature: true,
+                dietary: ["halal"],
+                portionNotes: "Per person; includes market visit and full meal.",
+                translations: {
+                  en: "Small-group hands-on class preparing starter, tagine main, and dessert"
+                }
+              },
+              {
+                id: "clock-cooking-private",
+                name: "Private Moroccan Cooking Class",
+                price: 1000,
+                dietary: ["halal"],
+                portionNotes: "Per person; custom menu and private chef guidance.",
+                translations: {
+                  en: "One-on-one culinary session tailored to your dietary preferences"
+                }
+              },
+              {
+                id: "clock-cooking-companion",
+                name: "Non-Cooking Companion Lunch",
+                price: 150,
+                dietary: ["halal"],
+                portionNotes: "Per person; join the tasting lunch after class.",
+                translations: {
+                  en: "Sit-down lunch share for a partner or friend accompanying a cooking student"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" }
+      {
+        id: "financial-trust",
+        title: "Financial Trust",
+        icon: "receipt",
+        tag: "Fair Printed Prices",
+        tagColor: "safety",
+        tone: "good",
+        description: "Printed café menu in MAD with casual pricing (55 MAD breakfasts, 110 MAD Camel Burger, 80–100 MAD mains) and zero hidden tourist markups.",
+        state: "verified"
+      },
+      {
+        id: "health-safety",
+        title: "Health & Safety",
+        icon: "droplets",
+        tag: "Traveler-Trusted Kitchen",
+        tagColor: "water",
+        tone: "good",
+        description: "Long-running traveler hub using clean produce, filtered ice, and reliable cooking standards across vegan bowls, salads, and burgers.",
+        state: "verified"
+      },
+      {
+        id: "culinary-authenticity",
+        title: "Culinary Authenticity",
+        icon: "chef",
+        tag: "Modern Moroccan Fusion",
+        tagColor: "food",
+        tone: "good",
+        description: "Blends playful Moroccan fusion (Camel Burger, Couscous Boohloo) with traditional cooking classes led by local chefs.",
+        state: "verified"
+      },
+      {
+        id: "comfort-environment",
+        title: "Comfort & Atmosphere",
+        icon: "megaphone",
+        tag: "Alcohol-Free & No AC",
+        tagColor: "alert",
+        tone: "caution",
+        description: "Breezy Kasbah courtyard and rooftop with lively cultural nights, though there is no air conditioning, stairs lead upstairs, and no alcohol is served.",
+        state: "verified"
+      },
+      {
+        id: "service-expectations",
+        title: "Service Expectations",
+        icon: "clock",
+        tag: "Walk-In Friendly",
+        tagColor: "safety",
+        tone: "good",
+        description: "Warm English/French/Darija-speaking staff; arrive 20 minutes early on Thursday and Sunday evenings for storytelling and Gnawa seating.",
+        state: "verified"
+      }
     ],
     reviewsData: { sources: [], reviews: [] }
   },
@@ -4031,27 +4469,65 @@ export const marrakechEat: EatListing[] = [
     // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "Dar Yacout",
+      seoTitle: "Dar Yacout Marrakech: 700 MAD Set Menu & Dietary Info",
+      menuSeoTitle: "Dar Yacout Marrakech Set Menu & Prices (2026)",
       neighborhood: "Bab Doukkala",
-      description: "An imperial culinary institution in Bab Doukkala designed by renowned architect Bill Willis for founder Mohamed Zkhiri. Guests begin the evening with aperitifs on the rooftop terrace overlooking the Koutoubia before descending to candlelit riad salons and poolside courtyards for a legendary multi-course Moroccan gastronomic banquet with live Andalusian and Gnawa music.",
-      tip: "Closed on Mondays and open for dinner only. Arrive promptly at 19:00 to enjoy an aperitif on the rooftop terrace as the sun sets over the Medina before descending to dinner.",
+      description: "Fixed multi-course set menu: ~700 MAD per person (drinks, bottled water, cocktails, and wine extra). Set inside a candlelit Bill Willis palace riad in Bab Doukkala, Dar Yacout opens each evening with a sunset rooftop aperitif overlooking the Koutoubia Mosque before descending to poolside dining salons for an imperial Moroccan banquet with live Andalusian and Gnawa music.",
+      tip: "Closed Mondays and dinner-only (19:00–23:00). Confirm the 700 MAD fixed set menu and any vegetarian, vegan, gluten-free, or kosher requirements when booking. Arrange a Bab Doukkala taxi drop-off and restaurant door escort for the dark Medina side alleys.",
       badge: "splurge",
       bestDishes: [
-        "Menu Dégustation Yacout",
-        "Épaule d'Agneau Rôtie Mhamer au Safran",
-        "Pastilla au Pigeon ou Poulet",
-        "Tajine de Poulet Beldi au Citron & Olives",
-        "Couscous Royal aux Sept Légumes",
-        "Pastilla au Lait et Amandes"
+        "Yacout Royal Tasting Feast (700 MAD Fixed Menu)",
+        "Roasted Mhamer Lamb Shoulder with Saffron",
+        "Pigeon or Chicken Pastilla",
+        "Preserved-Lemon Beldi Chicken Tagine",
+        "Royal Seven-Vegetable Couscous",
+        "Pastilla au Lait with Toasted Almonds"
       ],
       pros: [
         "Spectacular riad architecture by Bill Willis with open fireplaces, reflecting pool, and zellige",
-        "Sunset rooftop drinks followed by a regal multi-course banquet",
-        "Live Gnaoua musicians and classical Andalusian lute players during dinner",
-        "Full licensed wine cellar featuring fine Moroccan and French vintages"
+        "Sunset rooftop aperitif overlooking the Koutoubia followed by a regal multi-course banquet",
+        "Vegetarian, vegan, gluten-free, and kosher menus available with advance reservation",
+        "Live Gnawa musicians and classical Andalusian lute players during dinner"
       ],
       cons: [
-        "Fixed-price banquet menu (approx. 700 MAD per person) representing a splurge budget",
-        "Closed on Mondays and closed for lunch"
+        "Fixed-price banquet (~700 MAD/person) excludes bottled water, cocktails, and wine—bills rise quickly",
+        "Closed on Mondays, dinner only, and Bab Doukkala side alleys are dark at night (use door escort)"
+      ],
+      knowBeforeYouGo: [
+        "Fixed multi-course feast is ~700 MAD per person; bottled water, cocktails, and wines are billed separately.",
+        "Open Tuesday–Sunday, dinner only (19:00–23:00). Closed Mondays.",
+        "Dietary options: Vegetarian (seasonal veg tagine / 7-veg couscous), Vegan & Gluten-Free (advance order required), and Kosher (available on order).",
+        "Bab Doukkala arrival safety: have your taxi drop you at Bab Doukkala gate and request the riad/restaurant door escort after dark."
+      ],
+      quickFacts: [
+        { label: "Fixed Set Menu", value: "~700 MAD/person (drinks, water & wine extra)" },
+        { label: "Rooftop Aperitif", value: "Arrive at 19:00 for Koutoubia sunset drinks before dinner" },
+        { label: "Dietary Options", value: "Vegetarian, Vegan, Gluten-Free & Kosher (order in advance)" },
+        { label: "Hours", value: "Tue–Sun 19:00–23:00 (Closed Monday · Dinner only)" },
+        { label: "Arrival Safety", value: "Bab Doukkala drop-off + arrange restaurant door escort" },
+        { label: "Alcohol & Wine", value: "Full bar & cellar (Moroccan & French bottles extra)" }
+      ],
+      faqs: [
+        {
+          question: "How much is the Dar Yacout Marrakech set menu?",
+          answer: "The fixed multi-course Moroccan banquet is approximately 700 MAD per person. Drinks—including bottled water, cocktails, and Moroccan or French wines—are billed separately, so a full evening with wine typically lands higher."
+        },
+        {
+          question: "Does Dar Yacout offer vegetarian, vegan, gluten-free, or kosher menus?",
+          answer: "Yes, with advance notice when booking. Vegetarian guests receive cooked salads and seasonal vegetable tagine or seven-vegetable couscous. Vegan, gluten-free, and kosher menus (salads, lemon-olive chicken, tagines, and desserts) are prepared strictly on advance order."
+        },
+        {
+          question: "What happens at the Dar Yacout rooftop aperitif?",
+          answer: "Guests arrive around 19:00 and start on the panoramic rooftop terrace overlooking the illuminated Koutoubia Mosque for pre-dinner drinks and Moroccan hospitality before descending into the candlelit Bill Willis palace salons."
+        },
+        {
+          question: "Is it safe to walk to Dar Yacout at night?",
+          answer: "The Bab Doukkala side alleys leading to 79 Derb Sidi Ahmed Soussi are quiet and dimly lit at night. Take a taxi to Bab Doukkala gate and ask Dar Yacout or your riad to arrange a door escort."
+        },
+        {
+          question: "When is Dar Yacout open?",
+          answer: "Dar Yacout is dinner-only, open Tuesday through Sunday from 19:00 to 23:00, and closed every Monday. Advance reservations are mandatory."
+        }
       ],
       googleRating: 4.4,
       googleReviewCount: 1890,
@@ -4064,7 +4540,7 @@ export const marrakechEat: EatListing[] = [
       openTime: "19:00",
       closeTime: "23:00",
       weeklySchedule: [
-        { day: "Monday", openTime: "19:00", closeTime: "23:00", isClosed: true, note: "Fermé le lundi" },
+        { day: "Monday", openTime: "19:00", closeTime: "23:00", isClosed: true, note: "Closed Monday" },
         { day: "Tuesday", openTime: "19:00", closeTime: "23:00", isClosed: false },
         { day: "Wednesday", openTime: "19:00", closeTime: "23:00", isClosed: false },
         { day: "Thursday", openTime: "19:00", closeTime: "23:00", isClosed: false },
@@ -4092,17 +4568,20 @@ export const marrakechEat: EatListing[] = [
       languagesSpoken: ["French", "Arabic/Darija", "English"],
       menu: {
         currency: "MAD",
-        lastUpdated: "November 2026",
+        lastUpdated: "2026-12",
         serviceChargeIncluded: true,
         sections: [
           {
             id: "aperitifs-salades",
             title: "Apéritif en Terrasse & Salades d'Accueil (Starters & Mezze)",
+            titleEn: "Rooftop Aperitif & Moroccan Salad Round",
             description: "Boisson d'accueil sur le toit panoramique suivie de la ronde des salades marocaines cuisinées",
+            descriptionEn: "Panoramic rooftop welcome drinks overlooking the Koutoubia, followed by a spread of slow-cooked Moroccan salads (part of the ~700 MAD fixed feast; drinks extra)",
             items: [
               {
                 id: "yacout-salades-assortiment",
                 name: "Variété de Salades Marocaines Cuisinées",
+                nameEn: "Assortment of Cooked Moroccan Salads",
                 localName: "تشكيلة السلطات المغربية التقليدية المطهوة والمتبلة",
                 translations: {
                   ar: "تشكيلة السلطات المغربية التقليدية المطهوة والمتبلة",
@@ -4113,11 +4592,12 @@ export const marrakechEat: EatListing[] = [
                 price: 150,
                 isSignature: true,
                 dietary: ["vegetarian", "vegan", "halal"],
-                portionNotes: "Compris dans le menu dégustation impérial"
+                portionNotes: "Included in the ~700 MAD fixed banquet (individual price shown for course value)"
               },
               {
                 id: "yacout-harira-fassia",
                 name: "Harira Traditionnelle au Safran & Dattes Majhoul",
+                nameEn: "Traditional Saffron Harira Soup & Medjool Dates",
                 localName: "الحريرة المغربية الأصيلة بالزعفران والتمر المجهول",
                 translations: {
                   ar: "الحريرة المغربية الأصيلة بالزعفران والتمر المجهول",
@@ -4133,11 +4613,14 @@ export const marrakechEat: EatListing[] = [
           {
             id: "pastillas-plats-festifs",
             title: "Pastillas Royales & Plats de Fête (Imperial Pastilla & Roasts)",
+            titleEn: "Royal Pastillas & Festive Roasts",
             description: "Feuilletés croustillants et viandes nobles dorées au four",
+            descriptionEn: "Crisp savory-sweet flaky pastries and oven-roasted festive meats",
             items: [
               {
                 id: "yacout-pastilla-pigeon",
                 name: "Pastilla Traditionnelle au Pigeon ou au Poulet",
+                nameEn: "Traditional Pigeon or Chicken Pastilla",
                 localName: "بسطيلة ملكية بالحمام أو الدجاج واللوز المحمص والقرفة",
                 translations: {
                   ar: "بسطيلة ملكية بالحمام أو الدجاج واللوز المحمص والقرفة",
@@ -4152,6 +4635,7 @@ export const marrakechEat: EatListing[] = [
               {
                 id: "yacout-epaule-mhamer",
                 name: "Épaule d'Agneau Rôtie Mhamer au Safran de Taliouine",
+                nameEn: "Mhamer Roasted Lamb Shoulder with Taliouine Saffron",
                 localName: "كتف خروف محمر بالفرن مع صلصة الزعفران الحر تاليوين",
                 translations: {
                   ar: "كتف خروف محمر بالفرن مع صلصة الزعفران الحر تاليوين",
@@ -4162,18 +4646,21 @@ export const marrakechEat: EatListing[] = [
                 price: 320,
                 isSignature: true,
                 dietary: ["halal"],
-                portionNotes: "Plat festif emblématique de la maison"
+                portionNotes: "Signature palace banquet centerpiece (veg/kosher swap on advance order)"
               }
             ]
           },
           {
             id: "tagines-couscous",
             title: "Tajines Impériaux & Couscous Royal (Tagines & Couscous)",
+            titleEn: "Imperial Tagines & Royal Couscous",
             description: "Plats mijotés à feu doux et semoule fine cuite à la vapeur de bouillon",
+            descriptionEn: "Slow-braised Moroccan tagines and triple-steamed semolina couscous (vegetarian & vegan versions on advance request)",
             items: [
               {
                 id: "yacout-poulet-citron",
                 name: "Poulet Beldi aux Citrons Confits & Olives Meslalla",
+                nameEn: "Preserved-Lemon Beldi Chicken Tagine with Olives",
                 localName: "طاجين الدجاج البلدي بالحامض المصير وزيتون المسلالة",
                 translations: {
                   ar: "طاجين الدجاج البلدي بالحامض المصير وزيتون المسلالة",
@@ -4188,10 +4675,11 @@ export const marrakechEat: EatListing[] = [
               {
                 id: "yacout-couscous-sept-legumes",
                 name: "Couscous Royal aux Sept Légumes de Saison",
+                nameEn: "Royal Seven-Vegetable Couscous",
                 localName: "كسكس ملكي بسبع خضار ولحم الغنم المطهو على البخار",
                 translations: {
                   ar: "كسكس ملكي بسبع خضار ولحم الغنم المطهو على البخار",
-                  en: "Triple-steamed fine semolina couscous with tender lamb and seven sweet garden vegetables",
+                  en: "Triple-steamed fine semolina couscous with tender lamb and seven sweet garden vegetables (available meat-free on request)",
                   es: "Cuscús real marroquí de sémola fina con cordero tierno y siete verduras",
                   de: "Königlicher Couscous mit zartem Lammfleisch und sieben Gemüsesorten"
                 },
@@ -4204,11 +4692,14 @@ export const marrakechEat: EatListing[] = [
           {
             id: "douceurs-palais",
             title: "Douceurs du Palais & Thé Cérémoniel (Sweets & Tea Ritual)",
+            titleEn: "Palace Sweets & Ceremonial Mint Tea",
             description: "Desserts fins parfumés à l'eau de fleur d'oranger et thé à la menthe",
+            descriptionEn: "Delicate orange-blossom desserts served alongside traditional Moroccan mint tea",
             items: [
               {
                 id: "yacout-pastilla-lait",
                 name: "Pastilla au Lait & Amandes Effilées (Khoubzat el Halib)",
+                nameEn: "Pastilla au Lait (Crispy Almond & Milk Custard)",
                 localName: "بسطيلة بالحليب المعطر بماء الزهر واللوز المحمص",
                 translations: {
                   ar: "بسطيلة بالحليب المعطر بماء الزهر واللوز المحمص",
@@ -4223,6 +4714,7 @@ export const marrakechEat: EatListing[] = [
               {
                 id: "yacout-oranges-cannelle",
                 name: "Salade d'Oranges Rafraîchissante à la Cannelle",
+                nameEn: "Chilled Cinnamon & Orange Blossom Salad",
                 localName: "سلطة البرتقال الطازج بالقرفة وماء الزهر المقطر",
                 translations: {
                   ar: "سلطة البرتقال الطازج بالقرفة وماء الزهر المقطر",

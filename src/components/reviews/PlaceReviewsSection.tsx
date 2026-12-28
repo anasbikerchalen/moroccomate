@@ -472,14 +472,19 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                 >
                   <PlatformIcon source={s.source} size="md" className="group-hover:scale-105 transition-transform" />
                   <div className="leading-tight">
-                    <div className="text-sm font-extrabold text-[#142333] tabular-nums">
-                      {scoreText}
+                    <div className="text-[10px] font-semibold text-[#6f685f] whitespace-nowrap">
+                      {s.source}
                     </div>
-                    {compactCount && (
-                      <div className="text-[11px] font-medium text-[#6f685f] tabular-nums">
-                        ({compactCount})
-                      </div>
-                    )}
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-sm font-extrabold text-[#142333] tabular-nums">
+                        {scoreText}
+                      </span>
+                      {compactCount && (
+                        <span className="text-[11px] font-medium text-[#6f685f] tabular-nums">
+                          ({compactCount})
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </button>
               );
@@ -519,6 +524,7 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                   <button
                     key={s.source}
                     type="button"
+                    aria-label={`${s.source}: ${scoreText}${compactCount ? ` (${compactCount})` : ''}`}
                     onClick={() => setSelectedSource(isSelected ? null : s.source)}
                     className={cn(
                       'flex flex-col items-center px-2 py-1.5 rounded-xl transition-all cursor-pointer',
@@ -526,7 +532,10 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
                     )}
                   >
                     <PlatformIcon source={s.source} size="md" />
-                    <span className="mt-1.5 text-xs font-extrabold text-[#142333] tabular-nums">
+                    <span className="mt-1 text-[10px] font-semibold text-[#6f685f] whitespace-nowrap">
+                      {s.source}
+                    </span>
+                    <span className="text-xs font-extrabold text-[#142333] tabular-nums">
                       {scoreText}
                     </span>
                     {compactCount && (

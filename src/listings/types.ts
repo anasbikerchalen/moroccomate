@@ -241,14 +241,17 @@ export interface MenuItem {
   dietary?: ('vegetarian' | 'vegan' | 'halal' | 'gluten-free' | 'dairy-free')[];
   image?: string;
   portionNotes?: string;
+  isEstimated?: boolean;
 }
 
 export interface MenuSection {
   id: string;
   title: string;
   titleEn?: string;
+  titleFr?: string;
   description?: string;
   descriptionEn?: string;
+  descriptionFr?: string;
   items: MenuItem[];
 }
 
@@ -390,6 +393,26 @@ export interface EatListingUI {
   faqs?: {
     question: string
     answer: string
+  }[]
+  /** Optional custom SEO title override (English) */
+  seoTitle?: string
+  /** Optional custom SEO title override for /menu page (English) */
+  menuSeoTitle?: string
+  /** Optional branch clarification banner (e.g. Marina Agadir vs Taghazout Bay) */
+  branchNote?: string
+  /** Optional quick-facts highlights shown above the menu (dress code, min spend, age rules, showtimes) */
+  quickFacts?: {
+    label: string;
+    value: string;
+  }[]
+  /** Optional weekly cultural/live music schedule table */
+  culturalSchedule?: {
+    day: string;
+    time: string;
+    event: string;
+    price?: string;
+    language?: string;
+    note?: string;
   }[]
   /** Multi-platform reviews section data (Tripadvisor, Google Maps, TheFork, Wanderlog, Reddit) */
   reviewsData?: PlaceReviewsData

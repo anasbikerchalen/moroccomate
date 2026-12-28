@@ -144,37 +144,41 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({
           </div>
         )}
 
-        {/* 3. Wi-Fi */}
-        <div
-          className={cn(
-            'py-5 space-y-2.5',
-            showExtraServices ? 'sm:px-5' : 'sm:pl-5'
-          )}
-        >
-          <div className="flex items-center gap-2 text-[#173042]">
-            <WifiHigh
-              weight="duotone"
-              className="w-5 h-5 text-[#173042] shrink-0"
-            />
-            <h3 className="text-sm font-bold uppercase tracking-wider">
-              {ui.stay.amenities.wifi}
-            </h3>
-          </div>
+        {/* 3. Wi-Fi (only when confirmed available) */}
+        {wifi.available && (
+          <div
+            className={cn(
+              'py-5 space-y-2.5',
+              showExtraServices ? 'sm:px-5' : 'sm:pl-5'
+            )}
+          >
+            <div className="flex items-center gap-2 text-[#173042]">
+              <WifiHigh
+                weight="duotone"
+                className="w-5 h-5 text-[#173042] shrink-0"
+              />
+              <h3 className="text-sm font-bold uppercase tracking-wider">
+                {ui.stay.amenities.wifi}
+              </h3>
+            </div>
 
-          <div className="space-y-1 text-xs sm:text-sm">
-            <p className="font-semibold text-[#173042]">
-              {wifi.quality || ui.stay.amenities.defaultWifiQuality}
-            </p>
-            <p className="text-[#625950]">
-              {wifi.location
-                ? /^(inside|dans|en|in|في)\s+/i.test(wifi.location) ||
+            <div className="space-y-1 text-xs sm:text-sm">
+              {wifi.quality && (
+                <p className="font-semibold text-[#173042]">
+                  {wifi.quality}
+                </p>
+              )}
+              {wifi.location && (
+                <p className="text-[#625950]">
+                  {/^(inside|dans|en|in|في)\s+/i.test(wifi.location) ||
                   wifi.location === ui.stay.amenities.defaultWifiLocation
-                  ? wifi.location
-                  : ui.stay.amenities.insidePrefix(wifi.location)
-                : ui.stay.amenities.defaultWifiLocation}
-            </p>
+                    ? wifi.location
+                    : ui.stay.amenities.insidePrefix(wifi.location)}
+                </p>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 4. Extra Services (Conditional) */}
         {showExtraServices && (

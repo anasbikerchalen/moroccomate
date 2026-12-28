@@ -23,7 +23,7 @@ import { useAppLanguage } from '../../utils/localeRouting';
 import { getShopStatus } from '../../utils/timeEngine';
 import { extractHeroPlaceTypes } from '../../utils/listingHeroAspects';
 import type { ReviewSource } from '../../types/reviews';
-import { isJemaaElFnaListing } from '../../move-around';
+import { getAvailableOriginNeighborhoods, isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 import { getPlaceUiCopy } from '../../data/placeUiI18n';
 import { StaggeredCamelSection } from './StaggeredCamelSection';
@@ -148,10 +148,17 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
     }
   }, [id, name]);
   const resolvedCityName = cityMap[city]?.name || (city ? city.charAt(0).toUpperCase() + city.slice(1) : '');
+  const resolvedCityKey = String(city || '').toLowerCase();
+  const resolvedNeighborhood = String(neighborhood || '');
   const showJemaaTransportCta = useMemo(
-    () => isJemaaElFnaListing(String(city || ''), String(neighborhood || '')),
-    [city, neighborhood]
+    () => isJemaaElFnaListing(resolvedCityKey, resolvedNeighborhood),
+    [resolvedCityKey, resolvedNeighborhood]
   );
+  const moveAroundOrigins = useMemo(() => {
+    if (!resolvedCityKey || !resolvedNeighborhood) return [];
+    return getAvailableOriginNeighborhoods(resolvedCityKey, resolvedNeighborhood);
+  }, [resolvedCityKey, resolvedNeighborhood]);
+  const showMoveAroundCta = showJemaaTransportCta || moveAroundOrigins.length > 0;
 
   const handleShare = () => {
     if (navigator.share) {
@@ -362,55 +369,65 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
   ], [isFemaleFriendly, item, tags, neighborhood]);
 
   const computedVisitorQuotes = useMemo(() => {
-    if (visitorQuotes && visitorQuotes.length > 0) return visitorQuotes;
-    return [
-      { type: 'Solo Traveler', quote: `I was skeptical but as a solo adventurer, it was so liberating. The walking pace was perfect and I felt completely comfortable chatting with the nearby vendors.`, author: "Sarah L. from UK", rating: 5 },
-      { type: 'Family with Teens', quote: `Kids actually put down their phones! The historic ruins and surrounding nature kept them engaged. Highly recommend checking it out around sunset.`, author: "Michel & Family from France", rating: 5 },
-      { type: 'Local Resident', quote: `A classic spot that is still beautiful. Avoid the premium priced taxis outside, just hike or use the public transport system nearby to save massive cash.`, author: "Amine from Morocco", rating: 4 }
-    ];
+    if (Array.isArray(visitorQuotes) && visitorQuotes.length > 0) return visitorQuotes;
+    return [];
   }, [visitorQuotes]);
 
   // JSON-LD Structured Data for Tourist Attraction
-  const activitySchema = useMemo(() => ({
-    "@context": "https://schema.org",
-    "@type": "TouristAttraction",
-    "name": name,
-    "description": description,
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": address || '',
-      "addressLocality": city,
-      "addressCountry": "MA"
-    },
-    "geo": item?.coordinates ? {
-      "@type": "GeoCoordinates",
-      "latitude": item.coordinates.lat,
-      "longitude": item.coordinates.lng
-    } : undefined,
-    "telephone": contactPhone || undefined,
-    "url": officialWebsite || ticketWebsite || googleMapsUrl || undefined,
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": googleRating,
-      "reviewCount": reviewCount
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "opens": openingHours?.split('-')[0]?.trim() || '09:00',
-      "closes": openingHours?.split('-')[1]?.trim() || '18:00'
-    },
-    "duration": `PT${durationMinutes}M`,
-    "amenityFeature": [
-      hasEnglishGuide && { "@type": "LocationFeatureSpecification", "name": "English Guide", "value": true },
-      hasFrenchGuide && { "@type": "LocationFeatureSpecification", "name": "French Guide", "value": true },
-      isKidFriendly && { "@type": "LocationFeatureSpecification", "name": "Kid Friendly", "value": true },
-      isFemaleFriendly && { "@type": "LocationFeatureSpecification", "name": "Female Friendly", "value": true },
-      isWheelchairAccessible && { "@type": "LocationFeatureSpecification", "name": "Wheelchair Accessible", "value": true },
-      isPhotographyFriendly && { "@type": "LocationFeatureSpecification", "name": "Photography Friendly", "value": true },
-      hasSunsetView && { "@type": "LocationFeatureSpecification", "name": "Sunset View", "value": true },
-      goodForRain && { "@type": "LocationFeatureSpecification", "name": "Rain Friendly", "value": true },
-    ].filter(Boolean)
-  }), [name, description, address, city, item, contactPhone, officialWebsite, ticketWebsite, googleMapsUrl, googleRating, reviewCount, openingHours, durationMinutes, hasEnglishGuide, hasFrenchGuide, isKidFriendly, isFemaleFriendly, isWheelchairAccessible, isPhotographyFriendly, hasSunsetView, goodForRain]);
+  const activitySchema = useMemo(() => {
+    const addrText = address ? String(address) : '';
+    const postalMatch = addrText ? addrText.match(/\b(\d{5})\b/) : null;
+    const postalCode = postalMatch ? postalMatch[1] : undefined;
+    const hasVerifiedRating =
+      typeof googleRating === 'number' &&
+      googleRating > 0 &&
+      typeof reviewCount === 'number' &&
+      reviewCount > 0;
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "TouristAttraction",
+      "name": name,
+      "description": description,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": addrText,
+        "addressLocality": city,
+        ...(postalCode ? { "postalCode": postalCode } : {}),
+        "addressCountry": "MA"
+      },
+      "geo": item?.coordinates ? {
+        "@type": "GeoCoordinates",
+        "latitude": item.coordinates.lat,
+        "longitude": item.coordinates.lng
+      } : undefined,
+      "telephone": contactPhone || undefined,
+      "url": officialWebsite || ticketWebsite || googleMapsUrl || undefined,
+      ...(hasVerifiedRating ? {
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": googleRating,
+          "reviewCount": reviewCount
+        }
+      } : {}),
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "opens": openingHours?.split('-')[0]?.trim() || '09:00',
+        "closes": openingHours?.split('-')[1]?.trim() || '18:00'
+      },
+      "duration": `PT${durationMinutes}M`,
+      "amenityFeature": [
+        hasEnglishGuide && { "@type": "LocationFeatureSpecification", "name": "English Guide", "value": true },
+        hasFrenchGuide && { "@type": "LocationFeatureSpecification", "name": "French Guide", "value": true },
+        isKidFriendly && { "@type": "LocationFeatureSpecification", "name": "Kid Friendly", "value": true },
+        isFemaleFriendly && { "@type": "LocationFeatureSpecification", "name": "Female Friendly", "value": true },
+        isWheelchairAccessible && { "@type": "LocationFeatureSpecification", "name": "Wheelchair Accessible", "value": true },
+        isPhotographyFriendly && { "@type": "LocationFeatureSpecification", "name": "Photography Friendly", "value": true },
+        hasSunsetView && { "@type": "LocationFeatureSpecification", "name": "Sunset View", "value": true },
+        goodForRain && { "@type": "LocationFeatureSpecification", "name": "Rain Friendly", "value": true },
+      ].filter(Boolean)
+    };
+  }, [name, description, address, city, item, contactPhone, officialWebsite, ticketWebsite, googleMapsUrl, googleRating, reviewCount, openingHours, durationMinutes, hasEnglishGuide, hasFrenchGuide, isKidFriendly, isFemaleFriendly, isWheelchairAccessible, isPhotographyFriendly, hasSunsetView, goodForRain]);
 
   return (
     <motion.div
@@ -455,11 +472,13 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
           copiedLink,
           saveLabel: 'Save to Favorites',
           savedLabel: 'Saved in Favorites',
-          moveAroundAction: showJemaaTransportCta
+          moveAroundAction: showMoveAroundCta
             ? {
                 label: 'How to Go There',
                 subtitle: 'Taxis, Ride Apps & Prices',
-                title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+                title: showJemaaTransportCta
+                  ? 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna'
+                  : `See taxi rates, ride apps & route options to ${resolvedNeighborhood || resolvedCityName}`,
                 onClick: () => setMoveAroundOpen(true),
               }
             : undefined,
@@ -727,36 +746,35 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
                 transition={{ duration: 0.2 }}
                 className="space-y-8"
               >
-                {/* Level I - Customer Review breakdown & Filterable quotes */}
-                <div className="bg-white border border-stone-100 rounded-[32px] p-6 md:p-8 shadow-sm">
-                  <div className="flex justify-between items-start mb-6 flex-wrap gap-4">
-                    <div>
-                      <h3 className="font-bold text-stone-900 text-base">Visitor Soundbites</h3>
-                      <p className="text-xs text-stone-400">What actual travelers felt during this experience</p>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="px-2 py-1 bg-[#C9A84C]/10 text-[#96700A] text-xs rounded-lg font-bold">100% Genuine</div>
-                    </div>
-                  </div>
-
-                  {/* Reviews breakdown list */}
-                  <div className="space-y-4">
-                    {computedVisitorQuotes.map((rev: any, idx: number) => (
-                      <div key={idx} className="bg-stone-50 border border-stone-100 p-4 rounded-2xl">
-                        <div className="flex items-center justify-between text-xs text-stone-400 mb-2">
-                          <span className="font-black text-stone-500 uppercase tracking-widest">{rev.type}</span>
-                          <div className="flex gap-0.5">
-                            {Array.from({ length: rev.rating || 5 }).map((_, s) => (
-                              <Star key={s} className="w-3 h-3 text-[#C9A84C] fill-[#C9A84C]" />
-                            ))}
-                          </div>
-                        </div>
-                        <p className="text-stone-600 italic text-xs leading-relaxed mb-2">"{rev.quote}"</p>
-                        <span className="text-[10px] font-bold text-stone-500">— {rev.author}</span>
+                {/* Level I - Customer Review breakdown & Filterable quotes (hidden when no verified quotes exist) */}
+                {computedVisitorQuotes.length > 0 && (
+                  <div className="bg-white border border-stone-100 rounded-[32px] p-6 md:p-8 shadow-sm">
+                    <div className="flex justify-between items-start mb-6 flex-wrap gap-4">
+                      <div>
+                        <h3 className="font-bold text-stone-900 text-base">Visitor Soundbites</h3>
+                        <p className="text-xs text-stone-400">What actual travelers felt during this experience</p>
                       </div>
-                    ))}
+                    </div>
+
+                    {/* Reviews breakdown list */}
+                    <div className="space-y-4">
+                      {computedVisitorQuotes.map((rev: any, idx: number) => (
+                        <div key={idx} className="bg-stone-50 border border-stone-100 p-4 rounded-2xl">
+                          <div className="flex items-center justify-between text-xs text-stone-400 mb-2">
+                            <span className="font-black text-stone-500 uppercase tracking-widest">{rev.type}</span>
+                            <div className="flex gap-0.5">
+                              {Array.from({ length: rev.rating || 5 }).map((_, s) => (
+                                <Star key={s} aria-hidden="true" className="w-3 h-3 text-[#C9A84C] fill-[#C9A84C]" />
+                              ))}
+                            </div>
+                          </div>
+                          <p className="text-stone-600 italic text-xs leading-relaxed mb-2">"{rev.quote}"</p>
+                          <span className="text-[10px] font-bold text-stone-500">— {rev.author}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Level M - FAQ accordion */}
                 <div className="bg-white border border-stone-100 rounded-[32px] p-6 md:p-8 shadow-sm">
@@ -1085,14 +1103,14 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
       )}
       </div>
 
-      {showJemaaTransportCta && (
+      {showMoveAroundCta && (
         <MoveAroundDrawer
           isOpen={moveAroundOpen}
           onClose={() => setMoveAroundOpen(false)}
           placeName={name}
-          cityId="marrakech"
-          cityName="Marrakech"
-          neighborhood={neighborhood || 'Jemaa el-Fna'}
+          cityId={showJemaaTransportCta ? 'marrakech' : resolvedCityKey}
+          cityName={showJemaaTransportCta ? 'Marrakech' : resolvedCityName}
+          neighborhood={resolvedNeighborhood || (showJemaaTransportCta ? 'Jemaa el-Fna' : resolvedCityName)}
           category="things-to-do"
           ctaLabel="How to Go There"
         />

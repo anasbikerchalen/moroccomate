@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, Heart, ChevronRight, MapPin, Compass, Stamp, Loader2, Scale, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +24,7 @@ import {
   PLACE_CATEGORY_LABEL,
   type PlaceUrlCategory,
 } from '../listings/placeRoutes';
-import { getListingRating } from '../listings/utils';
+import { getListingRating, isListingHiddenOrUnverified } from '../listings/utils';
 import { cityMap } from '../data/cities';
 import logoImg from '../assets/images/logo.png';
 import { getStayOwnerAnswer } from '../engine/stayAdapter';
@@ -60,6 +60,7 @@ export default function PlaceListingPage() {
     slug?: string;
     categoryOrSlug?: string;
   }>();
+  const { hash } = useLocation();
   const { t } = useTranslation();
   const { lang, navigateLang } = useLangPath();
   const [favoritesOpen, setFavoritesOpen] = useState(false);
@@ -182,6 +183,20 @@ export default function PlaceListingPage() {
     }
   }, [redirectUrl, navigateLang]);
 
+  // Scroll smoothly to hash anchors (e.g. #menu) once the listing is mounted
+  useEffect(() => {
+    if (!listing || !hash) return;
+    const id = hash.replace(/^#/, '');
+    if (!id) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [listing, hash, slug]);
+
   // Warm lazy destination chunks while idle so Back responds immediately without Transition freeze
   useEffect(() => {
     const win = window as unknown as {
@@ -216,7 +231,7 @@ export default function PlaceListingPage() {
         pricingModel?: 'fixed' | 'negotiable' | 'mixed' | 'market_price';
       }> = [];
       for (const [s, rawEntry] of index.bySlug.entries()) {
-        if (s !== slug) {
+        if (s !== slug && !isListingHiddenOrUnverified(rawEntry)) {
           const l = localizeListing(rawEntry, lang);
           const r = getListingRating(l);
           const rawPm = rawEntry?.pricingModel;
@@ -407,6 +422,8 @@ export default function PlaceListingPage() {
     });
   };
 
+  const isUnverifiedListing = isListingHiddenOrUnverified(listing);
+
   return (
     <div className="min-h-screen bg-[#F5EFE6] text-[#1F241D] flex flex-col">
       <SEO
@@ -419,6 +436,7 @@ export default function PlaceListingPage() {
         schemaData={seoBundle.schemaData}
         faq={seoBundle.faq}
         breadcrumbs={seoBundle.breadcrumbs}
+        noIndex={isUnverifiedListing}
         disableHreflang={!hasListingTranslations(listing.id)}
       />
 

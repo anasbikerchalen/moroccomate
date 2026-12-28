@@ -73,7 +73,7 @@ export const agadirEatFr: CityCategoryLangTranslations = {
       },
       {
         question: "À quelle distance se trouve le restaurant de la plage et de la Marina d'Agadir ?",
-        answer: "Situé à Hay Mohammadi (Résidence Islane GH14, N6), le restaurant se trouve à environ 5,5 km de la plage et de la Marina d'Agadir, soit ~15 minutes en voiture ou petit taxi (~60–70 MAD)."
+        answer: "Situé à Hay Mohammadi / Cité Al Mohammadi (Résidence Islane GH14, N6, Agadir 80000), le restaurant est à ~5,5 km (12–19 min) de la Corniche / Secteur Balnéaire et ~5,7 km (13–19 min) de la Marina d'Agadir — soit ~30–45 MAD en petit taxi orange au compteur en journée (~45–70 MAD après 20h00, tarif de nuit +50 %). Depuis Founty : ~7 km (15–24 min, ~35–55 MAD jour / ~55–85 MAD nuit)."
       }
     ],
     worries: [
@@ -123,6 +123,29 @@ export const agadirEatFr: CityCategoryLangTranslations = {
       "Certains clients signalent un rythme inégal les soirs très chargés."
     ],
     customStory: "Pure Passion a été fondé autour de l'amour de la gastronomie et est devenu l'une des tables les plus populaires de la Marina d'Agadir, mêlant cuisine raffinée européenne, hospitalité marocaine, vue mer et belle carte de vins et cocktails.",
+    branchNote: "Cette fiche et cette carte concernent Pure Passion à la Marina d'Agadir (Résidence N°02 M1, Complexe Marina), distinct de l'établissement de Taghazout Bay.",
+    quickFacts: [
+      { label: "Adresse / Antenne", value: "Marina d'Agadir (distinct de Taghazout Bay)" },
+      { label: "Budget moyen", value: "250–500 MAD/personne (hors cocktails & vins)" },
+      { label: "Spécialités", value: "Huîtres de Dakhla, sole, bœuf Tigre qui Pleure & Saint-Jacques" },
+      { label: "Vins & Cocktails", value: "Cocktails 90–140 MAD* · Vins 250–1 000+ MAD*" },
+      { label: "Réservation", value: "Réservez 1–2 jours avant au +212 528 84 01 20" },
+      { label: "Horaires", value: "Tous les jours 12h00–00h00 (déjeuner & dîner)" }
+    ],
+    faqs: [
+      {
+        question: "Cette carte concerne-t-elle Pure Passion Marina d'Agadir ou Taghazout Bay ?",
+        answer: "Cette carte concerne exclusivement Pure Passion à la Marina d'Agadir (Résidence N°02 M1). Les prix et suggestions de Taghazout Bay peuvent différer."
+      },
+      {
+        question: "Quel budget prévoir pour dîner chez Pure Passion Agadir ?",
+        answer: "Comptez 120–180 MAD pour les entrées, 180–260 MAD pour les poissons et viandes (pièces maturées env. 280–320 MAD*), 90–140 MAD pour les desserts et à partir d'env. 250 MAD la bouteille de vin marocain."
+      },
+      {
+        question: "Faut-il réserver chez Pure Passion Marina d'Agadir ?",
+        answer: "Oui, réservez 1 à 2 jours à l'avance pour une table face aux yachts au coucher du soleil, surtout le week-end."
+      }
+    ],
     worries: [
       {
         id: 'financial-trust',
@@ -760,6 +783,60 @@ export const agadirEatFr: CityCategoryLangTranslations = {
     cons: [
       "Politique stricte de minimum de dépense (650 MAD / ~60 € par personne).",
       "Âge requis (16+ accompagné au dîner, 21+ au bar) ; musique forte en fin de soirée."
+    ],
+    quickFacts: [
+      { label: "Minimum spend", value: "650 MAD/personne (~60 € / ~50 £) week-ends & soirées" },
+      { label: "Tenue exigée", value: "Smart-chic strict (ni shorts, ni tongs, ni sport, ni casquettes)" },
+      { label: "Âge requis", value: "16+ accompagné au dîner · 21+ espace bar/lounge" },
+      { label: "Show & DJ", value: "Tous les soirs 20h00–02h00 (dîner-spectacle & DJ)" },
+      { label: "Boissons & Bouteilles", value: "Verres/cocktails dès 100 MAD · Bouteilles dès 440 MAD" },
+      { label: "Réservation", value: "+212 661 38 02 08 ou buddhabaragadir.com" }
+    ],
+    faqs: [
+      {
+        question: "Quel est le minimum spend au Buddha-Bar Agadir ?",
+        answer: "Les week-ends et soirées spéciales prévoient un minimum de dépense de 650 MAD (~60 € / ~50 £) par personne, déductible de l'addition."
+      },
+      {
+        question: "Quelle est la tenue exigée au Buddha-Bar Agadir ?",
+        answer: "Tenue smart-chic stricte. Shorts, sandales de plage/tongs, tenues de sport et casquettes sont refusés à l'entrée."
+      },
+      {
+        question: "Quel est l'âge minimum pour le Buddha-Bar Agadir ?",
+        answer: "16 ans minimum accompagné pour le dîner et 21 ans minimum pour l'espace bar/lounge."
+      }
+    ],
+    worries: [
+      {
+        id: 'financial-trust',
+        title: "Transparence financière",
+        tag: "Minimum 650 MAD",
+        description: "Prix en MAD affichés sur la carte lounge ; confirmez lors de la réservation si le minimum de 650 MAD (~60 €) s'applique à votre table."
+      },
+      {
+        id: 'health-safety',
+        title: "Hygiène et sécurité",
+        tag: "Standards 5 étoiles",
+        description: "Installé dans l'hôtel The View Agadir avec chaîne du froid rigoureuse pour les sushis, glaçons purifiés et eau minérale en bouteille."
+      },
+      {
+        id: 'culinary-authenticity',
+        title: "Identité culinaire",
+        tag: "Pan-asiatique international",
+        description: "Propose la carte signature internationale Buddha-Bar (salade poulet, raviolis homard, sushi, robata, wok) plutôt que de la cuisine marocaine."
+      },
+      {
+        id: 'comfort-environment',
+        title: "Confort et ambiance",
+        tag: "Dress code & âge",
+        description: "Ambiance festive avec DJ jusqu'à 02h00 ; tenue smart-chic stricte et limite d'âge 16+ au dîner / 21+ au bar."
+      },
+      {
+        id: 'service-expectations',
+        title: "Service et accueil",
+        tag: "Réservez tôt",
+        description: "Service soigné et festif prisé pour les anniversaires ; confirmez la réservation par téléphone pour les soirées de spectacle."
+      }
     ]
   },
 

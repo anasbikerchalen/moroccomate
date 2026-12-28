@@ -69,7 +69,7 @@ import type { StayFitAlternative, StayFitBubbleId } from '../../types/stayFit';
 import { StayFitTriggerCard } from './stay/StayFitTriggerCard';
 import { StayFitModal, type StayFitModalStep } from './stay/StayFitModal';
 import { useConsentStore } from '../../state/consentStore';
-import { isJemaaElFnaListing } from '../../move-around';
+import { getAvailableOriginNeighborhoods, isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 import { StaggeredCamelSection } from './StaggeredCamelSection';
 
@@ -145,14 +145,17 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
     [item?.city, stay.location.city, lang]
   );
 
+  const stayCityKey = String(item?.city || stay.location.city || '').toLowerCase();
+  const stayNeighborhood = String(stay.location.neighborhood || item?.neighborhood || '');
   const showJemaaTransportCta = useMemo(
-    () =>
-      isJemaaElFnaListing(
-        String(item?.city || stay.location.city || ''),
-        String(stay.location.neighborhood || item?.neighborhood || '')
-      ),
-    [item?.city, item?.neighborhood, stay.location.city, stay.location.neighborhood]
+    () => isJemaaElFnaListing(stayCityKey, stayNeighborhood),
+    [stayCityKey, stayNeighborhood]
   );
+  const moveAroundOrigins = useMemo(() => {
+    if (!stayCityKey || !stayNeighborhood) return [];
+    return getAvailableOriginNeighborhoods(stayCityKey, stayNeighborhood);
+  }, [stayCityKey, stayNeighborhood]);
+  const showMoveAroundCta = showJemaaTransportCta || moveAroundOrigins.length > 0;
 
   const stayFaqs = useMemo(
     () =>
@@ -167,7 +170,7 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
   );
 
   const price = getStayPrice(item);
-  const priceMad = getStayPriceMad(price);
+  const priceMad = getStayPriceMad(item);
   const { primaryMad: dualMad, secondaryEur: dualEur } = useMemo(
     () => formatStayDualPrice(price, priceMad),
     [price, priceMad]
@@ -576,11 +579,13 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
           copiedLink,
           saveLabel: ui.hero.saveFavorites,
           savedLabel: ui.hero.savedFavorites,
-          moveAroundAction: showJemaaTransportCta
+          moveAroundAction: showMoveAroundCta
             ? {
                 label: 'How to Get Here',
                 subtitle: 'Taxis, Ride Apps & Prices',
-                title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+                title: showJemaaTransportCta
+                  ? 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna'
+                  : `See taxi rates, ride apps & route options to ${stayNeighborhood || localizedCityLabel}`,
                 onClick: () => setMoveAroundOpen(true),
               }
             : undefined,
@@ -974,14 +979,14 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
         onNavigateAlternative={handleNavigateAlternative}
       />
 
-      {showJemaaTransportCta && (
+      {showMoveAroundCta && (
         <MoveAroundDrawer
           isOpen={moveAroundOpen}
           onClose={() => setMoveAroundOpen(false)}
           placeName={stay.name}
-          cityId="marrakech"
-          cityName="Marrakech"
-          neighborhood={stay.location.neighborhood || 'Jemaa el-Fna'}
+          cityId={showJemaaTransportCta ? 'marrakech' : stayCityKey}
+          cityName={showJemaaTransportCta ? 'Marrakech' : stay.location.city}
+          neighborhood={stayNeighborhood || (showJemaaTransportCta ? 'Jemaa el-Fna' : stay.location.city)}
           category="stays"
           ctaLabel="How to Get to This Stay"
         />

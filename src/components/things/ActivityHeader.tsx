@@ -19,7 +19,7 @@ import { formatDuration, formatPrice, formatGroupLabel, getCityLabel } from '../
 import { useSavedStore } from '../../state/savedStore';
 import ListingHeroHeader, { type HeroFeatureChip, type HeroMetadataItem } from '../finder/ListingHeroHeader';
 import type { ReviewSource } from '../../types/reviews';
-import { isJemaaElFnaListing } from '../../move-around';
+import { getAvailableOriginNeighborhoods, isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 import { useAppLanguage } from '../../utils/localeRouting';
 import { getPlaceUiCopy, localizeDayName } from '../../data/placeUiI18n';
@@ -70,14 +70,17 @@ export const ActivityHeader: React.FC<ActivityHeaderProps> = ({
     };
   }, [isScheduleOpen]);
 
+  const activityCityKey = String(activity.city || '').toLowerCase();
+  const activityNeighborhood = String(activity.neighborhood || '');
   const showJemaaTransportCta = useMemo(
-    () =>
-      isJemaaElFnaListing(
-        String(activity.city || ''),
-        String(activity.neighborhood || '')
-      ),
-    [activity.city, activity.neighborhood]
+    () => isJemaaElFnaListing(activityCityKey, activityNeighborhood),
+    [activityCityKey, activityNeighborhood]
   );
+  const moveAroundOrigins = useMemo(() => {
+    if (!activityCityKey || !activityNeighborhood) return [];
+    return getAvailableOriginNeighborhoods(activityCityKey, activityNeighborhood);
+  }, [activityCityKey, activityNeighborhood]);
+  const showMoveAroundCta = showJemaaTransportCta || moveAroundOrigins.length > 0;
 
   const cityLabel = getCityLabel(activity.city);
   const directionsUrl =
@@ -371,25 +374,27 @@ export const ActivityHeader: React.FC<ActivityHeaderProps> = ({
           copiedLink,
           saveLabel: 'Save to Favorites',
           savedLabel: 'Saved in Favorites',
-          moveAroundAction: showJemaaTransportCta
+          moveAroundAction: showMoveAroundCta
             ? {
                 label: 'How to Go There',
                 subtitle: 'Taxis, Ride Apps & Prices',
-                title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+                title: showJemaaTransportCta
+                  ? 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna'
+                  : `See taxi rates, ride apps & route options to ${activityNeighborhood || cityLabel}`,
                 onClick: () => setMoveAroundOpen(true),
               }
             : undefined,
         }}
       />
 
-      {showJemaaTransportCta && (
+      {showMoveAroundCta && (
         <MoveAroundDrawer
           isOpen={moveAroundOpen}
           onClose={() => setMoveAroundOpen(false)}
           placeName={activity.name}
-          cityId="marrakech"
-          cityName="Marrakech"
-          neighborhood={activity.neighborhood || 'Jemaa el-Fna'}
+          cityId={showJemaaTransportCta ? 'marrakech' : activityCityKey}
+          cityName={showJemaaTransportCta ? 'Marrakech' : cityLabel}
+          neighborhood={activityNeighborhood || (showJemaaTransportCta ? 'Jemaa el-Fna' : cityLabel)}
           category="things-to-do"
           ctaLabel="How to Go There"
         />

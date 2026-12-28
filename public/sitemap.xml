@@ -846,6 +846,226 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/terms" />
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://www.moroccanmate.com/tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/tools/dirham-converter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/tools/dirham-converter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/tools/dirham-converter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/tools/dirham-converter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/tools/dirham-converter</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/dirham-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/dirham-converter" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/tools/haggle-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/tools/haggle-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/tools/haggle-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/tools/haggle-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/tools/haggle-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/haggle-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/haggle-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/tools/tipping-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/tools/tipping-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/tools/tipping-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/tools/tipping-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/tools/tipping-calculator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/tools/tipping-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/tools/tipping-calculator" />
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
   <!-- Travel Journal (Blog) -->
   <url>
     <loc>https://www.moroccanmate.com/blog</loc>
@@ -855,7 +1075,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -866,7 +1086,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -877,7 +1097,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -888,7 +1108,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -899,7 +1119,87 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog" />
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/agadir-seaview-sunset.webp</image:loc>
+      <image:title>Agadir Practical Guide: Taghazout Surf, Paradise Valley &amp; Argan Oil Prices</image:title>
+      <image:caption>Golden Atlantic light over Agadir Bay—gateway to Taghazout surf breaks and Paradise Valley.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/agadir-taghazout-paradise-valley-argan-oil-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/agadir-seaview-sunset.webp</image:loc>
+      <image:title>Agadir Pratique : Surf Taghazout, Paradise Valley &amp; Prix Huile d’Argan</image:title>
+      <image:caption>Lumière atlantique sur la baie d’Agadir, porte d’entrée de Taghazout et Paradise Valley.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/agadir-taghazout-paradise-valley-argan-oil-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/agadir-seaview-sunset.webp</image:loc>
+      <image:title>Guía de Agadir: Surf en Taghazout, Paradise Valley y Aceite de Argán</image:title>
+      <image:caption>Atardecer atlántico en la bahía de Agadir.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/agadir-taghazout-paradise-valley-argan-oil-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/agadir-seaview-sunset.webp</image:loc>
+      <image:title>Agadir Guide: Surf in Taghazout, Paradise Valley &amp; Arganöl-Preise</image:title>
+      <image:caption>Atlantiklicht über der Bucht von Agadir nahe Taghazout und Paradise Valley.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/agadir-taghazout-paradise-valley-argan-oil-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/agadir-seaview-sunset.webp</image:loc>
+      <image:title>دليل أكادير: ركوب الأمواج في تغازوت ووادي الجنة وزيت الأركان</image:title>
+      <image:caption>أجواء الغروب الأطلسي في خليج أكادير بالقرب من تغازوت ووادي الجنة.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -4903,6 +5203,326 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/sahara-dunes.webp</image:loc>
+      <image:title>Merzouga vs Zagora Desert Tours &amp; Best Day Trips from Marrakech</image:title>
+      <image:caption>Golden wind-sculpted Erg Chebbi sand dunes near Merzouga at sunset.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/merzouga-vs-zagora-marrakech-day-trips</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/sahara-dunes.webp</image:loc>
+      <image:title>Merzouga vs Zagora &amp; Meilleures Excursions depuis Marrakech</image:title>
+      <image:caption>Les dunes dorées de l’Erg Chebbi près de Merzouga au coucher du soleil.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/merzouga-vs-zagora-marrakech-day-trips</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/sahara-dunes.webp</image:loc>
+      <image:title>Merzouga vs Zagora y Mejores Excursiones desde Marrakech</image:title>
+      <image:caption>Dunas doradas de Erg Chebbi cerca de Merzouga al atardecer.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/merzouga-vs-zagora-marrakech-day-trips</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/sahara-dunes.webp</image:loc>
+      <image:title>Merzouga vs. Zagora &amp; Beste Tagesausflüge ab Marrakech</image:title>
+      <image:caption>Hohe Dünen des Erg Chebbi bei Merzouga im Abendlicht.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/merzouga-vs-zagora-marrakech-day-trips</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/sahara-dunes.webp</image:loc>
+      <image:title>مرزوقة مقابل زاكورة وأفضل الرحلات اليومية من مراكش</image:title>
+      <image:caption>كثبان عرق الشبي الذهبية بالقرب من مرزوقة وقت الغروب.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/fes-craft.webp</image:loc>
+      <image:title>Morocco Money Guide: Dirham, ATM Fees, Tipping &amp; How to Haggle</image:title>
+      <image:caption>Artisan goods and fixed-price vs negotiated stalls across traditional Moroccan markets.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/morocco-money-atm-tipping-souk-bargaining-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/fes-craft.webp</image:loc>
+      <image:title>Argent au Maroc : Dirham, Frais DAB, Pourboires &amp; Marchandage</image:title>
+      <image:caption>Artisanat et étals à prix fixe ou négociable dans les marchés marocains.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/morocco-money-atm-tipping-souk-bargaining-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/fes-craft.webp</image:loc>
+      <image:title>Dinero en Marruecos: Dírham, Cajeros, Propinas y Regateo</image:title>
+      <image:caption>Artesanía y puestos de precio fijo o negociable en mercados marroquíes.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/morocco-money-atm-tipping-souk-bargaining-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/fes-craft.webp</image:loc>
+      <image:title>Geld in Marokko: Dirham, ATM-Gebühren, Trinkgeld &amp; Handeln</image:title>
+      <image:caption>Handwerkskunst und Stände mit Fest- oder Verhandlungspreisen im Souk.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/morocco-money-atm-tipping-souk-bargaining-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/fes-craft.webp</image:loc>
+      <image:title>المال في المغرب: الدرهم ورسوم الصراف الآلي والبقشيش والمساومة</image:title>
+      <image:caption>المنتجات الحرفية والأسعار الثابتة أو القابلة للتفاوض في الأسواق المغربية.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/chefchaouen-blue.webp</image:loc>
+      <image:title>Morocco Safety, Tap Water, Dress Code, SIM Cards &amp; Outlets</image:title>
+      <image:caption>Walking respectfully through Morocco’s historic medinas with comfortable breathable layers.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/morocco-safety-solo-female-water-dress-code-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/chefchaouen-blue.webp</image:loc>
+      <image:title>Sécurité, Eau du Robinet, Tenue, SIM/eSIM &amp; Prises au Maroc</image:title>
+      <image:caption>Tenue légère et confortable pour explorer les médinas marocaines.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/morocco-safety-solo-female-water-dress-code-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/chefchaouen-blue.webp</image:loc>
+      <image:title>Seguridad, Agua del Grifo, Ropa, SIM/eSIM y Enchufes en Marruecos</image:title>
+      <image:caption>Ropa fresca y respetuosa para pasear por las medinas.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/morocco-safety-solo-female-water-dress-code-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/chefchaouen-blue.webp</image:loc>
+      <image:title>Sicherheit, Wasser, Kleidung, SIM/eSIM &amp; Steckdosen in Marokko</image:title>
+      <image:caption>Luftige, respektvolle Kleidung für Altstädte und Ausflüge.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/morocco-safety-solo-female-water-dress-code-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/chefchaouen-blue.webp</image:loc>
+      <image:title>السلامة وماء الصنبور والملابس والشرائح والقوابس في المغرب</image:title>
+      <image:caption>ملابس مريحة ومحتشمة مناسبة للتجول في المدن العتيقة.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-airport-transport.jpg</image:loc>
+      <image:title>ONCF Trains, CTM Buses &amp; Taxis in Morocco: How to Get Around</image:title>
+      <image:caption>Choosing between rail, highway coaches, petit taxis, and shared grand taxis across Morocco.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/oncf-train-ctm-bus-taxi-guide-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-airport-transport.jpg</image:loc>
+      <image:title>Trains ONCF, Bus CTM &amp; Taxis au Maroc : Guide Pratique</image:title>
+      <image:caption>Choisir entre train, autocar, petit taxi et grand taxi au Maroc.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/oncf-train-ctm-bus-taxi-guide-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-airport-transport.jpg</image:loc>
+      <image:title>Trenes ONCF, Buses CTM y Taxis en Marruecos: Cómo Moverse</image:title>
+      <image:caption>Cómo elegir entre tren, autobús y taxis en Marruecos.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/oncf-train-ctm-bus-taxi-guide-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-airport-transport.jpg</image:loc>
+      <image:title>ONCF-Züge, CTM-Busse &amp; Taxis in Marokko: Der Praxisguide</image:title>
+      <image:caption>Unterwegs mit Zug, Reisebus, Petit Taxi und Grand Taxi.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/oncf-train-ctm-bus-taxi-guide-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/marrakech-airport-transport.jpg</image:loc>
+      <image:title>قطارات ONCF وحافلات CTM والطاكسي في المغرب: دليل التنقل</image:title>
+      <image:caption>اختيار القطار أو الحافلة أو سيارات الأجرة للتنقل بين مدن المغرب.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.moroccanmate.com/blog/riad-vs-hotel-choosing-your-stay-in-morocco</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/riad-vs-hotel-choosing-your-stay-in-morocco" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/riad-vs-hotel-choosing-your-stay-in-morocco" />
@@ -4980,6 +5600,86 @@
       <image:caption>أشعة الصباح تنعكس على شرفات الأرز المنحوت داخل رياض مرمم في فاس.</image:caption>
     </image:image>
     <lastmod>2026-11-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/riad-courtyard.webp</image:loc>
+      <image:title>Hammam Etiquette, Visiting Mosques, Mint Tea &amp; Souk Hours in Morocco</image:title>
+      <image:caption>Quiet tiled courtyard hospitality after a warm afternoon bath and glass of fresh mint tea.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/blog/traditional-hammam-etiquette-mosques-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/riad-courtyard.webp</image:loc>
+      <image:title>Hammam Traditionnel, Mosquées, Thé à la Menthe &amp; Horaires des Souks</image:title>
+      <image:caption>Cour intérieure paisible et thé à la menthe après le hammam.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/blog/traditional-hammam-etiquette-mosques-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/riad-courtyard.webp</image:loc>
+      <image:title>Hammam Tradicional, Mezquitas, Té a la Menta y Horarios de Zocos</image:title>
+      <image:caption>Hospitalidad marroquí y té de menta recién hecho tras el hammam.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/blog/traditional-hammam-etiquette-mosques-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/riad-courtyard.webp</image:loc>
+      <image:title>Hammam-Etikette, Moscheen, Minztee &amp; Souk-Öffnungszeiten</image:title>
+      <image:caption>Ruhige Innenhof-Atmosphäre und frischer Minztee nach dem Hammam.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/blog/traditional-hammam-etiquette-mosques-morocco</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco" />
+    <image:image>
+      <image:loc>https://www.moroccanmate.com/images/blog/riad-courtyard.webp</image:loc>
+      <image:title>آداب الحمام التقليدي والمساجد والشاي بالنعناع وأوقات الأسواق</image:title>
+      <image:caption>أجواء الضيافة المغربية وكأس شاي بالنعناع بعد الحمام التقليدي.</image:caption>
+    </image:image>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <!-- Browse & Search Intents — agadir -->
@@ -16824,7 +17524,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -16835,7 +17535,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir/menu" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -16846,7 +17546,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -16857,7 +17557,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir/menu" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -16868,7 +17568,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -16879,7 +17579,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir/menu" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -16890,7 +17590,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -16901,7 +17601,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir/menu" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -16912,7 +17612,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -16923,58 +17623,8 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/buddha-bar-agadir/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/buddha-bar-agadir/menu" />
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/agadir/food/burger-king-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/fr/place/agadir/food/burger-king-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/es/place/agadir/food/burger-king-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/de/place/agadir/food/burger-king-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/ar/place/agadir/food/burger-king-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/burger-king-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/burger-king-unverified" />
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/agadir/food/cafe-jour-et-nuit</loc>
@@ -17935,56 +18585,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/kfc-boulevard-du-20-aout/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/kfc-boulevard-du-20-aout/menu" />
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/agadir/food/kounouz-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/fr/place/agadir/food/kounouz-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/es/place/agadir/food/kounouz-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/de/place/agadir/food/kounouz-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/ar/place/agadir/food/kounouz-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/kounouz-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/kounouz-unverified" />
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/agadir/food/la-madrague</loc>
@@ -19827,56 +20427,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/agadir/food/obleu-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/fr/place/agadir/food/obleu-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/es/place/agadir/food/obleu-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/de/place/agadir/food/obleu-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/ar/place/agadir/food/obleu-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/obleu-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/obleu-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/agadir/food/ocomptoir-marina</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/ocomptoir-marina" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/ocomptoir-marina" />
@@ -20084,6 +20634,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -20094,6 +20645,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant/menu" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -20104,6 +20656,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -20114,6 +20667,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant/menu" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -20124,6 +20678,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -20134,6 +20689,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant/menu" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -20144,6 +20700,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -20154,6 +20711,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant/menu" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -20164,6 +20722,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -20174,6 +20733,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/pure-passion-restaurant/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/pure-passion-restaurant/menu" />
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -21685,56 +22245,6 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/saykouk-rooftop/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/saykouk-rooftop/menu" />
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/fr/place/agadir/food/snack-founty-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/es/place/agadir/food/snack-founty-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/de/place/agadir/food/snack-founty-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/ar/place/agadir/food/snack-founty-unverified</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/place/agadir/food/snack-founty-unverified" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/place/agadir/food/snack-founty-unverified" />
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/agadir/food/tafarnout</loc>
@@ -24738,27 +25248,12 @@
   </url>
   <!-- Places & Menus — al_hoceima (food) -->
   <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/beach-club-tala-youssef-restaurant</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/al_hoceima/food/buena-vista-cafe</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/cafe-corniche-morro-viejo</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/al_hoceima/food/cafe-florido-hotel-villa-florido</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/cafe-panorama</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -24803,22 +25298,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/pavillon-de-plage-thara-youssef</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/pizzeria-la-mama</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-al-khozama-mercure-quemado-resort</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-camping-calabonita</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -24828,22 +25308,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-du-port</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-el-pueblo</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-jza-fish-seafood</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-marhaba</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -24854,16 +25319,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-sidi-bousaid</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/restaurant-snack-romesco</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/al_hoceima/food/snack-oualid</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -25084,11 +25539,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/asilah/food/bab-ssour-restaurant</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/asilah/food/cafe-daya</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
@@ -25097,11 +25547,6 @@
     <loc>https://www.moroccanmate.com/place/asilah/food/cafe-daya/menu</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/asilah/food/cafe-daymoun</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/asilah/food/casa-garcia</loc>
@@ -25154,27 +25599,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/asilah/food/restaurant-le-collier-de-la-mediterranee</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/asilah/food/restaurant-oceano-casa-pepe</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/asilah/food/restaurant-seville</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/asilah/food/snack-moulay</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/asilah/food/the-blue-door-cafe</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -25561,11 +25991,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/casablanca/food/le-petit-rocher</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/casablanca/food/le-pilotis</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
@@ -25577,11 +26002,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/casablanca/food/le-relais-de-paris</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/casablanca/food/le-rouget-de-lisle</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
@@ -25636,11 +26056,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/casablanca/food/nkoa</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/casablanca/food/olive-terrasse</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
@@ -25662,10 +26077,12 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/casablanca/food/ricks-cafe</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/casablanca/food/ricks-cafe/menu</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -27386,11 +27803,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/chefchaouen/food/auberge-dardara</loc>
-    <lastmod>2026-12-11</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/chefchaouen/food/beldi-bab-ssour</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
@@ -27434,16 +27846,6 @@
     <loc>https://www.moroccanmate.com/place/chefchaouen/food/fornaccio/menu</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/chefchaouen/food/lecheria-venezia</loc>
-    <lastmod>2026-12-11</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/chefchaouen/food/pizzeria-mandala</loc>
-    <lastmod>2026-12-11</lastmod>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/chefchaouen/food/restaurant-aladdin</loc>
@@ -29102,11 +29504,6 @@
   </url>
   <!-- Places & Menus — dakhla (food) -->
   <url>
-    <loc>https://www.moroccanmate.com/place/dakhla/food/beaux-arts-dakhla</loc>
-    <lastmod>2026-12-11</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/dakhla/food/cafe-resto-samarkand</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.7</priority>
@@ -29496,11 +29893,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/el_jadida/food/le-prive-lounge-house</loc>
-    <lastmod>2026-12-11</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/el_jadida/food/locean-cafe-restaurant</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
@@ -29881,11 +30273,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/essaouira/food/ocean-vagabond</loc>
-    <lastmod>2026-12-11</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/essaouira/food/one-love-cafe</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
@@ -32292,7 +32679,13 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/marrakech/food/cafe-clock</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/place/marrakech/food/cafe-clock/menu</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/marrakech/food/cafe-des-epices</loc>
@@ -32332,10 +32725,12 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/marrakech/food/dar-yacout</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/marrakech/food/dar-yacout/menu</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -35962,11 +36357,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/meknes/food/la-maison-du-ble</loc>
-    <lastmod>2026-01-01</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/meknes/food/las-d-lys</loc>
     <lastmod>2026-11-01</lastmod>
     <priority>0.7</priority>
@@ -36385,11 +36775,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/merzouga/food/faran-blal</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/merzouga/food/kanz-erremal-restaurant</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
@@ -36440,16 +36825,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/merzouga/food/restaurant-tifawt</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/merzouga/food/restaurant-tifawt/menu</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/merzouga/food/restaurant-zafa</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
@@ -36471,16 +36846,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/merzouga/food/snack-milano/menu</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/merzouga/food/snack-mustapha</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/merzouga/food/snack-mustapha/menu</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
   </url>
@@ -36874,11 +37239,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/chez-dimitri</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/dar-chamaa-restaurant</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
@@ -36905,16 +37265,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/il-postino-ouarzazate/menu</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/jardin-des-aromes</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/jardin-des-aromes/menu</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
   </url>
@@ -36989,11 +37339,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/le-relais-de-saint-exupery</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/out-of-africa-le-temple-des-arts</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
@@ -37032,11 +37377,6 @@
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-3-thes/menu</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-bagdad-cafe</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-cesar</loc>
@@ -37079,16 +37419,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-letoile-du-sud</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-oasis</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-phoenix</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
@@ -37097,11 +37427,6 @@
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-phoenix/menu</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-riad-ksar-ighnda</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/ouarzazate/food/restaurant-sabrine</loc>
@@ -38306,11 +38631,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/saidia/food/la-kasbah</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/saidia/food/la-table-du-green-teelal</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
   </url>
@@ -40723,22 +41043,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/taroudant_tafraoute/food/le-palais-salam-restaurant</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/taroudant_tafraoute/food/letoile-du-sud</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/taroudant_tafraoute/food/maison-tissaline</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/taroudant_tafraoute/food/restaurant-al-hassan</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
   </url>
@@ -40908,11 +41218,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/tetouan_martil/food/boras-sfenj-chez-abdessalam</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/tetouan_martil/food/burger-king-marjane-tetouan</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
@@ -40929,11 +41234,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/tetouan_martil/food/cafeteria-patisserie-achraf</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/tetouan_martil/food/dar-el-kasbah-la-terrasse</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
   </url>
@@ -40983,16 +41283,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.moroccanmate.com/place/tetouan_martil/food/restaurant-chez-fouad</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/tetouan_martil/food/restaurant-morisco</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.moroccanmate.com/place/tetouan_martil/food/restaurant-restinga</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
@@ -41004,11 +41294,6 @@
   </url>
   <url>
     <loc>https://www.moroccanmate.com/place/tetouan_martil/food/riad-el-reducto-restaurant</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.moroccanmate.com/place/tetouan_martil/food/talib-muhammad-restaurant</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.7</priority>
   </url>

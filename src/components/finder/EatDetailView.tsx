@@ -26,7 +26,7 @@ import { useParameterStore } from '../../state/parameterStore';
 import { useExploreStore } from '../../state/exploreStore';
 import { listingsRegistry } from '../../listings';
 import { cityMap } from '../../data/cities';
-import { getListingRating } from '../../listings/utils';
+import { getListingRating, isListingHiddenOrUnverified } from '../../listings/utils';
 import CamelRating from './CamelRating';
 import TagTooltip from './TagTooltip';
 import { getEatWeeklySchedule } from '../../utils/timeEngine';
@@ -43,12 +43,13 @@ import {
   getWalkingDistancePlaces,
 } from '../../engine/proximityEngine';
 import { getCityCenter } from '../../engine/stayAdapter';
-import { getPlaceSlugById, buildPlaceUrl } from '../../listings/placeRoutes';
+import { getPlaceIndex, getPlaceSlugById, buildPlaceUrl } from '../../listings/placeRoutes';
 import InteractiveRestaurantMenu from '../menu/InteractiveRestaurantMenu';
 import WorriesSection from '../worries/WorriesSection';
 import { resolveEatWorries } from '../../utils/eatWorriesResolver';
 import PlaceReviewsSection from '../reviews/PlaceReviewsSection';
 import PlaceFAQSection from '../common/PlaceFAQSection';
+import { PlaceHighlightsPanel } from '../common/PlaceHighlightsPanel';
 import { buildPlaceFaqs } from '../../data/seo/faqEngine';
 import ListingHeroHeader, { WhatsAppIcon, type HeroFeatureChip, type HeroMetadataItem } from './ListingHeroHeader';
 import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSectionNavigator';
@@ -71,7 +72,7 @@ import {
   localizeDayName,
 } from '../../data/placeUiI18n';
 import { localizeListing } from '../../listings/translations';
-import { isJemaaElFnaListing } from '../../move-around';
+import { getAvailableOriginNeighborhoods, isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 import { StaggeredCamelSection } from './StaggeredCamelSection';
 
@@ -202,6 +203,11 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
     () => isJemaaElFnaListing(cityKey, resolvedNeighborhood),
     [cityKey, resolvedNeighborhood]
   );
+  const moveAroundOrigins = useMemo(() => {
+    if (!cityKey || !resolvedNeighborhood) return [];
+    return getAvailableOriginNeighborhoods(cityKey, resolvedNeighborhood);
+  }, [cityKey, resolvedNeighborhood]);
+  const showMoveAroundCta = showJemaaTransportCta || moveAroundOrigins.length > 0;
 
   // Price tier symbol ($ / $$ / $$$) & normalized MAD price metrics
   const priceTier = useMemo(() => {
@@ -397,12 +403,13 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
     return [];
   }, [bestDishes]);
 
-  // Peer Eat Listings from Registry (bottom section)
+  // Peer Eat Listings from flattened place index (bottom section), excluding unverified/hidden entries
   const peerListings = useMemo(() => {
-    const registryKey = `${cityKey}-eat`;
-    const cityList = listingsRegistry[registryKey] || [];
-    return cityList
-      .filter((l: any) => l.id !== id)
+    const index = getPlaceIndex(cityKey, 'food');
+    const flattened = Array.from(index.bySlug.values());
+    const sourceList = flattened.length > 0 ? flattened : (listingsRegistry[`${cityKey}-eat`] || []);
+    return sourceList
+      .filter((l: any) => l && l.id !== id && !isListingHiddenOrUnverified(l))
       .slice(0, 4);
   }, [cityKey, id]);
 
@@ -712,11 +719,11 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
           copiedLink,
           saveLabel: ui.hero.saveFavorites,
           savedLabel: ui.hero.savedFavorites,
-          moveAroundAction: showJemaaTransportCta
+          moveAroundAction: showMoveAroundCta
             ? {
                 label: 'How to Get Here',
                 subtitle: 'Taxis, Ride Apps & Prices',
-                title: 'See taxi rates, ride apps & drop-off gates to Jemaa el-Fna',
+                title: `See taxi rates, ride apps & routes to ${resolvedNeighborhood || cityLabel}`,
                 onClick: () => setMoveAroundOpen(true),
               }
             : undefined,
@@ -1029,26 +1036,35 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
         )}
 
 
+        <PlaceHighlightsPanel
+          branchNote={item.branchNote || item.ui?.branchNote}
+          quickFacts={item.quickFacts || item.ui?.quickFacts}
+          culturalSchedule={item.culturalSchedule || item.ui?.culturalSchedule}
+          lang={lang}
+        />
+
         {/* ───────────────────────────────────────────────────────────
             4. VERIFIED MENU & TASTING SELECTION (WITH HIGHLY RECOMMENDED PLATES)
         ─────────────────────────────────────────────────────────── */}
-        <InteractiveRestaurantMenu
-          menu={item.menu || item.ui?.menu}
-          restaurantId={id}
-          restaurantName={name}
-          city={localizedCityLabel}
-          primaryCuisine={localizedCuisine}
-          highlightedDishes={finalBestDishes}
-          reservationContact={reservationContact}
-          whatsappNumber={whatsappNumber}
-          bookingUrl={bookingUrl}
-          website={cleanWebsite || ''}
-          googleMapsUrl={googleMapsUrl}
-          bestTimeToVisit={bestTimeToVisit}
-          averageWaitMinutes={averageWaitMinutes}
-          paymentMethods={paymentMethods}
-          directionsUrl={directionsUrl}
-        />
+        <div id="menu" className="scroll-mt-20">
+          <InteractiveRestaurantMenu
+            menu={item.menu || item.ui?.menu}
+            restaurantId={id}
+            restaurantName={name}
+            city={localizedCityLabel}
+            primaryCuisine={localizedCuisine}
+            highlightedDishes={finalBestDishes}
+            reservationContact={reservationContact}
+            whatsappNumber={whatsappNumber}
+            bookingUrl={bookingUrl}
+            website={cleanWebsite || ''}
+            googleMapsUrl={googleMapsUrl}
+            bestTimeToVisit={bestTimeToVisit}
+            averageWaitMinutes={averageWaitMinutes}
+            paymentMethods={paymentMethods}
+            directionsUrl={directionsUrl}
+          />
+        </div>
 
         {/* ───────────────────────────────────────────────────────────
             5. LOGISTICS & OPERATIONAL DETAILS (STAGGERED WITH CAMEL GUIDES)
@@ -1554,14 +1570,14 @@ export default function EatDetailView({ item, onBack }: EatDetailViewProps) {
         )}
       </AnimatePresence>
 
-      {showJemaaTransportCta && (
+      {showMoveAroundCta && (
         <MoveAroundDrawer
           isOpen={moveAroundOpen}
           onClose={() => setMoveAroundOpen(false)}
           placeName={name}
-          cityId="marrakech"
-          cityName="Marrakech"
-          neighborhood={resolvedNeighborhood || 'Jemaa el-Fna'}
+          cityId={showJemaaTransportCta ? 'marrakech' : cityKey}
+          cityName={showJemaaTransportCta ? 'Marrakech' : cityLabel}
+          neighborhood={resolvedNeighborhood || (showJemaaTransportCta ? 'Jemaa el-Fna' : cityLabel)}
           category="eats"
           ctaLabel="How to Get to This Place"
         />

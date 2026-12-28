@@ -1,6 +1,6 @@
 import type { AppLanguage } from '../../utils/localeRouting';
 
-export type BlogDesk = 'food' | 'stays' | 'craft' | 'routes' | 'transport' | 'etiquette';
+export type BlogDesk = 'guides' | 'food' | 'stays' | 'craft' | 'routes' | 'transport' | 'etiquette';
 
 export type BlogImageKey =
   | 'marrakech-courtyard'
@@ -44,6 +44,7 @@ export type InlineSegment =
   | { type: 'strong'; text: string }
   | { type: 'place'; label: string; ref: PlaceRef }
   | { type: 'blog'; label: string; slug: string }
+  | { type: 'link'; label: string; to: string }
   | {
       type: 'finder';
       label: string;

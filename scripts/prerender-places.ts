@@ -108,6 +108,8 @@ function renderInlineSegments(
           return renderPlaceLink(seg.ref, seg.label, lang, safeHref);
         case 'blog':
           return `<a href="${esc(safeHref(`/blog/${seg.slug}`))}" style="color:#C85A32;text-decoration:underline;">${esc(seg.label)}</a>`;
+        case 'link':
+          return `<a href="${esc(safeHref(seg.to))}" style="color:#5E6D3B;font-weight:600;text-decoration:underline;">${esc(seg.label)}</a>`;
         case 'finder':
           return `<a href="${esc(safeHref(`/finder/${seg.city}/${seg.category}`))}" style="color:#C85A32;text-decoration:underline;">${esc(seg.label)}</a>`;
         default:
@@ -1266,6 +1268,45 @@ for (const page of pages) {
       `</div>`;
   } else if (page.basePath.startsWith('/place/') && page.basePath.endsWith('/menu')) {
     const m = page.meta || {};
+    const estTag =
+      lang === 'fr' ? 'estimé' : lang === 'es' ? 'estimado' : lang === 'de' ? 'ca.' : lang === 'ar' ? 'تقديري' : 'est.';
+    const highlightsHtml = (() => {
+      const bNote = m.branchNote
+        ? `<div style="margin:16px 0;padding:12px 16px;border-radius:10px;background:#FFFBEB;border:1px solid #F3D999;font-size:13px;color:#5A4110;"><strong>${esc(lang === 'fr' ? 'Note d’emplacement' : lang === 'es' ? 'Nota de ubicación' : lang === 'de' ? 'Standort-Hinweis' : lang === 'ar' ? 'ملاحظة الموقع' : 'Location Note')}:</strong> ${esc(m.branchNote)}</div>`
+        : '';
+      const qFacts =
+        m.quickFacts && m.quickFacts.length > 0
+          ? `<section style="margin:18px 0;padding:14px 16px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;"><h2 style="font-size:16px;font-weight:700;color:#173042;margin:0 0 10px;">${esc(lang === 'fr' ? 'En bref : Prix, Tenue & Règles' : lang === 'es' ? 'En resumen: Precios, Vestimenta y Normas' : lang === 'de' ? 'Auf einen Blick: Preise, Dresscode & Regeln' : lang === 'ar' ? 'نظرة سريعة: الأسعار والزي وشروط الدخول' : 'At a Glance: Prices, Dress Code & Rules')}</h2><dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">${m.quickFacts
+              .map(
+                (f) =>
+                  `<div style="padding:8px 10px;border-radius:8px;background:#FAF7F2;border:1px solid #EFE7DA;"><dt style="font-size:11px;font-weight:700;text-transform:uppercase;color:#8A6D1F;">${esc(f.label)}</dt><dd style="margin:3px 0 0;font-size:13px;color:#1F241D;line-height:1.45;">${esc(f.value)}</dd></div>`
+              )
+              .join('')}</dl></section>`
+          : '';
+      const cSched =
+        m.culturalSchedule && m.culturalSchedule.length > 0
+          ? `<section style="margin:18px 0;padding:14px 16px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;"><h2 style="font-size:16px;font-weight:700;color:#173042;margin:0 0 10px;">${esc(lang === 'fr' ? 'Programme Culturel & Musique Live' : lang === 'es' ? 'Agenda Cultural y Música en Vivo' : lang === 'de' ? 'Kultur- & Live-Musik-Programm' : lang === 'ar' ? 'البرنامج الثقافي والموسيقى الحية' : 'Weekly Cultural & Live Music Schedule')}</h2><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="border-bottom:1px solid #E9D8C8;text-align:left;font-size:11px;text-transform:uppercase;color:#71685F;"><th style="padding:6px 8px;">Day</th><th style="padding:6px 8px;">Time</th><th style="padding:6px 8px;">Event</th><th style="padding:6px 8px;">Entry</th><th style="padding:6px 8px;">Language</th></tr></thead><tbody>${m.culturalSchedule
+              .map(
+                (row) =>
+                  `<tr style="border-bottom:1px solid #F3ECE1;"><td style="padding:7px 8px;font-weight:700;color:#173042;">${esc(row.day)}</td><td style="padding:7px 8px;color:#5E6D3B;">${esc(row.time)}</td><td style="padding:7px 8px;"><strong>${esc(row.event)}</strong>${row.note ? `<div style="font-size:11px;color:#66757D;">${esc(row.note)}</div>` : ''}</td><td style="padding:7px 8px;color:#8A6D1F;font-weight:600;">${esc(row.price || '—')}</td><td style="padding:7px 8px;">${esc(row.language || '—')}</td></tr>`
+              )
+              .join('')}</tbody></table></div></section>`
+          : '';
+      return bNote + qFacts + cSched;
+    })();
+    const verifiedDateLine = m.lastUpdatedDisplay
+      ? `<p style="margin:6px 0 12px;font-size:12px;font-weight:700;color:#065F46;">${esc(
+          lang === 'fr'
+            ? `Prix et horaires vérifiés : ${m.lastUpdatedDisplay}`
+            : lang === 'es'
+              ? `Precios y horarios verificados: ${m.lastUpdatedDisplay}`
+              : lang === 'de'
+                ? `Preise & Zeiten geprüft: ${m.lastUpdatedDisplay}`
+                : lang === 'ar'
+                  ? `تم التحقق من الأسعار والمواعيد: ${m.lastUpdatedDisplay}`
+                  : `Prices & hours verified: ${m.lastUpdatedDisplay}`
+        )}</p>`
+      : '';
     const sectionsHtml =
       m.menuSections && m.menuSections.length > 0
         ? m.menuSections
@@ -1280,7 +1321,7 @@ for (const page of pages) {
                     (it) =>
                       `<li style="display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid #F3ECE1;font-size:14px;">` +
                       `<div><span style="font-weight:600;color:#173042;">${esc(it.name)}</span>${it.description ? `<p style="margin:3px 0 0;font-size:12px;color:#66757D;">${esc(it.description)}</p>` : ''}</div>` +
-                      `<strong style="color:#8A6D1F;white-space:nowrap;">${it.price > 0 ? `${it.price} MAD` : ''}</strong>` +
+                      `<strong style="color:#8A6D1F;white-space:nowrap;">${it.price > 0 ? `${it.price} MAD${it.isEstimated ? ` <span style="font-size:11px;font-weight:600;color:#92400E;">(${esc(estTag)})</span>` : ''}` : ''}</strong>` +
                       `</li>`
                   )
                   .join('') +
@@ -1289,9 +1330,19 @@ for (const page of pages) {
             .join('')
         : '';
 
+    const menuPhotosLabel =
+      lang === 'fr'
+        ? `Photos de la carte (${m.menuPhotos?.length || 0})`
+        : lang === 'es'
+          ? `Fotos de la carta (${m.menuPhotos?.length || 0})`
+          : lang === 'de'
+            ? `Speisekarten-Fotos (${m.menuPhotos?.length || 0})`
+            : lang === 'ar'
+              ? `صور القائمة (${m.menuPhotos?.length || 0})`
+              : `Printed Menu Photos (${m.menuPhotos?.length || 0})`;
     const menuPhotosHtml =
       m.menuPhotos && m.menuPhotos.length > 0
-        ? `<section style="margin:28px 0;" aria-label="Menu Photos"><h2 style="font-size:18px;font-weight:700;color:#173042;margin:0 0 12px;">Printed Menu Photos (${m.menuPhotos.length})</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">${m.menuPhotos
+        ? `<section style="margin:28px 0;" aria-label="${esc(menuPhotosLabel)}"><h2 style="font-size:18px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(menuPhotosLabel)}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">${m.menuPhotos
             .map(
               (p) =>
                 `<figure style="margin:0;border:1px solid #E9D8C8;border-radius:12px;overflow:hidden;background:#fff;">` +
@@ -1318,8 +1369,9 @@ for (const page of pages) {
       (m.rating ? `<span style="font-weight:700;color:#B45309;">★ ${m.rating}${m.reviewCount ? ` (${m.reviewCount} ${esc(ui.reviewsWord)})` : ''}</span>` : '') +
       (m.priceRangeText ? `<span style="font-weight:700;color:#29231F;">💰 ${esc(m.priceRangeText)}</span>` : '') +
       (m.openingHours ? `<span>🕒 ${esc(m.openingHours)}</span>` : '') +
-      `</div></header>` +
+      `</div>${verifiedDateLine}</header>` +
       `<p style="font-size:16px;line-height:1.65;color:#374151;border-top:1px solid #E9D8C8;padding-top:16px;">${esc(page.description)}</p>` +
+      highlightsHtml +
       (m.menuSummary && m.menuSummary.dishCount > 0
         ? `<p style="font-size:14px;line-height:1.65;color:#44382C;margin:0 0 18px;padding:12px 16px;border-radius:10px;background:#FFFDF9;border:1px solid #E9D8C8;">${esc(
             lang === 'fr'
@@ -1385,9 +1437,19 @@ for (const page of pages) {
           `</section>`
         : '';
 
+    const inlineMenuPhotosLabel =
+      lang === 'fr'
+        ? `Photos originales de la carte (${m.menuPhotos?.length || 0})`
+        : lang === 'es'
+          ? `Fotos originales de la carta (${m.menuPhotos?.length || 0})`
+          : lang === 'de'
+            ? `Original-Speisekarten-Fotos (${m.menuPhotos?.length || 0})`
+            : lang === 'ar'
+              ? `صور القائمة الأصلية (${m.menuPhotos?.length || 0})`
+              : `Original Menu Photos (${m.menuPhotos?.length || 0})`;
     const inlineMenuPhotosHtml =
       m.menuPhotos && m.menuPhotos.length > 0
-        ? `<section style="margin:24px 0;" aria-label="Menu Photos"><h3 style="font-size:16px;font-weight:700;color:#173042;margin:0 0 10px;">Original Menu Photos (${m.menuPhotos.length})</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">${m.menuPhotos
+        ? `<section style="margin:24px 0;" aria-label="${esc(inlineMenuPhotosLabel)}"><h3 style="font-size:16px;font-weight:700;color:#173042;margin:0 0 10px;">${esc(inlineMenuPhotosLabel)}</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">${m.menuPhotos
             .map(
               (p) =>
                 `<figure style="margin:0;border:1px solid #E9D8C8;border-radius:10px;overflow:hidden;background:#fff;">` +
@@ -1398,9 +1460,59 @@ for (const page of pages) {
             .join('')}</div></section>`
         : '';
 
+    const estPlaceTag =
+      lang === 'fr' ? 'estimé' : lang === 'es' ? 'estimado' : lang === 'de' ? 'ca.' : lang === 'ar' ? 'تقديري' : 'est.';
+    const placeHighlightsHtml = (() => {
+      const bNote = m.branchNote
+        ? `<div style="margin:18px 0;padding:12px 16px;border-radius:10px;background:#FFFBEB;border:1px solid #F3D999;font-size:13px;color:#5A4110;"><strong>${esc(lang === 'fr' ? 'Note d’emplacement' : lang === 'es' ? 'Nota de ubicación' : lang === 'de' ? 'Standort-Hinweis' : lang === 'ar' ? 'ملاحظة الموقع' : 'Location Note')}:</strong> ${esc(m.branchNote)}</div>`
+        : '';
+      const qFacts =
+        m.quickFacts && m.quickFacts.length > 0
+          ? `<section style="margin:22px 0;padding:16px 18px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;"><h2 style="font-size:17px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(lang === 'fr' ? 'En bref : Prix, Tenue & Règles' : lang === 'es' ? 'En resumen: Precios, Vestimenta y Normas' : lang === 'de' ? 'Auf einen Blick: Preise, Dresscode & Regeln' : lang === 'ar' ? 'نظرة سريعة: الأسعار والزي وشروط الدخول' : 'At a Glance: Prices, Dress Code & Rules')}</h2><dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">${m.quickFacts
+              .map(
+                (f) =>
+                  `<div style="padding:10px 12px;border-radius:8px;background:#FAF7F2;border:1px solid #EFE7DA;"><dt style="font-size:11px;font-weight:700;text-transform:uppercase;color:#8A6D1F;">${esc(f.label)}</dt><dd style="margin:3px 0 0;font-size:13px;color:#1F241D;line-height:1.45;">${esc(f.value)}</dd></div>`
+              )
+              .join('')}</dl></section>`
+          : '';
+      const schedCols =
+        lang === 'fr'
+          ? ['Jour', 'Horaire', 'Événement', 'Entrée', 'Langue']
+          : lang === 'es'
+            ? ['Día', 'Horario', 'Evento', 'Entrada', 'Idioma']
+            : lang === 'de'
+              ? ['Tag', 'Zeit', 'Programm', 'Eintritt', 'Sprache']
+              : lang === 'ar'
+                ? ['اليوم', 'الوقت', 'الفعالية', 'الدخول', 'اللغة']
+                : ['Day', 'Time', 'Event', 'Entry', 'Language'];
+      const cSched =
+        m.culturalSchedule && m.culturalSchedule.length > 0
+          ? `<section style="margin:22px 0;padding:16px 18px;border:1px solid #E9D8C8;border-radius:12px;background:#FFFDF9;"><h2 style="font-size:17px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(lang === 'fr' ? 'Programme Culturel & Musique Live' : lang === 'es' ? 'Agenda Cultural y Música en Vivo' : lang === 'de' ? 'Kultur- & Live-Musik-Programm' : lang === 'ar' ? 'البرنامج الثقافي والموسيقى الحية' : 'Weekly Cultural & Live Music Schedule')}</h2><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="border-bottom:1px solid #E9D8C8;text-align:left;font-size:11px;text-transform:uppercase;color:#71685F;">${schedCols.map((col) => `<th style="padding:6px 8px;">${esc(col)}</th>`).join('')}</tr></thead><tbody>${m.culturalSchedule
+              .map(
+                (row) =>
+                  `<tr style="border-bottom:1px solid #F3ECE1;"><td style="padding:8px;font-weight:700;color:#173042;">${esc(row.day)}</td><td style="padding:8px;color:#5E6D3B;">${esc(row.time)}</td><td style="padding:8px;"><strong>${esc(row.event)}</strong>${row.note ? `<div style="font-size:11px;color:#66757D;">${esc(row.note)}</div>` : ''}</td><td style="padding:8px;color:#8A6D1F;font-weight:600;">${esc(row.price || '—')}</td><td style="padding:8px;">${esc(row.language || '—')}</td></tr>`
+              )
+              .join('')}</tbody></table></div></section>`
+          : '';
+      return bNote + qFacts + cSched;
+    })();
     const inlineMenuHtml =
       (m.menuSections && m.menuSections.length > 0) || inlineMenuPhotosHtml
-        ? `<section style="margin:28px 0;"><h2 style="font-size:22px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(ui.menuHeading)}</h2>` +
+        ? placeHighlightsHtml +
+          `<section style="margin:28px 0;"><h2 style="font-size:22px;font-weight:700;color:#173042;margin:0 0 8px;">${esc(ui.menuHeading)}</h2>` +
+          (m.lastUpdatedDisplay
+            ? `<p style="margin:0 0 12px;font-size:12px;font-weight:700;color:#065F46;">${esc(
+                lang === 'fr'
+                  ? `Prix et horaires vérifiés : ${m.lastUpdatedDisplay}`
+                  : lang === 'es'
+                    ? `Precios y horarios verificados: ${m.lastUpdatedDisplay}`
+                    : lang === 'de'
+                      ? `Preise & Zeiten geprüft: ${m.lastUpdatedDisplay}`
+                      : lang === 'ar'
+                        ? `تم التحقق من الأسعار والمواعيد: ${m.lastUpdatedDisplay}`
+                        : `Prices & hours verified: ${m.lastUpdatedDisplay}`
+              )}</p>`
+            : '') +
           (m.menuSections || [])
             .map(
               (sec) =>
@@ -1413,7 +1525,7 @@ for (const page of pages) {
                     (it) =>
                       `<li style="display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid #F7F1E8;font-size:14px;">` +
                       `<div><span style="font-weight:600;color:#173042;">${esc(it.name)}</span>${it.description ? `<p style="margin:2px 0 0;font-size:12px;color:#66757D;">${esc(it.description)}</p>` : ''}</div>` +
-                      `<strong style="color:#8A6D1F;white-space:nowrap;">${it.price > 0 ? `${it.price} MAD` : ''}</strong>` +
+                      `<strong style="color:#8A6D1F;white-space:nowrap;">${it.price > 0 ? `${it.price} MAD${it.isEstimated ? ` <span style="font-size:11px;font-weight:600;color:#92400E;">(${esc(estPlaceTag)})</span>` : ''}` : ''}</strong>` +
                       `</li>`
                   )
                   .join('') +
@@ -1422,7 +1534,7 @@ for (const page of pages) {
             .join('') +
           inlineMenuPhotosHtml +
           `</section>`
-        : '';
+        : placeHighlightsHtml;
 
     const nearbyHtml =
       m.nearbyDistances && m.nearbyDistances.length > 0
@@ -1437,9 +1549,19 @@ for (const page of pages) {
             .join('')}</ul></section>`
         : '';
 
+    const reviewsHeading =
+      lang === 'fr'
+        ? `Avis sur ${page.h1}`
+        : lang === 'es'
+          ? `Reseñas de ${page.h1}`
+          : lang === 'de'
+            ? `Bewertungen zu ${page.h1}`
+            : lang === 'ar'
+              ? `تقييمات ${page.h1}`
+              : `${page.h1} Reviews`;
     const sampleReviewsHtml =
       m.sampleReviews && m.sampleReviews.length > 0
-        ? `<section style="margin:24px 0;"><h2 style="font-size:20px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(page.h1)} Reviews</h2><div style="display:grid;gap:10px;">${m.sampleReviews
+        ? `<section style="margin:24px 0;"><h2 style="font-size:20px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(reviewsHeading)}</h2><div style="display:grid;gap:10px;">${m.sampleReviews
             .map(
               (r) =>
                 `<article style="padding:12px 14px;border:1px solid #E9D8C8;border-radius:10px;background:#fff;font-size:13px;">` +
@@ -1666,9 +1788,19 @@ for (const page of pages) {
         ? `<div style="margin:20px 0;padding:14px 18px;border-radius:12px;background:#FFFDF9;border-left:4px solid #C9A84C;border:1px solid #E9D8C8;"><h4 style="margin:0 0 4px;font-size:13px;font-weight:700;color:#8A6D1F;text-transform:uppercase;">${esc(ui.whatToKnowHeading)}</h4><p style="margin:0;font-size:14px;color:#29231F;line-height:1.5;">${m.requirements.map((r) => esc(r)).join(' • ')}</p></div>`
         : '';
 
+    const thingsReviewsHeading =
+      lang === 'fr'
+        ? `Avis sur ${page.h1}`
+        : lang === 'es'
+          ? `Reseñas de ${page.h1}`
+          : lang === 'de'
+            ? `Bewertungen zu ${page.h1}`
+            : lang === 'ar'
+              ? `تقييمات ${page.h1}`
+              : `${page.h1} Reviews`;
     const thingsSampleReviewsHtml =
       m.sampleReviews && m.sampleReviews.length > 0
-        ? `<section style="margin:24px 0;"><h2 style="font-size:20px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(page.h1)} Reviews</h2><div style="display:grid;gap:10px;">${m.sampleReviews
+        ? `<section style="margin:24px 0;"><h2 style="font-size:20px;font-weight:700;color:#173042;margin:0 0 12px;">${esc(thingsReviewsHeading)}</h2><div style="display:grid;gap:10px;">${m.sampleReviews
             .map(
               (r) =>
                 `<article style="padding:12px 14px;border:1px solid #E9D8C8;border-radius:10px;background:#fff;font-size:13px;">` +
@@ -1721,6 +1853,58 @@ for (const page of pages) {
       page.meta?.homepageCities || [],
       safeHref
     );
+  } else if (page.basePath === '/tools' && page.meta?.toolsHub) {
+    const th = page.meta.toolsHub;
+    const cardsHtml = th.tools
+      .map(
+        (t) =>
+          `<li style="padding:16px;border:1px solid #E6DCCB;border-radius:14px;background:#FFFDF9;">` +
+          `<div style="font-size:11px;font-weight:700;color:#B77431;margin-bottom:4px;">${esc(t.kicker)}</div>` +
+          `<a href="${esc(t.url)}" style="font-size:18px;font-weight:700;color:#1F241D;text-decoration:none;">${esc(t.title)}</a>` +
+          `<p style="margin:6px 0 0;font-size:14px;color:#615B52;line-height:1.5;">${esc(t.summary)}</p></li>`
+      )
+      .join('');
+    const faqHtml = (page.faq || [])
+      .map((f) => `<div style="padding:12px 0;border-bottom:1px solid #E6DCCB;"><h3 style="margin:0;font-size:16px;color:#1F241D;">${esc(f.question)}</h3><p style="margin:6px 0 0;font-size:14px;color:#615B52;line-height:1.55;">${esc(f.answer)}</p></div>`)
+      .join('');
+    preContent =
+      `<main dir="${dir}" style="max-width:960px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#1F241D;">` +
+      `<h1 style="font-size:32px;margin:0 0 10px;">${esc(page.h1)}</h1>` +
+      `<p style="font-size:16px;color:#615B52;line-height:1.6;margin:0 0 24px;">${esc(th.summary)}</p>` +
+      `<ul style="list-style:none;padding:0;margin:0;display:grid;gap:14px;">${cardsHtml}</ul>` +
+      (faqHtml ? `<section style="margin-top:32px;"><h2 style="font-size:22px;margin:0 0 12px;">FAQ</h2>${faqHtml}</section>` : '') +
+      renderTrustFooter(lang) +
+      `</main>`;
+  } else if (page.basePath.startsWith('/tools/') && page.meta?.travelTool) {
+    const tt = page.meta.travelTool;
+    const linksHtml = tt.relatedLinks
+      .map((l) => `<a href="${esc(l.url)}" style="color:#5E6D3B;font-weight:600;text-decoration:underline;margin-right:16px;">${esc(l.label)}</a>`)
+      .join('');
+    const tablesHtml = (tt.referenceTables || [])
+      .map((tbl) => {
+        const thead = `<tr>${tbl.headers.map((h) => `<th style="text-align:start;padding:8px 10px;border-bottom:1px solid #DFD2BC;background:#FAF3EA;font-size:12px;color:#8E5B37;">${esc(h)}</th>`).join('')}</tr>`;
+        const tbody = tbl.rows
+          .map(
+            (r) =>
+              `<tr>${r.map((cell) => `<td style="padding:8px 10px;border-bottom:1px solid #EFE7D9;font-size:13px;color:#173042;vertical-align:top;">${esc(cell)}</td>`).join('')}</tr>`
+          )
+          .join('');
+        return `<section style="margin:24px 0;"><h2 style="font-size:20px;margin:0 0 10px;color:#173042;">${esc(tbl.title)}</h2><div style="overflow-x:auto;border:1px solid #DFD2BC;border-radius:12px;background:#FFFDF9;"><table style="width:100%;border-collapse:collapse;"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div></section>`;
+      })
+      .join('');
+    const faqHtml = (page.faq || [])
+      .map((f) => `<div style="padding:12px 0;border-bottom:1px solid #E6DCCB;"><h3 style="margin:0;font-size:16px;color:#1F241D;">${esc(f.question)}</h3><p style="margin:6px 0 0;font-size:14px;color:#615B52;line-height:1.55;">${esc(f.answer)}</p></div>`)
+      .join('');
+    preContent =
+      `<main dir="${dir}" style="max-width:920px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#1F241D;">` +
+      `<p style="font-size:12px;font-weight:700;color:#B77431;margin:0 0 6px;">${esc(tt.kicker)}</p>` +
+      `<h1 style="font-size:32px;margin:0 0 12px;">${esc(page.h1)}</h1>` +
+      `<p style="font-size:16px;color:#615B52;line-height:1.6;margin:0 0 20px;">${esc(tt.summary)}</p>` +
+      (linksHtml ? `<nav style="margin:18px 0 24px;">${linksHtml}</nav>` : '') +
+      tablesHtml +
+      (faqHtml ? `<section style="margin-top:28px;"><h2 style="font-size:22px;margin:0 0 12px;">FAQ</h2>${faqHtml}</section>` : '') +
+      renderTrustFooter(lang) +
+      `</main>`;
   } else if (page.basePath === '/sitemap' && page.meta?.sitemapData) {
     const sd = page.meta.sitemapData;
     const guidesHtml = sd.guides
@@ -1921,13 +2105,44 @@ for (const page of pages) {
           hubData.upcomingCities.map((u) => `<li><strong>${esc(u.cityName)}:</strong> ${esc(u.transitHighlight)}</li>`).join('') +
           `</ul></section>`
         : '';
+      const intercityHtml = hubData?.intercityRoutes?.length
+        ? `<section style="margin:28px 0;"><h2 style="font-size:22px;color:#173042;margin:0 0 10px;">Between Cities: ONCF Trains, Al Boraq, CTM &amp; Supratours (${hubData.intercityRoutes.length} Corridors)</h2>` +
+          `<p style="font-size:14px;color:#5E5448;margin:0 0 12px;">Estimated typical fares in Moroccan Dirhams (MAD). Always verify live departure times on <a href="https://www.oncf-voyages.ma/" style="color:#1F4B34;">oncf-voyages.ma</a>, <a href="https://ctm.ma/" style="color:#C85A32;">ctm.ma</a>, or <a href="https://www.supratours.ma/" style="color:#173042;">supratours.ma</a>.</p>` +
+          `<div style="overflow-x:auto;border:1px solid #DFD2BC;border-radius:12px;background:#FFFDF9;"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">` +
+          `<thead><tr style="background:#FAF3EA;border-bottom:1px solid #DFD2BC;"><th style="padding:10px 12px;">Corridor</th><th style="padding:10px 12px;">Mode</th><th style="padding:10px 12px;">Stations</th><th style="padding:10px 12px;">Duration</th><th style="padding:10px 12px;">Estimated Fare</th></tr></thead><tbody>` +
+          hubData.intercityRoutes
+            .map(
+              (r) =>
+                `<tr style="border-bottom:1px solid #EFE7D9;"><td style="padding:10px 12px;font-weight:600;color:#173042;">${esc(r.from)} ↔ ${esc(r.to)}</td><td style="padding:10px 12px;">${esc(r.modeLabel)}</td><td style="padding:10px 12px;color:#5E5448;">${esc(r.stations)}</td><td style="padding:10px 12px;white-space:nowrap;">${esc(r.duration)}</td><td style="padding:10px 12px;font-weight:700;color:#C85A32;white-space:nowrap;">${esc(r.priceMad)}</td></tr>`
+            )
+            .join('') +
+          `</tbody></table></div></section>`
+        : '';
+      const taxiRulesHtml = hubData?.petitVsGrandTaxi
+        ? `<section style="margin:24px 0;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Petit Taxi vs Grand Taxi Rules</h2>` +
+          `<h3 style="font-size:15px;color:#C85A32;margin:8px 0 6px;">Petit Taxi (Inside City Limits)</h3><ul style="margin:0 0 12px;padding-left:20px;line-height:1.6;">` +
+          hubData.petitVsGrandTaxi.petit.map((l) => `<li>${esc(l)}</li>`).join('') +
+          `</ul><h3 style="font-size:15px;color:#8E5B37;margin:8px 0 6px;">Grand Taxi (Between Towns &amp; Airports)</h3><ul style="margin:0;padding-left:20px;line-height:1.6;">` +
+          hubData.petitVsGrandTaxi.grand.map((l) => `<li>${esc(l)}</li>`).join('') +
+          `</ul></section>`
+        : '';
+      const intercityGuidesHtml =
+        `<section style="margin:24px 0;padding-top:16px;border-top:1px solid #DFD2BC;font-size:14px;line-height:1.7;">` +
+        `<h2 style="font-size:18px;color:#173042;margin:0 0 8px;">Related Transport Guides</h2>` +
+        `<ul style="margin:0;padding-left:20px;">` +
+        `<li><a href="/blog/oncf-train-ctm-bus-taxi-guide-morocco" style="color:#C85A32;font-weight:600;text-decoration:underline;">ONCF Trains, CTM Buses &amp; Taxis in Morocco: How to Get Around</a></li>` +
+        `<li><a href="/blog/merzouga-vs-zagora-marrakech-day-trips" style="color:#C85A32;font-weight:600;text-decoration:underline;">Merzouga vs Zagora Desert Tours &amp; Best Day Trips from Marrakech</a></li>` +
+        `</ul></section>`;
       preContent =
-        `<main dir="${dir}" style="max-width:860px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
+        `<main dir="${dir}" style="max-width:960px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#29231F;">` +
         `<h1 style="font-size:32px;color:#173042;margin:0 0 12px;line-height:1.2;">${esc(page.h1)}</h1>` +
         `<p style="font-size:16px;line-height:1.6;color:#555;margin:0 0 20px;">${esc(page.description)}</p>` +
         `<h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Live City Transport Planners</h2>` +
         liveLinks +
+        intercityHtml +
+        taxiRulesHtml +
         upcomingHtml +
+        intercityGuidesHtml +
         faqHtml +
         `<div style="margin-top:32px;padding-top:20px;border-top:1px solid #e9e1d4;font-size:13px;"><a href="${esc(homeUrl)}" style="color:#71685F;">${esc(ui.home)}</a></div>` +
         `</main>`;

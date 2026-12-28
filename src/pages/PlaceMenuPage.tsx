@@ -6,6 +6,8 @@ import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { useLangPath } from '../utils/localeRouting';
 import InteractiveRestaurantMenu from '../components/menu/InteractiveRestaurantMenu';
+import { PlaceHighlightsPanel } from '../components/common/PlaceHighlightsPanel';
+import PlaceFAQSection from '../components/common/PlaceFAQSection';
 import { getPlaceBySlug, getPlaceSlugById, type PlaceUrlCategory } from '../listings/placeRoutes';
 import { cityMap } from '../data/cities';
 import { buildMenuSeo, hasSubstantialListingMenu } from '../data/seo/seoEngine';
@@ -197,6 +199,14 @@ export default function PlaceMenuPage() {
           </div>
         </div>
 
+        <PlaceHighlightsPanel
+          branchNote={listing.branchNote || listing.ui?.branchNote}
+          quickFacts={listing.quickFacts || listing.ui?.quickFacts}
+          culturalSchedule={listing.culturalSchedule || listing.ui?.culturalSchedule}
+          lang={lang}
+          compact
+        />
+
         {/* The Menu starts right here - no wall of text! */}
         <InteractiveRestaurantMenu
           menu={menu}
@@ -216,6 +226,14 @@ export default function PlaceMenuPage() {
           directionsUrl={googleMapsUrl}
           isStandalonePage={true}
         />
+
+        {menuSeo.faq && menuSeo.faq.length > 0 && (
+          <PlaceFAQSection
+            faqs={menuSeo.faq}
+            placeName={name}
+            className="mt-10"
+          />
+        )}
       </main>
 
       {/* Understated Footer */}

@@ -3,7 +3,7 @@ import {
   buildPlaceUrl,
   type PlaceUrlCategory,
 } from '../listings/placeRoutes';
-import { getListingRating } from '../listings/utils';
+import { getListingRating, isListingHiddenOrUnverified } from '../listings/utils';
 import {
   getActivitiesByCity,
   formatPrice,
@@ -213,6 +213,7 @@ export function getCityCategoryDeck(
     const index = getPlaceIndex(normalizedCity, category);
     const items: DeckPlaceItem[] = [];
     for (const [slug, raw] of index.bySlug.entries()) {
+      if (isListingHiddenOrUnverified(raw)) continue;
       items.push(buildPlaceItemFromRaw(raw, slug, normalizedCity, category, lang));
     }
     return items;

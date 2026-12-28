@@ -285,6 +285,8 @@ export function localizeListing<T extends Record<string, any>>(
   if (override.bestTimeToVisit) topOverlay.bestTimeToVisit = override.bestTimeToVisit;
   if (override.seasonalHoursNote) topOverlay.seasonalHoursNote = override.seasonalHoursNote;
   if (override.customStory) topOverlay.customStory = override.customStory;
+  if (override.branchNote) topOverlay.branchNote = override.branchNote;
+  if (override.quickFacts) topOverlay.quickFacts = override.quickFacts;
   if (override.editorialGuide) topOverlay.editorialGuide = override.editorialGuide;
   if (override.knowBeforeYouGo) topOverlay.knowBeforeYouGo = override.knowBeforeYouGo;
   if (override.faqs) {
@@ -402,6 +404,8 @@ export function localizeListing<T extends Record<string, any>>(
     if (override.bestTimeToVisit) uiOverlay.bestTimeToVisit = override.bestTimeToVisit;
     if (override.seasonalHoursNote) uiOverlay.seasonalHoursNote = override.seasonalHoursNote;
     if (override.customStory) uiOverlay.customStory = override.customStory;
+    if (override.branchNote) uiOverlay.branchNote = override.branchNote;
+    if (override.quickFacts) uiOverlay.quickFacts = override.quickFacts;
     if (override.editorialGuide) uiOverlay.editorialGuide = override.editorialGuide;
     if (override.knowBeforeYouGo) uiOverlay.knowBeforeYouGo = override.knowBeforeYouGo;
     if (override.bestDishes) uiOverlay.bestDishes = override.bestDishes;

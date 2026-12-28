@@ -59,6 +59,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     allDesks: 'All Topics',
     allCities: 'All Cities',
     desks: {
+      guides: 'Guides',
       food: 'Food & Tea',
       stays: 'Riads & Stays',
       craft: 'Craft & Souks',
@@ -113,6 +114,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     allDesks: 'Tous les thèmes',
     allCities: 'Toutes les villes',
     desks: {
+      guides: 'Guides',
       food: 'Table & Thé',
       stays: 'Riads & Séjours',
       craft: 'Artisanat & Souks',
@@ -167,6 +169,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     allDesks: 'Todos los temas',
     allCities: 'Todas las ciudades',
     desks: {
+      guides: 'Guías',
       food: 'Mesa y Té',
       stays: 'Riads y Estancias',
       craft: 'Artesanía y Zocos',
@@ -221,6 +224,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     allDesks: 'Alle Themen',
     allCities: 'Alle Städte',
     desks: {
+      guides: 'Ratgeber',
       food: 'Küche & Tee',
       stays: 'Riads & Hotels',
       craft: 'Handwerk & Souks',
@@ -275,6 +279,7 @@ export const BLOG_UI_I18N: Record<AppLanguage, BlogUiStrings> = {
     allDesks: 'كل المواضيع',
     allCities: 'كل المدن',
     desks: {
+      guides: 'الأدلة',
       food: 'المطبخ والشاي',
       stays: 'الرياضات والإقامة',
       craft: 'الحرف والأسواق',

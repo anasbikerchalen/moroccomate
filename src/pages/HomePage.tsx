@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, BookOpen, Navigation } from 'lucide-react';
+import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, BookOpen, Navigation, Wrench } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
@@ -16,6 +16,7 @@ import { sanitizeSearchTerm, trackEvent, trackSearchQuery } from '../utils/analy
 import { prefetchCityListings } from '../listings/asyncLoader';
 import HomeSearchBar from '../components/home/HomeSearchBar';
 import { SpinMyMoroccoStrip } from '../components/home/SpinMyMoroccoStrip';
+import { HomeToolsStrip } from '../components/tools/HomeToolsStrip';
 import { HomeBroadsheetSection } from '../components/blog/HomeBroadsheetSection';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { getPopularGuidesLocalized, orderTouristicCitiesByRecommendedId } from '../utils/homeGuides';
@@ -361,6 +362,17 @@ export default function HomePage() {
           >
             <Compass className="w-4 h-4 text-[#5E6D3B] transition-transform group-hover:rotate-45 shrink-0" />
             <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.nearMe')}</span>
+          </LocalizedLink>
+
+          {/* Travel Tools Link */}
+          <LocalizedLink
+            to="/tools"
+            onClick={() => trackEvent('ui_click', { button_name: 'header_tools', location: 'home_header' })}
+            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
+            title="Morocco Travel Tools — MAD converter, tipping & souk haggling calculators"
+          >
+            <Wrench className="w-4 h-4 text-[#B77431] shrink-0" />
+            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.tools')}</span>
           </LocalizedLink>
 
           {/* Move Around Transport Tool Link */}
@@ -1022,6 +1034,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <HomeToolsStrip />
 
         <HomeBroadsheetSection />
 

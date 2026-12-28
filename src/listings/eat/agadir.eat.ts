@@ -283,11 +283,11 @@ const rawAgadirEat: EatListing[] = [
         { day: "Sunday", openTime: "07:00", closeTime: "00:00", isClosed: false },
       ],
       exactAddressAndCoordinates: {
-        address: "Résidence Islane GH14, N6, Hay Mohammadi, Agadir, Morocco",
+        address: "Résidence Islane GH14, N6, Hay Mohammadi (Cité Al Mohammadi), Agadir 80000, Morocco",
         lat: 30.4358,
         lng: -9.5786
       },
-      address: "Résidence Islane GH14, N6, Hay Mohammadi, Agadir, Morocco",
+      address: "Résidence Islane GH14, N6, Hay Mohammadi (Cité Al Mohammadi), Agadir 80000, Morocco",
       coordinates: {
         lat: 30.4358,
         lng: -9.5786
@@ -398,7 +398,7 @@ const rawAgadirEat: EatListing[] = [
         },
         {
           question: "How far is Amsterdam Luxury Restaurant from Agadir Beach and Marina?",
-          answer: "Located in Hay Mohammadi (Résidence Islane GH14, N6), the restaurant is approximately 5.5 km from Agadir Beach and the Marina—around a 15-minute taxi or car ride (~60–70 MAD by petit taxi)."
+          answer: "Located in Hay Mohammadi / Cité Al Mohammadi (Résidence Islane GH14, N6, Agadir 80000), it is ~5.5 km (12–19 min) from the Corniche / Secteur Balnéaire and ~5.7 km (13–19 min) from Marina Agadir—about 30–45 MAD by metered orange petit taxi by day (~45–70 MAD after 20:00 with the +50% night tariff). From Founty, it is ~7 km (15–24 min, ~35–55 MAD day / ~55–85 MAD night)."
         }
       ],
       menu: {
@@ -1620,10 +1620,39 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Pure Passion Restaurant",
+      seoTitle: "Pure Passion Agadir Menu & Prices (Marina, 2026)",
+      menuSeoTitle: "Pure Passion Agadir Marina Menu & Prices (2026)",
+      branchNote: "This guide and menu cover Pure Passion at Marina Agadir (Résidence N°02 M1, Complexe Marina). It is distinct from the newer Taghazout Bay location.",
       neighborhood: "Marina Agadir",
-      description: "An elegant waterfront fine-dining jewel overlooking the serene marina yachts. Celebrated for its exquisite French and international fusion, meticulous plating of local seafood, and a refined cosmopolitan terrace.",
-      tip: "Book at least 1–2 days ahead. For sunset views without major crowds, arrive around 18:30–19:00.",
+      description: "An elegant waterfront fine-dining jewel overlooking the serene yachts at Marina Agadir. Celebrated for French-Moroccan seafood, Dakhla oysters, Tiger Cry beef, aged cuts, pasta, cocktails, and wine—distinct from the Taghazout Bay branch.",
+      tip: "Book at least 1–2 days ahead for Marina Agadir yacht-side tables. For sunset views without peak crowds, arrive around 18:30–19:00.",
       badge: "splurge",
+      quickFacts: [
+        { label: "Branch / Location", value: "Marina Agadir (distinct from Taghazout Bay)" },
+        { label: "Typical Spend", value: "250–500 MAD/person (plus cocktails & wine)" },
+        { label: "Menu Highlights", value: "Dakhla oysters, Dover sole, Tiger Cry beef, scallops & pasta" },
+        { label: "Wine & Cocktails", value: "Cocktails 90–140 MAD* · Wines 250–1,000+ MAD*" },
+        { label: "Reservations", value: "Book 1–2 days ahead via +212 528 84 01 20" },
+        { label: "Hours", value: "Daily 12:00–00:00 (lunch & sunset dinner)" }
+      ],
+      faqs: [
+        {
+          question: "Is this menu for Pure Passion Marina Agadir or Taghazout Bay?",
+          answer: "This menu and guide are specifically for Pure Passion at Marina Agadir (Résidence N°02 M1, Complexe Marina). Prices and seasonal specials at the Taghazout Bay branch may differ."
+        },
+        {
+          question: "How much does dinner at Pure Passion Agadir cost?",
+          answer: "Starters range from 120–180 MAD, fresh seafood and meat mains run 180–260 MAD (aged cuts up to ~320 MAD est.), desserts 90–140 MAD, and wine bottles from ~250 MAD (Moroccan) to 450–1,000+ MAD (imported, est.)."
+        },
+        {
+          question: "Do I need a reservation at Pure Passion Marina Agadir?",
+          answer: "Yes—book 1–2 days ahead for sunset terrace tables overlooking the Marina yachts, especially on weekends and holidays."
+        },
+        {
+          question: "Does Pure Passion Agadir serve alcohol and vegetarian dishes?",
+          answer: "Yes. Pure Passion has a full cocktail bar and wine list alongside salads, warm goat cheese, pasta/risotto, and vegetable options."
+        }
+      ],
       bestDishes: [
         "Grilled Squid / Calamari",
         "Ribeye Steak",
@@ -1681,26 +1710,43 @@ const rawAgadirEat: EatListing[] = [
       languagesSpoken: ["French", "Arabic/Darija", "English"],
       menu: {
         currency: "MAD",
-        lastUpdated: "November 2026",
+        lastUpdated: "2026-12",
         serviceChargeIncluded: true,
         sections: [
           {
             id: "starters-seafood",
             title: "Marina Starters & Atlantic Raw Bar",
-            description: "Fresh Dakhla oysters, Atlantic crab, and refined French starters",
+            titleFr: "Entrées Marina & Écailler Atlantique",
+            titleEn: "Marina Starters & Atlantic Raw Bar",
+            description: "Fresh Dakhla oysters, Atlantic crab, soups, and refined French starters",
+            descriptionFr: "Huîtres fraîches de Dakhla, crabe de l'Atlantique, soupes et entrées françaises raffinées",
+            descriptionEn: "Fresh Dakhla oysters, Atlantic crab, soups, and refined French starters",
             items: [
               {
-                id: "pure-oysters",
-                name: "Six Huîtres Natures de Dakhla",
-                localName: "ست حبات محار طازج من الداخلة",
+                id: "pure-fish-soup",
+                name: "Soupe de Poissons Maison",
+                localName: "حساء السمك الطازج على الطريقة الفرنسية",
                 translations: {
-                  ar: "ست حبات محار طازج من الداخلة",
-                  en: "Half dozen fresh Dakhla Atlantic oysters served over crushed ice with shallot mignonette",
-                  es: "Media docena de ostras frescas de Dakhla con vinagreta de chalota",
-                  de: "Sechs frische Dakhla-Austern auf Eis mit Schalotten-Vinaigrette"
+                  ar: "حساء السمك الطازج على الطريقة الفرنسية",
+                  en: "Traditional Atlantic fish soup served with rouille, grated gruyère, and crisp croutons",
+                  es: "Sopa de pescado del Atlántico con salsa rouille, queso y picatostes",
+                  de: "Hausgemachte Atlantik-Fischsuppe mit Rouille, Käse und Croutons"
                 },
-                price: 150,
-                dietary: ["gluten-free", "halal"]
+                price: 120,
+                dietary: ["halal"]
+              },
+              {
+                id: "pure-warm-goat-cheese",
+                name: "Salade de Chèvre Chaud",
+                localName: "سلطة جبن الماعز الدافئ مع العسل والمكسرات",
+                translations: {
+                  ar: "سلطة جبن الماعز الدافئ مع العسل والمكسرات",
+                  en: "Warm baked goat cheese toast over crisp market greens with honey vinaigrette",
+                  es: "Ensalada templada de queso de cabra gratinado con miel",
+                  de: "Warmer Ziegenkäsesalat mit Honig-Vinaigrette"
+                },
+                price: 130,
+                dietary: ["vegetarian", "halal"]
               },
               {
                 id: "pure-crab-croquettes",
@@ -1717,6 +1763,32 @@ const rawAgadirEat: EatListing[] = [
                 dietary: ["halal"]
               },
               {
+                id: "pure-tuna-tataki",
+                name: "Tataki de Thon Rouge",
+                localName: "تاتاكي التونة الحمراء بالسمسم وصلصة الصويا",
+                translations: {
+                  ar: "تاتاكي التونة الحمراء بالسمسم وصلصة الصويا",
+                  en: "Sesame-crusted seared Atlantic red tuna sliced thin with citrus-soy dressing",
+                  es: "Tataki de atún rojo del Atlántico con sésamo y cítricos",
+                  de: "Sesam-Tataki vom roten Atlantik-Thunfisch mit Zitrus-Soja-Dressing"
+                },
+                price: 150,
+                dietary: ["halal"]
+              },
+              {
+                id: "pure-oysters",
+                name: "Six Huîtres Natures de Dakhla",
+                localName: "ست حبات محار طازج من الداخلة",
+                translations: {
+                  ar: "ست حبات محار طازج من الداخلة",
+                  en: "Half dozen fresh Dakhla Atlantic oysters served over crushed ice with shallot mignonette",
+                  es: "Media docena de ostras frescas de Dakhla con vinagreta de chalota",
+                  de: "Sechs frische Dakhla-Austern auf Eis mit Schalotten-Vinaigrette"
+                },
+                price: 150,
+                dietary: ["gluten-free", "halal"]
+              },
+              {
                 id: "pure-millefeuille",
                 name: "Mille-feuille Crabe & Saumon Fumé",
                 localName: "ميل فوي السلطعون والسلمون المدخن بالأفوكادو",
@@ -1730,38 +1802,93 @@ const rawAgadirEat: EatListing[] = [
                 dietary: ["halal"]
               },
               {
-                id: "pure-garlic-seafood",
-                name: "Poêlée de Fruits de Mer à l'Ail",
-                localName: "مقلاة فواكه البحر بالثوم والزبدة والأعشاب",
+                id: "pure-pil-pil",
+                name: "Tajine de Crevettes Pil-Pil",
+                localName: "طاجين القريدس بالثوم والفلفل الحار وزيت الزيتون",
                 translations: {
-                  ar: "مقلاة فواكه البحر بالثوم والزبدة والأعشاب",
-                  en: "Sizzling pan-seared Atlantic prawns, calamari, and clams with garlic herb butter",
-                  es: "Sartén de mariscos salteados al ajillo con mantequilla de hierbas",
-                  de: "Gebratene Meeresfrüchte-Pfanne mit Knoblauch-Kräuterbutter"
+                  ar: "طاجين القريدس بالثوم والفلفل الحار وزيت الزيتون",
+                  en: "Sizzling Atlantic prawns simmered in olive oil, garlic, paprika, and mild chili",
+                  es: "Cazuela de gambas al pil-pil con ajo, aceite de oliva y guindilla",
+                  de: "Garnelen Pil-Pil in heißem Knoblauch-Chili-Olivenöl"
                 },
                 price: 150,
+                dietary: ["gluten-free", "halal"]
+              },
+              {
+                id: "pure-salad-signature",
+                name: "Salade Pure Passion",
+                localName: "سلطة بيور باشن الفاخرة بفواكه البحر",
+                translations: {
+                  ar: "سلطة بيور باشن الفاخرة بفواكه البحر",
+                  en: "House signature composed salad with prawns, smoked fish, avocado, and crisp greens",
+                  es: "Ensalada signature Pure Passion con langostinos, pescado ahumado y aguacate",
+                  de: "Signature-Salat Pure Passion mit Garnelen, Räucherfisch und Avocado"
+                },
+                price: 180,
                 dietary: ["gluten-free", "halal"]
               }
             ]
           },
           {
-            id: "mains-turf-surf",
-            title: "Fine Cuts, Scallops & Fresh Catch",
-            description: "Signature beef fillets, honey-thyme braised lamb, and Agadir port fish",
+            id: "mains-seafood-catch",
+            title: "Fresh Agadir Fish & Seafood",
+            titleFr: "Poissons Frais & Fruits de Mer d'Agadir",
+            titleEn: "Fresh Agadir Fish & Seafood",
+            description: "Daily Atlantic catches grilled or braised on the Marina terrace",
+            descriptionFr: "Prises fraîches de l'Atlantique grillées ou mijotées face à la Marina",
+            descriptionEn: "Daily Atlantic catches grilled or braised on the Marina terrace",
             items: [
               {
-                id: "pure-tigre-qui-pleure",
-                name: "Filet de Bœuf 'Tigre qui Pleure'",
-                localName: "فيليه لحم بقري طري بصلصة التوابل الآسيوية",
+                id: "pure-swordfish",
+                name: "Espadon Grillé",
+                localName: "سمك أبو سيف مشوي بالأعشاب والليمون",
                 translations: {
-                  ar: "فيليه لحم بقري طري بصلصة التوابل الآسيوية",
-                  en: "Signature seared beef tenderloin sliced over Thai-inspired chili-lime-garlic glaze",
-                  es: "Solomillo de ternera 'Tigre que Llora' con glaseado picante de lima",
-                  de: "Rinderfilet 'Tigre qui Pleure' mit pikanter Limetten-Chili-Glasur"
+                  ar: "سمك أبو سيف مشوي بالأعشاب والليمون",
+                  en: "Grilled Atlantic swordfish steak finished with herb-lemon olive oil",
+                  es: "Pez espada a la parrilla con aceite de hierbas y limón",
+                  de: "Gegrilltes Schwertfisch-Steak mit Kräuter-Zitronen-Öl"
                 },
-                price: 260,
-                isSignature: true,
-                dietary: ["halal"]
+                price: 180,
+                dietary: ["gluten-free", "halal"]
+              },
+              {
+                id: "pure-saint-pierre",
+                name: "Filet de Saint-Pierre",
+                localName: "فيليه سمك سان بيير الطازج",
+                translations: {
+                  ar: "فيليه سمك سان بيير الطازج",
+                  en: "Pan-seared John Dory fillet served with seasonal vegetables and light citrus sauce",
+                  es: "Filete de pez de San Pedro con verduras de temporada",
+                  de: "Filet vom Petersfisch mit Saisongemüse und feiner Zitrussauce"
+                },
+                price: 180,
+                dietary: ["gluten-free", "halal"]
+              },
+              {
+                id: "pure-monkfish-tagine",
+                name: "Tajine de Lotte",
+                localName: "طاجين سمك الراهب بالتوابل المغربية",
+                translations: {
+                  ar: "طاجين سمك الراهب بالتوابل المغربية",
+                  en: "Tender Atlantic monkfish simmered in aromatic Moroccan chermoula and tomato sauce",
+                  es: "Tayín de rape del Atlántico con especias marroquíes",
+                  de: "Seeteufel-Tagine in aromatischer marokkanischer Sauce"
+                },
+                price: 210,
+                dietary: ["gluten-free", "halal"]
+              },
+              {
+                id: "pure-dorade",
+                name: "Filet de Dorade",
+                localName: "فيليه سمك الدنيس المشوي",
+                translations: {
+                  ar: "فيليه سمك الدنيس المشوي",
+                  en: "Crisp-skinned sea bream fillet paired with seasonal market sides",
+                  es: "Filete de dorada del Atlántico con guarnición de temporada",
+                  de: "Doradenfilet mit krosser Haut und Marktgemüse"
+                },
+                price: 220,
+                dietary: ["gluten-free", "halal"]
               },
               {
                 id: "pure-belle-sole",
@@ -1789,7 +1916,18 @@ const rawAgadirEat: EatListing[] = [
                 },
                 price: 260,
                 dietary: ["gluten-free", "halal"]
-              },
+              }
+            ]
+          },
+          {
+            id: "mains-turf-surf",
+            title: "Fine Cuts, Pasta & Vegetarian Plates",
+            titleFr: "Viandes d'Exception, Pâtes & Végétarien",
+            titleEn: "Fine Cuts, Pasta & Vegetarian Plates",
+            description: "Signature beef fillets, braised lamb, aged steaks, and comforting pasta",
+            descriptionFr: "Filets de bœuf signature, agneau confit, viandes maturées et pâtes fraîches",
+            descriptionEn: "Signature beef fillets, braised lamb, aged steaks, and comforting pasta",
+            items: [
               {
                 id: "pure-lamb-shank",
                 name: "Souris d'Agneau Confite Miel & Thym",
@@ -1802,26 +1940,84 @@ const rawAgadirEat: EatListing[] = [
                 },
                 price: 220,
                 dietary: ["gluten-free", "halal"]
+              },
+              {
+                id: "pure-tigre-qui-pleure",
+                name: "Filet de Bœuf 'Tigre qui Pleure'",
+                localName: "فيليه لحم بقري طري بصلصة التوابل الآسيوية",
+                translations: {
+                  ar: "فيليه لحم بقري طري بصلصة التوابل الآسيوية",
+                  en: "Signature seared beef tenderloin sliced over Thai-inspired chili-lime-garlic glaze",
+                  es: "Solomillo de ternera 'Tigre que Llora' con glaseado picante de lima",
+                  de: "Rinderfilet 'Tigre qui Pleure' mit pikanter Limetten-Chili-Glasur"
+                },
+                price: 260,
+                isSignature: true,
+                dietary: ["halal"]
+              },
+              {
+                id: "pure-tournedos-rossini",
+                name: "Tournedos Rossini / Aged Beef Cut",
+                translations: {
+                  ar: "تورنيدو روسيني أو شريحة لحم معتقة",
+                  en: "Indicative range for prime aged ribeye or tournedos cuts with rich jus",
+                  es: "Rango indicativo para cortes madurados o tournedos",
+                  de: "Richtpreis für gereifte Rinder-Cuts oder Tournedos Rossini"
+                },
+                price: 295,
+                isEstimated: true,
+                portionNotes: "Indicative range 280–320 MAD; confirm daily cut on site.",
+                dietary: ["halal"]
+              },
+              {
+                id: "pure-pasta-risotto-veg",
+                name: "Pasta, Risotto & Vegetarian Selection",
+                translations: {
+                  ar: "باستا وريزوتو وأطباق نباتية مختارة",
+                  en: "Seasonal truffle/mushroom risotto, seafood pasta, or market vegetarian plates",
+                  es: "Pasta, risotto y platos vegetarianos de temporada",
+                  de: "Saisonale Pasta, Risotto und vegetarische Hauptgerichte"
+                },
+                price: 170,
+                isEstimated: true,
+                portionNotes: "Indicative range 130–220 MAD depending on sauce/toppings.",
+                dietary: ["vegetarian", "halal"]
               }
             ]
           },
           {
             id: "desserts-signature",
             title: "Desserts Maison",
+            titleFr: "Desserts Maison",
+            titleEn: "House-Made Desserts",
             description: "Artisanal French patisserie finished overlooking the marina yachts",
+            descriptionFr: "Pâtisserie française artisanale face aux yachts de la marina",
+            descriptionEn: "Artisanal French patisserie finished overlooking the marina yachts",
             items: [
               {
-                id: "pure-signature-dessert",
-                name: "Dessert Signature Pure Passion",
-                localName: "حلوى التوقيع الخاصة بمطعم بيور باشن",
+                id: "pure-panna-cotta",
+                name: "Panna Cotta aux Fruits Rouges",
+                localName: "بانا كوتا بالفواكه الحمراء الطازجة",
                 translations: {
-                  ar: "حلوى التوقيع الخاصة بمطعم بيور باشن",
-                  en: "Chef's decadent grand cru chocolate and passionfruit creation served chilled",
-                  es: "Creación especial del chef con chocolate grand cru y fruta de la pasión",
-                  de: "Chef-Kreation aus dunkler Schokolade und Passionsfrucht"
+                  ar: "بانا كوتا بالفواكه الحمراء الطازجة",
+                  en: "Silky vanilla bean panna cotta topped with fresh berry compote",
+                  es: "Panna cotta de vainilla con compota fresca de frutos rojos",
+                  de: "Vanille-Panna-Cotta mit frischem Beerenkompott"
                 },
-                price: 140,
-                isSignature: true,
+                price: 90,
+                dietary: ["vegetarian", "gluten-free"]
+              },
+              {
+                id: "pure-cheesecake",
+                name: "Cheesecake Maison",
+                localName: "تشيز كيك منزلي طازج",
+                translations: {
+                  ar: "تشيز كيك منزلي طازج",
+                  en: "Creamy house cheesecake served with seasonal fruit coulis",
+                  es: "Tarta de queso casera con coulis de frutas",
+                  de: "Hausgemachter Cheesecake mit Fruchtcoulis"
+                },
+                price: 95,
                 dietary: ["vegetarian"]
               },
               {
@@ -1838,17 +2034,81 @@ const rawAgadirEat: EatListing[] = [
                 dietary: ["vegetarian"]
               },
               {
-                id: "pure-panna-cotta",
-                name: "Panna Cotta aux Fruits Rouges",
-                localName: "بانا كوتا بالفواكه الحمراء الطازجة",
+                id: "pure-tarte-tatin",
+                name: "Tarte Tatin Tiède",
+                localName: "تارت تاتان دافئة بالتفاح المكرمل",
                 translations: {
-                  ar: "بانا كوتا بالفواكه الحمراء الطازجة",
-                  en: "Silky vanilla bean panna cotta topped with fresh berry compote",
-                  es: "Panna cotta de vainilla con compota fresca de frutos rojos",
-                  de: "Vanille-Panna-Cotta mit frischem Beerenkompott"
+                  ar: "تارت تاتان دافئة بالتفاح المكرمل",
+                  en: "Caramelized warm apple tart served with vanilla ice cream",
+                  es: "Tarta Tatin templada de manzana caramelizada",
+                  de: "Warme karamellisierte Apfeltarte mit Vanilleeis"
                 },
-                price: 90,
-                dietary: ["vegetarian", "gluten-free"]
+                price: 110,
+                dietary: ["vegetarian"]
+              },
+              {
+                id: "pure-signature-dessert",
+                name: "Dessert Signature Pure Passion",
+                localName: "حلوى التوقيع الخاصة بمطعم بيور باشن",
+                translations: {
+                  ar: "حلوى التوقيع الخاصة بمطعم بيور باشن",
+                  en: "Chef's decadent grand cru chocolate and passionfruit creation served chilled",
+                  es: "Creación especial del chef con chocolate grand cru y fruta de la pasión",
+                  de: "Chef-Kreation aus dunkler Schokolade und Passionsfrucht"
+                },
+                price: 140,
+                isSignature: true,
+                dietary: ["vegetarian"]
+              }
+            ]
+          },
+          {
+            id: "drinks-wine-cellar",
+            title: "Cocktails & Wine Cellar (Indicative)",
+            titleFr: "Cocktails & Cave à Vins (Prix Indicatifs)",
+            titleEn: "Cocktails & Wine Cellar (Indicative)",
+            description: "Signature marina cocktails, Moroccan bottles, and imported vintages",
+            descriptionFr: "Cocktails signature, vins marocains et cuvées d'importation (tarifs indicatifs)",
+            descriptionEn: "Signature marina cocktails, Moroccan bottles, and imported vintages",
+            items: [
+              {
+                id: "pure-cocktails",
+                name: "House & Classic Cocktails",
+                translations: {
+                  ar: "كوكتيلات كلاسيكية وتوقيع المطعم",
+                  en: "Marina sunset cocktails and classics (indicative range 90–140 MAD)",
+                  es: "Cócteles clásicos y de la casa (rango 90–140 MAD)",
+                  de: "Haus- und klassische Cocktails (Richtpreis 90–140 MAD)"
+                },
+                price: 110,
+                isEstimated: true,
+                portionNotes: "Indicative range 90–140 MAD per cocktail."
+              },
+              {
+                id: "pure-moroccan-wine-bottle",
+                name: "Moroccan Wine Bottle (from)",
+                translations: {
+                  ar: "زجاجة نبيذ مغربي (ابتداءً من)",
+                  en: "Entry bottle price for Moroccan red, white, or gris wines",
+                  es: "Botella de vino marroquí (desde)",
+                  de: "Flasche marokkanischer Wein (ab)"
+                },
+                price: 250,
+                isEstimated: true,
+                portionNotes: "Indicative starting tier; confirm current cellar list."
+              },
+              {
+                id: "pure-imported-wine-bottle",
+                name: "Imported Wine Bottle (from)",
+                translations: {
+                  ar: "زجاجة نبيذ مستورد (ابتداءً من)",
+                  en: "Imported French and international wine bottles (450–1,000+ MAD)",
+                  es: "Botella de vino importado (desde 450–1.000+ MAD)",
+                  de: "Importierte Weinflaschen (ab 450–1.000+ MAD)"
+                },
+                price: 450,
+                isEstimated: true,
+                portionNotes: "Indicative range 450–1,000+ MAD per bottle."
               }
             ]
           }
@@ -7234,24 +7494,53 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Buddha-Bar Agadir",
+      seoTitle: "Buddha-Bar Agadir Menu, Min Spend & Prices (2026)",
+      menuSeoTitle: "Buddha-Bar Agadir Menu & Prices (2026)",
       neighborhood: "Secteur Balnéaire",
-      description: "The world-famous luxury Asian-fusion lounge concept set on the seaside of Boulevard du 20 Août. Combines Pacific Rim culinary artistry, theatrical mixology, lavish decor, and high-energy dinner-show performances with resident DJs.",
-      tip: "Dress code is strictly smart-chic. A minimum spend of 650 MAD (~€60) per person applies during weekends and special events.",
+      description: "The world-famous luxury Asian-fusion dinner-and-show lounge at The View Hotel on Boulevard du 20 Août in Agadir. Combines Pacific Rim sushi, robata grill, wok dishes, cocktails, and live DJ performances nightly from 20:00 to 02:00 with a 650 MAD (~€60 / ~£50) minimum spend on peak nights.",
+      tip: "Dress code is strictly smart-chic (no shorts, flip-flops, sportswear, or caps). Age rules apply: 16+ accompanied for dinner and 21+ for the bar/lounge. Budget at least 650 MAD (~€60 / ~£50) per person for minimum spend tables.",
       badge: "splurge",
       bestDishes: [
+        "Buddha-Bar Chicken Salad (195 MAD)",
+        "Lobster Dumplings (490 MAD)",
         "Signature Black Cod Miso",
-        "Crispy Duck Salad",
         "Dragon Roll Sushi Platter",
         "Buddha-Bar Signature Cocktails"
       ],
       pros: [
-        "Top nightlife destination for international dinner-and-show entertainment.",
-        "World-class Asian-fusion dishes and cocktail mixology.",
-        "Lavish and immersive Pacific Rim decor."
+        "Top nightlife destination in Agadir for dinner-and-show entertainment and resident DJs (20:00–02:00)",
+        "Pan-Asian signature dishes (Chicken Salad 195 MAD, Lobster Dumplings 490 MAD) and craft cocktails",
+        "Lavish Pacific Rim decor inside The View Hotel on Boulevard du 20 Août"
       ],
       cons: [
-        "Strict minimum spend policy (650 MAD / ~€60 per person).",
-        "Age restricted (16+ accompanied for dinner, 21+ for bar area); music is loud late at night."
+        "Strict minimum spend policy (650 MAD / ~€60 / ~£50 per person on weekends and events)",
+        "Strict smart-chic dress code and age rules (16+ dinner, 21+ bar/lounge); music runs loud late"
+      ],
+      quickFacts: [
+        { label: "Minimum Spend", value: "650 MAD/person (~€60 / ~£50) on weekends & events" },
+        { label: "Dress Code", value: "Strict smart-chic (no shorts, flip-flops, sportswear, or caps)" },
+        { label: "Age Policy", value: "16+ accompanied for dinner · 21+ for bar/lounge" },
+        { label: "Show & DJ Hours", value: "Nightly 20:00–02:00 (live show & resident DJ)" },
+        { label: "Drinks & Bottles", value: "Cocktails/wine from 100 MAD · Bottles from 440 MAD" },
+        { label: "Reservations", value: "Book ahead via +212 661 38 02 08 or buddhabaragadir.com" }
+      ],
+      faqs: [
+        {
+          question: "What is the Buddha-Bar Agadir minimum spend?",
+          answer: "Peak evening and weekend tables carry a minimum spend of 650 MAD per person (approx. €60 / £50), which is credited toward your food and drinks bill. Drinks start from 100 MAD and bottles from 440 MAD."
+        },
+        {
+          question: "What is the dress code at Buddha-Bar Agadir?",
+          answer: "Strict smart-chic / casual-chic attire is enforced at the door. Shorts, beach sandals or flip-flops, sportswear, and baseball caps/hats are not permitted."
+        },
+        {
+          question: "What is the age limit for Buddha-Bar Agadir?",
+          answer: "Guests aged 16+ are welcome when accompanied for dinner service. The late-night bar and lounge area is strictly 21+."
+        },
+        {
+          question: "When are the live shows and DJ sets at Buddha-Bar Agadir?",
+          answer: "Buddha-Bar Agadir runs nightly from 20:00 to 02:00 with live dinner-show entertainment and resident DJ sets inside The View Hotel on Boulevard du 20 Août."
+        }
       ],
       googleRating: 4,
       googleReviewCount: 610,
@@ -7276,15 +7565,59 @@ const rawAgadirEat: EatListing[] = [
       website: "https://buddhabaragadir.com",
       instagram: "https://instagram.com/buddhabar_agadir",
       languagesSpoken: ["French", "English", "Arabic/Darija"]
-    }
-  ,
+    },
     // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
-      { id: "financial-trust", title: "Financial Trust", icon: "receipt", tag: "not available", description: "not available", state: "pending" },
-      { id: "health-safety", title: "Health & Safety", icon: "droplets", tag: "not available", description: "not available", state: "pending" },
-      { id: "culinary-authenticity", title: "Culinary Authenticity", icon: "chef", tag: "not available", description: "not available", state: "pending" },
-      { id: "comfort-environment", title: "Comfort & Atmosphere", icon: "megaphone", tag: "not available", description: "not available", state: "pending" },
-      { id: "service-expectations", title: "Service Expectations", icon: "clock", tag: "not available", description: "not available", state: "pending" },
+      {
+        id: "financial-trust",
+        title: "Financial Trust",
+        icon: "receipt",
+        tag: "650 MAD Min Spend",
+        tagColor: "alert",
+        tone: "caution",
+        description: "Printed MAD prices with luxury lounge rates; confirm whether the 650 MAD (~€60) weekend minimum spend applies to your table when booking.",
+        state: "verified"
+      },
+      {
+        id: "health-safety",
+        title: "Health & Safety",
+        icon: "droplets",
+        tag: "5-Star Hotel Standards",
+        tagColor: "water",
+        tone: "good",
+        description: "Operated inside The View Hotel Agadir with international cold-chain sushi handling, purified bar ice, and bottled mineral water.",
+        state: "verified"
+      },
+      {
+        id: "culinary-authenticity",
+        title: "Culinary Authenticity",
+        icon: "chef",
+        tag: "Global Pan-Asian",
+        tagColor: "food",
+        tone: "good",
+        description: "Delivers the international Buddha-Bar Pacific Rim menu (chicken salad, dumplings, sushi, robata, wok) rather than Moroccan cuisine.",
+        state: "verified"
+      },
+      {
+        id: "comfort-environment",
+        title: "Comfort & Atmosphere",
+        icon: "megaphone",
+        tag: "Dress Code & Age Limit",
+        tagColor: "alert",
+        tone: "caution",
+        description: "High-energy dinner-show ambiance with loud DJ sets until 02:00; strict smart-chic dress code and 16+ dinner / 21+ bar age policy enforced.",
+        state: "verified"
+      },
+      {
+        id: "service-expectations",
+        title: "Service Expectations",
+        icon: "clock",
+        tag: "Book Early for Shows",
+        tagColor: "safety",
+        tone: "good",
+        description: "Polished, celebratory hospitality popular for birthdays and nights out; confirm reservations directly by phone since online slots fill quickly.",
+        state: "verified"
+      }
     ],
     // Multi-platform reviews holder (hidden on UI until populated)
     reviewsData: {

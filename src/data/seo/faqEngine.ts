@@ -379,7 +379,7 @@ export function buildPlaceFaqs({
       }
     }
   } else if (category === 'sleep') {
-    const price = getStayPriceMad(Number(listing?.pricePerNight ?? listing?.pricing?.price ?? 0));
+    const price = getStayPriceMad(listing);
     const amenities: string[] = Array.isArray(listing?.amenities) ? listing.amenities : [];
     const checkIn = listing?.logistics?.checkIn || listing?.policies?.check_in;
     const checkOut = listing?.logistics?.checkOut || listing?.policies?.check_out;

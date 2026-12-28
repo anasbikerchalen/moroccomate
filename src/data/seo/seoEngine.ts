@@ -29,6 +29,9 @@ import {
   buildMoveAroundRouteRichContent,
   type MoveAroundRouteRichContent,
 } from '../../move-around';
+import { TOOL_DEFINITIONS, TOOLS_HUB_META, getToolBySlug } from '../tools/toolsCatalog';
+import { TOOLS_UI_I18N } from '../tools/toolsUiI18n';
+import type { ToolSlug } from '../tools/toolsData';
 
 export const SITE_NAME = 'Moroccan Mate';
 export const BASE_URL = 'https://www.moroccanmate.com';
@@ -162,10 +165,15 @@ export function smartTrim(text: string, maxLen: number): string {
   const lastSpace = sliced.lastIndexOf(' ');
   let cut = lastSpace > Math.floor(maxLen * 0.55) ? sliced.slice(0, lastSpace) : clean.slice(0, maxLen);
 
-  // Remove trailing punctuation or dangling connectors
-  cut = cut.replace(/[\s,;:\-–—/|]+$/, '');
-  cut = cut.replace(/\s+(in|at|on|for|with|and|or|to|of|by|à|en|de|et|ou|y|con|in|mit|und|في|من|و|على)$/i, '');
-  return cut.trim();
+  // Remove trailing punctuation or dangling connectors (repeat once in case both appear)
+  for (let i = 0; i < 2; i += 1) {
+    cut = cut.replace(/[\s,;:\-–—/|&+]+$/, '');
+    cut = cut.replace(
+      /\s+(in|at|on|for|with|and|or|to|of|by|à|en|de|et|ou|y|con|mit|und|في|من|و|على)$/i,
+      ''
+    );
+  }
+  return cut.replace(/[\s,;:\-–—/|&+]+$/, '').trim();
 }
 
 /**
@@ -234,6 +242,9 @@ export function smartDescription(text: string, maxLen = 155): string {
 
 export function resolveAbsoluteImageUrl(image?: string): string {
   if (!image || image === 'not-available') return DEFAULT_OG_IMAGE;
+  if (/(^|\/)(favicon|logo)([-_.\w]*)\.(svg|png|ico|webp|jpg|jpeg)(\?.*)?$/i.test(image)) {
+    return DEFAULT_OG_IMAGE;
+  }
   if (image.startsWith('http://') || image.startsWith('https://')) return image;
   return `${BASE_URL}${image.startsWith('/') ? '' : '/'}${image}`;
 }
@@ -255,6 +266,29 @@ export function computeMenuPriceRange(menu?: EatMenu | null): { min: number; max
   }
   if (!Number.isFinite(min) || max <= 0) return null;
   return { min: Math.round(min), max: Math.round(max) };
+}
+
+const MONTH_NAMES_I18N: Record<AppLanguage, string[]> = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+  es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+  de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+};
+
+/** Formats real YYYY-MM or YYYY-MM-DD menu/listing timestamps into localized Month Year copy */
+export function formatMenuLastUpdated(raw?: string | null, lang: AppLanguage = 'en'): string {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/^(\d{4})-(\d{2})(?:-\d{2})?$/);
+  if (m) {
+    const year = m[1];
+    const monthIdx = Math.max(0, Math.min(11, Number(m[2]) - 1));
+    const monthName = MONTH_NAMES_I18N[lang][monthIdx];
+    if (lang === 'de') return `${monthName} ${year}`;
+    return `${monthName} ${year}`;
+  }
+  return s;
 }
 
 function normalizeHttpUrl(raw?: string | null): string | null {
@@ -1381,7 +1415,7 @@ export function buildPlaceSeo(params: {
 
   const eatMetrics = isEat ? getEatPriceMetrics(listing) : null;
   const price = isSleep
-    ? getStayPriceMad(Number(listing?.pricePerNight ?? 0))
+    ? getStayPriceMad(listing, cityKey)
     : isEat
       ? (eatMetrics?.avgPersonMad ?? 0)
       : Number(listing?.pricePerPerson ?? listing?.filter?.pricePerPerson ?? 0);
@@ -1394,16 +1428,19 @@ export function buildPlaceSeo(params: {
   const reviewSchemas = hasReviews ? extractReviewSchemaEntries(listing, 5) : [];
 
   // Conditional SERP title (<= 60 chars): NEVER add "Menu" or "Reviews" unless actually populated
-  const coreTitle = buildConditionalPlaceTitle({
-    name,
-    cityLabel,
-    shortCat,
-    inWord: copy.inWord,
-    category,
-    lang,
-    hasMenu,
-    hasReviews,
-  });
+  const customSeoTitle = lang === 'en' && typeof listing?.ui?.seoTitle === 'string' ? listing.ui.seoTitle.trim() : '';
+  const coreTitle =
+    customSeoTitle ||
+    buildConditionalPlaceTitle({
+      name,
+      cityLabel,
+      shortCat,
+      inWord: copy.inWord,
+      category,
+      lang,
+      hasMenu,
+      hasReviews,
+    });
   const title = composeTitle(coreTitle, SITE_NAME, 60);
 
   // Description: pack concrete SERP hooks (rating, realistic MAD price, location, summary/CTA)
@@ -1478,6 +1515,9 @@ export function buildPlaceSeo(params: {
   const eatMenuSections = isEat || isSleep ? buildMenuSectionsSchema(eatMenu, lang) : [];
   const eatMenuMediaSchema = isEat || isSleep ? buildMenuAssociatedMediaSchema(eatMenuPhotos, name) : [];
 
+  const postalCodeMatch = addressText ? String(addressText).match(/\b(\d{5})\b/) : null;
+  const postalCode = postalCodeMatch ? postalCodeMatch[1] : undefined;
+
   const schemaData: Record<string, any> = {
     name,
     description,
@@ -1491,6 +1531,7 @@ export function buildPlaceSeo(params: {
       '@type': 'PostalAddress',
       ...(addressText ? { streetAddress: addressText } : {}),
       addressLocality: cityLabel,
+      ...(postalCode ? { postalCode } : {}),
       addressCountry: 'MA',
     },
     ...(coords?.lat && coords?.lng
@@ -1704,7 +1745,15 @@ export function buildMenuSeo(params: {
             : 'Included / À la carte';
   const priceRangeText = minPrice > 0 && maxPrice > 0 ? `${minPrice}–${maxPrice} MAD` : fallbackIncludedText;
 
-  const title = composeTitle(copy.title(name, cityLabel), SITE_NAME, 60);
+  const nameHasCity = name.toLowerCase().includes(cityLabel.toLowerCase());
+  const customMenuTitle =
+    lang === 'en' && typeof listing?.ui?.menuSeoTitle === 'string'
+      ? listing.ui.menuSeoTitle.trim()
+      : '';
+  const defaultMenuTitle = nameHasCity
+    ? copy.title(name, '').replace(/\s*[—–\-]\s*$/, '').trim()
+    : copy.title(name, cityLabel);
+  const title = composeTitle(customMenuTitle || defaultMenuTitle, SITE_NAME, 60);
   const description = smartDescription(
     copy.desc({
       name,
@@ -1769,18 +1818,31 @@ export function buildMenuSeo(params: {
   const menuSectionsForSchema = buildMenuSectionsSchema(menu, lang);
   const menuMediaSchema = buildMenuAssociatedMediaSchema(menuPhotos, name);
 
-  const coords = listing.ui?.coordinates || (listing as any).coordinates;
-  const addressText = listing.ui?.address || listing.address || `${loc}, Morocco`;
+  const coords =
+    listing.ui?.exactAddressAndCoordinates?.lat && listing.ui?.exactAddressAndCoordinates?.lng
+      ? listing.ui.exactAddressAndCoordinates
+      : listing.ui?.coordinates || (listing as any).coordinates;
+  const addressText =
+    listing.ui?.exactAddressAndCoordinates?.address || listing.ui?.address || listing.address || `${loc}, Morocco`;
+  const menuPostalCodeMatch = addressText ? String(addressText).match(/\b(\d{5})\b/) : null;
+  const menuPostalCode = menuPostalCodeMatch ? menuPostalCodeMatch[1] : undefined;
+  const telephone = extractTelephone(listing);
+  const sameAs = extractSameAsUrls(listing);
+  const openingHoursSpecification = extractOpeningHoursSpecification(listing);
 
   const schemaData: Record<string, any> = {
     name,
     url: localizedCanonicalUrl,
     image: schemaImages,
     inLanguage: lang,
+    ...(telephone ? { telephone } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    ...(openingHoursSpecification ? { openingHoursSpecification } : {}),
     address: {
       '@type': 'PostalAddress',
       streetAddress: addressText,
       addressLocality: cityLabel,
+      ...(menuPostalCode ? { postalCode: menuPostalCode } : {}),
       addressCountry: 'MA',
     },
     ...(coords?.lat && coords?.lng
@@ -1793,6 +1855,9 @@ export function buildMenuSeo(params: {
         }
       : {}),
     ...(isSleepMenu ? {} : { servesCuisine: listing.foodStyles || listing.quiz?.foodStyles || [primaryCuisine] }),
+    ...(!isSleepMenu && (listing?.ui?.reservationMethod || listing?.reservationMethod)?.length > 0
+      ? { acceptsReservations: true }
+      : {}),
     priceRange: priceRangeText,
     hasMenu: {
       '@type': 'Menu',
@@ -1901,6 +1966,10 @@ export function buildThingsSeo(params: {
   const telephone = extractTelephone(activity);
   const sameAs = extractSameAsUrls(activity);
 
+  const activityAddress = activity?.address ? String(activity.address) : '';
+  const activityPostalMatch = activityAddress ? activityAddress.match(/\b(\d{5})\b/) : null;
+  const activityPostalCode = activityPostalMatch ? activityPostalMatch[1] : undefined;
+
   const schemaData: Record<string, any> = {
     name,
     description,
@@ -1911,8 +1980,9 @@ export function buildThingsSeo(params: {
     ...(sameAs.length > 0 ? { sameAs } : {}),
     address: {
       '@type': 'PostalAddress',
-      ...(activity?.address ? { streetAddress: activity.address } : {}),
+      ...(activityAddress ? { streetAddress: activityAddress } : {}),
       addressLocality: cityLabel,
+      ...(activityPostalCode ? { postalCode: activityPostalCode } : {}),
       addressCountry: 'MA',
     },
     ...(coords?.lat && coords?.lng
@@ -2430,10 +2500,10 @@ export function buildMoveAroundSeo(citySlug?: string): SeoBundle {
 
   const canonical = '/move-around';
   const fullUrl = `${BASE_URL}${canonical}`;
-  const rawTitle = 'Move Around Morocco — Taxis, Apps & Routes';
+  const rawTitle = 'Move Around Morocco — Trains, Buses & Taxis';
   const title = composeTitle(rawTitle, SITE_NAME, 60);
   const description = smartDescription(
-    'Interactive Morocco transport planner: compare petit taxi meters, ride apps, city buses, BHNS, and hubs—live for Marrakech and Agadir.',
+    'Compare ONCF trains, Al Boraq, CTM/Supratours buses & Grand Taxis between cities, plus petit taxi meters & ride apps in Marrakech and Agadir.',
     155
   );
   const moroccoGeo = resolveGeoMeta({ path: canonical });
@@ -2569,6 +2639,87 @@ export function buildMoveAroundRouteSeo(
     faq: content.faq,
     routeContent: content,
     isReverse: match.isReverse,
+  };
+}
+
+export function buildToolsHubSeo(lang: AppLanguage): SeoBundle {
+  const hub = TOOLS_HUB_META[lang];
+  const canonical = localizePath('/tools', lang);
+  const schemaData = {
+    name: hub.title,
+    description: hub.seoDescription,
+    url: `${BASE_URL}${canonical}`,
+    inLanguage: lang,
+    publisher: buildOrganizationRef(),
+    hasPart: TOOL_DEFINITIONS.map((t) => ({
+      '@type': 'WebApplication',
+      name: t.meta[lang].title,
+      url: `${BASE_URL}${localizePath(t.path, lang)}`,
+      applicationCategory: 'TravelApplication',
+      operatingSystem: 'All',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    })),
+  };
+  return {
+    title: hub.seoTitle,
+    description: hub.seoDescription,
+    canonical,
+    image: DEFAULT_OG_IMAGE,
+    h1: hub.title,
+    schemaType: 'CollectionPage',
+    schemaData,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      ...schemaData,
+    },
+    breadcrumbs: [
+      { name: TOOLS_UI_I18N[lang].home, item: localizePath('/', lang) },
+      { name: hub.shortLabel, item: canonical },
+    ],
+    faq: hub.faqs,
+  };
+}
+
+export function buildToolPageSeo(slug: ToolSlug, lang: AppLanguage): SeoBundle {
+  const tool = getToolBySlug(slug)!;
+  const loc = tool.meta[lang];
+  const hub = TOOLS_HUB_META[lang];
+  const canonical = localizePath(tool.path, lang);
+  const schemaData = {
+    name: loc.title,
+    description: loc.seoDescription,
+    url: `${BASE_URL}${canonical}`,
+    inLanguage: lang,
+    applicationCategory: 'TravelApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: buildOrganizationRef(),
+  };
+  return {
+    title: loc.seoTitle,
+    description: loc.seoDescription,
+    canonical,
+    image: DEFAULT_OG_IMAGE,
+    h1: loc.title,
+    schemaType: 'WebApplication',
+    schemaData,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      ...schemaData,
+    },
+    breadcrumbs: [
+      { name: TOOLS_UI_I18N[lang].home, item: localizePath('/', lang) },
+      { name: hub.shortLabel, item: localizePath('/tools', lang) },
+      { name: loc.shortLabel, item: canonical },
+    ],
+    faq: loc.faqs,
   };
 }
 

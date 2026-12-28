@@ -63,6 +63,11 @@ export const MOVE_AROUND_MOROCCO_FAQS: MoveAroundFaqItem[] = [
     answer:
       'Marrakech (325 researched routes) and Agadir (153 researched routes, including 33 AGA Airport and Bus Station transfers) are currently live with official petit taxi meter rules, ride-app pickup advice, and local bus networks. Dedicated city transport guides for Casablanca, Fès, Tangier, Rabat, and Essaouira are being added next.',
   },
+  {
+    question: 'Where do I book ONCF train, Al Boraq, CTM, and Supratours tickets?',
+    answer:
+      'Book Al Boraq and ONCF intercity rail directly on oncf-voyages.ma. Book highway coaches on ctm.ma or supratours.ma—and carry 5–10 MAD in cash per checked suitcase for bus luggage tags at the terminal.',
+  },
 ];
 
 export const MOVE_AROUND_CITY_FAQS: Record<string, MoveAroundFaqItem[]> = {

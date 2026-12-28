@@ -44,7 +44,7 @@ import ListingHeroHeader, {
 import ListingSectionNavigator, { type ListingNavigatorItem } from './ListingSectionNavigator';
 import { hasVerifiedReviews, hasVerifiedWorries } from './listingNavUtils';
 import type { ReviewSource } from '../../types/reviews';
-import { isJemaaElFnaListing } from '../../move-around';
+import { getAvailableOriginNeighborhoods, isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 import { evaluateShopFit } from '../../engine/shopFitEngine';
 import { getShopFitUiCopy } from '../../data/shopFitI18n';
@@ -123,14 +123,17 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
   const shop = useMemo(() => adaptToTemplateShop(legacyItem, lang), [legacyItem, lang]);
   const isEssentials = shop.shop_domain === 'essentials';
 
+  const shopCityKey = String(legacyItem?.city || shop.city || '').toLowerCase();
+  const shopNeighborhood = String(shop.neighborhood || legacyItem?.neighborhood || '');
   const showJemaaTransportCta = useMemo(
-    () =>
-      isJemaaElFnaListing(
-        String(legacyItem?.city || shop.city || ''),
-        String(shop.neighborhood || legacyItem?.neighborhood || '')
-      ),
-    [legacyItem?.city, legacyItem?.neighborhood, shop.city, shop.neighborhood]
+    () => isJemaaElFnaListing(shopCityKey, shopNeighborhood),
+    [shopCityKey, shopNeighborhood]
   );
+  const moveAroundOrigins = useMemo(() => {
+    if (!shopCityKey || !shopNeighborhood) return [];
+    return getAvailableOriginNeighborhoods(shopCityKey, shopNeighborhood);
+  }, [shopCityKey, shopNeighborhood]);
+  const showMoveAroundCta = showJemaaTransportCta || moveAroundOrigins.length > 0;
 
   const shopFaqs = useMemo(
     () => buildPlaceFaqs({ listing: legacyItem, category: 'shopping', cityLabel: shop.city, lang }),
@@ -589,11 +592,13 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
           copiedLink,
           saveLabel: ui.shop.actions.saveFavorites,
           savedLabel: ui.shop.actions.savedFavorites,
-          moveAroundAction: showJemaaTransportCta
+          moveAroundAction: showMoveAroundCta
             ? {
                 label: ui.shop.actions.howToGetHere,
                 subtitle: ui.shop.actions.howToGetSubtitle,
-                title: ui.shop.actions.howToGetTitle,
+                title: showJemaaTransportCta
+                  ? ui.shop.actions.howToGetTitle
+                  : `See taxi rates, ride apps & route options to ${shopNeighborhood || shop.city}`,
                 onClick: () => setMoveAroundOpen(true),
               }
             : undefined,
@@ -770,14 +775,14 @@ export default function ShopDetailView({ item: passedItem }: ShopDetailViewProps
         onNavigateAlternative={handleNavigateAlternative}
       />
 
-      {showJemaaTransportCta && (
+      {showMoveAroundCta && (
         <MoveAroundDrawer
           isOpen={moveAroundOpen}
           onClose={() => setMoveAroundOpen(false)}
           placeName={shop.name}
-          cityId="marrakech"
-          cityName={shop.city}
-          neighborhood={shop.neighborhood || 'Jemaa el-Fna'}
+          cityId={showJemaaTransportCta ? 'marrakech' : shopCityKey}
+          cityName={showJemaaTransportCta ? 'Marrakech' : shop.city}
+          neighborhood={shopNeighborhood || (showJemaaTransportCta ? 'Jemaa el-Fna' : shop.city)}
           category="shops"
           ctaLabel={ui.shop.actions.howToGetDrawerLabel}
         />

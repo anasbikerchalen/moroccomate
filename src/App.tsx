@@ -96,6 +96,8 @@ const PrivacyPolicyPage = lazyWithRetry(() => import('./pages/PrivacyPolicyPage'
 const TermsPage = lazyWithRetry(() => import('./pages/TermsPage'));
 const SitemapPage = lazyWithRetry(() => import('./pages/SitemapPage'));
 const MoveAroundPage = lazyWithRetry(() => import('./pages/MoveAroundPage'));
+const ToolsHubPage = lazyWithRetry(() => import('./pages/ToolsHubPage'));
+const ToolDetailPage = lazyWithRetry(() => import('./pages/ToolDetailPage'));
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -138,6 +140,8 @@ function AppRoutes() {
       <Route path="/move-around" element={<MoveAroundPage />} />
       <Route path="/move-around/:citySlug" element={<MoveAroundPage />} />
       <Route path="/move-around/:citySlug/:routeSlug" element={<MoveAroundPage />} />
+      <Route path="/tools" element={<ToolsHubPage />} />
+      <Route path="/tools/:slug" element={<ToolDetailPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

@@ -1,6 +1,6 @@
 # Moroccan Mate
 
-> Curated, neighborhood-verified Morocco travel directory and local decision guide covering 26 Moroccan destinations, 1787 vetted restaurants, riads, hotels, and artisan shops, 224 full MAD menus, 528 activities, and 51 editorial travel dispatches.
+> Curated, neighborhood-verified Morocco travel directory and local decision guide covering 26 Moroccan destinations, 1739 vetted restaurants, riads, hotels, and artisan shops, 222 full MAD menus, 528 activities, and 57 editorial travel dispatches.
 
 ## Key Facts & Verification Model
 - **Coverage**: Morocco (Marrakech, Fès, Tangier, Casablanca, Agadir, Essaouira, Chefchaouen, Rabat, Taghazout, Merzouga, Dakhla, Ouarzazate, and more)
@@ -16,7 +16,7 @@
 - [Moroccan Mate Travel Journal](https://www.moroccanmate.com/blog): Long-form city food, riad, and neighborhood guides
 - [HTML Site Directory](https://www.moroccanmate.com/sitemap): Full human-browsable index of cities, guides, and listings
 - [About & Editorial Methodology](https://www.moroccanmate.com/about): How places are vetted, updated, and verified
-- [XML Sitemap](https://www.moroccanmate.com/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (5439 URLs)
+- [XML Sitemap](https://www.moroccanmate.com/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (5423 URLs)
 
 ## Destinations & Category Hubs
 - **Agadir**: [Restaurants](https://www.moroccanmate.com/finder/agadir/food) · [Stays](https://www.moroccanmate.com/finder/agadir/sleep) · [Things To Do](https://www.moroccanmate.com/finder/agadir/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/agadir/shopping)
@@ -47,6 +47,7 @@
 - **Zagora**: [Shopping](https://www.moroccanmate.com/finder/zagora/shopping)
 
 ## Editorial Travel Guides
+- [Agadir Practical Guide: Taghazout Surf, Paradise Valley & Argan Oil Prices](https://www.moroccanmate.com/blog/agadir-taghazout-paradise-valley-argan-oil-guide): 12-month beach weather & ocean temperature table, beginner surf lessons in Taghazout, Paradise Valley day-trip tips, Souk El Had hours, and real argan oil prices.
 - [Best 10 Riads & Hotels in Agadir](https://www.moroccanmate.com/blog/best-10-hotels-and-riads-in-agadir): 10 top-rated picks for riads & hotels in Agadir. Beachfront thalasso resorts, all-inclusive family favorites, and boutique garden riads.
 - [Best 10 Riads & Hotels in Rabat](https://www.moroccanmate.com/blog/best-10-hotels-and-riads-in-rabat): 10 top-rated picks for riads & hotels in Rabat. Seaside palace luxury, historic Moorish landmarks, orange-grove estates, and serene riads.
 - [Best 10 Riads & Hotels in Casablanca](https://www.moroccanmate.com/blog/best-10-hotels-in-casablanca): 10 top-rated picks for riads & hotels in Casablanca. Ultra-luxury oceanfront palaces, storied 1930s Art Deco mansions, and central city towers.
@@ -97,4 +98,9 @@
 - [Clay, Cobalt & Lime Pits: Reading Fès Craft Like a Guild Apprentice](https://www.moroccanmate.com/blog/fes-zellige-and-leather-buying-guide): How to distinguish olive-pit-fired zellige and vegetable-tanned hides from factory shortcuts inside Fès el-Bali.
 - [How to Get From Marrakech Airport to the City Center (Bus 19, Taxis & Transfers)](https://www.moroccanmate.com/blog/marrakech-airport-to-city-center): Travelling from Marrakech Airport (RAK) to the Medina or Guéliz? Compare Bus Line 19 (30 MAD), official Kech.Cab taxi rates, and private riad transfers.
 - [Beyond Jemaa el-Fna: Inside Marrakech’s Quiet Courtyard Tables](https://www.moroccanmate.com/blog/marrakech-courtyard-tables-beyond-jemaa-el-fna): How to step off the medina’s busiest thoroughfares into shaded citrus gardens, spice-market terraces, and century-old mechoui alleys.
+- [Merzouga vs Zagora Desert Tours & Best Day Trips from Marrakech](https://www.moroccanmate.com/blog/merzouga-vs-zagora-marrakech-day-trips): How to choose between Erg Chebbi’s tall golden dunes and Zagora’s shorter 2-day route—plus realistic day trips from Marrakech.
+- [Morocco Money Guide: Dirham, ATM Fees, Tipping & How to Haggle](https://www.moroccanmate.com/blog/morocco-money-atm-tipping-souk-bargaining-guide): Practical on-the-ground answers on exchange rates, bank ATM fees, paying by card in souks, taxi cash, tipping amounts, and respectful bargaining.
+- [Morocco Safety, Tap Water, Dress Code, SIM Cards & Outlets](https://www.moroccanmate.com/blog/morocco-safety-solo-female-water-dress-code-guide): Clear answers to the top pre-flight questions: solo female travel safety, drinking water brands, what to wear by setting, eSIM vs local SIM, and European plugs.
+- [ONCF Trains, CTM Buses & Taxis in Morocco: How to Get Around](https://www.moroccanmate.com/blog/oncf-train-ctm-bus-taxi-guide-morocco): Compare Al Boraq high-speed trains, ONCF intercity rail, CTM/Supratours buses, petit vs grand taxis, and how to agree on fair fares.
 - [Riad vs. Hotel: The Honest Architecture & Noise Guide to Sleeping in Morocco](https://www.moroccanmate.com/blog/riad-vs-hotel-choosing-your-stay-in-morocco): Understanding courtyard acoustics, medina porter logistics, winter heating, and when a hillside hotel beats a historic mansion.
+- [Hammam Etiquette, Visiting Mosques, Mint Tea & Souk Hours in Morocco](https://www.moroccanmate.com/blog/traditional-hammam-etiquette-mosques-morocco): What to expect inside a traditional Moroccan hammam, which mosques non-Muslims can enter, authentic mint tea etiquette, and typical souk opening hours.

@@ -917,7 +917,7 @@ export default function ResultPage() {
     const topPlaces = recommendations.slice(0, 12).map((item: any) => {
       const r = getListingRating(item);
       const price = isSleep
-        ? getStayPriceMad(Number(item.pricePerNight ?? 0))
+        ? getStayPriceMad(item)
         : isEat
           ? getEatPriceMetrics(item).avgPersonMad
           : 0;
@@ -1645,7 +1645,7 @@ export default function ResultPage() {
                       const uiCopy = getPlaceUiCopy(lang);
                       if (activeCategory === 'sleep') {
                         const rawEur = getStayPrice(item);
-                        const cleanMad = rawEur > 0 ? getStayPriceMad(rawEur) : 0;
+                        const cleanMad = rawEur > 0 ? getStayPriceMad(item) : 0;
                         const { primaryMad, secondaryEur } = formatStayDualPrice(rawEur, cleanMad);
                         const typeKey = String(item.type || '').toLowerCase();
                         const typeLabel = uiCopy.stay.propertyTypes[typeKey] || uiCopy.stay.defaultStayType;

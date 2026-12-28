@@ -69,7 +69,7 @@ export const NeighborhoodCommandPicker: React.FC<NeighborhoodCommandPickerProps>
         aria-haspopup="dialog"
         aria-expanded={open}
         className={cn(
-          'group w-full min-h-[60px] flex items-center justify-between gap-3 py-2 px-1 text-left cursor-pointer border-b-2 transition-colors',
+          'group w-full min-h-[52px] flex items-center justify-between gap-3 py-1.5 px-1 text-left cursor-pointer border-b-2 transition-colors',
           selectedHubKind === 'airport'
             ? 'border-[#C85A32]/60 hover:border-[#C85A32]'
             : selectedHubKind === 'train-station'
@@ -77,41 +77,27 @@ export const NeighborhoodCommandPicker: React.FC<NeighborhoodCommandPickerProps>
               : 'border-[#173042]/20 hover:border-[#C85A32]'
         )}
       >
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2.5 min-w-0">
           {selectedHubKind === 'airport' ? (
-            <div className="w-11 h-11 rounded-xl bg-[#FDF0EA] border border-[#E5B8A6] flex items-center justify-center shrink-0">
-              <AirplaneTilt weight="duotone" className="w-6 h-6 text-[#C85A32]" />
+            <div className="w-9 h-9 rounded-lg bg-[#FDF0EA] border border-[#E5B8A6] flex items-center justify-center shrink-0">
+              <AirplaneTilt weight="duotone" className="w-5 h-5 text-[#C85A32]" />
             </div>
           ) : selectedHubKind === 'train-station' ? (
-            <div className="w-11 h-11 rounded-xl bg-[#EDF5F0] border border-[#B9D3C3] flex items-center justify-center shrink-0">
-              <Train weight="duotone" className="w-6 h-6 text-[#1F4B34]" />
+            <div className="w-9 h-9 rounded-lg bg-[#EDF5F0] border border-[#B9D3C3] flex items-center justify-center shrink-0">
+              <Train weight="duotone" className="w-5 h-5 text-[#1F4B34]" />
             </div>
           ) : (
             <TransportGraphicFrame
               src={selectedArt.src}
               alt={value}
-              className="w-11 h-11 rounded-full border border-[#DFD2BC] shrink-0"
+              className="w-9 h-9 rounded-full border border-[#DFD2BC] shrink-0"
             />
           )}
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="block text-[11px] font-bold tracking-[0.14em] uppercase text-[#8E5B37]">
-                {label}
-              </span>
-              {selectedHubKind && (
-                <span
-                  className={cn(
-                    'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
-                    selectedHubKind === 'airport'
-                      ? 'bg-[#FDF0EA] text-[#B24D27] border border-[#E5B8A6]'
-                      : 'bg-[#EDF5F0] text-[#1F4B34] border border-[#B9D3C3]'
-                  )}
-                >
-                  {selectedHubKind === 'airport' ? 'Airport' : 'Train Hub'}
-                </span>
-              )}
-            </div>
-            <span className="block font-display text-xl sm:text-2xl font-semibold text-[#173042] truncate group-hover:text-[#C85A32] transition-colors">
+            <span className="block text-[10px] font-bold tracking-[0.14em] uppercase text-[#8E5B37]">
+              {label}
+            </span>
+            <span className="block font-display text-lg sm:text-xl font-semibold text-[#173042] truncate group-hover:text-[#C85A32] transition-colors leading-tight">
               {value}
             </span>
           </div>

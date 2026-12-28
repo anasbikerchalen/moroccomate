@@ -73,7 +73,7 @@ export const agadirEatDe: CityCategoryLangTranslations = {
       },
       {
         question: "Wie weit liegt das Restaurant vom Strand und der Marina Agadir entfernt?",
-        answer: "In Hay Mohammadi (Résidence Islane GH14, N6) gelegen, ist es rund 5,5 km vom Strand und der Marina entfernt — etwa 15 Minuten per Auto oder Petit Taxi (~60–70 MAD)."
+        answer: "In Hay Mohammadi / Cité Al Mohammadi (Résidence Islane GH14, N6, Agadir 80000) gelegen: ca. 5,5 km (12–19 Min.) von Corniche / Secteur Balnéaire und ca. 5,7 km (13–19 Min.) von der Marina Agadir — etwa 30–45 MAD im orangenen Petit Taxi mit Taxameter tagsüber (~45–70 MAD ab 20:00 Uhr, +50 % Nachttarif). Ab Founty: ca. 7 km (15–24 Min., ~35–55 MAD tagsüber / ~55–85 MAD nachts)."
       }
     ],
     worries: [
@@ -123,6 +123,25 @@ export const agadirEatDe: CityCategoryLangTranslations = {
       "Einige Gäste berichten von ungleichmäßigem Tempo an sehr vollen Abenden."
     ],
     customStory: "Pure Passion wurde rund um die Leidenschaft für gutes Essen gegründet und zählt heute zu den beliebtesten Adressen der Marina Agadir mit europäischer Spitzenküche, marokkanischer Gastfreundschaft und umfangreicher Weinkarte.",
+    branchNote: "Dieser Guide und diese Speisekarte gelten für Pure Passion in der Marina Agadir (Résidence N°02 M1) — nicht für die Filiale in Taghazout Bay.",
+    quickFacts: [
+      { label: "Standort / Filiale", value: "Marina Agadir (nicht Taghazout Bay)" },
+      { label: "Budget", value: "250–500 MAD/Person (zzgl. Cocktails & Wein)" },
+      { label: "Highlights", value: "Dakhla-Austern, Seezunge, Rinderfilet & Jakobsmuscheln" },
+      { label: "Wein & Cocktails", value: "Cocktails 90–140 MAD* · Weine 250–1.000+ MAD*" },
+      { label: "Reservierung", value: "1–2 Tage vorher: +212 528 84 01 20" },
+      { label: "Öffnungszeiten", value: "Täglich 12:00–00:00 Uhr" }
+    ],
+    faqs: [
+      {
+        question: "Gilt diese Speisekarte für Pure Passion Marina Agadir oder Taghazout Bay?",
+        answer: "Sie gilt ausschließlich für Pure Passion in der Marina Agadir (Résidence N°02 M1). Preise in Taghazout Bay können abweichen."
+      },
+      {
+        question: "Was kostet ein Abendessen im Pure Passion Agadir?",
+        answer: "Vorspeisen 120–180 MAD, Fisch & Fleisch 180–260 MAD (gereifte Steaks ca. 280–320 MAD*), Desserts 90–140 MAD, Weinflaschen ab ca. 250 MAD."
+      }
+    ],
     worries: [
       {
         id: 'financial-trust',
@@ -759,6 +778,56 @@ export const agadirEatDe: CityCategoryLangTranslations = {
     cons: [
       "Strikter Mindestverzehr (650 MAD / ~60 € pro Person).",
       "Altersgrenze (16+ in Begleitung beim Dinner, 21+ an der Bar); spät nachts laute Musik."
+    ],
+    quickFacts: [
+      { label: "Mindestverzehr", value: "650 MAD/Person (~60 € / ~50 £) am Wochenende" },
+      { label: "Dresscode", value: "Streng smart-chic (keine Shorts, Flip-Flops, Caps)" },
+      { label: "Altersgrenze", value: "16+ in Begleitung (Dinner) · 21+ Bar/Lounge" },
+      { label: "Show & DJ", value: "Täglich 20:00–02:00 Uhr" },
+      { label: "Drinks & Flaschen", value: "Drinks ab 100 MAD · Flaschen ab 440 MAD" },
+      { label: "Reservierung", value: "+212 661 38 02 08 oder buddhabaragadir.com" }
+    ],
+    faqs: [
+      {
+        question: "Wie hoch ist der Mindestverzehr im Buddha-Bar Agadir?",
+        answer: "An Wochenenden und Eventabenden gilt ein Mindestverzehr von 650 MAD (~60 €) pro Person, der auf Speisen und Getränke angerechnet wird."
+      },
+      {
+        question: "Welcher Dresscode und welche Altersgrenze gelten im Buddha-Bar Agadir?",
+        answer: "Strenger Smart-Chic-Dresscode ohne Shorts, Flip-Flops, Sportkleidung oder Caps. Einlass ab 16 Jahren (in Begleitung beim Dinner) und ab 21 Jahren für Bar/Lounge."
+      }
+    ],
+    worries: [
+      {
+        id: 'financial-trust',
+        title: "Preistransparenz",
+        tag: "650 MAD Mindestverzehr",
+        description: "Luxus-Lounge-Preise in MAD auf der Karte; prüfen Sie bei der Reservierung den Mindestverzehr von 650 MAD (~60 €)."
+      },
+      {
+        id: 'health-safety',
+        title: "Hygiene & Sicherheit",
+        tag: "5-Sterne-Standard",
+        description: "Im The View Hotel Agadir mit internationaler Kühlkette für Sushi, gefiltertem Eis und Mineralwasser."
+      },
+      {
+        id: 'culinary-authenticity',
+        title: "Kulinarische Ausrichtung",
+        tag: "Pan-Asiatisch",
+        description: "Internationales Buddha-Bar-Konzept mit Sushi, Robata, Wok und Dumplings statt marokkanischer Küche."
+      },
+      {
+        id: 'comfort-environment',
+        title: "Atmosphäre & Regeln",
+        tag: "Dresscode & Alter",
+        description: "Lebhafte Dinner-Show mit DJs bis 02:00 Uhr; strenger Smart-Chic-Dresscode und Altersgrenze 16+ / 21+."
+      },
+      {
+        id: 'service-expectations',
+        title: "Service-Erwartung",
+        tag: "Früh reservieren",
+        description: "Professioneller, festlicher Service; für Wochenenden direkt telefonisch bestätigen."
+      }
     ]
   },
 

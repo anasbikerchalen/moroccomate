@@ -433,11 +433,11 @@ export const ARTICLES_MARRAKECH_FOOD_PART_2: BlogArticle[] = [
             },
             {
               id: 'dar-yacout', rank: '04', name: 'Dar Yacout', angle: 'Candlelit Arabian-Nights Palace Feast in Bab Doukkala',
-              subtitle: 'Bab Doukkala · Serves alcohol', area: 'Bab Doukkala', bestFor: 'Bucket-list ceremonial dinner', priceShort: '750 – 1,050',
+              subtitle: 'Bab Doukkala · Serves alcohol · Veg/Vegan/Kosher on order', area: 'Bab Doukkala', bestFor: 'Bucket-list ceremonial dinner', priceShort: '~700 + drinks',
               ref: MARRAKECH_REFS.darYacout,
-              review: [{ type: 'text', text: 'Conceived by legendary architect Bill Willis, Dar Yacout is pure theater: rose petals, hundreds of glowing candles, traditional musicians, and an expansive fixed-price multi-course feast culminating in crisp almond jawhara.' }],
-              cuisine: 'Ceremonial Traditional Moroccan', mustTry: 'Fixed-price Moroccan feast, lemon-olive chicken, jawhara dessert', price: '750 – 1,050 MAD/person',
-              locationHours: '79 Derb Sidi Ahmed Soussi · Dinner only', tip: 'Arrive early for a sunset aperitif on the rooftop terrace facing Koutoubia.',
+              review: [{ type: 'text', text: 'Conceived by legendary architect Bill Willis, Dar Yacout pairs a rooftop Koutoubia sunset aperitif with a candlelit fixed multi-course Moroccan feast (~700 MAD/person; water, cocktails, and wine extra). Vegetarian, vegan, gluten-free, and kosher menus can be arranged in advance.' }],
+              cuisine: 'Ceremonial Traditional Moroccan', mustTry: '700 MAD fixed feast, lemon-olive chicken, pastilla au lait', price: '~700 MAD/person (+ drinks extra)',
+              locationHours: '79 Derb Sidi Ahmed Soussi · Tue–Sun dinner only (closed Mon)', tip: 'Drop off at Bab Doukkala gate and request the restaurant door escort after dark.',
             },
             {
               id: 'al-mounia', rank: '05', name: 'Al Mounia', angle: 'Historic Marrakech Institution Known for Classic Tagines',

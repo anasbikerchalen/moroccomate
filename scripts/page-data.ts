@@ -14,7 +14,7 @@ import {
   type PlaceUrlCategory,
 } from '../src/listings/placeRoutes';
 import { getAllActivities } from '../src/things-to-do';
-import { getListingRating } from '../src/listings/utils';
+import { getListingRating, isListingHiddenOrUnverified } from '../src/listings/utils';
 import { cityMap } from '../src/data/cities';
 import { getStayOwnerAnswer, getStayPriceMad } from '../src/engine/stayAdapter';
 import { CITY_SEARCH_INTENTS, getSearchIntent, doesListingMatchIntent } from '../src/data/seo/searchIntents';
@@ -35,12 +35,23 @@ import {
   buildThingsSeo,
   buildTrustPageSeo,
   buildSitemapPageSeo,
+  buildToolsHubSeo,
+  buildToolPageSeo,
   extractListingReviewsData,
+  formatMenuLastUpdated,
   hasSubstantialListingMenu,
+  smartTrim,
   type BreadcrumbItem,
   type FaqItem,
   type TrustPageKey,
 } from '../src/data/seo/seoEngine';
+import { TOOL_DEFINITIONS, TOOLS_HUB_META, TOOLS_HUB_LAST_UPDATED } from '../src/data/tools/toolsCatalog';
+import {
+  CASH_VS_CARD_ROWS,
+  HAGGLE_CATEGORIES,
+  TIPPING_SCENARIOS,
+} from '../src/data/tools/toolsData';
+import { TOOLS_UI_I18N } from '../src/data/tools/toolsUiI18n';
 import {
   trimIntentSnippet,
   scoreListingForIntent,
@@ -58,6 +69,7 @@ import {
   UPCOMING_MOROCCO_CITIES,
   type MoveAroundRouteRichContent,
 } from '../src/move-around';
+import { INTERCITY_ROUTES, PETIT_VS_GRAND_TAXI } from '../src/move-around/intercityData';
 import { getWalkingDistancePlaces, formatNearbyTravelLabel } from '../src/engine/proximityEngine';
 import {
   getLocalizedSectionTitle,
@@ -136,10 +148,20 @@ export interface IndexablePage {
     hasMenu?: boolean;
     menuUrl?: string;
     placeUrl?: string;
+    branchNote?: string;
+    quickFacts?: Array<{ label: string; value: string }>;
+    culturalSchedule?: Array<{
+      day: string;
+      time: string;
+      event: string;
+      price?: string;
+      language?: string;
+      note?: string;
+    }>;
     menuSections?: Array<{
       title: string;
       description?: string;
-      items: Array<{ name: string; description?: string; price: number }>;
+      items: Array<{ name: string; description?: string; price: number; isEstimated?: boolean }>;
     }>;
     menuPhotos?: Array<{
       url: string;
@@ -183,6 +205,15 @@ export interface IndexablePage {
       neighborhoodRoutes?: Array<{ label: string; path: string; distanceText: string }>;
       upcomingCities?: Array<{ cityName: string; transitHighlight: string }>;
       liveCities?: Array<{ cityName: string; path: string; routeCount: number }>;
+      intercityRoutes?: Array<{
+        from: string;
+        to: string;
+        modeLabel: string;
+        duration: string;
+        priceMad: string;
+        stations: string;
+      }>;
+      petitVsGrandTaxi?: { petit: string[]; grand: string[] };
     };
     blogIndexArticles?: Array<{
       slug: string;
@@ -237,6 +268,20 @@ export interface IndexablePage {
         shoppingCount: number;
       }>;
     };
+    toolsHub?: {
+      summary: string;
+      tools: Array<{ title: string; kicker: string; summary: string; url: string }>;
+    };
+    travelTool?: {
+      kicker: string;
+      summary: string;
+      relatedLinks: Array<{ label: string; url: string }>;
+      referenceTables?: Array<{
+        title: string;
+        headers: string[];
+        rows: string[][];
+      }>;
+    };
   };
 }
 
@@ -268,6 +313,11 @@ function isExcludedCommoditySlug(_category: string, slug: string): boolean {
   return slug.toLowerCase() === 'kam-kam-dunes-2';
 }
 
+/** True when a listing is explicitly flagged unverified or temporarily hidden (kept live with noindex, follow) */
+function isUnverifiedListing(listing: any): boolean {
+  return isListingHiddenOrUnverified(listing);
+}
+
 /** Builds a safe internal URL that only uses a non-EN prefix when that target HTML exists */
 function safeListingUrl(basePath: string, lang: AppLanguage, hasLocalizedHtml: boolean): string {
   return hasLocalizedHtml && lang !== 'en' ? localizePath(basePath, lang) : basePath;
@@ -285,7 +335,7 @@ export function collectPlacePages(): IndexablePage[] {
     const isEat = category === 'food';
     const eatMetrics = isEat ? getEatPriceMetrics(listing) : null;
     const price = isSleep
-      ? getStayPriceMad(Number(listing.pricePerNight ?? 0))
+      ? getStayPriceMad(listing, city)
       : isEat
         ? (eatMetrics?.avgPersonMad ?? 0)
         : Number(listing.pricePerPerson ?? listing.filter?.pricePerPerson ?? 0);
@@ -388,13 +438,20 @@ export function collectPlacePages(): IndexablePage[] {
         ownerAnswer: localizedOwnerAnswer,
       });
 
-      // Keep localized titles distinct when a very long English hotel name fills the 60-char budget
+      // Keep localized titles distinct when a very long English name leaves no localized words
       let resolvedPlaceTitle = seo.title;
-      if (lang !== 'en' && resolvedPlaceTitle.length >= 46 && !resolvedPlaceTitle.includes('(')) {
+      const alreadyLocalizedTitle =
+        /[éèêëàâäöüßñç\u0600-\u06FF]/i.test(resolvedPlaceTitle) ||
+        /\b(carte|prix|avis|carta|precios|reseñas|guía|menü|preise|bewertungen|guide|منيو|تقييمات|دليل|hôtels|hoteles|hafen|riad|séjour|estancia|aufenthalt|فندق|إقامة)\b/i.test(
+          resolvedPlaceTitle
+        );
+      if (lang !== 'en' && resolvedPlaceTitle.length >= 46 && !resolvedPlaceTitle.includes('(') && !alreadyLocalizedTitle) {
         const langTag =
           lang === 'fr' ? 'Avis' : lang === 'es' ? 'Guía' : lang === 'de' ? 'Guide' : 'دليل';
-        const shortBase = resolvedPlaceTitle.slice(0, Math.max(20, 60 - langTag.length - 3)).trim();
-        resolvedPlaceTitle = `${shortBase} (${langTag})`;
+        if (!resolvedPlaceTitle.toLowerCase().includes(langTag.toLowerCase())) {
+          const shortBase = smartTrim(resolvedPlaceTitle, Math.max(20, 60 - langTag.length - 3));
+          resolvedPlaceTitle = `${shortBase} (${langTag})`;
+        }
       }
 
       const catLabel = CATEGORY_LABELS_I18N[lang]?.[category] || PLACE_CATEGORY_LABEL[category];
@@ -407,6 +464,7 @@ export function collectPlacePages(): IndexablePage[] {
               name: getDishDisplayName(it, lang),
               description: getDishSecondaryText(it, lang),
               price: Number(it.price || 0),
+              ...(it.isEstimated ? { isEstimated: true } : {}),
             })),
           }))
         : undefined;
@@ -423,6 +481,8 @@ export function collectPlacePages(): IndexablePage[] {
           }
         : undefined;
 
+      const unverified = isUnverifiedListing(listing);
+
       pages.push({
         path: localizePath(basePlacePath, lang),
         basePath: basePlacePath,
@@ -430,6 +490,7 @@ export function collectPlacePages(): IndexablePage[] {
         hasLocalizedRoutes: isFullyTranslated,
         availableLangs: [...langsForListing],
         priority: 0.7,
+        ...(unverified ? { noIndex: true } : {}),
         lastUpdated:
           (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated) ||
           (typeof listing.lastUpdated === 'string' && listing.lastUpdated) ||
@@ -506,7 +567,7 @@ export function collectPlacePages(): IndexablePage[] {
                 .map((r: any) => ({
                   name: String(r.name),
                   view: r.view ? String(r.view) : undefined,
-                  priceMad: Number(r.price) > 0 ? getStayPriceMad(Number(r.price)) : undefined,
+                  priceMad: Number(r.price) > 0 ? getStayPriceMad(Number(r.price), city) : undefined,
                   beds: r.beds ? String(r.beds) : undefined,
                   size: r.size ? String(r.size) : undefined,
                 }))
@@ -568,11 +629,25 @@ export function collectPlacePages(): IndexablePage[] {
           sampleReviews,
           hasMenu,
           menuUrl: hasMenu ? safeListingUrl(`${basePlacePath}/menu`, lang, isFullyTranslated) : undefined,
+          branchNote: localizedListing.branchNote || localizedListing.ui?.branchNote || undefined,
+          quickFacts:
+            Array.isArray(localizedListing.quickFacts || localizedListing.ui?.quickFacts) &&
+            (localizedListing.quickFacts || localizedListing.ui?.quickFacts).length > 0
+              ? localizedListing.quickFacts || localizedListing.ui?.quickFacts
+              : undefined,
+          culturalSchedule:
+            Array.isArray(localizedListing.culturalSchedule || localizedListing.ui?.culturalSchedule) &&
+            (localizedListing.culturalSchedule || localizedListing.ui?.culturalSchedule).length > 0
+              ? localizedListing.culturalSchedule || localizedListing.ui?.culturalSchedule
+              : undefined,
           menuSections: fullMenuSections,
-          lastUpdatedDisplay:
-            (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated.trim()) ||
-            (typeof listing.lastUpdated === 'string' && listing.lastUpdated.trim()) ||
-            undefined,
+          lastUpdatedDisplay: (() => {
+            const raw =
+              (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated.trim()) ||
+              (typeof listing.lastUpdated === 'string' && listing.lastUpdated.trim()) ||
+              '';
+            return raw ? formatMenuLastUpdated(raw, lang) || raw : undefined;
+          })(),
           ...(menuSummary ? { menuSummary } : {}),
           ...(normalizedMenuPhotos.length > 0 ? { menuPhotos: normalizedMenuPhotos } : {}),
         },
@@ -596,6 +671,7 @@ export function collectPlacePages(): IndexablePage[] {
           hasLocalizedRoutes: isFullyTranslated,
           availableLangs: [...langsForListing],
           priority: 0.8,
+          ...(unverified ? { noIndex: true } : {}),
           lastUpdated:
             (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated) ||
             (typeof listing.lastUpdated === 'string' && listing.lastUpdated) ||
@@ -634,7 +710,25 @@ export function collectPlacePages(): IndexablePage[] {
             openingHours: openingHoursStr,
             seasonalHoursNote,
             placeUrl: safeListingUrl(basePlacePath, lang, isFullyTranslated),
+            branchNote: localizedListing.branchNote || localizedListing.ui?.branchNote || undefined,
+            quickFacts:
+              Array.isArray(localizedListing.quickFacts || localizedListing.ui?.quickFacts) &&
+              (localizedListing.quickFacts || localizedListing.ui?.quickFacts).length > 0
+                ? localizedListing.quickFacts || localizedListing.ui?.quickFacts
+                : undefined,
+            culturalSchedule:
+              Array.isArray(localizedListing.culturalSchedule || localizedListing.ui?.culturalSchedule) &&
+              (localizedListing.culturalSchedule || localizedListing.ui?.culturalSchedule).length > 0
+                ? localizedListing.culturalSchedule || localizedListing.ui?.culturalSchedule
+                : undefined,
             menuSections: fullMenuSections,
+            lastUpdatedDisplay: (() => {
+              const raw =
+                (typeof menuData?.lastUpdated === 'string' && menuData.lastUpdated.trim()) ||
+                (typeof listing.lastUpdated === 'string' && listing.lastUpdated.trim()) ||
+                '';
+              return raw ? formatMenuLastUpdated(raw, lang) || raw : undefined;
+            })(),
             ...(menuSummary ? { menuSummary } : {}),
             ...(normalizedMenuPhotos.length > 0 ? { menuPhotos: normalizedMenuPhotos } : {}),
           },
@@ -826,6 +920,15 @@ export function collectStaticPages(): IndexablePage[] {
           cityName: u.cityName,
           transitHighlight: u.transitHighlight,
         })),
+        intercityRoutes: INTERCITY_ROUTES.map((r) => ({
+          from: r.from,
+          to: r.to,
+          modeLabel: r.modeLabel,
+          duration: r.duration,
+          priceMad: r.priceMad,
+          stations: r.stations,
+        })),
+        petitVsGrandTaxi: PETIT_VS_GRAND_TAXI,
       },
     },
   });
@@ -981,11 +1084,12 @@ export function collectStaticPages(): IndexablePage[] {
           const index = getPlaceIndex(cityKey, normCat as PlaceUrlCategory);
           for (const [s, l] of index.bySlug.entries()) {
             if (isExcludedCommoditySlug(normCat, s)) continue;
+            if (isUnverifiedListing(l)) continue;
             const r = getListingRating(l);
             const isSleep = normCat === 'sleep';
             const eatMetrics = normCat === 'food' ? getEatPriceMetrics(l) : null;
             const price = isSleep
-              ? getStayPriceMad(Number(l.pricePerNight ?? 0))
+              ? getStayPriceMad(l, cityKey)
               : normCat === 'food'
                 ? (eatMetrics?.avgPersonMad ?? 0)
                 : 0;
@@ -1223,6 +1327,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
           const index = getPlaceIndex(cityKey, normCat);
           for (const [s, l] of index.bySlug.entries()) {
             if (isExcludedCommoditySlug(normCat, s)) continue;
+            if (isUnverifiedListing(l)) continue;
             if (doesListingMatchIntent(l, enIntent)) {
               rawMatches.push({
                 slug: s,
@@ -1265,7 +1370,7 @@ export function collectSearchIntentPages(): IndexablePage[] {
               const eatMetrics = normCat === 'food' ? getEatPriceMetrics(raw) : null;
               const price =
                 normCat === 'sleep'
-                  ? getStayPriceMad(Number(raw.pricePerNight ?? 0))
+                  ? getStayPriceMad(raw, cityKey)
                   : normCat === 'food'
                     ? (eatMetrics?.avgPersonMad ?? 0)
                     : 0;
@@ -1491,10 +1596,144 @@ export function collectBlogPages(): IndexablePage[] {
   return pages;
 }
 
+export function collectToolsPages(): IndexablePage[] {
+  const pages: IndexablePage[] = [];
+  for (const lang of SUPPORTED_LANGS) {
+    const hub = TOOLS_HUB_META[lang];
+    const hubSeo = buildToolsHubSeo(lang);
+    pages.push({
+      path: localizePath('/tools', lang),
+      basePath: '/tools',
+      lang,
+      hasLocalizedRoutes: true,
+      priority: lang === 'en' ? 0.9 : 0.85,
+      lastUpdated: TOOLS_HUB_LAST_UPDATED,
+      title: hubSeo.title,
+      description: hubSeo.description,
+      image: hubSeo.image,
+      jsonLd: hubSeo.jsonLd,
+      breadcrumbs: hubSeo.breadcrumbs,
+      faq: hubSeo.faq,
+      h1: hubSeo.h1,
+      meta: {
+        toolsHub: {
+          summary: hub.summary,
+          tools: TOOL_DEFINITIONS.map((t) => ({
+            title: t.meta[lang].title,
+            kicker: t.meta[lang].kicker,
+            summary: t.meta[lang].summary,
+            url: localizePath(t.path, lang),
+          })),
+        },
+      },
+    });
+  }
+
+  for (const tool of TOOL_DEFINITIONS) {
+    for (const lang of SUPPORTED_LANGS) {
+      const loc = tool.meta[lang];
+      const seo = buildToolPageSeo(tool.slug, lang);
+      pages.push({
+        path: localizePath(tool.path, lang),
+        basePath: tool.path,
+        lang,
+        hasLocalizedRoutes: true,
+        priority: lang === 'en' ? 0.85 : 0.8,
+        lastUpdated: tool.lastUpdated,
+        title: seo.title,
+        description: seo.description,
+        image: seo.image,
+        jsonLd: seo.jsonLd,
+        breadcrumbs: seo.breadcrumbs,
+        faq: seo.faq,
+        h1: seo.h1,
+        meta: {
+          travelTool: {
+            kicker: loc.kicker,
+            summary: loc.summary,
+            relatedLinks: tool.relatedLinks.map((rl) => ({
+              label: rl.labels[lang] ?? rl.labels.en,
+              url: rl.localize === false ? rl.to : localizePath(rl.to, lang),
+            })),
+            referenceTables: (() => {
+              const ui = TOOLS_UI_I18N[lang];
+              if (tool.slug === 'dirham-converter') {
+                return [
+                  {
+                    title: ui.atmHeading,
+                    headers: ['Bank / Rule', 'Typical Fee', ui.colNote],
+                    rows: ui.atmNotes.map((n) => [n.bank, n.typicalFeeMad, n.note]),
+                  },
+                  {
+                    title: ui.cashVsCardHeading,
+                    headers: [ui.colWhere, ui.colPayment, ui.colTypicalCost, ui.colNote],
+                    rows: CASH_VS_CARD_ROWS.map((row, idx) => {
+                      const locRow = ui.cashVsCard[idx] ?? { placeType: row.placeType, note: row.note };
+                      const paymentLabel =
+                        row.payment === 'cash-only'
+                          ? ui.paymentCashOnly
+                          : row.payment === 'cash-preferred'
+                            ? ui.paymentCashPreferred
+                            : ui.paymentCardOk;
+                      return [locRow.placeType, paymentLabel, row.typicalRangeMad, locRow.note];
+                    }),
+                  },
+                ];
+              }
+              if (tool.slug === 'tipping-calculator') {
+                return [
+                  {
+                    title: ui.quickReferenceTable,
+                    headers: [ui.colService, ui.colTypicalTip, ui.colEtiquette],
+                    rows: TIPPING_SCENARIOS.map((s) => {
+                      const rowLoc = ui.scenarios[s.id] ?? { label: s.label, note: s.note };
+                      const tipStr =
+                        s.mode === 'bill'
+                          ? `${Math.round((s.lowPct ?? 0.08) * 100)}–${Math.round((s.highPct ?? 0.1) * 100)}% ${ui.ofBillSuffix}`
+                          : s.mode === 'per-day'
+                            ? `${s.lowMad}–${s.highMad} MAD ${ui.perDaySuffix}`
+                            : `${s.lowMad}–${s.highMad} MAD`;
+                      return [rowLoc.label, tipStr, rowLoc.note];
+                    }),
+                  },
+                ];
+              }
+              if (tool.slug === 'haggle-calculator') {
+                return [
+                  {
+                    title: ui.marketBenchmark.replace(/:$/, ''),
+                    headers: [ui.itemType, ui.fairFinalPrice, ui.colNote],
+                    rows: HAGGLE_CATEGORIES.map((c) => {
+                      const locCat = ui.haggleCategories[c.id] ?? {
+                        label: c.label,
+                        typicalFairMad: c.typicalFairMad,
+                        tip: c.tip,
+                      };
+                      return [locCat.label, locCat.typicalFairMad, locCat.tip];
+                    }),
+                  },
+                  {
+                    title: ui.arganHeading,
+                    headers: ['Check', ui.colNote],
+                    rows: ui.arganItems.map((item) => [item.title, item.detail]),
+                  },
+                ];
+              }
+              return [];
+            })(),
+          },
+        },
+      });
+    }
+  }
+  return pages;
+}
+
 /** Every indexable page on the website */
 export function collectAllPages(): IndexablePage[] {
   return [
     ...collectStaticPages(),
+    ...collectToolsPages(),
     ...collectBlogPages(),
     ...collectSearchIntentPages(),
     ...collectPlacePages(),

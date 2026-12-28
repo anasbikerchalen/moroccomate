@@ -741,6 +741,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                             type="button"
                             onClick={() => handlePlatformClick(s.source)}
                             title={ui.hero.viewSourceReviews(s.source)}
+                            aria-label={`${s.source}: ${scoreText}${compactCount ? ` (${compactCount})` : ''}`}
                             className={cn(
                               'group inline-flex items-center gap-1.5 py-0.5 transition-all duration-150 cursor-pointer text-start',
                               isSelected
@@ -755,6 +756,7 @@ export const ListingHeroHeader: React.FC<ListingHeroHeaderProps> = ({
                                 className="w-3.5 h-3.5 shrink-0"
                               />
                             </span>
+                            <span className="sr-only">{s.source} </span>
                             <span className="text-[12px] font-bold text-[#1F241D] tabular-nums whitespace-nowrap">
                               {scoreText}
                             </span>

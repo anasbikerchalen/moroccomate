@@ -94,7 +94,7 @@ export const PlaceFAQSection: React.FC<PlaceFAQSectionProps> = ({
                 <Accordion.Trigger className="group flex w-full items-start sm:items-center justify-between gap-4 py-4 text-left transition-colors hover:text-[#5E6D3B] cursor-pointer focus:outline-none">
                   <div className="flex items-baseline gap-3 sm:gap-4 min-w-0">
                     <span className="font-display text-base sm:text-lg font-bold text-[#5E6D3B]/80 leading-none shrink-0 tabular-nums">
-                      {numLabel}
+                      {numLabel}.{' '}
                     </span>
                     <span className="font-serif text-sm sm:text-base font-semibold text-[#1F241D] group-hover:text-[#5E6D3B] transition-colors">
                       {faq.question}

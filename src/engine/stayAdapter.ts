@@ -368,10 +368,38 @@ const DEFAULT_ROOM_NAME_I18N: Record<AppLanguage, string> = {
   ar: 'غرفة مزدوجة قياسية',
 };
 
+const MAD_STORED_SLEEP_CITIES = new Set([
+  'dakhla',
+  'el_jadida',
+  'merzouga',
+  'mhamid',
+  'ouzoud',
+  'taghazout',
+  'taroudant_tafraoute',
+  'tetouan_martil',
+  'todra_dades',
+]);
+
+/**
+ * True when a sleep listing city stores `pricePerNight` and `roomTypes[].price`
+ * directly in Moroccan Dirhams (MAD) rather than EUR.
+ * Values < 120 in mixed cities (e.g. Riad Salt River Martil at 55) are treated as EUR.
+ */
+export function isMadStoredSleepPrice(rawPrice: unknown, city?: string): boolean {
+  const n = Number(rawPrice);
+  if (!Number.isFinite(n) || n <= 0) return false;
+  const c = String(city || '').toLowerCase();
+  if (!MAD_STORED_SLEEP_CITIES.has(c)) return false;
+  return n >= 120;
+}
+
 function sanitizeStayPriceEur(rawPrice: unknown, city?: string): number | undefined {
   const n = Number(rawPrice);
   if (!Number.isFinite(n) || n <= 0) return undefined;
-  if (n < 12 || (String(city || '').toLowerCase() === 'merzouga' && n <= 25)) {
+  if (isMadStoredSleepPrice(n, city)) {
+    return Math.round(n / 10.8);
+  }
+  if (n < 12) {
     return Math.round(n * 10);
   }
   return Math.round(n);
@@ -407,7 +435,7 @@ function mapSingleRoom(listing: any, roomType: any, lang: AppLanguage): RoomDeta
 function deriveRoomTypes(listing: any, lang: AppLanguage = 'en'): RoomDetails[] {
   const roomTypesList = Array.isArray(listing?.roomTypes) ? listing.roomTypes : [];
   if (roomTypesList.length === 0) {
-    return [mapSingleRoom(listing, {}, lang)];
+    return [];
   }
   return roomTypesList.map((rt: any) => mapSingleRoom(listing, rt, lang));
 }
@@ -483,15 +511,15 @@ function deriveAmenities(listing: any, lang: AppLanguage = 'en') {
     breakfast: {
       available: !!listing.hasBreakfast,
       included: !!listing.hasBreakfast,
-      type: ui.stay.amenities.defaultBreakfastType,
-      start_time: '08:00',
-      end_time: '10:30',
+      type: listing.hasBreakfast ? ui.stay.amenities.defaultBreakfastType : '',
+      start_time: listing.hasBreakfast ? '08:00' : undefined,
+      end_time: listing.hasBreakfast ? '10:30' : undefined,
       notes: listing.hasBreakfast ? `${ui.stay.amenities.included} · 08:00 – 10:30` : undefined
     },
     wifi: {
       available: hasWifi,
-      location: ui.stay.amenities.defaultWifiLocation,
-      quality: hasWifi ? ui.stay.amenities.defaultWifiQuality : svcI18n.wifiNone
+      location: hasWifi ? ui.stay.amenities.defaultWifiLocation : '',
+      quality: hasWifi ? ui.stay.amenities.defaultWifiQuality : ''
     },
     extra_services: { services }
   };
@@ -629,12 +657,17 @@ function derivePolicies(listing: any, lang: AppLanguage = 'en') {
   };
 }
 
-function deriveVisibility(walking: NearbyPlace[], spaces: PropertyFeature[], amenities: any) {
+function deriveVisibility(
+  walking: NearbyPlace[],
+  spaces: PropertyFeature[],
+  amenities: any,
+  hasRealRooms = true
+) {
   const services = amenities?.extra_services?.services;
   return {
     show_walking_distance: Array.isArray(walking) && walking.length > 0,
     show_traditional_spaces: Array.isArray(spaces) && spaces.length > 0,
-    show_room_details: true,
+    show_room_details: hasRealRooms,
     show_comfort_amenities: true,
     show_breakfast: amenities?.breakfast?.available !== false,
     show_extra_services: Array.isArray(services) && services.length > 0,
@@ -716,8 +749,8 @@ export function adaptToStayListing(listing: any, lang: AppLanguage = 'en'): Stay
   const spaces = deriveTraditionalSpaces(listing, lang);
   const amenities = deriveAmenities(listing, lang);
   const policies = derivePolicies(listing, lang);
-  const visibility = deriveVisibility(walking, spaces, amenities);
   const roomList = deriveRoomTypes(listing, lang);
+  const visibility = deriveVisibility(walking, spaces, amenities, roomList.length > 0);
   const reviewsData = deriveReviewsData(listing);
 
   return {
@@ -767,12 +800,24 @@ export function getStayPrice(listing: any): number {
   return sanitizeStayPriceEur(listing?.pricePerNight, listing?.city) ?? 0;
 }
 
-/** Approximate nightly price in Moroccan Dirhams (MAD) from stored EUR-scale pricePerNight. */
-export function getStayPriceMad(listingOrPrice: any): number {
-  const raw =
-    typeof listingOrPrice === 'number'
-      ? sanitizeStayPriceEur(listingOrPrice) ?? 0
-      : getStayPrice(listingOrPrice);
+/** Approximate nightly price in Moroccan Dirhams (MAD), handling both EUR-stored and MAD-stored sleep cities. */
+export function getStayPriceMad(listingOrPrice: any, city?: string): number {
+  if (listingOrPrice && typeof listingOrPrice === 'object') {
+    const rawMad = Number(listingOrPrice?.pricePerNight ?? 0);
+    const cityKey = listingOrPrice?.city ?? city;
+    if (isMadStoredSleepPrice(rawMad, cityKey)) {
+      return Math.round(rawMad / 10) * 10;
+    }
+    const eur = sanitizeStayPriceEur(rawMad, cityKey) ?? 0;
+    if (!eur || eur <= 0) return 0;
+    return Math.round((eur * 10.8) / 10) * 10;
+  }
+  const num = Number(listingOrPrice);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  if (isMadStoredSleepPrice(num, city)) {
+    return Math.round(num / 10) * 10;
+  }
+  const raw = sanitizeStayPriceEur(num, city) ?? 0;
   if (!raw || raw <= 0) return 0;
   return Math.round((raw * 10.8) / 10) * 10;
 }
