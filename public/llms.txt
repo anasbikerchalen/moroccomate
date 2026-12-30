@@ -10,13 +10,15 @@
 
 ## Core Sections
 - [Moroccan Mate Home](https://www.moroccanmate.com/): Interactive city and category picker (Eat, Stay, Things To Do, Shopping)
+- [Dish Finder — Morocco MAD Prices](https://www.moroccanmate.com/dishes): Compare real Moroccan dish prices in MAD by neighborhood, budget, and full menu links
+- [Tagine in Agadir Price Guide](https://www.moroccanmate.com/dishes/agadir/tagine): Compare 41 tagine restaurants and souk stalls in Agadir from 38 MAD with menu links
 - [Move Around Morocco](https://www.moroccanmate.com/move-around): Interactive Morocco transport planner comparing petit taxi meters, ride apps, buses, and car-free medina gates
 - [Move Around Marrakech](https://www.moroccanmate.com/move-around/marrakech): Marrakech transport planner featuring 85 indexed airport, train station, and core tourist route guides (plus 240 interactive local pairs), petit taxi tariffs, ride apps, and Hafila buses
 - [Move Around Agadir](https://www.moroccanmate.com/move-around/agadir): Agadir transport planner featuring 48 indexed AGA Airport, Bus Station, and core tourist route guides (plus 105 interactive local pairs), orange petit taxis, Amalway BHNS Busway, ALSA buses, and AE Aerobus
 - [Moroccan Mate Travel Journal](https://www.moroccanmate.com/blog): Long-form city food, riad, and neighborhood guides
 - [HTML Site Directory](https://www.moroccanmate.com/sitemap): Full human-browsable index of cities, guides, and listings
 - [About & Editorial Methodology](https://www.moroccanmate.com/about): How places are vetted, updated, and verified
-- [XML Sitemap](https://www.moroccanmate.com/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (5420 URLs)
+- [XML Sitemap](https://www.moroccanmate.com/sitemap.xml): Complete machine-readable URL, hreflang, and image sitemap (5422 URLs)
 
 ## Destinations & Category Hubs
 - **Agadir**: [Restaurants](https://www.moroccanmate.com/finder/agadir/food) · [Stays](https://www.moroccanmate.com/finder/agadir/sleep) · [Things To Do](https://www.moroccanmate.com/finder/agadir/things-to-do) · [Shopping](https://www.moroccanmate.com/finder/agadir/shopping)

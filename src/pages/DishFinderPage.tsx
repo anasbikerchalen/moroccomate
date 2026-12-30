@@ -19,6 +19,7 @@ import { LocalizedLink } from '../components/ui/LocalizedLink';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { useLangPath } from '../utils/localeRouting';
 import { trackEvent } from '../utils/analytics';
+import { buildDishFinderSeo } from '../data/seo/seoEngine';
 import logoImg from '../assets/images/logo.png';
 import {
   AGADIR_ZONE_FILTERS,
@@ -41,6 +42,12 @@ export default function DishFinderPage() {
   const { lp, navigateLang } = useLangPath();
 
   const initialParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
+
+  const isHubRoute =
+    !cityParam &&
+    !dishSlugParam &&
+    !initialParams.get('city') &&
+    !initialParams.get('dish');
 
   const rawCity = (cityParam || initialParams.get('city') || 'agadir').toLowerCase();
   const activeCity: DishCityId =
@@ -177,18 +184,40 @@ export default function DishFinderPage() {
     linkedOnly ||
     alcoholFreeOnly;
 
+  const seo = useMemo(
+    () =>
+      buildDishFinderSeo({
+        citySlug: isHubRoute ? undefined : 'agadir',
+        dishSlug: isHubRoute ? undefined : 'tagine',
+        totalVenues: benchmark.totalVenues || 41,
+        lowestMad: benchmark.lowestMad,
+        averageMad: benchmark.averageMad,
+        linkedWebsiteVenues: benchmark.linkedWebsiteVenues || 16,
+      }),
+    [
+      isHubRoute,
+      benchmark.totalVenues,
+      benchmark.lowestMad,
+      benchmark.averageMad,
+      benchmark.linkedWebsiteVenues,
+    ]
+  );
+
   return (
     <div className="min-h-screen bg-[#F5EFE6] text-[#1F241D] flex flex-col">
-      {/* Keep noIndex=true during prototype phase to protect indexed sitemap health */}
       <SEO
-        title={
-          isAgadirTagineActive
-            ? 'Tagine in Agadir — Compare 41 Places & Real MAD Prices | Moroccan Mate'
-            : 'Dish Finder — Compare Morocco Dish Prices | Moroccan Mate'
-        }
-        description="Compare 41 tagine restaurants and local stalls across Agadir with real MAD prices, neighborhoods, and verified menu links."
-        canonical="/dishes/agadir/tagine"
-        noIndex={true}
+        title={seo.title}
+        description={seo.description}
+        canonical={seo.canonical}
+        image={seo.image}
+        schemaType={seo.schemaType}
+        schemaData={seo.schemaData}
+        breadcrumbs={seo.breadcrumbs}
+        faq={seo.faq}
+        cityKey={isHubRoute ? undefined : 'agadir'}
+        cityName={isHubRoute ? 'Morocco' : 'Agadir'}
+        noIndex={!isAgadirTagineActive}
+        disableHreflang
       />
 
       {/* Clean 3-Zone Top Bar */}
@@ -207,6 +236,9 @@ export default function DishFinderPage() {
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#615B52]">
             <LocalizedLink to="/" className="hover:text-[#1F241D] whitespace-nowrap shrink-0">
               {t('common.home', { defaultValue: 'Home' })}
+            </LocalizedLink>
+            <LocalizedLink to="/dishes" className="hover:text-[#1F241D] whitespace-nowrap shrink-0">
+              Dish Finder
             </LocalizedLink>
             <LocalizedLink
               to="/finder/agadir/food"
@@ -280,10 +312,12 @@ export default function DishFinderPage() {
             <section className="bg-[#FFFDF9] border border-[#E6DCCB] rounded-3xl p-5 sm:p-7 shadow-[0_12px_30px_-8px_rgba(68,52,34,0.08)] space-y-5">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                 <div className="space-y-2 max-w-2xl">
-                  <div className="text-xs font-semibold text-[#C2613C] flex items-center gap-2">
-                    <span>Agadir</span>
+                  <div className="text-xs font-semibold text-[#C2613C] flex items-center gap-2 flex-wrap">
+                    <LocalizedLink to="/dishes" className="hover:underline">
+                      Dish Finder
+                    </LocalizedLink>
                     <span aria-hidden="true">·</span>
-                    <span>Dish Price Guide</span>
+                    <span>{isHubRoute ? 'Morocco' : 'Agadir'}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{benchmark.totalVenues} verified places</span>
                   </div>
@@ -291,11 +325,26 @@ export default function DishFinderPage() {
                     style={{ textWrap: 'balance' }}
                     className="font-display text-2xl sm:text-4xl font-semibold text-[#1F241D] leading-tight"
                   >
-                    🍲 Best Tagines in Agadir — Compare MAD Prices
+                    {isHubRoute
+                      ? '🍲 Moroccan Dish Finder — Compare Real MAD Prices'
+                      : '🍲 Best Tagines in Agadir — Compare MAD Prices'}
                   </h1>
                   <p className="text-sm sm:text-base text-[#615B52] leading-relaxed">
-                    Compare 41 tagine spots from Souk El Had stalls to Marina & Tamraght kitchens. Places listed on Moroccan Mate link directly to their full guide.
+                    {isHubRoute
+                      ? 'Compare verified Moroccan dish prices in MAD by neighborhood and budget. Featured live guide: 41 tagine spots across Agadir with menu links.'
+                      : 'Compare 41 tagine spots from Souk El Had stalls to Marina & Tamraght kitchens. Places listed on Moroccan Mate link directly to their full guide.'}
                   </p>
+                  {isHubRoute && (
+                    <div className="pt-1">
+                      <LocalizedLink
+                        to="/dishes/agadir/tagine"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF1E4] hover:bg-[#F3E4CE] border border-[#E7CEB5] text-xs sm:text-sm font-bold text-[#9E411E] transition-colors"
+                      >
+                        <span>Open Dedicated Agadir Tagine Guide (41 spots)</span>
+                        <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                      </LocalizedLink>
+                    </div>
+                  )}
                 </div>
 
                 {/* Big 3-Number Local Price Benchmark */}

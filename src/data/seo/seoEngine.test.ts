@@ -7,6 +7,7 @@ import {
   buildThingsSeo,
   buildHomeSeo,
   buildBrowseSeo,
+  buildDishFinderSeo,
   buildSearchIntentSeo,
   buildBlogArticleSeo,
   buildMoveAroundSeo,
@@ -394,3 +395,40 @@ test('buildSearchIntentSeo emits 3-level localized breadcrumbs (Home -> City Bro
   });
   assert.equal(frSeo.breadcrumbs?.[2]?.item, '/finder/dakhla/sleep/kitesurf-hotels');
 });
+
+test('buildDishFinderSeo emits distinct self-canonical metadata for /dishes hub and /dishes/agadir/tagine', () => {
+  const hubSeo = buildDishFinderSeo({
+    totalVenues: 41,
+    lowestMad: 38,
+    averageMad: 89,
+    linkedWebsiteVenues: 16,
+  });
+  assert.equal(hubSeo.canonical, '/dishes');
+  assert.ok(hubSeo.title.length <= 60);
+  assert.ok(hubSeo.description.length <= 155);
+  assert.equal(hubSeo.jsonLd?.['@type'], 'CollectionPage');
+  assert.deepEqual(hubSeo.breadcrumbs, [
+    { name: 'Home', item: '/' },
+    { name: 'Dish Finder', item: '/dishes' },
+  ]);
+
+  const agadirSeo = buildDishFinderSeo({
+    citySlug: 'agadir',
+    dishSlug: 'tagine',
+    totalVenues: 41,
+    lowestMad: 38,
+    averageMad: 89,
+    linkedWebsiteVenues: 16,
+  });
+  assert.equal(agadirSeo.canonical, '/dishes/agadir/tagine');
+  assert.ok(agadirSeo.title.length <= 60);
+  assert.ok(agadirSeo.description.length <= 155);
+  assert.equal(agadirSeo.jsonLd?.about?.name, 'Agadir');
+  assert.ok(agadirSeo.faq && agadirSeo.faq.length >= 3);
+  assert.equal(agadirSeo.breadcrumbs?.length, 3);
+
+  const agadirDishGeo = resolveGeoMeta({ path: '/dishes/agadir/tagine' });
+  assert.equal(agadirDishGeo.placename, 'Agadir, Morocco');
+  assert.ok(Math.abs(agadirDishGeo.lat - 30.4278) < 0.05);
+});
+

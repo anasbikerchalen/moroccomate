@@ -26,6 +26,7 @@ import {
   buildBlogArticleSeo,
   buildBlogIndexSeo,
   buildBrowseSeo,
+  buildDishFinderSeo,
   buildHomeSeo,
   buildMenuSeo,
   buildMoveAroundSeo,
@@ -45,6 +46,7 @@ import {
   type FaqItem,
   type TrustPageKey,
 } from '../src/data/seo/seoEngine';
+import { searchDishSpots } from '../src/data/dishes/dishSearchEngine';
 import { TOOL_DEFINITIONS, TOOLS_HUB_META, TOOLS_HUB_LAST_UPDATED } from '../src/data/tools/toolsCatalog';
 import {
   CASH_VS_CARD_ROWS,
@@ -280,6 +282,27 @@ export interface IndexablePage {
         title: string;
         headers: string[];
         rows: string[][];
+      }>;
+    };
+    dishFinder?: {
+      isHub: boolean;
+      intro: string;
+      benchmark: {
+        totalVenues: number;
+        exactPricedVenues: number;
+        lowestMad: number | null;
+        averageMad: number | null;
+        linkedWebsiteVenues: number;
+      };
+      spots: Array<{
+        name: string;
+        neighborhood: string;
+        headlinePriceText: string;
+        address: string;
+        timingNote?: string;
+        placeUrl: string | null;
+        menuUrl: string | null;
+        items: Array<{ label: string; priceText: string }>;
       }>;
     };
   };
@@ -892,6 +915,101 @@ export function collectStaticPages(): IndexablePage[] {
       h1: sitemapSeo.h1,
     });
   }
+
+  // Dish Finder (/dishes hub & /dishes/agadir/tagine guide)
+  const agadirTagineData = searchDishSpots({
+    cityId: 'agadir',
+    dishSlug: 'tagine',
+    sortBy: 'price_low',
+  });
+  const dishBench = {
+    totalVenues: agadirTagineData.benchmark.totalVenues,
+    exactPricedVenues: agadirTagineData.benchmark.exactPricedVenues,
+    lowestMad: agadirTagineData.benchmark.lowestMad,
+    averageMad: agadirTagineData.benchmark.averageMad,
+    linkedWebsiteVenues: agadirTagineData.benchmark.linkedWebsiteVenues,
+  };
+  const dishSpotsSummary = agadirTagineData.results.map((s) => ({
+    name: s.venueName,
+    neighborhood: s.neighborhood,
+    headlinePriceText: s.headlinePriceText,
+    address: s.address,
+    ...(s.timingNote ? { timingNote: s.timingNote } : {}),
+    placeUrl: s.placeUrl,
+    menuUrl: s.menuUrl,
+    items: s.items.map((it) => ({ label: it.label, priceText: it.priceText })),
+  }));
+  const dishLastChecked = agadirTagineData.results
+    .map((s) => s.lastChecked)
+    .filter((d): d is string => /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')))
+    .sort()
+    .pop();
+
+  const dishHubSeo = buildDishFinderSeo({
+    totalVenues: dishBench.totalVenues,
+    lowestMad: dishBench.lowestMad,
+    averageMad: dishBench.averageMad,
+    linkedWebsiteVenues: dishBench.linkedWebsiteVenues,
+  });
+  pages.push({
+    path: '/dishes',
+    basePath: '/dishes',
+    lang: 'en',
+    hasLocalizedRoutes: false,
+    priority: 0.8,
+    ...(dishLastChecked ? { lastUpdated: dishLastChecked } : {}),
+    title: dishHubSeo.title,
+    description: dishHubSeo.description,
+    image: dishHubSeo.image,
+    jsonLd: dishHubSeo.jsonLd,
+    breadcrumbs: dishHubSeo.breadcrumbs,
+    faq: dishHubSeo.faq,
+    h1: dishHubSeo.h1,
+    meta: {
+      dishFinder: {
+        isHub: true,
+        intro:
+          'Compare verified Moroccan dish prices in MAD by neighborhood and budget. Featured live guide: 41 tagine spots across Agadir with full menu links.',
+        benchmark: dishBench,
+        spots: dishSpotsSummary,
+      },
+    },
+  });
+
+  const agadirTagineSeo = buildDishFinderSeo({
+    citySlug: 'agadir',
+    dishSlug: 'tagine',
+    totalVenues: dishBench.totalVenues,
+    lowestMad: dishBench.lowestMad,
+    averageMad: dishBench.averageMad,
+    linkedWebsiteVenues: dishBench.linkedWebsiteVenues,
+  });
+  pages.push({
+    path: '/dishes/agadir/tagine',
+    basePath: '/dishes/agadir/tagine',
+    lang: 'en',
+    hasLocalizedRoutes: false,
+    priority: 0.8,
+    ...(dishLastChecked ? { lastUpdated: dishLastChecked } : {}),
+    title: agadirTagineSeo.title,
+    description: agadirTagineSeo.description,
+    image: agadirTagineSeo.image,
+    jsonLd: agadirTagineSeo.jsonLd,
+    breadcrumbs: agadirTagineSeo.breadcrumbs,
+    faq: agadirTagineSeo.faq,
+    h1: agadirTagineSeo.h1,
+    meta: {
+      city: 'Agadir',
+      citySlug: 'agadir',
+      dishFinder: {
+        isHub: false,
+        intro:
+          'Compare 41 tagine spots from Souk El Had stalls to Marina & Tamraght kitchens. Places listed on Moroccan Mate link directly to their full guide and MAD menu.',
+        benchmark: dishBench,
+        spots: dishSpotsSummary,
+      },
+    },
+  });
 
   const liveTransportCities = getAvailableCitiesWithTransport();
   const moveAroundSeo = buildMoveAroundSeo();

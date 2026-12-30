@@ -336,6 +336,8 @@ export default function SitemapPage() {
     () =>
       [
         { label: copy.links.home, to: '/' },
+        { label: 'Dish Finder — MAD Prices', to: '/dishes' },
+        { label: 'Tagine in Agadir (41 Spots)', to: '/dishes/agadir/tagine' },
         { label: 'Move Around Morocco', to: '/move-around' },
         { label: 'Move Around Marrakech', to: '/move-around/marrakech' },
         { label: copy.links.nearMe, to: '/eat/marrakech/near-me' },

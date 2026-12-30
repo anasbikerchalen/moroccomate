@@ -89,7 +89,7 @@ export function resolveGeoMeta(params?: {
     const parts = clean.split('/').filter(Boolean);
     if (parts[0] === 'move-around') {
       citySlug = parts[1] ? parts[1].toLowerCase() : '';
-    } else if ((parts[0] === 'place' || parts[0] === 'things' || parts[0] === 'finder') && parts[1]) {
+    } else if ((parts[0] === 'place' || parts[0] === 'things' || parts[0] === 'finder' || parts[0] === 'dishes') && parts[1]) {
       citySlug = parts[1].toLowerCase();
     } else if (parts[1] === 'near-me' && parts[0]) {
       // /:category/near-me without city -> country fallback
@@ -2754,5 +2754,166 @@ export function buildToolPageSeo(slug: ToolSlug, lang: AppLanguage): SeoBundle {
     faq: loc.faqs,
   };
 }
+
+export function buildDishFinderSeo(params?: {
+  citySlug?: string;
+  dishSlug?: string;
+  totalVenues?: number;
+  lowestMad?: number | null;
+  averageMad?: number | null;
+  linkedWebsiteVenues?: number;
+}): SeoBundle {
+  const citySlug = params?.citySlug?.trim().toLowerCase();
+  const dishSlug = params?.dishSlug?.trim().toLowerCase();
+  const totalVenues = params?.totalVenues ?? 41;
+  const lowestMad = params?.lowestMad ?? 38;
+  const averageMad = params?.averageMad ?? 89;
+  const linkedWebsiteVenues = params?.linkedWebsiteVenues ?? 16;
+
+  if (citySlug === 'agadir' && dishSlug === 'tagine') {
+    const canonical = '/dishes/agadir/tagine';
+    const fullUrl = `${BASE_URL}${canonical}`;
+    const geo = resolveGeoMeta({ cityKey: 'agadir', cityName: 'Agadir' });
+    const title = composeTitle(`Tagine in Agadir — ${totalVenues} Spots & MAD Prices`, SITE_NAME, 60);
+    const description = smartDescription(
+      `Compare ${totalVenues} tagine restaurants and local stalls across Agadir from ${lowestMad} MAD with neighborhoods, chicken, fish & kefta variants, and verified menu links.`,
+      155
+    );
+    const faq: FaqItem[] = [
+      {
+        question: 'How much does a tagine cost in Agadir?',
+        answer: `In Agadir, verified tagine prices start at ${lowestMad} MAD at local seafood kitchens like Mini Pêcheur and 40–60 MAD at Souk El Had food stalls, while the average lowest price across sit-down restaurants is around ${averageMad} MAD.`,
+      },
+      {
+        question: 'Which neighborhoods are best for tagine in Agadir?',
+        answer: 'Budget-friendly traditional tagines cluster in City Center, Talborjt, and Souk El Had (closed Mondays), while sea-view fish and lamb tagines line the Beachfront promenade, Marina, Founty, Anza, and Tamraght.',
+      },
+      {
+        question: 'Can I view full menus and alcohol-free tagine spots?',
+        answer: `Yes. ${linkedWebsiteVenues} of the ${totalVenues} listed Agadir tagine venues link directly to their Moroccan Mate restaurant guide and full MAD menu, and you can filter specifically for alcohol-free local kitchens.`,
+      },
+    ];
+
+    const schemaData = {
+      name: `Best Tagines in Agadir — Compare ${totalVenues} Places & Real MAD Prices`,
+      description,
+      url: fullUrl,
+      inLanguage: 'en',
+      publisher: buildOrganizationRef(),
+      about: {
+        '@type': 'City',
+        name: 'Agadir',
+        addressCountry: 'MA',
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: geo.lat,
+          longitude: geo.lng,
+        },
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Agadir',
+        addressCountry: 'MA',
+      },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${BASE_URL}/#website`,
+        name: SITE_NAME,
+        url: BASE_URL,
+      },
+    };
+
+    return {
+      title,
+      description,
+      canonical,
+      image: DEFAULT_OG_IMAGE,
+      h1: 'Best Tagines in Agadir — Compare MAD Prices',
+      schemaType: 'CollectionPage',
+      schemaData,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        ...schemaData,
+      },
+      breadcrumbs: [
+        { name: 'Home', item: '/' },
+        { name: 'Dish Finder', item: '/dishes' },
+        { name: 'Tagine in Agadir', item: canonical },
+      ],
+      faq,
+    };
+  }
+
+  const canonical = '/dishes';
+  const fullUrl = `${BASE_URL}${canonical}`;
+  const title = composeTitle('Dish Finder — Compare Morocco MAD Prices', SITE_NAME, 60);
+  const description = smartDescription(
+    `Compare real Moroccan dish prices in MAD by city, neighborhood, and budget. Live now: ${totalVenues} tagine restaurants and stalls in Agadir starting from ${lowestMad} MAD.`,
+    155
+  );
+  const moroccoGeo = resolveGeoMeta({ path: canonical });
+  const faq: FaqItem[] = [
+    {
+      question: 'What can I compare in Moroccan Mate Dish Finder?',
+      answer: `Dish Finder compares real dish prices in Moroccan Dirhams (MAD) by neighborhood, ingredient style, budget cap, alcohol policy, and full menu links. Our live guide covers ${totalVenues} tagine spots in Agadir.`,
+    },
+    {
+      question: 'Are Dish Finder prices verified from real menus?',
+      answer: 'Yes. Each venue shows either verified menu prices in MAD or realistic local estimates, plus direct links to full Moroccan Mate restaurant guides and menus when available.',
+    },
+  ];
+
+  const schemaData = {
+    name: 'Moroccan Dish Finder — Compare Real MAD Prices',
+    description,
+    url: fullUrl,
+    inLanguage: 'en',
+    publisher: buildOrganizationRef(),
+    about: {
+      '@type': 'Country',
+      name: 'Morocco',
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: moroccoGeo.lat,
+        longitude: moroccoGeo.lng,
+      },
+    },
+    hasPart: [
+      {
+        '@type': 'CollectionPage',
+        name: `Tagine in Agadir — ${totalVenues} Spots & MAD Prices`,
+        url: `${BASE_URL}/dishes/agadir/tagine`,
+      },
+    ],
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': `${BASE_URL}/#website`,
+      name: SITE_NAME,
+      url: BASE_URL,
+    },
+  };
+
+  return {
+    title,
+    description,
+    canonical,
+    image: DEFAULT_OG_IMAGE,
+    h1: 'Moroccan Dish Finder — Compare Real MAD Prices',
+    schemaType: 'CollectionPage',
+    schemaData,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      ...schemaData,
+    },
+    breadcrumbs: [
+      { name: 'Home', item: '/' },
+      { name: 'Dish Finder', item: canonical },
+    ],
+    faq,
+  };
+}
+
 
 

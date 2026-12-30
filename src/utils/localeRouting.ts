@@ -130,6 +130,10 @@ export function isRouteLocalizedInLang(basePath: string, lang: AppLanguage): boo
     return false;
   }
 
+  if (root === 'dishes') {
+    return false;
+  }
+
   if (root === 'place' && segments.length >= 4) {
     return hasPlaceRouteTranslations(segments[1], segments[2]);
   }

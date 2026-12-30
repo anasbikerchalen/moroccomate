@@ -20,9 +20,15 @@ test('localizePath always adds non-English prefix while localizeNavPath keeps un
   assert.equal(localizeNavPath('/place/marrakech/sleep/la-mamounia', 'de'), '/de/place/marrakech/sleep/la-mamounia');
   assert.equal(localizeNavPath('/place/tangier/sleep/el-minzah', 'ar'), '/ar/place/tangier/sleep/el-minzah');
 
-  // Category/intent/blog/dish routes keep the active locale prefix
+  // Category/intent/blog routes keep the active locale prefix
   assert.equal(localizeNavPath('/finder/dakhla/sleep/kitesurf-hotels', 'fr'), '/fr/finder/dakhla/sleep/kitesurf-hotels');
   assert.equal(localizeNavPath('/blog/best-restaurants-in-agadir', 'es'), '/es/blog/best-restaurants-in-agadir');
   assert.equal(isRouteLocalizedInLang('/place/dakhla/sleep/foo', 'fr'), false);
   assert.equal(isRouteLocalizedInLang('/place/agadir/sleep/foo', 'fr'), true);
+
+  // Dish finder routes remain at canonical English root until localized
+  assert.equal(localizeNavPath('/dishes', 'fr'), '/dishes');
+  assert.equal(localizeNavPath('/dishes/agadir/tagine', 'ar'), '/dishes/agadir/tagine');
+  assert.equal(isRouteLocalizedInLang('/dishes', 'fr'), false);
+  assert.equal(isRouteLocalizedInLang('/dishes/agadir/tagine', 'es'), false);
 });
