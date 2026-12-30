@@ -21,6 +21,7 @@ import {
 } from '../menuTranslations';
 import { hasPopulatedReviewsData, type PlaceReviewsData } from '../../types/reviews';
 import { cityMap } from '../cities';
+import { localizeCityName } from '../placeUiI18n';
 import { resolveBlogPublicImagePath } from '../blog/imagePaths';
 import {
   findCityTransportProfile,
@@ -512,6 +513,7 @@ export function hasListingMenu(listing: any): boolean {
 
 /** True only when the listing has a substantial standalone /menu page (>= 3 dishes or menu photos) */
 export function hasSubstantialListingMenu(listing: any): boolean {
+  if (listing?.ui?.disableStandaloneMenu || listing?.disableStandaloneMenu) return false;
   const menu: EatMenu | undefined = listing?.ui?.menu || listing?.menu;
   if (!menu) return false;
   const totalDishCount = Array.isArray(menu.sections)
@@ -792,23 +794,23 @@ function buildConditionalThingsTitle(params: {
       `${name}: Reviews`,
     ],
     fr: [
-      `${name} ${cityLabel} : Visite, Prix & Avis`,
-      `${name} — ${cityLabel} Avis`,
+      `${name} (${cityLabel}) : Avis & Prix`,
+      `${name} (${cityLabel}) : Avis`,
       `${name} : Avis`,
     ],
     es: [
-      `${name} ${cityLabel}: Guía, Precios y Reseñas`,
-      `${name} — ${cityLabel} Reseñas`,
+      `${name} (${cityLabel}): Precios y Reseñas`,
+      `${name} (${cityLabel}): Reseñas`,
       `${name}: Reseñas`,
     ],
     de: [
-      `${name} ${cityLabel}: Tipps, Preise & Bewertungen`,
-      `${name} — ${cityLabel} Bewertungen`,
+      `${name} (${cityLabel}): Preise & Bewertungen`,
+      `${name} (${cityLabel}): Bewertungen`,
       `${name}: Bewertungen`,
     ],
     ar: [
-      `${name} ${cityLabel}: الدليل، الأسعار والتقييمات`,
-      `${name} — ${cityLabel} التقييمات`,
+      `${name} (${cityLabel}): الأسعار والتقييمات`,
+      `${name} (${cityLabel}): التقييمات`,
       `${name}: التقييمات`,
     ],
   };
@@ -994,7 +996,7 @@ const MENU_COPY: Record<
   }
 > = {
   en: {
-    title: (name, city) => `${name} Menu & Prices — ${city}`,
+    title: (name, city) => (city ? `${name} ${city}: Menu & Prices` : `${name}: Menu & Prices`),
     h1: (name) => `${name} Menu`,
     desc: ({ name, loc, cuisine, priceText, dishes }) => {
       const dishPart = dishes.length > 0 ? ` Try ${dishes.join(', ')}.` : '';
@@ -1008,7 +1010,7 @@ const MENU_COPY: Record<
     faqAlcoholNo: (name) => `${name} is a strictly alcohol-free (dry) dining venue.`,
   },
   fr: {
-    title: (name, city) => `${name} Carte & Prix — ${city}`,
+    title: (name, city) => (city ? `${name} ${city} : Carte & Prix` : `${name} : Carte & Prix`),
     h1: (name) => `Carte de ${name}`,
     desc: ({ name, loc, cuisine, priceText, dishes }) => {
       const dishPart = dishes.length > 0 ? ` Plats : ${dishes.join(', ')}.` : '';
@@ -1022,7 +1024,7 @@ const MENU_COPY: Record<
     faqAlcoholNo: (name) => `${name} est un établissement sans alcool.`,
   },
   es: {
-    title: (name, city) => `${name} Carta y Precios — ${city}`,
+    title: (name, city) => (city ? `${name} ${city}: Carta y Precios` : `${name}: Carta y Precios`),
     h1: (name) => `Carta de ${name}`,
     desc: ({ name, loc, cuisine, priceText, dishes }) => {
       const dishPart = dishes.length > 0 ? ` Platos: ${dishes.join(', ')}.` : '';
@@ -1036,7 +1038,7 @@ const MENU_COPY: Record<
     faqAlcoholNo: (name) => `${name} es un restaurante estrictamente sin alcohol.`,
   },
   de: {
-    title: (name, city) => `${name} Speisekarte & Preise — ${city}`,
+    title: (name, city) => (city ? `${name} ${city}: Speisekarte & Preise` : `${name}: Speisekarte & Preise`),
     h1: (name) => `${name} Speisekarte`,
     desc: ({ name, loc, cuisine, priceText, dishes }) => {
       const dishPart = dishes.length > 0 ? ` Tipps: ${dishes.join(', ')}.` : '';
@@ -1050,7 +1052,7 @@ const MENU_COPY: Record<
     faqAlcoholNo: (name) => `${name} ist ein strikt alkoholfreies Restaurant.`,
   },
   ar: {
-    title: (name, city) => `منيو وأسعار ${name} — ${city}`,
+    title: (name, city) => (city ? `منيو وأسعار ${name} ${city}` : `منيو وأسعار ${name}`),
     h1: (name) => `قائمة طعام ${name}`,
     desc: ({ name, loc, cuisine, priceText, dishes }) => {
       const dishPart = dishes.length > 0 ? ` أطباق: ${dishes.join('، ')}.` : '';
@@ -1091,8 +1093,8 @@ const THINGS_COPY: Record<
   fr: {
     thingsIn: (c) => `Choses à Faire à ${c}`,
     title: (name, city) => {
-      const withSuffix = `${name} à ${city} — Visite & Prix`;
-      return withSuffix.length <= 60 ? withSuffix : `${name} à ${city}`;
+      const withSuffix = `${name} (${city}) : Prix & Infos`;
+      return withSuffix.length <= 60 ? withSuffix : `${name} (${city})`;
     },
     free: 'Entrée gratuite',
     minutesUnit: 'min',
@@ -1104,8 +1106,8 @@ const THINGS_COPY: Record<
   es: {
     thingsIn: (c) => `Qué Hacer en ${c}`,
     title: (name, city) => {
-      const withSuffix = `${name} en ${city} — Guía y Precios`;
-      return withSuffix.length <= 60 ? withSuffix : `${name} en ${city}`;
+      const withSuffix = `${name} (${city}): Guía y Precios`;
+      return withSuffix.length <= 60 ? withSuffix : `${name} (${city})`;
     },
     free: 'Entrada gratis',
     minutesUnit: 'min',
@@ -1117,8 +1119,8 @@ const THINGS_COPY: Record<
   de: {
     thingsIn: (c) => `Aktivitäten in ${c}`,
     title: (name, city) => {
-      const withSuffix = `${name} in ${city} — Tipps & Preise`;
-      return withSuffix.length <= 60 ? withSuffix : `${name} in ${city}`;
+      const withSuffix = `${name} (${city}): Tipps & Preise`;
+      return withSuffix.length <= 60 ? withSuffix : `${name} (${city})`;
     },
     free: 'Eintritt frei',
     minutesUnit: 'Min.',
@@ -1130,8 +1132,8 @@ const THINGS_COPY: Record<
   ar: {
     thingsIn: (c) => `أنشطة في ${c}`,
     title: (name, city) => {
-      const withSuffix = `${name} في ${city} — دليل وأسعار`;
-      return withSuffix.length <= 60 ? withSuffix : `${name} في ${city}`;
+      const withSuffix = `${name} (${city}): دليل وأسعار`;
+      return withSuffix.length <= 60 ? withSuffix : `${name} (${city})`;
     },
     free: 'دخول مجاني',
     minutesUnit: 'دقيقة',
@@ -1243,7 +1245,8 @@ export function buildBrowseSeo(params: {
   lang: AppLanguage;
   matchedPlaces?: Array<{ name: string; url: string }>;
 }): SeoBundle {
-  const { cityLabel, cityKey, segment, lang, matchedPlaces = [] } = params;
+  const { cityLabel: rawCityLabel, cityKey, segment, lang, matchedPlaces = [] } = params;
+  const cityLabel = localizeCityName(cityKey, rawCityLabel, lang);
   const browse = getBrowseSeoI18n(cityLabel, segment, lang);
   const canonical = `/finder/${cityKey}/${segment}`;
   const title = composeTitle(browse.title, SITE_NAME, 60);
@@ -1257,7 +1260,7 @@ export function buildBrowseSeo(params: {
     url: `${BASE_URL}${p.url}`,
   }));
 
-  const cityGeo = resolveGeoMeta({ cityKey, cityName: cityLabel });
+  const cityGeo = resolveGeoMeta({ cityKey, cityName: rawCityLabel });
   const publisher = buildOrganizationRef();
   const mainEntity =
     itemListElements.length > 0
@@ -1323,7 +1326,8 @@ export function buildSearchIntentSeo(params: {
   lang: AppLanguage;
   matchedPlaces?: Array<{ name: string; url: string }>;
 }): SeoBundle {
-  const { intent, cityLabel, cityKey, category, lang, matchedPlaces = [] } = params;
+  const { intent, cityLabel: rawCityLabel, cityKey, category, lang, matchedPlaces = [] } = params;
+  const cityLabel = localizeCityName(cityKey, rawCityLabel, lang);
   const canonical = `/finder/${cityKey}/${category}/${intent.slug}`;
   const rawTitle = intent.seoTitle(cityLabel);
   const title = composeTitle(rawTitle, SITE_NAME, 60);
@@ -1343,7 +1347,7 @@ export function buildSearchIntentSeo(params: {
     url: `${BASE_URL}${p.url}`,
   }));
 
-  const cityGeo = resolveGeoMeta({ cityKey, cityName: cityLabel });
+  const cityGeo = resolveGeoMeta({ cityKey, cityName: rawCityLabel });
   const publisher = buildOrganizationRef();
   const mainEntity =
     itemListElements.length > 0
@@ -1381,6 +1385,23 @@ export function buildSearchIntentSeo(params: {
     ...schemaData,
   };
 
+  const normSegment: BrowseSegment =
+    category === 'food' || category === 'eat'
+      ? 'food'
+      : category === 'shopping' || category === 'shop'
+        ? 'shopping'
+        : category === 'things-to-do' || category === 'things'
+          ? 'things-to-do'
+          : 'sleep';
+  const browse = getBrowseSeoI18n(cityLabel, normSegment, lang);
+  const homeLabel =
+    lang === 'fr' ? 'Accueil' : lang === 'es' ? 'Inicio' : lang === 'de' ? 'Startseite' : lang === 'ar' ? 'الرئيسية' : 'Home';
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: homeLabel, item: '/' },
+    { name: browse.h1, item: `/finder/${cityKey}/${normSegment}` },
+    { name: h1, item: canonical },
+  ];
+
   return {
     title,
     description,
@@ -1390,6 +1411,7 @@ export function buildSearchIntentSeo(params: {
     schemaType: 'CollectionPage',
     schemaData,
     jsonLd,
+    breadcrumbs,
   };
 }
 
@@ -1402,7 +1424,8 @@ export function buildPlaceSeo(params: {
   lang: AppLanguage;
   ownerAnswer?: string;
 }): SeoBundle {
-  const { listing, category, cityKey, cityLabel, slug, lang, ownerAnswer } = params;
+  const { listing, category, cityKey, cityLabel: rawCityLabel, slug, lang, ownerAnswer } = params;
+  const cityLabel = localizeCityName(cityKey, rawCityLabel, lang);
   const copy = PLACE_COPY[lang];
   const rawName = String(listing?.ui?.name || listing?.name || listing?.title || 'Place');
   const name = rawName.replace(/\s*\(unverified\)\s*$/i, '').trim() || rawName;
@@ -1428,7 +1451,14 @@ export function buildPlaceSeo(params: {
   const reviewSchemas = hasReviews ? extractReviewSchemaEntries(listing, 5) : [];
 
   // Conditional SERP title (<= 60 chars): NEVER add "Menu" or "Reviews" unless actually populated
-  const customSeoTitle = lang === 'en' && typeof listing?.ui?.seoTitle === 'string' ? listing.ui.seoTitle.trim() : '';
+  const customSeoTitle =
+    lang === 'en'
+      ? typeof listing?.ui?.seoTitle === 'string'
+        ? listing.ui.seoTitle.trim()
+        : typeof listing?.seoTitle === 'string'
+          ? listing.seoTitle.trim()
+          : ''
+      : '';
   const coreTitle =
     customSeoTitle ||
     buildConditionalPlaceTitle({
@@ -1689,7 +1719,8 @@ export function buildMenuSeo(params: {
   slug: string;
   lang: AppLanguage;
 }): SeoBundle & { placeProfileUrl: string; priceRangeText: string } {
-  const { listing, category = 'food', cityKey, cityLabel, slug, lang } = params;
+  const { listing, category = 'food', cityKey, cityLabel: rawCityLabel, slug, lang } = params;
+  const cityLabel = localizeCityName(cityKey, rawCityLabel, lang);
   const isSleepMenu = category === 'sleep';
   const copy = MENU_COPY[lang];
   const pCopy = PLACE_COPY[lang];
@@ -1906,7 +1937,8 @@ export function buildThingsSeo(params: {
   cityLabel: string;
   lang: AppLanguage;
 }): SeoBundle {
-  const { activity, cityKey, cityLabel, lang } = params;
+  const { activity, cityKey, cityLabel: rawCityLabel, lang } = params;
+  const cityLabel = localizeCityName(cityKey, rawCityLabel, lang);
   const copy = THINGS_COPY[lang];
   const pCopy = PLACE_COPY[lang];
   const name = activity?.name || 'Experience';

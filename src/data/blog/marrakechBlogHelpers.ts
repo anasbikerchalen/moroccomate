@@ -39,7 +39,7 @@ export const MARRAKECH_REFS = {
 export const MARRAKECH_GUIDE_LABELS: Record<AppLanguage, Record<keyof typeof MARRAKECH_BLOG_SLUGS, string>> = {
   en: {
     rooftop: 'Best Rooftop Restaurants in Marrakech',
-    vegetarian: 'Best Vegetarian Restaurants in Marrakech',
+    vegetarian: '8 Best Vegetarian & Vegan Restaurants in Marrakech (2027)',
     italian: 'Best Italian Restaurants in Marrakech',
     traditional: 'Best Traditional Moroccan Restaurants in Marrakech',
     family: 'Best Family Restaurants in Marrakech',

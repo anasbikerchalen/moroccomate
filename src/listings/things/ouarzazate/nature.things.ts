@@ -1026,7 +1026,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "intense",
     archetypeAffinity: ["adventure"],
-    tags: ["active", "climbing-adventure", "desert", "walk-in"],
+    tags: ["active", "desert", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 25,

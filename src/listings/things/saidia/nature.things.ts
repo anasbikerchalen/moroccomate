@@ -649,7 +649,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "intense",
     archetypeAffinity: ["adventure"],
-    tags: ["active", "climbing-adventure", "coastal", "sunset", "walk-in"],
+    tags: ["active", "coastal", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 35,
@@ -720,7 +720,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "luxury"],
-    tags: ["active", "climbing-adventure", "coastal", "nature", "private", "sunset", "walk-in"],
+    tags: ["active", "coastal", "nature", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 45,
@@ -791,7 +791,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["first-timer", "nomad"],
-    tags: ["active", "climbing-adventure", "sunset", "urban", "walk-in"],
+    tags: ["active", "sunset", "urban", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 22,
@@ -933,7 +933,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "intense",
     archetypeAffinity: ["adventure"],
-    tags: ["active", "climbing-adventure", "mountain", "nature", "private", "sunset", "walk-in"],
+    tags: ["active", "mountain", "nature", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 40,

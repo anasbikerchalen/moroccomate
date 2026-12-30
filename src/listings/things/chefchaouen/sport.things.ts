@@ -226,7 +226,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     tags: [
       "active",
       "authentic",
-      "climbing-adventure",
       "hiking-trek",
       "mountain",
       "nature",
@@ -436,7 +435,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     archetypeAffinity: ["adventure", "photographer", "nomad"],
     tags: [
       "authentic",
-      "climbing-adventure",
       "hiking-trek",
       "instagrammable",
       "mountain",
@@ -642,7 +640,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     tags: [
       "active",
       "authentic",
-      "climbing-adventure",
       "hiking-trek",
       "mountain",
       "nature",
@@ -1054,7 +1051,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     energyLevel: "moderate",
     archetypeAffinity: ["photographer", "romantic", "nomad"],
     tags: [
-      "climbing-adventure",
       "hiking-trek",
       "instagrammable",
       "photography",
@@ -1258,7 +1254,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     archetypeAffinity: ["adventure", "nomad"],
     tags: [
       "active",
-      "climbing-adventure",
       "hiking-trek",
       "mountain",
       "nature",
@@ -1872,7 +1867,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "moderate",
     archetypeAffinity: ["adventure", "romantic", "nomad"],
-    tags: ["authentic", "climbing-adventure", "desert-sport", "mountain", "nature", "private", "walk-in"],
+    tags: ["authentic", "desert-sport", "mountain", "nature", "private", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -2270,7 +2265,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     archetypeAffinity: ["adventure", "nomad", "photographer"],
     tags: [
       "active",
-      "climbing-adventure",
       "desert-sport",
       "mountain",
       "nature",
@@ -2468,7 +2462,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     energyLevel: "moderate",
     archetypeAffinity: ["quiet-mystic", "nomad", "adventure"],
     tags: [
-      "climbing-adventure",
       "hiking-trek",
       "mountain",
       "nature",
@@ -2846,7 +2839,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     energyLevel: "relaxed",
     archetypeAffinity: ["quiet-mystic", "modern-nomad", "romantic"],
     tags: [
-      "climbing-adventure",
       "day-pass",
       "instagrammable",
       "private",
@@ -2883,7 +2875,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "practical",
     hasDayPass: true,
     hasWomenOnlyHours: true,
@@ -3758,7 +3749,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     archetypeAffinity: ["quiet-mystic", "modern-nomad", "luxury-curator"],
     tags: [
       "authentic",
-      "climbing-adventure",
       "day-pass",
       "instagrammable",
       "private",
@@ -3793,7 +3783,6 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "practical",
     hasDayPass: true,
     hasWomenOnlyHours: true,
@@ -4308,7 +4297,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "moderate",
     archetypeAffinity: ["luxury-curator", "modern-nomad", "quiet-mystic"],
-    tags: ["climbing-adventure", "day-pass", "gym-fitness", "swimming-pool", "walk-in"],
+    tags: ["day-pass", "gym-fitness", "swimming-pool", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -4693,7 +4682,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "moderate",
     archetypeAffinity: ["family", "nomad", "first-timer"],
-    tags: ["climbing-adventure", "day-pass", "team-sports", "urban", "walk-in"],
+    tags: ["day-pass", "team-sports", "urban", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 1,

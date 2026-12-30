@@ -267,6 +267,7 @@ export default function PlaceListingPage() {
         .filter((intent) => {
           let matches = 0;
           for (const l of allListings) {
+            if (isListingHiddenOrUnverified(l)) continue;
             if (doesListingMatchIntent(l, intent)) matches++;
             if (matches >= 3) return true;
           }

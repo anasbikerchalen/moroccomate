@@ -491,8 +491,8 @@ export const casablancaEat: EatListing[] = [
 
     ui: {
       name: "Rick's Café",
-      seoTitle: "Rick's Café Casablanca: Menu, Prices & Dress Code",
-      menuSeoTitle: "Rick's Café Casablanca Menu & Prices (2026)",
+      seoTitle: "Rick's Café Casablanca: Menu & Prices",
+      disableStandaloneMenu: true,
       neighborhood: 'Ancienne Médina',
       description: 'Iconic dining salon, courtyard restaurant, and piano bar set inside a restored 1930s riad along Casablanca’s Old Medina walls. Inspired by—but not used to film—the 1942 movie classic, it serves French-Moroccan seafood, prime steaks, and cocktails with typical dinner spend around 300–600 MAD per person (400–700+ MAD with drinks) and nightly live grand piano jazz.',
       customStory: 'Opened in 2004 by former diplomat Kathy Kriger inside a restored 1930s courtyard mansion on Boulevard Sour Jdid, Rick’s Café recreates the atmosphere of the movie saloon. Note for film fans: the 1942 movie Casablanca was shot entirely on a Hollywood studio soundstage, not here.',
@@ -3946,7 +3946,7 @@ export const casablancaEat: EatListing[] = [
     quiz: {
       lifestyle: 'lean',
       groupTypes: ['family', 'friends', 'solo', 'large-groups', 'kids-friendly'],
-      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night'],
+      mealTypes: ['lunch', 'dinner', 'late-night'],
       experienceTypes: ['casual', 'street-food'],
       foodStyles: ['Grill & BBQ', 'International', 'Burger'],
       cuisineTags: ['international'],
@@ -9112,7 +9112,7 @@ export const casablancaEat: EatListing[] = [
       groupTypes: ['couple', 'friends', 'business-friendly', 'large-groups'],
       mealTypes: ['lunch', 'afternoon-tea', 'dinner', 'drinks'],
       experienceTypes: ['fine-dining', 'bistro', 'romantic'],
-      foodStyles: ['French-Moroccan', 'Mediterranean', 'Seafood', 'Grill & BBQ'],
+      foodStyles: ['French Brasserie', 'Mediterranean', 'Seafood', 'Grill & BBQ'],
       cuisineTags: ['international', 'seafood'],
       archetypeAffinity: ['luxury-curator', 'history-weaver', 'social-collector', 'luxury', 'culture'],
       vibeTags: ['courtyard', 'shaded', 'live-music', 'romantic', 'step-free'],
@@ -9171,10 +9171,12 @@ export const casablancaEat: EatListing[] = [
 
     ui: {
       name: 'Le Pavillon CFC',
+      seoTitle: 'Le Pavillon CFC Casablanca: Menu, Prices',
+      disableStandaloneMenu: true,
       neighborhood: 'Hay Hassani',
-      description: 'Upscale French brasserie set inside the restored 1930s Aéro-Club du Maroc pavilion at Casablanca Finance City, surrounded by a lush 1,500 m² hidden palm garden, green zellige fountains, and Parisian terraces.',
+      description: 'Upscale French brasserie set inside the restored 1930s Aéro-Club du Maroc pavilion at Casablanca Finance City, surrounded by a lush 1,500 m² hidden palm garden, green zellige fountains, and Parisian terraces. Halal meat dishes are available alongside a full licensed bar.',
       customStory: 'Occupying the historic 1930s Camp Cazes aviation clubhouse amid modern CFC towers, Le Pavillon pairs French raw-bar brasserie classics with serene heritage gardens.',
-      tip: 'Reserve ahead for a shaded garden terrace table at business lunch or Friday/Saturday nights when live piano and vocalists perform; smart/chic attire is advised.',
+      tip: 'Reserve ahead for a shaded garden terrace table at business lunch or Friday/Saturday nights when live piano and vocalists perform; smart-chic attire is advised.',
       badge: 'splurge',
       bestDishes: [
         'Terrine de Foie Gras Maison',
@@ -9184,16 +9186,43 @@ export const casablancaEat: EatListing[] = [
       ],
       pros: [
         'Historic Camp Cazes aviation building framed by a tranquil 1,500 m² palm and jacaranda garden',
-        'Refined French brasserie menu featuring raw bar oysters, foie gras, and Josper-grilled cuts',
+        'Refined French brasserie menu featuring raw bar oysters, foie gras, Josper-grilled cuts, and classic French desserts',
         'Live piano and vocal evenings on Fridays and Saturdays'
       ],
       cons: [
-        'Fine-dining pricing averaging ~550+ MAD per person for a full meal',
+        'Fine-dining pricing averaging ~550+ MAD per person for a full meal (starters 140–275 MAD)',
         'Advance table booking is strongly recommended, especially for outdoor garden seating'
       ],
       knowBeforeYouGo: [
         'Smart-chic dress code encouraged for evening dining.',
-        'Valet parking available right at the CFC pavilion.'
+        'Valet parking, Wi-Fi, and credit cards accepted; well-suited for CFC business lunches.',
+        'Halal meat dishes available; licensed bar serves wine, beer, and cocktails.',
+        'Some directories list breakfast/brunch service from 07:00 (07:00–22:30 weekdays, 07:00–23:00 weekends); confirm morning hours directly (+212 529 200 800) before arriving early.'
+      ],
+      quickFacts: [
+        { label: 'Cuisine', value: 'French Brasserie & Raw Bar' },
+        { label: 'Typical Spend', value: 'Starters 140–275 MAD · Full meal ~550+ MAD/person' },
+        { label: 'Halal & Bar', value: 'Halal meat dishes available; licensed bar serves alcohol' },
+        { label: 'Dress Code & Extras', value: 'Smart-chic evenings · Valet, Wi-Fi & cards accepted' },
+        { label: 'Public Rating', value: '4.5/5 on Google Reviews (513–604 reviews)' }
+      ],
+      faqs: [
+        {
+          question: 'How much does a meal cost at Le Pavillon CFC in Casablanca?',
+          answer: 'Published raw bar and brasserie starters range from 140 to 275 MAD (with optional Lianozoff caviar from 1,200 to 1,950 MAD). Expect a full meal average around 550+ MAD per person depending on mains and drinks.'
+        },
+        {
+          question: 'Does Le Pavillon CFC serve halal food or alcohol?',
+          answer: 'Le Pavillon CFC is a French brasserie that offers halal meat dishes and seafood alongside a licensed bar serving wine, beer, and cocktails. Traditional items like duck foie gras are also on the menu, so check with your server if you have strict dietary preferences.'
+        },
+        {
+          question: 'What main courses and desserts are served at Le Pavillon CFC?',
+          answer: 'Beyond the published raw bar and cold starters, Le Pavillon CFC serves seasonal French brasserie mains including grilled fish, Josper-grilled cuts, mushroom risotto, and Burgundy snails, plus salads (e.g., Salade du pêcheur 185 MAD) and classic French desserts such as thin apple tart (tarte fine aux pommes), chocolate fondant, and pistachio Paris-Brest.'
+        },
+        {
+          question: 'What are the opening hours and dress code at Le Pavillon CFC?',
+          answer: 'Le Pavillon CFC serves lunch and dinner daily from 12:00 to 23:00 inside Casablanca Finance City (3 Rue de l’Aéropostale, Hay Hassani; +212 529 200 800 / WhatsApp +212 636 404 052). Some listings also note breakfast/brunch from 07:00—confirm morning openings by phone. Smart-chic attire, Wi-Fi, credit cards, and valet parking are available.'
+        }
       ],
       viewType: 'garden',
       languagesSpoken: ['Arabic', 'French', 'English'],
@@ -9205,7 +9234,7 @@ export const casablancaEat: EatListing[] = [
         lng: -7.6631
       },
       googleRating: 4.5,
-      googleReviewCount: 200,
+      googleReviewCount: 500,
       tripadvisorRating: 4.4,
       tripadvisorReviewCount: 80,
       theforkRating: 4.4,
@@ -9251,7 +9280,7 @@ export const casablancaEat: EatListing[] = [
           {
             id: 'brasserie-starters',
             title: 'Brasserie Starters & Carpaccios',
-            description: 'Published French brasserie entrées (main courses and Josper grill selections change seasonally; ~550+ MAD full-meal average).',
+            description: 'Published French brasserie entrées. Seasonal main courses (grilled fish, Josper-grilled meats, mushroom risotto, Burgundy snails) and classic French desserts (tarte fine aux pommes, chocolate fondant, pistachio Paris-Brest) rotate throughout the year; full meals average ~550+ MAD/person.',
             items: [
               { id: 'pavillon-foiegras', name: 'House Foie Gras Terrine', description: 'Homemade duck foie gras terrine served with toasted Parisian brioche.', price: 240, isSignature: true },
               { id: 'pavillon-seabass-argan', name: 'Sea Bass Carpaccio (Argan Oil & Espelette)', description: 'Fresh line-caught sea bass dressed with Moroccan argan oil, lemon, and Espelette pepper.', price: 160, isSignature: true, dietary: ['halal', 'gluten-free'] },
@@ -9857,8 +9886,11 @@ export const casablancaEat: EatListing[] = [
 
     ui: {
       name: 'B.Laban',
+      seoTitle: 'B.Laban (ب لبن) Casablanca: Menu & Prices',
+      disableStandaloneMenu: true,
       neighborhood: 'Maârif',
-      description: 'Viral Egyptian dairy and dessert shop on Rue El Kadi Iass in Maârif serving rich milk-soaked Qashtouta cakes, Roz Bel Laban rice puddings, Sweet Koshary, El Qoora spheres, and decadent pistachio, mango, and Lotus creations late into the night.',
+      branchNote: 'Casablanca has 3 B.Laban locations: Maârif (6 Rue El Kadi Iass — covered here, phone +212 664 44 84 64), Avenue Tan-Tan, and Boulevard Al Qods. Always double-check which branch you select on delivery apps.',
+      description: 'B.Laban (B Laban / ب لبن) is a viral Egyptian dairy and dessert chain (NOT Moroccan tea or pastilla). This listing covers the Maârif branch at 6 Rue El Kadi Iass in Casablanca, serving milk-soaked Qashtouta cakes, Roz Bel Laban rice puddings, Sweet Koshary, Salankate, mango milk cake, boneless ice cream, and pistachio kunafa creations.',
       customStory: 'Drawing massive evening lines in Maârif since opening, this Egyptian dessert phenomenon specializes in ultra-rich cream, kunafa, and rice-pudding bowls.',
       tip: 'Carry MAD cash in small bills (card terminals can be unreliable or short on change), go on weekday mornings to avoid long evening lines, and share one bowl if you dislike very sweet desserts. Opens at 12:00 on Fridays.',
       badge: 'local-favorite',
@@ -9874,12 +9906,40 @@ export const casablancaEat: EatListing[] = [
         'Strictly halal and dry dessert spot ideal for late-night sweet cravings'
       ],
       cons: [
-        'Very heavy queues and crowded seating during evenings and weekends',
-        'Frequent customer complaints about disorganized counter service, card terminal issues, and overly sugary portions'
+        'Very heavy queues and crowded seating during evenings and weekends (3.1/5 Google rating, ~801 reviews)',
+        'Frequent customer complaints about disorganized counter service, inconsistent takeaway packing, card terminal issues, and overly sugary portions'
       ],
       knowBeforeYouGo: [
-        'Opens at 12:00 on Fridays; 10:00–00:00 Sat–Thu.',
-        'Bring cash in small bills.'
+        'Opens at 12:00 on Fridays; 10:00–00:00 Sat–Thu (Maârif phone: +212 664 44 84 64).',
+        '3 Casablanca branches exist: Maârif (6 Rue El Kadi Iass), Av. Tan-Tan, and Bd Al Qods.',
+        'Allergen notice: desserts are very high in sugar and heavy dairy, with frequent pistachio/tree nuts and gluten.',
+        'Bring cash in small bills; check Glovo for local delivery availability and expect peak queues after 20:00.'
+      ],
+      quickFacts: [
+        { label: 'Also Searched As', value: 'B Laban · ب لبن الدار البيضاء' },
+        { label: 'Casablanca Branches', value: 'Maârif (6 Rue El Kadi Iass), Av. Tan-Tan & Bd Al Qods' },
+        { label: 'Opening Hours', value: 'Sat–Thu 10:00–00:00 · Fri 12:00–00:00' },
+        { label: 'Payment & Delivery', value: 'Bring MAD cash (card terminal may be down) · Glovo' },
+        { label: 'Allergens', value: 'High sugar, heavy dairy, pistachio/nuts & gluten' },
+        { label: 'Public Rating', value: '3.1/5 on Google Maps (~801 reviews — hype queues & very sweet portions)' }
+      ],
+      faqs: [
+        {
+          question: 'Where is B.Laban (ب لبن) located in Casablanca?',
+          answer: 'B.Laban has 3 locations in Casablanca: Maârif (6 Rue El Kadi Iass, phone +212 664 44 84 64 — covered by this page), Avenue Tan-Tan, and Boulevard Al Qods. Check the exact street address before visiting or ordering.'
+        },
+        {
+          question: 'What are B.Laban Casablanca opening hours?',
+          answer: 'B.Laban Maârif is open from 10:00 to 00:00 Saturday through Thursday, and opens later at 12:00 to 00:00 on Fridays after midday prayers. Weekday mornings (11:00–14:00) have the shortest queues.'
+        },
+        {
+          question: 'What are the best desserts and prices on the B.Laban (B Laban) menu?',
+          answer: 'B.Laban is an Egyptian dairy-dessert chain (it does not serve traditional Moroccan tea or pastilla). Desserts range from 20 to 55 MAD, including Sweet Koshary Pistachio (50 MAD), Lazy Cat Cake (50 MAD), Dubai Chocolate Dessert (50 MAD), Imbalya Pistachio (45 MAD), and El Qoora / The Sphere (35 MAD). Note that portions contain heavy dairy, high sugar, nuts, and gluten.'
+        },
+        {
+          question: 'Does B.Laban Casablanca take card payments or delivery?',
+          answer: 'Bring Moroccan Dirham (MAD) cash in small bills, as visitors often report card terminal issues or low change at peak times. Takeaway packing can be inconsistent during busy queues. Delivery is available locally via apps such as Glovo—check live branch stock.'
+        }
       ],
       viewType: 'street',
       languagesSpoken: ['Arabic', 'French'],
@@ -9890,14 +9950,14 @@ export const casablancaEat: EatListing[] = [
         lat: 33.58611,
         lng: -7.63538
       },
-      googleRating: 3.2,
-      googleReviewCount: 450,
+      googleRating: 3.1,
+      googleReviewCount: 801,
       tripadvisorRating: 3.2,
       tripadvisorReviewCount: 25,
       theforkRating: 3.2,
       theforkReviewCount: 10,
-      restaurantguruRating: 3.2,
-      restaurantguruReviewCount: 450,
+      restaurantguruRating: 3.1,
+      restaurantguruReviewCount: 801,
       openTime: '10:00',
       closeTime: '00:00',
       weeklySchedule: [

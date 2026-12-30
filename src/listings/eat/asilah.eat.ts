@@ -197,7 +197,7 @@ export const asilahEat: EatListing[] = [
     quiz: {
       lifestyle: 'balanced',
       groupTypes: ['solo', 'couple', 'family', 'friends', 'seniors', 'kids-friendly'],
-      mealTypes: ['lunch', 'dinner', 'brunch'],
+      mealTypes: ['lunch', 'dinner'],
       experienceTypes: ['traditional', 'rooftop'],
       foodStyles: ['Moroccan', 'Tagine & Couscous'],
       cuisineTags: ['moroccan-traditional'],
@@ -251,32 +251,35 @@ export const asilahEat: EatListing[] = [
 
     ui: {
       name: 'Dar Al Maghrebia',
+      seoTitle: 'Dar Al Maghrebia Asilah: Menu & Hours',
       neighborhood: 'Médina Historique',
-      description: 'A charming, family-run riad restaurant tucked into a quiet medina alleyway at N° 7 Rue Al Banafsaj. Highly trusted for authentic slow-cooked tagines, pigeon pastillas, and peaceful rooftop terrace dining.',
-      customStory: 'Run by welcoming medina hosts inside a restored whitewashed house, Dar Al Maghrebia preserves home-style northern Moroccan recipes.',
-      tip: 'Ask for a table on the rooftop terrace for dinner under the stars; remember they are closed on Mondays.',
+      description: 'A cozy, family-run riad restaurant (دار المغربية) in Asilah (Assilah), tucked into a quiet medina alleyway at N° 7 Rue Al Banafsaj. Go for the home-style seafood tagine, pigeon pastilla, and Friday couscous rather than sleek modern décor.',
+      customStory: 'Run by welcoming medina hosts inside a traditional whitewashed house, Dar Al Maghrebia preserves home-style northern Moroccan recipes in a humble, nostalgic setting.',
+      tip: 'Ask for the rooftop terrace on warm evenings. Remember they are closed Mondays, carry MAD cash, and expect longer waits during July–August Asilah Arts Festival.',
       badge: 'local-favorite',
       bestDishes: [
-        'Swordfish Tagine',
+        'Swordfish / Seafood Tagine',
         'Pigeon Pastilla',
         'Friday Lamb Couscous'
       ],
       pros: [
-        'Intimate, authentic medina riad setting',
-        'Exceptional pastilla and slow-cooked tagines',
-        'Peaceful rooftop terrace'
+        'Warm, authentic family-run medina cooking (standout pastilla and seafood tagine)',
+        'Budget-friendly ~100 MAD/person plates and peaceful rooftop seating'
       ],
       cons: [
-        'Closed on Mondays; cash only',
+        'Cozy, dated traditional décor ("Moroccan-kitsch") rather than contemporary design',
+        'Closed Mondays; cash only; peak waits during July–August Asilah Arts Festival',
         'Pedestrian medina alley with stairs to the rooftop'
       ],
       knowBeforeYouGo: [
-        'Closed Mondays; lunch runs ~11:00–16:30 and dinner ~19:30–23:00.',
-        'Cash only in MAD.'
+        'Not a breakfast/brunch venue. Closed Mondays; travel guides report split shifts ~12:00–15:00 & 19:30–23:00 (some listings open 11:00)—confirm before walking over.',
+        'Phone numbers cited across listings differ (+212 671 043 087 vs. +212 633 662 377); verify directly by phone or at the door.',
+        'Rating sources differ: 4.5/5 on Google Maps (~1,291–1,295 reviews) vs. 4.9/5 on Restaurant Guru.',
+        'Cash only in MAD. Alcohol policy: note that a nearby liquor store confuses some directories—confirm directly whether the dining room serves alcohol (default assumption is dry).'
       ],
       viewType: 'medina',
       languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
-      bestTimeToVisit: '13:00–14:30 for lunch or 19:30 for rooftop dinner',
+      bestTimeToVisit: '13:00–14:30 for lunch or 19:30 for rooftop dinner (avoid late peak during July–Aug festival)',
       averageWaitMinutes: 10,
       exactAddressAndCoordinates: {
         address: 'N° 7, Rue Al Banafsaj, Médina, Asilah 90050',
@@ -291,18 +294,18 @@ export const asilahEat: EatListing[] = [
       theforkReviewCount: 180,
       restaurantguruRating: 4.9,
       restaurantguruReviewCount: 1661,
-      openTime: '11:00',
+      openTime: '12:00',
       closeTime: '23:00',
       weeklySchedule: [
-        { day: 'Monday', openTime: '11:00', closeTime: '23:00', isClosed: true },
-        { day: 'Tuesday', openTime: '11:00', closeTime: '23:00', isClosed: false },
-        { day: 'Wednesday', openTime: '11:00', closeTime: '23:00', isClosed: false },
-        { day: 'Thursday', openTime: '11:00', closeTime: '23:00', isClosed: false },
-        { day: 'Friday', openTime: '11:00', closeTime: '23:00', isClosed: false },
-        { day: 'Saturday', openTime: '11:00', closeTime: '23:00', isClosed: false },
-        { day: 'Sunday', openTime: '11:00', closeTime: '23:00', isClosed: false }
+        { day: 'Monday', openTime: '12:00', closeTime: '23:00', isClosed: true },
+        { day: 'Tuesday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Thursday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Saturday', openTime: '12:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '12:00', closeTime: '23:00', isClosed: false }
       ],
-      seasonalHoursNote: 'Closed Mondays; midday break typically 16:30–19:30.',
+      seasonalHoursNote: 'Closed Mondays; typical split shifts 12:00–15:00 & 19:30–23:00 (confirm seasonal midday break by phone).',
       googleMapsUrl: 'https://maps.google.com/?q=Dar+Al+Maghrebia+Asilah',
       reservationMethod: ['phone', 'walk-in'],
       reservationContact: '+212671043087',

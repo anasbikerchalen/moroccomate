@@ -2258,7 +2258,7 @@ export const placeIntelDB: PlaceIntel[] = [
       "Authentic non-touristy sections"
     ],
     "savvyTips": [
-      "Enter through Gate 9 for spices and Argan oil",
+      "Enter through Gate 1 for spices/herbs and Gate 9 (Bab Imouzzar) for Argan oil & soaps",
       "Remember your entry gate number for catching petit taxis on return",
       "Bargaining expected in artisan areas"
     ],

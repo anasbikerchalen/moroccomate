@@ -510,6 +510,20 @@ test('Tangier sleep translations cover all 30 stays across fr/es/de/ar with full
   }
 });
 
+test('hasPlaceRouteTranslations matches hasListingTranslations across every registered place', async () => {
+  const { getAllPlacePages } = await import('../placeRoutes');
+  const { hasPlaceRouteTranslations } = await import('./availability');
+  const pages = getAllPlacePages();
+  assert.ok(pages.length > 0);
+  for (const page of pages) {
+    assert.equal(
+      hasPlaceRouteTranslations(page.city, page.category),
+      hasListingTranslations(page.listing?.id),
+      `Translation availability drift for ${page.city}:${page.category}:${page.slug}`
+    );
+  }
+});
+
 
 
 

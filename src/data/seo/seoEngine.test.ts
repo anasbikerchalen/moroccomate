@@ -7,6 +7,7 @@ import {
   buildThingsSeo,
   buildHomeSeo,
   buildBrowseSeo,
+  buildSearchIntentSeo,
   buildBlogArticleSeo,
   buildMoveAroundSeo,
   resolveGeoMeta,
@@ -14,6 +15,7 @@ import {
   hasListingReviews,
   extractReviewSchemaEntries,
 } from './seoEngine';
+import { getSearchIntent } from './searchIntents';
 
 const sampleMenu = {
   currency: 'MAD',
@@ -355,4 +357,40 @@ test('robots.txt welcomes AI search bots and llms.txt avoids stale AI Studio or 
     assert.equal(llms.includes('github.com'), false);
     assert.ok(llms.includes('https://www.moroccanmate.com/'));
   }
+});
+
+test('buildSearchIntentSeo emits 3-level localized breadcrumbs (Home -> City Browse -> Intent)', () => {
+  const enIntent = getSearchIntent('sleep', 'kitesurf-hotels', 'en');
+  assert.ok(enIntent, 'kitesurf-hotels intent exists');
+  const enSeo = buildSearchIntentSeo({
+    intent: enIntent,
+    cityLabel: 'Dakhla',
+    cityKey: 'dakhla',
+    category: 'sleep',
+    lang: 'en',
+  });
+  assert.equal(enSeo.breadcrumbs?.length, 3);
+  assert.deepEqual(enSeo.breadcrumbs?.[0], { name: 'Home', item: '/' });
+  assert.deepEqual(enSeo.breadcrumbs?.[1], {
+    name: 'Best Riads & Hotels in Dakhla',
+    item: '/finder/dakhla/sleep',
+  });
+  assert.equal(enSeo.breadcrumbs?.[2]?.item, '/finder/dakhla/sleep/kitesurf-hotels');
+
+  const frIntent = getSearchIntent('sleep', 'kitesurf-hotels', 'fr');
+  assert.ok(frIntent);
+  const frSeo = buildSearchIntentSeo({
+    intent: frIntent,
+    cityLabel: 'Dakhla',
+    cityKey: 'dakhla',
+    category: 'sleep',
+    lang: 'fr',
+  });
+  assert.equal(frSeo.breadcrumbs?.length, 3);
+  assert.deepEqual(frSeo.breadcrumbs?.[0], { name: 'Accueil', item: '/' });
+  assert.deepEqual(frSeo.breadcrumbs?.[1], {
+    name: 'Meilleurs riads et hôtels à Dakhla',
+    item: '/finder/dakhla/sleep',
+  });
+  assert.equal(frSeo.breadcrumbs?.[2]?.item, '/finder/dakhla/sleep/kitesurf-hotels');
 });

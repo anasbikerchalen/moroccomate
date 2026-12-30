@@ -150,6 +150,23 @@ export default function ResultPage() {
   const { t } = useTranslation();
   const { lang, lp, navigateLang } = useLangPath();
 
+  const urlCityKey = useMemo(() => {
+    const raw = (param1 || '').toLowerCase();
+    return raw && cityMap[raw] ? raw : null;
+  }, [param1]);
+
+  const urlCategoryKey = useMemo(() => {
+    const raw = (param2 || '').toLowerCase();
+    if (raw === 'food' || raw === 'eat') return 'food' as const;
+    if (raw === 'sleep' || raw === 'stay') return 'sleep' as const;
+    if (raw === 'shopping' || raw === 'shop') return 'shopping' as const;
+    if (raw === 'things-to-do' || raw === 'things') return 'things-to-do' as const;
+    return null;
+  }, [param2]);
+
+  const resolvedCity = urlCityKey || city;
+  const resolvedCategory = urlCategoryKey || activeCategory;
+
   const activeFeatureSlug = useMemo(() => {
     const params = new URLSearchParams(location.search);
     return param3 || params.get('feature') || params.get('intent') || params.get('tag') || null;
@@ -157,16 +174,16 @@ export default function ResultPage() {
 
   const activeSearchIntent = useMemo(() => {
     if (!activeFeatureSlug) return null;
-    return getSearchIntent(activeCategory || 'sleep', activeFeatureSlug, lang);
-  }, [activeFeatureSlug, activeCategory, lang]);
+    return getSearchIntent(resolvedCategory || 'sleep', activeFeatureSlug, lang);
+  }, [activeFeatureSlug, resolvedCategory, lang]);
 
   const popularIntents = useMemo(() => {
-    return getCityPopularIntents(city || 'agadir', activeCategory || 'sleep', lang);
-  }, [city, activeCategory, lang]);
+    return getCityPopularIntents(resolvedCity || 'agadir', resolvedCategory || 'sleep', lang);
+  }, [resolvedCity, resolvedCategory, lang]);
 
   const handleSelectIntent = (intentSlug: string | null) => {
-    const currentCity = (city || 'agadir').toLowerCase();
-    const currentCat = activeCategory || 'sleep';
+    const currentCity = (resolvedCity || 'agadir').toLowerCase();
+    const currentCat = resolvedCategory || 'sleep';
 
     if (!intentSlug || intentSlug === activeFeatureSlug) {
       navigateLang(`/finder/${currentCity}/${currentCat}`);
@@ -176,8 +193,8 @@ export default function ResultPage() {
   };
 
   const currentCityName = useMemo(() => {
-    return city ? (cityMap[city]?.name || city) : 'Marrakech';
-  }, [city]);
+    return resolvedCity ? (cityMap[resolvedCity]?.name || resolvedCity) : 'Marrakech';
+  }, [resolvedCity]);
 
   const { toggleBookmark, isBookmarked } = useSavedStore();
   const {
@@ -307,8 +324,8 @@ export default function ResultPage() {
   const focusMap: Record<string, string> = {
     'food': 'eat', 'things-to-do': 'things', 'experiences': 'things', 'sleep': 'sleep', 'cities': 'things', 'shopping': 'shopping'
   };
-  const focusKey = focusMap[activeCategory || 'cities'] || 'things';
-  const targetCityKey = (city || 'marrakech').toLowerCase();
+  const focusKey = focusMap[resolvedCategory || 'cities'] || 'things';
+  const targetCityKey = (resolvedCity || 'marrakech').toLowerCase();
 
   const [loadedCityListings, setLoadedCityListings] = useState<any[]>(
     () => getCachedCityListings(targetCityKey, focusKey) ?? []
@@ -427,6 +444,37 @@ export default function ResultPage() {
     // Shop Domain (hard filter): separate Artisan & Souks from Everyday Essentials
     if (activeCategory === 'shopping' && (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials')) {
       base = base.filter((item) => getShopDomain(item) === filters.shopDomain);
+    }
+    // Food Dish Search (hard filter): matches restaurant name, bestDishes, or structured menu items
+    const rawDishFilter = String(filters.search || '').trim().toLowerCase();
+    if (activeCategory === 'food' && rawDishFilter.length > 0) {
+      const normalized = rawDishFilter
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      const isTagineSearch = ['tagine', 'tajine', 'tajines', 'tagines', 'طاجين'].includes(normalized);
+      base = base.filter((item: any) => {
+        const menuTexts = (item.menu?.sections || []).flatMap((sec: any) => [
+          sec.title,
+          ...(sec.items || []).map((mi: any) => `${mi.name || ''} ${mi.description || ''}`),
+        ]);
+        const pool = [
+          item.name,
+          item.title,
+          ...(Array.isArray(item.bestDishes) ? item.bestDishes : []),
+          ...(Array.isArray(item.foodStyles) ? item.foodStyles : []),
+          ...menuTexts,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+
+        if (isTagineSearch) {
+          return /\b(tagine|tajine|tanjia|tangia)\b/.test(pool);
+        }
+        return normalized.split(/\s+/).every((word) => pool.includes(word));
+      });
     }
     const scored = base.map(item => {
       let matchScore = 0;
@@ -1040,6 +1088,13 @@ export default function ResultPage() {
   // so no active filter can ever be invisible once the filter window closes
   const activeFilterPills = useMemo(() => {
     const pills: { key: string; label: string; onRemove: () => void }[] = [];
+    if (activeCategory === 'food' && String(filters.search || '').trim()) {
+      pills.push({
+        key: 'dishSearch',
+        label: `🍲 ${String(filters.search).trim()}`,
+        onRemove: () => setFilter('search', ''),
+      });
+    }
     if (activeCategory === 'shopping' && (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials')) {
       const domainLabel =
         filters.shopDomain === 'artisan'
@@ -1075,6 +1130,7 @@ export default function ResultPage() {
   }, [filters, setFilter, t, activeCategory]);
 
   const clearAllFilters = () => {
+    setFilter('search', '');
     setFilter('isOpenNow', false);
     setFilter('vibes', []);
     setFilter('rating', 0);
@@ -1102,8 +1158,8 @@ export default function ResultPage() {
   };
 
   const resultSeoBundle = useMemo(() => {
-    const cityKey = (city || 'marrakech').toLowerCase();
-    const c = (activeCategory || 'sleep').toLowerCase();
+    const cityKey = (resolvedCity || 'marrakech').toLowerCase();
+    const c = (resolvedCategory || 'sleep').toLowerCase();
     const segment: BrowseSegment =
       c === 'food' || c === 'eat'
         ? 'food'
@@ -1113,21 +1169,30 @@ export default function ResultPage() {
             ? 'shopping'
             : 'things-to-do';
 
+    const normCat = normalizePlaceCategory(resolvedCategory);
+    const matchedForSeo = recommendations
+      .slice(0, 12)
+      .map((item: any) => {
+        const name = item.ui?.name || item.name || item.title || 'Place';
+        if (segment === 'things-to-do') {
+          const activitySlug = (item as any).slug || item.id;
+          if (!activitySlug) return null;
+          return {
+            name,
+            url: lp(`/things/${cityKey}/${activitySlug}`),
+          };
+        }
+        if (!normCat) return null;
+        const slugEntry = citySlugMap.get(String(item.id));
+        if (!slugEntry) return null;
+        return {
+          name,
+          url: lp(buildPlaceUrl(slugEntry.city || cityKey, normCat, slugEntry.slug)),
+        };
+      })
+      .filter((x): x is { name: string; url: string } => Boolean(x));
+
     if (activeSearchIntent) {
-      const normCat = normalizePlaceCategory(activeCategory);
-      const matchedForSeo = normCat
-        ? recommendations
-            .slice(0, 12)
-            .map((item: any) => {
-              const slugEntry = citySlugMap.get(String(item.id));
-              if (!slugEntry) return null;
-              return {
-                name: item.ui?.name || item.name || item.title || 'Place',
-                url: lp(buildPlaceUrl(slugEntry.city || cityKey, normCat, slugEntry.slug)),
-              };
-            })
-            .filter((x): x is { name: string; url: string } => Boolean(x))
-        : [];
       return buildSearchIntentSeo({
         intent: activeSearchIntent,
         cityLabel: currentCityName,
@@ -1142,8 +1207,9 @@ export default function ResultPage() {
       cityKey,
       segment,
       lang,
+      matchedPlaces: matchedForSeo,
     });
-  }, [activeSearchIntent, currentCityName, city, activeCategory, lang, recommendations, citySlugMap, lp]);
+  }, [activeSearchIntent, currentCityName, resolvedCity, resolvedCategory, lang, recommendations, citySlugMap, lp]);
 
   const hasQueryDuplicateParams = useMemo(() => {
     const sp = new URLSearchParams(location.search);
@@ -1158,8 +1224,22 @@ export default function ResultPage() {
     );
   }, [location.search]);
 
+  const resultSeoElement = (
+    <SEO
+      title={resultSeoBundle.title}
+      description={resultSeoBundle.description}
+      canonical={resultSeoBundle.canonical}
+      schemaType={resultSeoBundle.schemaType}
+      schemaData={resultSeoBundle.schemaData}
+      breadcrumbs={resultSeoBundle.breadcrumbs}
+      faq={activeIntentGuide?.faqs}
+      noIndex={hasQueryDuplicateParams}
+    />
+  );
+
   if (isLoadingListings) return (
     <div className="py-12 px-4 sm:px-6 max-w-5xl mx-auto space-y-6 animate-pulse">
+      {resultSeoElement}
       <div className="h-36 rounded-3xl bg-[#F2E9DA]/80 border border-[#E9E1D4]" />
       <div className="space-y-4">
         {[0, 1, 2].map((skeletonIdx) => (
@@ -1176,18 +1256,19 @@ export default function ResultPage() {
 
   if (isCityDataEmpty) return (
     <div className="py-20 px-6 max-w-5xl mx-auto space-y-12">
+      {resultSeoElement}
       <div className="mb-8">
         <LocationPicker />
       </div>
       
       <div className="p-20 text-center text-stone-500 bg-white rounded-[40px] border border-stone-100 shadow-sm">
         <Sparkles className="w-12 h-12 mx-auto mb-4 opacity-20" />
-        <h3 className="text-xl font-bold text-stone-900 mb-2">{t('results.curatingCity', { city: (city || '').replace('_', ' ') })}</h3>
+        <h3 className="text-xl font-bold text-stone-900 mb-2">{t('results.curatingCity', { city: (resolvedCity || '').replace('_', ' ') })}</h3>
         <p className="mb-8">{t('results.curatingDesc')}</p>
         <button 
           onClick={() => {
             setCity('marrakech');
-            const cat = activeCategory || 'sleep';
+            const cat = resolvedCategory || 'sleep';
             navigateLang(`/finder/marrakech/${cat}${location.search}`);
           }} 
           className="px-6 py-3 bg-[#C2613C] text-white rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-[#C2613C]/90 cursor-pointer"
@@ -1200,6 +1281,7 @@ export default function ResultPage() {
 
   if (recommendations.length === 0) return (
     <div className="py-12 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
+      {resultSeoElement}
       <div className="mb-6">
         <LocationPicker />
       </div>
@@ -1247,16 +1329,7 @@ export default function ResultPage() {
 
   return (
     <div className="bg-[#FAF7F2] min-h-screen pb-12 font-sans text-stone-800">
-      <SEO
-        title={resultSeoBundle.title}
-        description={resultSeoBundle.description}
-        canonical={resultSeoBundle.canonical}
-        schemaType={resultSeoBundle.schemaType}
-        schemaData={resultSeoBundle.schemaData}
-        breadcrumbs={resultSeoBundle.breadcrumbs}
-        faq={activeIntentGuide?.faqs}
-        noIndex={hasQueryDuplicateParams}
-      />
+      {resultSeoElement}
       <div className="pt-1 pb-6">
 
         {/* ─── Single Compact Top Bar: Title + City + Sort (+ Mobile Filters Trigger) ─── */}
@@ -1359,6 +1432,9 @@ export default function ResultPage() {
               setShowLocationModal(false);
             }}
             onClearAll={clearAllFilters}
+            dishQuery={filters.search || ''}
+            onSetDishQuery={(val) => setFilter('search', val)}
+            onOpenTagineGuide={() => navigateLang('/dishes/agadir/tagine')}
             activeFilterPills={activeFilterPills}
             popularIntents={popularIntents}
             activeFeatureSlug={activeFeatureSlug}
@@ -1445,6 +1521,56 @@ export default function ResultPage() {
                   }}
                 />
               )}
+
+            {/* Food Dish Craving Bar & Agadir Tagine Prototype Link */}
+            {activeCategory === 'food' && (
+              <div className="bg-[#FFFDF9] border border-[#E6DCCB] rounded-2xl p-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="relative flex-1 flex items-center bg-[#FAF7F2] border border-[#E5D8C5] focus-within:border-[#C2613C] rounded-xl px-3 min-h-[44px]">
+                  <Search className="w-4 h-4 text-[#C2613C] shrink-0" aria-hidden="true" />
+                  <input
+                    type="text"
+                    value={filters.search || ''}
+                    onChange={(e) => setFilter('search', e.target.value)}
+                    placeholder={t('results.foodDishSearchPlaceholder', {
+                      defaultValue: 'Filter restaurants by dish (e.g. Tagine, Pastilla, Fish)...',
+                    })}
+                    aria-label={t('results.foodDishSearchPlaceholder', {
+                      defaultValue: 'Filter restaurants by dish',
+                    })}
+                    className="w-full min-w-0 bg-transparent px-2.5 py-1.5 text-sm font-medium text-[#1F241D] placeholder:text-[#7E766B] focus:outline-none"
+                  />
+                  {filters.search && (
+                    <button
+                      type="button"
+                      onClick={() => setFilter('search', '')}
+                      className="text-xs font-bold text-[#615B52] hover:text-[#1F241D] px-1.5 cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent('ui_click', {
+                      button_name: 'results_open_agadir_tagine_guide',
+                      city: targetCityKey,
+                    });
+                    navigateLang('/dishes/agadir/tagine');
+                  }}
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C2613C] hover:bg-[#A44724] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2 shrink-0"
+                >
+                  <span aria-hidden="true">🍲</span>
+                  <span>
+                    {targetCityKey === 'agadir'
+                      ? 'Compare 41 Tagine Spots & MAD Prices'
+                      : 'Agadir Tagine Price Guide (41)'}
+                  </span>
+                  <ChevronRight className="w-4 h-4 rtl:rotate-180 shrink-0" />
+                </button>
+              </div>
+            )}
 
             {/* Shopping Quick Domain Switcher (Artisan vs Essentials) & Live Compare Trigger */}
             {activeCategory === 'shopping' && (

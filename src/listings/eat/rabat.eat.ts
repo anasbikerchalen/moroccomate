@@ -4563,7 +4563,7 @@ export const rabatEat: EatListing[] = [
     quiz: {
       lifestyle: 'lean',
       groupTypes: ['family', 'kids-friendly', 'friends', 'solo'],
-      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night'],
+      mealTypes: ['lunch', 'dinner', 'late-night'],
       experienceTypes: ['casual', 'cafes-tea'],
       foodStyles: ['International', 'Cafe & Pastry'],
       cuisineTags: ['international', 'cafe-pastry'],

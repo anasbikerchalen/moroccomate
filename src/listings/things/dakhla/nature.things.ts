@@ -1132,7 +1132,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["nomad", "adventure"],
-    tags: ["active", "camp", "climbing-adventure", "lagoon", "sunset", "walk-in", "wellness"],
+    tags: ["active", "camp", "lagoon", "sunset", "walk-in", "wellness"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,

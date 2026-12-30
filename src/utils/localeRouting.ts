@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useLocation, useNavigate, type NavigateOptions } from 'react-router-dom';
+import { hasPlaceRouteTranslations } from '../listings/translations/availability';
 
 export const SUPPORTED_LANGS = ['en', 'fr', 'es', 'de', 'ar'] as const;
 export const NON_DEFAULT_LANGS = ['fr', 'es', 'de', 'ar'] as const;
@@ -116,6 +117,49 @@ export function localizePath(path: string, lang: AppLanguage): string {
 }
 
 /**
+ * Returns true when an unprefixed `basePath` has an active pre-rendered / indexed
+ * localized route for non-English locales. Untranslated `/place/...` pages (and
+ * their `/menu` subpages) plus `/things/:city/:slug` pages exist only at English `/`.
+ */
+export function isRouteLocalizedInLang(basePath: string, lang: AppLanguage): boolean {
+  if (lang === 'en') return true;
+  const segments = basePath.split('/').filter(Boolean);
+  const root = (segments[0] || '').toLowerCase();
+
+  if (root === 'things' && segments.length >= 3 && segments[2].toLowerCase() !== 'near-me') {
+    return false;
+  }
+
+  if (root === 'place' && segments.length >= 4) {
+    return hasPlaceRouteTranslations(segments[1], segments[2]);
+  }
+
+  return true;
+}
+
+/**
+ * Resolves an internal link or navigation target so localized UIs keep valid
+ * `/fr|es|de|ar` routes where translated pages exist, while pointing untranslated
+ * `/place/...` and English-only `/things/...` links to canonical English `/...`.
+ */
+export function localizeNavPath(path: string, lang: AppLanguage): string {
+  if (!path) return lang === 'en' ? '/' : `/${lang}`;
+  if (/^(https?:|mailto:|tel:|#)/i.test(path)) return path;
+
+  const hashIndex = path.indexOf('#');
+  const hash = hashIndex >= 0 ? path.slice(hashIndex) : '';
+  const withoutHash = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
+
+  const queryIndex = withoutHash.indexOf('?');
+  const search = queryIndex >= 0 ? withoutHash.slice(queryIndex) : '';
+  const rawPathname = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
+
+  const { basePath } = extractLangFromPath(rawPathname || '/');
+  const targetLang = isRouteLocalizedInLang(basePath, lang) ? lang : 'en';
+  return `${localizePath(basePath, targetLang)}${search}${hash}`;
+}
+
+/**
  * Hook returning the active language derived from the current URL pathname.
  */
 export function useAppLanguage(): AppLanguage {
@@ -131,7 +175,7 @@ export function useLangPath() {
   const navigate = useNavigate();
 
   const lp = useCallback(
-    (path: string) => localizePath(path, lang),
+    (path: string) => localizeNavPath(path, lang),
     [lang]
   );
 
@@ -140,7 +184,7 @@ export function useLangPath() {
       if (typeof to === 'number') {
         navigate(to);
       } else {
-        navigate(localizePath(to, lang), options);
+        navigate(localizeNavPath(to, lang), options);
       }
     },
     [navigate, lang]

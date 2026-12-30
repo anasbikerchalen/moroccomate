@@ -223,7 +223,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "moderate",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["climbing-adventure", "coastal", "private", "walk-in", "water-sport"],
+    tags: ["coastal", "private", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -402,7 +402,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "moderate",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["climbing-adventure", "coastal", "private", "sunset", "walk-in", "water-sport"],
+    tags: ["coastal", "private", "sunset", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -587,7 +587,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "private", "sunset", "walk-in", "water-sport"],
+    tags: ["active", "coastal", "private", "sunset", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -772,7 +772,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "relaxed",
     archetypeAffinity: ["first-timer", "romantic", "family"],
-    tags: ["climbing-adventure", "coastal", "private", "relaxed", "sunset", "walk-in", "water-sport"],
+    tags: ["coastal", "private", "relaxed", "sunset", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -957,7 +957,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "hiking-trek", "nature", "private", "sunset", "walk-in"],
+    tags: ["active", "hiking-trek", "nature", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -1142,7 +1142,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "private", "sunset", "surf-kitesurf", "walk-in"],
+    tags: ["active", "coastal", "private", "sunset", "surf-kitesurf", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -1348,7 +1348,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     nearMedina: false,
     nearBeach: true,
     goodForRain: false,
-    openingHours: "05:30 AM - 10:00 AM and 16:00 - 20:00",
+    openingHours: "05:30–10:00 & 16:00–20:00",
     paymentMethods: ["not available"],
     amenities: ["not available"],
     restrictions: ["not available"],
@@ -1508,7 +1508,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "moderate",
     archetypeAffinity: ["adventure", "family"],
-    tags: ["climbing-adventure", "coastal", "private", "sunset", "walk-in", "water-sport"],
+    tags: ["coastal", "private", "sunset", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -1689,7 +1689,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "intense",
     archetypeAffinity: ["adventure"],
-    tags: ["active", "climbing-adventure", "coastal", "sunset"],
+    tags: ["active", "coastal", "sunset"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -1719,7 +1719,6 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "experience",
     skillLevel: ["beginner"],
     duration: "half-day",
@@ -1870,7 +1869,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "family"],
-    tags: ["active", "climbing-adventure", "coastal", "desert-sport", "private", "sunset", "walk-in"],
+    tags: ["active", "coastal", "desert-sport", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -2055,7 +2054,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "private", "sunset", "walk-in"],
+    tags: ["active", "coastal", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -2085,7 +2084,6 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "experience",
     skillLevel: ["beginner", "intermediate"],
     duration: "half-day",

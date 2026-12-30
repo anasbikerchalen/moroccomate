@@ -427,7 +427,7 @@ export const elJadidaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "moderate",
     archetypeAffinity: ["adventure", "first-timer"],
-    tags: ["climbing-adventure", "coastal", "nature", "sunset", "walk-in"],
+    tags: ["coastal", "nature", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 0,

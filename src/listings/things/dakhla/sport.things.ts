@@ -223,7 +223,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "photographer"],
-    tags: ["active", "climbing-adventure", "kitesurf", "lagoon", "photography", "walk-in"],
+    tags: ["active", "kitesurf", "lagoon", "photography", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -337,7 +337,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "first-timer"],
-    tags: ["active", "camp", "climbing-adventure", "kitesurf", "lagoon", "private", "walk-in"],
+    tags: ["active", "camp", "kitesurf", "lagoon", "private", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -451,7 +451,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "kitesurf", "lagoon", "private", "walk-in", "wingfoil"],
+    tags: ["active", "kitesurf", "lagoon", "private", "walk-in", "wingfoil"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -565,7 +565,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "desert", "private", "quad-bike", "sunset", "walk-in"],
+    tags: ["active", "desert", "private", "quad-bike", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -800,7 +800,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "first-timer", "nomad"],
-    tags: ["active", "climbing-adventure", "nature", "private", "sunset", "surf-kitesurf", "water-sport"],
+    tags: ["active", "nature", "private", "sunset", "surf-kitesurf", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -987,7 +987,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "first-timer", "nomad"],
-    tags: ["active", "climbing-adventure", "private", "sunset", "surf-kitesurf", "water-sport"],
+    tags: ["active", "private", "sunset", "surf-kitesurf", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -1174,7 +1174,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "photographer", "nomad"],
-    tags: ["active", "climbing-adventure", "nature", "sunset", "surf-kitesurf", "water-sport"],
+    tags: ["active", "nature", "sunset", "surf-kitesurf", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -1358,7 +1358,6 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     archetypeAffinity: ["adventure", "photographer", "nomad"],
     tags: [
       "active",
-      "climbing-adventure",
       "desert-sport",
       "nature",
       "photography",
@@ -1550,7 +1549,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nature", "first-timer"],
-    tags: ["active", "climbing-adventure", "desert-sport", "nature", "photography", "private", "sunset"],
+    tags: ["active", "desert-sport", "nature", "photography", "private", "sunset"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,

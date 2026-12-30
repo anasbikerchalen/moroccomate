@@ -257,11 +257,16 @@ export const ActivityHeader: React.FC<ActivityHeaderProps> = ({
     }
 
     if (activity.languages && activity.languages.length > 0) {
-      chips.push({
-        id: 'languages',
-        label: activity.languages.map((l) => l.name).slice(0, 3).join(' / '),
-        icon: <Languages className="w-3.5 h-3.5 text-sky-600" />,
-      });
+      const langNames = activity.languages
+        .map((l: any) => (typeof l === 'string' ? l : l?.name))
+        .filter((v): v is string => Boolean(v && String(v).trim()));
+      if (langNames.length > 0) {
+        chips.push({
+          id: 'languages',
+          label: langNames.slice(0, 3).join(' / '),
+          icon: <Languages className="w-3.5 h-3.5 text-sky-600" />,
+        });
+      }
     }
 
     if (activity.cancellation?.free_cancellation || activity.cancellation?.cancellation_type === 'free') {

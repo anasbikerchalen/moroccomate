@@ -248,7 +248,7 @@ export const casablancaWellnessThings: ThingToDoListing[] = [
     nearMedina: false,
     nearBeach: false,
     goodForRain: true,
-    openingHours: "08:00 AM - 20:00 PM",
+    openingHours: "08:00–20:00",
     paymentMethods: ["not available"],
     amenities: ["not available"],
     restrictions: ["not available"],

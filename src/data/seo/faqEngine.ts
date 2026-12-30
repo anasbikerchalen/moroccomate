@@ -517,9 +517,36 @@ export function buildPlaceFaqs({
     const seals: string[] = Array.isArray(listing?.authenticitySeals)
       ? listing.authenticitySeals.map((s: any) => String(s).replace(/[_-]+/g, ' ')).filter(Boolean)
       : [];
-    const openTime = listing?.openingHours;
-    const fridayHours = listing?.fridayHours;
-    const ramadanHours = listing?.ramadanHours;
+    const formatHoursValue = (value: any): string => {
+      if (!value) return '';
+      if (typeof value === 'string') return value.trim();
+      if (Array.isArray(value)) {
+        return value
+          .map((entry) => {
+            if (!entry) return '';
+            if (typeof entry === 'string') return entry.trim();
+            if (typeof entry === 'object') {
+              const day = entry.day ? String(entry.day).trim() : '';
+              const hrs = entry.hours ? String(entry.hours).trim() : '';
+              if (day && hrs) return `${day}: ${hrs}`;
+              return hrs || day || '';
+            }
+            return '';
+          })
+          .filter(Boolean)
+          .join(', ');
+      }
+      if (typeof value === 'object') {
+        const day = value.day ? String(value.day).trim() : '';
+        const hrs = value.hours ? String(value.hours).trim() : '';
+        if (day && hrs) return `${day}: ${hrs}`;
+        return hrs || day || '';
+      }
+      return '';
+    };
+    const openTime = formatHoursValue(listing?.openingHours);
+    const fridayHours = formatHoursValue(listing?.fridayHours);
+    const ramadanHours = formatHoursValue(listing?.ramadanHours);
     const bestTime = listing?.bestTimeToVisit;
     const landmark = listing?.landmark;
     const distanceText = listing?.distanceText;
@@ -753,7 +780,12 @@ export function buildPlaceFaqs({
     const reqs: string[] = Array.isArray(listing?.requirements)
       ? listing.requirements.map((x: any) => (typeof x === 'string' ? x : x.item || x.name || '')).filter(Boolean)
       : [];
-    const langs: string[] = Array.isArray(listing?.languages) ? listing.languages : [];
+    const langs: string[] = Array.isArray(listing?.languages)
+      ? listing.languages
+          .map((x: any) => (typeof x === 'string' ? x : x?.name || x?.label || x?.language || ''))
+          .map((s: string) => String(s).trim())
+          .filter(Boolean)
+      : [];
 
     generated.push({
       question: `How much does ${name} in ${cityLabel} cost and how long does it take?`,

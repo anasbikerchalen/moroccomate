@@ -3889,7 +3889,7 @@ export const marrakechEat: EatListing[] = [
     quiz: {
       lifestyle: "lean",
       groupTypes: ["family", "friends", "solo"],
-      mealTypes: ["breakfast", "lunch", "dinner", "late-night"],
+      mealTypes: ["lunch", "dinner", "late-night"],
       experienceTypes: ["casual", "street-food"],
       foodStyles: ["International", "Grill & BBQ"],
       cuisineTags: ["international"],

@@ -223,7 +223,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "moderate",
     archetypeAffinity: ["first-timer", "adventure"],
-    tags: ["authentic", "climbing-adventure", "desert", "instagrammable", "nature", "private", "sunset"],
+    tags: ["authentic", "desert", "instagrammable", "nature", "private", "sunset"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 30,
@@ -330,7 +330,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "desert", "instagrammable", "nature", "private", "sunset"],
+    tags: ["active", "desert", "instagrammable", "nature", "private", "sunset"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 45,
@@ -743,7 +743,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "first-timer"],
-    tags: ["active", "climbing-adventure", "desert", "instagrammable", "nature", "sunset", "walk-in"],
+    tags: ["active", "desert", "instagrammable", "nature", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 10,
@@ -1253,7 +1253,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "desert", "instagrammable", "nature", "private"],
+    tags: ["active", "desert", "instagrammable", "nature", "private"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 55,
@@ -1357,7 +1357,6 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     archetypeAffinity: ["adventure", "luxury"],
     tags: [
       "active",
-      "climbing-adventure",
       "desert",
       "instagrammable",
       "nature",

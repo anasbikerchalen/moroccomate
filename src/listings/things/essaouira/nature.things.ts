@@ -225,7 +225,6 @@ export const essaouiraNatureThings: ThingToDoListing[] = [
     archetypeAffinity: ["adventure", "nomad"],
     tags: [
       "active",
-      "climbing-adventure",
       "coastal",
       "nature",
       "off-the-beaten-path",
@@ -334,7 +333,7 @@ export const essaouiraNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "moderate",
     archetypeAffinity: ["first-timer", "nomad"],
-    tags: ["climbing-adventure", "coastal", "instagrammable", "nature", "sunset", "walk-in"],
+    tags: ["coastal", "instagrammable", "nature", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 0,
@@ -520,7 +519,6 @@ export const essaouiraNatureThings: ThingToDoListing[] = [
     archetypeAffinity: ["adventure", "luxury"],
     tags: [
       "active",
-      "climbing-adventure",
       "coastal",
       "nature",
       "off-the-beaten-path",
@@ -599,7 +597,7 @@ export const essaouiraNatureThings: ThingToDoListing[] = [
     crowdLevel: "bustling",
     energyLevel: "intense",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "nature", "private", "sunset", "walk-in"],
+    tags: ["active", "coastal", "nature", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 50,
@@ -815,7 +813,7 @@ export const essaouiraNatureThings: ThingToDoListing[] = [
     crowdLevel: "balanced",
     energyLevel: "active",
     archetypeAffinity: ["adventure"],
-    tags: ["active", "climbing-adventure", "coastal", "nature", "private", "sunset"],
+    tags: ["active", "coastal", "nature", "private", "sunset"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 50,

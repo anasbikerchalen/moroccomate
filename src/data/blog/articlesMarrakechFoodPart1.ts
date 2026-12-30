@@ -1045,10 +1045,10 @@ export const ARTICLES_MARRAKECH_FOOD_PART_1: BlogArticle[] = [
         'marrakech-vegetarian-dining',
         ['rooftop', 'family', 'italian', 'traditional'],
         {
-          title: 'Best Vegetarian Restaurants in Marrakech (Plus Vegan Picks)',
-          deck: 'Shaded garden kitchens, organic farm-to-table cafés, and meat-serving medina icons with standout plant-based dishes.',
-          seoTitle: 'Best Vegetarian Restaurants in Marrakech (8 Spots)',
-          seoDescription: 'Discover the best vegetarian and vegan restaurants in Marrakech with MAD/person pricing, fully plant-based kitchens, and clear dietary notes.',
+          title: '8 Best Vegetarian & Vegan Restaurants in Marrakech (2027)',
+          deck: 'Shaded garden kitchens, organic farm-to-table cafés, and meat-serving medina icons with standout plant-based dishes—updated for 2027.',
+          seoTitle: '8 Best Vegetarian Spots in Marrakech (2027)',
+          seoDescription: 'Discover 8 best vegetarian and vegan restaurants in Marrakech for 2027 with MAD/person pricing, fully plant-based kitchens, and clear dietary notes.',
           seoKeywords: [
             'best vegetarian restaurants marrakech',
             'vegan food marrakech medina',
@@ -1072,10 +1072,10 @@ export const ARTICLES_MARRAKECH_FOOD_PART_1: BlogArticle[] = [
           figCaption: 'Most Moroccan salads (zaalouk, taktouka, lentil stew) are naturally vegan—just confirm no butter (smen) is used on couscous.',
           ledgerTitle: 'Vegetarian Dining Quick Reference (Marrakech)',
           ledgerRows: [
-            { label: 'Organic Café Bowl or Veg Tagine', value: '80 – 150 MAD/person', detail: 'Pikala, Mandala Society, Cafe Clock, Henna Art Cafe' },
-            { label: 'Shaded Garden Set Lunch', value: '150 – 240 MAD/person', detail: 'La Famille seasonal plate & pastry lunch' },
-            { label: 'Courtyard / Rooftop Veg Dinner', value: '200 – 380 MAD/person', detail: 'Le Jardin & Nomad evening vegetable mains' },
-            { label: 'Key Dietary Phrase', value: 'Bla lham / Bla djaj', detail: 'Darija for "without meat / without chicken"; ask about smen (butter)' },
+            { label: 'Organic Café Bowl or Veg Tagine', value: '80 – 150 MAD/person', detail: 'Pikala, Mandala Society, Cafe Clock, Henna Art Cafe (all alcohol-free)' },
+            { label: 'Shaded Garden Set Lunch', value: '150 – 240 MAD/person', detail: 'La Famille — Mon–Sat 12:00–16:00, closed Sun, alcohol-free' },
+            { label: 'Courtyard / Rooftop Veg Dinner', value: '200 – 380 MAD/person', detail: 'Le Jardin (dry) & Nomad (dry) — tell taxi to drop you near Rahba Kedima/Mouassine at night' },
+            { label: 'Hidden Ingredients Warning', value: 'Smen · Broth · Honey', detail: 'Ask "Bla lham / Bla djaj / Bla smen": traditional couscous often uses smen (fermented butter), harira/veg tagines may use meat stock, sweets use honey, and celiac diners should note shared-kitchen cross-contamination.' },
           ],
           venues: [
             {
@@ -1092,8 +1092,8 @@ export const ARTICLES_MARRAKECH_FOOD_PART_1: BlogArticle[] = [
               cuisine: '100% Vegetarian Mediterranean & Italian',
               mustTry: 'Seasonal vegetable mezze plate, herb-stuffed ravioli, pistachio tart',
               price: '160 – 240 MAD/person',
-              locationHours: '42 Riad Zitoun Jdid, Mellah · Lunch only (book ahead)',
-              tip: 'Open daytime only and often closed Sundays—reserve at least 48 hours ahead.',
+              locationHours: '42 Riad Zitoun Jdid, Medina · Mon–Sat 12:00–16:00 (Closed Sun · Alcohol-free)',
+              tip: 'Phone: +212 5 24 38 52 95. Some maps pin nearby 34 Derb Jdid—look for the wooden door sign on Riad Zitoun Jdid and reserve 48h ahead.',
             },
             {
               id: 'earth-cafe',
@@ -1108,8 +1108,8 @@ export const ARTICLES_MARRAKECH_FOOD_PART_1: BlogArticle[] = [
               cuisine: 'Organic Vegetarian & Vegan',
               mustTry: 'Farm-harvest vegetable tagine, vegan burger, fresh seasonal smoothie',
               price: '100 – 190 MAD/person',
-              locationHours: 'Derb Zawak, Riad Zitoun Kedim · Daily Lunch & Dinner',
-              tip: 'Cash-friendly and relaxed for solo diners; check evening hours during winter.',
+              locationHours: 'Derb Zawak, Riad Zitoun Kedim · Daily Lunch & Dinner (Alcohol-free)',
+              tip: 'Cash-friendly and relaxed for solo diners. At night, use a taxi to Jemaa el-Fna or Bab Agnaou and walk the lit main lane in.',
             },
             {
               id: 'henna-art-cafe',
@@ -1140,8 +1140,8 @@ export const ARTICLES_MARRAKECH_FOOD_PART_1: BlogArticle[] = [
               cuisine: 'Healthy Café, Vegan & Vegetarian',
               mustTry: 'Pikala smoothie bowl, beetroot hummus & avocado toast, baghrir',
               price: '75 – 140 MAD/person',
-              locationHours: 'Arset Aouzal Road, Bab Doukkala · Breakfast & Lunch',
-              tip: 'Proceeds support local youth bike-safety and training projects.',
+              locationHours: 'Arset Aouzal Road, Bab Doukkala · Breakfast & Lunch (Alcohol-free)',
+              tip: 'Meat-free cafe supporting youth bike projects—ask staff which bowls, baghrir, and toasts contain egg, dairy, or honey if strictly vegan.',
             },
             {
               id: 'mandala-society',
@@ -1156,8 +1156,8 @@ export const ARTICLES_MARRAKECH_FOOD_PART_1: BlogArticle[] = [
               cuisine: 'Contemporary Vegan-Friendly Café',
               mustTry: 'Plant-based brunch bowl, sourdough avocado tartine, oat-milk latte',
               price: '80 – 160 MAD/person',
-              locationHours: 'Medina · Breakfast & Daytime Café',
-              tip: 'Arrive before 10:30 for quietest seating on busy weekend mornings.',
+              locationHours: 'Medina · Breakfast & Daytime Café (Alcohol-free)',
+              tip: 'Meat-free/plant-forward cafe—arrive before 10:30 on weekends and confirm dairy/egg/honey toppings if strict vegan or celiac.',
             },
             {
               id: 'cafe-clock',
@@ -1207,8 +1207,8 @@ export const ARTICLES_MARRAKECH_FOOD_PART_1: BlogArticle[] = [
               cuisine: 'Modern Moroccan',
               mustTry: 'Whole-roasted cauliflower, zucchini & feta fritters, saffron ice cream',
               price: '240 – 380 MAD/person',
-              locationHours: 'Rahba Kedima, Medina · Daily 12:00 – 23:00',
-              tip: 'Tell your server if you are strict vegan so butter and honey garnishes are skipped.',
+              locationHours: 'Rahba Kedima, Medina · Daily 12:00 – 23:00 (Alcohol-free)',
+              tip: 'Tell your server if strictly vegan so butter, smen, or honey garnishes are skipped. After dark, walk via main lit alleys from Jemaa el-Fna.',
             },
           ],
           faqs: [

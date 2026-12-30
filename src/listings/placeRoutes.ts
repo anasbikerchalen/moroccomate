@@ -88,7 +88,7 @@ export function getPlaceIndex(city: string, category: PlaceUrlCategory): PlaceIn
     .map((item: any) => enrichListingTags({ ...item, title: item.title || item.name }));
 
   for (const l of listings) {
-    const base = slugify(l.name || l.title || '') || slugify(String(l.id || 'place'));
+    const base = slugify(l.slug || l.name || l.title || '') || slugify(String(l.id || 'place'));
     let slug = base;
     let n = 2;
     while (used.has(slug)) slug = `${base}-${n++}`;

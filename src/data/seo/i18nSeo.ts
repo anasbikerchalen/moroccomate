@@ -419,7 +419,7 @@ const INTENT_TRANSLATIONS: Record<Exclude<AppLanguage, 'en'>, Record<string, Int
     'halal-fine-dining': {
       label: 'Gastronomie Halal',
       seoTitle: (c) => `Meilleurs restaurants gastronomiques halal à ${c} | Moroccan Mate`,
-      seoDescription: (c) => `Découvrez les tables gastronomiques et dîners raffinés 100 % halal à ${c} avec menus vérifiés.`,
+      seoDescription: (c) => `Découvrez des restaurants gastronomiques à ${c} proposant des viandes halal ; le service de bar et de vin varie selon l'établissement.`,
       headerTitle: (c) => `Restaurants gastronomiques halal à ${c}`,
     },
     steakhouses: {
@@ -679,7 +679,7 @@ const INTENT_TRANSLATIONS: Record<Exclude<AppLanguage, 'en'>, Record<string, Int
     'halal-fine-dining': {
       label: 'Alta cocina Halal',
       seoTitle: (c) => `Mejores restaurantes gourmet halal en ${c} | Moroccan Mate`,
-      seoDescription: (c) => `Explora restaurantes de alta cocina 100 % halal y mesas elegantes en ${c}.`,
+      seoDescription: (c) => `Explora restaurantes de alta cocina en ${c} con platos de carne halal; la disponibilidad de bar o vino varía según el local.`,
       headerTitle: (c) => `Restaurantes de alta cocina halal en ${c}`,
     },
     steakhouses: {
@@ -939,7 +939,7 @@ const INTENT_TRANSLATIONS: Record<Exclude<AppLanguage, 'en'>, Record<string, Int
     'halal-fine-dining': {
       label: 'Halal Fine Dining',
       seoTitle: (c) => `Beste Halal-Fine-Dining-Restaurants in ${c} | Moroccan Mate`,
-      seoDescription: (c) => `Entdecke erstklassige 100 % Halal-Restaurants und gehobene Küche in ${c}.`,
+      seoDescription: (c) => `Entdecke gehobene Restaurants in ${c} mit Halal-Fleischgerichten; Bar- und Weinservice variieren je nach Haus.`,
       headerTitle: (c) => `Halal Fine Dining Restaurants in ${c}`,
     },
     steakhouses: {
@@ -1199,7 +1199,7 @@ const INTENT_TRANSLATIONS: Record<Exclude<AppLanguage, 'en'>, Record<string, Int
     'halal-fine-dining': {
       label: 'مطاعم فاخرة حلال',
       seoTitle: (c) => `أفضل المطاعم الفاخرة الحلال في ${c} | Moroccan Mate`,
-      seoDescription: (c) => `اكتشف أرقى المطاعم الفاخرة الحلال 100% في ${c} مع قوائم طعام وأسعار موثوقة.`,
+      seoDescription: (c) => `اكتشف مطاعم فاخرة في ${c} تقدم أطباق لحوم حلال؛ تختلف سياسة تقديم المشروبات الكحولية والنبيذ حسب كل مطعم.`,
       headerTitle: (c) => `مطاعم فاخرة حلال في ${c}`,
     },
     steakhouses: {

@@ -1,4 +1,5 @@
 import { getShopDomain } from '../../engine/shopTagRules';
+import { isListingHiddenOrUnverified } from '../../listings/utils';
 
 export interface SearchIntent {
   slug: string;
@@ -303,7 +304,7 @@ export const FOOD_SEARCH_INTENTS: Record<string, SearchIntent> = {
     matchTags: ['halal', 'halal-certified', 'fine-dining', 'fine dining', 'luxury', 'upscale'],
     seoTitle: (city) => `Best Halal Fine Dining Restaurants in ${city}`,
     seoDescription: (city) =>
-      `Discover verified halal fine dining restaurants in ${city}, Morocco—compare MAD menu prices, ratings, dress codes, and local tips.`,
+      `Discover fine dining restaurants in ${city}, Morocco serving halal meat dishes—compare MAD menu prices, ratings, dress codes, and note that licensed bar or wine service varies by venue.`,
     headerTitle: (city) => `Halal Fine Dining Restaurants in ${city}`,
   },
   steakhouses: {
@@ -694,7 +695,7 @@ export function getCityPopularIntents(cityId: string, category: string, lang: Ap
  * Evaluates whether a listing matches a search intent
  */
 export function doesListingMatchIntent(item: any, intent: SearchIntent): boolean {
-  if (!item || !intent) return false;
+  if (!item || !intent || isListingHiddenOrUnverified(item)) return false;
 
   if (intent.category === 'shopping') {
     const domain = getShopDomain(item);
@@ -896,9 +897,24 @@ export function doesListingMatchIntent(item: any, intent: SearchIntent): boolean
     }
 
     if (intent.slug === 'breakfast-brunch') {
+      const identityText = `${item.id || ''} ${item.name || item.ui?.name || ''}`.toLowerCase();
+      const isFastFoodChain =
+        /\b(mcdonald'?s?|kfc|burger king|pizza hut|domino'?s?|subway|o'?tacos|quick)\b/i.test(identityText) ||
+        (cuisineTags.some((c) => c.toLowerCase() === 'fast-food' || c.toLowerCase() === 'fast food') &&
+          !expTypes.some((e) => ['cafe', 'cafes-tea', 'bakery', 'pastry'].includes(e.toLowerCase())));
+      if (isFastFoodChain) return false;
+
+      const rawOpen = String(item.ui?.openTime || item.openTime || '').trim();
+      const openMatch = rawOpen.match(/^(\d{1,2}):(\d{2})/);
+      if (openMatch) {
+        const openHour = parseInt(openMatch[1], 10);
+        // Exclude lunch/dinner-only venues opening at 12:00 or later (allow 00:00 / 24h cafés and 11:00 brunch spots)
+        if (openHour >= 12) return false;
+      }
+
       return (
         mealTypes.some((m) => ['breakfast', 'brunch'].includes(m.toLowerCase())) ||
-        expTypes.some((e) => ['cafe'].includes(e.toLowerCase())) ||
+        expTypes.some((e) => ['cafe', 'cafes-tea'].includes(e.toLowerCase())) ||
         tags.some((t) => ['breakfast', 'brunch'].includes(t.toLowerCase())) ||
         textBlob.includes('breakfast') ||
         textBlob.includes('brunch')

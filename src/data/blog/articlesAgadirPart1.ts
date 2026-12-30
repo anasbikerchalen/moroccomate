@@ -89,15 +89,34 @@ function buildAgadir15Translation(
       },
       {
         type: 'comparison-table',
-        columns: cfg.tableColumns,
-        rows: cfg.venues.map((v) => ({
-          cells: [
-            { label: `${v.rank}. ${v.name}`, targetId: v.id },
-            v.subtitle || '',
-            v.angle,
-            v.price,
-          ],
-        })),
+        columns: [
+          ...cfg.tableColumns,
+          lang === 'fr' ? 'Horaires & Fermeture' : lang === 'es' ? 'Horario / Cierre' : lang === 'de' ? 'Zeiten & Ruhetag' : lang === 'ar' ? 'الأوقات والإغلاق' : 'Hours & Closed',
+          lang === 'fr' ? 'Alcool' : lang === 'es' ? 'Alcohol' : lang === 'de' ? 'Alkohol' : lang === 'ar' ? 'المشروبات' : 'Alcohol',
+          lang === 'fr' ? 'Réservation & Tenue' : lang === 'es' ? 'Reserva y Vestimenta' : lang === 'de' ? 'Reservierung & Dresscode' : lang === 'ar' ? 'الحجز واللباس' : 'Booking & Dress',
+        ],
+        rows: cfg.venues.map((v) => {
+          const isDry = v.id === 'dar-tajine' || v.id === 'ma-poele-smoke-house' || v.id === 'restaurant-becheur';
+          const alcoholLabel = isDry
+            ? (lang === 'fr' ? 'Sans alcool' : lang === 'es' ? 'Sin alcohol' : lang === 'de' ? 'Alkoholfrei' : lang === 'ar' ? 'بدون كحول' : 'Alcohol-free')
+            : (lang === 'fr' ? 'Licence bar' : lang === 'es' ? 'Con bar' : lang === 'de' ? 'Bar / Wein' : lang === 'ar' ? 'مرخّص' : 'Licensed bar');
+          const needsBooking = ['pure-passion', 'coup-de-foudre', 'mima-kitchen', 'lardoise-gourmande', 'la-scala', 'zanzibar-restaurant', 'lov-restaurant-lounge'].includes(v.id);
+          const bookingLabel = needsBooking
+            ? (lang === 'fr' ? 'Conseillée · Chic décontracté' : lang === 'es' ? 'Recomendada · Arreglado' : lang === 'de' ? 'Empfohlen · Smart-Casual' : lang === 'ar' ? 'مُستحسن · أنيق' : 'Recommended · Smart-casual')
+            : (lang === 'fr' ? 'Sans résa · Décontracté' : lang === 'es' ? 'Sin reserva · Casual' : lang === 'de' ? 'Walk-in · Leger' : lang === 'ar' ? 'بدون حجز · مريح' : 'Walk-in · Casual');
+          const shortHours = v.locationHours.includes('·') ? v.locationHours.split('·').slice(1).join('·').trim() : v.locationHours;
+          return {
+            cells: [
+              { label: `${v.rank}. ${v.name}`, targetId: v.id },
+              v.subtitle || '',
+              v.angle,
+              v.price,
+              shortHours,
+              alcoholLabel,
+              bookingLabel,
+            ],
+          };
+        }),
       },
       {
         type: 'heading',
@@ -358,14 +377,14 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
     ],
     translations: {
       en: buildAgadir15Translation('en', {
-        title: 'Best Restaurants in Agadir: 15 Places You Should Try',
-        deck: 'A scannable, neighborhood-by-neighborhood 2026 guide to the 15 best restaurants in Agadir—from charcoal clay-pot tagines near Souk El Had and 4.9-star downtown smokehouses to yacht-side Marina dining and Founty lounges.',
-        seoTitle: '15 Best Restaurants in Agadir (2026 Guide)',
-        seoDescription: 'Discover the 15 best restaurants in Agadir across Marina, Corniche, Founty & downtown—Dar Tajine, Mima Kitchen, Pure Passion, Le Nil Bleu & more.',
+        title: '15 Best Restaurants in Agadir (2027 Guide with Prices)',
+        deck: 'A scannable, neighborhood-by-neighborhood 2027 guide to the 15 best restaurants in Agadir—from charcoal clay-pot tagines near Souk El Had and 4.8-star downtown smokehouses to yacht-side Marina dining and Founty lounges. Last checked: 2027.',
+        seoTitle: '15 Best Restaurants in Agadir (2027)',
+        seoDescription: 'Compare the 15 best restaurants in Agadir for 2027—Marina seafood, beachfront terraces & Souk El Had tagines. Verified MAD prices, maps & local tips.',
         seoKeywords: [
           'best restaurants in agadir',
           'where to eat in agadir',
-          'agadir restaurants 2026',
+          'agadir restaurants 2027',
           'dar tajine agadir',
           'agadir seafood restaurants',
         ],
@@ -373,7 +392,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
         authorRole: 'Culinary Desk · Souss-Massa',
         kickerCityLabel: 'Agadir',
         heroCaption: 'Late-afternoon light over Agadir Bay beside a slow-cooked ceramic tagine and fresh Atlantic sea bream.',
-        intro: 'Agadir eats differently from Morocco’s inland imperial cities. Instead of hidden medina riads, the best tables spread across four distinct pockets: the yacht-lined Marina, breezy Corniche terraces, resort-backed Founty, and downtown streets near Souk El Had. Below is our scannable 2026 shortlist of 15 standout restaurants across every budget.',
+        intro: 'Agadir eats differently from Morocco’s inland imperial cities. Instead of hidden medina riads, the best tables spread across four distinct pockets: the yacht-lined Marina, breezy Corniche terraces, resort-backed Founty, and downtown streets near Souk El Had. Below is our scannable 2027 shortlist of 15 standout restaurants across every budget.',
         tableColumns: ['Restaurant', 'Area', 'Best For', 'Price Range'],
         criteriaBullets: [
           { lead: 'Independent local reputation', text: 'Curated from verified 2025–2026 diner reviews, local food guides, and active opening schedules.' },
@@ -448,8 +467,8 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             cuisine: 'Neo-Moroccan Fine Dining',
             mustTry: 'Cockerel tagine with preserved lemon & olives, gourmet pastillas, couscous',
             price: '350 – 500+ MAD',
-            locationHours: 'Ave du 20 Août · ~19:00–23:00 (often closed Mon)',
-            tip: 'Confirm Monday schedule seasonally and reserve ahead on weekends.',
+            locationHours: 'Ave du 20 Août · Tue–Sun ~19:00–23:00 (Closed Mon)',
+            tip: 'Closed Mondays—reserve ahead on weekends and verify seasonal hours with The View Agadir.',
           },
           {
             id: 'les-blancs',
@@ -502,11 +521,11 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             id: 'ma-poele-smoke-house',
             rank: '7',
             name: 'Ma Poêle Smoke House',
-            angle: '4.9★ Downtown Wood-Fired & Smoked Eats',
+            angle: '4.8★ Downtown Wood-Fired & Smoked Eats',
             subtitle: 'Centre Ville · Rue de l’Hôtel de Ville',
             ref: AGADIR_15_REFS.maPoele,
             review: [
-              { type: 'text', text: 'Tucked at Local 18 Immeuble F downtown, this cozy wood-fired smokehouse earns near-unanimous 4.9★ praise across Google and Restaurant Guru. Honest local prices meet standout smoky depth.' },
+              { type: 'text', text: 'Tucked at Local 18 Immeuble F downtown, this cozy wood-fired smokehouse holds a strong 4.8/5 Google rating (~1,282 reviews). Honest local prices meet standout smoky depth.' },
             ],
             cuisine: 'Halal Wood-Fired Smokehouse, Grill & Pizzeria',
             mustTry: 'Smoked octopus, halal wood-smoked meats, pizzas & herb-oil pasta',
@@ -537,7 +556,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             angle: 'Historic Corniche Institution & Live Piano',
             subtitle: 'Front de Mer · Corniche',
             review: [
-              { type: 'text', text: 'Running daily from morning coffee until 02:00, Le Nil Bleu pairs Egyptian-inspired interiors with one of the widest seafront terraces on the Corniche and live piano accompaniment.' },
+              { type: 'text', text: 'Running daily from morning coffee until 02:00, Le Nil Bleu pairs Egyptian-inspired interiors with one of the widest seafront terraces on the Corniche and live piano accompaniment. Note its mixed Google rating (4.0/5 across ~3,842 reviews): come for the lively terrace and show vibe rather than fine-dining precision.' },
             ],
             cuisine: 'Moroccan, International & Seafood Platters',
             mustTry: 'Classic tagines & grand grilled Atlantic seafood platters',
@@ -553,7 +572,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             subtitle: 'Complexe Tamlalet · Rue Oued Souss',
             ref: AGADIR_15_REFS.laScala,
             review: [
-              { type: 'text', text: 'Founded in 1994 by Emile Abitan, La Scala remains an old-school Agadir staple for polished French-Moroccan classics, fresh shellfish, and complimentary in-town hotel shuttle pickup.' },
+              { type: 'text', text: 'Founded in 1994 by Emile Abitan, La Scala remains an old-school Agadir staple (4.2/5 on Google) for polished French-Moroccan classics, fresh shellfish, and complimentary in-town hotel shuttle pickup—best if you enjoy classic dining over trendy modern décor.' },
             ],
             cuisine: 'French-Mediterranean & Shellfish',
             mustTry: 'Grilled lobster, langoustines & duck à l’orange',
@@ -787,10 +806,10 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             id: 'ma-poele-smoke-house',
             rank: '7',
             name: 'Ma Poêle Smoke House',
-            angle: 'Fumoir au feu de bois noté ~4,9★',
+            angle: 'Fumoir au feu de bois noté 4,8★',
             subtitle: 'Centre Ville · Rue de l’Hôtel de Ville',
             ref: AGADIR_15_REFS.maPoele,
-            review: [{ type: 'text', text: 'Petite adresse chaleureuse du centre-ville plébiscitée pour ses cuissons fumées halal au feu de bois et son excellent rapport qualité-prix.' }],
+            review: [{ type: 'text', text: 'Petite adresse chaleureuse du centre-ville notée 4,8/5 sur Google (~1 282 avis), plébiscitée pour ses cuissons fumées halal au feu de bois et son rapport qualité-prix.' }],
             cuisine: 'Fumoir halal au feu de bois, Grill & Pizzeria',
             mustTry: 'Poulpe fumé, pizzas au feu de bois & viandes grillées',
             price: '120 – 200 MAD',
@@ -817,7 +836,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             name: 'Le Nil Bleu',
             angle: 'Institution Corniche & piano live',
             subtitle: 'Front de Mer · Corniche',
-            review: [{ type: 'text', text: 'Ouvert de 09h00 à 02h00, ce grand classique séduit par son décor égyptien, son immense terrasse marine et son piano en soirée.' }],
+            review: [{ type: 'text', text: 'Ouvert de 09h00 à 02h00, ce grand classique séduit par sa vaste terrasse marine et son piano en soirée. Note Google plus nuancée (4,0/5 sur ~3 842 avis) : on y vient surtout pour l’ambiance et le spectacle.' }],
             cuisine: 'Marocaine, Internationale & Poissons',
             mustTry: 'Tajines traditionnels & grands plateaux de fruits de mer',
             price: 'Tajines 80–170 MAD · Plateaux 190–600+ MAD',
@@ -831,7 +850,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             angle: 'Classique franco-marocain depuis 1994',
             subtitle: 'Complexe Tamlalet',
             ref: AGADIR_15_REFS.laScala,
-            review: [{ type: 'text', text: 'Fondée par Emile Abitan, La Scala perpétue un service attentif autour des crustacés et de la cuisine française avec navette hôtel offerte.' }],
+            review: [{ type: 'text', text: 'Fondée par Emile Abitan, La Scala (4,2/5 sur Google) perpétue un service classique autour des crustacés et de la cuisine française avec navette hôtel offerte, dans un cadre traditionnel.' }],
             cuisine: 'Franco-méditerranéenne & Crustacés',
             mustTry: 'Homard, langoustines & canard à l’orange',
             price: '300 – 480 MAD',
@@ -923,7 +942,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
       }),
       es: buildAgadir15Translation('es', {
         title: 'Mejores Restaurantes en Agadir: 15 Lugares Imprescindibles',
-        deck: 'Guía clara y organizada 2026 con los 15 mejores restaurantes de Agadir: tajines al carbón cerca de Souk El Had, asador de 4,9★ en el centro, alta cocina en la Marina y lounges en Founty.',
+        deck: 'Guía clara y organizada 2027 con los 15 mejores restaurantes de Agadir: tajines al carbón cerca de Souk El Had, asador de 4,8★ en el centro, alta cocina en la Marina y lounges en Founty.',
         seoTitle: '15 Mejores Restaurantes en Agadir (Guía 2026)',
         seoDescription: 'Descubre los 15 mejores restaurantes de Agadir entre Marina, Corniche, Founty y el centro: Dar Tajine, Mima Kitchen, Pure Passion, Le Nil Bleu y más.',
         seoKeywords: [
@@ -1054,10 +1073,10 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             id: 'ma-poele-smoke-house',
             rank: '7',
             name: 'Ma Poêle Smoke House',
-            angle: 'Ahumador al horno de leña (~4,9★)',
+            angle: 'Ahumador al horno de leña (4,8★)',
             subtitle: 'Centro · Rue de l’Hôtel de Ville',
             ref: AGADIR_15_REFS.maPoele,
-            review: [{ type: 'text', text: 'Joyita urbana valorada cerca del 4,9★ por su técnica halal al humo de leña, raciones honestas y precios locales.' }],
+            review: [{ type: 'text', text: 'Joyita urbana con un 4,8/5 en Google (~1.282 reseñas) por su técnica halal al humo de leña, raciones honestas y precios locales.' }],
             cuisine: 'Ahumador halal a la leña, Grill y Pizzería',
             mustTry: 'Pulpo ahumado, pizzas al horno de leña y carnes a la brasa',
             price: '120 – 200 MAD',
@@ -1084,7 +1103,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             name: 'Le Nil Bleu',
             angle: 'Clásico del paseo con piano en vivo',
             subtitle: 'Front de Mer · Corniche',
-            review: [{ type: 'text', text: 'Abierto de 09:00 a 02:00 todos los días, suma una enorme terraza frente al mar, decoración egipcia y música de piano.' }],
+            review: [{ type: 'text', text: 'Abierto de 09:00 a 02:00 todos los días, suma una enorme terraza frente al mar y música de piano. Su nota en Google es mixta (4,0/5, ~3.842 reseñas): ideal por el ambiente y espectáculo.' }],
             cuisine: 'Marroquí, Internacional y Mariscos',
             mustTry: 'Tajines clásicos y grandes mariscadas',
             price: 'Tajines 80–170 MAD · Mariscadas 190–600+ MAD',
@@ -1098,7 +1117,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             angle: 'Referente clásico desde 1994',
             subtitle: 'Complexe Tamlalet',
             ref: AGADIR_15_REFS.laScala,
-            review: [{ type: 'text', text: 'Fundado por Emile Abitan, mantiene el servicio clásico de mesa para bogavante, cigalas y pato a la naranja con traslado gratuito desde el hotel.' }],
+            review: [{ type: 'text', text: 'Fundado por Emile Abitan (4,2/5 en Google), mantiene el servicio clásico de mesa para bogavante, cigalas y pato a la naranja con traslado gratuito desde el hotel.' }],
             cuisine: 'Franco-mediterránea y Marisco',
             mustTry: 'Bogavante, cigalas y pato a la naranja',
             price: '300 – 480 MAD',
@@ -1190,7 +1209,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
       }),
       de: buildAgadir15Translation('de', {
         title: 'Die 15 besten Restaurants in Agadir: Lokaler Guide 2026',
-        deck: 'Klar gegliederter Guide 2026 für die 15 besten Restaurants in Agadir: Holzkohle-Tajines nahe Souk El Had, 4,9★-Smokehouse im Zentrum, Marina-Terrassen und stilvolle Founty-Lounges.',
+        deck: 'Klar gegliederter Guide 2027 für die 15 besten Restaurants in Agadir: Holzkohle-Tajines nahe Souk El Had, 4,8★-Smokehouse im Zentrum, Marina-Terrassen und stilvolle Founty-Lounges.',
         seoTitle: 'Die 15 besten Restaurants in Agadir (2026)',
         seoDescription: 'Entdecke die 15 besten Restaurants in Agadir – Marina, Corniche, Founty & Zentrum: Dar Tajine, Mima Kitchen, Pure Passion, Le Nil Bleu & echte Geheimtipps.',
         seoKeywords: [
@@ -1321,10 +1340,10 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             id: 'ma-poele-smoke-house',
             rank: '7',
             name: 'Ma Poêle Smoke House',
-            angle: '4,9★ Holzofen-Smokehouse im Zentrum',
+            angle: '4,8★ Holzofen-Smokehouse im Zentrum',
             subtitle: 'Zentrum · Rue de l’Hôtel de Ville',
             ref: AGADIR_15_REFS.maPoele,
-            review: [{ type: 'text', text: 'Gemütliche Stadtadresse mit nahezu perfekten Bewertungen für rauchigen Oktopus, Halal-Smokehouse-Küche und Holzofenpizza.' }],
+            review: [{ type: 'text', text: 'Gemütliche Stadtadresse (4,8/5 auf Google, ~1.282 Bewertungen) für rauchigen Oktopus, Halal-Smokehouse-Küche und Holzofenpizza.' }],
             cuisine: 'Halal-Holzofen-Smokehouse, Grill & Pizza',
             mustTry: 'Geräucherter Oktopus, Holzofenpizza & Grillcuts',
             price: '120 – 200 MAD',
@@ -1351,7 +1370,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             name: 'Le Nil Bleu',
             angle: 'Corniche-Institution mit Live-Piano',
             subtitle: 'Front de Mer · Corniche',
-            review: [{ type: 'text', text: 'Täglich von 09:00 bis 02:00 Uhr geöffnet, überzeugt mit großer Meeresterrasse, ägyptischem Dekor und Piano-Begleitung.' }],
+            review: [{ type: 'text', text: 'Täglich von 09:00 bis 02:00 Uhr geöffnet, mit großer Meeresterrasse und Live-Piano. Gemischte Google-Wertung (4,0/5, ~3.842 Bewertungen): eher wegen Atmosphäre & Show besuchen.' }],
             cuisine: 'Marokkanisch, International & Seafood',
             mustTry: 'Tajines & große Meeresfrüchteplatten',
             price: 'Tajines 80–170 MAD · Platten 190–600+ MAD',
@@ -1365,7 +1384,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             angle: 'Klassiker seit 1994 mit Hotel-Shuttle',
             subtitle: 'Complexe Tamlalet',
             ref: AGADIR_15_REFS.laScala,
-            review: [{ type: 'text', text: 'Das von Emile Abitan gegründete Lokal bleibt ein ruhiger Klassiker für Krustentiere und französische Küche.' }],
+            review: [{ type: 'text', text: 'Das von Emile Abitan gegründete Lokal (4,2/5 auf Google) bleibt ein ruhiger Klassiker für Krustentiere und französische Küche.' }],
             cuisine: 'Französisch-mediterran & Schalentiere',
             mustTry: 'Hummer, Langusten & Ente à l’orange',
             price: '300 – 480 MAD',
@@ -1457,7 +1476,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
       }),
       ar: buildAgadir15Translation('ar', {
         title: 'أفضل 15 مطعماً في أكادير تستحق التجربة',
-        deck: 'دليل منظّم وسريع التصفح لأفضل 15 مطعماً في أكادير لعام 2026: من طواجن الفحم قرب سوق الأحد ومطعم 4.9 نجوم في الوسط إلى مطاعم المارينا ولاونجات فونتي.',
+        deck: 'دليل منظّم وسريع التصفح لأفضل 15 مطعماً في أكادير لعام 2027: من طواجن الفحم قرب سوق الأحد ومطعم 4.8 نجوم في الوسط إلى مطاعم المارينا ولاونجات فونتي.',
         seoTitle: 'أفضل 15 مطعماً في أكادير (دليل 2026)',
         seoDescription: 'تعرّف على أفضل 15 مطعماً في أكادير بين المارينا والكورنيش وفونتي ووسط المدينة: دار الطاجين، ميما كيتشن، بيور باشين، لو نيل بلو والمزيد.',
         seoKeywords: [
@@ -1588,10 +1607,10 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             id: 'ma-poele-smoke-house',
             rank: '7',
             name: 'Ma Poêle Smoke House',
-            angle: 'مطبخ الحطب والتدخين (~4.9 نجوم)',
+            angle: 'مطبخ الحطب والتدخين (4.8 نجوم)',
             subtitle: 'وسط المدينة · زنقة دار البلدية',
             ref: AGADIR_15_REFS.maPoele,
-            review: [{ type: 'text', text: 'عنوان دافئ حلال وخالٍ من الكحول نال إعجاباً واسعاً بفضل الأخطبوط المدخن والبيتزا على الحطب والأسعار المنافسة.' }],
+            review: [{ type: 'text', text: 'عنوان دافئ حلال وخالٍ من الكحول (4.8/5 على خرائط غوغل من ~1,282 تقييماً) بفضل الأخطبوط المدخن والبيتزا على الحطب والأسعار المنافسة.' }],
             cuisine: 'مدخنات حلال بالحطب ومشاوي وبيتزا',
             mustTry: 'الأخطبوط المدخن والبيتزا الحطبية واللحوم المشوية',
             price: '120 – 200 درهم',
@@ -1618,7 +1637,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             name: 'Le Nil Bleu',
             angle: 'معلم الكورنيش مع بيانو حي',
             subtitle: 'الكورنيش · الواجهة البحرية',
-            review: [{ type: 'text', text: 'يعمل يومياً من الصباح حتى 02:00 ليلاً مع تراس شاسع على البحر وديكور مستوحى من النيل وموسيقى بيانو.' }],
+            review: [{ type: 'text', text: 'يعمل يومياً حتى 02:00 ليلاً مع تراس شاسع على البحر وبيانو حي. تقييمه على غوغل متباين (4.0/5 من ~3,842 تقييماً): الأنسب للاستمتاع بالأجواء والعرض أكثر من الطعام الفاخر.' }],
             cuisine: 'مغربي وعالمي وأطباق بحرية',
             mustTry: 'الطواجن المغربية وأطباق ثمار البحر الكبيرة',
             price: 'طواجن 80–170 · بحريات 190–600+ درهماً',
@@ -1632,7 +1651,7 @@ export const ARTICLES_AGADIR_PART_1: BlogArticle[] = [
             angle: 'كلاسيكي منذ 1994 مع توصيل مجاني',
             subtitle: 'مركب تامللت',
             ref: AGADIR_15_REFS.laScala,
-            review: [{ type: 'text', text: 'أسسه إميل أبيتان سنة 1994 ولا يزال محافظاً على أطباق الكركند والبط بالبرتقال مع خدمة نقل من الفندق.' }],
+            review: [{ type: 'text', text: 'أسسه إميل أبيتان سنة 1994 (4.2/5 على غوغل) ويحافظ على أطباق الكركند والبط بالبرتقال بأسلوب كلاسيكي مع خدمة نقل من الفندق.' }],
             cuisine: 'فرنسي متوسطي وقشريات',
             mustTry: 'الكركند والروبيان الكبير والبط بالبرتقال',
             price: '300 – 480 درهماً',

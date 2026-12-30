@@ -569,9 +569,9 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
         </div>
 
         {/* RATING DISTRIBUTION + MOST MENTIONED TOPICS */}
-        {(ratingBreakdown.totalRated > 0 || availableTags.length > 0) && (
+        {(ratingBreakdown.totalRated >= 5 || availableTags.length > 0) && (
           <div className="mt-5 pt-5 border-t border-[#ece3d3] grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            {ratingBreakdown.totalRated > 0 && (
+            {ratingBreakdown.totalRated >= 5 && (
               <div className="lg:col-span-5 rounded-2xl border border-[#E6DCCB] bg-[#FAF7F2] p-4">
                 <div className="flex items-center justify-between mb-2.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#615B52]">
@@ -606,7 +606,7 @@ export const PlaceReviewsSection: React.FC<PlaceReviewsSectionProps> = ({
               <div
                 className={cn(
                   'rounded-2xl border border-[#E6DCCB] bg-[#FAF7F2] p-4',
-                  ratingBreakdown.totalRated > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
+                  ratingBreakdown.totalRated >= 5 ? 'lg:col-span-7' : 'lg:col-span-12'
                 )}
               >
                 <div className="flex items-center justify-between mb-2.5">

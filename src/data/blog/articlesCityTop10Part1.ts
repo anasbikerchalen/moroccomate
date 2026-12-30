@@ -178,26 +178,70 @@ const PART_1_SPECS: CityGuideSpec[] = [
     heroImageKey: 'agadir-bay-dining',
     publishedAt: '2026-12-24',
     readTimeMinutes: 6,
+    yearTag: '2027',
+    seoDescriptionOverride:
+      'Discover the 10 best shopping spots & souks in Agadir: Souk El Had gate tips, certified argan oil co-ops, La Médina artisans, Inezgane market & Marina Mall.',
+    relatedGuides: [
+      {
+        lead: 'Where to Eat After Shopping',
+        label: '15 Best Restaurants in Agadir (2027 Guide with Prices)',
+        slug: 'best-restaurants-in-agadir',
+      },
+    ],
     introSummary: 'Walled markets, argan oil cooperatives, artisan villages, and modern seaside malls.',
     introContext:
-      'Agadir is Morocco’s capital for pure Souss-Massa argan oil, amlou, and relaxed organized souk shopping. This list combines traditional markets, women’s cooperatives, and modern retail centers.',
+      'Agadir is Morocco’s capital for pure Souss-Massa argan oil, amlou, and organized souk shopping. This list combines traditional markets, women’s cooperatives, and modern fixed-price centers—with direct links for every spot currently in our directory.',
     cityTips: [
-      { label: 'Best local souvenir', value: 'Pure argan oil & amlou', detail: 'Buy from women’s cooperatives to guarantee cold-pressed purity.' },
-      { label: 'Fixed prices', value: 'Marina & Sela Park', detail: 'Modern malls let you browse stress-free without haggling.' },
-      { label: 'Market day tip', value: 'Inezgane (Tue & Sat)', detail: 'Short ride south for a livelier regional local market.' },
-      { label: 'Luggage rule', value: 'Wrap liquid bottles', detail: 'Pack culinary and cosmetic oils tightly inside checked bags.' },
+      {
+        label: 'Souk El Had official gates',
+        value: 'Gates 1, 3, 4, 5, 7, 9 & 11',
+        detail: '11–13 ha, 13 gates: Gate 1 spices/herbs, Gate 2 produce, Gate 3 pottery/wood, Gate 4 carpets/textiles, Gate 5 leather/babouches, Gate 7 silver, Gate 9 argan oil & soaps, Gate 10 butcher/poultry, Gate 11 fish. Closed Mondays; Friday midday prayer pause.',
+      },
+      {
+        label: 'Spotting real argan oil',
+        value: 'Certified co-ops & sealed bottles',
+        detail: 'Culinary oil smells lightly toasted/nutty; cosmetic oil is pale with a faint raw-nut scent and absorbs smoothly without heavy perfume. Look for IGP / Fair Trade labeling.',
+      },
+      {
+        label: 'Fixed prices & bargaining',
+        value: 'Cash in souks · Card in malls',
+        detail: 'Start around 50% politely in souk craft stalls; malls and cooperatives use fixed tagged prices. Bring small MAD bills and take a petit taxi to your chosen gate number.',
+      },
+      {
+        label: 'Typical souvenir prices (MAD)',
+        value: '60–350 MAD benchmarks',
+        detail: 'Leather babouches ~80–180 MAD, amlou jar ~60–120 MAD, certified cosmetic argan oil ~120–250 MAD/100ml, saffron (1g) ~40–70 MAD. Inezgane peaks Tue & Sat.',
+      },
+    ],
+    extraFaqs: [
+      {
+        question: 'Which days is Souk El Had in Agadir open?',
+        answer: 'Souk El Had operates Tuesday through Sunday (09:00–20:00) and is closed every Monday for weekly cleaning. Many stalls also pause around Friday midday prayer.',
+      },
+      {
+        question: 'Which Souk El Had gates are best for spices, argan oil, leather, and silver?',
+        answer: 'Use Gate 1 for spices, herbs, and olives, Gate 2 for fruit and vegetables, Gate 3 for pottery and wood, Gate 4 for carpets and textiles, Gate 5 for leather and babouches, Gate 7 for silver jewelry, and Gate 9 (Bab Imouzzar) for argan oil and soaps. Gate 10 (Bab Oujda) is butcher and poultry—not crafts.',
+      },
+      {
+        question: 'Where can I shop with fixed prices in Agadir without haggling?',
+        answer: 'Head to Marina Shopping Center, Marjane Founty, Sela Park Agadir (Carrefour Hypermarket & Decathlon), or Coopérative Forestière Tighanimine (Mon–Thu 09:00–17:00, Fri 09:30–17:00; closed Sat–Sun).',
+      },
+      {
+        question: 'How do I check if Agadir argan oil is authentic?',
+        answer: 'Pure culinary argan oil is lightly roasted with a warm nutty aroma, whereas cosmetic argan oil is pale, barely scented, and absorbs quickly without synthetic perfume. Buying from certified women’s cooperatives like Tighanimine verifies purity.',
+      },
     ],
     items: [
-      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'souk-el-had-artisan-complex-gate-9-10' }, name: 'Souk El Had (Gates 9 & 10)', neighborhood: 'Centre-Ville', bestFor: 'Crafts, spices & leather', highlight: 'Agadir’s landmark walled market offers thousands of organized stalls for argan oil, spices, carpets, ceramics, lamps, and leather babouches.', tip: 'Closed Mondays; keep friendly bargaining light.' },
-      { name: 'Marina Shopping Center', neighborhood: 'Marina d’Agadir', address: 'Agadir Marina, Boulevard du 20 Août, 80000 Agadir', bestFor: 'Breezy seaside retail', highlight: 'Two-level open-air harbor center mixing international apparel brands, local labels, fixed-price boutiques, and waterfront cafés.', tip: 'Ideal relaxed stop on an evening harbor stroll.' },
-      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'la-medina-dagadir-coco-polizzi' }, name: 'La Médina d’Agadir Artisan Village', neighborhood: 'Bensergao', bestFor: 'Handcrafted studio pieces', highlight: 'Reconstructed traditional village hosting calm workshops where potters, weavers, metalworkers, and jewelers sell directly.', tip: 'Quieter and more artistic than the big central souk.' },
-      { name: 'Marché Central (Central Market)', neighborhood: 'Centre-Ville', address: 'Avenue Hassan II, 80000 Agadir', bestFor: 'Olives, herbs & daily goods', highlight: 'Neighborhood market where locals buy regional produce, aromatic spice blends, dried fruit, and fresh fish.', tip: 'Best experienced in the morning hours.' },
-      { name: 'Inezgane Market', neighborhood: 'Inezgane (15 min south)', address: 'Avenue Al Hoceima, 80000 Inezgane', bestFor: 'Authentic local bazaar', highlight: 'Raw, lively regional trading hub famous for Berber rugs, silver jewelry, fabrics, and everyday Moroccan clothing.', tip: 'Peak atmosphere arrives on Tuesday and Saturday.' },
-      { name: 'Sela Park Agadir', neighborhood: 'Adrar', address: 'Adrar, Angle Route Nationale n°1, Agadir', bestFor: 'High-street brands & gear', highlight: 'Modern open-air retail park featuring Decathlon, Kiabi, Adidas, Miniso, and a full Carrefour hypermarket.', tip: 'Handy if you need travel supplies, surf gear, or everyday clothes.' },
-      { name: 'Marjane Founty', neighborhood: 'Founty', address: 'Avenue Mohammed V, Founty, 80000 Agadir', bestFor: 'Fixed-price groceries & gifts', highlight: 'Large central supermarket complex ideal for picking up Moroccan spices, teas, sweets, and pantry staples with clear price tags.', tip: 'Good stop for edible gifts right before heading to the airport.' },
-      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'cooperative-forestiere-tighanimine-argan-souss' }, name: 'Coopérative Forestière Tighanimine', neighborhood: 'Outskirts / Souss', bestFor: 'Certified argan oil', highlight: 'Respected women’s forest cooperative producing authentic cold-pressed culinary and cosmetic argan oil alongside rich almond amlou.', tip: 'Taste culinary oil with bread before picking a bottle.' },
-      { name: 'Talborjt District Boutiques', neighborhood: 'Talborjt', address: 'Avenue du Président Kennedy, Talborjt, 80000 Agadir', bestFor: 'Independent neighborhood shops', highlight: 'Tree-lined local quarter dotted with small curio stores, ceramic sellers, and fabric shops moving at a much slower pace.', tip: 'Pair browsing with a casual lunch on Avenue du Président Kennedy.' },
-      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'herboristerie-souss-massa' }, name: 'Herboristerie Souss Massa', neighborhood: 'Centre-Ville', bestFor: 'Herbs, black soap & oils', highlight: 'Traditional Souss apothecary offering dried roses, saffron, ghassoul clay, hammam black soap, and botanical oils.', tip: 'Ask staff how to mix ghassoul and rose water for home spa care.' },
+      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'souk-el-had-artisan-complex-gate-9-10' }, name: 'Souk El Had (13-Gate Walled Market)', neighborhood: 'Nouveau Talborjt', tableMeta: 'Tue–Sun · Closed Mon · Cash', bestFor: 'Spices (G1), leather (G5) & argan (G9)', highlight: 'Agadir’s 11–13 ha walled market groups stalls by gate: spices at Gate 1, wood/pottery at Gate 3, carpets at Gate 4, leather at Gate 5, silver at Gate 7, and argan oil at Gate 9.', tip: 'Closed Mondays; Gate 10 is butcher & poultry. Photograph your gate number before exploring.' },
+      { name: 'Marina Shopping Center', neighborhood: 'Marina d’Agadir', address: 'Agadir Marina, Boulevard du 20 Août, 80000 Agadir', tableMeta: 'Daily · Fixed Price (Card)', bestFor: 'Breezy seaside retail', highlight: 'Two-level open-air harbor center mixing international apparel brands, local labels, fixed-price boutiques, and waterfront cafés.', tip: 'Ideal relaxed stop on an evening harbor stroll.' },
+      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'la-medina-dagadir-coco-polizzi' }, name: 'La Médina d’Agadir Artisan Village', neighborhood: 'Bensergao', tableMeta: 'Daily · Workshop Prices', bestFor: 'Handcrafted studio pieces', highlight: 'Reconstructed traditional village hosting calm workshops where potters, weavers, metalworkers, and jewelers sell directly.', tip: 'Quieter and more artistic than the big central souk.' },
+      { name: 'Marché Central (Central Market)', neighborhood: 'Centre-Ville', address: 'Avenue Hassan II, 80000 Agadir', tableMeta: 'Daily AM · Cash', bestFor: 'Olives, herbs & daily goods', highlight: 'Neighborhood market where locals buy regional produce, aromatic spice blends, dried fruit, and fresh fish.', tip: 'Best experienced in the morning hours.' },
+      { name: 'Inezgane Market', neighborhood: 'Inezgane (15 min south)', address: 'Avenue Al Hoceima, 80000 Inezgane', tableMeta: 'Tue & Sat Peak · Bargain (Cash)', bestFor: 'Authentic local bazaar', highlight: 'Raw, lively regional trading hub famous for Berber rugs, silver jewelry, fabrics, and everyday Moroccan clothing.', tip: 'Peak atmosphere arrives on Tuesday and Saturday.' },
+      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'carrefour-hypermarket-sela-park-agadir' }, name: 'Sela Park Agadir', neighborhood: 'Adrar', tableMeta: 'Daily · Fixed Price (Card)', bestFor: 'High-street brands & gear', highlight: 'Modern open-air retail park featuring Decathlon, Kiabi, Adidas, Miniso, and a full Carrefour hypermarket.', tip: 'Handy if you need travel supplies, surf gear, or everyday clothes.' },
+      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'marjane-founty-agadir' }, name: 'Marjane Founty', neighborhood: 'Founty', tableMeta: 'Daily · Fixed Price (Card)', bestFor: 'Fixed-price groceries & gifts', highlight: 'Large central supermarket complex ideal for picking up Moroccan spices, teas, sweets, and pantry staples with clear price tags.', tip: 'Good stop for edible gifts right before heading to the airport.' },
+      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'cooperative-forestiere-tighanimine-argan-souss' }, name: 'Coopérative Forestière Tighanimine', neighborhood: 'Drarga / Souss', tableMeta: 'Mon–Fri · Closed Sat–Sun · Fixed', bestFor: 'Certified Fair Trade argan', highlight: 'First Fair Trade women’s forest cooperative producing cold-pressed culinary and cosmetic argan oil alongside almond amlou.', tip: 'Closed Saturday & Sunday (Mon–Thu 09:00–17:00, Fri 09:30–17:00).' },
+      { name: 'Talborjt District Boutiques', neighborhood: 'Talborjt', address: 'Avenue du Président Kennedy, Talborjt, 80000 Agadir', tableMeta: 'Mon–Sat · Light Haggling', bestFor: 'Independent neighborhood shops', highlight: 'Tree-lined local quarter dotted with small curio stores, ceramic sellers, and fabric shops moving at a much slower pace.', tip: 'Pair browsing with a casual lunch on Avenue du Président Kennedy.' },
+      { ref: { kind: 'place', city: 'agadir', category: 'shopping', slug: 'herboristerie-souss-massa' }, name: 'Herboristerie Souss Massa', neighborhood: 'Souk El Had (Gate 1)', tableMeta: 'Tue–Sun · Fixed · Cash', bestFor: 'Herbs, black soap & oils', highlight: 'Traditional Souss apothecary near Souk El Had Gate 1 offering dried roses, Taliouine saffron, ghassoul clay, hammam black soap, and botanical oils.', tip: 'Cash only and closed Mondays; ask how to mix ghassoul with rose water.' },
     ],
   },
 
@@ -378,10 +422,15 @@ const PART_1_SPECS: CityGuideSpec[] = [
     introContext:
       'From grand historic hotels overlooking St. Andrew’s Church to intimate sea-view Kasbah riads and modern Corniche towers, these 10 properties top Tangier traveler rankings.',
     cityTips: [
-      { label: 'For atmosphere', value: 'Kasbah & Medina', detail: 'Terrace views over the port and easy walks to cafés and museums.' },
-      { label: 'For beach & promenade', value: 'Corniche', detail: 'Direct car access, modern elevators, and quick high-speed train station rides.' },
-      { label: 'Arrival tip', value: 'Al Boraq fast train', detail: 'Casablanca to Tangier takes just over 2 hours.' },
-      { label: 'Seasonal note', value: 'Breezy even in summer', detail: 'Coastal air makes evenings cooler than inland cities.' },
+      { label: 'For atmosphere & views', value: 'Kasbah & Medina', detail: 'Terrace views over the Strait and easy walks to cafés/museums—no direct car access inside alleys; confirm taxi drop-off gate and expect ~20–50 MAD luggage porter tips.' },
+      { label: 'For ferry / TGV & modern comfort', value: 'Corniche & City Center', detail: 'Direct car access, modern elevators, AC/heating, and quick rides to Tanger Ville Al Boraq station (~2h from Casablanca).' },
+      { label: 'Seasonal MAD price swings', value: 'Winter vs. July–August', detail: 'Rates rise sharply in peak July–August coastal season and drop noticeably in cooler winter months (Nov–Feb).' },
+      { label: 'Noise, stairs & winter climate', value: 'Check Heating & Floors', detail: 'Historic riads have narrow stairs and occasional call-to-prayer or Corniche nightlife sound; confirm winter heating for damp Tangier nights.' },
+      { label: 'Breakfast & tourist tax', value: 'Check Rate Inclusions', detail: 'Boutique riads usually include breakfast while big hotels may price it extra; budget local tourist tax (charged in MAD per person/night).' },
+    ],
+    extraFaqs: [
+      { question: 'Are all 10 properties actually inside Tangier?', answer: 'Yes. Every stay in this guide sits within Tangier city neighborhoods—Vieille Montagne, Kasbah, Old Medina, Grand Socco, Centre-Ville, Tanger City Center, Marshan, and the Corniche—not in Asilah, Tétouan, or Martil.' },
+      { question: 'Do cars reach Kasbah and Medina riads in Tangier?', answer: 'No—most Medina and Kasbah streets are pedestrian-only with steps. Ask your riad for the nearest taxi drop-off gate (such as Bab Kasbah) and plan ~20–50 MAD for a porter if bringing heavy bags.' },
     ],
     items: [
       { ref: { kind: 'place', city: 'tangier', category: 'sleep', slug: 'fairmont-tazi-palace-tangier' }, name: 'Fairmont Tazi Palace Tangier', neighborhood: 'Vieille Montagne', bestFor: 'Hilltop 5-star palace', highlight: 'Restored 1920s royal palace framed by lush eucalyptus forest, multiple refined dining rooms, a grand spa, and sweeping city views.', tip: 'Book a terrace suite looking out toward the hillside forest.' },

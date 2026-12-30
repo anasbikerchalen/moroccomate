@@ -4825,7 +4825,7 @@ const rawAgadirEat: EatListing[] = [
     quiz: {
       lifestyle: "lean",
       groupTypes: ["family", "friends", "solo"],
-      mealTypes: ["breakfast", "lunch", "dinner", "late-night"],
+      mealTypes: ["lunch", "dinner", "late-night"],
       experienceTypes: ["casual"],
       foodStyles: ["International"],
       cuisineTags: ["international"],
@@ -9004,8 +9004,8 @@ const rawAgadirEat: EatListing[] = [
     ui: {
       name: "Nazka by Buddha-Bar",
       neighborhood: "Secteur Balnéaire",
-      description: "A luxurious Pan-Latin and Nikkei beachfront lounge at The View Agadir hotel along Boulevard du 20 Août. Combines oceanfront cabanas, Peruvian-Japanese ceviches, anticucho skewers, signature botanical cocktails, and sunset DJ sessions.",
-      tip: "Reserve ahead for sunset drinks on the beachfront deck, and expect 5-star hotel pricing (205–265 MAD mains, 180 MAD signature cocktails) with a smart-casual evening dress code.",
+      description: "A luxurious Pan-Latin and Nikkei beachfront lounge at The View Agadir hotel along Boulevard du 20 Août. Combines oceanfront cabanas, Peruvian-Japanese ceviches, anticucho skewers, colorful vegetarian plates, signature botanical cocktails, and sunset DJ sessions.",
+      tip: "Open daily 10:00–23:00 (confirm seasonal late evenings). Expect ~380–600 MAD per person for a full meal with drinks (205–265 MAD mains, 180 MAD cocktails), smart-casual evening dress code, and book ahead via +212 528 29 40 40 or Fbcoordinator@theviewhotels.com.",
       badge: "splurge",
       bestDishes: [
         "Peruvian Carretillero Ceviche",
@@ -9016,12 +9016,18 @@ const rawAgadirEat: EatListing[] = [
       ],
       pros: [
         "Chic open-air beachfront terrace and cabanas at The View Agadir with sunset DJ sets.",
-        "Creative Nikkei ceviches, Peruvian anticuchos, and botanical mixology program.",
-        "Valet parking and private hotel access completely free from beach touts."
+        "Creative Nikkei ceviches, Peruvian anticuchos, vibrant vegetarian dishes, and botanical mixology.",
+        "Complimentary hotel guest parking/valet access completely free from beach touts."
       ],
       cons: [
-        "High 5-star luxury hotel pricing relative to portion sizes (200+ MAD plates, 180 MAD cocktails).",
+        "High 5-star luxury hotel pricing (~380–600 MAD full meal with drinks; 205–265 MAD mains, 180 MAD cocktails).",
         "Strict smart-casual dress code and occasional slow service during busy sunset hours."
+      ],
+      knowBeforeYouGo: [
+        "Official hours: 10:00–23:00 daily · Reservations: +212 528 29 40 40 / Fbcoordinator@theviewhotels.com.",
+        "Non-hotel guests: confirm beach club daybed/cabana availability and any minimum spend directly with The View before arriving.",
+        "Licensed bar serving cocktails (180 MAD), local beers (70–90 MAD), and alcohol-free mocktails (Lima, Playa Caribe, Tulum).",
+        "Vegetarian options available alongside raw seafood; smart-casual dress code applies for evening dining."
       ],
       googleRating: 4.1,
       googleReviewCount: 280,
@@ -9032,7 +9038,7 @@ const rawAgadirEat: EatListing[] = [
       restaurantguruRating: 4.0,
       restaurantguruReviewCount: 280,
       openTime: "10:00",
-      closeTime: "00:00",
+      closeTime: "23:00",
       exactAddressAndCoordinates: {
         address: "The View Hotel, Boulevard du 20 Août, Secteur Balnéaire, Agadir 80000, Morocco",
         lat: 30.4101,
@@ -9333,13 +9339,40 @@ const rawAgadirEat: EatListing[] = [
                 localName: "مشروبات غازية ومياه معدنية",
                 translations: {
                   ar: "مشروبات غازية ومياه معدنية",
-                  en: "Chilled soft drinks (55 MAD) and still or sparkling mineral water (45–100 MAD)",
-                  es: "Refrescos (55 MAD) y agua mineral con o sin gas (45–100 MAD)",
-                  de: "Erfrischungsgetränke (55 MAD) und Mineralwasser (45–100 MAD)"
+                  en: "Chilled soft drinks (55 MAD), Ain Saïss water (45–65 MAD), and Evian (100 MAD)",
+                  es: "Refrescos (55 MAD), agua Ain Saïss (45–65 MAD) y Evian (100 MAD)",
+                  de: "Erfrischungsgetränke (55 MAD), Ain Saïss Wasser (45–65 MAD) und Evian (100 MAD)"
                 },
                 price: 55,
                 dietary: ["vegetarian", "vegan", "halal", "gluten-free"],
-                portionNotes: "Mineral water from 45 MAD"
+                portionNotes: "Ain Saïss 45–65 MAD · Evian 100 MAD"
+              },
+              {
+                id: "nazka-local-beers",
+                name: "Local Beers",
+                localName: "جعة محلية (يحتوي على الكحول)",
+                translations: {
+                  ar: "جعة محلية (70–90 درهم · يحتوي على الكحول)",
+                  en: "Chilled local Moroccan beers (70–90 MAD)",
+                  es: "Cervezas locales marroquíes (70–90 MAD)",
+                  de: "Lokale marokkanische Biere (70–90 MAD)"
+                },
+                price: 70,
+                portionNotes: "70–90 MAD · Contains alcohol"
+              },
+              {
+                id: "nazka-teas-coffees",
+                name: "Teas & Coffees",
+                localName: "شاي وقهوة",
+                translations: {
+                  ar: "شاي وقهوة (45–80 درهم)",
+                  en: "Espresso, specialty coffees, and Moroccan teas (45–80 MAD)",
+                  es: "Café, infusiones y té marroquí (45–80 MAD)",
+                  de: "Kaffee-Spezialitäten und Tees (45–80 MAD)"
+                },
+                price: 45,
+                dietary: ["vegetarian", "vegan", "halal", "gluten-free"],
+                portionNotes: "45–80 MAD"
               }
             ]
           }

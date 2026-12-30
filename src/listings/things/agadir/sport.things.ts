@@ -226,7 +226,6 @@ export const agadirSportThings: ThingToDoListing[] = [
     tags: [
       "active",
       "authentic",
-      "climbing-adventure",
       "coastal",
       "nature",
       "private",

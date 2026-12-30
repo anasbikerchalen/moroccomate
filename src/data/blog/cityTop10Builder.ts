@@ -16,6 +16,8 @@ export interface TopListItemSpec {
   neighborhood: string;
   address?: string;
   rating?: number;
+  /** Optional practical comparison value shown when no numeric rating exists (e.g. "Closed Mon · Bargain") */
+  tableMeta?: string;
   highlight: string;
   bestFor: string;
   tip: string;
@@ -31,6 +33,12 @@ export interface CityGuideSpec {
   heroImageKey: BlogImageKey;
   publishedAt: string;
   readTimeMinutes: number;
+  /** Optional verified refresh year appended to EN SEO title/H1 (e.g. "2027") */
+  yearTag?: string;
+  /** Optional custom EN SEO description override */
+  seoDescriptionOverride?: string;
+  /** Optional extra cross-links to related blog guides shown in the Explore More section */
+  relatedGuides?: Array<{ lead: string; label: string; slug: string }>;
   introSummary: string;
   introContext: string;
   cityTips: Array<{ label: string; value: string; detail: string }>;
@@ -93,16 +101,16 @@ const LANG_STRINGS: Record<
       shopping: 'Shopping & Souks',
     },
     titleTpl: (n, city, cat) => {
-      if (cat === 'food') return `Best ${n} Restaurants in ${city}`;
-      if (cat === 'sleep') return `Best ${n} Riads & Hotels in ${city}`;
-      if (cat === 'things-to-do') return `Best ${n} Things to Do in ${city}`;
-      return `Best ${n} Shopping & Souk Spots in ${city}`;
+      if (cat === 'food') return `${n} Best Restaurants in ${city}`;
+      if (cat === 'sleep') return `${n} Best Riads & Hotels in ${city}`;
+      if (cat === 'things-to-do') return `${n} Best Things to Do in ${city}`;
+      return `${n} Best Shops & Souks in ${city}`;
     },
     seoTitleTpl: (n, city, cat) => {
-      if (cat === 'food') return `Best ${n} Restaurants in ${city}`;
-      if (cat === 'sleep') return `Best ${n} Stays & Riads in ${city}`;
-      if (cat === 'things-to-do') return `Best ${n} Things to Do in ${city}`;
-      return `Best ${n} Shops & Souks in ${city}`;
+      if (cat === 'food') return `${n} Best Restaurants in ${city}`;
+      if (cat === 'sleep') return `${n} Best Stays & Riads in ${city}`;
+      if (cat === 'things-to-do') return `${n} Best Things to Do in ${city}`;
+      return `${n} Best Shops & Souks in ${city}`;
     },
     seoDescTpl: (n, city, cat, sampleNames) =>
       `Discover the ${n} best ${LANG_STRINGS.en.catLabel[cat].toLowerCase()} in ${city}: ${sampleNames}. Compare areas, ratings, and local tips.`,
@@ -124,7 +132,7 @@ const LANG_STRINGS: Record<
     factBestFor: 'Best For',
     factRating: 'Guest Score',
     factTip: 'Local Tip',
-    ratingUnrated: 'Top Landmark',
+    ratingUnrated: 'Curated Pick',
     ledgerTitle: (city, cat) => `${city} ${LANG_STRINGS.en.catLabel[cat]} Cheat Sheet`,
     nextLeadBrowse: 'Full Directory',
     nextLeadLinks: 'Compare all verified places, live neighborhoods, and traveler notes in',
@@ -688,15 +696,19 @@ function buildLocalizedContent(spec: CityGuideSpec, lang: AppLanguage): Localize
     .join(', ');
   const localizedCopy = lang === 'en' ? null : LOCALIZED_COPY[lang];
 
-  const seoTitle = trimToBudget(s.seoTitleTpl(count, cityLabel, spec.category), 56);
-  const rawSeoDesc = s.seoDescTpl(count, cityLabel, spec.category, sampleNames);
+  const yearSuffix = lang === 'en' && spec.yearTag ? ` (${spec.yearTag})` : '';
+  const seoTitle = trimToBudget(`${s.seoTitleTpl(count, cityLabel, spec.category)}${yearSuffix}`, 56);
+  const rawSeoDesc =
+    lang === 'en' && spec.seoDescriptionOverride
+      ? spec.seoDescriptionOverride
+      : s.seoDescTpl(count, cityLabel, spec.category, sampleNames);
   const seoFallbackTail =
     localizedCopy?.seoFallbackTail ??
     'Explore maps, hours & real local picks on Moroccan Mate.';
   const seoDescription =
     rawSeoDesc.length < 95
       ? trimToBudget(`${rawSeoDesc} ${seoFallbackTail}`, 152)
-      : trimToBudget(rawSeoDesc, 152);
+      : trimToBudget(rawSeoDesc, 155);
 
   const introSummary = localizedCopy
     ? localizedCopy.introSummary(count, cityLabel, spec.category)
@@ -746,14 +758,28 @@ function buildLocalizedContent(spec: CityGuideSpec, lang: AppLanguage): Localize
     },
     {
       type: 'comparison-table',
-      columns: [s.colRank, s.colPlace, s.colArea, s.colBestFor, s.colRating],
+      columns: [
+        s.colRank,
+        s.colPlace,
+        s.colArea,
+        s.colBestFor,
+        localizedItems.every((i) => !i.rating || i.rating <= 0) &&
+        localizedItems.some((i) => Boolean(i.tableMeta)) &&
+        lang === 'en'
+          ? 'Hours & Payment'
+          : s.colRating,
+      ],
       rows: localizedItems.map((item, idx) => ({
         cells: [
           String(idx + 1),
           { label: item.name, targetId: `pick-${idx + 1}` },
           item.neighborhood,
           item.bestFor,
-          item.rating && item.rating > 0 ? `${item.rating.toFixed(1)}/5` : s.ratingUnrated,
+          item.rating && item.rating > 0
+            ? `${item.rating.toFixed(1)}/5`
+            : lang === 'en' && item.tableMeta
+              ? item.tableMeta
+              : s.ratingUnrated,
         ],
       })),
     },
@@ -797,8 +823,18 @@ function buildLocalizedContent(spec: CityGuideSpec, lang: AppLanguage): Localize
         { label: s.factArea, value: item.neighborhood },
         { label: s.factBestFor, value: item.bestFor },
         {
-          label: s.factRating,
-          value: item.rating && item.rating > 0 ? `${item.rating.toFixed(1)} / 5` : s.ratingUnrated,
+          label:
+            item.rating && item.rating > 0
+              ? s.factRating
+              : lang === 'en' && item.tableMeta
+                ? 'Hours & Payment'
+                : s.factRating,
+          value:
+            item.rating && item.rating > 0
+              ? `${item.rating.toFixed(1)} / 5`
+              : lang === 'en' && item.tableMeta
+                ? item.tableMeta
+                : s.ratingUnrated,
         },
         { label: s.factTip, value: item.tip },
       ],
@@ -836,19 +872,27 @@ function buildLocalizedContent(spec: CityGuideSpec, lang: AppLanguage): Localize
   });
   blocks.push({
     type: 'bullet-list',
-    items: (['food', 'sleep', 'things-to-do', 'shopping'] as const).map((cat) => ({
-      lead: s.catLabel[cat],
-      segments: [
-        { type: 'text', text: `${s.nextLeadLinks} ` },
-        {
-          type: 'finder',
-          label: s.finderLabel(cityLabel, cat),
-          city: spec.cityId,
-          category: cat,
-        },
-        { type: 'text', text: '.' },
-      ],
-    })),
+    items: [
+      ...(['food', 'sleep', 'things-to-do', 'shopping'] as const).map((cat) => ({
+        lead: s.catLabel[cat],
+        segments: [
+          { type: 'text' as const, text: `${s.nextLeadLinks} ` },
+          {
+            type: 'finder' as const,
+            label: s.finderLabel(cityLabel, cat),
+            city: spec.cityId,
+            category: cat,
+          },
+          { type: 'text' as const, text: '.' },
+        ],
+      })),
+      ...(lang === 'en' && spec.relatedGuides
+        ? spec.relatedGuides.map((g) => ({
+            lead: g.lead,
+            segments: [{ type: 'blog' as const, label: g.label, slug: g.slug }],
+          }))
+        : []),
+    ],
   });
 
   const faqs =
@@ -879,7 +923,10 @@ function buildLocalizedContent(spec: CityGuideSpec, lang: AppLanguage): Localize
       ];
 
   return {
-    title: s.titleTpl(count, cityLabel, spec.category),
+    title:
+      lang === 'en' && spec.yearTag
+        ? `${s.titleTpl(count, cityLabel, spec.category)} (${spec.yearTag})`
+        : s.titleTpl(count, cityLabel, spec.category),
     deck: s.deckTpl(count, cityLabel, spec.category, introSummary),
     seoTitle,
     seoDescription,

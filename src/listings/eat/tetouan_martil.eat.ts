@@ -2386,7 +2386,7 @@ export const tetouan_martilEat: EatListing[] = [
     quiz: {
       lifestyle: 'lean',
       groupTypes: ['family', 'kids-friendly', 'friends', 'solo'],
-      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night', 'snack'],
+      mealTypes: ['lunch', 'dinner', 'late-night', 'snack'],
       experienceTypes: ['casual', 'street-food'],
       foodStyles: ['Grill & BBQ', 'International'],
       cuisineTags: ['international'],

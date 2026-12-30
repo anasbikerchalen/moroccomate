@@ -359,7 +359,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
        const newPath = location.pathname.replace('/explore', '/finder');
        navigate(newPath + location.search, { replace: true });
     }
-  }, [param1, param2, setActiveCategory, setActiveSubCategory, setSportIntent, setSportFacilityType, setSportExperienceType, setView, setQuizAnswer, setActiveItem, location.pathname, location.search, navigate, navigateLang]);
+  }, [param1, param2, param3, setActiveCategory, setActiveSubCategory, setSportIntent, setSportFacilityType, setSportExperienceType, setView, setQuizAnswer, setActiveItem, location.pathname, location.search, navigate, navigateLang]);
 
   // Keep URL in sync ONLY when the user actively changes cityId inside the UI
   // (never bounce away when navigating/returning to a /finder/:city/... URL)
@@ -487,11 +487,13 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
   }, [view, activeCategory, activeItemId, cityId, navigateLang]);
 
   const displayCategory = (param1 || activeCategory || '').toString();
+  const urlCityId = param1 && cityMap[param1.toLowerCase()] ? param1.toLowerCase() : null;
+  const resolvedCityId = urlCityId || cityId || '';
   // Include the city name in the page title so search results read
   // "Food in Marrakech" instead of a generic "Food"
-  const cityLabel = cityId ? (cityMap[cityId]?.name || cityId) : '';
+  const cityLabel = resolvedCityId ? (cityMap[resolvedCityId]?.name || resolvedCityId) : '';
   const normalizedSegment: BrowseSegment | null = useMemo(() => {
-    const c = (activeCategory || param2 || param1 || '').toString().toLowerCase();
+    const c = (param2 || activeCategory || param1 || '').toString().toLowerCase();
     if (c === 'food' || c === 'eat') return 'food';
     if (c === 'sleep' || c === 'stay') return 'sleep';
     if (c === 'shopping' || c === 'shop') return 'shopping';
@@ -505,7 +507,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
 
   const seoBundle = useMemo(() => {
     if (normalizedSegment) {
-      const rawCityKey = (cityId || 'marrakech').toLowerCase();
+      const rawCityKey = (resolvedCityId || 'marrakech').toLowerCase();
       const canonicalCityKey = rawCityKey === 'tanger' ? 'tangier' : rawCityKey;
       const intent = param3 ? getSearchIntent(normalizedSegment, param3.toLowerCase(), lang) : undefined;
       if (intent) {
@@ -525,7 +527,7 @@ export default function ExplorePage({ onClose }: ExplorePageProps) {
       });
     }
     return buildFinderHubSeo(lang);
-  }, [normalizedSegment, cityLabel, cityId, param3, lang]);
+  }, [normalizedSegment, cityLabel, resolvedCityId, param3, lang]);
 
   const isQuizOrParamView = useMemo(() => {
     const sp = new URLSearchParams(location.search);

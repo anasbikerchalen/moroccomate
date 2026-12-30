@@ -39,7 +39,10 @@
     { "source": "/things/asilah/asilah-seawall-historic-cemetery", "destination": "/things/asilah/asilah-seawall-promenade", "permanent": true },
     { "source": "/place/marrakech/food/shirvan-cafe-metisse-mandarin-oriental/menu", "destination": "/place/marrakech/food/amensi-ex-shirvan-cafe-metisse-mandarin-oriental/menu", "permanent": true },
     { "source": "/place/marrakech/food/shirvan-cafe-metisse-mandarin-oriental", "destination": "/place/marrakech/food/amensi-ex-shirvan-cafe-metisse-mandarin-oriental", "permanent": true },
-    { "source": "/place/agadir/food/burger-king-front-de-mer", "destination": "/place/agadir/food/burger-king-unverified", "permanent": true }
+    { "source": "/place/agadir/food/burger-king-front-de-mer", "destination": "/place/agadir/food/burger-king-unverified", "permanent": true },
+    { "source": "/place/casablanca/food/le-pavillon-cfc/menu", "destination": "/place/casablanca/food/le-pavillon-cfc", "permanent": true },
+    { "source": "/place/casablanca/food/ricks-cafe/menu", "destination": "/place/casablanca/food/ricks-cafe", "permanent": true },
+    { "source": "/place/casablanca/food/b-laban/menu", "destination": "/place/casablanca/food/b-laban", "permanent": true }
   ],
   "rewrites": [
     {

@@ -442,7 +442,7 @@ export const fesEat: EatListing[] = [
 
     // ── 2. FILTER ──
     filter: {
-      pricePerPerson: 10,
+      pricePerPerson: 12,
       isHalal: true,
       halalStatus: 'halal-certified',
       isVegetarianFriendly: true,
@@ -495,36 +495,39 @@ export const fesEat: EatListing[] = [
     // ── 3. UI ──
     ui: {
       name: 'Café Clock',
+      seoTitle: 'Café Clock Fes: Menu, Prices & Reviews',
       neighborhood: 'Fès El Bali',
-      description: 'An eclectic cross-cultural hub famous for camel burgers, traditional storytelling nights, and scenic medina rooftop views.',
-      customStory: 'Housed in a 250-year-old townhouse off Talaa Kebira near the historic water clock and Bou Inania Madrasa, Café Clock bridges Moroccan arts, live music, and approachable café comfort.',
-      tip: 'Check their bulletin board for cooking classes, calligraphy workshops, and evening hikayat storytelling or Gnaoua music sessions.',
+      description: 'An eclectic, alcohol-free cross-cultural café founded by Mike Richardson (2006/2007) in Fès El Bali. Famous for its Camel Burger (110 MAD), Berber eggs, vegan bowls, storytelling nights, Sunday sunset concerts, and medina rooftop views.',
+      customStory: 'Housed in a 250-year-old townhouse at 7 Derb El Magana off Talaa Kebira—named after the historic 14th-century water clock facing Bou Inania Madrasa—Café Clock bridges Moroccan arts, live music, and approachable café comfort. Visitors can also book their hands-on Traditional Moroccan Cooking Class at Cafe Clock (/things/fes/traditional-moroccan-cooking-class-at-cafe-clock) directly in Fes El Bali.',
+      tip: 'Typical spend is ~100–150 MAD/person (Camel Burger 110 MAD, spiced coffee 20 MAD, spiced cappuccino 25 MAD, zaalouk 40 MAD). Not a camel fan? Try Berber eggs brunch, lamb burger, quinoa/falafel bowls, or the Medina fig smoothie. Check the board for Sunday sunset concerts (Houariyat / Gnawa), calligraphy, oud, and henna workshops.',
       badge: 'local-favorite',
-      bestDishes: ['Camel Burger', 'Berber Omelet', 'Almond Date Milkshake'],
+      bestDishes: ['Camel Burger (110 MAD)', 'Spiced Coffee (20 MAD) / Cappuccino (25 MAD)', 'Zaalouk (40 MAD)', 'Berber Eggs & Vegan Falafel Bowls', 'Medina Fig Smoothie'],
       pros: [
         'Panoramic multi-level rooftop terrace overlooking the medina and Mount Zalagh',
-        'Open continuously from 09:00 to 23:00 with strong Wi-Fi and English-speaking staff',
-        'Unique cultural programming including storytelling, concerts, and cooking classes'
+        'Open daily 09:00–23:00 (alcohol-free) with strong Wi-Fi and English-speaking staff',
+        'Rich cultural programming: Sunday sunset concerts (Houariyat/Gnawa), storytelling, calligraphy, oud, henna & 4-hr cooking classes'
       ],
       cons: [
-        'Multiple narrow flights of stairs to reach the upper terraces',
-        'Can get loud and busy during peak lunch hours and live music evenings'
+        'Divided food reviews (4.4/5 on Google across ~4,188 reviews): diners split between praising the spiced Camel Burger vs. finding it dry/overcooked in a basic bun',
+        'Occasional slow service on the upper terrace during peak hours',
+        'Multiple steep, narrow traditional flights of stairs to reach the rooftop'
       ],
       knowBeforeYouGo: [
-        'No alcohol served; soft drinks start ~20 MAD and mains ~50–120 MAD.',
-        'Walk-ins welcome; reserve ahead only for large groups or cooking workshops.'
+        'Alcohol-free café (~100–150 MAD/person): Camel Burger 110 MAD, zaalouk 40 MAD, spiced coffee 20 MAD, spiced cappuccino 25 MAD.',
+        'Accessibility note: steep, narrow traditional medina stairs lead to the upper terrace (no elevator).',
+        'Walk-ins welcome; reserve ahead for large groups or the Traditional Moroccan Cooking Class at Cafe Clock (/things/fes/traditional-moroccan-cooking-class-at-cafe-clock).'
       ],
       viewType: 'panoramic',
       languagesSpoken: ['Arabic', 'French', 'English'],
-      bestTimeToVisit: 'Early evening around 18:30 for sunset views and evening cultural events',
+      bestTimeToVisit: 'Early evening around 18:30 for sunset views and Sunday cultural concerts',
       averageWaitMinutes: 10,
       exactAddressAndCoordinates: {
         address: '7 Derb El Magana, Rue Talaa Kebira, Fès El Bali, Fès 30000',
         lat: 34.0623,
         lng: -4.9831
       },
-      googleRating: 4.5,
-      googleReviewCount: 2100,
+      googleRating: 4.4,
+      googleReviewCount: 4188,
       tripadvisorRating: 4.5,
       tripadvisorReviewCount: 1820,
       theforkRating: 4.3,
@@ -3831,7 +3834,7 @@ export const fesEat: EatListing[] = [
     quiz: {
       lifestyle: 'lean',
       groupTypes: ['family', 'friends', 'solo', 'kids-friendly'],
-      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night', 'snack'],
+      mealTypes: ['lunch', 'dinner', 'late-night', 'snack'],
       experienceTypes: ['casual', 'cafes-tea'],
       foodStyles: ['Burger', 'International', 'Cafe & Pastry'],
       cuisineTags: ['international'],

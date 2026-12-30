@@ -1939,7 +1939,7 @@ export const meknesEat: EatListing[] = [
     quiz: {
       lifestyle: 'lean',
       groupTypes: ['family', 'friends', 'solo', 'kids-friendly'],
-      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night'],
+      mealTypes: ['lunch', 'dinner', 'late-night'],
       experienceTypes: ['casual'],
       foodStyles: ['Burger', 'International', 'Cafe & Pastry'],
       cuisineTags: ['international'],

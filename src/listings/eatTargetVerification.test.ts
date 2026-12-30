@@ -133,8 +133,17 @@ test('public/sitemap.xml includes all 16 target restaurant place and menu URLs w
   for (const spec of TARGET_LISTING_SPECS) {
     const placeLoc = `https://www.moroccanmate.com/place/${spec.city}/food/${spec.sitemapSlug}`;
     const menuLoc = `${placeLoc}/menu`;
+    const listing = BY_CITY[spec.city].find((l) => l.id === spec.id);
     assert.equal(counts.get(placeLoc), 1, `Missing place URL in sitemap.xml: ${placeLoc}`);
-    assert.equal(counts.get(menuLoc), 1, `Missing menu URL in sitemap.xml: ${menuLoc}`);
+    if (listing?.ui?.disableStandaloneMenu) {
+      assert.equal(
+        counts.get(menuLoc),
+        undefined,
+        `Consolidated /menu URL must not appear in sitemap.xml: ${menuLoc}`
+      );
+    } else {
+      assert.equal(counts.get(menuLoc), 1, `Missing menu URL in sitemap.xml: ${menuLoc}`);
+    }
   }
 
   assert.equal(

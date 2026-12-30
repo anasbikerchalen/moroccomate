@@ -39,6 +39,9 @@ interface ResultsSidebarProps {
   filters: Record<string, any>;
   onToggleFilterFlag: (key: string, nextValue: boolean) => void;
   onSetShopDomain?: (domain: 'all' | 'artisan' | 'essentials') => void;
+  dishQuery?: string;
+  onSetDishQuery?: (value: string) => void;
+  onOpenTagineGuide?: () => void;
   onToggleVibe: (vibeTag: string) => void;
   onSetRating: (rating: number) => void;
   onOpenFullFilters: () => void;
@@ -67,6 +70,9 @@ export default function ResultsSidebar({
   filters,
   onToggleFilterFlag,
   onSetShopDomain,
+  dishQuery = '',
+  onSetDishQuery,
+  onOpenTagineGuide,
   onToggleVibe,
   onSetRating,
   onOpenFullFilters,
@@ -100,6 +106,7 @@ export default function ResultsSidebar({
   }, [isMobileOpen, onCloseMobile]);
 
   const isShoppingCategory = normalizeResultCategory(activeCategory) === 'shopping';
+  const isFoodCategory = normalizeResultCategory(activeCategory) === 'food';
   const currentShopDomain: 'all' | 'artisan' | 'essentials' =
     filters?.shopDomain === 'artisan' || filters?.shopDomain === 'essentials'
       ? filters.shopDomain
@@ -305,6 +312,45 @@ export default function ResultsSidebar({
             })}
           </div>
         </div>
+
+        {/* Food Dish Filter & Agadir Tagine Comparison Trigger */}
+        {isFoodCategory && onSetDishQuery && (
+          <div className="space-y-2">
+            <div className="text-xs font-semibold text-stone-600">
+              {t('results.sidebar.dishSearchLabel', { defaultValue: 'Search by dish' })}
+            </div>
+            <div className="relative flex items-center bg-[#FAF7F2] border border-[#E8E0D2] focus-within:border-[#C2613C] rounded-xl px-2.5 py-1.5">
+              <Search className="w-3.5 h-3.5 text-[#C2613C] shrink-0" />
+              <input
+                type="text"
+                value={dishQuery}
+                onChange={(e) => onSetDishQuery(e.target.value)}
+                placeholder={t('results.sidebar.dishSearchPlaceholder', { defaultValue: 'e.g. Tagine, Pastilla, Fish...' })}
+                className="w-full min-w-0 bg-transparent px-2 text-xs font-medium text-stone-900 placeholder:text-stone-400 focus:outline-none"
+              />
+              {dishQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSetDishQuery('')}
+                  aria-label={t('common.clear', { defaultValue: 'Clear' })}
+                  className="text-stone-400 hover:text-stone-700 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+            {onOpenTagineGuide && (
+              <button
+                type="button"
+                onClick={onOpenTagineGuide}
+                className="w-full py-2 px-3 rounded-xl bg-[#FAF1E4] hover:bg-[#C2613C] text-[#9E411E] hover:text-white border border-[#E6CEB4] hover:border-[#C2613C] text-xs font-bold transition-colors cursor-pointer text-start flex items-center justify-between gap-2"
+              >
+                <span className="truncate">🍲 Agadir Tagine Prices (41)</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Shop Focus Domain Switcher (Artisan & Souks vs Everyday Essentials) */}
         {isShoppingCategory && onSetShopDomain && (

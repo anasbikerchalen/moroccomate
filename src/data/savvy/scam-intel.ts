@@ -2113,7 +2113,7 @@ export const scamIntelDB: ScamIntel[] = [
     severity: 'medium',
     cityPriority: { agadir: 10, essaouira: 7, taghazout: 6 },
     neighborhood: 'Souk El Had & Industrial Zone',
-    specificLocation: 'Souk El Had Gate 6 & Gate 10 spice aisles',
+    specificLocation: 'Souk El Had Gate 1 spice aisles & Gate 9 argan oil stalls',
     operatingHours: '09:00–20:00 (Closed Mondays)',
     seasonality: 'Year-round',
     socialProofQuotes: [

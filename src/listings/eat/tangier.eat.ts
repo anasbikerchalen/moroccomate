@@ -2787,7 +2787,7 @@ export const tangierEat: EatListing[] = [
     quiz: {
       lifestyle: 'lean',
       groupTypes: ['family', 'friends', 'kids-friendly', 'solo'],
-      mealTypes: ['breakfast', 'lunch', 'dinner', 'late-night'],
+      mealTypes: ['lunch', 'dinner', 'late-night'],
       experienceTypes: ['casual'],
       foodStyles: ['International', 'Grill & BBQ'],
       cuisineTags: ['international'],
@@ -3655,9 +3655,10 @@ export const tangierEat: EatListing[] = [
     // ── 3. UI (presentation, stories, schedules, location, menus & contacts) ──
     ui: {
       name: 'Le Mirage',
+      seoTitle: 'Le Mirage Tangier: Menu, Prices & Views',
       neighborhood: 'Achakkar',
-      description: 'Legendary 5-star cliffside hotel restaurant and Sunset Terrace perched directly above the Atlantic Ocean beside the Caves of Hercules and Cap Spartel (~14 km west of Tangier), famous for dramatic sunsets, fresh seafood paella, and salt-crusted fish.',
-      customStory: 'Built along the Atlantic cliffs beside the mythical Caves of Hercules and Cap Spartel lighthouse, Hotel Le Mirage has anchored western Tangier’s coastal dining scene for decades. Guests gather along its stone ocean terrace for weekday lunch formulas, sizzling paella, and golden-hour cocktails above rolling surf.',
+      description: 'Legendary 5-star cliffside hotel restaurant and Sunset Terrace in Cap Spartel / Achakkar (distinct from Le Mirage Café in Rmilat), perched directly above the Atlantic Ocean beside the Caves of Hercules (~14 km west of Tangier). Famous for dramatic sunsets, fresh seafood paella, and salt-crusted fish.',
+      customStory: 'Built along the Atlantic cliffs beside the mythical Caves of Hercules and Cap Spartel lighthouse, Hotel Le Mirage has anchored western Tangier’s coastal dining scene for decades. Staying overnight? Explore the attached Le Mirage Tanger Hotel (/place/tangier/sleep/le-mirage-tanger). Guests gather along its stone ocean terrace for weekday lunch formulas, sizzling paella, and golden-hour cocktails above rolling surf.',
       tip: 'Combine a late-afternoon visit to the Caves of Hercules with sunset cocktails/tapas on the terrace (16:00–sunset) or a weekday 2–3 course lunch formula (350–450 MAD); arrange return taxi/car ahead as it sits 25 minutes outside downtown.',
       badge: 'splurge',
       bestDishes: [
@@ -3676,15 +3677,17 @@ export const tangierEat: EatListing[] = [
         'Upscale 5-star resort prices (lunch/seafood plates ~270–580 MAD)'
       ],
       knowBeforeYouGo: [
-        'Sits ~14 km west of downtown Tangier near Cap Spartel; arrange return transport before sunset.',
-        'Reserve ahead for golden-hour ocean-edge terrace tables and pack a windbreaker for Atlantic breezes.'
+        'This is the 5-star cliffside Le Mirage Hotel & Restaurant in Cap Spartel / Achakkar (~14 km west of downtown Tangier)—not Le Mirage Café in Rmilat / Parc Perdicaris.',
+        'Service windows: hotel breakfast buffet 07:00–10:30 (sets 70–90 MAD), lunch (weekday formulas 350–450 MAD), sunset tapas 16:00–sunset, and evening dinner. Full meals average ~270–580 MAD/person.',
+        'Non-hotel guests: confirm directly whether walk-in reservations cover Sunset Terrace tables only or include private beach/pool day-pass access.',
+        'Transport: arrange a return grand taxi or private driver ahead (~20–25 min from downtown Tangier or Tanger Ville station; ride apps may have limited pickup late at night at Achakkar). Pack a windbreaker.'
       ],
       viewType: 'ocean',
       languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
       bestTimeToVisit: 'Late afternoon around 16:30–18:30 for Atlantic sunset cocktails and dinner',
       averageWaitMinutes: 5,
       exactAddressAndCoordinates: {
-        address: "Route des Grottes d'Hercule, Achakkar, Tanger 90000, Morocco",
+        address: "Route des Grottes d'Hercule, Achakkar, Tangier 90000, Morocco",
         lat: 35.7591,
         lng: -5.9387
       },
@@ -3692,18 +3695,18 @@ export const tangierEat: EatListing[] = [
       googleReviewCount: 1850,
       tripadvisorRating: 4.2,
       tripadvisorReviewCount: 720,
-      openTime: '07:30',
+      openTime: '07:00',
       closeTime: '23:00',
       weeklySchedule: [
-        { day: 'Monday', openTime: '07:30', closeTime: '23:00', isClosed: false },
-        { day: 'Tuesday', openTime: '07:30', closeTime: '23:00', isClosed: false },
-        { day: 'Wednesday', openTime: '07:30', closeTime: '23:00', isClosed: false },
-        { day: 'Thursday', openTime: '07:30', closeTime: '23:00', isClosed: false },
-        { day: 'Friday', openTime: '07:30', closeTime: '23:00', isClosed: false },
-        { day: 'Saturday', openTime: '07:30', closeTime: '23:00', isClosed: false },
-        { day: 'Sunday', openTime: '07:30', closeTime: '23:00', isClosed: false }
+        { day: 'Monday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Tuesday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Wednesday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Thursday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Friday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Saturday', openTime: '07:00', closeTime: '23:00', isClosed: false },
+        { day: 'Sunday', openTime: '07:00', closeTime: '23:00', isClosed: false }
       ],
-      seasonalHoursNote: 'Breakfast runs 07:30–11:00; weekday lunch formulas run Monday–Friday; sunset terrace peaks daily from 16:00 onward.',
+      seasonalHoursNote: 'Breakfast buffet 07:00–10:30; weekday lunch formulas Mon–Fri; sunset tapas 16:00–sunset; hotel profile rating (~4.3/5) differs slightly from restaurant reviews (~4.5/5).',
       googleMapsUrl: 'https://maps.google.com/?q=35.7591,-5.9387',
       reservationMethod: ['phone', 'website', 'whatsapp'],
       reservationContact: '+212 611 994242',

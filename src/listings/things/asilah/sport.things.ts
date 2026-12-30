@@ -223,7 +223,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "private", "surf-kitesurf"],
+    tags: ["active", "coastal", "private", "surf-kitesurf"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -404,7 +404,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "moderate",
     archetypeAffinity: ["adventure", "romantic", "family"],
-    tags: ["climbing-adventure", "coastal", "desert-sport", "sunset", "walk-in"],
+    tags: ["coastal", "desert-sport", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -585,7 +585,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "relaxed",
     archetypeAffinity: ["adventure", "family", "first-timer"],
-    tags: ["climbing-adventure", "coastal", "private", "relaxed", "sunset", "walk-in", "water-sport"],
+    tags: ["coastal", "private", "relaxed", "sunset", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -766,7 +766,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure"],
-    tags: ["active", "climbing-adventure", "desert-sport", "private", "sunset", "walk-in"],
+    tags: ["active", "desert-sport", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -951,7 +951,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "private", "sunset", "walk-in"],
+    tags: ["active", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -981,7 +981,6 @@ export const asilahSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "experience",
     skillLevel: ["beginner", "intermediate"],
     duration: "half-day",
@@ -1136,7 +1135,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "relaxed",
     archetypeAffinity: ["adventure", "family", "first-timer"],
-    tags: ["climbing-adventure", "coastal", "desert-sport", "relaxed", "sunset", "walk-in"],
+    tags: ["coastal", "desert-sport", "relaxed", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -1346,7 +1345,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     nearMedina: true,
     nearBeach: true,
     goodForRain: false,
-    openingHours: "06:00 AM - 12:00 PM and 15:00 - 19:00",
+    openingHours: "06:00–12:00 & 15:00–19:00",
     paymentMethods: ["not available"],
     amenities: ["not available"],
     restrictions: ["not available"],
@@ -1502,7 +1501,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "private", "sunset", "walk-in", "water-sport"],
+    tags: ["active", "coastal", "private", "sunset", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -1687,7 +1686,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "hiking-trek", "private", "sunset", "walk-in"],
+    tags: ["active", "coastal", "hiking-trek", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -1872,7 +1871,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "relaxed",
     archetypeAffinity: ["romantic", "adventure", "first-timer"],
-    tags: ["climbing-adventure", "coastal", "relaxed", "sunset", "walk-in", "water-sport"],
+    tags: ["coastal", "relaxed", "sunset", "walk-in", "water-sport"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 3,
@@ -2057,7 +2056,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad", "first-timer"],
-    tags: ["active", "climbing-adventure", "private", "sunset", "walk-in"],
+    tags: ["active", "private", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -2087,7 +2086,6 @@ export const asilahSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "experience",
     skillLevel: ["beginner", "intermediate"],
     duration: "half-day",
@@ -2242,7 +2240,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "active",
     archetypeAffinity: ["adventure", "nomad"],
-    tags: ["active", "climbing-adventure", "coastal", "private", "surf-kitesurf", "walk-in"],
+    tags: ["active", "coastal", "private", "surf-kitesurf", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 4,
@@ -2427,7 +2425,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "relaxed",
     archetypeAffinity: ["quiet-mystic", "first-timer"],
-    tags: ["climbing-adventure", "coastal", "morning", "relaxed", "sunset", "walk-in"],
+    tags: ["coastal", "morning", "relaxed", "sunset", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -2457,7 +2455,6 @@ export const asilahSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "experience",
     skillLevel: ["beginner", "intermediate"],
     duration: "half-day",
@@ -3823,7 +3820,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     crowdLevel: "quiet",
     energyLevel: "relaxed",
     archetypeAffinity: ["quiet-mystic", "first-timer"],
-    tags: ["climbing-adventure", "day-pass", "gym-fitness", "relaxed", "walk-in"],
+    tags: ["day-pass", "gym-fitness", "relaxed", "walk-in"],
     badges: ["not available"],
     // ── 2. FILTER — result-page filters & logistics —
     price: 2,
@@ -3853,7 +3850,6 @@ export const asilahSportThings: ThingToDoListing[] = [
     amenities: ["not available"],
     restrictions: ["not available"],
     healthContraindications: ["not available"],
-    experienceType: "climbing-adventure",
     sportIntent: "practical",
     hasDayPass: true,
     hasWomenOnlyHours: true,

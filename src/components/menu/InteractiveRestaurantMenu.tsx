@@ -253,6 +253,10 @@ export default function InteractiveRestaurantMenu({
       .filter(Boolean) as typeof sections;
   }, [sections, activeCategory, dietaryFilter, searchQuery, hasSections, highlightedDishes]);
 
+  if (!isStandalonePage && !hasSections && !hasMenuPhotos) {
+    return null;
+  }
+
   return (
     <section className={isStandalonePage ? 'pt-1' : 'mt-10 pt-8 border-t border-stone-200'} id="restaurant-menu-section">
       {/* Title on Main Listing Page */}

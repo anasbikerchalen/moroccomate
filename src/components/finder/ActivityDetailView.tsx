@@ -25,7 +25,7 @@ import { extractHeroPlaceTypes } from '../../utils/listingHeroAspects';
 import type { ReviewSource } from '../../types/reviews';
 import { getAvailableOriginNeighborhoods, isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
-import { getPlaceUiCopy } from '../../data/placeUiI18n';
+import { getPlaceUiCopy, localizeCityName } from '../../data/placeUiI18n';
 import { StaggeredCamelSection } from './StaggeredCamelSection';
 
 const cityYoutubeMap: Record<string, string> = {
@@ -1057,9 +1057,16 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
               <div className="flex justify-between items-start py-1.5 gap-2">
                 <span className="text-stone-400">Languages Offered:</span>
                 <span className="font-bold text-stone-800 text-right">
-                  {languages && languages.length > 0 
-                    ? languages.join(', ')
-                    : 'French, English & Arabic (Darija)'}
+                  {(() => {
+                    const formattedLanguages = Array.isArray(languages)
+                      ? languages
+                          .map((l: any) => (typeof l === 'string' ? l : l?.name))
+                          .filter((v): v is string => Boolean(v && String(v).trim()))
+                      : [];
+                    return formattedLanguages.length > 0
+                      ? formattedLanguages.join(', ')
+                      : 'French, English & Arabic (Darija)';
+                  })()}
                 </span>
               </div>
               </div>
@@ -1071,7 +1078,8 @@ export default function ActivityDetailView({ item }: ActivityDetailViewProps) {
 
       {/* Dynamic Multi-Question FAQ */}
       {(() => {
-        const activityCityLabel = cityMap[String(city).toLowerCase()]?.name || String(city);
+        const rawCityLabel = cityMap[String(city).toLowerCase()]?.name || String(city);
+        const activityCityLabel = localizeCityName(String(city), rawCityLabel, lang);
         const activityFaqs = buildPlaceFaqs({
           listing: item,
           category: 'things-to-do',

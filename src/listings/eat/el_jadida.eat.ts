@@ -2211,9 +2211,9 @@ export const el_jadidaEat: EatListing[] = [
       hasFrenchStaff: true,
       ramadanFriendly: "special-ftour",
       closedDays: [],
-      seatingTypes: ["indoor", "terrace"],
+      seatingTypes: ["indoor"],
       paymentMethods: ["credit_card", "visa", "mastercard", "cash"],
-      tags: ["moroccan", "seafood", "halal", "alcohol", "vegetarian", "fine-dining", "dinner", "terrace", "sunset-view", "wifi", "ac", "beach", "parking", "couple", "step-free", "wheelchair-accessible", "fine", "price-premium", "ramadan-friendly"],
+      tags: ["moroccan", "seafood", "halal", "alcohol", "vegetarian", "fine-dining", "dinner", "sunset-view", "wifi", "ac", "beach", "parking", "couple", "family-friendly", "step-free", "wheelchair-accessible", "fine", "price-premium", "ramadan-friendly"],
       isHiddenGem: false,
       isTemporarilyHidden: false,
       verificationStatus: "verified"
@@ -2222,15 +2222,15 @@ export const el_jadidaEat: EatListing[] = [
     // ── 3. UI (presentation, stories, schedules, location, menus & contacts) ──
     ui: {
       name: "Sel de Mer (Mazagan)",
-      neighborhood: "Mazagan",
-      description: "An upscale seafood dining room inside the five-star Mazagan Beach & Golf Resort. Guests choose fish from an iced market display before chefs roast it in sea-salt crust or grill Atlantic lobster over coals.",
-      customStory: "Set inside Mazagan Beach & Golf Resort along the Atlantic dunes north of El Jadida, Sel de Mer transforms fresh Oualidia oysters, caviar, and salt-crusted wild sea bass into one of Morocco's premier coastal fine-dining experiences.",
-      tip: "Smart-casual dress code applies; book at least 24 hours ahead via Mazagan concierge and order the tableside salt-crusted sea bass.",
+      neighborhood: "Mazagan (near Azemmour)",
+      description: "An upscale indoor seafood dining room inside the five-star Mazagan Beach & Golf Resort near Azemmour (KM 10 Route de Casablanca, ~10–15 km northeast of downtown El Jadida). Guests choose fish from an iced market display before chefs roast it in sea-salt crust or grill Atlantic lobster over coals.",
+      customStory: "Set inside Mazagan Beach & Golf Resort along the Atlantic dunes near Azemmour (north of El Jadida), Sel de Mer transforms fresh Oualidia oysters, caviar, and salt-crusted wild sea bass into one of Morocco's premier coastal fine-dining experiences. All seafood and meat dishes are halal, paired with a licensed sommelier wine list.",
+      tip: "Smart-casual dress code applies; book at least 24 hours ahead via Mazagan concierge (+212 523 38 80 00) so your name is registered at the resort security gate. Order the tableside salt-crusted sea bass.",
       badge: "splurge",
       bestDishes: ["Sea Salt Crusted Loup de Mer", "Grilled Atlantic Lobster", "Osetra Caviar and Blinis"],
-      pros: ["Five-star fine-dining seafood quality and sommelier wine list", "Dramatic tableside sea-salt crust carving and iced fish bar", "Step-free luxury resort access with valet parking"],
-      cons: ["Five-star resort price tier (~450–800+ MAD per person)", "Located ~10–15 km northeast of El Jadida center and open evenings only"],
-      knowBeforeYouGo: ["Located inside Mazagan Beach & Golf Resort—non-residents must reserve ahead for gate security access", "Dinner service only (19:00–23:30)", "Smart-casual attire required"],
+      pros: ["Five-star fine-dining seafood quality and curated sommelier wine list", "Dramatic tableside sea-salt crust carving and iced fish bar", "Step-free wheelchair-accessible indoor dining room with valet parking and family-friendly kids options (pasta/fries)"],
+      cons: ["Five-star resort price tier (~450–800+ MAD per person; wines typically start around 130+ MAD/glass)", "Located ~10–15 km northeast of central El Jadida near Azemmour and open evenings only"],
+      knowBeforeYouGo: ["Inside Mazagan Beach & Golf Resort (KM 10 Route de Casablanca, near Azemmour)—non-residents must reserve ahead (+212 523 38 80 00) for resort security gate entry", "Indoor dining room only (not a rooftop or open-air terrace); dinner service only (19:00–23:30)", "Halal seafood and meat dishes available; licensed sommelier wine list serves alcohol", "Half-board resort guests typically receive a ~390–410 MAD dining credit here; confirm exact credit with reception", "Smart-casual dress code; kids options (such as pasta and fries) and step-free access available"],
       viewType: "beach",
       languagesSpoken: ["Arabic", "French", "English"],
       bestTimeToVisit: "20:00 – 22:00 for refined five-star seafood dinner",
@@ -2348,7 +2348,7 @@ export const el_jadidaEat: EatListing[] = [
         tag: "Quiet Resort Elegance",
         tagColor: "safety",
         tone: "good",
-        description: "Step-free, air-conditioned luxury dining room and terrace with valet parking; ~15 min outside town.",
+        description: "Step-free, air-conditioned luxury indoor dining room with valet parking; located ~15 min outside central El Jadida near Azemmour.",
         state: "verified"
       },
       {
@@ -3391,7 +3391,7 @@ export const el_jadidaEat: EatListing[] = [
     quiz: {
       lifestyle: "lean",
       groupTypes: ["family", "friends", "solo", "kids-friendly"],
-      mealTypes: ["breakfast", "lunch", "dinner", "late-night", "snack"],
+      mealTypes: ["lunch", "dinner", "late-night", "snack"],
       experienceTypes: ["casual", "street-food"],
       foodStyles: ["International", "Grill & BBQ", "Cafe & Pastry"],
       cuisineTags: ["international"],

@@ -1,4 +1,5 @@
 import { CITY_TO_LISTING_KEY_MAP } from '../data/touristicHierarchy';
+import { isListingHiddenOrUnverified } from './utils';
 
 const CITY_HIERARCHY: Record<string, string[]> = {
   marrakech: ['ourika', 'ouzoud', 'imlil_toubkal'],
@@ -102,7 +103,7 @@ export async function loadCityListings(city: string, focus?: string | null): Pro
     const seen = new Set<string>();
     const enriched: any[] = [];
     for (const item of raw) {
-      if (!item) continue;
+      if (!item || isListingHiddenOrUnverified(item)) continue;
       const dedupeKey = String(item.id || item.title || item.name || '');
       if (dedupeKey && seen.has(dedupeKey)) continue;
       if (dedupeKey) seen.add(dedupeKey);

@@ -62,6 +62,7 @@ export interface SleepListing {
   id: string
   city: CityId
   name: string
+  seoTitle?: string
   type: AccommodationType
   neighborhood: string
   address?: string
@@ -398,6 +399,8 @@ export interface EatListingUI {
   seoTitle?: string
   /** Optional custom SEO title override for /menu page (English) */
   menuSeoTitle?: string
+  /** When true, keeps menu inline on the main listing page and skips generating a separate /menu URL */
+  disableStandaloneMenu?: boolean
   /** Optional branch clarification banner (e.g. Marina Agadir vs Taghazout Bay) */
   branchNote?: string
   /** Optional quick-facts highlights shown above the menu (dress code, min spend, age rules, showtimes) */
@@ -793,6 +796,8 @@ export interface ShopListing {
   id: string
   city: CityId
   name: string
+  /** Optional explicit URL slug override to preserve indexed URLs when display name changes */
+  slug?: string
   type: ShopType
   /** Automatically derived ('essentials' for pharmacy/supermarket, else 'artisan') unless explicitly set */
   shopDomain?: ShopDomain

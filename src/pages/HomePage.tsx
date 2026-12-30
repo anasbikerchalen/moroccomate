@@ -96,6 +96,7 @@ export default function HomePage() {
   const prefersReducedMotion = useReducedMotion();
   const [selectedCity, setLocalCity] = useState<string>('');
   const [selectedCategory, setLocalCategory] = useState<string | null>(null);
+  const [manualDishMode, setManualDishMode] = useState(false);
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
   const [cityPromptPulse, setCityPromptPulse] = useState(0);
   const [showAllCities, setShowAllCities] = useState(false);
@@ -110,6 +111,7 @@ export default function HomePage() {
   const setExploreView = useExploreStore((state) => state.setView);
 
   const cityBarRef = useRef<HTMLDivElement | null>(null);
+  const searchBarWrapRef = useRef<HTMLDivElement | null>(null);
   const lastCitySearchRef = useRef<string>('');
 
   // 31 Master Touristic Destinations (Rule 7) — matched by ID so accented Fès stays in top 7
@@ -272,6 +274,11 @@ export default function HomePage() {
     const isSame = selectedCategory === categoryId;
     const nextCategory = isSame ? null : categoryId;
     setLocalCategory(nextCategory);
+    if (nextCategory === 'food') {
+      setManualDishMode(true);
+    } else {
+      setManualDishMode(false);
+    }
     if (!isSame) {
       prefetchExplorePage();
       prefetchResultPage();
@@ -289,7 +296,9 @@ export default function HomePage() {
       const prefersReduced =
         typeof window !== 'undefined' &&
         window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      cityBarRef.current?.scrollIntoView({
+      const scrollTarget =
+        categoryId === 'food' ? searchBarWrapRef.current || cityBarRef.current : cityBarRef.current;
+      scrollTarget?.scrollIntoView({
         behavior: prefersReduced ? 'auto' : 'smooth',
         block: 'center',
       });
@@ -430,14 +439,27 @@ export default function HomePage() {
             <br className="hidden sm:block" /> {t('home.heroTitleLine2')}
           </motion.h1>
 
-          {/* Direct Place, City & Guide Instant Search */}
+          {/* Direct Place, City & Guide Instant Search (splits 60/40 for Food & Dining) */}
           <motion.div
+            ref={searchBarWrapRef}
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.16, ease: 'easeOut' }}
             className="mt-4 sm:mt-5 w-full relative z-30"
           >
-            <HomeSearchBar onSelectCity={(cityId) => handleCitySelect(cityId, 'search')} />
+            <HomeSearchBar
+              onSelectCity={(cityId) => handleCitySelect(cityId, 'search')}
+              isFoodMode={selectedCategory === 'food' || manualDishMode}
+              selectedCityId={selectedCity}
+              onActivateFoodMode={() => {
+                setLocalCategory('food');
+                setManualDishMode(true);
+              }}
+              onClearFoodMode={() => {
+                setManualDishMode(false);
+                if (selectedCategory === 'food') setLocalCategory(null);
+              }}
+            />
           </motion.div>
 
           <motion.div

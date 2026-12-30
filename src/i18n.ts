@@ -17,6 +17,7 @@ function detectInitialLanguage(): AppLanguage {
       window.location.pathname.startsWith('/finder') ||
       window.location.pathname.startsWith('/place') ||
       window.location.pathname.startsWith('/things') ||
+      window.location.pathname.startsWith('/dishes') ||
       window.location.pathname.startsWith('/blog')
     ) {
       return 'en';

@@ -88,6 +88,7 @@ const ThingsListingPage = lazyWithRetry(() => import('./pages/ThingsListingPage'
 const PlaceListingPage = lazyWithRetry(() => import('./pages/PlaceListingPage'));
 const PlaceMenuPage = lazyWithRetry(() => import('./pages/PlaceMenuPage'));
 const NearMePage = lazyWithRetry(() => import('./components/finder/NearMePage'));
+const DishFinderPage = lazyWithRetry(() => import('./pages/DishFinderPage'));
 const BlogIndexPage = lazyWithRetry(() => import('./pages/BlogIndexPage'));
 const BlogArticlePage = lazyWithRetry(() => import('./pages/BlogArticlePage'));
 const AboutPage = lazyWithRetry(() => import('./pages/AboutPage'));
@@ -128,6 +129,9 @@ function AppRoutes() {
       <Route path="/place/:city/:category/:slug" element={<PlaceListingPage />} />
       <Route path="/place/:city/:categoryOrSlug" element={<PlaceListingPage />} />
       <Route path="/things/:city/:slug?" element={<ThingsListingPage />} />
+      <Route path="/dishes" element={<DishFinderPage />} />
+      <Route path="/dishes/:city" element={<DishFinderPage />} />
+      <Route path="/dishes/:city/:dishSlug" element={<DishFinderPage />} />
       <Route path="/blog" element={<BlogIndexPage />} />
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/about" element={<AboutPage />} />
