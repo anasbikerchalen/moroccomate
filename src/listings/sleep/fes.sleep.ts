@@ -2753,7 +2753,7 @@ export const fesSleep: SleepListing[] = [
     name: "Vichy Thermalia Spa Hôtel Moulay Yacoub",
     type: "hotel",
     // Note: Located ~20 km outside Fes in Moulay Yacoub Province (not an urban neighborhood in 3.1 Fes)
-    neighborhood: "Moulay Yacoub",
+    neighborhood: "Centre Thermal",
     description: "A 4-star wellness and thermal spa resort set inside a 4-hectare park in the Middle Atlas foothills of Moulay Yacoub, 20 km northwest of Fes. Directly linked by a walkway to the renowned Moulay Yacoub Thermal Centre, featuring an outdoor swimming pool, Vichy hydrotherapy programs, Le Minéral restaurant, and private balconies overlooking the hills.",
     pricePerNight: 120,
     lifestyle: "balanced",

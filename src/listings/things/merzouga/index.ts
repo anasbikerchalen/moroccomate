@@ -75,19 +75,16 @@ export const MERZOUGA_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const MERZOUGA_THINGS_NEIGHBORHOODS: string[] = [
-  "Dayet Srji",
+  "Dayet Srij",
   "Erfoud Outskirts",
-  "Erg Chebbi Dunes",
-  "Hassi Labied",
+  "Erg Chebbi",
+  "Hassilabied",
   "Khamlia",
   "Khamlia Village",
-  "Merzouga Center",
-  "Merzouga Desert",
-  "Merzouga Dunes",
-  "Merzouga Outskirts",
-  "Mifis",
+  "Merzouga Centre",
+  "Mfis",
   "R702 Outskirts",
-  "Rissani"
+  "Centre-Ville"
 ];
 export const MERZOUGA_THINGS_TAG_INVENTORY: string[] = [
   "active",

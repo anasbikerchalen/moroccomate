@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { useAppLanguage } from '../../../utils/localeRouting';
 
 interface StayFAQSectionProps {
   propertyName: string;
@@ -11,14 +12,46 @@ export const StayFAQSection: React.FC<StayFAQSectionProps> = ({
   propertyName,
   ownerAnswer,
 }) => {
+  const lang = useAppLanguage();
   const [isOpen, setIsOpen] = useState(true);
 
-  const question = `Who is the owner of ${propertyName}?`;
+  const heading =
+    lang === 'fr'
+      ? 'Questions fréquentes'
+      : lang === 'es'
+        ? 'Preguntas frecuentes'
+        : lang === 'de'
+          ? 'Häufige Fragen'
+          : lang === 'ar'
+            ? 'الأسئلة الشائعة'
+            : 'Frequently Asked Questions';
+
+  const subtitle =
+    lang === 'fr'
+      ? 'Informations pratiques sur l’établissement'
+      : lang === 'es'
+        ? 'Información esencial sobre el alojamiento'
+        : lang === 'de'
+          ? 'Wichtige Informationen zur Unterkunft'
+          : lang === 'ar'
+            ? 'معلومات أساسية حول الإقامة'
+            : 'Essential property and operator information for travelers';
+
+  const question =
+    lang === 'fr'
+      ? `Qui gère ${propertyName} ?`
+      : lang === 'es'
+        ? `¿Quién gestiona ${propertyName}?`
+        : lang === 'de'
+          ? `Wer betreibt ${propertyName}?`
+          : lang === 'ar'
+            ? `من يدير ${propertyName}؟`
+            : `What kind of property is ${propertyName}?`;
 
   return (
-    <section 
+    <section
       className="mb-10 rounded-2xl border border-[#e8dfcf] bg-[#fdfbf7] p-6 shadow-xs"
-      itemScope 
+      itemScope
       itemType="https://schema.org/FAQPage"
     >
       <div className="flex items-center gap-2.5 mb-4 border-b border-[#e8dfcf]/70 pb-3">
@@ -27,18 +60,18 @@ export const StayFAQSection: React.FC<StayFAQSectionProps> = ({
         </div>
         <div>
           <h2 className="font-serif text-lg font-bold text-[#1c1917]">
-            Frequently Asked Questions
+            {heading}
           </h2>
           <p className="text-[11px] font-medium text-[#7e6f5e]">
-            Essential owner and property information for travelers
+            {subtitle}
           </p>
         </div>
       </div>
 
-      <div 
+      <div
         className="rounded-xl border border-[#e8dfcf] bg-white transition-all overflow-hidden"
-        itemScope 
-        itemProp="mainEntity" 
+        itemScope
+        itemProp="mainEntity"
         itemType="https://schema.org/Question"
       >
         <button
@@ -50,22 +83,23 @@ export const StayFAQSection: React.FC<StayFAQSectionProps> = ({
           <span itemProp="name">{question}</span>
           <ChevronDown
             className={cn(
-              "h-4 w-4 text-[#7e6f5e] transition-transform duration-200 shrink-0 ml-3",
-              isOpen && "rotate-180 text-[#A34E36]"
+              'h-4 w-4 text-[#7e6f5e] transition-transform duration-200 shrink-0 ml-3',
+              isOpen && 'rotate-180 text-[#A34E36]'
             )}
           />
         </button>
 
-        {isOpen && (
-          <div 
-            className="px-4 pb-4 pt-1 text-xs sm:text-sm text-[#44382c] leading-relaxed border-t border-[#f4ede2]"
-            itemScope 
-            itemProp="acceptedAnswer" 
-            itemType="https://schema.org/Answer"
-          >
-            <p itemProp="text">{ownerAnswer}</p>
-          </div>
-        )}
+        <div
+          className={cn(
+            'px-4 pb-4 pt-1 text-xs sm:text-sm text-[#44382c] leading-relaxed border-t border-[#f4ede2]',
+            !isOpen && 'hidden'
+          )}
+          itemScope
+          itemProp="acceptedAnswer"
+          itemType="https://schema.org/Answer"
+        >
+          <p itemProp="text">{ownerAnswer}</p>
+        </div>
       </div>
     </section>
   );

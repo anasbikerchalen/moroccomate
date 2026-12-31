@@ -216,7 +216,7 @@ export const elJadidaNatureThings: ThingToDoListing[] = [
     id: "el-jadida-porte-de-la-mer",
     city: "el_jadida",
     name: "Porte de la Mer",
-    neighborhood: "Old Portuguese City",
+    neighborhood: "Cité Portugaise",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -593,7 +593,7 @@ export const elJadidaNatureThings: ThingToDoListing[] = [
     id: "el-jadida-el-jadida-port",
     city: "el_jadida",
     name: "El Jadida Port",
-    neighborhood: "Harbour",
+    neighborhood: "Cité Portugaise",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -664,7 +664,7 @@ export const elJadidaNatureThings: ThingToDoListing[] = [
     id: "el-jadida-communal-bread-oven-visit",
     city: "el_jadida",
     name: "Communal Bread Oven Visit",
-    neighborhood: "Old Portuguese City",
+    neighborhood: "Cité Portugaise",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -735,7 +735,7 @@ export const elJadidaNatureThings: ThingToDoListing[] = [
     id: "el-jadida-mazagan-resort-promenade",
     city: "el_jadida",
     name: "Mazagan Resort Promenade",
-    neighborhood: "Mazagan Resort",
+    neighborhood: "Mazagan",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "business-friendly"],
@@ -806,7 +806,7 @@ export const elJadidaNatureThings: ThingToDoListing[] = [
     id: "el-jadida-mazagan-golf-club",
     city: "el_jadida",
     name: "Mazagan Golf Club",
-    neighborhood: "Mazagan Resort",
+    neighborhood: "Mazagan",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "friends", "business-friendly"],
@@ -1019,7 +1019,7 @@ export const elJadidaNatureThings: ThingToDoListing[] = [
     id: "el-jadida-seafood-sunset-on-the-corniche",
     city: "el_jadida",
     name: "Seafood Sunset on the Corniche",
-    neighborhood: "Corniche",
+    neighborhood: "Deauville Plage",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

@@ -30,7 +30,7 @@ import {
   QUESTION_BY_ID,
   STAY_FIT_BUBBLES,
 } from '../data/stayFitQuestions';
-import { adaptToStayListing } from './stayAdapter';
+import { adaptToStayListing, getStayPrice, getStayPriceMad } from './stayAdapter';
 import { getStayAffiliateBookingUrl } from '../utils/stayAffiliate';
 import { slugify } from '../utils/slugify';
 import { buildCitySlugMap, buildPlaceUrl } from '../listings/placeConstants';
@@ -128,20 +128,22 @@ function getCompositeRating(listing: any): { rating: number | null; reviewCount:
 function inferLifestyleTier(listing: any): 'lean' | 'balanced' | 'premium' {
   const raw = String(listing?.lifestyle || '').toLowerCase();
   if (raw === 'lean' || raw === 'balanced' || raw === 'premium') return raw;
-  const price = Number(listing?.pricePerNight || 0);
+  const price = getStayPrice(listing);
   if (price > 0 && price <= 65) return 'lean';
   if (price >= 165) return 'premium';
   return 'balanced';
 }
 
 function formatPriceBadge(listing: any): string {
-  const p = Number(listing?.pricePerNight || 0);
+  const pEur = getStayPrice(listing);
+  const pMad = getStayPriceMad(listing);
   const tier = inferLifestyleTier(listing);
   const tierLabel = tier === 'lean' ? 'Budget' : tier === 'premium' ? 'Luxury' : 'Mid-range';
-  if (p <= 0) return tierLabel;
-  // Existing sleep listings store EUR/USD-scale nightly benchmarks (~15..450)
-  const approxMad = Math.round((p * 10.8) / 50) * 50;
-  return `${tierLabel} (~€${p} / ~${approxMad.toLocaleString('en-US')} MAD)`;
+  if (pMad <= 0) return tierLabel;
+  const approxMad = Math.round(pMad / 50) * 50;
+  return pEur > 0
+    ? `${tierLabel} (~€${pEur} / ~${approxMad.toLocaleString('en-US')} MAD)`
+    : `${tierLabel} (~${approxMad.toLocaleString('en-US')} MAD)`;
 }
 
 function hasWifiConfirmed(listing: any, haystack: string): boolean {
@@ -1694,7 +1696,7 @@ export function rankCityAlternativesForFit(
       type: String(listing?.type || 'hotel'),
       neighborhood: String(listing?.neighborhood || ''),
       lifestyle: inferLifestyleTier(listing),
-      pricePerNight: Number(listing?.pricePerNight || 0),
+      pricePerNight: getStayPrice(listing),
       rating,
       reviewCount,
       matchPercent: evalResult.matchPercent,

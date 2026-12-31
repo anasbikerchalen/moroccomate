@@ -216,7 +216,7 @@ export const tetouanMartilNatureThings: ThingToDoListing[] = [
     id: "tetouan-martil-ras-el-ma-spring",
     city: "tetouan_martil",
     name: "Ras El Ma Spring",
-    neighborhood: "Ras El Ma",
+    neighborhood: "Kitane",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -287,7 +287,7 @@ export const tetouanMartilNatureThings: ThingToDoListing[] = [
     id: "tetouan-martil-martil-corniche",
     city: "tetouan_martil",
     name: "Martil Corniche",
-    neighborhood: "Martil Waterfront",
+    neighborhood: "Front de Mer",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -358,7 +358,7 @@ export const tetouanMartilNatureThings: ThingToDoListing[] = [
     id: "tetouan-martil-martil-beach",
     city: "tetouan_martil",
     name: "Martil Beach",
-    neighborhood: "Martil Beachfront",
+    neighborhood: "Front de Mer",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -429,7 +429,7 @@ export const tetouanMartilNatureThings: ThingToDoListing[] = [
     id: "tetouan-martil-martil-port-and-fish-market",
     city: "tetouan_martil",
     name: "Martil Port & Fish Market",
-    neighborhood: "Martil Port",
+    neighborhood: "Front de Mer",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

@@ -67,32 +67,18 @@ export const DAKHLA_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const DAKHLA_THINGS_NEIGHBORHOODS: string[] = [
-  "Atlantic Side",
   "Cap de Dakhla",
-  "City / Dune Access Zone",
-  "City Center",
-  "City Waterfront",
-  "Desert Route",
-  "Dune Zone",
   "Imlili Desert",
-  "Lagoon",
-  "Lagoon Camp Zone",
-  "Lagoon Peninsula",
+  "Centre-Ville",
+  "City Waterfront",
+  "Lagoon Kitesurf Strip",
   "Lagoon Road",
-  "Lagoon South",
-  "Lagoon Sports Zone",
   "Lassarga",
   "Medina",
   "Oued Chiaf",
-  "Outer Coast",
   "PK25 Lagoon",
-  "PK28",
   "PK28 Lagoon",
-  "Port District",
-  "South Desert Zone",
-  "South of Dakhla",
-  "Southern Coast",
-  "Southern Desert"
+  "Port District"
 ];
 export const DAKHLA_THINGS_TAG_INVENTORY: string[] = [
   "active",

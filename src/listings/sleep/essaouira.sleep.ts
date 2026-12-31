@@ -3070,7 +3070,7 @@ export const essaouiraSleep: SleepListing[] = [
     city: "essaouira",
     name: "Les Jardins de Villa Maroc",
     type: "lodge",
-    neighborhood: "Ounagha / Countryside",
+    neighborhood: "Ounagha",
     description: "The serene countryside sister sanctuary to Villa Maroc, nestled in a fragrant thuya and argan forest 15 minutes from town with architectural eco-domes, a stone guesthouse, and a large heated pool.",
     pricePerNight: 245,
     lifestyle: "premium",

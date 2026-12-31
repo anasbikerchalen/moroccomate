@@ -39,7 +39,7 @@ export const ICON_REGISTRY: IconDefinition[] = [
   { id: 'fountain', name: 'Fountain', category: 'Spaces & Features', description: 'Carved marble or zellige running water feature' },
   { id: 'hammam', name: 'Hammam & Spa', category: 'Spaces & Features', description: 'Traditional Moroccan eucalyptus steam bath and scrub' },
   { id: 'swimming-pool', name: 'Swimming Pool', category: 'Spaces & Features', description: 'Plunge pool, heated basin, or lap pool' },
-  { id: 'garden', name: 'Lush Garden', category: 'Spaces & Features', description: 'Orange blossoms, palms, bougainvillea, and fragrant herbs' },
+  { id: 'garden', name: 'Garden Grounds', category: 'Spaces & Features', description: 'Landscaped garden areas and outdoor greenery on the property' },
   { id: 'traditional-salon', name: 'Traditional Salon', category: 'Spaces & Features', description: 'Moroccan majlis seating area with ornate cedar ceilings' },
   { id: 'campfire', name: 'Campfire Area', category: 'Spaces & Features', description: 'Evening gathering hearth with Berber drumming and storytelling' },
   { id: 'stargazing', name: 'Stargazing Terrace', category: 'Spaces & Features', description: 'Unpolluted night sky viewing platform' },

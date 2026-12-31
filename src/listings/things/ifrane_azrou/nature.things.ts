@@ -216,7 +216,7 @@ export const ifraneAzrouNatureThings: ThingToDoListing[] = [
     id: "azrou-cedre-gouraud-forest",
     city: "ifrane_azrou",
     name: "Cèdre Gouraud Forest & Barbary Macaques",
-    neighborhood: "Azrou Cedar Forest",
+    neighborhood: "Ahadaf (Cedar forest gateway)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "kids-friendly"],
@@ -317,7 +317,7 @@ export const ifraneAzrouNatureThings: ThingToDoListing[] = [
     id: "ifrane-ain-vittel",
     city: "ifrane_azrou",
     name: "Ain Vittel Spring & Cascades",
-    neighborhood: "Ifrane Outskirts",
+    neighborhood: "Ain Vittel",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "kids-friendly"],
@@ -418,7 +418,7 @@ export const ifraneAzrouNatureThings: ThingToDoListing[] = [
     id: "ifrane-michlifen-ski-resort",
     city: "ifrane_azrou",
     name: "Michlifen Ski Resort & Volcanic Crater",
-    neighborhood: "Michlifen Mountain",
+    neighborhood: "Michlifen",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "kids-friendly"],
@@ -527,7 +527,7 @@ export const ifraneAzrouNatureThings: ThingToDoListing[] = [
     id: "ifrane-dayet-aoua-lake",
     city: "ifrane_azrou",
     name: "Dayet Aoua Mountain Lake",
-    neighborhood: "Ifrane Lakes Circuit",
+    neighborhood: "Ain Vittel",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "kids-friendly"],

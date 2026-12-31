@@ -602,7 +602,7 @@ export const tangierNatureThings: ThingToDoListing[] = [
     id: "tangier-terrasse-paresseux",
     city: "tangier",
     name: "Terrasse des Paresseux (Faro Square)",
-    neighborhood: "Ville Nouvelle",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

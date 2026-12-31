@@ -86,18 +86,13 @@ export const CASABLANCA_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 export const CASABLANCA_THINGS_NEIGHBORHOODS: string[] = [
   "Ain Diab",
   "Ancienne Médina",
-  "City Center",
+  "Centre-Ville",
   "Corniche",
-  "Corniche Hills",
   "Habous",
   "Hay Hassani",
   "Hay Mohammadi",
   "Maârif",
-  "Port",
-  "Port Area",
-  "Sidi Belyout",
-  "Surrounding Area",
-  "Surrounding Dunes"
+  "Sidi Belyout"
 ];
 export const CASABLANCA_THINGS_TAG_INVENTORY: string[] = [
   "active",

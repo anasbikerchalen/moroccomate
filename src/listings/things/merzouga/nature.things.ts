@@ -216,7 +216,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-camel-trek",
     city: "merzouga",
     name: "Camel Trekking to Sunset in Erg Chebbi",
-    neighborhood: "Erg Chebbi Dunes",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -323,7 +323,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-quad-adventure",
     city: "merzouga",
     name: "Quad Biking & ATV Dune Adventure",
-    neighborhood: "Merzouga Desert",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -430,7 +430,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-glamping",
     city: "merzouga",
     name: "Overnight Glamping in a Sahara Desert Camp",
-    neighborhood: "Erg Chebbi Dunes",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -532,7 +532,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-dayet-srji",
     city: "merzouga",
     name: "Birdwatching at Dayet Srji Salt Lake",
-    neighborhood: "Dayet Srji",
+    neighborhood: "Dayet Srij",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -634,7 +634,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-mifis-mines",
     city: "merzouga",
     name: "Exploring the French-era Mines of Mifis",
-    neighborhood: "Mifis",
+    neighborhood: "Mfis",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends"],
@@ -736,7 +736,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-sandboarding",
     city: "merzouga",
     name: "Sandboarding on Erg Chebbi Dunes",
-    neighborhood: "Erg Chebbi Dunes",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -838,7 +838,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-nomad-family",
     city: "merzouga",
     name: "Visiting a Traditional Nomad Family",
-    neighborhood: "Merzouga Outskirts",
+    neighborhood: "Merzouga Centre",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends"],
@@ -940,7 +940,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-madfouna",
     city: "merzouga",
     name: "Authentic Madfouna (Berber Pizza)",
-    neighborhood: "Merzouga Center",
+    neighborhood: "Merzouga Centre",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends"],
@@ -1042,7 +1042,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-stargazing",
     city: "merzouga",
     name: "Guided Stargazing & Desert Astronomy",
-    neighborhood: "Erg Chebbi Dunes",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1144,7 +1144,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-sand-bath",
     city: "merzouga",
     name: "Sahara Sand Bath Therapy (Psammotherapy)",
-    neighborhood: "Merzouga Dunes",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1246,7 +1246,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-safari",
     city: "merzouga",
     name: "4x4 Off-Road Desert Safari",
-    neighborhood: "Merzouga Desert",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1348,7 +1348,7 @@ export const merzougaNatureThings: ThingToDoListing[] = [
     id: "merzouga-horse-riding",
     city: "merzouga",
     name: "Sunset Horseback Riding in the Sahara",
-    neighborhood: "Hassi Labied",
+    neighborhood: "Hassilabied",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

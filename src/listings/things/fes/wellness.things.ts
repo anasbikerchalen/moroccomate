@@ -318,7 +318,7 @@ export const fesWellnessThings: ThingToDoListing[] = [
     id: "fes-hammam-mernissi",
     city: "fes",
     name: "Hammam Mernissi & Spa",
-    neighborhood: "Fes el-Bali (Medina)",
+    neighborhood: "Fès El Bali",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -420,7 +420,7 @@ export const fesWellnessThings: ThingToDoListing[] = [
     id: "fes-ruined-garden",
     city: "fes",
     name: "The Ruined Garden",
-    neighborhood: "Fes el-Bali (Medina)",
+    neighborhood: "Fès El Bali",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

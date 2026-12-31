@@ -140,7 +140,10 @@
     "blogTitle": "Read the Moroccan Mate Blog",
     "independentGuide": "Independent Morocco Guide",
     "chooseLanguage": "Language",
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "moveAround": "Move Around",
+    "dishFinder": "Dish Finder",
+    "menu": "Menu"
   },
   "home": {
     "brandTagline": "Real places. Local vibes.",

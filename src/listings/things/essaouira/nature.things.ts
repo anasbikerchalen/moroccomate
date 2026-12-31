@@ -326,7 +326,7 @@ export const essaouiraNatureThings: ThingToDoListing[] = [
     id: "essaouira-beach",
     city: "essaouira",
     name: "Essaouira Beach (Plage d'Essaouira)",
-    neighborhood: "Essaouira Beach",
+    neighborhood: "Dunes",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -590,7 +590,7 @@ export const essaouiraNatureThings: ThingToDoListing[] = [
     id: "essaouira-kitesurfing",
     city: "essaouira",
     name: "Kitesurfing at Explora Essaouira",
-    neighborhood: "Essaouira Beach",
+    neighborhood: "Dunes",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

@@ -140,7 +140,10 @@
     "blogTitle": "اقرأ مدونة Moroccan Mate",
     "independentGuide": "دليل المغرب المستقل",
     "chooseLanguage": "اللغة",
-    "clear": "مسح البحث"
+    "clear": "مسح البحث",
+    "moveAround": "التنقل",
+    "dishFinder": "حسب الطبق",
+    "menu": "القائمة"
   },
   "home": {
     "brandTagline": "أماكن حقيقية. أجواء محلية.",

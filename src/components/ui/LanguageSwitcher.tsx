@@ -63,17 +63,17 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         aria-expanded={open}
         aria-label="Choose language"
         title="Language / Langue / Idioma / Sprache / اللغة"
-        className={`inline-flex items-center ${compact ? 'gap-1 px-2 py-1.5 sm:gap-1.5 sm:px-3' : 'gap-1.5 px-2.5 py-1.5 sm:px-3'} rounded-full bg-white/95 hover:bg-white border border-[#EADBCE] shadow-xs hover:shadow-md hover:border-[#C9A84C] transition-all duration-200 cursor-pointer text-[#29231F]`}
+        className={`inline-flex items-center min-h-[40px] ${compact ? 'gap-1 px-2.5 py-2 sm:gap-1.5 sm:px-3' : 'gap-1.5 px-3 py-2'} rounded-full bg-[#FFFDF9] hover:bg-white border border-[#E6DCCB] shadow-xs hover:border-[#5E6D3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6D3B]/40 transition-colors duration-150 cursor-pointer text-[#1F241D]`}
       >
-        <Globe className="w-3.5 h-3.5 text-[#C9A84C] shrink-0" />
+        <Globe className="w-3.5 h-3.5 text-[#7B5C15] shrink-0" />
         <span className="font-sans text-xs font-bold tracking-wide">{currentMeta.shortCode}</span>
         {!compact && (
-          <span className="hidden lg:inline font-sans text-xs text-[#71685F] font-medium">
+          <span className="hidden lg:inline font-sans text-xs text-[#615B52] font-medium">
             · {currentMeta.nativeLabel}
           </span>
         )}
         <ChevronDown
-          className={`w-3 h-3 text-[#71685F] transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+          className={`w-3.5 h-3.5 text-[#615B52] transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
         />
       </button>
 
@@ -81,7 +81,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         <div
           role="listbox"
           aria-label="Language options"
-          className="absolute right-0 rtl:right-auto rtl:left-0 mt-2 w-44 rounded-2xl bg-[#FFFDF9] border border-[#EADBCE] shadow-[0_16px_40px_rgba(60,40,25,0.16)] py-1.5 z-50"
+          className="absolute right-0 rtl:right-auto rtl:left-0 mt-2 w-48 rounded-2xl bg-[#FFFDF9] border border-[#E6DCCB] shadow-[0_16px_40px_rgba(60,40,25,0.16)] py-1.5 z-50"
         >
           {SUPPORTED_LANGS.map((code) => {
             const meta = LANG_META[code];
@@ -94,19 +94,19 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                 aria-selected={isActive}
                 onClick={() => handleSelect(code)}
                 dir={meta.dir}
-                className={`w-full px-3.5 py-2 text-left rtl:text-right flex items-center justify-between text-xs font-sans transition-colors cursor-pointer ${
+                className={`w-full min-h-[40px] px-3.5 py-2 text-left rtl:text-right flex items-center justify-between text-xs font-sans transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#FAF3E0] text-[#173042] font-bold'
-                    : 'text-[#29231F] hover:bg-[#FAF7F2] font-medium'
+                    ? 'bg-[#EEF2E6] text-[#1F241D] font-bold'
+                    : 'text-[#1F241D] hover:bg-[#FAF7F2] font-medium'
                 }`}
               >
-                <span className="flex items-center gap-2">
-                  <span className="inline-block w-6 text-[10px] font-bold uppercase tracking-wider text-[#C9A84C]">
+                <span className="flex items-center gap-2.5">
+                  <span className="inline-block w-6 text-[11px] font-bold uppercase tracking-wider text-[#7B5C15]">
                     {meta.shortCode}
                   </span>
                   <span>{meta.nativeLabel}</span>
                 </span>
-                {isActive && <Check className="w-3.5 h-3.5 text-[#C9A84C] shrink-0" />}
+                {isActive && <Check className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" />}
               </button>
             );
           })}

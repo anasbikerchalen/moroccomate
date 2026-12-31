@@ -12,6 +12,7 @@ import {
   UtensilsCrossed,
   Clock,
   BookOpen,
+  ExternalLink,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
@@ -22,7 +23,7 @@ import { trackEvent } from '../utils/analytics';
 import { buildDishFinderSeo } from '../data/seo/seoEngine';
 import logoImg from '../assets/images/logo.png';
 import {
-  AGADIR_ZONE_FILTERS,
+  CITY_ZONE_FILTERS,
   TAGINE_VARIANT_FILTERS,
   parseDishAndCityQuery,
 } from '../data/dishes/dishDictionary';
@@ -30,7 +31,50 @@ import {
   logZeroResultDishSearch,
   searchDishSpots,
 } from '../data/dishes/dishSearchEngine';
-import type { AgadirDishZone, DishCityId, TagineVariant } from '../data/dishes/types';
+import type { DishCityId, DishZone, TagineVariant } from '../data/dishes/types';
+
+const CITY_DISPLAY_META: Record<'agadir' | 'marrakech', {
+  name: string;
+  dishTitle: string;
+  breadcrumbLabel: string;
+  defaultCount: number;
+  defaultLinked: number;
+  heroTitle: string;
+  heroIntro: string;
+  placeholder: string;
+  allFoodLabel: string;
+  restaurantsLinkLabel: string;
+  spotsLabel: string;
+}> = {
+  agadir: {
+    name: 'Agadir',
+    dishTitle: 'Tagine',
+    breadcrumbLabel: 'Tagine in Agadir',
+    defaultCount: 41,
+    defaultLinked: 16,
+    heroTitle: '🍲 Best Tagines in Agadir — Compare MAD Prices',
+    heroIntro:
+      'Compare 41 tagine spots from Souk El Had stalls to Marina & Tamraght kitchens. Places listed on Moroccan Mate link directly to their full guide.',
+    placeholder: 'Filter by neighborhood, restaurant, or ingredient (e.g. kefta, lamb, Talborjt, Founty)...',
+    allFoodLabel: 'All Agadir Food',
+    restaurantsLinkLabel: 'Agadir Restaurants',
+    spotsLabel: 'Tagine Spots',
+  },
+  marrakech: {
+    name: 'Marrakech',
+    dishTitle: 'Tagine & Tanjia',
+    breadcrumbLabel: 'Tagine & Tanjia in Marrakech',
+    defaultCount: 46,
+    defaultLinked: 12,
+    heroTitle: '🍲 Best Tagines & Tanjia in Marrakech — Compare MAD Prices',
+    heroIntro:
+      'Compare 46 verified tagine and tanjia spots across Jemaa el-Fnaa, Rue Kennaria, Rahba Kedima, Kasbah, Guéliz, and Agdal — including 16 budget picks at or under 60 MAD. Every listing includes a direct Google Maps link.',
+    placeholder: 'Filter by neighborhood, restaurant, or ingredient (e.g. tanjia, kefta, Kennaria, Guéliz)...',
+    allFoodLabel: 'All Marrakech Food',
+    restaurantsLinkLabel: 'Marrakech Restaurants',
+    spotsLabel: 'Tagine & Tanjia Spots',
+  },
+};
 
 export default function DishFinderPage() {
   const { city: cityParam, dishSlug: dishSlugParam } = useParams<{
@@ -51,20 +95,31 @@ export default function DishFinderPage() {
 
   const rawCity = (cityParam || initialParams.get('city') || 'agadir').toLowerCase();
   const activeCity: DishCityId =
-    rawCity === 'marrakech' || rawCity === 'casablanca' ? rawCity : 'agadir';
+    rawCity === 'marrakech' || rawCity === 'marrakesh'
+      ? 'marrakech'
+      : rawCity === 'casablanca'
+        ? 'casablanca'
+        : 'agadir';
+  const liveCityKey: 'agadir' | 'marrakech' = activeCity === 'marrakech' ? 'marrakech' : 'agadir';
+  const cityMeta = CITY_DISPLAY_META[liveCityKey];
+  const zoneFilters = CITY_ZONE_FILTERS[liveCityKey];
 
   const rawDishQuery = dishSlugParam || initialParams.get('dish') || 'tagine';
   const parsedDish = useMemo(() => parseDishAndCityQuery(rawDishQuery), [rawDishQuery]);
-  const isAgadirTagineActive =
-    activeCity === 'agadir' && (parsedDish.dish?.slug === 'tagine' || rawDishQuery.toLowerCase().includes('tagine'));
+  const isTagineLikeQuery =
+    parsedDish.dish?.slug === 'tagine' ||
+    rawDishQuery.toLowerCase().includes('tagine') ||
+    rawDishQuery.toLowerCase().includes('tanjia');
+  const isCityTagineActive =
+    (activeCity === 'agadir' || activeCity === 'marrakech') && isTagineLikeQuery;
 
   const [searchText, setSearchText] = useState<string>(() => {
     if (dishSlugParam) return '';
     const q = initialParams.get('dish') || '';
-    return ['tagine', 'tajine'].includes(q.toLowerCase().trim()) ? '' : q;
+    return ['tagine', 'tajine', 'tanjia'].includes(q.toLowerCase().trim()) ? '' : q;
   });
 
-  const [selectedZone, setSelectedZone] = useState<'all' | AgadirDishZone>('all');
+  const [selectedZone, setSelectedZone] = useState<'all' | DishZone>('all');
   const [selectedVariant, setSelectedVariant] = useState<'all' | TagineVariant>(() => {
     const v = (initialParams.get('variant') || '').toLowerCase();
     const valid = TAGINE_VARIANT_FILTERS.some((f) => f.id === v);
@@ -75,12 +130,15 @@ export default function DishFinderPage() {
     return Number.isFinite(m) && m > 0 ? m : null;
   });
   const [exactPricesOnly, setExactPricesOnly] = useState(false);
-  const [linkedOnly, setLinkedOnly] = useState(false);
   const [alcoholFreeOnly, setAlcoholFreeOnly] = useState(false);
   const [sortBy, setSortBy] = useState<'best' | 'price_low' | 'rating' | 'distance'>('price_low');
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSelectedZone('all');
+  }, [activeCity]);
 
   useEffect(() => {
     const v = (new URLSearchParams(location.search).get('variant') || '').toLowerCase();
@@ -90,7 +148,7 @@ export default function DishFinderPage() {
   }, [location.search]);
 
   const { results, benchmark } = useMemo(() => {
-    if (!isAgadirTagineActive) {
+    if (!isCityTagineActive) {
       return {
         results: [],
         benchmark: {
@@ -105,38 +163,37 @@ export default function DishFinderPage() {
     }
 
     return searchDishSpots({
-      cityId: 'agadir',
+      cityId: liveCityKey,
       dishSlug: 'tagine',
       queryText: searchText,
       zone: selectedZone,
       variant: selectedVariant,
       maxMad,
       exactPricesOnly,
-      linkedOnly,
       alcoholFreeOnly,
       sortBy,
       userCoords,
     });
   }, [
-    isAgadirTagineActive,
+    isCityTagineActive,
+    liveCityKey,
     searchText,
     selectedZone,
     selectedVariant,
     maxMad,
     exactPricesOnly,
-    linkedOnly,
     alcoholFreeOnly,
     sortBy,
     userCoords,
   ]);
 
   useEffect(() => {
-    if (!isAgadirTagineActive) {
+    if (!isCityTagineActive) {
       logZeroResultDishSearch(rawDishQuery, activeCity, 0);
     } else if (results.length <= 1 && searchText.trim().length > 2) {
       logZeroResultDishSearch(searchText, activeCity, results.length);
     }
-  }, [isAgadirTagineActive, rawDishQuery, activeCity, results.length, searchText]);
+  }, [isCityTagineActive, rawDishQuery, activeCity, results.length, searchText]);
 
   const handleRequestLocation = () => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -170,7 +227,6 @@ export default function DishFinderPage() {
     setSelectedVariant('all');
     setMaxMad(null);
     setExactPricesOnly(false);
-    setLinkedOnly(false);
     setAlcoholFreeOnly(false);
     setSortBy('price_low');
   };
@@ -181,21 +237,23 @@ export default function DishFinderPage() {
     selectedVariant !== 'all' ||
     maxMad !== null ||
     exactPricesOnly ||
-    linkedOnly ||
     alcoholFreeOnly;
 
   const seo = useMemo(
     () =>
       buildDishFinderSeo({
-        citySlug: isHubRoute ? undefined : 'agadir',
+        citySlug: isHubRoute ? undefined : liveCityKey,
         dishSlug: isHubRoute ? undefined : 'tagine',
-        totalVenues: benchmark.totalVenues || 41,
+        totalVenues: benchmark.totalVenues || cityMeta.defaultCount,
         lowestMad: benchmark.lowestMad,
         averageMad: benchmark.averageMad,
-        linkedWebsiteVenues: benchmark.linkedWebsiteVenues || 16,
+        linkedWebsiteVenues: benchmark.linkedWebsiteVenues || cityMeta.defaultLinked,
       }),
     [
       isHubRoute,
+      liveCityKey,
+      cityMeta.defaultCount,
+      cityMeta.defaultLinked,
       benchmark.totalVenues,
       benchmark.lowestMad,
       benchmark.averageMad,
@@ -214,9 +272,9 @@ export default function DishFinderPage() {
         schemaData={seo.schemaData}
         breadcrumbs={seo.breadcrumbs}
         faq={seo.faq}
-        cityKey={isHubRoute ? undefined : 'agadir'}
-        cityName={isHubRoute ? 'Morocco' : 'Agadir'}
-        noIndex={!isAgadirTagineActive}
+        cityKey={isHubRoute ? undefined : liveCityKey}
+        cityName={isHubRoute ? 'Morocco' : cityMeta.name}
+        noIndex={!isCityTagineActive}
         disableHreflang
       />
 
@@ -241,10 +299,10 @@ export default function DishFinderPage() {
               Dish Finder
             </LocalizedLink>
             <LocalizedLink
-              to="/finder/agadir/food"
+              to={`/finder/${liveCityKey}/food`}
               className="hover:text-[#1F241D] whitespace-nowrap shrink-0"
             >
-              {t('dishes.agadirRestaurantsLink', { defaultValue: 'Agadir Restaurants' })}
+              {cityMeta.restaurantsLinkLabel}
             </LocalizedLink>
             <LocalizedLink
               to="/blog"
@@ -256,19 +314,19 @@ export default function DishFinderPage() {
 
           <div className="flex items-center gap-2 shrink-0">
             <LocalizedLink
-              to="/finder/agadir/food"
+              to={`/finder/${liveCityKey}/food`}
               className="min-h-[40px] px-4 py-2 rounded-full bg-[#5E6D3B] hover:bg-[#4B582E] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" />
-              <span>{t('dishes.allAgadirFood', { defaultValue: 'All Agadir Food' })}</span>
+              <span>{cityMeta.allFoodLabel}</span>
             </LocalizedLink>
           </div>
         </div>
       </header>
 
       <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        {/* Fallback state if user searched an unsupported dish/city during Agadir+Tagine prototype */}
-        {!isAgadirTagineActive ? (
+        {/* Fallback state if user searched an unsupported dish/city */}
+        {!isCityTagineActive ? (
           <section className="bg-[#FFFDF9] border border-[#E6DCCB] rounded-3xl p-6 sm:p-10 text-center max-w-2xl mx-auto space-y-5 shadow-[0_12px_30px_-8px_rgba(68,52,34,0.08)]">
             <div className="w-16 h-16 rounded-2xl bg-[#FAF1E4] text-3xl flex items-center justify-center mx-auto">
               🍲
@@ -278,15 +336,10 @@ export default function DishFinderPage() {
                 style={{ textWrap: 'balance' }}
                 className="font-display text-2xl sm:text-3xl font-semibold text-[#1F241D]"
               >
-                {t('dishes.prototypeTitle', {
-                  defaultValue: 'Agadir Tagine Finder is live right now',
-                })}
+                Agadir &amp; Marrakech Tagine Guides are live
               </h1>
               <p className="text-sm sm:text-base text-[#615B52] max-w-lg mx-auto leading-relaxed">
-                {t('dishes.prototypeFallbackBody', {
-                  dish: rawDishQuery,
-                  defaultValue: `We are rolling out Dish Finder one dish at a time. "${rawDishQuery}" is queued for our next update—explore all 41 Tagine spots in Agadir with real MAD prices right now.`,
-                })}
+                {`We are rolling out Dish Finder one dish at a time. "${rawDishQuery}" is queued for our next update—explore 41 Tagine spots in Agadir or 46 Tagine & Tanjia spots in Marrakech right now.`}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -295,11 +348,19 @@ export default function DishFinderPage() {
                 onClick={() => navigateLang('/dishes/agadir/tagine')}
                 className="min-h-[48px] px-6 py-3 rounded-full bg-[#C2613C] hover:bg-[#A44724] text-white text-sm sm:text-base font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
               >
-                <span>🍲 Open Agadir Tagines (41 spots)</span>
+                <span>🍲 Agadir Tagines (41)</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateLang('/dishes/marrakech/tagine')}
+                className="min-h-[48px] px-6 py-3 rounded-full bg-[#5E6D3B] hover:bg-[#4B582E] text-white text-sm sm:text-base font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <span>🍲 Marrakech Tagines (46)</span>
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
               <LocalizedLink
-                to="/finder/agadir/food"
+                to={`/finder/${liveCityKey}/food`}
                 className="min-h-[48px] px-6 py-3 rounded-full bg-[#EFE7DA] hover:bg-[#E6DCCB] text-[#1F241D] text-sm font-bold inline-flex items-center"
               >
                 Browse All Restaurants
@@ -308,7 +369,7 @@ export default function DishFinderPage() {
           </section>
         ) : (
           <>
-            {/* Hero Header + Big Glovo-Style Search + Price Benchmark */}
+            {/* Hero Header + City Switcher + Search + Price Benchmark */}
             <section className="bg-[#FFFDF9] border border-[#E6DCCB] rounded-3xl p-5 sm:p-7 shadow-[0_12px_30px_-8px_rgba(68,52,34,0.08)] space-y-5">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                 <div className="space-y-2 max-w-2xl">
@@ -317,7 +378,7 @@ export default function DishFinderPage() {
                       Dish Finder
                     </LocalizedLink>
                     <span aria-hidden="true">·</span>
-                    <span>{isHubRoute ? 'Morocco' : 'Agadir'}</span>
+                    <span>{isHubRoute ? 'Morocco' : cityMeta.name}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{benchmark.totalVenues} verified places</span>
                   </div>
@@ -327,50 +388,53 @@ export default function DishFinderPage() {
                   >
                     {isHubRoute
                       ? '🍲 Moroccan Dish Finder — Compare Real MAD Prices'
-                      : '🍲 Best Tagines in Agadir — Compare MAD Prices'}
+                      : cityMeta.heroTitle}
                   </h1>
                   <p className="text-sm sm:text-base text-[#615B52] leading-relaxed">
                     {isHubRoute
-                      ? 'Compare verified Moroccan dish prices in MAD by neighborhood and budget. Featured live guide: 41 tagine spots across Agadir with menu links.'
-                      : 'Compare 41 tagine spots from Souk El Had stalls to Marina & Tamraght kitchens. Places listed on Moroccan Mate link directly to their full guide.'}
+                      ? 'Compare verified Moroccan dish prices in MAD by neighborhood and budget. Live guides cover 41 tagine spots in Agadir and 46 tagine & tanjia spots in Marrakech.'
+                      : cityMeta.heroIntro}
                   </p>
-                  {isHubRoute && (
-                    <div className="pt-1">
-                      <LocalizedLink
-                        to="/dishes/agadir/tagine"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF1E4] hover:bg-[#F3E4CE] border border-[#E7CEB5] text-xs sm:text-sm font-bold text-[#9E411E] transition-colors"
-                      >
-                        <span>Open Dedicated Agadir Tagine Guide (41 spots)</span>
-                        <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                      </LocalizedLink>
-                    </div>
-                  )}
+                  <div className="pt-1 flex flex-wrap items-center gap-2">
+                    <LocalizedLink
+                      to="/dishes/agadir/tagine"
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-bold transition-colors ${
+                        !isHubRoute && liveCityKey === 'agadir'
+                          ? 'bg-[#C2613C] border-[#C2613C] text-white'
+                          : 'bg-[#FAF1E4] hover:bg-[#F3E4CE] border-[#E7CEB5] text-[#9E411E]'
+                      }`}
+                    >
+                      <span>Agadir Tagines (41)</span>
+                    </LocalizedLink>
+                    <LocalizedLink
+                      to="/dishes/marrakech/tagine"
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-bold transition-colors ${
+                        !isHubRoute && liveCityKey === 'marrakech'
+                          ? 'bg-[#C2613C] border-[#C2613C] text-white'
+                          : 'bg-[#FAF1E4] hover:bg-[#F3E4CE] border-[#E7CEB5] text-[#9E411E]'
+                      }`}
+                    >
+                      <span>Marrakech Tagine &amp; Tanjia (46)</span>
+                    </LocalizedLink>
+                  </div>
                 </div>
 
-                {/* Big 3-Number Local Price Benchmark */}
-                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto">
+                {/* Big 2-Number Local Price Benchmark */}
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto">
                   <div className="bg-[#EEF2E6] border border-[#D4DFC2] rounded-2xl px-3.5 py-3 text-center">
                     <p className="text-[11px] sm:text-xs font-semibold text-[#4B582E]">
                       Lowest Price
                     </p>
                     <p className="text-lg sm:text-2xl font-extrabold text-[#1F241D] tabular-nums mt-0.5">
-                      {benchmark.lowestMad ? `${benchmark.lowestMad} MAD` : '—'}
+                      {benchmark.lowestMad ? `${Number.isInteger(benchmark.lowestMad) ? benchmark.lowestMad : benchmark.lowestMad.toFixed(2)} MAD` : '—'}
                     </p>
                   </div>
                   <div className="bg-[#FAF1E4] border border-[#EAD4B8] rounded-2xl px-3.5 py-3 text-center">
                     <p className="text-[11px] sm:text-xs font-semibold text-[#9E411E]">
-                      Avg. Tagine
+                      Avg. {cityMeta.dishTitle}
                     </p>
                     <p className="text-lg sm:text-2xl font-extrabold text-[#1F241D] tabular-nums mt-0.5">
                       {benchmark.averageMad ? `~${benchmark.averageMad} MAD` : '—'}
-                    </p>
-                  </div>
-                  <div className="bg-[#F5EFE6] border border-[#E6DCCB] rounded-2xl px-3.5 py-3 text-center">
-                    <p className="text-[11px] sm:text-xs font-semibold text-[#615B52]">
-                      With Website Guide
-                    </p>
-                    <p className="text-lg sm:text-2xl font-extrabold text-[#1F241D] tabular-nums mt-0.5">
-                      {benchmark.linkedWebsiteVenues}/{benchmark.totalVenues}
                     </p>
                   </div>
                 </div>
@@ -384,8 +448,8 @@ export default function DishFinderPage() {
                     type="text"
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
-                    placeholder="Filter by neighborhood, restaurant, or ingredient (e.g. kefta, lamb, Talborjt, Founty)..."
-                    aria-label="Filter tagine spots in Agadir"
+                    placeholder={cityMeta.placeholder}
+                    aria-label={`Filter tagine spots in ${cityMeta.name}`}
                     className="w-full bg-transparent px-3 py-2 text-sm sm:text-base font-medium text-[#1F241D] placeholder:text-[#7E766B] focus:outline-none"
                   />
                   {searchText && (
@@ -453,7 +517,7 @@ export default function DishFinderPage() {
               <div className="pt-3 border-t border-[#EFE7DA] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 {/* Area Buttons */}
                 <div className="flex flex-wrap items-center gap-2">
-                  {AGADIR_ZONE_FILTERS.map((z) => {
+                  {zoneFilters.map((z) => {
                     const active = selectedZone === z.id;
                     return (
                       <button
@@ -478,7 +542,7 @@ export default function DishFinderPage() {
                   {(
                     [
                       { val: null, label: 'Any MAD' },
-                      { val: 70, label: '≤ 70 MAD' },
+                      { val: 60, label: '≤ 60 MAD' },
                       { val: 110, label: '≤ 110 MAD' },
                     ] as const
                   ).map((b) => {
@@ -515,19 +579,6 @@ export default function DishFinderPage() {
 
                   <button
                     type="button"
-                    onClick={() => setLinkedOnly((p) => !p)}
-                    aria-pressed={linkedOnly}
-                    className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                      linkedOnly
-                        ? 'bg-[#5E6D3B] text-white'
-                        : 'bg-[#FAF7F2] hover:bg-[#EEF2E6] text-[#1F241D] border border-[#E6DCCB]'
-                    }`}
-                  >
-                    Full Website Guide ({benchmark.linkedWebsiteVenues})
-                  </button>
-
-                  <button
-                    type="button"
                     onClick={() => setAlcoholFreeOnly((p) => !p)}
                     aria-pressed={alcoholFreeOnly}
                     className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
@@ -546,7 +597,7 @@ export default function DishFinderPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
               <div className="flex items-center gap-3 flex-wrap">
                 <p className="text-base sm:text-lg font-bold text-[#1F241D] tabular-nums">
-                  Showing {results.length} of {benchmark.totalVenues} Tagine Spots
+                  Showing {results.length} of {benchmark.totalVenues} {cityMeta.spotsLabel}
                 </p>
                 {hasActiveFilters && (
                   <button
@@ -591,23 +642,23 @@ export default function DishFinderPage() {
               <section className="bg-[#FFFDF9] border border-[#E6DCCB] rounded-3xl p-8 text-center space-y-4">
                 <p className="text-3xl" aria-hidden="true">🍲</p>
                 <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#1F241D]">
-                  No Agadir tagine spots match all those filters
+                  No {cityMeta.name} tagine spots match all those filters
                 </h2>
                 <p className="text-sm text-[#615B52] max-w-md mx-auto">
-                  Try raising your max MAD budget or switching back to all neighborhoods in Agadir.
+                  Try raising your max MAD budget or switching back to all neighborhoods in {cityMeta.name}.
                 </p>
                 <button
                   type="button"
                   onClick={resetAllFilters}
                   className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#C2613C] hover:bg-[#A44724] text-white text-sm font-bold cursor-pointer"
                 >
-                  Show All 41 Agadir Tagine Spots
+                  Show All {benchmark.totalVenues || cityMeta.defaultCount} {cityMeta.name} Spots
                 </button>
               </section>
             ) : (
               /* Ultra-Scannable 2-Column Dish Comparison Cards */
               <section
-                aria-label="Agadir Tagine comparison results"
+                aria-label={`${cityMeta.name} Tagine comparison results`}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"
               >
                 {results.map((spot) => (
@@ -707,49 +758,67 @@ export default function DishFinderPage() {
                       </ul>
                     </div>
 
-                    {/* Footer Action Row: STRICTLY LINK ONLY IF RESTAURANT EXISTS ON WEBSITE AND HAS DISHES */}
-                    <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-                      {spot.placeUrl ? (
-                        <>
-                          <span className="text-xs font-medium text-[#5E6D3B]">
-                            Full place guide available on Moroccan Mate
-                          </span>
-                          <div className="flex flex-wrap items-center gap-2">
-                            {spot.menuUrl && (
-                              <a
-                                href={lp(spot.menuUrl)}
-                                onClick={() =>
-                                  trackEvent('ui_click', {
-                                    button_name: 'dish_card_full_menu',
-                                    place: spot.venueName,
-                                  })
-                                }
-                                className="min-h-[42px] px-4 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#EEF2E6] border border-[#D8CBB8] text-[#1F241D] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
-                              >
-                                <UtensilsCrossed className="w-3.5 h-3.5 text-[#5E6D3B]" />
-                                <span>Full Menu</span>
-                              </a>
-                            )}
+                    {/* Footer Action Row: Google Maps link + Place Guide / Full Menu when available */}
+                    <div className="pt-1 flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {spot.googleMapsUrl && (
+                          <a
+                            href={spot.googleMapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() =>
+                              trackEvent('ui_click', {
+                                button_name: 'dish_card_google_maps',
+                                place: spot.venueName,
+                                city: spot.cityId,
+                              })
+                            }
+                            className="min-h-[42px] px-3.5 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#EFE7DA] border border-[#D8CBB8] text-[#1F241D] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                          >
+                            <MapPin className="w-3.5 h-3.5 text-[#C2613C] shrink-0" />
+                            <span>Google Maps</span>
+                            <ExternalLink className="w-3 h-3 text-[#7E766B] shrink-0" />
+                          </a>
+                        )}
+                        {!spot.placeUrl && !spot.googleMapsUrl && (
+                          <p className="text-xs text-[#7E766B]">
+                            Price directory entry
+                          </p>
+                        )}
+                      </div>
+
+                      {spot.placeUrl && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          {spot.menuUrl && (
                             <a
-                              href={lp(spot.placeUrl)}
+                              href={lp(spot.menuUrl)}
                               onClick={() =>
                                 trackEvent('ui_click', {
-                                  button_name: 'dish_card_place_guide',
+                                  button_name: 'dish_card_full_menu',
                                   place: spot.venueName,
                                 })
                               }
-                              className="min-h-[42px] px-4 py-2 rounded-full bg-[#5E6D3B] hover:bg-[#4B582E] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                              className="min-h-[42px] px-4 py-2 rounded-full bg-[#FAF7F2] hover:bg-[#EEF2E6] border border-[#D8CBB8] text-[#1F241D] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                             >
-                              <BookOpen className="w-3.5 h-3.5" />
-                              <span>Place Guide</span>
-                              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                              <UtensilsCrossed className="w-3.5 h-3.5 text-[#5E6D3B]" />
+                              <span>Full Menu</span>
                             </a>
-                          </div>
-                        </>
-                      ) : (
-                        <p className="text-xs text-[#7E766B]">
-                          Price directory entry · Not yet on Moroccan Mate
-                        </p>
+                          )}
+                          <a
+                            href={lp(spot.placeUrl)}
+                            onClick={() =>
+                              trackEvent('ui_click', {
+                                button_name: 'dish_card_place_guide',
+                                place: spot.venueName,
+                              })
+                            }
+                            className="min-h-[42px] px-4 py-2 rounded-full bg-[#5E6D3B] hover:bg-[#4B582E] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                          >
+                            <BookOpen className="w-3.5 h-3.5" />
+                            <span>Place Guide</span>
+                            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                          </a>
+                        </div>
                       )}
                     </div>
                   </article>

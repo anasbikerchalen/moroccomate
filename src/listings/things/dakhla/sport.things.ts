@@ -216,7 +216,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     id: "dakhla-pk25-kitesurf-spot",
     city: "dakhla",
     name: "PK25 Kitesurf Spot",
-    neighborhood: "Lagoon",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -330,7 +330,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     id: "dakhla-dakhla-attitude",
     city: "dakhla",
     name: "Dakhla Attitude at Pointe du Dragon",
-    neighborhood: "Lagoon Camp Zone",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -444,7 +444,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     id: "dakhla-kbc-dakhla",
     city: "dakhla",
     name: "KBC Dakhla",
-    neighborhood: "Lagoon Sports Zone",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -558,7 +558,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     id: "dakhla-quad-and-events",
     city: "dakhla",
     name: "Dakhla Quad & Events Desert Ride",
-    neighborhood: "City / Dune Access Zone",
+    neighborhood: "Imlili Desert",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -672,7 +672,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     id: "dakhla-fitness-gym",
     city: "dakhla",
     name: "Dakhla Fitness Gym",
-    neighborhood: "City Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "friends"],
@@ -1349,7 +1349,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     id: "dakhla-ride-adventures-quad",
     city: "dakhla",
     name: "Dakhla Ride Adventures - Quad & Buggy Tours",
-    neighborhood: "PK28",
+    neighborhood: "PK28 Lagoon",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -1542,7 +1542,7 @@ export const dakhlaSportThings: ThingToDoListing[] = [
     id: "dakhla-white-dune-4x4",
     city: "dakhla",
     name: "White Dune 4x4 Desert Tour",
-    neighborhood: "Southern Desert",
+    neighborhood: "Imlili Desert",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends"],

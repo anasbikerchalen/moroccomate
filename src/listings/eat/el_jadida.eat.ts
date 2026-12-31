@@ -2222,7 +2222,7 @@ export const el_jadidaEat: EatListing[] = [
     // ── 3. UI (presentation, stories, schedules, location, menus & contacts) ──
     ui: {
       name: "Sel de Mer (Mazagan)",
-      neighborhood: "Mazagan (near Azemmour)",
+      neighborhood: "Mazagan",
       description: "An upscale indoor seafood dining room inside the five-star Mazagan Beach & Golf Resort near Azemmour (KM 10 Route de Casablanca, ~10–15 km northeast of downtown El Jadida). Guests choose fish from an iced market display before chefs roast it in sea-salt crust or grill Atlantic lobster over coals.",
       customStory: "Set inside Mazagan Beach & Golf Resort along the Atlantic dunes near Azemmour (north of El Jadida), Sel de Mer transforms fresh Oualidia oysters, caviar, and salt-crusted wild sea bass into one of Morocco's premier coastal fine-dining experiences. All seafood and meat dishes are halal, paired with a licensed sommelier wine list.",
       tip: "Smart-casual dress code applies; book at least 24 hours ahead via Mazagan concierge (+212 523 38 80 00) so your name is registered at the resort security gate. Order the tableside salt-crusted sea bass.",

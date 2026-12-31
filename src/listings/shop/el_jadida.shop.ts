@@ -544,7 +544,7 @@ export const elJadidaShops: ShopListing[] = [
     type: 'supermarket',
     shopDomain: 'essentials',
     category: 'Hypermarket',
-    neighborhood: 'Cité de l’Air',
+    neighborhood: 'Cité de l\'Air',
     description: 'Full-scale Moroccan hypermarket in Cité de l’Air (Hay El Matar) at the junction of Boulevard Bir Anzarane and Boulevard Ennakhil. Well-stocked with fresh produce, Moroccan pastry & bakery counters, local pantry staples, household goods, and an indoor shopping gallery.',
     priceLevel: 'budget',
     pricingModel: 'fixed',

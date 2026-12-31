@@ -216,7 +216,7 @@ export const meknesNatureThings: ThingToDoListing[] = [
     id: "meknes-sahrij-swani",
     city: "meknes",
     name: "Sahrij Swani",
-    neighborhood: "Swani District",
+    neighborhood: "Médina Ancienne",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

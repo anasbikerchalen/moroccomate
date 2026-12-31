@@ -2,6 +2,8 @@ import { buildPlaceUrl, getPlaceBySlug } from '../../listings/placeRoutes';
 import { getListingRating } from '../../listings/utils';
 import { localizeListing } from '../../listings/translations';
 import { getAllActivities } from '../../things-to-do';
+import { getStayPriceMad } from '../../engine/stayAdapter';
+import { getEatPriceMetrics } from '../../utils/eatPrice';
 import { cityMap } from '../cities';
 import { CATEGORY_LABELS_I18N, type BrowseSegment } from '../seo/i18nSeo';
 import type { AppLanguage } from '../../utils/localeRouting';
@@ -58,11 +60,14 @@ export function resolveBlogPlace(ref: PlaceRef, lang: AppLanguage): ResolvedBlog
       const rating = ratingVal > 0 ? Math.round(ratingVal * 10) / 10 : null;
 
       let priceText: string | null = null;
-      if (ref.category === 'sleep' && Number(rawListing.pricePerNight) > 0) {
-        priceText = `~€${Math.round(Number(rawListing.pricePerNight))}`;
+      if (ref.category === 'sleep') {
+        const mad = getStayPriceMad(rawListing, cityId);
+        if (mad > 0) priceText = `~${mad.toLocaleString('en-US')} MAD`;
       } else if (ref.category === 'food') {
-        const pp = Number(rawListing.filter?.pricePerPerson ?? rawListing.pricePerPerson ?? 0);
-        if (pp > 0) priceText = `~€${Math.round(pp)}`;
+        const metrics = getEatPriceMetrics(rawListing);
+        if (metrics.avgPersonMad > 0) {
+          priceText = metrics.perPersonRangeText || `~${metrics.avgPersonMad.toLocaleString('en-US')} MAD`;
+        }
       }
 
       return {

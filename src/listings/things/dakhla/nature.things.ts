@@ -216,7 +216,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-lagoon",
     city: "dakhla",
     name: "Dakhla Lagoon",
-    neighborhood: "Lagoon Peninsula",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -330,7 +330,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-white-dune",
     city: "dakhla",
     name: "White Dune",
-    neighborhood: "Lagoon South",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -444,7 +444,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-dragon-island",
     city: "dakhla",
     name: "Dragon Island (L'île Herné)",
-    neighborhood: "Lagoon",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -558,7 +558,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-foum-el-bouir",
     city: "dakhla",
     name: "Foum El Bouir",
-    neighborhood: "Atlantic Side",
+    neighborhood: "Cap de Dakhla",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -672,7 +672,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-portorico-beach",
     city: "dakhla",
     name: "Portorico Beach",
-    neighborhood: "South of Dakhla",
+    neighborhood: "Cap de Dakhla",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -786,7 +786,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-puertito-beach",
     city: "dakhla",
     name: "Puertito Beach",
-    neighborhood: "Southern Coast",
+    neighborhood: "Cap de Dakhla",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -900,7 +900,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-asmaa-hot-spring",
     city: "dakhla",
     name: "Asmaa Hot Spring",
-    neighborhood: "Desert Route",
+    neighborhood: "Imlili Desert",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends", "seniors"],
@@ -1011,7 +1011,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-sebkha-imlili",
     city: "dakhla",
     name: "Sebkha Imlili",
-    neighborhood: "South Desert Zone",
+    neighborhood: "Imlili Desert",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1125,7 +1125,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-ocean-vagabond",
     city: "dakhla",
     name: "Ocean Vagabond Lagoon",
-    neighborhood: "Lagoon Camp Zone",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1236,7 +1236,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-sahara-sailing",
     city: "dakhla",
     name: "Sahara Sailing Catamaran Cruise",
-    neighborhood: "Lagoon",
+    neighborhood: "Lagoon Kitesurf Strip",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -1350,7 +1350,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-ranch-des-dunes",
     city: "dakhla",
     name: "Ranch Des Dunes Horse Riding",
-    neighborhood: "Dune Zone",
+    neighborhood: "Imlili Desert",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -1464,7 +1464,7 @@ export const dakhlaNatureThings: ThingToDoListing[] = [
     id: "dakhla-lassarga-beach",
     city: "dakhla",
     name: "Lassarga Beach",
-    neighborhood: "Outer Coast",
+    neighborhood: "Cap de Dakhla",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends"],

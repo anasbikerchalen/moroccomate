@@ -75,12 +75,10 @@ export const TETOUAN_MARTIL_THINGS_NEIGHBORHOODS: string[] = [
   "Hassan II Square",
   "Kabila",
   "Marina Smir",
-  "Martil Beachfront",
-  "Martil Port",
-  "Martil Waterfront",
+  "Front de Mer",
   "Modern District",
   "Old Medina",
-  "Ras El Ma",
+  "Kitane",
   "Tamuda",
   "Tamuda Bay"
 ];

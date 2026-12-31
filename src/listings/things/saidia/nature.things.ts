@@ -216,7 +216,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-plage-de-sa-dia",
     city: "saidia",
     name: "Plage de Saïdia",
-    neighborhood: "Main Beachfront",
+    neighborhood: "Plage Municipale",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -287,7 +287,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-marina-sa-dia-promenade",
     city: "saidia",
     name: "Marina Saïdia Promenade",
-    neighborhood: "Marina",
+    neighborhood: "Marina Saïdia",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "business-friendly"],
@@ -358,7 +358,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-med-sa-dia-corniche-bike-ride",
     city: "saidia",
     name: "Med-Saïdia Corniche Bike Ride",
-    neighborhood: "Resort Corniche",
+    neighborhood: "Boulevard Corniche",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -429,7 +429,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-moulouya-estuary-birdwatching",
     city: "saidia",
     name: "Moulouya Estuary Birdwatching",
-    neighborhood: "Moulouya Mouth",
+    neighborhood: "Moulouya National Park",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -571,7 +571,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-eucalyptus-beachfront-walk",
     city: "saidia",
     name: "Eucalyptus Beachfront Walk",
-    neighborhood: "Main Promenade",
+    neighborhood: "Boulevard Corniche",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -642,7 +642,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-jet-ski-session-at-sa-dia-beach",
     city: "saidia",
     name: "Jet Ski Session at Saïdia Beach",
-    neighborhood: "Water Sports Zone",
+    neighborhood: "Plage Municipale",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -713,7 +713,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-sailing-lesson-from-marina-sa-dia",
     city: "saidia",
     name: "Sailing Lesson from Marina Saïdia",
-    neighborhood: "Marina",
+    neighborhood: "Marina Saïdia",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -784,7 +784,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-alpamare-water-park",
     city: "saidia",
     name: "Alpamare Water Park",
-    neighborhood: "Resort Zone",
+    neighborhood: "Marina Saïdia",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -855,7 +855,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-sa-dia-golf-round",
     city: "saidia",
     name: "Saïdia Golf Round",
-    neighborhood: "Resort Golf Area",
+    neighborhood: "Marina Saïdia",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "friends", "business-friendly"],
@@ -926,7 +926,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-beni-snassen-quad-ride",
     city: "saidia",
     name: "Beni-Snassen Quad Ride",
-    neighborhood: "Foothill Outskirts",
+    neighborhood: "Beni-Snassen",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1068,7 +1068,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-cap-de-leau-beach-trip",
     city: "saidia",
     name: "Cap de l'Eau Beach Trip",
-    neighborhood: "Ras El Ma / Cap de l'Eau",
+    neighborhood: "Ras El Ma",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "large-groups"],
@@ -1139,7 +1139,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-sunset-seafood-at-the-marina",
     city: "saidia",
     name: "Sunset Seafood at the Marina",
-    neighborhood: "Marina",
+    neighborhood: "Marina Saïdia",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1210,7 +1210,7 @@ export const saidiaNatureThings: ThingToDoListing[] = [
     id: "saidia-parc-sa-dia-family-stroll",
     city: "saidia",
     name: "Parc Saïdia Family Stroll",
-    neighborhood: "Town Park",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

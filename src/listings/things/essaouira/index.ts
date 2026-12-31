@@ -81,7 +81,7 @@ export const ESSAOUIRA_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const ESSAOUIRA_THINGS_NEIGHBORHOODS: string[] = [
   "Diabat",
-  "Essaouira Beach",
+  "Dunes",
   "Had Draa",
   "Mellah",
   "Médina Ancienne",

@@ -34,7 +34,7 @@
  *   id: 'stay-[city]-[slug]',
  *   city: 'chefchaouen',
  *   name: '',
- *   neighborhood: 'Medina',
+ *   neighborhood: 'Outa El Hammam',
  *   description: '',
  *   pricePerNight: 850,
  *   lifestyle: 'balanced',

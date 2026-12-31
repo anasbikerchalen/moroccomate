@@ -300,6 +300,7 @@ export interface IndexablePage {
         headlinePriceText: string;
         address: string;
         timingNote?: string;
+        googleMapsUrl: string | null;
         placeUrl: string | null;
         menuUrl: string | null;
         items: Array<{ label: string; priceText: string }>;
@@ -916,7 +917,7 @@ export function collectStaticPages(): IndexablePage[] {
     });
   }
 
-  // Dish Finder (/dishes hub & /dishes/agadir/tagine guide)
+  // Dish Finder (/dishes hub, /dishes/agadir/tagine & /dishes/marrakech/tagine)
   const agadirTagineData = searchDishSpots({
     cityId: 'agadir',
     dishSlug: 'tagine',
@@ -935,11 +936,41 @@ export function collectStaticPages(): IndexablePage[] {
     headlinePriceText: s.headlinePriceText,
     address: s.address,
     ...(s.timingNote ? { timingNote: s.timingNote } : {}),
+    googleMapsUrl: s.googleMapsUrl,
     placeUrl: s.placeUrl,
     menuUrl: s.menuUrl,
     items: s.items.map((it) => ({ label: it.label, priceText: it.priceText })),
   }));
   const dishLastChecked = agadirTagineData.results
+    .map((s) => s.lastChecked)
+    .filter((d): d is string => /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')))
+    .sort()
+    .pop();
+
+  const marrakechTagineData = searchDishSpots({
+    cityId: 'marrakech',
+    dishSlug: 'tagine',
+    sortBy: 'price_low',
+  });
+  const marrakechDishBench = {
+    totalVenues: marrakechTagineData.benchmark.totalVenues,
+    exactPricedVenues: marrakechTagineData.benchmark.exactPricedVenues,
+    lowestMad: marrakechTagineData.benchmark.lowestMad,
+    averageMad: marrakechTagineData.benchmark.averageMad,
+    linkedWebsiteVenues: marrakechTagineData.benchmark.linkedWebsiteVenues,
+  };
+  const marrakechDishSpotsSummary = marrakechTagineData.results.map((s) => ({
+    name: s.venueName,
+    neighborhood: s.neighborhood,
+    headlinePriceText: s.headlinePriceText,
+    address: s.address,
+    ...(s.timingNote ? { timingNote: s.timingNote } : {}),
+    googleMapsUrl: s.googleMapsUrl,
+    placeUrl: s.placeUrl,
+    menuUrl: s.menuUrl,
+    items: s.items.map((it) => ({ label: it.label, priceText: it.priceText })),
+  }));
+  const marrakechDishLastChecked = marrakechTagineData.results
     .map((s) => s.lastChecked)
     .filter((d): d is string => /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')))
     .sort()
@@ -957,7 +988,9 @@ export function collectStaticPages(): IndexablePage[] {
     lang: 'en',
     hasLocalizedRoutes: false,
     priority: 0.8,
-    ...(dishLastChecked ? { lastUpdated: dishLastChecked } : {}),
+    ...(marrakechDishLastChecked || dishLastChecked
+      ? { lastUpdated: [dishLastChecked, marrakechDishLastChecked].filter(Boolean).sort().pop() }
+      : {}),
     title: dishHubSeo.title,
     description: dishHubSeo.description,
     image: dishHubSeo.image,
@@ -969,7 +1002,7 @@ export function collectStaticPages(): IndexablePage[] {
       dishFinder: {
         isHub: true,
         intro:
-          'Compare verified Moroccan dish prices in MAD by neighborhood and budget. Featured live guide: 41 tagine spots across Agadir with full menu links.',
+          'Compare verified Moroccan dish prices in MAD by neighborhood and budget. Live guides cover 41 tagine spots in Agadir and 46 tagine & tanjia spots in Marrakech.',
         benchmark: dishBench,
         spots: dishSpotsSummary,
       },
@@ -1007,6 +1040,41 @@ export function collectStaticPages(): IndexablePage[] {
           'Compare 41 tagine spots from Souk El Had stalls to Marina & Tamraght kitchens. Places listed on Moroccan Mate link directly to their full guide and MAD menu.',
         benchmark: dishBench,
         spots: dishSpotsSummary,
+      },
+    },
+  });
+
+  const marrakechTagineSeo = buildDishFinderSeo({
+    citySlug: 'marrakech',
+    dishSlug: 'tagine',
+    totalVenues: marrakechDishBench.totalVenues,
+    lowestMad: marrakechDishBench.lowestMad,
+    averageMad: marrakechDishBench.averageMad,
+    linkedWebsiteVenues: marrakechDishBench.linkedWebsiteVenues,
+  });
+  pages.push({
+    path: '/dishes/marrakech/tagine',
+    basePath: '/dishes/marrakech/tagine',
+    lang: 'en',
+    hasLocalizedRoutes: false,
+    priority: 0.8,
+    ...(marrakechDishLastChecked ? { lastUpdated: marrakechDishLastChecked } : {}),
+    title: marrakechTagineSeo.title,
+    description: marrakechTagineSeo.description,
+    image: marrakechTagineSeo.image,
+    jsonLd: marrakechTagineSeo.jsonLd,
+    breadcrumbs: marrakechTagineSeo.breadcrumbs,
+    faq: marrakechTagineSeo.faq,
+    h1: marrakechTagineSeo.h1,
+    meta: {
+      city: 'Marrakech',
+      citySlug: 'marrakech',
+      dishFinder: {
+        isHub: false,
+        intro:
+          'Compare 46 verified tagine and tanjia spots across Jemaa el-Fnaa, Rue Kennaria, Rahba Kedima, Kasbah, Guéliz, and Agdal — including 16 budget picks at or under 60 MAD. Every spot includes a Google Maps link.',
+        benchmark: marrakechDishBench,
+        spots: marrakechDishSpotsSummary,
       },
     },
   });

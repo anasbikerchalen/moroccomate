@@ -27,7 +27,7 @@ import {
 import { getListingRating, isListingHiddenOrUnverified } from '../listings/utils';
 import { cityMap } from '../data/cities';
 import logoImg from '../assets/images/logo.png';
-import { getStayOwnerAnswer } from '../engine/stayAdapter';
+import { getStayOwnerAnswer, getStayPriceMad } from '../engine/stayAdapter';
 import { getCityPopularIntents, doesListingMatchIntent } from '../data/seo/searchIntents';
 import { hasListingTranslations, localizeListing } from '../listings/translations';
 import { getPlaceUiCopy, localizeCityName } from '../data/placeUiI18n';
@@ -217,40 +217,93 @@ export default function PlaceListingPage() {
     };
   }, []);
 
-  // Sibling places in the same city for crawlable internal linking
+  // Contextually matched sibling places in the same city (neighborhood, price tier, property type, tags)
   const sisterPlaces = useMemo(() => {
     if (!cityKey || !category) return [];
     try {
       const index = getPlaceIndex(cityKey, category);
-      const siblings: Array<{
+      const currentRaw = index.bySlug.get(slug || '');
+      const currentNeighborhood = String(currentRaw?.neighborhood || '').toLowerCase().trim();
+      const currentType = String(currentRaw?.type || '').toLowerCase().trim();
+      const currentLifestyle = String(currentRaw?.lifestyle || '').toLowerCase().trim();
+      const currentPriceMad = category === 'sleep' && currentRaw ? getStayPriceMad(currentRaw, cityKey) : 0;
+      const currentTags = new Set(
+        [
+          ...(Array.isArray(currentRaw?.tags) ? currentRaw.tags : []),
+          ...(Array.isArray(currentRaw?.vibeTags) ? currentRaw.vibeTags : []),
+        ].map((x) => String(x).toLowerCase())
+      );
+
+      const candidates: Array<{
         id: string;
         slug: string;
         name: string;
         neighborhood?: string;
         rating?: number;
         pricingModel?: 'fixed' | 'negotiable' | 'mixed' | 'market_price';
+        score: number;
       }> = [];
+
       for (const [s, rawEntry] of index.bySlug.entries()) {
-        if (s !== slug && !isListingHiddenOrUnverified(rawEntry)) {
-          const l = localizeListing(rawEntry, lang);
-          const r = getListingRating(l);
-          const rawPm = rawEntry?.pricingModel;
-          const pricingModel =
-            rawPm === 'fixed' || rawPm === 'negotiable' || rawPm === 'mixed' || rawPm === 'market_price'
-              ? rawPm
-              : undefined;
-          siblings.push({
-            id: String(rawEntry?.id || s),
-            slug: s,
-            name: l.name || l.title || 'Place',
-            neighborhood: l.neighborhood,
-            rating: r?.averageRating,
-            pricingModel,
-          });
-          if (siblings.length >= 6) break;
+        if (s === slug || isListingHiddenOrUnverified(rawEntry)) continue;
+        const l = localizeListing(rawEntry, lang);
+        const r = getListingRating(l);
+        const rawPm = rawEntry?.pricingModel;
+        const pricingModel =
+          rawPm === 'fixed' || rawPm === 'negotiable' || rawPm === 'mixed' || rawPm === 'market_price'
+            ? rawPm
+            : undefined;
+
+        let score = 0;
+        const entryNeighborhood = String(rawEntry?.neighborhood || '').toLowerCase().trim();
+        if (currentNeighborhood && entryNeighborhood && entryNeighborhood === currentNeighborhood) {
+          score += 5;
         }
+        const entryType = String(rawEntry?.type || '').toLowerCase().trim();
+        if (currentType && entryType && entryType === currentType) {
+          score += 4;
+        }
+        const entryLifestyle = String(rawEntry?.lifestyle || '').toLowerCase().trim();
+        if (currentLifestyle && entryLifestyle && entryLifestyle === currentLifestyle) {
+          score += 2.5;
+        }
+        if (category === 'sleep' && currentPriceMad > 0) {
+          const entryMad = getStayPriceMad(rawEntry, cityKey);
+          if (entryMad > 0) {
+            const ratio = Math.max(currentPriceMad, entryMad) / Math.min(currentPriceMad, entryMad);
+            if (ratio <= 1.35) score += 4;
+            else if (ratio <= 1.6) score += 2;
+            else if (ratio >= 2.8) score -= 2;
+          }
+        }
+        const entryTags = [
+          ...(Array.isArray(rawEntry?.tags) ? rawEntry.tags : []),
+          ...(Array.isArray(rawEntry?.vibeTags) ? rawEntry.vibeTags : []),
+        ];
+        let tagOverlap = 0;
+        for (const t of entryTags) {
+          if (currentTags.has(String(t).toLowerCase())) tagOverlap += 1;
+        }
+        score += Math.min(tagOverlap, 4);
+        if (r?.averageRating) {
+          score += Math.min(Number(r.averageRating), 5) * 0.3;
+        }
+
+        candidates.push({
+          id: String(rawEntry?.id || s),
+          slug: s,
+          name: l.name || l.title || 'Place',
+          neighborhood: l.neighborhood,
+          rating: r?.averageRating,
+          pricingModel,
+          score,
+        });
       }
-      return siblings;
+
+      return candidates
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6)
+        .map(({ score: _score, ...rest }) => rest);
     } catch {
       return [];
     }
@@ -515,6 +568,38 @@ export default function PlaceListingPage() {
           <ChevronRight className="w-3 h-3 text-stone-400 rtl:rotate-180 shrink-0" />
           <span className="text-[#1F241D] font-semibold truncate max-w-[240px] sm:max-w-none">{placeName}</span>
         </nav>
+        {cityKey === 'agadir' &&
+          category === 'sleep' &&
+          /taghazout|imi ouaddar/i.test(`${listing?.neighborhood || ''} ${listing?.name || ''}`) && (
+            <div className="mx-auto w-full max-w-6xl px-4 pb-2 sm:px-6 lg:px-8 text-xs text-[#615B52] flex items-center gap-2 flex-wrap">
+              <MapPin className="w-3.5 h-3.5 text-[#C85A32] shrink-0" />
+              <span>
+                {lang === 'fr'
+                  ? 'Près d’Agadir (~25 min au nord, côte de Taghazout Bay)'
+                  : lang === 'es'
+                    ? 'Cerca de Agadir (~25 min al norte, costa de Taghazout Bay)'
+                    : lang === 'de'
+                      ? 'Nahe Agadir (~25 Min. nördlich, Küste Taghazout Bay)'
+                      : lang === 'ar'
+                        ? 'بالقرب من أكادير (~25 دقيقة شمالاً، ساحل تغازوت باي)'
+                        : 'Located near Agadir (~25 min north on the Taghazout Bay coast)'}
+              </span>
+              <LocalizedLink
+                to="/finder/taghazout/sleep"
+                className="font-semibold text-[#5E6D3B] underline hover:text-[#1F241D]"
+              >
+                {lang === 'fr'
+                  ? 'Voir les séjours à Taghazout'
+                  : lang === 'es'
+                    ? 'Ver alojamientos en Taghazout'
+                    : lang === 'de'
+                      ? 'Unterkünfte in Taghazout ansehen'
+                      : lang === 'ar'
+                        ? 'تصفح الإقامات في تغازوت'
+                        : 'Browse Taghazout stays'}
+              </LocalizedLink>
+            </div>
+          )}
       </div>
 
       {/* Main content: the full place detail */}

@@ -2576,7 +2576,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Restaurant Yacht Club Agadir",
-      neighborhood: "Fishing Port",
+      neighborhood: "Marina Agadir",
       description: "A refined seafood institution directly in Agadir's working fishing harbor. Celebrated for ultra-fresh fish sourced directly from the morning catch, prepared with French and Italian culinary expertise.",
       tip: "Reserve ahead for lunch to get the freshest catch of the day. The oysters gratinées are a standout specialty.",
       badge: "hidden-gem",
@@ -2799,7 +2799,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Tafarnout",
-      neighborhood: "Ville Nouvelle",
+      neighborhood: "Centre-Ville",
       description: "An Agadir institution since 1984. This legendary bakery-patisserie, café, and breakfast room serves the city's finest viennoiseries, traditional breads, and Moroccan pastries.",
       tip: "Best between 07:00–09:00 for the freshest baked goods. Try the traditional Souss breakfast sets.",
       badge: "local-favorite",
@@ -2949,7 +2949,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "La Scala Restaurant Agadir",
-      neighborhood: "Secteur Touristique",
+      neighborhood: "Secteur Balnéaire",
       description: "An upscale romantic institution famous for its refined French-Mediterranean seafood. Features a live lobster tank and a polished, classic dining room perfect for special occasions.",
       tip: "Complimentary shuttle service is available for guests in nearby hotels. Perfect for a refined dinner with high-quality service.",
       badge: "splurge",
@@ -3275,7 +3275,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Café Jour et Nuit",
-      neighborhood: "Corniche",
+      neighborhood: "Secteur Balnéaire",
       description: "An iconic, sprawling beachfront café and brasserie operating until late night. Highly beloved by families and beachgoers for international comfort food, wood-fired pizzas, local pastries, and oceanfront people-watching.",
       tip: "Great stop for a late-night snack or a refreshing mint tea after walking along the beach promenade.",
       badge: "local-favorite",
@@ -3375,7 +3375,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Le Jardin d'Eau",
-      neighborhood: "Tourist Zone",
+      neighborhood: "Secteur Balnéaire",
       description: "One of Agadir's oldest dining institutions, set in a lush garden complex on Boulevard du 20 Août. It is beloved for its French-Moroccan fusion cuisine, calming water fountains, and live acoustic music performances most evenings.",
       tip: "Reservations are highly recommended for dinner, particularly on live acoustic music and traditional Bodeguita theme nights.",
       badge: "local-favorite",
@@ -3709,7 +3709,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Mimi La Brochette",
-      neighborhood: "Corniche",
+      neighborhood: "Secteur Balnéaire",
       description: "An iconic beachfront culinary landmark in Agadir. Known for its breezy ocean views, historic Agadir connection, exceptional charcoal grills, and fantastic fresh squid.",
       tip: "Sit on the upper tier terrace to get the most majestic, uninterrupted breeze and coastal sunset views.",
       badge: "local-favorite",
@@ -3808,7 +3808,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Le Mauresque",
-      neighborhood: "Secteur Touristique",
+      neighborhood: "Secteur Balnéaire",
       description: "A stylish Moroccan restaurant in Agadir's tourist zone, known for refined Moroccan dishes, attentive service, and an elegant evening lounge atmosphere.",
       tip: "The ocean fusion dishes like seafood tagine with modern saffron-infused risotto are highly unique.",
       badge: "splurge",
@@ -4046,7 +4046,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Mezzo Mezzo",
-      neighborhood: "Ville Nouvelle",
+      neighborhood: "Centre-Ville",
       description: "A lively evening Italian restaurant and lounge bistro in the city center, famed for authentic wood-fired pizzas, creamy pastas, wine, and festive dinner Tarab music.",
       tip: "Try the Calzone or any pizza topped with local fresh-cured meats. Great choice for a late dinner with musical ambiance.",
       badge: "local-favorite",
@@ -4164,7 +4164,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Restaurant Cote' Court",
-      neighborhood: "City Center",
+      neighborhood: "Centre-Ville",
       description: "A peaceful, lush garden restaurant located inside the Agadir Royal Tennis Club. Offers a serene, shaded escape from the beach crowds, serving excellent Mediterranean, French-style, and Moroccan plates.",
       tip: "Perfect choice for a quiet business lunch or a relaxed Sunday afternoon brunch under the tall eucalyptus trees.",
       badge: "hidden-gem",
@@ -4364,7 +4364,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "La Siciliana",
-      neighborhood: "Ville Nouvelle",
+      neighborhood: "Centre-Ville",
       description: "A downtown Agadir fixture since 1996, operating a Moroccan-run Italian pizzeria built around a cozy wood-fired oven. Renowned for thin, crispy, and authentic wood-baked crusts paired with highly hospitable service.",
       tip: "Make sure to order pizza baked natively in the wood-fired brick oven. They are thin, crispy, and baked fresh on order.",
       badge: "local-favorite",
@@ -4480,7 +4480,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Dar Zitoune",
-      neighborhood: "Taroudant (Region Souss)",
+      neighborhood: "Tiout",
       description: "Located in nearby Taroudant (around 80 km east of Agadir), Dar Zitoune is an exceptional garden riad restaurant set in a one-and-a-half-hectare garden with citrus, papaya, and olive trees. Celebrated as one of the Souss region's finest gourmet tables.",
       tip: "A beautiful gourmet stop on a day-excursion from Agadir. It is recommended to book in advance and request specialty dishes.",
       badge: "splurge",
@@ -4676,7 +4676,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "O'Bleu (Unverified)",
-      neighborhood: "Marina",
+      neighborhood: "Marina Agadir",
       description: "Unverified entry: O'Bleu is located in Essaouira (O'Bleu Mogador) rather than Agadir Marina.",
       tip: "A great casual stop for grilled Mediterranean fish platters after a walk along the promenade.",
       badge: "local",
@@ -4769,7 +4769,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Snack Founty (Unverified)",
-      neighborhood: "Founty",
+      neighborhood: "Founty (Baie des Palmiers)",
       description: "Unverified entry for Snack Founty. Operational status and location are currently unconfirmed.",
       tip: "Opt for the spiced kefta panini with homemade harissa and fresh avocado shake.",
       badge: "local",
@@ -4870,7 +4870,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "McDonald's Front de Mer",
-      neighborhood: "Secteur Touristique",
+      neighborhood: "Secteur Balnéaire",
       description: "Agadir's premier beachfront McDonald's featuring an outdoor terrace facing the ocean promenade, McCafé, and late-night opening hours.",
       tip: "Grab a terrace seat on the upper level for elevated views across Agadir bay.",
       badge: "local-favorite",
@@ -5177,7 +5177,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Burger King (Unverified)",
-      neighborhood: "Secteur Touristique",
+      neighborhood: "Secteur Balnéaire",
       description: "Unverified / Non-operational entry: Burger King does not currently operate a branch on the Agadir beachfront.",
       tip: "Standard flame-grilled options with convenient proximity to the beach hotels.",
       badge: "local",
@@ -5270,7 +5270,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Pizza Hut Complexe Aït Souss",
-      neighborhood: "Centre Ville",
+      neighborhood: "Centre-Ville",
       description: "Centrally situated at Complexe Aït Souss by Place Al Amal in Agadir, offering classic Pan pizzas, stuffed crusts, and takeaway combos.",
       tip: "Family meal deals and takeout combos available in central Complexe Aït Souss.",
       badge: "local-favorite",
@@ -8277,7 +8277,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "L'Ardoise Gourmande",
-      neighborhood: "Secteur Résidentiel",
+      neighborhood: "Secteur Résidentiel (Suisse)",
       description: "An acclaimed French bistronomic jewel operated by Sandrine and Fabrice near the Cité Suisse border. Celebrated for high-precision cooking of fresh Atlantic fish, Burgundy escargots, fine cheeses, and expertly paired French wines.",
       tip: "Book in advance for dinner. Allow Fabrice to select the wine pairing for your Saint-Pierre or beef tenderloin.",
       badge: "splurge",
@@ -8378,7 +8378,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Ma Poêle Smoke House",
-      neighborhood: "Secteur Résidentiel",
+      neighborhood: "Secteur Résidentiel (Suisse)",
       description: "A popular wood-fired smokehouse tucked into a quiet square near Avenue des FAR. Famed for its house-smoked meats, tender grilled octopus, artisanal pizzas, and handmade pasta drizzled with herb-infused olive oil.",
       tip: "Try the smoked octopus or the mixed grill platter accompanied by their fragrant spiced rice.",
       badge: "local-favorite",
@@ -8656,7 +8656,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "YUZAKI",
-      neighborhood: "Founty",
+      neighborhood: "Founty (Baie des Palmiers)",
       description: "A contemporary Japanese sushi and Asian fusion destination in Agadir Bay. Celebrated for inventive sushi tacos, tempura rolls, and fresh sashimi served in a sleek, vibrant dining room.",
       tip: "Try their signature crispy salmon sushi tacos and rock shrimp tempura rolls.",
       badge: "local-favorite",
@@ -10627,7 +10627,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Restaurant Kabab Erbil",
-      neighborhood: "Centre Ville",
+      neighborhood: "Centre-Ville",
       description: "An authentic Iraqi grill and Middle Eastern diner on Avenue du Prince Moulay Abdallah. Celebrated for genuine Erbil-style minced lamb and beef kebabs grilled over open coals (no rotating spits), sizzling tikka skewers, freshly baked Iraqi flatbread (khubz), complimentary spiced lentil soup, and generous mezze platters.",
       tip: "Every meal begins with a complimentary bowl of comforting lentil soup and warm bread. The mixed grill platter easily feeds 2 to 3 people.",
       badge: "hidden-gem",
@@ -12855,7 +12855,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Restaurant Casa de España",
-      neighborhood: "Centre Ville",
+      neighborhood: "Centre-Ville",
       description: "Agadir's historic Spanish tavern and restaurant located at N° 19 Avenue Hassan II near Cinéma Rialto. Famous for traditional Spanish tapas (gambas al ajillo, pulpo a la gallega, homemade tortilla), genuine seafood paellas, Spanish wines, house sangria, and live football broadcasts in a warm, authentic atmosphere.",
       tip: "The seafood paella takes about 25–30 minutes to cook fresh from scratch; order a pitcher of homemade sangria with patatas bravas and garlic prawns while you wait.",
       badge: "local-favorite",
@@ -13172,7 +13172,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "Restaurant Al Walima",
-      neighborhood: "Centre Ville",
+      neighborhood: "Centre-Ville",
       description: "An authentic Moroccan culinary establishment situated at Jardin Lalla Meryem on Rue de Marrakech. Renowned for genuine Moroccan banquet cooking: slow-simmered lamb and monkfish tagines, fragrant Friday royal couscous, authentic chicken rfissa, tender charcoal brochettes, and signature herbal mint tea.",
       tip: "Order the traditional Tanjia Marrakchia or the monkfish (lotte) tagine with chermoula, and finish your meal with their signature Thé Al Walima infused with Souss herbs.",
       badge: "local-favorite",
@@ -13889,7 +13889,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, reviews, dishes & contacts) ──
     ui: {
       name: "La Plage (Sofitel Thalassa Sea & Spa)",
-      neighborhood: "Baie des Palmiers (Founty)",
+      neighborhood: "Founty (Baie des Palmiers)",
       description: "An upscale oceanfront beach club and restaurant set directly on the private sand dunes of the 5-star Sofitel Agadir Thalassa Sea & Spa. Reviewed by Gault & Millau for its refined Mediterranean cuisine, whole wild sea bass carved tableside in a sea-salt crust, fresh Atlantic lobster, chilled champagne, and celebrated Saturday beach brunches.",
       tip: "Book the Saturday Seafood Brunch (12:30–16:30) for an unforgettable beachfront buffet with live acoustic music, or reserve an ocean-facing cabana table for a romantic sunset dinner.",
       badge: "splurge",
@@ -14495,7 +14495,7 @@ const rawAgadirEat: EatListing[] = [
     // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "Babakoul",
-      neighborhood: "Tamraght (North Coast)",
+      neighborhood: "Tamraght",
       description: "An iconic bohemian garden-café and culinary institution nestled inside a shaded fruit-tree courtyard in Tamraght (just north of Agadir on the road to Taghazout). Famous among surfers, digital nomads, and road-trippers for traditional Berber breakfasts with homemade amlou, crisp Moroccan crêpes, hearty tagines, and legendary avocado-date-nut smoothies.",
       tip: "Cash only (bring small MAD notes). Pick a shaded table under the bougainvillea and banana trees, and don't leave without trying the famous avocado-date-nut juice and warm amlou.",
       badge: "hidden-gem",

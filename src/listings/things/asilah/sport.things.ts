@@ -216,7 +216,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-surf-lesson",
     city: "asilah",
     name: "Surf Lesson with Antik Surf Club",
-    neighborhood: "Beachfront",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -578,7 +578,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-boat-tour",
     city: "asilah",
     name: "Coastal Boat Tour & Fishing",
-    neighborhood: "Port",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -759,7 +759,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-quad-tour",
     city: "asilah",
     name: "Quad Bike Adventure",
-    neighborhood: "Surrounding Area",
+    neighborhood: "Rmilat",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1313,7 +1313,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-fishing-charter",
     city: "asilah",
     name: "Traditional Fishing Charter",
-    neighborhood: "Port",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -1494,7 +1494,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-kayak-tour",
     city: "asilah",
     name: "Coastal Kayak Adventure",
-    neighborhood: "Beachfront",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1679,7 +1679,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-coastal-hike",
     city: "asilah",
     name: "Guided Coastal Hike",
-    neighborhood: "Surrounding Area",
+    neighborhood: "Rmilat",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1864,7 +1864,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-sunset-sail",
     city: "asilah",
     name: "Sunset Sailing Experience",
-    neighborhood: "Port",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2233,7 +2233,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-surf-camp",
     city: "asilah",
     name: "Full Day Surf Camp Experience",
-    neighborhood: "Beachfront",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2418,7 +2418,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-beach-yoga",
     city: "asilah",
     name: "Beach Sunrise Yoga & Meditation",
-    neighborhood: "Beachfront",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2775,7 +2775,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-marina-golf-fitness",
     city: "asilah",
     name: "Asilah Marina Golf Fitness",
-    neighborhood: "Marina Area",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -4162,7 +4162,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-aqua-fitness",
     city: "asilah",
     name: "Asilah Aqua Fitness Center",
-    neighborhood: "Beachfront",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "seniors"],
@@ -4508,7 +4508,7 @@ export const asilahSportThings: ThingToDoListing[] = [
     id: "asilah-resort-gym",
     city: "asilah",
     name: "Asilah Beach Resort Fitness",
-    neighborhood: "Beachfront",
+    neighborhood: "Médina Historique",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "friends"],

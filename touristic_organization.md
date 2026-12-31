@@ -16,13 +16,13 @@
   * **1.1.3 Low-Touristic Neighborhoods:** Daoudiate, Mabrouka, Massira (1-3), Hay Hassani, M’hamid, Socoma, Iziki, Azli
 
 * **1.2 Essaouira**
-  * **1.2.1 Touristic Neighborhoods:** Médina Ancienne, Mellah, Bab Doukkala, Skala, Borj, Dunes, Diabat
-  * **1.2.2 Mid-Touristic Neighborhoods:** Lagune, Ghazoua
+  * **1.2.1 Touristic Neighborhoods:** Médina Ancienne, Mellah, Bab Doukkala, Skala, Borj, Dunes, Diabat, Sidi Kaouki
+  * **1.2.2 Mid-Touristic Neighborhoods:** Lagune, Ghazoua, Ounagha, Ounara, Had Draa, Ahl Agadir
   * **1.2.3 Low-Touristic Neighborhoods:** Cité Al Mostaqbal
 
 * **1.X Imlil & Toubkal** *(Listing Key: `imlil_toubkal`)*
   * **1.X.1 Touristic Neighborhoods:** Imlil Centre, Aroumd, Tamatert, Aït Souka, Targa Imoula, Mzik
-  * **1.X.2 Mid-Touristic Neighborhoods:** Taourirt, Sidi Chamharouch, Toubkal Refuge
+  * **1.X.2 Mid-Touristic Neighborhoods:** Taourirt, Sidi Chamharouch, Toubkal Refuge, Tacheddirt, Azzaden Valley, Tidli
   * **1.X.3 Low-Touristic Neighborhoods:** Achain, Aguersioual
 
 * **1.X Ourika Valley** *(Listing Key: `ourika`)*
@@ -70,23 +70,23 @@
 
 #### Touristic Cities
 * **2.1 Tanger**
-  * **2.1.1 Touristic Neighborhoods:** Grand Socco, Petit Socco, Marshan, Kasbah, Malabata, Achakkar
+  * **2.1.1 Touristic Neighborhoods:** Grand Socco, Petit Socco, Marshan, Kasbah, Malabata, Achakkar, Cap Spartel, Rmilat
   * **2.1.2 Mid-Touristic Neighborhoods:** Iberia, Centre-Ville, Tanja Balia, Val Fleuri
   * **2.1.3 Low-Touristic Neighborhoods:** Drissia, Souani, Bir Chifa, Hay El Majd, Benkirane, Mghogha, Casabarata, Branès, Mesnana, Boukhalef
 
 * **2.2 Chefchaouen**
-  * **2.2.1 Touristic Neighborhoods:** Outa El Hammam, Souika, El Ayoun, Al Kharrazine, Bab Souq
-  * **2.2.2 Mid-Touristic Neighborhoods:** Ain Haouzi
+  * **2.2.1 Touristic Neighborhoods:** Outa El Hammam, Souika, El Ayoun, Al Kharrazine, Bab Souq, Ras El Maa, Bouzafar Hill, Akchour, Talassemtane National Park
+  * **2.2.2 Mid-Touristic Neighborhoods:** Ain Haouzi, Ville Nouvelle, Derdara
   * **2.2.3 Low-Touristic Neighborhoods:** Hassan I
 
 * **2.3 Tétouan**
-  * **2.3.1 Touristic Neighborhoods:** Médina Ancienne, Ensanche, Wilaya
-  * **2.3.2 Mid-Touristic Neighborhoods:** Saniat Rmel, Kitane
+  * **2.3.1 Touristic Neighborhoods:** Médina Ancienne, Ensanche, Wilaya, Cabo Negro, Tamuda Bay, Kabila, Marina Smir
+  * **2.3.2 Mid-Touristic Neighborhoods:** Saniat Rmel, Kitane, Beni Hozmar
   * **2.3.3 Low-Touristic Neighborhoods:** Touabel, Coelma, M’hannech I & II, Somal, Safir
 
 * **2.4 Assilah**
-  * **2.4.1 Touristic Neighborhoods:** Médina Historique
-  * **2.4.2 Mid-Touristic Neighborhoods:** Lalla Rahma, Al Bassatine
+  * **2.4.1 Touristic Neighborhoods:** Médina Historique, Rmilat
+  * **2.4.2 Mid-Touristic Neighborhoods:** Lalla Rahma, Al Bassatine, Centre-Ville, Ville Nouvelle
   * **2.4.3 Low-Touristic Neighborhoods:** Zillil, Hay Al Massira
 
 * **2.5 M’diq**
@@ -95,9 +95,9 @@
 
 #### Mid-Touristic Cities
 * **2.6 Al Hoceïma**
-  * **2.6.1 Touristic Neighborhoods:** Calabonita, Moroviejo, Tala Youssef
-  * **2.6.2 Mid-Touristic Neighborhoods:** Mirador, Port
-  * **2.6.3 Low-Touristic Neighborhoods:** Bario Brirro, Hay Menzeh, Hay Romman
+  * **2.6.1 Touristic Neighborhoods:** Calabonita, Moroviejo, Tala Youssef, Plage Sfiha, Sabadia, Cala Iris
+  * **2.6.2 Mid-Touristic Neighborhoods:** Mirador, Port, Centre-Ville, Ajdir
+  * **2.6.3 Low-Touristic Neighborhoods:** Bario Brirro, Hay Menzeh, Hay Romman, Sidi Abid
 
 * **2.7 Martil**
   * **2.7.1 Touristic Neighborhoods:** Miramar, Front de Mer
@@ -129,12 +129,12 @@
 * **3.1 Fès**
   * **3.1.1 Touristic Neighborhoods:** Fès El Bali, R’cif, Batha, Bab Bou Jeloud, Mellah, Fès Jdid, Ville Nouvelle
   * **3.1.2 Mid-Touristic Neighborhoods:** Agdal, Atlas, Champs de Course, Narjiss
-  * **3.1.3 Low-Touristic Neighborhoods:** Mont Fleuri, Saïss, Bab Ftouh, Sidi Boujida, Zouagha, Bensouda, Ain Kadous, Dhar Mehraz
+  * **3.1.3 Low-Touristic Neighborhoods:** Mont Fleuri, Saïss, Bab Ftouh, Sidi Boujida, Zouagha, Bensouda, Ain Kadous, Dhar Mehraz, Ain Nokbi
 
 * **3.2 Meknès**
   * **3.2.1 Touristic Neighborhoods:** Médina Ancienne, Rouamzine, Agdal, Hamria
-  * **3.2.2 Mid-Touristic Neighborhoods:** Belle-Vue, Marjane, Plaisance
-  * **3.2.3 Low-Touristic Neighborhoods:** Mansour, Bassatine, Sidi Bouzekri, Kamilia, Toulal, Ouislane, Wjeh Arouss
+  * **3.2.2 Mid-Touristic Neighborhoods:** Belle-Vue, Marjane, Plaisance, Zouina Vineyards
+  * **3.2.3 Low-Touristic Neighborhoods:** Mansour, Bassatine, Sidi Bouzekri, Kamilia, Toulal, Ouislane, Wjeh Arouss, Ain Karma
 
 * **3.3 Ifrane**
   * **3.3.1 Touristic Neighborhoods:** Centre-Ville (Chalet), Michlifen, Ain Vittel
@@ -175,16 +175,17 @@
 
 #### Touristic Cities
 * **4.1 Agadir**
-  * **4.1.1 Touristic Neighborhoods:** Secteur Balnéaire, Marina Agadir, Founty (Baie des Palmiers), Secteur Résidentiel (Suisse), Nouveau Talborjt, Talborjt
-  * **4.1.2 Mid-Touristic Neighborhoods:** Charaf, Anza Plage, Bensergao
-  * **4.1.3 Low-Touristic Neighborhoods:** Dakhla, Salam, Al Houda, Tilila, Hay Mohammadi, Al Wifaq, Tikiouine
+  * **4.1.1 Touristic Neighborhoods:** Secteur Balnéaire, Marina Agadir, Founty (Baie des Palmiers), Secteur Résidentiel (Suisse), Nouveau Talborjt, Talborjt, Centre-Ville, Agadir Oufella
+  * **4.1.2 Mid-Touristic Neighborhoods:** Charaf, Anza Plage, Bensergao, Haut Founty, Ihchach, Amsernat
+  * **4.1.3 Low-Touristic Neighborhoods:** Dakhla, Salam, Al Houda, Tilila, Hay Mohammadi, Al Wifaq, Tikiouine, Iligh, Drarga
+  * **Landmarks & Historic Sites Note:** `Agadir Oufella` is a historic hilltop kasbah/viewpoint (not a residential neighborhood). Use `Secteur Balnéaire` instead of `Secteur Touristique`, and `Centre-Ville` instead of `City Center` / `City Centre`.
 
 * **4.2 Taroudant**
-  * **4.2.1 Touristic Neighborhoods:** Médina (Derb Jdid, Kasbah), Bab Zorgan, Bab Targhount
+  * **4.2.1 Touristic Neighborhoods:** Médina (Derb Jdid, Kasbah), Bab Zorgan, Bab Targhount, Tiout
   * **4.2.2 Low-Touristic Neighborhoods:** Lasstah, Ouled Bounouna, Hay Al Mohammadi
 
 * **4.3 Tafraout**
-  * **4.3.1 Touristic Neighborhoods:** Centre-Ville, Ammeln, Aday
+  * **4.3.1 Touristic Neighborhoods:** Centre-Ville, Ammeln, Aday, Agard Oudad, Aït Mansour Valley
   * **4.3.2 Low-Touristic Neighborhoods:** Hay Al Massira
 
 * **4.4 Tiznit**
@@ -234,13 +235,13 @@
 
 #### Touristic Cities
 * **5.1 Casablanca**
-  * **5.1.1 Touristic Neighborhoods:** Ain Diab, Anfa Supérieur, Val d'Anfa, Sour Jdid (Hassan II Mosque), Ancienne Médina, Centre-Ville, Gauthier, Maârif, Racine
+  * **5.1.1 Touristic Neighborhoods:** Ain Diab, Anfa Supérieur, Val d'Anfa, Sour Jdid (Hassan II Mosque), Ancienne Médina, Centre-Ville, Gauthier, Maârif, Racine, Sidi Belyout, Corniche
   * **5.1.2 Mid-Touristic Neighborhoods:** Palmier, Les Hôpitaux, Longchamp, California, Sidi Maârouf, Roches Noires, Belvédère, Derb Sultan, Mers Sultan, 2 Mars
   * **5.1.3 Low-Touristic Neighborhoods:** Ain Chock, Casanearshore, Inara, Mandarona, Aïn Sebaâ, Hay Mohammadi, Sbata, Moulay Rachid, Sidi Othmane, Sidi Bernoussi, Sidi Moumen, Hay Hassani, Oulfa, Lissasfa, Derb Ghallef
 
 * **5.2 El Jadida**
-  * **5.2.1 Touristic Neighborhoods:** Cité Portugaise, Mazagan, Sidi Bouzid
-  * **5.2.2 Mid-Touristic Neighborhoods:** Plateau, Cité de l'Air
+  * **5.2.1 Touristic Neighborhoods:** Cité Portugaise, Mazagan, Sidi Bouzid, Deauville Plage, Haouzia, Sidi Bouafi, Sidi Abed
+  * **5.2.2 Mid-Touristic Neighborhoods:** Plateau, Cité de l'Air, Centre-Ville
   * **5.2.3 Low-Touristic Neighborhoods:** Al Qods, Najmat Al Janoub, Hay Salam
 
 #### Mid-Touristic Cities
@@ -275,7 +276,8 @@
   * **5.10.1 Low-Touristic Neighborhoods:** Centre-Ville, Hay Al Farah, Hay Al Qods, Hay Lalla Meryem, Hay Al Massira
 
 * **5.11 Sidi Bennour**
-  * **5.11.1 Low-Touristic Neighborhoods:** Centre-Ville, Hay Al Massira, Hay Al Qods, Hay Al Amal, Hay Al Wahda
+  * **5.11.1 Touristic Neighborhoods:** Oualidia
+  * **5.11.2 Low-Touristic Neighborhoods:** Centre-Ville, Hay Al Massira, Hay Al Qods, Hay Al Amal, Hay Al Wahda
 
 ---
 
@@ -288,8 +290,8 @@
 
 #### Touristic Cities
 * **6.1 Rabat**
-  * **6.1.1 Touristic Neighborhoods:** Kasbah des Oudaïas, Médina Ancienne, Tour Hassan / Hassan, Centre-Ville, Agdal, Souissi, Touarga
-  * **6.1.2 Mid-Touristic Neighborhoods:** Les Orangers, Aviation, Haut Agdal, Hay Riad, Bir Kacem, Dar Essalam
+  * **6.1.1 Touristic Neighborhoods:** Kasbah des Oudaïas, Médina Ancienne, Tour Hassan / Hassan, Centre-Ville, Agdal, Souissi, Touarga, Marina Bouregreg
+  * **6.1.2 Mid-Touristic Neighborhoods:** Les Orangers, Aviation, Haut Agdal, Hay Riad, Bir Kacem, Dar Essalam, Bouknadel
   * **6.1.3 Low-Touristic Neighborhoods:** Guich Loudaya, Yacoub El Mansour, Akkari, Hay Al Fath, Diour Jamaa
 
 #### Mid-Touristic Cities
@@ -329,7 +331,7 @@
 
 #### Touristic Cities
 * **7.1 Ouarzazate**
-  * **7.1.1 Touristic Neighborhoods:** Kasbah Taourirt, Centre-Ville, Cinema Studios
+  * **7.1.1 Touristic Neighborhoods:** Kasbah Taourirt, Centre-Ville, Cinema Studios, Skoura, Aït Benhaddou, Fint Valley, Tifoultoute, Telouet, Ounila Valley
   * **7.1.2 Mid-Touristic Neighborhoods:** Tabount, Fedraghou, Al Mouahidine
   * **7.1.3 Low-Touristic Neighborhoods:** Hay Al Mansour, Al Wahda, Tassoumaat
 
@@ -357,7 +359,7 @@
   * **7.7.1 Touristic Neighborhoods:** Vallée des Roses
   * **7.7.2 Low-Touristic Neighborhoods:** Centre-Ville, Hay Al Massira, Hay Al Wahda
 * **7.X Merzouga** *(Listing Key: `merzouga`)*
-  * **7.X.1 Touristic Neighborhoods:** Erg Chebbi, Merzouga Centre, Hassilabied, Khamlia, Dayet Srij
+  * **7.X.1 Touristic Neighborhoods:** Erg Chebbi, Merzouga Centre, Hassilabied, Khamlia, Dayet Srij, Ksar Merzouga
   * **7.X.2 Mid-Touristic Neighborhoods:** Ras El Erg, Tanamoust, Takoujt
   * **7.X.3 Low-Touristic Neighborhoods:** Taouz, Tisserdmine, Mfis
 
@@ -381,7 +383,7 @@
 
 #### Touristic Cities
 * **8.1 Dakhla**
-  * **8.1.1 Touristic Neighborhoods:** Corniche Oued Ed-Dahab, Boulevard Mohammed V, Centre-Ville, Lagoon Kitesurf Strip
+  * **8.1.1 Touristic Neighborhoods:** Corniche Oued Ed-Dahab, Boulevard Mohammed V, Centre-Ville, Lagoon Kitesurf Strip, Lassarga, PK25 Lagoon, PK28 Lagoon, Imlili Desert, Cap de Dakhla, Oued Chiaf
   * **8.1.2 Mid-Touristic Neighborhoods:** Port de Dakhla, Al Massira
   * **8.1.3 Low-Touristic Neighborhoods:** Hay Oum Tounsi, Al Wahda, Hay Al Qods, Hay El Hassani, Hay Salam, Quartier Industriel, Cité Militaire, Hay Al Amal
 
@@ -442,8 +444,9 @@
 
 #### Touristic Cities
 * **10.1 Saïdia**
-  * **10.1.1 Touristic Neighborhoods:** Marina Saïdia, Boulevard Corniche, Plage Municipale
-  * **10.1.2 Low-Touristic Neighborhoods:** Médina, Hay Al Ahram
+  * **10.1.1 Touristic Neighborhoods:** Marina Saïdia, Boulevard Corniche, Plage Municipale, Moulouya National Park, Ras El Ma, Oued Kiss, Beni-Snassen
+  * **10.1.2 Mid-Touristic Neighborhoods:** Centre-Ville
+  * **10.1.3 Low-Touristic Neighborhoods:** Médina, Hay Al Ahram
 
 #### Mid-Touristic Cities
 * **10.2 Oujda**
@@ -547,14 +550,16 @@
 | Listing File Key | Mapped Section(s) Above | Exact Allowed Neighborhoods to Use |
 | :--- | :--- | :--- |
 | `ifrane_azrou` | **3.3 Ifrane** + **3.4 Azrou** | **Ifrane:** Centre-Ville (Chalet), Michlifen, Ain Vittel, Hay Riad, Résidence Royale, Hay Atlas<br>**Azrou:** Médina Ancienne, Ahadaf (Cedar forest gateway), Tizi, Hay Al Massira, Tiqnit, Hay Salam |
-| `tetouan_martil` | **2.3 Tétouan** + **2.7 Martil** (+ **2.5 M’diq**, **2.8 Fnideq**) | **Tétouan:** Médina Ancienne, Ensanche, Wilaya, Saniat Rmel, Kitane<br>**Martil:** Miramar, Front de Mer, Chbar, Oum Kalthoum<br>**M’diq / Fnideq:** Port, Plage Miramar, Rincón, Centre-Ville, Bab Sebta |
-| `taroudant_tafraoute` | **4.2 Taroudant** + **4.3 Tafraout** | **Taroudant:** Médina (Derb Jdid, Kasbah), Bab Zorgan, Bab Targhount, Lasstah, Ouled Bounouna, Hay Al Mohammadi<br>**Tafraout:** Centre-Ville, Ammeln, Aday, Hay Al Massira |
+| `tetouan_martil` | **2.3 Tétouan** + **2.7 Martil** (+ **2.5 M’diq**, **2.8 Fnideq**) | **Tétouan:** Médina Ancienne, Ensanche, Wilaya, Cabo Negro, Tamuda Bay, Kabila, Marina Smir, Saniat Rmel, Kitane, Beni Hozmar, Coelma, Safir<br>**Martil:** Miramar, Front de Mer, Chbar, Oum Kalthoum<br>**M’diq / Fnideq:** Port, Plage Miramar, Rincón, Centre-Ville, Bab Sebta |
+| `taroudant_tafraoute` | **4.2 Taroudant** + **4.3 Tafraout** | **Taroudant:** Médina (Derb Jdid, Kasbah), Bab Zorgan, Bab Targhount, Tiout, Lasstah, Ouled Bounouna, Hay Al Mohammadi<br>**Tafraout:** Centre-Ville, Ammeln, Aday, Agard Oudad, Aït Mansour Valley, Hay Al Massira |
 | `todra_dades` | **7.2 Tinghir** + **7.6 Boumalne Dadès** | **Tinghir / Todra:** Todgha (Todgha Gorges), Mellah Ancien, Centre-Ville, Hay Al Wifaq, Afanour, Hay Al Massira<br>**Dadès:** Vallée de Dadès, Aït Boulmane, Centre-Ville, Hay Al Massira |
-| `imlil_toubkal` | **1.X Imlil & Toubkal** | Imlil Centre, Aroumd, Tamatert, Aït Souka, Targa Imoula, Mzik, Taourirt, Sidi Chamharouch, Toubkal Refuge, Achain, Aguersioual |
+| `imlil_toubkal` | **1.X Imlil & Toubkal** *(+ nearby Asni / Ouirgane)* | Imlil Centre, Aroumd, Tamatert, Aït Souka, Targa Imoula, Mzik, Taourirt, Sidi Chamharouch, Toubkal Refuge, Tacheddirt, Azzaden Valley, Tidli, Achain, Aguersioual (+ cross-area: Asni Centre, Ouirgane Centre) |
 | `ourika` | **1.X Ourika Valley** | Setti Fatma, Aghbalou, Tafza, Tnine Ourika, Dar Caïd Ouriki, Aghmat, Timichi, Sbiti, Talatast, Anfli |
 | `ouirgane` *(or `asni`)* | **1.X Ouirgane** / **1.X Asni** | **Ouirgane:** Ouirgane Centre, Marigha, Tassa Ouirgane, Tizi Oussem, Anraz, Torord, Azzaden Valley, El Bour, Tinzert, Tikhfist<br>**Asni:** Tacheddirt, Imnane Valley, Asni Centre, Ikkiss, Ouanesekra, Tamguist, Tinerhourhine |
 | `taghazout` | **4.X Taghazout** | Taghazout Village, Taghazout Bay, Anchor Point, Hash Point, Panoramas, Madraba, Tazegzout, Aït Bihi, Igourar, Ikouzza |
 | `aourir` *(or `tamri`)* | **4.X Aourir** / **4.X Tamri** | **Aourir:** Tamraght, Banana Beach, Imourane, Aourir Centre, Assersif, Alma, Imi Miki<br>**Tamri:** Imi Ouaddar, Cap Ghir, Aghroud, Plage de Tamri, Tamri Centre, Tassila, Id Ouchen, Tazmourt, Akraz |
-| `merzouga` | **7.X Merzouga** | Erg Chebbi, Merzouga Centre, Hassilabied, Khamlia, Dayet Srij, Ras El Erg, Tanamoust, Takoujt, Taouz, Tisserdmine, Mfis |
+| `merzouga` | **7.X Merzouga** *(+ nearby Rissani)* | Erg Chebbi, Merzouga Centre, Hassilabied, Khamlia, Dayet Srij, Ksar Merzouga, Ras El Erg, Tanamoust, Takoujt, Taouz, Tisserdmine, Mfis (+ cross-area: Rissani Centre-Ville) |
 | `mhamid` | **7.X M’Hamid El Ghizlane** | Erg Chigaga, Erg Lihoudi, Ksar Ouled Driss, Ksar Bounou, M'Hamid Center, M’Hamid Bali, Palmeraie de M’Hamid, Oum Lâalag, Talha, Ouled Mhya, Rgabi Aït Hassou |
 | `ouzoud` | **9.X Ouzoud** | Cascades d'Ouzoud, Ouzoud Centre, Tanaghmeilt, Aït Taguella, Douar Amazir, Douar Tazrout, Tamoshkhatan, El Moudda |
+| `agadir` | **4.1 Agadir** *(+ nearby coast/Souss)* | All 4.1 Agadir entries (including `Agadir Oufella` landmark & `Centre-Ville`) (+ cross-area resorts: `Taghazout Bay`, `Taghazout Village`, `Imi Ouaddar`, `Tamraght`, `Tiout`) |
+| `el_jadida` | **5.2 El Jadida** *(+ Oualidia)* | All 5.2 El Jadida entries (+ cross-area: `Oualidia`) |

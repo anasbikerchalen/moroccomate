@@ -3347,7 +3347,7 @@ export const merzougaEat: EatListing[] = [
     // ── 3. UI (presentation, stories, schedules, location, menus & contacts) ──
     ui: {
       name: "Faran B'Lal",
-      neighborhood: 'Rissani',
+      neighborhood: 'Centre-Ville',
       description: 'A historic communal mud-brick bakery ("faran") in the ancient trading post of Rissani (birthplace of Medfouna). Visitors stop here during day tours to observe Berber pizzas baked on wood embers.',
       customStory: 'Nestled inside Rissani’s old souk ~35 km north of Merzouga, this wood-fired communal oven bakes daily khobz and traditional stuffed Medfouna for local families.',
       tip: 'Note: Located in Rissani (~35 km from Merzouga) rather than Merzouga itself. Best visited on market days (Sunday, Tuesday, Thursday).',

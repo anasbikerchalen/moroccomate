@@ -1434,7 +1434,9 @@ export default function ResultPage() {
             onClearAll={clearAllFilters}
             dishQuery={filters.search || ''}
             onSetDishQuery={(val) => setFilter('search', val)}
-            onOpenTagineGuide={() => navigateLang('/dishes/agadir/tagine')}
+            onOpenTagineGuide={() =>
+              navigateLang(targetCityKey === 'marrakech' ? '/dishes/marrakech/tagine' : '/dishes/agadir/tagine')
+            }
             activeFilterPills={activeFilterPills}
             popularIntents={popularIntents}
             activeFeatureSlug={activeFeatureSlug}
@@ -1522,7 +1524,7 @@ export default function ResultPage() {
                 />
               )}
 
-            {/* Food Dish Craving Bar & Agadir Tagine Prototype Link */}
+            {/* Food Dish Craving Bar & City Tagine Guide Link */}
             {activeCategory === 'food' && (
               <div className="bg-[#FFFDF9] border border-[#E6DCCB] rounded-2xl p-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                 <div className="relative flex-1 flex items-center bg-[#FAF7F2] border border-[#E5D8C5] focus-within:border-[#C2613C] rounded-xl px-3 min-h-[44px]">
@@ -1553,19 +1555,22 @@ export default function ResultPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    const isMarrakech = targetCityKey === 'marrakech';
                     trackEvent('ui_click', {
-                      button_name: 'results_open_agadir_tagine_guide',
+                      button_name: isMarrakech ? 'results_open_marrakech_tagine_guide' : 'results_open_agadir_tagine_guide',
                       city: targetCityKey,
                     });
-                    navigateLang('/dishes/agadir/tagine');
+                    navigateLang(isMarrakech ? '/dishes/marrakech/tagine' : '/dishes/agadir/tagine');
                   }}
                   className="min-h-[44px] px-4 py-2 rounded-xl bg-[#C2613C] hover:bg-[#A44724] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2 shrink-0"
                 >
                   <span aria-hidden="true">🍲</span>
                   <span>
-                    {targetCityKey === 'agadir'
-                      ? 'Compare 41 Tagine Spots & MAD Prices'
-                      : 'Agadir Tagine Price Guide (41)'}
+                    {targetCityKey === 'marrakech'
+                      ? 'Compare 46 Tagine & Tanjia Spots'
+                      : targetCityKey === 'agadir'
+                        ? 'Compare 41 Tagine Spots & MAD Prices'
+                        : 'Compare Tagine Prices (Agadir & Marrakech)'}
                   </span>
                   <ChevronRight className="w-4 h-4 rtl:rotate-180 shrink-0" />
                 </button>

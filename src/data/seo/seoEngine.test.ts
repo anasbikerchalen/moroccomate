@@ -430,5 +430,20 @@ test('buildDishFinderSeo emits distinct self-canonical metadata for /dishes hub 
   const agadirDishGeo = resolveGeoMeta({ path: '/dishes/agadir/tagine' });
   assert.equal(agadirDishGeo.placename, 'Agadir, Morocco');
   assert.ok(Math.abs(agadirDishGeo.lat - 30.4278) < 0.05);
+
+  const marrakechSeo = buildDishFinderSeo({
+    citySlug: 'marrakech',
+    dishSlug: 'tagine',
+    totalVenues: 46,
+    lowestMad: 30,
+    averageMad: 84,
+    linkedWebsiteVenues: 12,
+  });
+  assert.equal(marrakechSeo.canonical, '/dishes/marrakech/tagine');
+  assert.ok(marrakechSeo.title.length <= 60);
+  assert.ok(marrakechSeo.description.length <= 155);
+  assert.equal(marrakechSeo.jsonLd?.about?.name, 'Marrakech');
+  assert.ok(marrakechSeo.faq && marrakechSeo.faq.length >= 3);
+  assert.equal(marrakechSeo.breadcrumbs?.length, 3);
 });
 

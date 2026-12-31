@@ -75,11 +75,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               </button>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+              <Link to="/dishes" className={linkClass}>
+                {t('common.dishFinder')}
+              </Link>
               <LocalizedLink to="/tools" className={linkClass}>
                 {t('common.tools')}
               </LocalizedLink>
               <Link to="/move-around" className={linkClass}>
-                Move Around
+                {t('common.moveAround')}
               </Link>
               <LocalizedLink to="/blog" className={linkClass}>
                 {t('common.blog')}
@@ -128,11 +131,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         <span aria-hidden="true" className="text-[#D6CEBE] hidden sm:inline">
           ·
         </span>
+        <Link to="/dishes" className={linkClass}>
+          {t('common.dishFinder')}
+        </Link>
         <LocalizedLink to="/tools" className={linkClass}>
           {t('common.tools')}
         </LocalizedLink>
         <Link to="/move-around" className={linkClass}>
-          Move Around
+          {t('common.moveAround')}
         </Link>
         <LocalizedLink to="/blog" className={linkClass}>
           {t('common.blog')}

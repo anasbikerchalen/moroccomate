@@ -4094,7 +4094,7 @@ export const ouarzazateEat: EatListing[] = [
     // ── 3. UI ──
     ui: {
       name: 'Restaurant Bagdad Café',
-      neighborhood: 'Ait Benhaddou',
+      neighborhood: 'Aït Benhaddou',
       description:
         'A popular guesthouse restaurant located 200 meters from the famous Ksar of Aït Benhaddou (~32 km from Ouarzazate). Celebrated for film-inspired retro decor, poolside courtyard seating, rooftop terrace, and Berber dishes.',
       customStory:
@@ -4304,7 +4304,7 @@ export const ouarzazateEat: EatListing[] = [
     // ── 3. UI ──
     ui: {
       name: 'Restaurant Riad Ksar Ighnda',
-      neighborhood: 'Ait Benhaddou',
+      neighborhood: 'Aït Benhaddou',
       description:
         'An opulent, fortress-style riad restaurant in Douar Asfalou on the edge of the Aït Benhaddou desert valley (~28 km from Ouarzazate). Serves chef-elevated Moroccan stews, international dishes, and cocktails overlooking the High Atlas.',
       customStory:

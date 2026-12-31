@@ -216,7 +216,7 @@ export const casablancaWellnessThings: ThingToDoListing[] = [
     id: "casablanca-arab-league-park",
     city: "casablanca",
     name: "Parc de la Ligue Arabe",
-    neighborhood: "City Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

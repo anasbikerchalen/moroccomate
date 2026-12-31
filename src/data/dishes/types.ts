@@ -5,6 +5,14 @@ export type AgadirDishZone =
   | 'beachfront-founty'
   | 'port-outskirts';
 
+export type MarrakechDishZone =
+  | 'jemaa-kennaria-rahba'
+  | 'souks-mouassine-benyoussef'
+  | 'mellah-kasbah-hivernage'
+  | 'gueliz-mhamid-outskirts';
+
+export type DishZone = AgadirDishZone | MarrakechDishZone;
+
 export type TagineVariant =
   | 'chicken'
   | 'beef-lamb'
@@ -42,7 +50,7 @@ export interface DishSpot {
   id: string;
   dishSlug: string;
   cityId: DishCityId;
-  zone: AgadirDishZone;
+  zone: DishZone;
   zoneLabel: string;
   venueName: string;
   neighborhood: string;
@@ -63,6 +71,7 @@ export interface DishSpot {
   timingNote?: string;
   lat?: number;
   lng?: number;
+  googleMapsUrl?: string;
   /** ONLY set when the restaurant exists on Moroccan Mate AND has dishes (`menu` or `bestDishes`) */
   linkedPlaceId?: string;
   linkedSlug?: string;

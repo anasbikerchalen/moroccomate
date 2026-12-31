@@ -72,17 +72,14 @@ export const AL_HOCEIMA_THINGS_NEIGHBORHOODS: string[] = [
   "Boujibar",
   "Cala Iris",
   "Calabonita",
-  "City Center",
-  "Corniche",
+  "Centre-Ville",
+  "Mirador",
   "Matadero",
   "Morro Viejo",
   "Port",
-  "Port Area",
-  "Quemado",
   "Sabadia",
-  "Sfiha",
-  "Tala Youssef",
-  "Talborjt"
+  "Plage Sfiha",
+  "Tala Youssef"
 ];
 export const AL_HOCEIMA_THINGS_TAG_INVENTORY: string[] = [
   "active",

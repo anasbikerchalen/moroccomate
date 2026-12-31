@@ -30,7 +30,7 @@
  *   type: 'boutique',
  *   shopDomain: 'artisan', // Use 'essentials' only for pharmacy/supermarket
  *   category: 'Artisan Crafts',
- *   neighborhood: 'Medina',
+ *   neighborhood: 'Outa El Hammam',
  *   description: '',
  *   priceLevel: 'mid-range',
  *   pricingModel: 'fixed',

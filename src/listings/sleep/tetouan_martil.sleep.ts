@@ -295,7 +295,7 @@ export const tetouan_martilSleep: SleepListing[] = [
     id: 's-martil-riad-salt-river',
     name: 'Riad Salt River Martil',
     groupTypes: ['couple', 'solo'], type: 'apartment',
-    neighborhood: 'Martil Beachfront',
+    neighborhood: 'Front de Mer',
     city: 'tetouan_martil',
     description: 'A modern coastal residence and apartment riad situated near the Mediterranean beach promenade in Martil. Featuring air-conditioned suites with private balconies, garden access, a shared indoor pool, and quick access to Martil\'s lively seafood restaurants and sandy beach.',
     pricePerNight: 55,

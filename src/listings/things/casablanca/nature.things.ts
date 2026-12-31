@@ -570,7 +570,7 @@ export const casablancaNatureThings: ThingToDoListing[] = [
     id: "casablanca-port",
     city: "casablanca",
     name: "Port of Casablanca",
-    neighborhood: "Port Area",
+    neighborhood: "Ancienne Médina",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends"],

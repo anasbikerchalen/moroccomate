@@ -6554,7 +6554,7 @@ export const marrakechEat: EatListing[] = [
     // ── 3. UI (presentation, stories, ratings, contacts & plates) ──
     ui: {
       name: "La Fontaine des Épices",
-      neighborhood: "Medina (Mouassine)",
+      neighborhood: "Mouassine",
       district: "Rue Mouassine",
       description: "Photogenic multi-level rooftop restaurant tucked beside Le Jardin Secret at 131 Rue Mouassine in the Marrakech Medina, serving traditional Moroccan tagines, couscous, chicken pastilla, and Marrakech-style tangia.",
       tip: "Reserve a rooftop terrace table ahead for sunset views, and bring sufficient cash in Moroccan Dirhams as card terminals in the medina can be unreliable.",

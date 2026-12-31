@@ -74,7 +74,7 @@ export const MEKNES_THINGS_NEIGHBORHOODS: string[] = [
   "Northern Medina Edge",
   "Old Medina",
   "Place El Hedim",
-  "Swani District",
+  "Médina Ancienne",
   "Volubilis",
   "Zouina Vineyards"
 ];

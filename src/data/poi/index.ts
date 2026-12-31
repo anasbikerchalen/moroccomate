@@ -82,7 +82,7 @@ export const CITY_POIS: Record<string, CityPoi[]> = {
   agadir: [
     { id: 'aga-center', name: 'Agadir City Center', category: 'Landmark', lat: 30.42139, lng: -9.58306, icon: 'landmark' },
     { id: 'aga-bay', name: 'Agadir Bay & Beachfront', category: 'Beach', lat: 30.4333, lng: -9.6, icon: 'beach' },
-    { id: 'aga-kasbah', name: 'Agadir Oufla Kasbah', category: 'Landmark', lat: 30.43028, lng: -9.62472, icon: 'landmark' },
+    { id: 'aga-kasbah', name: 'Agadir Oufella Kasbah', category: 'Landmark', lat: 30.43028, lng: -9.62472, icon: 'landmark' },
     { id: 'aga-airport', name: 'Agadir-Al Massira Airport', category: 'Airport', lat: 30.325, lng: -9.413056, icon: 'plane' }
   ],
   rabat: [

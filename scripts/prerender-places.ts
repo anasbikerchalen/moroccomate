@@ -1934,6 +1934,7 @@ for (const page of pages) {
       `<a href="${esc(homeUrl)}" style="color:#C85A32;text-decoration:underline;">Home</a>` +
       `<a href="/dishes" style="color:#C85A32;text-decoration:underline;">Dish Finder</a>` +
       `<a href="/dishes/agadir/tagine" style="color:#C85A32;text-decoration:underline;">Tagine in Agadir</a>` +
+      `<a href="/dishes/marrakech/tagine" style="color:#C85A32;text-decoration:underline;">Tagine &amp; Tanjia in Marrakech</a>` +
       `<a href="${esc(localizePath('/blog', lang))}" style="color:#C85A32;text-decoration:underline;">Blog</a>` +
       `<a href="/move-around" style="color:#C85A32;text-decoration:underline;">Move Around Morocco</a>` +
       `<a href="/move-around/marrakech" style="color:#C85A32;text-decoration:underline;">Move Around Marrakech</a>` +
@@ -1960,34 +1961,41 @@ for (const page of pages) {
           `<ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;color:#29231F;line-height:1.5;">` +
           s.items.map((it) => `<li>${esc(it.label)}: <strong>${esc(it.priceText)}</strong></li>`).join('') +
           `</ul>` +
-          (s.placeUrl
+          (s.googleMapsUrl || s.placeUrl
             ? `<p style="margin:8px 0 0;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;">` +
-              `<a href="${esc(s.placeUrl)}" style="color:#5E6D3B;font-weight:700;text-decoration:underline;">Place Guide</a>` +
+              (s.googleMapsUrl ? `<a href="${esc(s.googleMapsUrl)}" target="_blank" rel="noopener noreferrer" style="color:#1F241D;font-weight:700;text-decoration:underline;">Google Maps</a>` : '') +
+              (s.placeUrl ? `<a href="${esc(s.placeUrl)}" style="color:#5E6D3B;font-weight:700;text-decoration:underline;">Place Guide</a>` : '') +
               (s.menuUrl ? `<a href="${esc(s.menuUrl)}" style="color:#C2613C;font-weight:700;text-decoration:underline;">Full Menu</a>` : '') +
               `</p>`
             : '') +
           `</article>`
       )
       .join('');
+    const citySlugDf = page.meta.citySlug === 'marrakech' ? 'marrakech' : 'agadir';
+    const cityNameDf = citySlugDf === 'marrakech' ? 'Marrakech' : 'Agadir';
+    const crumbLabelDf = citySlugDf === 'marrakech' ? 'Tagine & Tanjia in Marrakech' : 'Tagine in Agadir';
     preContent =
       `<main dir="${dir}" style="max-width:960px;margin:32px auto;padding:0 20px 48px;font-family:system-ui,-apple-system,sans-serif;color:#1F241D;">` +
       `<nav style="font-size:12px;color:#615B52;margin-bottom:14px;"><a href="/" style="color:#615B52;">Home</a> / ` +
       (df.isHub
         ? `<span>Dish Finder</span>`
-        : `<a href="/dishes" style="color:#615B52;">Dish Finder</a> / <span>Tagine in Agadir</span>`) +
+        : `<a href="/dishes" style="color:#615B52;">Dish Finder</a> / <span>${esc(crumbLabelDf)}</span>`) +
       `</nav>` +
       `<h1 style="font-size:32px;margin:0 0 10px;line-height:1.2;">${esc(page.h1)}</h1>` +
       `<p style="font-size:16px;color:#615B52;line-height:1.6;margin:0 0 16px;">${esc(df.intro)}</p>` +
       `<p style="margin:0 0 20px;font-size:14px;display:flex;flex-wrap:wrap;gap:14px;">` +
       (df.isHub
-        ? `<a href="/dishes/agadir/tagine" style="color:#C2613C;font-weight:700;text-decoration:underline;">Open Tagine in Agadir Guide (${df.benchmark.totalVenues} spots)</a>`
-        : `<a href="/dishes" style="color:#C2613C;font-weight:700;text-decoration:underline;">All Dish Guides</a>`) +
-      `<a href="/finder/agadir/food" style="color:#5E6D3B;font-weight:700;text-decoration:underline;">Browse All Agadir Restaurants</a>` +
+        ? `<a href="/dishes/agadir/tagine" style="color:#C2613C;font-weight:700;text-decoration:underline;">Tagine in Agadir (41 spots)</a>` +
+          `<a href="/dishes/marrakech/tagine" style="color:#C2613C;font-weight:700;text-decoration:underline;">Tagine &amp; Tanjia in Marrakech (46 spots)</a>`
+        : `<a href="/dishes" style="color:#C2613C;font-weight:700;text-decoration:underline;">All Dish Guides</a>` +
+          (citySlugDf === 'marrakech'
+            ? `<a href="/dishes/agadir/tagine" style="color:#C2613C;font-weight:700;text-decoration:underline;">Tagine in Agadir (41 spots)</a>`
+            : `<a href="/dishes/marrakech/tagine" style="color:#C2613C;font-weight:700;text-decoration:underline;">Tagine &amp; Tanjia in Marrakech (46 spots)</a>`)) +
+      `<a href="/finder/${citySlugDf}/food" style="color:#5E6D3B;font-weight:700;text-decoration:underline;">Browse All ${cityNameDf} Restaurants</a>` +
       `</p>` +
       `<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px;">` +
-      `<div style="padding:12px 14px;border:1px solid #D4DFC2;border-radius:12px;background:#EEF2E6;"><div style="font-size:11px;font-weight:700;color:#4B582E;">Lowest Price</div><div style="font-size:20px;font-weight:800;">${df.benchmark.lowestMad ? `${df.benchmark.lowestMad} MAD` : '—'}</div></div>` +
+      `<div style="padding:12px 14px;border:1px solid #D4DFC2;border-radius:12px;background:#EEF2E6;"><div style="font-size:11px;font-weight:700;color:#4B582E;">Lowest Price</div><div style="font-size:20px;font-weight:800;">${df.benchmark.lowestMad ? `${Number.isInteger(df.benchmark.lowestMad) ? df.benchmark.lowestMad : df.benchmark.lowestMad.toFixed(2)} MAD` : '—'}</div></div>` +
       `<div style="padding:12px 14px;border:1px solid #EAD4B8;border-radius:12px;background:#FAF1E4;"><div style="font-size:11px;font-weight:700;color:#9E411E;">Avg. Tagine</div><div style="font-size:20px;font-weight:800;">${df.benchmark.averageMad ? `~${df.benchmark.averageMad} MAD` : '—'}</div></div>` +
-      `<div style="padding:12px 14px;border:1px solid #E6DCCB;border-radius:12px;background:#FFFDF9;"><div style="font-size:11px;font-weight:700;color:#615B52;">With Website Guide</div><div style="font-size:20px;font-weight:800;">${df.benchmark.linkedWebsiteVenues}/${df.benchmark.totalVenues}</div></div>` +
       `</section>` +
       `<section style="display:grid;gap:12px;">${spotsHtml}</section>` +
       faqHtml +

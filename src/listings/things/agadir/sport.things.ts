@@ -216,7 +216,7 @@ export const agadirSportThings: ThingToDoListing[] = [
     id: "agadir-taghazout-surf",
     city: "agadir",
     name: "Taghazout Surf Lesson",
-    neighborhood: "Taghazout",
+    neighborhood: "Taghazout Village",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1723,7 +1723,7 @@ export const agadirSportThings: ThingToDoListing[] = [
     id: "agadir-moov-up-fitness",
     city: "agadir",
     name: "MOOV'UP Fitness Club",
-    neighborhood: "Secteur Touristique",
+    neighborhood: "Secteur Balnéaire",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],

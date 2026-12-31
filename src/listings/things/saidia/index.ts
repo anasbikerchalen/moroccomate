@@ -61,23 +61,16 @@ export const SAIDIA_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const SAIDIA_THINGS_NEIGHBORHOODS: string[] = [
-  "Berkane",
-  "Foothill Outskirts",
-  "Kasbah Quarter",
-  "Main Beachfront",
-  "Main Promenade",
-  "Marina",
-  "Medina Edge",
-  "Moulouya Mouth",
+  "Centre-Ville (Zegzel Valley access)",
+  "Beni-Snassen",
+  "Médina",
+  "Plage Municipale",
+  "Boulevard Corniche",
+  "Marina Saïdia",
   "Moulouya National Park",
   "Oued Kiss",
-  "Ras El Ma / Cap de l'Eau",
-  "Resort Corniche",
-  "Resort Golf Area",
-  "Resort Zone",
-  "Town Center",
-  "Town Park",
-  "Water Sports Zone"
+  "Ras El Ma",
+  "Centre-Ville"
 ];
 export const SAIDIA_THINGS_TAG_INVENTORY: string[] = [
   "active",

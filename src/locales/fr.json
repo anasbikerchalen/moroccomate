@@ -140,7 +140,10 @@
     "blogTitle": "Lire le blog Moroccan Mate",
     "independentGuide": "Guide indépendant du Maroc",
     "chooseLanguage": "Langue",
-    "clear": "Effacer la recherche"
+    "clear": "Effacer la recherche",
+    "moveAround": "Transports",
+    "dishFinder": "Par plat",
+    "menu": "Menu"
   },
   "home": {
     "brandTagline": "Lieux vrais. Ambiance locale.",

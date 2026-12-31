@@ -578,7 +578,7 @@ export const casablancaSportThings: ThingToDoListing[] = [
     id: "casablanca-boat-tour",
     city: "casablanca",
     name: "Harbor & Coast Boat Tour",
-    neighborhood: "Port Area",
+    neighborhood: "Ancienne Médina",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends"],
@@ -766,7 +766,7 @@ export const casablancaSportThings: ThingToDoListing[] = [
     id: "casablanca-quad-tour",
     city: "casablanca",
     name: "Quad Bike Desert & Beach Adventure",
-    neighborhood: "Surrounding Dunes",
+    neighborhood: "Ain Diab",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1135,7 +1135,7 @@ export const casablancaSportThings: ThingToDoListing[] = [
     id: "casablanca-fishing-charter",
     city: "casablanca",
     name: "Deep Sea Fishing Charter",
-    neighborhood: "Port",
+    neighborhood: "Ancienne Médina",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1682,7 +1682,7 @@ export const casablancaSportThings: ThingToDoListing[] = [
     id: "casablanca-yacht-sunset",
     city: "casablanca",
     name: "Sunset Yacht Cruise",
-    neighborhood: "Port",
+    neighborhood: "Ancienne Médina",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2048,7 +2048,7 @@ export const casablancaSportThings: ThingToDoListing[] = [
     id: "casablanca-desert-quad-camel",
     city: "casablanca",
     name: "Desert Quad & Camel Combo",
-    neighborhood: "Surrounding Area",
+    neighborhood: "Ain Diab",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -2225,7 +2225,7 @@ export const casablancaSportThings: ThingToDoListing[] = [
     id: "casablanca-paragliding",
     city: "casablanca",
     name: "Paragliding over the Coast",
-    neighborhood: "Corniche Hills",
+    neighborhood: "Ain Diab",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2401,7 +2401,7 @@ export const casablancaSportThings: ThingToDoListing[] = [
     id: "casablanca-bike-desert",
     city: "casablanca",
     name: "Electric Bike Desert Tour",
-    neighborhood: "Surrounding Area",
+    neighborhood: "Ain Diab",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends"],

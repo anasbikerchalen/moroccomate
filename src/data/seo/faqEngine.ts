@@ -385,19 +385,118 @@ export function buildPlaceFaqs({
     const checkOut = listing?.logistics?.checkOut || listing?.policies?.check_out;
     const freeCancel = listing?.freeCancellation;
 
+    // Real traveler-intent FAQ #1: Property overview (replaces robotic "Who is the owner of...?")
     if (ownerAnswer) {
       generated.push({
         question:
           lang === 'fr'
-            ? `Qui est le propriétaire de ${name} ?`
+            ? `Quel type d’établissement est ${name} ?`
             : lang === 'es'
-              ? `¿Quién es el propietario de ${name}?`
+              ? `¿Qué tipo de alojamiento es ${name}?`
               : lang === 'de'
-                ? `Wer ist der Eigentümer von ${name}?`
+                ? `Was für eine Unterkunft ist ${name}?`
                 : lang === 'ar'
-                  ? `من هو مالك ${name}؟`
-                  : `Who is the owner of ${name}?`,
+                  ? `ما طبيعة الإقامة في ${name}؟`
+                  : `What kind of property is ${name}?`,
         answer: ownerAnswer,
+      });
+    }
+
+    // Real traveler-intent FAQ: Hidden fees / city tax when present
+    if (listing?.hiddenFeesNotice && String(listing.hiddenFeesNotice).trim()) {
+      const feesNote = String(listing.hiddenFeesNotice).trim();
+      generated.push({
+        question:
+          lang === 'fr'
+            ? `Y a-t-il des frais cachés ou une taxe de séjour à ${name} ?`
+            : lang === 'es'
+              ? `¿Hay cargos adicionales o tasa turística en ${name}?`
+              : lang === 'de'
+                ? `Gibt es Zusatzgebühren oder Kurtaxe im ${name}?`
+                : lang === 'ar'
+                  ? `هل توجد رسوم إضافية أو ضريبة إقامة في ${name}؟`
+                  : `Are there extra fees or city tax at ${name}?`,
+        answer: feesNote,
+      });
+    }
+
+    // Real traveler-intent FAQ: Heated pool in winter when pool info exists
+    const amenityHaystack = amenities.join(' ').toLowerCase();
+    const storyText = String(listing?.customStory || '').toLowerCase();
+    const consText = Array.isArray(listing?.cons) ? listing.cons.join(' ').toLowerCase() : '';
+    const hasHeatedMention =
+      listing?.hasHeatedPool === true ||
+      amenityHaystack.includes('heated pool') ||
+      /heated pool|piscine chauff/i.test(`${amenityHaystack} ${storyText}`);
+    const hasUnheatedMention = /unheated|not heated|cold pool|non chauff/i.test(`${storyText} ${consText}`);
+    if (listing?.hasPool && (hasHeatedMention || hasUnheatedMention)) {
+      generated.push({
+        question:
+          lang === 'fr'
+            ? `La piscine de ${name} est-elle chauffée en hiver ?`
+            : lang === 'es'
+              ? `¿La piscina de ${name} está climatizada en invierno?`
+              : lang === 'de'
+                ? `Ist der Pool im ${name} im Winter beheizt?`
+                : lang === 'ar'
+                  ? `هل المسبح في ${name} مدفأ في فصل الشتاء؟`
+                  : `Is the pool heated in winter at ${name}?`,
+        answer: hasUnheatedMention
+          ? lang === 'fr'
+            ? `Selon les notes vérifiées, la piscine extérieure de ${name} n’est pas chauffée en hiver (déc.–févr.).`
+            : lang === 'es'
+              ? `Según nuestras notas verificadas, la piscina exterior de ${name} no está climatizada en invierno (dic.–feb.).`
+              : lang === 'de'
+                ? `Laut unseren geprüften Hinweisen ist der Außenpool im ${name} im Winter (Dez.–Feb.) nicht beheizt.`
+                : lang === 'ar'
+                  ? `وفقاً لملاحظاتنا الموثقة، فإن المسبح الخارجي في ${name} غير مدفأ خلال الشتاء (ديسمبر–فبراير).`
+                  : `According to our notes, the outdoor pool at ${name} is not heated in winter (Dec–Feb).`
+          : lang === 'fr'
+            ? `Oui, ${name} dispose d’une piscine chauffée — vérifiez les dates exactes de chauffage auprès de l’établissement avant votre séjour.`
+            : lang === 'es'
+              ? `Sí, ${name} cuenta con piscina climatizada; conviene confirmar las fechas exactas de climatización con el alojamiento.`
+              : lang === 'de'
+                ? `Ja, ${name} bietet einen beheizten Pool — bitte bestätigen Sie die genauen Heizzeiten direkt bei der Unterkunft.`
+                : lang === 'ar'
+                  ? `نعم، يوفر ${name} مسبحاً مدفأ — يُنصح بتأكيد مواعيد التدفئة مع الإقامة قبل السفر.`
+                  : `Yes, ${name} lists a heated pool — confirm the exact winter heating schedule directly with the property before booking.`,
+      });
+    }
+
+    // Real traveler-intent FAQ: Noise / vibe fit when data exists
+    const crowd = String(listing?.crowdLevel || '').toLowerCase();
+    const hasNoiseNote = /nightclub|noisy|loud music|noise until|club noise|street noise/i.test(`${storyText} ${consText}`);
+    if (hasNoiseNote || crowd === 'quiet') {
+      generated.push({
+        question:
+          lang === 'fr'
+            ? `${name} est-il calme la nuit ou bruyant ?`
+            : lang === 'es'
+              ? `¿Es tranquilo ${name} por la noche o hay ruido?`
+              : lang === 'de'
+                ? `Ist es im ${name} nachts ruhig oder eher laut?`
+                : lang === 'ar'
+                  ? `هل ${name} هادئ ليلاً أم صاخب؟`
+                  : `Is ${name} quiet at night or noisy?`,
+        answer: hasNoiseNote
+          ? lang === 'fr'
+            ? `Des avis signalent du bruit en soirée près de ${name}. Si vous avez le sommeil léger, demandez une chambre calme éloignée de la rue ou de la zone festive.`
+            : lang === 'es'
+              ? `Algunas reseñas señalan ruido nocturno cerca de ${name}. Si tienes el sueño ligero, pide una habitación alejada de la calle o de zonas de ocio.`
+              : lang === 'de'
+                ? `Einige Hinweise erwähnen Abend- oder Nachtgeräusche rund um ${name}. Bei leichtem Schlaf empfiehlt sich ein Zimmer zur ruhigeren Seite.`
+                : lang === 'ar'
+                  ? `تشير بعض الملاحظات إلى وجود ضوضاء مسائية بالقرب من ${name}؛ يُنصح بطلب غرفة هادئة بعيدة عن الشارع إن كنت تفضل الهدوء التام.`
+                  : `Traveler notes flag evening or nightlife noise around ${name}. Light sleepers should request a room facing away from the street or entertainment areas.`
+          : lang === 'fr'
+            ? `${name} est classé comme un lieu plutôt calme, adapté aux voyageurs cherchant du repos.`
+            : lang === 'es'
+              ? `${name} está valorado como un alojamiento tranquilo, ideal para descansar.`
+              : lang === 'de'
+                ? `${name} ist als ruhige Unterkunft eingestuft und eignet sich gut für erholsame Nächte.`
+                : lang === 'ar'
+                  ? `يُصنف ${name} كإقامة هادئة مناسبة للراحة والاسترخاء.`
+                  : `${name} is categorized as a quiet stay, well suited for guests looking for restful nights.`,
       });
     }
 

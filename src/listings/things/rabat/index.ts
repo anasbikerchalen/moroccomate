@@ -69,20 +69,17 @@ export const RABAT_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const RABAT_THINGS_NEIGHBORHOODS: string[] = [
-  "Avenue de la Victoire",
+  "Centre-Ville",
   "Bouknadel",
-  "Bouregreg River",
+  "Marina Bouregreg",
   "Bouregreg Waterfront",
   "Chellah",
   "City Center",
   "Hassan District",
   "Hay Riad",
-  "Kasbah des Oudaias",
-  "Marina Bouregreg",
+  "Kasbah des Oudaïas",
   "Mechouar",
   "Medina",
-  "Oceanfront",
-  "Temara-Rabat",
   "Tour Hassan",
   "Ville Nouvelle"
 ];

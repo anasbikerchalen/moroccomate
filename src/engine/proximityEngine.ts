@@ -294,9 +294,39 @@ export function getWalkingDistancePlaces(listing: any): NearbyPlace[] {
   if (!citySpots.length) return collected;
   if (!collected.length) return citySpots;
 
-  // Prefer curated entries first when explicit nearbyDistances exist, filling with unique GPS spots
-  const collectedNames = new Set(collected.map((p) => p.name.toLowerCase()));
-  const merged = [...collected, ...citySpots.filter((p) => !collectedNames.has(p.name.toLowerCase()))];
+  // Prefer curated entries first when explicit nearbyDistances exist, filling with unique GPS spots.
+  // Normalize US/UK spelling ("Center"/"Centre") and city prefixes so near-duplicates like
+  // "Agadir City Centre" and "Agadir City Center" never appear twice.
+  const normalizePoiKey = (raw: string): string => {
+    const clean = raw
+      .toLowerCase()
+      .replace(/\bcentre\b/g, 'center')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const cityToken = String(listing.city || '').toLowerCase().replace(/_/g, ' ').trim();
+    if (cityToken && clean.startsWith(`${cityToken} `)) {
+      const stripped = clean.slice(cityToken.length).trim();
+      if (stripped.length >= 6) return stripped;
+    }
+    return clean;
+  };
+  const seenKeys = new Set<string>();
+  const dedupedCollected = collected.filter((p) => {
+    const key = normalizePoiKey(p.name);
+    if (!key || seenKeys.has(key)) return false;
+    seenKeys.add(key);
+    return true;
+  });
+  const merged = [
+    ...dedupedCollected,
+    ...citySpots.filter((p) => {
+      const key = normalizePoiKey(p.name);
+      if (!key || seenKeys.has(key)) return false;
+      seenKeys.add(key);
+      return true;
+    }),
+  ];
   return merged.slice(0, 6);
 }
 

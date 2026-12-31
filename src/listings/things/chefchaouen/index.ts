@@ -102,20 +102,11 @@ export const CHEFCHAOUEN_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 export const CHEFCHAOUEN_THINGS_NEIGHBORHOODS: string[] = [
   "Akchour",
   "Bouzafar Hill",
-  "Haut Chefchaouen (New Town Hills)",
-  "Medina",
-  "Medina Edge",
+  "Ville Nouvelle",
+  "Outa El Hammam",
+  "Bab Souq",
   "New Town",
-  "New Town (Avenue Hassan II)",
-  "New Town (Avenue Mohammed V)",
-  "New Town (Avenue des FAR)",
-  "New Town (Boulevard Mohammed VI)",
-  "New Town Industrial Zone",
-  "New Town Sports Complex",
   "Ras El Maa",
-  "Rif Foothills",
-  "Rif Mountains",
-  "Rural Chefchaouen",
   "Talassemtane National Park"
 ];
 export const CHEFCHAOUEN_THINGS_TAG_INVENTORY: string[] = [

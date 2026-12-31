@@ -231,6 +231,7 @@ function buildLlmsTxt(): string {
     `- [Moroccan Mate Home](${BASE_URL}/): Interactive city and category picker (Eat, Stay, Things To Do, Shopping)`,
     `- [Dish Finder — Morocco MAD Prices](${BASE_URL}/dishes): Compare real Moroccan dish prices in MAD by neighborhood, budget, and full menu links`,
     `- [Tagine in Agadir Price Guide](${BASE_URL}/dishes/agadir/tagine): Compare 41 tagine restaurants and souk stalls in Agadir from 38 MAD with menu links`,
+    `- [Tagine & Tanjia in Marrakech Price Guide](${BASE_URL}/dishes/marrakech/tagine): Compare 46 tagine and tanjia spots across Marrakech from 30 MAD with Google Maps and menu links`,
     `- [Move Around Morocco](${BASE_URL}/move-around): Interactive Morocco transport planner comparing petit taxi meters, ride apps, buses, and car-free medina gates`,
     `- [Move Around Marrakech](${BASE_URL}/move-around/marrakech): Marrakech transport planner featuring 85 indexed airport, train station, and core tourist route guides (plus 240 interactive local pairs), petit taxi tariffs, ride apps, and Hafila buses`,
     `- [Move Around Agadir](${BASE_URL}/move-around/agadir): Agadir transport planner featuring 48 indexed AGA Airport, Bus Station, and core tourist route guides (plus 105 interactive local pairs), orange petit taxis, Amalway BHNS Busway, ALSA buses, and AE Aerobus`,

@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, BookOpen, Navigation, Wrench } from 'lucide-react';
+import { MapPin, ChevronDown, ChevronUp, ArrowRight, Heart, Check, Search, X, Compass, BookOpen, Navigation, Wrench, Menu, UtensilsCrossed } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/ui/SEO';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
@@ -104,6 +104,9 @@ export default function HomePage() {
   const [selectedRegion, setSelectedRegion] = useState<'all' | 'imperial' | 'coast' | 'sahara' | 'atlas'>('all');
   const [favoritesOpen, setFavoritesOpen] = useState(false);
   const [hasOpenedFavorites, setHasOpenedFavorites] = useState(false);
+  const [isSearchDropdownOpen, setIsSearchDropdownOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [nearMeOpen, setNearMeOpen] = useState(false);
   const bookmarks = useSavedStore((state) => state.bookmarks);
 
   const setCityInStore = useParameterStore((state) => state.setCity);
@@ -112,7 +115,33 @@ export default function HomePage() {
 
   const cityBarRef = useRef<HTMLDivElement | null>(null);
   const searchBarWrapRef = useRef<HTMLDivElement | null>(null);
+  const nearMeRef = useRef<HTMLDivElement | null>(null);
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const lastCitySearchRef = useRef<string>('');
+
+  useEffect(() => {
+    const handleDocClick = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (nearMeRef.current && !nearMeRef.current.contains(target)) {
+        setNearMeOpen(false);
+      }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setNearMeOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleDocClick);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleDocClick);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
 
   // 31 Master Touristic Destinations (Rule 7) — matched by ID so accented Fès stays in top 7
   const touristicCities = useMemo(() => {
@@ -258,6 +287,9 @@ export default function HomePage() {
 
   const handleCitySelect = (cityId: string, source: 'quick_bar' | 'explorer' | 'search' = 'quick_bar') => {
     setLocalCity(cityId);
+    if (manualDishMode) {
+      setShowAllCities(false);
+    }
     trackEvent('city_select', {
       city_id: toFinderCitySlug(cityId),
       source,
@@ -274,11 +306,7 @@ export default function HomePage() {
     const isSame = selectedCategory === categoryId;
     const nextCategory = isSame ? null : categoryId;
     setLocalCategory(nextCategory);
-    if (nextCategory === 'food') {
-      setManualDishMode(true);
-    } else {
-      setManualDishMode(false);
-    }
+    setManualDishMode(false);
     if (!isSame) {
       prefetchExplorePage();
       prefetchResultPage();
@@ -296,9 +324,7 @@ export default function HomePage() {
       const prefersReduced =
         typeof window !== 'undefined' &&
         window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      const scrollTarget =
-        categoryId === 'food' ? searchBarWrapRef.current || cityBarRef.current : cityBarRef.current;
-      scrollTarget?.scrollIntoView({
+      cityBarRef.current?.scrollIntoView({
         behavior: prefersReduced ? 'auto' : 'smooth',
         block: 'center',
       });
@@ -319,8 +345,9 @@ export default function HomePage() {
         schemaData={homeBundle.schemaData}
       />
 
-      <header className="relative z-40 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 pt-4 md:pt-5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
+      <header className="relative z-50 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 pt-4 md:pt-5 flex items-center justify-between gap-4">
+        {/* Zone 1: Brand mark */}
+        <LocalizedLink to="/" className="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6D3B]/40 rounded-2xl">
           <div className="mm-icon-tile w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center p-1.5 shrink-0">
             <img
               src={logoImg}
@@ -328,72 +355,110 @@ export default function HomePage() {
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="min-w-0">
-            <p className="font-display text-base sm:text-lg md:text-xl font-semibold leading-none text-[#1F241D] whitespace-nowrap">
-              Moroccan Mate
-            </p>
-            <p className="hidden sm:block font-sans text-[9px] font-bold uppercase tracking-[0.22em] text-[#615B52] mt-1">
-              {t('home.brandTagline')}
-            </p>
-          </div>
-        </div>
+          <span className="font-display text-lg sm:text-xl font-semibold leading-none text-[#1F241D] whitespace-nowrap">
+            Moroccan Mate
+          </span>
+        </LocalizedLink>
 
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <div className="hidden lg:flex items-center gap-2 mr-1">
-            <span className="font-sans text-xs text-[#615B52]">{t('home.personalGuide')}</span>
-          </div>
-
-          <LanguageSwitcher compact />
-
-          {/* Blog Navigation Link */}
+        {/* Zone 2: Clean single-line text links (Desktop) */}
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-sans font-medium text-[#4C453C]">
           <LocalizedLink
             to="/blog"
             onClick={() => trackEvent('ui_click', { button_name: 'header_blog', location: 'home_header' })}
-            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
-            title={t('common.blogTitle')}
+            className="hover:text-[#1F241D] hover:underline underline-offset-4 decoration-[#5E6D3B]/50 transition-colors whitespace-nowrap shrink-0 py-2"
           >
-            <BookOpen className="w-4 h-4 text-[#B77431] shrink-0" />
-            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.blog')}</span>
+            {t('common.blog')}
           </LocalizedLink>
 
-          {/* Near Me Navigation Link */}
-          <LocalizedLink
-            to={`/${selectedCategory === 'sleep' ? 'sleep' : selectedCategory === 'things-to-do' ? 'things' : selectedCategory === 'shopping' ? 'shop' : 'eat'}/${toFinderCitySlug(selectedCity || 'marrakech')}/near-me`}
-            onClick={() =>
-              trackEvent('ui_click', {
-                button_name: 'header_near_me',
-                location: 'home_header',
-                city: toFinderCitySlug(selectedCity || 'marrakech'),
-              })
-            }
-            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
-            title={t('common.nearMeTitle')}
-          >
-            <Compass className="w-4 h-4 text-[#5E6D3B] transition-transform group-hover:rotate-45 shrink-0" />
-            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.nearMe')}</span>
-          </LocalizedLink>
+          {/* Near Me: direct link when city is selected, honest city picker dropdown otherwise */}
+          <div ref={nearMeRef} className="relative">
+            {selectedCity ? (
+              <LocalizedLink
+                to={`/${selectedCategory === 'sleep' ? 'sleep' : selectedCategory === 'things-to-do' ? 'things' : selectedCategory === 'shopping' ? 'shop' : 'eat'}/${toFinderCitySlug(selectedCity)}/near-me`}
+                onClick={() =>
+                  trackEvent('ui_click', {
+                    button_name: 'header_near_me',
+                    location: 'home_header',
+                    city: toFinderCitySlug(selectedCity),
+                  })
+                }
+                className="inline-flex items-center gap-1.5 hover:text-[#1F241D] hover:underline underline-offset-4 decoration-[#5E6D3B]/50 transition-colors whitespace-nowrap shrink-0 py-2"
+                title={t('common.nearMeTitle')}
+              >
+                <span>{t('common.nearMe')}</span>
+              </LocalizedLink>
+            ) : (
+              <button
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={nearMeOpen}
+                onClick={() => setNearMeOpen((v) => !v)}
+                className="inline-flex items-center gap-1 hover:text-[#1F241D] hover:underline underline-offset-4 decoration-[#5E6D3B]/50 transition-colors whitespace-nowrap shrink-0 py-2 cursor-pointer"
+              >
+                <span>{t('common.nearMe')}</span>
+                <ChevronDown className={`w-3.5 h-3.5 text-[#615B52] transition-transform duration-150 ${nearMeOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
+            )}
 
-          {/* Travel Tools Link */}
+            {nearMeOpen && !selectedCity && (
+              <div
+                role="menu"
+                aria-label="Choose a city for Near Me"
+                className="absolute start-0 top-full mt-2 w-56 rounded-2xl bg-[#FFFDF9] border border-[#E6DCCB] shadow-[0_16px_36px_-10px_rgba(68,52,34,0.18)] p-2 z-50 text-left rtl:text-right"
+              >
+                <p className="px-2.5 py-1.5 text-[11px] font-semibold text-[#615B52]">
+                  {t('home.pickCityForNearMe', { defaultValue: 'Choose a city first' })}
+                </p>
+                <div className="divide-y divide-[#EFE7DA]">
+                  {quickBarCities.map((c: any) => (
+                    <LocalizedLink
+                      key={`near-${c.id}`}
+                      to={`/eat/${toFinderCitySlug(c.id)}/near-me`}
+                      role="menuitem"
+                      onClick={() => {
+                        setNearMeOpen(false);
+                        trackEvent('ui_click', {
+                          button_name: 'header_near_me_city',
+                          location: 'home_header',
+                          city: toFinderCitySlug(c.id),
+                        });
+                      }}
+                      className="flex items-center justify-between min-h-[40px] px-2.5 py-2 rounded-xl text-xs font-semibold text-[#1F241D] hover:bg-[#EEF2E6] hover:text-[#4B582E] transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <MapPin className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" aria-hidden="true" />
+                        <span>{c.name}</span>
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#615B52] rtl:rotate-180 shrink-0" aria-hidden="true" />
+                    </LocalizedLink>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           <LocalizedLink
             to="/tools"
             onClick={() => trackEvent('ui_click', { button_name: 'header_tools', location: 'home_header' })}
-            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
+            className="hover:text-[#1F241D] hover:underline underline-offset-4 decoration-[#5E6D3B]/50 transition-colors whitespace-nowrap shrink-0 py-2"
             title="Morocco Travel Tools — MAD converter, tipping & souk haggling calculators"
           >
-            <Wrench className="w-4 h-4 text-[#B77431] shrink-0" />
-            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.tools')}</span>
+            {t('common.tools')}
           </LocalizedLink>
 
-          {/* Move Around Transport Tool Link */}
           <Link
             to="/move-around"
             onClick={() => trackEvent('ui_click', { button_name: 'header_move_around', location: 'home_header' })}
-            className="mm-icon-tile group relative flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl whitespace-nowrap shrink-0"
+            className="hover:text-[#1F241D] hover:underline underline-offset-4 decoration-[#5E6D3B]/50 transition-colors whitespace-nowrap shrink-0 py-2"
             title="Move Around Morocco — Taxi prices, ride apps & city transit"
           >
-            <Navigation className="w-4 h-4 text-[#5E6D3B] shrink-0" />
-            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">Move Around</span>
+            {t('common.moveAround')}
           </Link>
+        </nav>
+
+        {/* Zone 3: Language + Primary Saved Action + Mobile Menu */}
+        <div className="flex items-center gap-2 shrink-0">
+          <LanguageSwitcher compact />
 
           <button
             type="button"
@@ -402,22 +467,102 @@ export default function HomePage() {
               setHasOpenedFavorites(true);
               setFavoritesOpen(true);
             }}
-            className="mm-icon-tile group relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-2xl cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-full bg-[#FFFDF9] hover:bg-white border border-[#E6DCCB] hover:border-[#5E6D3B] text-[#1F241D] text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6D3B]/40"
             aria-label={t('common.viewSaved')}
             title={t('common.viewSaved')}
           >
             <Heart
-              className={`w-4 h-4 transition-transform group-hover:scale-110 shrink-0 ${
-                bookmarks.length > 0 ? 'text-[#C2613C] fill-[#C2613C]' : 'text-[#615B52] group-hover:text-[#C2613C]'
+              className={`w-4 h-4 shrink-0 ${
+                bookmarks.length > 0 ? 'text-[#C2613C] fill-[#C2613C]' : 'text-[#5E6D3B]'
               }`}
+              aria-hidden="true"
             />
-            <span className="font-sans text-xs font-semibold text-[#1F241D] hidden sm:inline">{t('common.saved')}</span>
+            <span className="hidden sm:inline">{t('common.saved')}</span>
             {bookmarks.length > 0 && (
-              <span className="bg-[#5E6D3B] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center leading-none tabular-nums">
+              <span className="bg-[#5E6D3B] text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center leading-none tabular-nums">
                 {bookmarks.length}
               </span>
             )}
           </button>
+
+          {/* Mobile Labeled Menu Drawer Trigger */}
+          <div ref={mobileMenuRef} className="relative md:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={t('common.menu', { defaultValue: 'Menu' })}
+              className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] p-2 rounded-full bg-[#FFFDF9] border border-[#E6DCCB] text-[#1F241D] shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6D3B]/40"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+            </button>
+
+            {mobileMenuOpen && (
+              <div
+                role="menu"
+                className="absolute end-0 top-full mt-2 w-64 rounded-2xl bg-[#FFFDF9] border border-[#E6DCCB] shadow-[0_18px_40px_-10px_rgba(68,52,34,0.22)] p-2 z-50 text-left rtl:text-right"
+              >
+                <div className="space-y-0.5">
+                  <LocalizedLink
+                    to="/blog"
+                    role="menuitem"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-xl text-sm font-medium text-[#1F241D] hover:bg-[#FAF7F2]"
+                  >
+                    <BookOpen className="w-4 h-4 text-[#B77431] shrink-0" aria-hidden="true" />
+                    <span>{t('common.blog')}</span>
+                  </LocalizedLink>
+                  <Link
+                    to="/dishes"
+                    role="menuitem"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-xl text-sm font-medium text-[#1F241D] hover:bg-[#FAF7F2]"
+                  >
+                    <UtensilsCrossed className="w-4 h-4 text-[#C2613C] shrink-0" aria-hidden="true" />
+                    <span>{t('common.dishFinder')}</span>
+                  </Link>
+                  <LocalizedLink
+                    to="/tools"
+                    role="menuitem"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-xl text-sm font-medium text-[#1F241D] hover:bg-[#FAF7F2]"
+                  >
+                    <Wrench className="w-4 h-4 text-[#B77431] shrink-0" aria-hidden="true" />
+                    <span>{t('common.tools')}</span>
+                  </LocalizedLink>
+                  <Link
+                    to="/move-around"
+                    role="menuitem"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-xl text-sm font-medium text-[#1F241D] hover:bg-[#FAF7F2]"
+                  >
+                    <Navigation className="w-4 h-4 text-[#5E6D3B] shrink-0" aria-hidden="true" />
+                    <span>{t('common.moveAround')}</span>
+                  </Link>
+                </div>
+
+                <div className="mt-2 pt-2 border-t border-[#EFE7DA]">
+                  <p className="px-3 py-1 text-[11px] font-semibold text-[#615B52] flex items-center gap-1.5">
+                    <Compass className="w-3.5 h-3.5 text-[#5E6D3B] shrink-0" aria-hidden="true" />
+                    <span>{t('common.nearMe')}</span>
+                  </p>
+                  <div className="mt-1 flex flex-wrap gap-1.5 px-2 pb-1">
+                    {quickBarCities.slice(0, 6).map((c: any) => (
+                      <LocalizedLink
+                        key={`mob-near-${c.id}`}
+                        to={`/eat/${toFinderCitySlug(c.id)}/near-me`}
+                        role="menuitem"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="min-h-[36px] px-2.5 py-1.5 rounded-full bg-[#FAF7F2] border border-[#E6DCCB] text-xs font-medium text-[#1F241D] inline-flex items-center"
+                      >
+                        {c.name}
+                      </LocalizedLink>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -439,25 +584,29 @@ export default function HomePage() {
             <br className="hidden sm:block" /> {t('home.heroTitleLine2')}
           </motion.h1>
 
-          {/* Direct Place, City & Guide Instant Search (splits 60/40 for Food & Dining) */}
+          {/* Direct Place, City & Dish Instant Search */}
           <motion.div
             ref={searchBarWrapRef}
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.16, ease: 'easeOut' }}
-            className="mt-4 sm:mt-5 w-full relative z-30"
+            className="mt-4 sm:mt-5 w-full relative z-40"
           >
             <HomeSearchBar
               onSelectCity={(cityId) => handleCitySelect(cityId, 'search')}
-              isFoodMode={selectedCategory === 'food' || manualDishMode}
+              onClearCity={() => setLocalCity('')}
+              isFoodMode={manualDishMode}
               selectedCityId={selectedCity}
+              onSearchDropdownChange={setIsSearchDropdownOpen}
               onActivateFoodMode={() => {
-                setLocalCategory('food');
+                if (selectedCategory && !selectedCity) {
+                  setLocalCategory(null);
+                }
+                setShowAllCities(false);
                 setManualDishMode(true);
               }}
               onClearFoodMode={() => {
                 setManualDishMode(false);
-                if (selectedCategory === 'food') setLocalCategory(null);
               }}
             />
           </motion.div>
@@ -466,7 +615,7 @@ export default function HomePage() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.22, ease: 'easeOut' }}
-            className="mt-3 sm:mt-3.5 w-full max-w-[980px] relative z-30"
+            className="mt-3 sm:mt-3.5 w-full max-w-[980px] relative z-20"
           >
             {/* Contextual inline cue when a category was tapped before picking a city */}
             <div aria-live="polite" className="min-h-0">
@@ -518,11 +667,11 @@ export default function HomePage() {
               <MapPin className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${isAwaitingCity ? 'text-[#5E6D3B] scale-110' : 'text-[#5E6D3B]'}`} />
 
               {isAwaitingCity ? (
-                <span className="inline-flex items-center gap-1 bg-[#5E6D3B] text-white text-[10px] font-sans font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs whitespace-nowrap shrink-0">
+                <span className="inline-flex items-center gap-1 bg-[#5E6D3B] text-white text-[11px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs whitespace-nowrap shrink-0">
                   {t('home.step2PickCity')}
                 </span>
               ) : (
-                <span className="font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#615B52] mr-0.5 sm:mr-1 whitespace-nowrap shrink-0">
+                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#615B52] mr-0.5 sm:mr-1 whitespace-nowrap shrink-0">
                   {t('home.destinationLabel')}
                 </span>
               )}
@@ -534,6 +683,7 @@ export default function HomePage() {
                   <a
                     key={c.id}
                     href={lp(`/finder/${toFinderCitySlug(c.id)}/${selectedCategory || 'food'}`)}
+                    aria-current={isSelected ? 'true' : undefined}
                     onMouseEnter={() => {
                       prefetchExplorePage();
                       prefetchResultPage();
@@ -548,7 +698,7 @@ export default function HomePage() {
                       e.preventDefault();
                       handleCitySelect(c.id, 'quick_bar');
                     }}
-                    className={`px-2.5 py-1 sm:px-3 sm:py-1 rounded-xl sm:rounded-full text-xs font-sans transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`min-h-[38px] sm:min-h-[34px] inline-flex items-center px-3 py-1.5 rounded-xl sm:rounded-full text-xs font-sans transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6D3B]/40 ${
                       isSelected
                         ? 'bg-[#5E6D3B] text-white shadow-xs font-semibold'
                         : isAwaitingCity
@@ -572,7 +722,7 @@ export default function HomePage() {
                   });
                   setShowAllCities(!showAllCities);
                 }}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1 rounded-xl sm:rounded-full text-xs font-sans font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`min-h-[38px] sm:min-h-[34px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl sm:rounded-full text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E6D3B]/40 ${
                   showAllCities
                     ? 'bg-[#5E6D3B] text-white shadow-xs'
                     : 'bg-[#EFE7DA] hover:bg-[#E6DCCB] text-[#1F241D] border border-[#E6DCCB]'
@@ -728,8 +878,8 @@ export default function HomePage() {
 
           {/* Category Explorer Pass Cards */}
           <div className="relative mt-3 sm:mt-4 min-[1180px]:mt-6 w-full max-w-[1200px]">
-            {/* Reactive 3D Clay Kid Camel Host: compact horizontal strip on mobile/tablet (<1180px), zero-push far-right overlay on desktop (>=1180px) */}
-            {!showAllCities && (
+            {/* Reactive 3D Clay Kid Camel Host: hidden while searching, in dish mode, or browsing all cities so tips never conflict */}
+            {!showAllCities && !manualDishMode && !isSearchDropdownOpen && (
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
@@ -870,7 +1020,7 @@ export default function HomePage() {
                         />
                       </div>
                       <div className="flex-1 min-w-0 sm:text-center">
-                        <p className="font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#B77431]">
+                        <p className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#B77431]">
                           {catSmall}
                         </p>
                         <h2 className="font-display text-base sm:text-lg md:text-[19px] font-semibold text-[#1F241D] mt-0.5 group-hover:text-[#5E6D3B] transition-colors">
@@ -906,7 +1056,11 @@ export default function HomePage() {
                           </>
                         ) : (
                           <>
-                            <span>{t('common.explore')}</span>
+                            <span>
+                              {selectedCity
+                                ? `${t('common.explore')} ${cities.find((c: any) => c.id === selectedCity)?.name || selectedCity}`
+                                : t('common.explore')}
+                            </span>
                             <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 transition-transform group-hover:translate-x-0.5" />
                           </>
                         )}
@@ -949,7 +1103,7 @@ export default function HomePage() {
                           prefetchCityListingsLazy(quizCityId, cat.id);
                           goFinder(quizCityId, cat.id, 'quiz');
                         }}
-                        className="font-semibold text-[#5E6D3B] hover:text-[#3E4925] underline decoration-[#5E6D3B]/35 underline-offset-4 hover:decoration-[#5E6D3B] transition-colors whitespace-nowrap shrink-0 min-h-[36px] inline-flex items-center cursor-pointer"
+                        className="font-semibold text-[#5E6D3B] hover:text-[#3E4925] underline decoration-[#5E6D3B]/35 underline-offset-4 hover:decoration-[#5E6D3B] transition-colors whitespace-nowrap shrink-0 min-h-[40px] inline-flex items-center cursor-pointer"
                       >
                         {t(`home.categories.${cat.id}.title`)}
                       </a>
@@ -1068,38 +1222,38 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#B77431] block">{t('home.whereToEat')}</span>
-              <ul className="space-y-2 text-xs">
-                <li><LocalizedLink to="/place/marrakech/food/al-fassia-gueliz" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Al Fassia Guéliz (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/marrakech/food/le-jardin" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Le Jardin (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/casablanca/food/ricks-cafe" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Rick's Café (Casablanca)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/food/dar-roumana" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Dar Roumana (Fès)</LocalizedLink></li>
+              <ul className="space-y-1 text-xs">
+                <li><LocalizedLink to="/place/marrakech/food/al-fassia-gueliz" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Al Fassia Guéliz (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/agadir/food/pure-passion-restaurant" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Pure Passion (Agadir)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/essaouira/food/taros" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Taros (Essaouira)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/tangier/food/cafe-hafa" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Café Hafa (Tangier)</LocalizedLink></li>
               </ul>
             </div>
             <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#5E6D3B] block">{t('home.whereToStay')}</span>
-              <ul className="space-y-2 text-xs">
-                <li><LocalizedLink to="/place/marrakech/sleep/la-mamounia" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">La Mamounia (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/sleep/riad-fes-relais-chateaux" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Riad Fès (Fès)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/chefchaouen/sleep/lina-ryad-spa" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Lina Ryad & Spa (Chefchaouen)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/sleep/hotel-sahrai" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Hotel Sahrai (Fès)</LocalizedLink></li>
+              <ul className="space-y-1 text-xs">
+                <li><LocalizedLink to="/place/marrakech/sleep/la-mamounia" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">La Mamounia (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/agadir/sleep/riad-villa-blanche" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Riad Villa Blanche (Agadir)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/essaouira/sleep/madada-mogador" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Madada Mogador (Essaouira)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/tangier/sleep/el-minzah-hotel" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">El Minzah Hotel (Tangier)</LocalizedLink></li>
               </ul>
             </div>
             <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A6D1F] block">{t('home.localShopping')}</span>
-              <ul className="space-y-2 text-xs">
-                <li><LocalizedLink to="/place/marrakech/shopping/ensemble-artisanal" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Ensemble Artisanal (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/shopping/art-naji-fes-zellige-ceramics" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Art Naji Ceramics (Fès)</LocalizedLink></li>
-                <li><LocalizedLink to="/place/fes/shopping/terrasse-tannerie-chouara-leather-shops" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Chouara Leather (Fès)</LocalizedLink></li>
-                <li><LocalizedLink to="/finder/marrakech/shopping" className="text-[#5E6D3B] hover:text-[#4B582E] font-semibold transition-colors">{t('home.exploreAllShops')}</LocalizedLink></li>
+              <ul className="space-y-1 text-xs">
+                <li><LocalizedLink to="/place/marrakech/shopping/ensemble-artisanal" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Ensemble Artisanal (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/agadir/shopping/souk-el-had-artisan-complex-gate-9-10" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Souk El Had Artisans (Agadir)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/essaouira/shopping/souk-jdid-antique-market" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Souk Jdid Antiques (Essaouira)</LocalizedLink></li>
+                <li><LocalizedLink to="/place/fes/shopping/art-naji-fes-zellige-ceramics" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Art Naji Ceramics (Fès)</LocalizedLink></li>
               </ul>
             </div>
             <div className="mm-tactile-card p-4 sm:p-5 space-y-2.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#5E6D3B] block">{t('home.thingsToDo')}</span>
-              <ul className="space-y-2 text-xs">
-                <li><LocalizedLink to="/things/marrakech/bahia-palace" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Bahia Palace (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/things/marrakech/jardin-majorelle" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Jardin Majorelle (Marrakech)</LocalizedLink></li>
-                <li><LocalizedLink to="/things/casablanca/hassan-ii-mosque" className="text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Hassan II Mosque (Casablanca)</LocalizedLink></li>
-                <li><LocalizedLink to="/finder/marrakech/things-to-do" className="text-[#5E6D3B] hover:text-[#4B582E] font-semibold transition-colors">{t('home.exploreAllActivities')}</LocalizedLink></li>
+              <ul className="space-y-1 text-xs">
+                <li><LocalizedLink to="/things/marrakech/bahia-palace" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Bahia Palace (Marrakech)</LocalizedLink></li>
+                <li><LocalizedLink to="/things/agadir/souk-el-had" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Souk El Had (Agadir)</LocalizedLink></li>
+                <li><LocalizedLink to="/things/tangier/caves-of-hercules" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Caves of Hercules (Tangier)</LocalizedLink></li>
+                <li><LocalizedLink to="/things/casablanca/hassan-ii-mosque" className="block py-1 text-[#1F241D] hover:text-[#5E6D3B] font-medium transition-colors">Hassan II Mosque (Casablanca)</LocalizedLink></li>
               </ul>
             </div>
           </div>

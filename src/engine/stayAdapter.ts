@@ -99,9 +99,9 @@ const FEATURE_LIBRARY: Record<string, PropertyFeature> = {
   },
   garden: {
     id: 'feature-garden',
-    name: 'Lush garden',
+    name: 'Garden grounds',
     category: 'Outdoor & Nature',
-    description: 'Orange blossoms, palms and fragrant herbs around the property.',
+    description: 'Landscaped garden areas and outdoor greenery on the property.',
     icon: 'garden'
   },
   campfire: {
@@ -145,7 +145,7 @@ const FEATURE_LIBRARY_I18N: Record<
     rooftop: { id: 'feature-rooftop', name: 'Terrasse ensoleillée', category: 'Espace traditionnel', description: 'Vue dégagée, soleil du matin et espace détente en fin de journée.', icon: 'sunny-rooftop' },
     pool: { id: 'feature-pool', name: 'Piscine', category: 'Bien-être & Détente', description: 'Un bassin pour se rafraîchir entre deux découvertes.', icon: 'swimming-pool' },
     hammam: { id: 'feature-hammam', name: 'Hammam & spa', category: 'Bien-être & Détente', description: 'Bain de vapeur marocain traditionnel et gommage sur place.', icon: 'hammam' },
-    garden: { id: 'feature-garden', name: 'Jardin luxuriant', category: 'Extérieur & Nature', description: 'Fleurs d’oranger, palmiers et plantes parfumées autour de l’établissement.', icon: 'garden' },
+    garden: { id: 'feature-garden', name: 'Jardin', category: 'Extérieur & Nature', description: 'Espaces verts et jardins aménagés au sein de l’établissement.', icon: 'garden' },
     campfire: { id: 'feature-campfire', name: 'Espace feu de camp', category: 'Dîner & Convivialité', description: 'Soirées conviviales autour du feu avec percussions et récits locaux.', icon: 'campfire' },
     stargazing: { id: 'feature-stargazing', name: 'Terrasse d’observation', category: 'Extérieur & Nature', description: 'Observation du ciel étoilé sans pollution lumineuse.', icon: 'stargazing' },
     beach: { id: 'feature-beach', name: 'Accès direct plage', category: 'Extérieur & Nature', description: 'Quelques pas mènent directement au bord de l’océan.', icon: 'beach-access' },
@@ -157,7 +157,7 @@ const FEATURE_LIBRARY_I18N: Record<
     rooftop: { id: 'feature-rooftop', name: 'Azotea soleada', category: 'Espacio tradicional', description: 'Vistas abiertas, sol de mañana y lugar perfecto para relajarse.', icon: 'sunny-rooftop' },
     pool: { id: 'feature-pool', name: 'Piscina', category: 'Bienestar y Relax', description: 'Una piscina para refrescarse entre visitas.', icon: 'swimming-pool' },
     hammam: { id: 'feature-hammam', name: 'Hammam y spa', category: 'Bienestar y Relax', description: 'Baño de vapor marroquí tradicional y exfoliación en el alojamiento.', icon: 'hammam' },
-    garden: { id: 'feature-garden', name: 'Jardín frondoso', category: 'Exterior y Naturaleza', description: 'Azahar, palmeras y plantas aromáticas rodeando la propiedad.', icon: 'garden' },
+    garden: { id: 'feature-garden', name: 'Jardín', category: 'Exterior y Naturaleza', description: 'Zonas ajardinadas y vegetación exterior en la propiedad.', icon: 'garden' },
     campfire: { id: 'feature-campfire', name: 'Zona de hoguera', category: 'Cenas y Ambiente', description: 'Veladas junto al fuego con música tradicional bereber.', icon: 'campfire' },
     stargazing: { id: 'feature-stargazing', name: 'Terraza astronómica', category: 'Exterior y Naturaleza', description: 'Observación de estrellas bajo cielos despejados.', icon: 'stargazing' },
     beach: { id: 'feature-beach', name: 'Acceso directo a la playa', category: 'Exterior y Naturaleza', description: 'Un corto paseo lleva directamente hasta la orilla.', icon: 'beach-access' },
@@ -169,7 +169,7 @@ const FEATURE_LIBRARY_I18N: Record<
     rooftop: { id: 'feature-rooftop', name: 'Sonnige Dachterrasse', category: 'Traditioneller Bereich', description: 'Freier Ausblick, Morgensonne und Entspannung nach dem Stadtbummel.', icon: 'sunny-rooftop' },
     pool: { id: 'feature-pool', name: 'Swimmingpool', category: 'Wellness & Entspannung', description: 'Ein Pool zur Erfrischung zwischen Ihren Ausflügen.', icon: 'swimming-pool' },
     hammam: { id: 'feature-hammam', name: 'Hammam & Spa', category: 'Wellness & Entspannung', description: 'Traditionelles marokkanisches Dampfbad und Peeling vor Ort.', icon: 'hammam' },
-    garden: { id: 'feature-garden', name: 'Üppiger Garten', category: 'Außenbereich & Natur', description: 'Orangenblüten, Palmen und duftende Kräuter rund um das Haus.', icon: 'garden' },
+    garden: { id: 'feature-garden', name: 'Gartenanlage', category: 'Außenbereich & Natur', description: 'Gepflegte Gartenbereiche und Grünflächen auf dem Gelände.', icon: 'garden' },
     campfire: { id: 'feature-campfire', name: 'Lagerfeuerplatz', category: 'Essen & Geselligkeit', description: 'Abendliche Runde am Feuer mit Berber-Trommeln und Geschichten.', icon: 'campfire' },
     stargazing: { id: 'feature-stargazing', name: 'Sternenterrasse', category: 'Außenbereich & Natur', description: 'Klarer Nachthimmel ohne Lichtverschmutzung direkt vom Haus aus.', icon: 'stargazing' },
     beach: { id: 'feature-beach', name: 'Direkter Strandzugang', category: 'Außenbereich & Natur', description: 'Nur wenige Schritte bis direkt an die Atlantikküste.', icon: 'beach-access' },
@@ -181,7 +181,7 @@ const FEATURE_LIBRARY_I18N: Record<
     rooftop: { id: 'feature-rooftop', name: 'تراس مشمس على السطح', category: 'فضاء تقليدي', description: 'إطلالة مفتوحة وأجواء مثالية للاسترخاء صباحاً ومساءً.', icon: 'sunny-rooftop' },
     pool: { id: 'feature-pool', name: 'مسبح', category: 'الاستجمام والعافية', description: 'مسبح للانتعاش والاسترخاء بين الجولات.', icon: 'swimming-pool' },
     hammam: { id: 'feature-hammam', name: 'حمام تقليدي وسبا', category: 'الاستجمام والعافية', description: 'حمام بخار مغربي أصيل وعلاجات تقشير وتدليك في الموقع.', icon: 'hammam' },
-    garden: { id: 'feature-garden', name: 'حديقة غناء', category: 'الطبيعة والفضاء الخارجي', description: 'أشجار النخيل وزهر البرتقال والنباتات العطرية المحيطة بالإقامة.', icon: 'garden' },
+    garden: { id: 'feature-garden', name: 'حديقة', category: 'الطبيعة والفضاء الخارجي', description: 'مساحات خضراء وحديقة خارجية ضمن مرافق الإقامة.', icon: 'garden' },
     campfire: { id: 'feature-campfire', name: 'جلسة نار مسائية', category: 'سهرات وضيافة', description: 'تجمع مسائي دافئ مع الإيقاعات الأمازيغية الأصيلة.', icon: 'campfire' },
     stargazing: { id: 'feature-stargazing', name: 'تراس لمراقبة النجوم', category: 'الطبيعة والفضاء الخارجي', description: 'سماء صافية ومثالية لتأمل النجوم ليلاً.', icon: 'stargazing' },
     beach: { id: 'feature-beach', name: 'وصول مباشر للشاطئ', category: 'الطبيعة والفضاء الخارجي', description: 'خطوات قليلة تفصلك مباشرة عن رمال الشاطئ.', icon: 'beach-access' },
@@ -346,14 +346,22 @@ function parseViewType(view?: string, listing?: any): { view_type: any; view_lab
   return { view_type: 'courtyard', view_label: undefined };
 }
 
-function estimateBedGuestCapacity(beds: { bed_type: string; quantity: number }[]): number {
+function estimateBedGuestCapacity(
+  beds: { bed_type: string; quantity: number }[],
+  rawBedsString?: string
+): number {
+  const capacityBeds =
+    rawBedsString && /\s*(?:\bor\b|\bou\b|\boder\b|\bo\b|أو|\/)\s*/i.test(rawBedsString)
+      ? parseBeds(rawBedsString.split(/\s*(?:\bor\b|\bou\b|\boder\b|\bo\b|أو|\/)\s*/i)[0]?.trim() || rawBedsString)
+      : beds;
   let total = 0;
-  for (const b of beds) {
+  for (const b of capacityBeds) {
     const qty = Math.max(1, Number(b.quantity) || 1);
     const bt = String(b.bed_type || 'Double');
-    if (bt === 'King' || bt === 'Queen' || bt === 'Double' || bt === 'Twin' || bt === 'Bunk') {
+    if (bt === 'King' || bt === 'Queen' || bt === 'Double' || bt === 'Bunk') {
       total += 2 * qty;
     } else {
+      // Twin, Single, and Sofa Bed sleep 1 person each
       total += qty;
     }
   }
@@ -408,12 +416,20 @@ function sanitizeStayPriceEur(rawPrice: unknown, city?: string): number | undefi
 function mapSingleRoom(listing: any, roomType: any, lang: AppLanguage): RoomDetails {
   const ui = getPlaceUiCopy(lang);
   const beds = parseBeds(roomType?.beds);
-  const bedCapacity = estimateBedGuestCapacity(beds);
+  const bedCapacity = estimateBedGuestCapacity(beds, roomType?.beds);
   const roomNameStr = String(roomType?.name || DEFAULT_ROOM_NAME_I18N[lang]);
-  const isFamilyOrSuite = /family|famil|suite|villa|apartment|triple|quad|dorm/i.test(roomNameStr);
+  const isFamilyOrSuite = /family|famil|suite|villa|apartment|apartement|appartement|triple|quad|dorm|2[- ]?bed|two[- ]?bed|duplex|bungalow/i.test(roomNameStr);
+  const isStandardDoubleOrTwin = /double|twin|standard|superior|classic|deluxe/i.test(roomNameStr) && !isFamilyOrSuite;
+  const isStrictlySingle = /\bsingle\b/i.test(roomNameStr) && !/double|twin|family|suite|triple|quad/i.test(roomNameStr);
   const groupTypes: string[] = Array.isArray(listing?.groupTypes) ? listing.groupTypes : [];
   const groupCap = groupTypes.includes('large-groups') ? 6 : groupTypes.includes('family') || groupTypes.includes('families') ? 4 : 2;
-  const inferredCap = isFamilyOrSuite ? Math.max(bedCapacity, groupCap) : bedCapacity;
+  const inferredCap = isStrictlySingle
+    ? 1
+    : isStandardDoubleOrTwin
+      ? Math.min(Math.max(bedCapacity, 2), 2)
+      : isFamilyOrSuite
+        ? Math.max(bedCapacity, /triple/i.test(roomNameStr) ? 3 : /quad/i.test(roomNameStr) ? 4 : groupCap)
+        : bedCapacity;
 
   const view = parseViewType(roomType?.view, listing);
   const ensuite = listing?.hasEnsuite !== undefined ? listing.hasEnsuite : String(listing?.type || '').toLowerCase() !== 'hostel';
@@ -511,10 +527,10 @@ function deriveAmenities(listing: any, lang: AppLanguage = 'en') {
     breakfast: {
       available: !!listing.hasBreakfast,
       included: !!listing.hasBreakfast,
-      type: listing.hasBreakfast ? ui.stay.amenities.defaultBreakfastType : '',
-      start_time: listing.hasBreakfast ? '08:00' : undefined,
-      end_time: listing.hasBreakfast ? '10:30' : undefined,
-      notes: listing.hasBreakfast ? `${ui.stay.amenities.included} · 08:00 – 10:30` : undefined
+      type: listing.hasBreakfast && listing.breakfastType ? String(listing.breakfastType) : '',
+      start_time: listing.breakfastStartTime ? String(listing.breakfastStartTime) : undefined,
+      end_time: listing.breakfastEndTime ? String(listing.breakfastEndTime) : undefined,
+      notes: listing.hasBreakfast ? ui.stay.amenities.included : undefined
     },
     wifi: {
       available: hasWifi,
@@ -849,8 +865,11 @@ export function getStaySpaces(listing: any): PropertyFeature[] {
   return deriveTraditionalSpaces(listing);
 }
 
+const CHAIN_HOTEL_RE = /barcel[oó]|hilton|fairmont|sofitel|accor|\briu\b|marriott|hyatt|pickalbatros|\bibis\b|novotel|m[oö]venpick|radisson|four seasons|oberoi|amanjena|royal mansour|robinson|club med|kenzi|pestana|golden tulip|mazagan|banyan tree|st\.?\s*regis|sheraton|westin|doubletree|holiday inn|pullman|mercure|mgallery|b&b hotel|moxy|mandarin oriental|nobu|badrutt|operated by|managed by|hotel group|hotel chain|groupe hôtelier|cadena hotelera|hotelkette/i;
+
 /**
- * Factual owner information answer for a sleep listing.
+ * Factual owner/operator information answer for a sleep listing.
+ * Avoids calling major chain hotels "privately owned" or 100-suite apart-hotels "an apartment".
  */
 export function getStayOwnerAnswer(listing: any, lang: AppLanguage = 'en'): string {
   if (listing?.ownerAnswer && lang !== 'en') {
@@ -859,48 +878,71 @@ export function getStayOwnerAnswer(listing: any, lang: AppLanguage = 'en'): stri
   const ui = getPlaceUiCopy(lang);
   const name = listing?.name || ui.stay.defaultStayType;
   const rawType = String(listing?.type || 'stay').toLowerCase();
-  const localizedType = (ui.stay.propertyTypes[rawType] || rawType).toLowerCase();
+  const story = String(listing?.customStory || '');
+  const isApartHotel =
+    rawType === 'apartment' && /hotel|suites?|residence|résidence|palm beach|apart/i.test(`${name} ${story}`);
+  const displayTypeEn = isApartHotel ? 'apart-hotel' : rawType;
+  const localizedType = isApartHotel
+    ? lang === 'fr'
+      ? 'appart-hôtel'
+      : lang === 'es'
+        ? 'apartahotel'
+        : lang === 'de'
+          ? 'Aparthotel'
+          : lang === 'ar'
+            ? 'شقق فندقية'
+            : 'apart-hotel'
+    : (ui.stay.propertyTypes[rawType] || rawType).toLowerCase();
   const rawCity = listing?.city
     ? listing.city.charAt(0).toUpperCase() + listing.city.slice(1).replace(/_/g, ' ')
     : ui.stay.moroccoCountry;
   const city = localizeCityName(String(listing?.city || ''), rawCity, lang);
-  const story = listing?.customStory || '';
+  const isChain = CHAIN_HOTEL_RE.test(`${name} ${story} ${listing?.owner || ''}`);
 
   if (lang === 'fr') {
     const loc = listing?.neighborhood ? `dans le quartier ${listing.neighborhood} à ${city}` : `à ${city}`;
     if (listing?.owner) return `${name} appartient à ${listing.owner}.`;
+    if (isChain) return story ? `${name} est un ${localizedType} géré par un groupe hôtelier, situé ${loc}. ${story}` : `${name} est un ${localizedType} géré par un groupe hôtelier, situé ${loc}.`;
     if (story) return `${name} est un établissement (${localizedType}) situé ${loc}. ${story}`;
-    return `${name} est un établissement indépendant (${localizedType}) situé ${loc}, géré par une équipe d'accueil marocaine dédiée.`;
+    return `${name} est un établissement (${localizedType}) situé ${loc}.`;
   }
   if (lang === 'es') {
     const loc = listing?.neighborhood ? `en ${listing.neighborhood}, ${city}` : `en ${city}`;
     if (listing?.owner) return `${name} pertenece a ${listing.owner}.`;
+    if (isChain) return story ? `${name} es un ${localizedType} operado por un grupo hotelero, ubicado ${loc}. ${story}` : `${name} es un ${localizedType} operado por un grupo hotelero, ubicado ${loc}.`;
     if (story) return `${name} es un alojamiento (${localizedType}) ubicado ${loc}. ${story}`;
-    return `${name} es un alojamiento de gestión independiente (${localizedType}) situado ${loc}.`;
+    return `${name} es un alojamiento (${localizedType}) ubicado ${loc}.`;
   }
   if (lang === 'de') {
     const loc = listing?.neighborhood ? `im Viertel ${listing.neighborhood} in ${city}` : `in ${city}`;
     if (listing?.owner) return `${name} gehört ${listing.owner}.`;
+    if (isChain) return story ? `${name} ist ein von einer Hotelgruppe betriebenes ${localizedType} ${loc}. ${story}` : `${name} ist ein von einer Hotelgruppe betriebenes ${localizedType} ${loc}.`;
     if (story) return `${name} ist eine Unterkunft (${localizedType}) ${loc}. ${story}`;
-    return `${name} ist eine eigenständig geführte Unterkunft (${localizedType}) ${loc} mit engagiertem Gastgeberteam vor Ort.`;
+    return `${name} ist eine Unterkunft (${localizedType}) ${loc}.`;
   }
   if (lang === 'ar') {
     const loc = listing?.neighborhood ? `في حي ${listing.neighborhood} بمدينة ${city}` : `في ${city}`;
     if (listing?.owner) return `يمتلك ${name} ${listing.owner}.`;
+    if (isChain) return story ? `${name} (${localizedType}) تديره مجموعة فندقية، ويقع ${loc}. ${story}` : `${name} (${localizedType}) تديره مجموعة فندقية، ويقع ${loc}.`;
     if (story) return `يُعد ${name} (${localizedType}) مكان إقامة يقع ${loc}. ${story}`;
-    return `${name} هو مكان إقامة مستقل (${localizedType}) يقع ${loc} ويُدار بفريق ضيافة مغربي متكامل في الموقع.`;
+    return `${name} هو مكان إقامة (${localizedType}) يقع ${loc}.`;
   }
 
   const neighborhood = listing?.neighborhood ? `in ${listing.neighborhood}, ${city}` : `in ${city}`;
   if (listing?.owner) {
-    return `${name} is owned by ${listing.owner}.`;
+    return `${name} is owned/operated by ${listing.owner}.`;
+  }
+  if (isChain) {
+    return story
+      ? `${name} is a chain-operated ${displayTypeEn} ${neighborhood}. ${story}`
+      : `${name} is a chain-operated ${displayTypeEn} ${neighborhood}.`;
   }
   if (/owner|founder|designed by|restored by|family|created by|labor of love/i.test(story)) {
-    return `${name} is an independently owned ${rawType} ${neighborhood}. ${story}`;
+    return `${name} is an independently owned ${displayTypeEn} ${neighborhood}. ${story}`;
   }
   if (story) {
-    return `${name} is a privately owned and operated ${rawType} ${neighborhood}. ${story}`;
+    return `${name} is a ${displayTypeEn} ${neighborhood}. ${story}`;
   }
-  return `${name} is an independently owned and operated ${rawType} ${neighborhood}, managed with dedicated on-site Moroccan hospitality staff.`;
+  return `${name} is a ${displayTypeEn} ${neighborhood}.`;
 }
 

@@ -74,20 +74,16 @@ export const OUARZAZATE_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const OUARZAZATE_THINGS_NEIGHBORHOODS: string[] = [
-  "Agdz Road",
+  "Tassoumaat",
   "Aït Ben Haddou",
   "City Center",
-  "Dam Road",
-  "Desert Fringe",
   "Fint Valley",
-  "High Atlas Route",
-  "Mellah",
-  "Noor Zone",
   "Ounila Valley",
+  "Mellah",
+  "Tabount",
   "Outskirts",
-  "Skoura Oasis",
+  "Skoura",
   "Skoura Road",
-  "South Outskirts",
   "Telouet",
   "Tifoultoute",
   "West Ouarzazate"

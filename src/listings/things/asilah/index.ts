@@ -96,15 +96,11 @@ export const ASILAH_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const ASILAH_THINGS_NEIGHBORHOODS: string[] = [
-  "Beachfront",
+  "Médina Historique",
   "Briech",
   "Chouahed",
-  "Marina Area",
-  "Médina Historique",
-  "Port",
   "Rmilat",
   "Sidi Mghayet",
-  "Surrounding Area",
   "Ville Nouvelle"
 ];
 export const ASILAH_THINGS_TAG_INVENTORY: string[] = [

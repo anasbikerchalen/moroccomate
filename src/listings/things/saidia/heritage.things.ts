@@ -216,7 +216,7 @@ export const saidiaHeritageThings: ThingToDoListing[] = [
     id: "saidia-souk-de-sa-dia",
     city: "saidia",
     name: "Souk de Saïdia",
-    neighborhood: "Town Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -287,7 +287,7 @@ export const saidiaHeritageThings: ThingToDoListing[] = [
     id: "saidia-sunday-open-air-souk",
     city: "saidia",
     name: "Sunday Open-Air Souk",
-    neighborhood: "Medina Edge",
+    neighborhood: "Médina",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -358,7 +358,7 @@ export const saidiaHeritageThings: ThingToDoListing[] = [
     id: "saidia-march-couvert",
     city: "saidia",
     name: "Marché Couvert",
-    neighborhood: "Town Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -429,7 +429,7 @@ export const saidiaHeritageThings: ThingToDoListing[] = [
     id: "saidia-sa-dia-kasbah",
     city: "saidia",
     name: "Saïdia Kasbah",
-    neighborhood: "Kasbah Quarter",
+    neighborhood: "Médina",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -500,7 +500,7 @@ export const saidiaHeritageThings: ThingToDoListing[] = [
     id: "saidia-berkane-orange-market-day-trip",
     city: "saidia",
     name: "Berkane Orange Market Day Trip",
-    neighborhood: "Berkane",
+    neighborhood: "Centre-Ville (Zegzel Valley access)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "large-groups"],

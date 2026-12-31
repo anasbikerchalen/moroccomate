@@ -48,11 +48,11 @@ export const TAROUDANT_TAFRAOUTE_THINGS_CATEGORY_COUNTS: Record<string, number> 
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const TAROUDANT_TAFRAOUTE_THINGS_NEIGHBORHOODS: string[] = [
-  "Agard Oudad Granite Valley",
-  "Ameln Valley",
+  "Agard Oudad",
+  "Ammeln",
   "Aït Mansour Valley",
   "Médina (Derb Jdid",
-  "Tiout Palmeraie"
+  "Tiout"
 ];
 export const TAROUDANT_TAFRAOUTE_THINGS_TAG_INVENTORY: string[] = [
   "16th-century-ramparts",

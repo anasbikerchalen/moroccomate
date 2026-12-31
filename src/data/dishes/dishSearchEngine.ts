@@ -1,20 +1,23 @@
 import { agadirEat } from '../../listings/eat/agadir.eat';
+import { marrakechEat } from '../../listings/eat/marrakech.eat';
 import { getListingRating } from '../../listings/utils';
 import { trackSearchQuery } from '../../utils/analytics';
 import { AGADIR_TAGINE_SPOTS } from './agadir.dishes';
+import { MARRAKECH_TAGINE_SPOTS } from './marrakech.dishes';
 import { normalizeDishTerm } from './dishDictionary';
 import type {
-  AgadirDishZone,
   DishBenchmarkStats,
   DishCityId,
   DishSpot,
+  DishZone,
   TagineVariant,
 } from './types';
 
-export interface EnrichedDishSpot extends DishSpot {
+export interface EnrichedDishSpot extends Omit<DishSpot, 'googleMapsUrl'> {
   rating: number | null;
   reviewCount: number | null;
   distanceKm: number | null;
+  googleMapsUrl: string | null;
   placeUrl: string | null;
   menuUrl: string | null;
 }
@@ -23,7 +26,7 @@ export interface DishSearchFilters {
   cityId: DishCityId;
   dishSlug: string;
   queryText?: string;
-  zone?: 'all' | AgadirDishZone;
+  zone?: 'all' | DishZone;
   variant?: 'all' | TagineVariant;
   maxMad?: number | null;
   exactPricesOnly?: boolean;
@@ -48,10 +51,14 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 
 const agadirEatById = new Map(agadirEat.map((l) => [l.id, l]));
+const marrakechEatById = new Map(marrakechEat.map((l) => [l.id, l]));
 
 export function getDishSpots(cityId: DishCityId, dishSlug: string): DishSpot[] {
   if (cityId === 'agadir' && dishSlug === 'tagine') {
     return AGADIR_TAGINE_SPOTS;
+  }
+  if (cityId === 'marrakech' && dishSlug === 'tagine') {
+    return MARRAKECH_TAGINE_SPOTS;
   }
   return [];
 }
@@ -60,7 +67,8 @@ export function enrichDishSpot(
   spot: DishSpot,
   userCoords?: { lat: number; lng: number } | null
 ): EnrichedDishSpot {
-  const linkedListing = spot.linkedPlaceId ? agadirEatById.get(spot.linkedPlaceId) : undefined;
+  const cityLookup = spot.cityId === 'marrakech' ? marrakechEatById : agadirEatById;
+  const linkedListing = spot.linkedPlaceId ? cityLookup.get(spot.linkedPlaceId) : undefined;
 
   const lat = spot.lat ?? linkedListing?.ui?.exactAddressAndCoordinates?.lat;
   const lng = spot.lng ?? linkedListing?.ui?.exactAddressAndCoordinates?.lng;
@@ -91,6 +99,8 @@ export function enrichDishSpot(
       ? `/place/${spot.cityId}/food/${spot.linkedSlug}/menu`
       : null;
 
+  const googleMapsUrl = spot.googleMapsUrl || linkedListing?.ui?.googleMapsUrl || null;
+
   return {
     ...spot,
     lat,
@@ -98,6 +108,7 @@ export function enrichDishSpot(
     rating,
     reviewCount,
     distanceKm,
+    googleMapsUrl,
     placeUrl,
     menuUrl,
   };

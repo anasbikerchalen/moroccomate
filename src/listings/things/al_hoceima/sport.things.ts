@@ -216,7 +216,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-moroccan-diving-center",
     city: "al_hoceima",
     name: "Moroccan Diving Center",
-    neighborhood: "Port Area",
+    neighborhood: "Port",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -395,7 +395,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-diving-experience",
     city: "al_hoceima",
     name: "Scuba Diving in Al Hoceima National Park",
-    neighborhood: "Port Area",
+    neighborhood: "Port",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -580,7 +580,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-kayak-tour",
     city: "al_hoceima",
     name: "Sea Kayaking & Coastal Caves Tour",
-    neighborhood: "Quemado",
+    neighborhood: "Calabonita",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -950,7 +950,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-hiking-national-park",
     city: "al_hoceima",
     name: "Guided Hiking in Al Hoceima National Park",
-    neighborhood: "Sfiha",
+    neighborhood: "Plage Sfiha",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1135,7 +1135,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-surf-lesson",
     city: "al_hoceima",
     name: "Surf Lesson at Sfiha Beach",
-    neighborhood: "Sfiha",
+    neighborhood: "Plage Sfiha",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -1862,7 +1862,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-jeep-tour-park",
     city: "al_hoceima",
     name: "4x4 Jeep Safari in National Park",
-    neighborhood: "Sfiha",
+    neighborhood: "Plage Sfiha",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "family"],
@@ -2047,7 +2047,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-bike-tour",
     city: "al_hoceima",
     name: "Coastal Bike Tour",
-    neighborhood: "Corniche",
+    neighborhood: "Mirador",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2231,7 +2231,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-achbal-rif-fitness",
     city: "al_hoceima",
     name: "Espace Sport Achbal Rif",
-    neighborhood: "City Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2408,7 +2408,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-pgs-fitness",
     city: "al_hoceima",
     name: "PGS Fitness Center",
-    neighborhood: "Talborjt",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2585,7 +2585,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-bades-fitness",
     city: "al_hoceima",
     name: "Bades Fitness Center",
-    neighborhood: "Port Area",
+    neighborhood: "Port",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2758,7 +2758,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-womens-fitness-hoceima",
     city: "al_hoceima",
     name: "Women’s Fitness Hoceima",
-    neighborhood: "Talborjt",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple"],
@@ -3104,7 +3104,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-city-club-hoceima",
     city: "al_hoceima",
     name: "City Club Al Hoceima",
-    neighborhood: "City Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -3281,7 +3281,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-dragon-al-wifaq",
     city: "al_hoceima",
     name: "Dragon - Al Wifaq Club",
-    neighborhood: "Sfiha",
+    neighborhood: "Plage Sfiha",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -3454,7 +3454,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-oxygen-gym",
     city: "al_hoceima",
     name: "Oxygen Gym",
-    neighborhood: "City Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "friends"],
@@ -3627,7 +3627,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-sasiprapa-gym",
     city: "al_hoceima",
     name: "Sasiprapa Gym",
-    neighborhood: "Sfiha",
+    neighborhood: "Plage Sfiha",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "friends"],
@@ -3800,7 +3800,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-bodycheck-gym",
     city: "al_hoceima",
     name: "Bodycheck Gym",
-    neighborhood: "City Center",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -3973,7 +3973,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-fit-zone-hoceima",
     city: "al_hoceima",
     name: "Fit Zone Hoceima",
-    neighborhood: "Talborjt",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple"],
@@ -4319,7 +4319,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-crossfit-rif",
     city: "al_hoceima",
     name: "CrossFit Rif",
-    neighborhood: "Sfiha",
+    neighborhood: "Plage Sfiha",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "friends"],
@@ -4492,7 +4492,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-aqua-fitness-center",
     city: "al_hoceima",
     name: "Aqua Fitness Center",
-    neighborhood: "Port Area",
+    neighborhood: "Port",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "seniors", "family"],
@@ -4665,7 +4665,7 @@ export const alHoceimaSportThings: ThingToDoListing[] = [
     id: "al-hoceima-power-house-gym",
     city: "al_hoceima",
     name: "Power House Gym",
-    neighborhood: "Sfiha",
+    neighborhood: "Plage Sfiha",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "friends"],

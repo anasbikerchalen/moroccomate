@@ -216,7 +216,7 @@ export const rabatNatureThings: ThingToDoListing[] = [
     id: "rabat-andalusian-gardens",
     city: "rabat",
     name: "Andalusian Gardens",
-    neighborhood: "Kasbah des Oudaias",
+    neighborhood: "Kasbah des Oudaïas",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -287,7 +287,7 @@ export const rabatNatureThings: ThingToDoListing[] = [
     id: "rabat-rabat-beach",
     city: "rabat",
     name: "Rabat Beach",
-    neighborhood: "Oceanfront",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -429,7 +429,7 @@ export const rabatNatureThings: ThingToDoListing[] = [
     id: "rabat-jardin-dessais-botaniques",
     city: "rabat",
     name: "Jardin d'Essais Botaniques",
-    neighborhood: "Avenue de la Victoire",
+    neighborhood: "Centre-Ville",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -528,7 +528,7 @@ export const rabatNatureThings: ThingToDoListing[] = [
     id: "rabat-rabat-zoo",
     city: "rabat",
     name: "Rabat Zoo",
-    neighborhood: "Temara-Rabat",
+    neighborhood: "Hay Riad",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -599,7 +599,7 @@ export const rabatNatureThings: ThingToDoListing[] = [
     id: "rabat-bouregreg-boat-crossing",
     city: "rabat",
     name: "Bouregreg Boat Crossing",
-    neighborhood: "Bouregreg River",
+    neighborhood: "Marina Bouregreg",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],

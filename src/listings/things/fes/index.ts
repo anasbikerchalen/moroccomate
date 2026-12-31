@@ -82,7 +82,7 @@ export const FES_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 export const FES_THINGS_NEIGHBORHOODS: string[] = [
   "Ain Nokbi",
   "El Ouragli (Northern Hills)",
-  "Fes el-Bali (Medina)",
+  "Fès El Bali",
   "Fes el-Bali (Ziat)",
   "Fes el-Jdid",
   "Mellah (Jewish Quarter)"

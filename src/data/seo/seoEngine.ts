@@ -621,15 +621,23 @@ function buildConditionalPlaceTitle(params: {
       if (hasReviews) {
         if (category === 'sleep') {
           return [
+            `${nameWithCity}: Prices, Rooms & Review`,
             `${nameWithCity}: Prices & Reviews`,
-            `${nameDashCity} Reviews`,
-            `${name}: Reviews`,
+            `${nameDashCity}: Prices & Reviews`,
+            `${name}: Prices & Reviews`,
           ];
         }
         return [
           `${nameWithCity}: Guide & Reviews`,
           `${nameDashCity} Reviews`,
           `${name}: Reviews`,
+        ];
+      }
+      if (category === 'sleep') {
+        return [
+          `${nameWithCity}: Prices, Rooms & Guide`,
+          `${nameWithCity}: Prices & Rooms`,
+          `${nameDashCity}: Stays Guide`,
         ];
       }
       return [];
@@ -868,7 +876,7 @@ const PLACE_COPY: Record<
         ? 'Browse crafts, prices, reviews & directions.'
         : 'Browse crafts, prices & directions.';
     },
-    ownerFaqQ: (name) => `Who is the owner of ${name}?`,
+    ownerFaqQ: (name) => `What kind of property is ${name}?`,
   },
   fr: {
     home: 'Accueil',
@@ -894,7 +902,7 @@ const PLACE_COPY: Record<
         ? 'Explorez artisanat, prix en MAD, avis vérifiés et accès sur Moroccan Mate.'
         : 'Explorez artisanat, prix justes en MAD, horaires et accès sur Moroccan Mate.';
     },
-    ownerFaqQ: (name) => `Qui est le propriétaire de ${name} ?`,
+    ownerFaqQ: (name) => `Quel type d’établissement est ${name} ?`,
   },
   es: {
     home: 'Inicio',
@@ -920,7 +928,7 @@ const PLACE_COPY: Record<
         ? 'Explora artesanía, precios en MAD, reseñas y ubicación en Moroccan Mate.'
         : 'Explora artesanía, precios en MAD, horarios y ubicación en Moroccan Mate.';
     },
-    ownerFaqQ: (name) => `¿Quién es el propietario de ${name}?`,
+    ownerFaqQ: (name) => `¿Qué tipo de alojamiento es ${name}?`,
   },
   de: {
     home: 'Startseite',
@@ -946,7 +954,7 @@ const PLACE_COPY: Record<
         ? 'Handwerk, faire MAD-Preise, Bewertungen & Route auf Moroccan Mate.'
         : 'Handwerk, faire MAD-Preise, Öffnungszeiten & Route auf Moroccan Mate.';
     },
-    ownerFaqQ: (name) => `Wer ist der Eigentümer von ${name}?`,
+    ownerFaqQ: (name) => `Was für eine Unterkunft ist ${name}?`,
   },
   ar: {
     home: 'الرئيسية',
@@ -972,7 +980,7 @@ const PLACE_COPY: Record<
         ? 'اكتشف الحرف التقليدية، الأسعار بالدرهم، التقييمات والاتجاهات على Moroccan Mate.'
         : 'اكتشف الحرف التقليدية، الأسعار بالدرهم، أوقات العمل والاتجاهات على Moroccan Mate.';
     },
-    ownerFaqQ: (name) => `من هو مالك ${name}؟`,
+    ownerFaqQ: (name) => `ما طبيعة الإقامة في ${name}؟`,
   },
 };
 
@@ -1676,9 +1684,21 @@ export function buildPlaceSeo(params: {
       : {}),
   };
 
+  const resolvedSchemaType = (() => {
+    if (!isSleep) return PLACE_SCHEMA_TYPE[category];
+    const stayType = String(listing?.type || '').toLowerCase();
+    if (stayType === 'hostel') return 'Hostel';
+    if (stayType === 'riad' || stayType === 'dar' || stayType === 'guesthouse') return 'BedAndBreakfast';
+    if (stayType === 'desert-camp' || stayType === 'camp') return 'Campground';
+    if (stayType === 'apartment' || stayType === 'villa' || stayType === 'lodge' || stayType === 'kasbah') {
+      return 'LodgingBusiness';
+    }
+    return 'Hotel';
+  })();
+
   const jsonLd: Record<string, any> = {
     '@context': 'https://schema.org',
-    '@type': PLACE_SCHEMA_TYPE[category],
+    '@type': resolvedSchemaType,
     ...schemaData,
   };
 
@@ -1703,7 +1723,7 @@ export function buildPlaceSeo(params: {
     canonical,
     image,
     h1: name,
-    schemaType: PLACE_SCHEMA_TYPE[category],
+    schemaType: resolvedSchemaType,
     schemaData,
     jsonLd,
     breadcrumbs,
@@ -2845,22 +2865,100 @@ export function buildDishFinderSeo(params?: {
     };
   }
 
+  if (citySlug === 'marrakech' && dishSlug === 'tagine') {
+    const mTotal = params?.totalVenues ?? 46;
+    const mLowest = params?.lowestMad ?? 30;
+    const mLowestText = Number.isInteger(mLowest) ? String(mLowest) : mLowest.toFixed(2);
+    const canonical = '/dishes/marrakech/tagine';
+    const fullUrl = `${BASE_URL}${canonical}`;
+    const geo = resolveGeoMeta({ cityKey: 'marrakech', cityName: 'Marrakech' });
+    const title = composeTitle(`Tagine & Tanjia in Marrakech — ${mTotal} Spots`, SITE_NAME, 60);
+    const description = smartDescription(
+      `Compare ${mTotal} tagine and tanjia spots across Marrakech from ${mLowestText} MAD with addresses, Google Maps links, budget picks under 60 MAD, and menus.`,
+      155
+    );
+    const faq: FaqItem[] = [
+      {
+        question: 'How much does a tagine or tanjia cost in Marrakech?',
+        answer: `In Marrakech, verified single-dish prices start at ${mLowestText} MAD at budget spots like Chez Ouazzani (Guéliz) and Best Tanjia (Medina), 31–60 MAD across 16 local budget kitchens, 95–140 MAD in Rue Kennaria and Rahba Kedima, and from 100 MAD per 500g for traditional clay-urn tanjia at Chez Lamine.`,
+      },
+      {
+        question: 'What is the difference between tagine and tanjia in Marrakech?',
+        answer: 'Tagine is slow-cooked in a wide conical clay dish with vegetables, olives, prunes, or kefta. Tanjia is Marrakech’s signature dish: beef or lamb sealed inside a narrow clay urn with preserved lemon, saffron, and garlic, cooked in hammam embers.',
+      },
+      {
+        question: 'Which neighborhoods are best for tagine in Marrakech?',
+        answer: 'Skip tout-heavy Jemaa el-Fnaa square rooftops and walk a few minutes to Rue Kennaria, Rahba Kedima, Kasbah, or Guéliz for better quality and fair prices.',
+      },
+    ];
+
+    const schemaData = {
+      name: `Best Tagines & Tanjia in Marrakech — Compare ${mTotal} Places & MAD Prices`,
+      description,
+      url: fullUrl,
+      inLanguage: 'en',
+      publisher: buildOrganizationRef(),
+      about: {
+        '@type': 'City',
+        name: 'Marrakech',
+        addressCountry: 'MA',
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: geo.lat,
+          longitude: geo.lng,
+        },
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Marrakech',
+        addressCountry: 'MA',
+      },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${BASE_URL}/#website`,
+        name: SITE_NAME,
+        url: BASE_URL,
+      },
+    };
+
+    return {
+      title,
+      description,
+      canonical,
+      image: DEFAULT_OG_IMAGE,
+      h1: 'Best Tagines & Tanjia in Marrakech — Compare MAD Prices',
+      schemaType: 'CollectionPage',
+      schemaData,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        ...schemaData,
+      },
+      breadcrumbs: [
+        { name: 'Home', item: '/' },
+        { name: 'Dish Finder', item: '/dishes' },
+        { name: 'Tagine & Tanjia in Marrakech', item: canonical },
+      ],
+      faq,
+    };
+  }
+
   const canonical = '/dishes';
   const fullUrl = `${BASE_URL}${canonical}`;
   const title = composeTitle('Dish Finder — Compare Morocco MAD Prices', SITE_NAME, 60);
   const description = smartDescription(
-    `Compare real Moroccan dish prices in MAD by city, neighborhood, and budget. Live now: ${totalVenues} tagine restaurants and stalls in Agadir starting from ${lowestMad} MAD.`,
+    `Compare real Moroccan dish prices in MAD by city, neighborhood, and budget. Live guides cover Agadir (${totalVenues} tagine spots) and Marrakech (46 spots).`,
     155
   );
   const moroccoGeo = resolveGeoMeta({ path: canonical });
   const faq: FaqItem[] = [
     {
       question: 'What can I compare in Moroccan Mate Dish Finder?',
-      answer: `Dish Finder compares real dish prices in Moroccan Dirhams (MAD) by neighborhood, ingredient style, budget cap, alcohol policy, and full menu links. Our live guide covers ${totalVenues} tagine spots in Agadir.`,
+      answer: `Dish Finder compares real dish prices in Moroccan Dirhams (MAD) by neighborhood, ingredient style, budget cap, alcohol policy, Google Maps links, and full menus. Live guides cover ${totalVenues} tagine spots in Agadir and 46 tagine & tanjia spots in Marrakech.`,
     },
     {
       question: 'Are Dish Finder prices verified from real menus?',
-      answer: 'Yes. Each venue shows either verified menu prices in MAD or realistic local estimates, plus direct links to full Moroccan Mate restaurant guides and menus when available.',
+      answer: 'Yes. Each venue shows either verified menu prices in MAD or realistic local estimates, plus direct links to Google Maps and full Moroccan Mate restaurant guides when available.',
     },
   ];
 
@@ -2884,6 +2982,11 @@ export function buildDishFinderSeo(params?: {
         '@type': 'CollectionPage',
         name: `Tagine in Agadir — ${totalVenues} Spots & MAD Prices`,
         url: `${BASE_URL}/dishes/agadir/tagine`,
+      },
+      {
+        '@type': 'CollectionPage',
+        name: 'Tagine & Tanjia in Marrakech — 46 Spots & MAD Prices',
+        url: `${BASE_URL}/dishes/marrakech/tagine`,
       },
     ],
     isPartOf: {

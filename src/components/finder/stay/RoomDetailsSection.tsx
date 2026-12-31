@@ -295,7 +295,8 @@ export const RoomDetailsSection: React.FC<RoomDetailsSectionProps> = ({
             <Tabs.Content
               key={`panel-room-${idx}`}
               value={`room-${idx}`}
-              className="focus:outline-none"
+              forceMount
+              className="focus:outline-none data-[state=closed]:hidden"
             >
               {renderRoomFolio(r, idx)}
             </Tabs.Content>

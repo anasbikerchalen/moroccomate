@@ -515,7 +515,7 @@ export const agadirHeritageThings: ThingToDoListing[] = [
     id: "agadir-souk-el-had",
     city: "agadir",
     name: "Souk El Had",
-    neighborhood: "Rue 2 Mars / Amsernat",
+    neighborhood: "Amsernat",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -775,7 +775,7 @@ export const agadirHeritageThings: ThingToDoListing[] = [
     id: "agadir-medina",
     city: "agadir",
     name: "La Médina d'Agadir",
-    neighborhood: "Hay Aghroud, Bensergaou",
+    neighborhood: "Bensergao",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1512,7 +1512,7 @@ export const agadirHeritageThings: ThingToDoListing[] = [
     id: "agadir-musee-memoire",
     city: "agadir",
     name: "Musée de la Mémoire d’Agadir",
-    neighborhood: "Talborjt (Inside Jardin d'Olhão)",
+    neighborhood: "Talborjt",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

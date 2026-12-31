@@ -226,7 +226,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-remparts-caleche",
     city: "taroudant",
     name: "Remparts de Taroudant & Calèche Promenade",
-    neighborhood: "Médina",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -338,7 +338,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-bab-el-kasbah",
     city: "taroudant",
     name: "Bab El Kasbah & Ramparts Walkway",
-    neighborhood: "Médina (Kasbah)",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -447,7 +447,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-place-assarag",
     city: "taroudant",
     name: "Place Assarag (Place Al-Alaouiyine)",
-    neighborhood: "Médina",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -554,7 +554,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-souk-arabe",
     city: "taroudant",
     name: "Souk Arabe (Artisanal & Silversmith Souk)",
-    neighborhood: "Médina",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -660,7 +660,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-souk-berbere",
     city: "taroudant",
     name: "Souk Berbère Jnane El Jamaa (Place Talmoklate)",
-    neighborhood: "Médina",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -982,7 +982,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-grande-mosquee",
     city: "taroudant",
     name: "Grande Mosquée de Taroudant (Al-Jami' al-Kabir)",
-    neighborhood: "Médina",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1090,7 +1090,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-palais-salam-gardens",
     city: "taroudant",
     name: "Palais Salam & Historical Pasha Gardens",
-    neighborhood: "Médina (Kasbah)",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "friends", "seniors"],
@@ -1199,7 +1199,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-mellah-synagogue",
     city: "taroudant",
     name: "Ancien Mellah & Historic Synagogue",
-    neighborhood: "Médina (Derb Jdid)",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1632,7 +1632,7 @@ export const taroudantTafraouteHeritageThings: ThingToDoListing[] = [
     id: "taroudant-dar-el-baroud",
     city: "taroudant",
     name: "Dar El Baroud (Kasbah Royal Armory)",
-    neighborhood: "Médina (Kasbah)",
+    neighborhood: "Médina (Derb Jdid, Kasbah)",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

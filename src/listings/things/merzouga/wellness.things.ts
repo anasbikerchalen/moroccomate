@@ -216,7 +216,7 @@ export const merzougaWellnessThings: ThingToDoListing[] = [
     id: "merzouga-cooking-class",
     city: "merzouga",
     name: "Traditional Berber Cooking Class",
-    neighborhood: "Hassi Labied",
+    neighborhood: "Hassilabied",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -318,7 +318,7 @@ export const merzougaWellnessThings: ThingToDoListing[] = [
     id: "merzouga-hammam",
     city: "merzouga",
     name: "Relaxing Hammam & Spa Session",
-    neighborhood: "Hassi Labied",
+    neighborhood: "Hassilabied",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],

@@ -420,7 +420,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-kasbah-amridil",
     city: "ouarzazate",
     name: "Kasbah Amridil",
-    neighborhood: "Skoura Oasis",
+    neighborhood: "Skoura",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "large-groups"],
@@ -522,7 +522,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-skoura-palm-grove-bike-loop",
     city: "ouarzazate",
     name: "Skoura Palm Grove Bike Loop",
-    neighborhood: "Skoura Oasis",
+    neighborhood: "Skoura",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -593,7 +593,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-mansour-eddahbi-reservoir-viewpoint",
     city: "ouarzazate",
     name: "Mansour Eddahbi Reservoir Viewpoint",
-    neighborhood: "Dam Road",
+    neighborhood: "Fint Valley",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -664,7 +664,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-noor-ouarzazate-solar-complex-viewpoint",
     city: "ouarzazate",
     name: "Noor Ouarzazate Solar Complex Viewpoint",
-    neighborhood: "Noor Zone",
+    neighborhood: "Tabount",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -877,7 +877,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-draa-valley-to-agdz",
     city: "ouarzazate",
     name: "Draa Valley to Agdz",
-    neighborhood: "Agdz Road",
+    neighborhood: "Tassoumaat",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "large-groups"],
@@ -948,7 +948,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-tizi-ntichka-panoramic-drive",
     city: "ouarzazate",
     name: "Tizi n'Tichka Panoramic Drive",
-    neighborhood: "High Atlas Route",
+    neighborhood: "Ounila Valley",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "large-groups"],
@@ -1019,7 +1019,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-kart-aventure-desert-circuit",
     city: "ouarzazate",
     name: "Kart Aventure Desert Circuit",
-    neighborhood: "South Outskirts",
+    neighborhood: "Tassoumaat",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -1090,7 +1090,7 @@ export const ouarzazateNatureThings: ThingToDoListing[] = [
     id: "ouarzazate-saharan-dinner-and-stargazing-camp",
     city: "ouarzazate",
     name: "Saharan Dinner & Stargazing Camp",
-    neighborhood: "Desert Fringe",
+    neighborhood: "Fint Valley",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],

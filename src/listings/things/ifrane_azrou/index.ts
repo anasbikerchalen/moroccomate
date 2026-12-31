@@ -49,11 +49,10 @@ export const IFRANE_AZROU_THINGS_CATEGORY_COUNTS: Record<string, number> = {
 
 // ══ SECTION 4 — FILTER ARRAYS (real neighborhoods & tag inventory) ══
 export const IFRANE_AZROU_THINGS_NEIGHBORHOODS: string[] = [
-  "Azrou Cedar Forest",
+  "Ahadaf (Cedar forest gateway)",
   "Ifrane Center",
-  "Ifrane Lakes Circuit",
-  "Ifrane Outskirts",
-  "Michlifen Mountain"
+  "Ain Vittel",
+  "Michlifen"
 ];
 export const IFRANE_AZROU_THINGS_TAG_INVENTORY: string[] = [
   "active",

@@ -1451,7 +1451,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-cooking-class",
     city: "chefchaouen",
     name: "Moroccan Cooking Class with Market Visit",
-    neighborhood: "Medina",
+    neighborhood: "Outa El Hammam",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends"],
@@ -1650,7 +1650,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-goat-cheese-farm",
     city: "chefchaouen",
     name: "Jbalan Goat Cheese Farm Visit",
-    neighborhood: "Rural Chefchaouen",
+    neighborhood: "Talassemtane National Park",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -1860,7 +1860,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-horseback-rif-ride",
     city: "chefchaouen",
     name: "Horseback Ride in the Rif Foothills",
-    neighborhood: "Rif Foothills",
+    neighborhood: "Talassemtane National Park",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends"],
@@ -2058,7 +2058,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-photography-workshop",
     city: "chefchaouen",
     name: "Blue Medina Photography Workshop",
-    neighborhood: "Medina",
+    neighborhood: "Outa El Hammam",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2256,7 +2256,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-4x4-rif-adventure",
     city: "chefchaouen",
     name: "4x4 Rif Mountains Adventure",
-    neighborhood: "Rif Mountains",
+    neighborhood: "Talassemtane National Park",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends"],
@@ -2655,7 +2655,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-atlas-fitness",
     city: "chefchaouen",
     name: "Atlas Fitness Chefchaouen",
-    neighborhood: "New Town (Avenue Hassan II)",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -2831,7 +2831,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-blue-city-yoga",
     city: "chefchaouen",
     name: "Blue City Yoga Studio",
-    neighborhood: "Medina",
+    neighborhood: "Outa El Hammam",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -3023,7 +3023,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-rif-gym",
     city: "chefchaouen",
     name: "Rif Gym Chefchaouen",
-    neighborhood: "New Town (Avenue Mohammed V)",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -3202,7 +3202,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-medina-fitness-club",
     city: "chefchaouen",
     name: "Medina Fitness Club",
-    neighborhood: "Medina Edge",
+    neighborhood: "Bab Souq",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -3381,7 +3381,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-atlas-crossfit",
     city: "chefchaouen",
     name: "Atlas CrossFit Chefchaouen",
-    neighborhood: "New Town Industrial Zone",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "friends"],
@@ -3560,7 +3560,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-municipal-pool",
     city: "chefchaouen",
     name: "Chefchaouen Municipal Pool",
-    neighborhood: "New Town Sports Complex",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -3740,7 +3740,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-mandala-yoga-shala",
     city: "chefchaouen",
     name: "Mandala Yoga Shala Chefchaouen",
-    neighborhood: "Medina",
+    neighborhood: "Outa El Hammam",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends"],
@@ -3931,7 +3931,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-body-soul-fitness",
     city: "chefchaouen",
     name: "Body & Soul Fitness Club",
-    neighborhood: "New Town (Boulevard Mohammed VI)",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -4110,7 +4110,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-boxing-club",
     city: "chefchaouen",
     name: "Chefchaouen Boxing Club",
-    neighborhood: "New Town Sports Complex",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "friends"],
@@ -4290,7 +4290,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-eden-gym-spa",
     city: "chefchaouen",
     name: "Eden Gym & Spa",
-    neighborhood: "Haut Chefchaouen (New Town Hills)",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced", "premium"],
     groupTypes: ["solo", "couple", "friends", "business-friendly"],
@@ -4480,7 +4480,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-running-rif-trails",
     city: "chefchaouen",
     name: "Rif Trail Running Club",
-    neighborhood: "Rif Foothills",
+    neighborhood: "Talassemtane National Park",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["balanced"],
     groupTypes: ["solo", "couple", "friends"],
@@ -4675,7 +4675,7 @@ export const chefchaouenSportThings: ThingToDoListing[] = [
     id: "chefchaouen-tislit-mountain-sports",
     city: "chefchaouen",
     name: "Tislit Mountain Sports Center",
-    neighborhood: "New Town (Avenue des FAR)",
+    neighborhood: "Ville Nouvelle",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends"],

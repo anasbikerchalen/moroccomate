@@ -89,7 +89,7 @@ export const TANGIER_THINGS_NEIGHBORHOODS: string[] = [
   "Marshan",
   "Medina",
   "Rmilat",
-  "Ville Nouvelle"
+  "Centre-Ville"
 ];
 export const TANGIER_THINGS_TAG_INVENTORY: string[] = [
   "authentic",

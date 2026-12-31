@@ -119,7 +119,7 @@ export const merzougaHeritageThings: ThingToDoListing[] = [
     id: "merzouga-gnawa-music",
     city: "merzouga",
     name: "Gnawa Music Performance at Khamlia Village",
-    neighborhood: "Khamlia (Gnawa Cultural Village)",
+    neighborhood: "Khamlia",
     // ── 1. QUIZ — matching, mood & personalization ──
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -268,7 +268,7 @@ export const merzougaHeritageThings: ThingToDoListing[] = [
     id: "merzouga-taouz-petroglyphs",
     city: "merzouga",
     name: "Prehistoric Rock Engravings of Taouz",
-    neighborhood: "Taous (Administrative Centre)",
+    neighborhood: "Taouz",
     // ── 1. QUIZ — matching, mood & personalization ──
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -417,7 +417,7 @@ export const merzougaHeritageThings: ThingToDoListing[] = [
     id: "merzouga-mfis-mines",
     city: "merzouga",
     name: "Historic M'Fis Desert Mines & Ghost Town",
-    neighborhood: "Erg Chebbi (Dunes & Desert Luxury Camps)",
+    neighborhood: "Erg Chebbi",
     // ── 1. QUIZ — matching, mood & personalization ──
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -566,7 +566,7 @@ export const merzougaHeritageThings: ThingToDoListing[] = [
     id: "merzouga-hassi-labied-oasis",
     city: "merzouga",
     name: "Hassi Labied Oasis & Traditional Khettara Walk",
-    neighborhood: "Hassi Labied(Palmeraie & Lodges)",
+    neighborhood: "Hassilabied",
     // ── 1. QUIZ — matching, mood & personalization ──
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors"],
@@ -715,7 +715,7 @@ export const merzougaHeritageThings: ThingToDoListing[] = [
     id: "merzouga-auto-museum",
     city: "merzouga",
     name: "Morocco National 4x4 Auto Museum",
-    neighborhood: "Centre-Village (Auberges Strip & Craft Shops)",
+    neighborhood: "Merzouga Centre",
     // ── 1. QUIZ — matching, mood & personalization ──
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends"],

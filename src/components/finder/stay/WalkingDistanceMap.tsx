@@ -236,9 +236,12 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
               x="0"
               y="4"
               textAnchor="middle"
-              className="text-[12px] font-semibold fill-[#1f1b16]"
+              className="text-[11px] font-semibold fill-[#1f1b16]"
+              textLength={propertyName.length > 20 ? 136 : undefined}
+              lengthAdjust={propertyName.length > 20 ? 'spacingAndGlyphs' : undefined}
             >
-              {propertyName.length > 18 ? propertyName.slice(0, 16) + '…' : propertyName}
+              <title>{propertyName}</title>
+              {propertyName}
             </text>
           </g>
         </g>
@@ -307,7 +310,7 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
                 const mins = place.travel_time_minutes ?? place.walking_time_minutes;
                 const mode = place.travel_mode ?? (mins > 35 ? 'drive' : 'walk');
                 const modeShort = mode === 'drive' ? ui.logistics.minDriveShort(mins) : ui.logistics.minWalkShort(mins);
-                const shortName = place.name.length > 13 ? place.name.slice(0, 12) + '…' : place.name;
+                const fullLabel = `${place.name} · ${modeShort}`;
                 return (
                   <g transform={`translate(${pillX}, ${pillY})`}>
                     <rect
@@ -325,11 +328,14 @@ export const WalkingDistanceMap: React.FC<WalkingDistanceMapProps> = ({
                       x="0"
                       y="4"
                       textAnchor="middle"
+                      textLength={fullLabel.length > 22 ? 124 : undefined}
+                      lengthAdjust={fullLabel.length > 22 ? 'spacingAndGlyphs' : undefined}
                       className={`text-[10.5px] ${
                         isHighlighted ? 'font-bold fill-[#1c1917]' : 'font-medium fill-[#3a3227]'
                       }`}
                     >
-                      {shortName} · {modeShort}
+                      <title>{fullLabel}</title>
+                      {place.name} · {modeShort}
                     </text>
                   </g>
                 );

@@ -216,7 +216,7 @@ export const taroudantTafraouteNatureThings: ThingToDoListing[] = [
     id: "tafraoute-painted-rocks",
     city: "taroudant_tafraoute",
     name: "Les Peintures Bleues (Blue Painted Rocks of Tafraoute)",
-    neighborhood: "Agard Oudad Granite Valley",
+    neighborhood: "Agard Oudad",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "kids-friendly"],
@@ -286,7 +286,7 @@ export const taroudantTafraouteNatureThings: ThingToDoListing[] = [
     id: "tiout-oasis-kasbah",
     city: "taroudant_tafraoute",
     name: "Tiout Oasis & Saadian Kasbah",
-    neighborhood: "Tiout Palmeraie",
+    neighborhood: "Tiout",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "kids-friendly"],
@@ -364,7 +364,7 @@ export const taroudantTafraouteNatureThings: ThingToDoListing[] = [
     id: "tafraoute-napoleon-hat-head-lion",
     city: "taroudant_tafraoute",
     name: "Chapeau de Napoléon & La Tête du Lion",
-    neighborhood: "Ameln Valley",
+    neighborhood: "Ammeln",
     // ── 1. QUIZ — matching, mood & personalization —
     lifestyle: ["lean", "balanced", "premium"],
     groupTypes: ["solo", "couple", "family", "friends", "seniors", "kids-friendly"],
