@@ -73,6 +73,17 @@ const stripped = template
   .replace(/<meta\s+property="og:[^>]*>/gi, '')
   .replace(/<meta\s+name="twitter:[^>]*>/gi, '');
 
+// Save the clean Vite splash shell BEFORE pre-rendering overwrites dist/index.html
+// so non-prerendered routes show a calm branded splash instead of flashing the homepage.
+const appShellHtml = stripped.replace(
+  '</head>',
+  `    <title>Moroccan Mate</title>\n` +
+    `    <meta name="description" content="Discover the best places to eat, stays, local shops, and things to do across Morocco." />\n` +
+    `  </head>`
+);
+mkdirSync(dist, { recursive: true });
+writeFileSync(join(dist, 'app-shell.html'), appShellHtml);
+
 const esc = (s: string) =>
   String(s)
     .replace(/&/g, '\u0026amp;')
@@ -394,6 +405,72 @@ const HOME_PRERENDER_CSS = `<style data-mm-prerender="true">
   .mm-ph-camel img{width:162px;max-height:164px;}
 }
 </style>`;
+
+const INNER_PRERENDER_CSS = `<style data-mm-prerender="true">
+html,body{background:#F5EFE6;color:#1F241D;margin:0;}
+.mm-pi{min-height:100vh;background:#F5EFE6;color:#1F241D;font-family:'Plus Jakarta Sans','DM Sans','Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+.mm-pi[dir="rtl"]{font-family:'Noto Sans Arabic','Plus Jakarta Sans',system-ui,sans-serif;}
+.mm-pi-hdr{position:relative;z-index:20;max-width:1280px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #E6DCCB;background:rgba(245,239,230,.94);box-sizing:border-box;}
+.mm-pi-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:#1F241D;}
+.mm-pi-logo{width:36px;height:36px;border-radius:12px;background:#FFFDF9;border:1px solid #E6DCCB;box-shadow:0 4px 12px -4px rgba(68,52,34,.12);padding:5px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mm-pi-logo img{width:100%;height:100%;object-fit:contain;display:block;}
+.mm-pi-word{font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:700;line-height:1;color:#1F241D;white-space:nowrap;}
+.mm-pi[dir="rtl"] .mm-pi-word{font-family:'Noto Sans Arabic','Playfair Display',Georgia,serif;}
+.mm-pi-nav{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.mm-pi-nav a{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:12px;background:#FFFDF9;border:1px solid #E6DCCB;box-shadow:0 3px 10px -4px rgba(68,52,34,.1);font-size:12px;font-weight:600;color:#1F241D;text-decoration:none;white-space:nowrap;}
+.mm-pi-nav a:hover{border-color:#C85A32;color:#C85A32;}
+.mm-pi-nav-opt{display:none;}
+.mm-pi-body{max-width:1020px;margin:20px auto 48px;padding:0 16px;box-sizing:border-box;}
+.mm-pi-body > main,.mm-pi-body > article,.mm-pi-body > div{max-width:100% !important;margin:0 auto !important;background:#FFFDF9;border:1px solid #E6DCCB;border-radius:20px;padding:22px 18px !important;box-shadow:0 14px 36px -14px rgba(68,52,34,.12);box-sizing:border-box;}
+.mm-pi-body h1{font-family:'Playfair Display','Source Serif 4',Georgia,serif !important;color:#173042 !important;letter-spacing:-.015em;line-height:1.18 !important;}
+.mm-pi-body h2,.mm-pi-body h3{font-family:'Playfair Display','Source Serif 4',Georgia,serif !important;color:#173042 !important;}
+.mm-pi[dir="rtl"] .mm-pi-body h1,.mm-pi[dir="rtl"] .mm-pi-body h2,.mm-pi[dir="rtl"] .mm-pi-body h3{font-family:'Noto Sans Arabic',system-ui,sans-serif !important;}
+.mm-pi-body a{color:#C85A32;}
+.mm-pi-body img{max-width:100%;height:auto;border-radius:14px;}
+.mm-pi-body table{border-collapse:collapse;width:100%;}
+.mm-pi-body nav{font-size:12px;color:#615B52;}
+.mm-pi-body nav a{color:#615B52;text-decoration:none;}
+.mm-pi-body nav a:hover{text-decoration:underline;}
+.mm-pi-body footer{border-top-color:#E6DCCB !important;}
+@media (min-width:640px){
+  .mm-pi-hdr{padding:16px 28px;}
+  .mm-pi-logo{width:40px;height:40px;}
+  .mm-pi-word{font-size:19px;}
+  .mm-pi-nav{gap:8px;}
+  .mm-pi-nav a{padding:8px 13px;font-size:13px;}
+  .mm-pi-nav-opt{display:inline-flex;}
+  .mm-pi-body{margin:28px auto 56px;padding:0 24px;}
+  .mm-pi-body > main,.mm-pi-body > article,.mm-pi-body > div{padding:32px 34px !important;border-radius:24px;}
+}
+</style>`;
+
+function renderInnerPrerenderHeader(
+  lang: AppLanguage,
+  dir: 'ltr' | 'rtl',
+  safeHref: (rawPath: string) => string = (p) => localizePath(p, lang)
+): string {
+  const ui = PRERENDER_UI_I18N[lang];
+  const blogLabel =
+    lang === 'fr' ? 'Guides' : lang === 'es' ? 'Guías' : lang === 'de' ? 'Guides' : lang === 'ar' ? 'الأدلة' : 'Guides';
+  const dishesLabel =
+    lang === 'fr' ? 'Plats' : lang === 'es' ? 'Platos' : lang === 'de' ? 'Gerichte' : lang === 'ar' ? 'الأطباق' : 'Dishes';
+  const toolsLabel =
+    lang === 'fr' ? 'Outils' : lang === 'es' ? 'Herramientas' : lang === 'de' ? 'Tools' : lang === 'ar' ? 'الأدوات' : 'Tools';
+  return (
+    `<header class="mm-pi-hdr" dir="${dir}">` +
+    `<a class="mm-pi-brand" href="${esc(safeHref('/'))}">` +
+    `<span class="mm-pi-logo"><img src="${esc(HOME_ASSETS.logo)}" alt="Moroccan Mate" /></span>` +
+    `<span class="mm-pi-word">Moroccan Mate</span>` +
+    `</a>` +
+    `<nav class="mm-pi-nav" aria-label="Primary">` +
+    `<a href="${esc(safeHref('/blog'))}">${esc(blogLabel)}</a>` +
+    `<a class="mm-pi-nav-opt" href="${esc(safeHref('/dishes'))}">${esc(dishesLabel)}</a>` +
+    `<a class="mm-pi-nav-opt" href="${esc(safeHref('/tools'))}">${esc(toolsLabel)}</a>` +
+    `<a href="${esc(safeHref('/'))}">${esc(ui.home)}</a>` +
+    `</nav>` +
+    `</header>`
+  );
+}
 
 function renderHomePrerender(
   lang: AppLanguage,
@@ -872,7 +949,7 @@ for (const page of pages) {
             : []),
           HOME_PRERENDER_CSS,
         ]
-      : []),
+      : [INNER_PRERENDER_CSS]),
   ].join('\n    ');
 
   let rawBrowseUrl: string | null = null;
@@ -1875,6 +1952,54 @@ for (const page of pages) {
       (faqHtml ? `<section style="margin-top:32px;"><h2 style="font-size:22px;margin:0 0 12px;">FAQ</h2>${faqHtml}</section>` : '') +
       renderTrustFooter(lang) +
       `</main>`;
+  } else if (page.basePath === '/compare-stays' && page.meta?.compareStaysHub) {
+    const ch = page.meta.compareStaysHub;
+    const rowsHtml = ch.sampleRows
+      .map(
+        (r) =>
+          `<tr>` +
+          `<th scope="row" style="text-align:start;padding:10px 12px;border-bottom:1px solid #EFE7DA;font-size:13px;color:#615B52;font-weight:600;">${esc(r.label)}</th>` +
+          `<td style="text-align:start;padding:10px 12px;border-bottom:1px solid #EFE7DA;font-size:14px;color:#1F241D;font-weight:700;">${esc(r.left)}</td>` +
+          `<td style="text-align:start;padding:10px 12px;border-bottom:1px solid #EFE7DA;font-size:14px;color:#1F241D;font-weight:700;">${esc(r.right)}</td>` +
+          `</tr>`
+      )
+      .join('');
+    const guidesHtml = ch.guideCards
+      .map(
+        (g) =>
+          `<article style="padding:18px;border:1.5px solid #DFD2BC;border-radius:16px;background:#FFFDF9;">` +
+          `<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#5E6D3B;margin-bottom:6px;">${esc(g.kicker)}</div>` +
+          `<h3 style="margin:0 0 6px;font-size:18px;color:#1F241D;">${esc(g.title)}</h3>` +
+          `<p style="margin:0;font-size:14px;color:#4A433A;line-height:1.55;">${esc(g.body)}</p></article>`
+      )
+      .join('');
+    const faqHtml = (page.faq || [])
+      .map(
+        (f) =>
+          `<div style="padding:14px 0;border-bottom:1px solid #EFE7DA;">` +
+          `<h3 style="margin:0;font-size:16px;color:#1F241D;">${esc(f.question)}</h3>` +
+          `<p style="margin:6px 0 0;font-size:14px;color:#4A433A;line-height:1.55;">${esc(f.answer)}</p></div>`
+      )
+      .join('');
+    preContent =
+      `<main dir="${dir}" class="mm-pi-main" style="max-width:1120px;margin:28px auto;padding:0 20px 48px;color:#1F241D;">` +
+      `<h1 style="font-family:'Playfair Display',Georgia,serif;font-size:34px;margin:0 0 10px;line-height:1.15;">${esc(page.h1)}</h1>` +
+      `<p style="font-size:16px;color:#4A433A;line-height:1.6;margin:0 0 24px;max-width:700px;">${esc(ch.subtitle)}</p>` +
+      (rowsHtml
+        ? `<section style="margin-bottom:32px;border:1.5px solid #D9CCB7;border-radius:16px;background:#FFFDF9;padding:18px;box-shadow:0 14px 32px -10px rgba(45,36,24,0.12);overflow-x:auto;">` +
+          `<p style="margin:0 0 12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#5E6D3B;">${esc(ch.sampleCaption)}</p>` +
+          `<table style="width:100%;border-collapse:collapse;"><thead><tr>` +
+          `<th style="text-align:start;padding:10px 12px;border-bottom:1.5px solid #D9CCB7;font-size:12px;color:#615B52;"></th>` +
+          `<th style="text-align:start;padding:10px 12px;border-bottom:1.5px solid #D9CCB7;font-size:16px;color:#1F241D;">${esc(ch.sampleColumns[0])}</th>` +
+          `<th style="text-align:start;padding:10px 12px;border-bottom:1.5px solid #D9CCB7;font-size:16px;color:#1F241D;">${esc(ch.sampleColumns[1])}</th>` +
+          `</tr></thead><tbody>${rowsHtml}</tbody></table>` +
+          `<p style="margin:12px 0 0;font-size:13px;color:#615B52;">${esc(ch.sampleNote)}</p></section>`
+        : '') +
+      `<section style="margin-bottom:32px;"><h2 style="font-family:'Playfair Display',Georgia,serif;font-size:24px;margin:0 0 14px;">${esc(ch.guideHeading)}</h2>` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">${guidesHtml}</div></section>` +
+      (faqHtml ? `<section style="margin-top:28px;border:1.5px solid #DFD2BC;border-radius:16px;background:#FFFDF9;padding:20px;"><h2 style="font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 10px;">FAQ</h2>${faqHtml}</section>` : '') +
+      renderTrustFooter(lang) +
+      `</main>`;
   } else if (page.basePath.startsWith('/tools/') && page.meta?.travelTool) {
     const tt = page.meta.travelTool;
     const linksHtml = tt.relatedLinks
@@ -2064,8 +2189,8 @@ for (const page of pages) {
         : '';
       const categoryNotesHtml = routeData.categoryNotes
         ? `<section style="margin-top:24px;"><h2 style="font-size:20px;color:#173042;margin:0 0 10px;">Tips by Place Type</h2><ul style="margin:0;padding-left:20px;line-height:1.6;">` +
-          (routeData.categoryNotes.stays ? `<li><strong>Stays / Riads:</strong> ${esc(routeData.categoryNotes.stays)}</li>` : '') +
-          (routeData.categoryNotes.eats ? `<li><strong>Restaurants / Cafés:</strong> ${esc(routeData.categoryNotes.eats)}</li>` : '') +
+          (routeData.categoryNotes.stays ? `<li><strong>Stays:</strong> ${esc(routeData.categoryNotes.stays)}</li>` : '') +
+          (routeData.categoryNotes.eats ? `<li><strong>Places to Eat:</strong> ${esc(routeData.categoryNotes.eats)}</li>` : '') +
           (routeData.categoryNotes['things-to-do'] ? `<li><strong>Attractions / Activities:</strong> ${esc(routeData.categoryNotes['things-to-do'])}</li>` : '') +
           (routeData.categoryNotes.shops ? `<li><strong>Shops / Souks:</strong> ${esc(routeData.categoryNotes.shops)}</li>` : '') +
           `</ul></section>`
@@ -2218,9 +2343,16 @@ for (const page of pages) {
   }
 
   const rootReplacement =
-    `<div id="root" style="min-height: 100%;">` +
-    `<div class="mm-prerender-seo">${preContent}</div>` +
-    `</div>`;
+    page.basePath === '/'
+      ? `<div id="root" style="min-height: 100%;">` +
+        `<div class="mm-prerender-seo">${preContent}</div>` +
+        `</div>`
+      : `<div id="root" style="min-height: 100%;">` +
+        `<div class="mm-prerender-seo mm-pi" dir="${dir}">` +
+        renderInnerPrerenderHeader(lang, dir, safeHref) +
+        `<div class="mm-pi-body">${preContent}</div>` +
+        `</div>` +
+        `</div>`;
 
   let html = stripped.replace(/<html\s+lang="[^"]*"/i, `<html lang="${lang}" dir="${dir}"`);
   const markerMatch = /<!--app-root-start-->[\s\S]*?<!--app-root-end-->/i;

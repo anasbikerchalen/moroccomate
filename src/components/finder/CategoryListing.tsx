@@ -162,7 +162,7 @@ export default function CategoryListing() {
           listings = listings.filter(item =>
             Array.isArray(item.paymentMethods) &&
             item.paymentMethods.some((m: string) =>
-              ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'card'].includes(String(m).toLowerCase())
+              ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'credit_card', 'cmi', 'card'].includes(String(m).toLowerCase())
             )
           );
         }

@@ -4,32 +4,32 @@ export type BrowseSegment = 'food' | 'sleep' | 'things-to-do' | 'shopping';
 
 export const CATEGORY_LABELS_I18N: Record<AppLanguage, Record<BrowseSegment, string>> = {
   en: {
-    food: 'Food & Restaurants',
+    food: 'Food & Places to Eat',
     sleep: 'Stays',
     'things-to-do': 'Things To Do',
     shopping: 'Shopping',
   },
   fr: {
-    food: 'Restaurants & Gastronomie',
-    sleep: 'Hébergements & Riads',
+    food: 'Où Manger & Cafés',
+    sleep: 'Hébergements',
     'things-to-do': 'Choses à Faire',
     shopping: 'Shopping & Artisanat',
   },
   es: {
-    food: 'Restaurantes y Gastronomía',
-    sleep: 'Alojamientos y Riads',
+    food: 'Comida y Cafés',
+    sleep: 'Alojamientos',
     'things-to-do': 'Qué Hacer',
     shopping: 'Compras y Artesanía',
   },
   de: {
-    food: 'Essen & Restaurants',
-    sleep: 'Unterkünfte & Riads',
+    food: 'Essen & Trinken',
+    sleep: 'Unterkünfte',
     'things-to-do': 'Aktivitäten & Sehenswürdigkeiten',
     shopping: 'Shopping & Handwerk',
   },
   ar: {
-    food: 'المطاعم والمأكولات',
-    sleep: 'الإقامة والرياضات',
+    food: 'أماكن الأكل',
+    sleep: 'أماكن الإقامة',
     'things-to-do': 'أنشطة وتجارب',
     shopping: 'التسوق والحرف التقليدية',
   },
@@ -40,44 +40,44 @@ export const HOME_SEO_I18N: Record<
   { title: string; description: string; h1: string; heroSubtitle: string }
 > = {
   en: {
-    title: 'Morocco Food, Riads & Things to Do | Moroccan Mate',
+    title: 'Morocco Food, Stays, Shops & Things to Do | Moroccan Mate',
     description:
-      'Discover the best restaurants, riads, hotels, things to do and local shops across 31 destinations in Morocco. Compare MAD prices and real traveler tips.',
-    h1: 'Discover the Best Restaurants, Riads & Things to Do in Morocco',
+      'Discover the best places to eat, stays, local shops, and things to do across 31 destinations in Morocco. Compare MAD prices and real traveler tips.',
+    h1: 'Discover the Best Food, Stays, Shops & Experiences in Morocco',
     heroSubtitle:
-      'Discover personalized, authentic recommendations across Morocco. Pick your destination city, answer a short quiz, and explore handpicked places to eat, riads & hotels, activities, and local shops.',
+      'Discover personalized, authentic recommendations across Morocco. Pick your destination city, answer a short quiz, and explore handpicked places to eat, stays, local shops, and things to do.',
   },
   fr: {
-    title: 'Guide Maroc : Restaurants, Riads & Activités',
+    title: 'Maroc : Où Manger, Séjours, Boutiques & Activités',
     description:
-      'Découvrez les meilleurs restaurants, riads, hôtels, activités et boutiques dans 31 villes du Maroc. Comparez les prix en MAD et nos conseils locaux.',
-    h1: 'Découvrez les Meilleurs Restaurants, Riads et Activités au Maroc',
+      'Découvrez les meilleures adresses où manger, hébergements, boutiques locales et activités dans 31 villes du Maroc. Prix en MAD et conseils locaux.',
+    h1: 'Le meilleur du Maroc : bonnes tables, séjours, boutiques & activités',
     heroSubtitle:
-      'Découvrez des recommandations locales authentiques partout au Maroc. Choisissez votre ville, répondez à un court quiz et explorez les meilleurs restaurants, riads, activités et boutiques.',
+      'Découvrez des recommandations locales authentiques partout au Maroc. Choisissez votre ville, répondez à un court quiz et explorez où manger, dormir, faire du shopping et quoi faire.',
   },
   es: {
-    title: 'Guía Marruecos: Restaurantes, Riads y Planes',
+    title: 'Marruecos: Comida, Alojamientos, Tiendas y Planes',
     description:
-      'Descubre los mejores restaurantes, riads, hoteles, qué hacer y tiendas en 31 destinos de Marruecos. Compara precios en MAD y consejos locales.',
-    h1: 'Descubre los Mejores Restaurantes, Riads y Planes en Marruecos',
+      'Descubre los mejores sitios para comer, alojamientos, tiendas locales y qué hacer en 31 destinos de Marruecos. Precios en MAD y consejos locales.',
+    h1: 'Lo mejor de Marruecos: comida, alojamientos, tiendas y planes',
     heroSubtitle:
-      'Descubre recomendaciones locales auténticas en todo Marruecos. Elige tu destino, responde un breve test y explora los mejores restaurantes, riads, actividades y tiendas.',
+      'Descubre recomendaciones locales auténticas en todo Marruecos. Elige tu destino, responde un breve test y explora sitios para comer, alojamientos, tiendas y planes.',
   },
   de: {
-    title: 'Marokko Guide: Restaurants, Riads & Tipps',
+    title: 'Marokko: Essen, Unterkünfte, Shops & Erlebnisse',
     description:
-      'Entdecke die besten Restaurants, Riads, Hotels, Aktivitäten und Läden an 31 Orten in Marokko. Vergleiche Preise in MAD und echte Insidertipps.',
-    h1: 'Die besten Restaurants, Riads & Aktivitäten in Marokko',
+      'Entdecke die besten Tipps zum Essen, Übernachten, Einkaufen und Erleben an 31 Orten in Marokko. Vergleiche Preise in MAD und echte Insidertipps.',
+    h1: 'Marokkos beste Tipps: Essen, Unterkünfte, Shops & Erlebnisse',
     heroSubtitle:
-      'Entdecke authentische Geheimtipps in ganz Marokko. Wähle dein Reiseziel, beantworte ein kurzes Quiz und finde handverlesene Restaurants, Riads, Aktivitäten und Läden.',
+      'Entdecke authentische Geheimtipps in ganz Marokko. Wähle dein Reiseziel, beantworte ein kurzes Quiz und finde Orte zum Essen, Übernachten, Shoppen und Erleben.',
   },
   ar: {
-    title: 'دليل المغرب: مطاعم ورياضات وأنشطة',
+    title: 'دليل المغرب: طعام وإقامة وتسوق وأنشطة',
     description:
-      'اكتشف أفضل المطاعم والرياضات والفنادق والأنشطة والمتاجر في 31 وجهة بالمغرب، مع مقارنة الأسعار بالدرهم ونصائح السكان المحليين.',
-    h1: 'اكتشف أفضل المطاعم والرياضات والأنشطة في المغرب',
+      'اكتشف أفضل أماكن الأكل والإقامة والتسوق والأنشطة في 31 وجهة بالمغرب، مع مقارنة الأسعار بالدرهم ونصائح السكان المحليين.',
+    h1: 'اكتشف أفضل أماكن الأكل والإقامة والتسوق والأنشطة في المغرب',
     heroSubtitle:
-      'اكتشف أفضل التوصيات المحلية الأصيلة في مدن المغرب. اختر وجهتك وأجب عن اختبار قصير لاستكشاف المطاعم والرياضات والأنشطة والمتاجر المختارة بعناية.',
+      'اكتشف أفضل التوصيات المحلية الأصيلة في مدن المغرب. اختر وجهتك وأجب عن اختبار قصير لاستكشاف أماكن الأكل والإقامة والمتاجر والأنشطة المختارة بعناية.',
   },
 };
 
@@ -85,31 +85,31 @@ export const FINDER_SEO_I18N: Record<AppLanguage, { title: string; description: 
   en: {
     title: 'Morocco Finder — Personalized Local Travel Guide',
     description:
-      'Choose any city in Morocco and category, answer a short vibe quiz, and unlock curated local picks for food, riads, activities, and shops.',
+      'Choose any city in Morocco and category, answer a short vibe quiz, and unlock curated local picks for food, stays, shops, and things to do.',
     h1: 'Morocco Finder',
   },
   fr: {
     title: 'Explorateur Maroc — Recommandations Locales sur Mesure',
     description:
-      'Choisissez une ville et une catégorie au Maroc, répondez au quiz et découvrez nos meilleures adresses locales : restaurants, riads et activités.',
+      'Choisissez une ville et une catégorie au Maroc, répondez au quiz et découvrez nos adresses locales : manger, séjourner, boutiques et activités.',
     h1: 'Explorateur Maroc',
   },
   es: {
     title: 'Buscador Marruecos — Guía Local Personalizada',
     description:
-      'Elige ciudad y categoría en Marruecos, completa el test rápido y descubre los mejores restaurantes, riads, actividades y tiendas locales.',
+      'Elige ciudad y categoría en Marruecos, completa el test rápido y descubre sitios para comer, alojamientos, tiendas locales y planes.',
     h1: 'Buscador de Marruecos',
   },
   de: {
     title: 'Marokko-Finder — Persönliche Geheimtipps vor Ort',
     description:
-      'Wähle Stadt und Kategorie in Marokko, mach das kurze Quiz und entdecke handverlesene Restaurants, Riads, Aktivitäten und Läden.',
+      'Wähle Stadt und Kategorie in Marokko, mach das kurze Quiz und entdecke handverlesene Tipps für Essen, Unterkünfte, Shops und Aktivitäten.',
     h1: 'Marokko-Finder',
   },
   ar: {
     title: 'مستكشف المغرب — توصيات محلية مخصصة لرحلتك',
     description:
-      'اختر المدينة والفئة في المغرب وأجب عن أسئلة قصيرة لاكتشاف أفضل المطاعم والرياضات والأنشطة ومتاجر الحرف المحلية.',
+      'اختر المدينة والفئة في المغرب وأجب عن أسئلة قصيرة لاكتشاف أفضل أماكن الأكل والإقامة والمتاجر والأنشطة المحلية.',
     h1: 'مستكشف المغرب',
   },
 };

@@ -103,6 +103,61 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.moroccanmate.com/compare-stays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/compare-stays" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/fr/compare-stays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/compare-stays" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/es/compare-stays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/compare-stays" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/de/compare-stays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/compare-stays" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.moroccanmate.com/ar/compare-stays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.moroccanmate.com/es/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/compare-stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/compare-stays" />
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.moroccanmate.com/contact</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.moroccanmate.com/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.moroccanmate.com/fr/contact" />
@@ -6526,6 +6581,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/finder/agadir/sleep/kids-club" />
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -6536,6 +6592,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/finder/agadir/sleep/kids-club" />
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -6546,6 +6603,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/finder/agadir/sleep/kids-club" />
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -6556,6 +6614,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/finder/agadir/sleep/kids-club" />
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -6566,6 +6625,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.moroccanmate.com/de/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.moroccanmate.com/ar/finder/agadir/sleep/kids-club" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.moroccanmate.com/finder/agadir/sleep/kids-club" />
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

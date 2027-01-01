@@ -177,7 +177,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'Why Moroccan Mate Exists',
           paragraphs: [
-            'I started Moroccan Mate because planning a trip in Morocco often means searching through many scattered posts, conflicting reviews, and outdated opening hours. My goal is to give both visitors and locals one clear place to find restaurants, riads, activities, and shops with enough useful information to plan easily.',
+            'I started Moroccan Mate because planning a trip in Morocco often means searching through many scattered posts, conflicting reviews, and outdated opening hours. My goal is to give both visitors and locals one clear place to find places to eat, stays, things to do, and shops with enough useful information to plan easily.',
             'This is an ongoing project. I am still building Moroccan Mate and adding new trip-planning tools, neighborhood insights, and destination guides across English, French, Spanish, German, and Arabic.',
           ],
         },
@@ -454,7 +454,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
         },
         {
           title: 'Repères de prix en Dirhams (MAD)',
-          body: 'Les fourchettes de prix des repas, riads et activités sont indiquées en MAD pour préparer votre budget sans surprise.',
+          body: 'Les fourchettes de prix des repas, hébergements, boutiques et activités sont indiquées en MAD pour préparer votre budget sans surprise.',
         },
       ],
       sections: [
@@ -738,7 +738,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'Por qué existe Moroccan Mate',
           paragraphs: [
-            'Creé Moroccan Mate para ofrecer a viajeros y locales un solo lugar con información clara sobre restaurantes, riads, actividades y tiendas en Marruecos. Es un proyecto en crecimiento al que sigo añadiendo nuevas guías y herramientas de viaje.',
+            'Creé Moroccan Mate para ofrecer a viajeros y locales un solo lugar con información clara sobre comida, alojamientos, actividades y tiendas en Marruecos. Es un proyecto en crecimiento al que sigo añadiendo nuevas guías y herramientas de viaje.',
           ],
         },
         {
@@ -1014,7 +1014,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'Warum es Moroccan Mate gibt',
           paragraphs: [
-            'Ich habe Moroccan Mate gestartet, damit sowohl Touristen als auch Einheimische an einem ruhigen Ort alle wichtigen Informationen über Restaurants, Riads, Aktivitäten und Geschäfte in Marokko finden. Die Plattform wird weiter ausgebaut und laufend um neue Planungstools ergänzt.',
+            'Ich habe Moroccan Mate gestartet, damit sowohl Touristen als auch Einheimische an einem ruhigen Ort alle wichtigen Informationen über Essen, Unterkünfte, Aktivitäten und Geschäfte in Marokko finden. Die Plattform wird weiter ausgebaut und laufend um neue Planungstools ergänzt.',
           ],
         },
         {
@@ -1290,7 +1290,7 @@ export const TRUST_PAGES_I18N: Record<AppLanguage, TrustPagesBundle> = {
           id: 'story',
           title: 'لماذا أنشأت Moroccan Mate',
           paragraphs: [
-            'بدأت هذا المشروع لأجمع في مكان واحد معلومات عملية وواضحة عن المطاعم، الرياضات، الأنشطة، والمتاجر في المغرب حتى يتمكن الزوار والمحليون من التخطيط بسهولة. الموقع مستمر في التطور وما زلت أضيف أدوات جديدة لخدمة المسافرين.',
+            'بدأت هذا المشروع لأجمع في مكان واحد معلومات عملية وواضحة عن أماكن الأكل، الإقامة، الأنشطة، والمتاجر في المغرب حتى يتمكن الزوار والمحليون من التخطيط بسهولة. الموقع مستمر في التطور وما زلت أضيف أدوات جديدة لخدمة المسافرين.',
           ],
         },
         {

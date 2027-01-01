@@ -24,7 +24,7 @@
  * - closedDays:          'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
  * - seatingTypes:        'indoor' | 'outdoor' | 'rooftop' | 'terrace' | 'courtyard' | 'street-side' | 'garden' | 'beachfront'
  * - viewType:            'ocean' | 'sea' | 'beach' | 'garden' | 'street' | 'city' | 'medina' | 'panoramic' | 'pool' | 'mountain' | 'marina' | 'courtyard' | 'rooftop' | 'interior' | 'none'
- * - languagesSpoken:     'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Amazigh'
+ * - languagesSpoken:     'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Japanese' | 'Berber / Amazigh'
  * - alcoholPolicy:       'serves-alcohol' | 'dry'
  * - halalStatus:         'likely-halal-food' | 'halal-certified' | 'unknown' | 'non-halal'
  * - ramadanFriendly:     'serves-lunch' | 'special-ftour' | 'closed'
@@ -300,7 +300,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://amsterdamagadir.com",
       instagram: "https://instagram.com/amsterdamagadir",
       customStory: "Agadir's premier luxury halal steakhouse featuring dry-aged beef, tableside smoke and dry-ice presentations, 24K edible gold finishes, weekend live violin and acoustic music, and a signature non-alcoholic mixology bar.",
-      viewType: "Interior Design Lounge",
+      viewType: "interior",
       bestTimeToVisit: "20:00 for the weekend live violin and acoustic dinner show",
       averageWaitMinutes: 15,
       seasonalHoursNote: "Open daily 07:00 – 00:00 (Summer extended evening service until 01:00 AM)",
@@ -1707,7 +1707,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://www.purepassion.ma",
       instagram: "https://instagram.com/pure_passion_marina",
       customStory: "Pure Passion was founded around a 'love and passion for food' philosophy and has become one of Agadir Marina's most popular restaurants. It pairs a European-style fine-dining menu with Moroccan hospitality, beachfront views, and an extensive wine and cocktail list.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"],
+      languagesSpoken: ["French", "Arabic", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-12",
@@ -2476,7 +2476,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://www.lesblancsagadir.com",
       instagram: "https://instagram.com/lesblancsagadir",
       customStory: "Les Blancs has established itself as the go-to Spanish beachfront venue at the entrance of Agadir Marina, offering a feet-in-the-sand atmosphere with white-on-white decor, live music, and a menu built around Spanish tapas and seafood.",
-      languagesSpoken: ["French", "Arabic/Darija", "English", "Spanish"]
+      languagesSpoken: ["French", "Arabic", "English", "Spanish"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -2739,7 +2739,7 @@ const rawAgadirEat: EatListing[] = [
       website: "not-available",
       instagram: "not-available",
       customStory: "Restaurant Yacht Club Agadir — also known as Restaurant du Port de Pêche — sits inside the Agadir fishing harbor, one of the busiest in Africa. The venue is built around the daily catch: fishermen unload sardines and shellfish in the morning, which are then transformed into French- and Italian-influenced plates.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"]
+      languagesSpoken: ["French", "Arabic", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -2841,7 +2841,7 @@ const rawAgadirEat: EatListing[] = [
       website: "not-available",
       instagram: "not-available",
       customStory: "Pâtisserie Tafarnout has been an Agadir institution since 1984, starting as a traditional bakery and evolving into a full-service patisserie, café, and breakfast room. It remains a morning ritual for locals and visitors seeking fresh baguettes, croissants, and Moroccan pastries.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"],
+      languagesSpoken: ["French", "Arabic", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-11",
@@ -3005,7 +3005,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://lascalaagadir.com",
       instagram: "https://instagram.com/lascalaagadir",
       customStory: "La Scala has been a fixture of Agadir's tourist-zone dining scene for decades. It built its reputation on a French-influenced menu and a live lobster tank, attracting couples and families seeking a polished evening.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"],
+      languagesSpoken: ["French", "Arabic", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -3433,7 +3433,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://www.lejardindeau.ma",
       instagram: "not-available",
       customStory: "Le Jardin d'Eau is one of Agadir's oldest dining institutions, set in a garden complex on Boulevard du 20 Août. It has long been a favorite for French-Moroccan fusion, live music, and a festive 'Bodeguita' atmosphere, pairing tagines and seafood with a lounge-style bar and cocktail program.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"],
+      languagesSpoken: ["French", "Arabic", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -4304,7 +4304,7 @@ const rawAgadirEat: EatListing[] = [
       website: "not-available",
       instagram: "https://instagram.com/daffy_restaurant",
       customStory: "Restaurant Daffy is a family-run institution in the Talborjt quarter, celebrated for more than 45 years of home-style Moroccan cooking. The dining room features traditional Amazigh decor, and the menu changes with the market, focusing on fresh tagines, couscous, grilled meats and a justly famous mint tea.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"]
+      languagesSpoken: ["French", "Arabic", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -4407,7 +4407,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://www.lasiciliana.ma",
       instagram: "https://instagram.com/lasicilianaagadir",
       customStory: "La Siciliana has been a downtown Agadir fixture since 1996, operating a Moroccan-run Italian pizzeria built around a wood-fired oven. It is known for thin, crispy pizzas, friendly service, and very reasonable prices, making it a reliable local favorite for casual lunches and dinners.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"]
+      languagesSpoken: ["French", "Arabic", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -4523,7 +4523,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://darzitoune.com",
       instagram: "not-available",
       customStory: "Dar Zitoune ('House of the Olives') opened as a 4-star boutique hotel in 2005, built in traditional Berber style on the edge of Taroudant. Its restaurant is set in a garden of olive, citrus and papaya trees, and is celebrated as one of the finest tables in the Souss region, blending refined European cuisine with Moroccan classics.",
-      languagesSpoken: ["French", "Arabic/Darija", "English"]
+      languagesSpoken: ["French", "Arabic", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -4909,7 +4909,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://mcdonalds.ma",
       instagram: "https://instagram.com/mcdonalds_maroc",
-      languagesSpoken: ["Arabic/Darija", "French", "English"],
+      languagesSpoken: ["Arabic", "French", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-11",
@@ -5078,7 +5078,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://kfc.ma",
       instagram: "https://instagram.com/kfc_maroc",
-      languagesSpoken: ["Arabic/Darija", "French", "English"]
+      languagesSpoken: ["Arabic", "French", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -5309,7 +5309,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://pizzahut.ma",
       instagram: "https://instagram.com/pizzahut_maroc",
-      languagesSpoken: ["Arabic/Darija", "French", "English"]
+      languagesSpoken: ["Arabic", "French", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -5408,7 +5408,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://dominos.ma",
       instagram: "https://instagram.com/dominos_maroc",
-      languagesSpoken: ["Arabic/Darija", "French", "English"]
+      languagesSpoken: ["Arabic", "French", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -5523,7 +5523,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://oplayamenu.com",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -5811,7 +5811,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://theviewhotels.com",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Italian", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Italian", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -5914,7 +5914,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "Arabic/Darija", "English"],
+      languagesSpoken: ["French", "Arabic", "English"],
       knowBeforeYouGo: [
         "Breakfast formulas (45–95 MAD) are served daily from 08:00 to 13:00.",
         "Specialties on order (Seffa Medfouna, Tanjia Marrakchia, Rfissa) and house pastillas are prepared fresh—arrive before 21:30.",
@@ -7203,7 +7203,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://beldifusionkitchen.ma",
       instagram: "https://instagram.com/beldifusionkitchen.ma",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -7304,7 +7304,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "Italian", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "Italian", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -7405,7 +7405,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Spanish", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Spanish", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-12-25",
@@ -7564,7 +7564,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://buddhabaragadir.com",
       instagram: "https://instagram.com/buddhabar_agadir",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     },
     // ── 4. WORRIES ("Things You're Worried About!") ──
     worries: [
@@ -8010,7 +8010,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/mamma.caterina",
-      languagesSpoken: ["French", "Italian", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "Italian", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -8217,7 +8217,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/ocomptoiragadir",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -8419,7 +8419,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://mapoelesmokehouse.com",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -8567,7 +8567,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/saykouk_rooftop",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -8697,7 +8697,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/yuzaki_restaurant",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-11",
@@ -8943,7 +8943,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/la_madrague_ag",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -9051,7 +9051,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://nazkaagadir.com",
       instagram: "https://instagram.com/nazkaagadir",
-      languagesSpoken: ["French", "English", "Spanish", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Spanish", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "Verified 2026 (The View Agadir)",
@@ -9533,7 +9533,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://coupdefoudre.ma",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -9634,7 +9634,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-12-25",
@@ -9795,7 +9795,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://eltoroagadir.com",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Spanish", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Spanish", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -9936,7 +9936,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -10038,7 +10038,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://clayoven.ma",
       instagram: "https://instagram.com/clayoven.agadir",
-      languagesSpoken: ["English", "French", "Arabic/Darija"]
+      languagesSpoken: ["English", "French", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -10257,7 +10257,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-11",
@@ -10412,7 +10412,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://www.littleitalyagadir.com",
       instagram: "https://instagram.com/littleitaly_agadir",
-      languagesSpoken: ["French", "Italian", "English", "Arabic/Darija"]
+      languagesSpoken: ["French", "Italian", "English", "Arabic"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -10554,7 +10554,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/restaurant_rafiq",
-      languagesSpoken: ["Arabic/Darija", "French", "English"]
+      languagesSpoken: ["Arabic", "French", "English"]
     }
   ,
     // ── 4. WORRIES ("Things You're Worried About!") ──
@@ -10686,7 +10686,7 @@ const rawAgadirEat: EatListing[] = [
       website: "not-available",
       instagram: "not-available",
       customStory: "Restaurant Kabab Erbil brings authentic Iraqi Mesopotamian culinary traditions to Agadir. Instead of standard fast-food shawarma spits, the kitchen focuses on charcoal ember grilling, hand-kneaded tandoor bread, and fragrant Middle Eastern spices.",
-      languagesSpoken: ["Arabic/Darija", "French", "English"],
+      languagesSpoken: ["Arabic", "French", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -11181,7 +11181,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/theblacksmi.th",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -11698,7 +11698,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://le20.ma",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija", "German"],
+      languagesSpoken: ["French", "English", "Arabic", "German"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -12079,7 +12079,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://www.plagebleue.com",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -12598,7 +12598,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "https://instagram.com/tamtam.agadir",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -12913,7 +12913,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://casadeespanaagadir.com",
       instagram: "not-available",
-      languagesSpoken: ["Spanish", "French", "English", "Arabic/Darija"],
+      languagesSpoken: ["Spanish", "French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -13230,7 +13230,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "https://www.restaurantalwalima.com",
       website: "https://www.restaurantalwalima.com",
       instagram: "not-available",
-      languagesSpoken: ["Arabic/Darija", "French", "English"],
+      languagesSpoken: ["Arabic", "French", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -13588,7 +13588,7 @@ const rawAgadirEat: EatListing[] = [
       bookingUrl: "",
       website: "https://menu.restaurant-jade.com",
       instagram: "not-available",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -13948,7 +13948,7 @@ const rawAgadirEat: EatListing[] = [
       website: "https://all.accor.com",
       instagram: "not-available",
       customStory: "La Plage at the Sofitel Thalassa embodies the spirit of relaxed Atlantic refinement. Designed with natural teak wood, white linen, and open-air decking right on the sand, it merges French seaside gastronomy with pristine seafood brought directly from the morning catch.",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -14283,7 +14283,7 @@ const rawAgadirEat: EatListing[] = [
       viewType: "city",
       bestTimeToVisit: "Morning 08:30–10:30 for Beldi breakfast",
       averageWaitMinutes: 5,
-      languagesSpoken: ["Arabic/Darija", "French", "English"],
+      languagesSpoken: ["Arabic", "French", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -14551,7 +14551,7 @@ const rawAgadirEat: EatListing[] = [
       viewType: "garden",
       bestTimeToVisit: "10:00–12:00 for sunlit garden brunch or post-surf afternoon",
       averageWaitMinutes: 10,
-      languagesSpoken: ["Arabic/Darija", "Amazigh", "French", "English"],
+      languagesSpoken: ["Arabic", "Berber / Amazigh", "French", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",

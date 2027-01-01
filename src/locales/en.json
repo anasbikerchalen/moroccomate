@@ -137,6 +137,7 @@
     "sitemap": "Sitemap",
     "blog": "Blog",
     "tools": "Tools",
+    "compareStays": "Compare Stays",
     "blogTitle": "Read the Moroccan Mate Blog",
     "independentGuide": "Independent Morocco Guide",
     "chooseLanguage": "Language",
@@ -149,7 +150,7 @@
     "brandTagline": "Real places. Local vibes.",
     "personalGuide": "Your personal Moroccan guide",
     "heroTitleLine1": "Discover Morocco's best",
-    "heroTitleLine2": "restaurants, riads & experiences",
+    "heroTitleLine2": "food, stays, shops & experiences",
     "destinationLabel": "Destination:",
     "step2PickCity": "Step 2: Pick your city",
     "moreCities": "+24 More Cities",
@@ -164,7 +165,7 @@
     "camelGuidePickCity": "Nice! Now pick a city in the bar above.",
     "camelGuideHover": {
       "food": "Tagine, street food, or rooftop tea? Tap Food!",
-      "sleep": "Quiet riads & ocean stays—zero street noise.",
+      "sleep": "Hotels, riads, camps & ocean stays—zero street noise.",
       "things-to-do": "Monuments, hikes & local secrets—no scams.",
       "shopping": "Real crafts & fair prices—skip tourist markups."
     },
@@ -213,7 +214,7 @@
       "sleep": {
         "smallLabel": "Stays & Sleep",
         "title": "Stays & Sleep",
-        "description": "From riads to beachfront stays, find your perfect spot."
+        "description": "From riads and hotels to desert camps and beachfront stays."
       },
       "things-to-do": {
         "smallLabel": "Things to Do",
@@ -234,7 +235,7 @@
     "exploreAllShops": "Explore All Marrakech Shops →",
     "exploreAllActivities": "Explore All Activities →",
     "popularGuidesHeading": "Popular Search Highlights & Filter Guides",
-    "searchPlaceholder": "Search places, riads, food, or cities...",
+    "searchPlaceholder": "Search food, stays, shops, or cities...",
     "searchEmpty": "No verified places or guides found matching \"{{query}}\".",
     "searchKinds": {
       "city": "Destination",
@@ -545,7 +546,7 @@
     "completeJourney": "Complete Your {{city}} Journey",
     "exploreAllDining": "Explore all {{city}} dining",
     "whereToStay": "Where to Stay",
-    "whereToStayDesc": "Handpicked riads, boutique desert retreats, and peaceful stays in {{city}}.",
+    "whereToStayDesc": "Handpicked hotels, riads, desert retreats, and peaceful stays in {{city}}.",
     "exploreStays": "Explore stays",
     "thingsToDo": "Things to Do",
     "thingsToDoDesc": "Guided medina walks, hammams, day trips, and local adventures in {{city}}.",

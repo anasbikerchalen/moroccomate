@@ -249,7 +249,7 @@ test('Home, BlogArticle, and MoveAround schemas use raster logo, typed mentions,
     'https://www.moroccanmate.com/?q={search_term_string}'
   );
   assert.ok(home.title.length <= 60);
-  assert.match(home.title, /Morocco Food, Riads/i);
+  assert.match(home.title, /Morocco Food, Stays, Shops & Things to Do/i);
 
   const homeFr = buildHomeSeo('fr');
   assert.equal(

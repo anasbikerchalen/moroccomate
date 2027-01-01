@@ -28,7 +28,7 @@
  * - closedDays:          'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
  * - seatingTypes:        'indoor' | 'outdoor' | 'rooftop' | 'terrace' | 'courtyard' | 'street-side' | 'garden' | 'beachfront'
  * - viewType:            'ocean' | 'sea' | 'beach' | 'garden' | 'street' | 'city' | 'medina' | 'panoramic' | 'pool' | 'mountain' | 'marina' | 'courtyard' | 'rooftop' | 'interior' | 'none'
- * - languagesSpoken:     'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Amazigh'
+ * - languagesSpoken:     'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Japanese' | 'Berber / Amazigh'
  * - alcoholPolicy:       'serves-alcohol' | 'dry'
  * - halalStatus:         'likely-halal-food' | 'halal-certified' | 'unknown' | 'non-halal'
  * - ramadanFriendly:     'serves-lunch' | 'special-ftour' | 'closed'
@@ -401,6 +401,7 @@ export const EAT_ALLOWED_OPTIONS = {
     'Spanish',
     'German',
     'Italian',
+    'Japanese',
     'Berber / Amazigh'
   ] as const,
   alcoholPolicy: ['serves-alcohol', 'dry'] as const,

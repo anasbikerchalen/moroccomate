@@ -58,9 +58,9 @@ export const SEO: React.FC<SEOProps> = ({
   const siteName = SITE_NAME;
   const fullTitle = title
     ? composeTitle(title, siteName, 60)
-    : `${siteName} | Morocco Food, Stays & Things to Do`;
+    : `${siteName} | Morocco Food, Stays, Shops & Things to Do`;
   const defaultDescription =
-    'Pick your city in Morocco, take a quick quiz, and get curated local picks for restaurants, riads, activities, and authentic shopping.';
+    'Pick your city in Morocco, take a quick quiz, and get curated local picks for food, stays, shops, and things to do.';
   const metaDescription = smartDescription(description || defaultDescription, 155);
 
   const rawPathname = typeof window !== 'undefined' ? window.location.pathname : '/';

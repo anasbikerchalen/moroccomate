@@ -137,6 +137,7 @@
     "sitemap": "خريطة الموقع",
     "blog": "المدونة",
     "tools": "الأدوات",
+    "compareStays": "قارن الإقامات",
     "blogTitle": "اقرأ مدونة Moroccan Mate",
     "independentGuide": "دليل المغرب المستقل",
     "chooseLanguage": "اللغة",
@@ -148,8 +149,8 @@
   "home": {
     "brandTagline": "أماكن حقيقية. أجواء محلية.",
     "personalGuide": "دليلك الشخصي في المغرب",
-    "heroTitleLine1": "أفضل المطاعم والرياضات",
-    "heroTitleLine2": "والأنشطة في المغرب",
+    "heroTitleLine1": "أفضل أماكن الأكل والإقامة",
+    "heroTitleLine2": "والتسوق والأنشطة في المغرب",
     "destinationLabel": "الوجهة:",
     "step2PickCity": "الخطوة 2: اختر مدينتك",
     "moreCities": "+24 مدينة أخرى",
@@ -163,8 +164,8 @@
     "camelGuideDefault": "ابدأ من هنا! اختر فئة بالأسفل ومدينة بالأعلى.",
     "camelGuidePickCity": "رائع! اختر الآن مدينتك من الأعلى.",
     "camelGuideHover": {
-      "food": "طاجين، أكل شعبي أو مقهى سطح؟ اختر المطاعم!",
-      "sleep": "رياضات هادئة وإقامات ساحلية بلا ضوضاء.",
+      "food": "طاجين، أكل شعبي أو مقهى؟ اختر الطعام!",
+      "sleep": "فنادق ورياضات وإقامات ساحلية هادئة بلا ضوضاء.",
       "things-to-do": "معالم وأنشطة محلية حقيقية بدون احتيال.",
       "shopping": "حرف أصيلة وأسعار عادلة بدون مبالغة."
     },
@@ -206,14 +207,14 @@
     },
     "categories": {
       "food": {
-        "smallLabel": "المطاعم والأكل",
-        "title": "المطاعم والمأكولات",
+        "smallLabel": "الطعام والأكل",
+        "title": "أماكن الأكل",
         "description": "تذوّق المغرب الحقيقي، من أكل الشارع إلى الأطباق التقليدية الأصيلة."
       },
       "sleep": {
-        "smallLabel": "الإقامة والرياضات",
+        "smallLabel": "أماكن الإقامة",
         "title": "أماكن الإقامة",
-        "description": "من الرياضات التقليدية إلى المنتجعات الشاطئية، اختر إقامتك المثالية."
+        "description": "من الفنادق والرياضات إلى مخيمات الصحراء والمنتجعات الشاطئية."
       },
       "things-to-do": {
         "smallLabel": "أنشطة وتجارب",
@@ -234,7 +235,7 @@
     "exploreAllShops": "استكشف كل متاجر مراكش ←",
     "exploreAllActivities": "استكشف كل الأنشطة ←",
     "popularGuidesHeading": "أبرز عمليات البحث وأدلة التصفية",
-    "searchPlaceholder": "ابحث عن مطعم، رياض، معلم سياحي أو مدينة...",
+    "searchPlaceholder": "ابحث عن طعام، إقامة، متجر أو مدينة...",
     "searchEmpty": "لم يتم العثور على أماكن موثقة أو أدلة مطابقة لـ \"{{query}}\".",
     "searchKinds": {
       "city": "وجهة",
@@ -543,9 +544,9 @@
     "backToHome": "العودة للرئيسية",
     "planYourTrip": "خطط لرحلتك",
     "completeJourney": "أكمل رحلتك في {{city}}",
-    "exploreAllDining": "استكشف كل مطاعم {{city}}",
+    "exploreAllDining": "استكشف كل أماكن الأكل في {{city}}",
     "whereToStay": "أين تقيم",
-    "whereToStayDesc": "رياضات مختارة بعناية وإقامات مريحة في {{city}}.",
+    "whereToStayDesc": "فنادق ورياضات ومنتجعات مختارة بعناية لإقامتك في {{city}}.",
     "exploreStays": "استكشف الإقامات",
     "thingsToDo": "أنشطة وتجارب",
     "thingsToDoDesc": "جولات في المدينة العتيقة، حمامات تقليدية ومغامرات محلية في {{city}}.",
@@ -557,7 +558,7 @@
     "moreInCategory": "المزيد من {{category}} في {{city}}",
     "viewAllInCity": "عرض كل {{category}} في {{city}}",
     "exploreByCategory": "استكشف {{city}} حسب الفئة",
-    "foodIn": "مطاعم {{city}}",
+    "foodIn": "أماكن الأكل في {{city}}",
     "staysIn": "إقامات {{city}}",
     "thingsIn": "أنشطة {{city}}",
     "shoppingIn": "تسوق {{city}}"

@@ -78,6 +78,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               <Link to="/dishes" className={linkClass}>
                 {t('common.dishFinder')}
               </Link>
+              <LocalizedLink to="/compare-stays" className={linkClass}>
+                {t('common.compareStays')}
+              </LocalizedLink>
               <LocalizedLink to="/tools" className={linkClass}>
                 {t('common.tools')}
               </LocalizedLink>
@@ -134,6 +137,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         <Link to="/dishes" className={linkClass}>
           {t('common.dishFinder')}
         </Link>
+        <LocalizedLink to="/compare-stays" className={linkClass}>
+          {t('common.compareStays')}
+        </LocalizedLink>
         <LocalizedLink to="/tools" className={linkClass}>
           {t('common.tools')}
         </LocalizedLink>

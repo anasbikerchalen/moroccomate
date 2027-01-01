@@ -1,5 +1,5 @@
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom';
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import i18next from './i18n';
@@ -7,6 +7,25 @@ import { useProfileStore } from './state/profileStore';
 import { extractLangFromPath, LANG_META, localizePath, NON_DEFAULT_LANGS } from './utils/localeRouting';
 import { CookieConsentBanner } from './components/ui/CookieConsentBanner';
 import { recordAppRoute } from './utils/backNavigation';
+import {
+  ExplorePageRoute,
+  ThingsListingPageRoute,
+  PlaceListingPageRoute,
+  PlaceMenuPageRoute,
+  NearMePageRoute,
+  DishFinderPageRoute,
+  BlogIndexPageRoute,
+  BlogArticlePageRoute,
+  AboutPageRoute,
+  ContactPageRoute,
+  PrivacyPolicyPageRoute,
+  TermsPageRoute,
+  SitemapPageRoute,
+  MoveAroundPageRoute,
+  ToolsHubPageRoute,
+  ToolDetailPageRoute,
+  CompareStaysPageRoute,
+} from './routeLoaders';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -41,64 +60,25 @@ function LanguageRouteSync() {
   return null;
 }
 
-// Robust lazy loader: retries on chunk fetch hiccups and self-heals on dev restarts / deployments
-function lazyWithRetry<T extends React.ComponentType<any>>(
-  factory: () => Promise<{ default: T }>
-) {
-  return lazy(async () => {
-    const reloadKey = 'chunk_reload_' + window.location.pathname;
-    try {
-      const mod = await factory();
-      try {
-        sessionStorage.removeItem(reloadKey);
-      } catch {
-        // ignore storage errors
-      }
-      return mod;
-    } catch (error) {
-      console.warn('Dynamic chunk import failed, retrying...', error);
-      try {
-        await new Promise((resolve) => setTimeout(resolve, 600));
-        const mod = await factory();
-        try {
-          sessionStorage.removeItem(reloadKey);
-        } catch {
-          // ignore storage errors
-        }
-        return mod;
-      } catch (retryError) {
-        try {
-          const lastReload = Number(sessionStorage.getItem(reloadKey) || '0');
-          if (!lastReload || Date.now() - lastReload > 10000) {
-            sessionStorage.setItem(reloadKey, String(Date.now()));
-            window.location.reload();
-          }
-        } catch {
-          window.location.reload();
-        }
-        throw retryError;
-      }
-    }
-  });
-}
-
-// Finder screens load on demand — keeping the homepage bundle light for Vercel & Web Vitals
-const ExplorePage = lazyWithRetry(() => import('./components/finder/ExplorePage'));
-const ThingsListingPage = lazyWithRetry(() => import('./pages/ThingsListingPage'));
-const PlaceListingPage = lazyWithRetry(() => import('./pages/PlaceListingPage'));
-const PlaceMenuPage = lazyWithRetry(() => import('./pages/PlaceMenuPage'));
-const NearMePage = lazyWithRetry(() => import('./components/finder/NearMePage'));
-const DishFinderPage = lazyWithRetry(() => import('./pages/DishFinderPage'));
-const BlogIndexPage = lazyWithRetry(() => import('./pages/BlogIndexPage'));
-const BlogArticlePage = lazyWithRetry(() => import('./pages/BlogArticlePage'));
-const AboutPage = lazyWithRetry(() => import('./pages/AboutPage'));
-const ContactPage = lazyWithRetry(() => import('./pages/ContactPage'));
-const PrivacyPolicyPage = lazyWithRetry(() => import('./pages/PrivacyPolicyPage'));
-const TermsPage = lazyWithRetry(() => import('./pages/TermsPage'));
-const SitemapPage = lazyWithRetry(() => import('./pages/SitemapPage'));
-const MoveAroundPage = lazyWithRetry(() => import('./pages/MoveAroundPage'));
-const ToolsHubPage = lazyWithRetry(() => import('./pages/ToolsHubPage'));
-const ToolDetailPage = lazyWithRetry(() => import('./pages/ToolDetailPage'));
+// Finder screens load on demand — keeping the homepage bundle light for Vercel & Web Vitals.
+// Shared loaders are preloaded in main.tsx before first mount to avoid a splash flash.
+const ExplorePage = ExplorePageRoute.Component;
+const ThingsListingPage = ThingsListingPageRoute.Component;
+const PlaceListingPage = PlaceListingPageRoute.Component;
+const PlaceMenuPage = PlaceMenuPageRoute.Component;
+const NearMePage = NearMePageRoute.Component;
+const DishFinderPage = DishFinderPageRoute.Component;
+const BlogIndexPage = BlogIndexPageRoute.Component;
+const BlogArticlePage = BlogArticlePageRoute.Component;
+const AboutPage = AboutPageRoute.Component;
+const ContactPage = ContactPageRoute.Component;
+const PrivacyPolicyPage = PrivacyPolicyPageRoute.Component;
+const TermsPage = TermsPageRoute.Component;
+const SitemapPage = SitemapPageRoute.Component;
+const MoveAroundPage = MoveAroundPageRoute.Component;
+const ToolsHubPage = ToolsHubPageRoute.Component;
+const ToolDetailPage = ToolDetailPageRoute.Component;
+const CompareStaysPage = CompareStaysPageRoute.Component;
 
 function AppRoutes() {
   const navigate = useNavigate();
@@ -146,6 +126,7 @@ function AppRoutes() {
       <Route path="/move-around/:citySlug/:routeSlug" element={<MoveAroundPage />} />
       <Route path="/tools" element={<ToolsHubPage />} />
       <Route path="/tools/:slug" element={<ToolDetailPage />} />
+      <Route path="/compare-stays" element={<CompareStaysPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

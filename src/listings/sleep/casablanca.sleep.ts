@@ -15,11 +15,11 @@
  * - groupTypes:       'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
  * - safetyLevel:      1 | 2 | 3 | 4 | 5
  * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
- * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'sauna' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'nightclub' | 'gym' | 'tennis' | 'yoga' | 'surf' | 'water-park' | 'kids-club' | 'all-inclusive' | 'beachfront' | 'private-beach' | 'swim-up-rooms' | 'parking' | 'kitchen' | 'kitchenette' | 'shared-kitchen' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
  * - dietaryOptions:   'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
  * - coupleIdPolicy:   'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
- * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
- * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
+ * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access' | 'rooftop-access' | 'elevator-access' | 'shared-bathrooms' | 'bunk-beds' | 'lockers' | 'privacy-curtains' | 'seating-area' | 'living-area' | 'minibar' | 'safe' | 'tv'
+ * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Portuguese' | 'Berber / Tamazight'
  * - archetypeAffinity:'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury'
  *
  * FIT CHECK & STAY PAGE CONSISTENCY RULES:
@@ -201,7 +201,7 @@ import type { SleepListing } from '../types'
  *
  *   // ═══════════════════════════════════════════════════
  *
- *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'sauna' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'nightclub' | 'gym' | 'tennis' | 'yoga' | 'surf' | 'water-park' | 'kids-club' | 'all-inclusive' | 'beachfront' | 'private-beach' | 'swim-up-rooms' | 'parking' | 'kitchen' | 'kitchenette' | 'shared-kitchen' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
  *   amenities: ['wifi', 'pool', 'heated-pool', 'ac', 'breakfast', 'rooftop', 'ensuite', 'restaurant', 'gym', 'airport-transfer', 'workspace', '24h-reception'],
  *   tip: '[Short insider tip]',
  *   vibeTags: ['Authentic', 'Quiet', 'Modern'], // Include Hammam, Spa, Garden if applicable
@@ -242,7 +242,7 @@ import type { SleepListing } from '../types'
  *   // ROOM FEATURES & TYPES
  *   // ═══════════════════════════════════════════════════
  *
- *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
+ *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access' | 'rooftop-access' | 'elevator-access' | 'shared-bathrooms' | 'bunk-beds' | 'lockers' | 'privacy-curtains' | 'seating-area' | 'living-area' | 'minibar' | 'safe' | 'tv'
  *   roomFeatures: ['soundproof', 'workspace', 'courtyard-view'],
  *   roomTypes: [
  *     {
@@ -300,7 +300,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A sophisticated urban oasis featuring Art Deco elegance and a lush garden setting in the prestigious Anfa district. Known for its glamorous pool scene and refined French-Moroccan atmosphere.',
     pricePerNight: 280,
     lifestyle: 'premium',
-    amenities: ['Lush Garden Pool', 'Art Deco Lounge', 'Gourmet Restaurant', 'Luxury Spa', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'airport-shuttle', 'airport-transfer'],
+    amenities: ['pool', 'garden', 'bar', 'restaurant', 'spa', 'wifi', 'ac', 'airport-transfer'],
     googleRating: 4.3,
     googleReviewCount: 1565,
     tripadvisorRating: 4.6,
@@ -340,7 +340,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Le+Casablanca+Hotel+19+Boulevard+Moulay+Rachid',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/le-casablanca-casablanca1.html" },
     address: '19 Boulevard Moulay Rachid, Casablanca 20660, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Designed to capture the golden age of Casablanca, this hotel feels like a set from a classic film, blending old-world charm with modern luxury.',
     neighborhoodOverview: 'Anfa Supérieur is the most exclusive neighborhood in Casablanca, home to historic villas, lush boulevards, and quiet residential streets.',
@@ -362,7 +362,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Paid valet on-site (~15 EUR/night)',
       contact: '+212 522 64 97 97'
     },
-    roomFeatures: ['garden-views', 'high-ceilings', 'premium-bedding', 'ac'],
+    roomFeatures: ['garden-view'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Anfa Place Mall', distance: '2.2km', time: '6 min drive', icon: 'shopping' },
@@ -405,7 +405,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'An intimate 1930s Art Deco mansion in the heart of Gauthier and the Art Deco district. A Relais & Châteaux property offering 16 individually styled rooms and suites, a panoramic rooftop restaurant, and Le Petit Spa with traditional hammam.',
     pricePerNight: 220,
     lifestyle: 'premium',
-    amenities: ['Art Deco Heritage Mansion', 'Rooftop Restaurant', 'Le Petit Spa & Hammam', 'Free Valet Parking', 'Wifi', 'AC', '5-star', 'spa', 'rooftop', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['rooftop', 'restaurant', 'hammam', 'spa', 'parking', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.6,
     googleReviewCount: 469,
     tripadvisorRating: 4.6,
@@ -445,7 +445,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Particulier+Le+Doge+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/spa-le-doge.html" },
     address: '9 Rue du Docteur Veyre, Casablanca 20070, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Built in the 1930s and meticulously restored as a Relais & Châteaux boutique hotel, Le Doge preserves original Casablanca Art Deco craftsmanship across 16 bespoke rooms and suites.',
     neighborhoodOverview: 'Set on a leafy street bordering Gauthier and Parc de la Ligue Arabe—safe, walkable, and surrounded by Art Deco architecture, museums, and cafes.',
@@ -467,7 +467,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free valet parking',
       contact: '+212 522 46 78 00'
     },
-    roomFeatures: ['deco-furniture', 'separate-seating-area', 'espresso-maker', 'ac'],
+    roomFeatures: ['seating-area'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Musée Abderrahman Slaoui', distance: '150m', time: '2 min walk', icon: 'art' },
@@ -510,7 +510,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A contemporary oceanfront masterpiece perched above the Atlantic. This resort-style hotel offers unparalleled sunset views, a world-class spa, and the highest standard of luxury service in the city.',
     pricePerNight: 450,
     lifestyle: 'premium',
-    amenities: ['Outdoor Resort Pool', 'Guerlain Spa', 'Ocean-View Terraces', 'Fitness Center', 'Wifi', 'AC', '5-star', 'ocean-view', 'beachfront', 'pool', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception'],
+    amenities: ['pool', 'spa', 'gym', 'wifi', 'ac', 'beachfront', 'airport-transfer', '24h-reception', 'ensuite'],
     googleRating: 4.5,
     googleReviewCount: 3905,
     tripadvisorRating: 4.4,
@@ -550,7 +550,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Four+Seasons+Hotel+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/four-seasons-casablanca-casablanca.html" },
     address: 'Anfa Place Living Resort, Boulevard de la Corniche, Casablanca 20050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Built as part of the prestigious Anfa Place development, this Four Seasons property redefined the Casablanca waterfront with its minimalist, light-filled architecture.',
     neighborhoodOverview: 'Located on the Corniche, adjacent to the high-end Anfa Place Mall, offering a mix of luxury living and vibrant coastal energy.',
@@ -572,7 +572,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free valet',
       contact: '+212 529 073 700'
     },
-    roomFeatures: ['floor-to-ceiling-windows', 'ocean-view-balcony', 'marble-bathrooms', 'ac'],
+    roomFeatures: ['sea-view', 'balcony', 'terrace'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Anfa Place Mall', distance: '100m', time: '1 min walk', icon: 'shopping' },
@@ -615,7 +615,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A vibrant and authentic hostel located right inside the historic walls of the old medina. It offers a rare chance to experience the unpolished, real heart of Casablanca with a budget-friendly price and a rooftop view toward the Hassan II Mosque.',
     pricePerNight: 25,
     lifestyle: 'lean',
-    amenities: ['Social Rooftop Terrace', 'Shared Kitchen', 'Cultural Workshops', 'Wifi', 'Locker storage'],
+    amenities: ['rooftop', 'shared-kitchen', 'wifi'],
     googleRating: 4.1,
     googleReviewCount: 202,
     tripadvisorRating: 4.0,
@@ -677,7 +677,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Public parking outside the medina walls',
       contact: '+212 665 041 266'
     },
-    roomFeatures: ['bunk-beds', 'shared-bathrooms', 'medina-views', 'lockers'],
+    roomFeatures: ['bunk-beds', 'shared-bathrooms', 'lockers', 'terrace'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Rick’s Café', distance: '400m', time: '5 min walk', icon: 'utensils' },
@@ -720,7 +720,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A stylish and contemporary urban escape in the heart of Casablanca. This high-design hotel features a rooftop pool, a sophisticated spa, and a rooftop lounge with views over the Art Deco district.',
     pricePerNight: 135,
     lifestyle: 'premium',
-    amenities: ['Rooftop Swimming Pool', 'Rooftop Bar & Grill', 'Full-Service Spa', 'Fitness Center', 'Wifi', 'AC', '5-star', 'pool', 'rooftop-bar', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['rooftop', 'pool', 'bar', 'spa', 'gym', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.3,
     googleReviewCount: 1437,
     tripadvisorRating: 4.4,
@@ -760,7 +760,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Hotel+Casablanca+City+Center+2+Boulevard+Mohamed+Diouri',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/radisson-blu-casablanca.html" },
     address: '2 Boulevard Mohamed Diouri, Casablanca 20300, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Designed by Jaime Beriestain to reflect the dynamic energy of modern Casablanca, this hotel houses a permanent collection by Moroccan artist Mohamed Melehi.',
     neighborhoodOverview: 'Located on Boulevard Mohamed Diouri in downtown Casablanca, close to Marché Central, Art Deco landmarks, and Casa Port train station.',
@@ -782,7 +782,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private on-site parking',
       contact: '+212 522 08 08 08'
     },
-    roomFeatures: ['floor-to-ceiling-windows', 'nespresso-machine', 'modern-art', 'ac'],
+    roomFeatures: [],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Central Market', distance: '450m', time: '6 min walk', icon: 'shopping' },
@@ -825,7 +825,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Iconic luxury hotel located in the heart of the city, perfectly situated for business and leisure. Known for its historical significance and elegant service.',
     pricePerNight: 200,
     lifestyle: 'premium',
-    amenities: ['pool', 'spa', 'bar', 'gym', 'business-center', 'wifi', '5-star', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['pool', 'spa', 'bar', 'gym', 'workspace', 'wifi', 'airport-transfer', '24h-reception', 'ac'],
     googleRating: 4.3,
     googleReviewCount: 3544,
     tripadvisorRating: 4.3,
@@ -865,7 +865,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/hyatt-regency-ccsablanca.html" },
     address: 'Place des Nations Unies, Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
     customStory: 'A cornerstone of Casablanca’s modern history, this hotel has hosted countless international summits and celebrities since its opening.',
     neighborhoodOverview: 'Located right at the Place des Nations Unies, the intersection of the modern city and the historic old medina.',
@@ -887,7 +887,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free secure on-site',
       contact: '+212 522 43 12 34'
     },
-    roomFeatures: ['soundproof', 'workspace', 'large-windows', 'ac'],
+    roomFeatures: ['soundproof', 'workspace'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Old Medina', distance: '200m', time: '3 min walk', icon: 'city' },
@@ -930,7 +930,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A striking skyscraper hotel where French "art de vivre" meets Moroccan hospitality. Located opposite the Medina, it offers breathtaking views of the city and the Hassan II Mosque from its contemporary rooms and its famous penthouse bar.',
     pricePerNight: 220,
     lifestyle: 'premium',
-    amenities: ['Panoramic Penthouse Bar', 'Luxury So SPA', 'Gourmet French-Moroccan Dining', 'Indoor Heated Pool', 'Wifi', 'AC', '5-star', 'ocean-view', 'indoor-pool', 'spa', 'rooftop-bar', 'airport-shuttle', 'heated-pool', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['bar', 'spa', 'restaurant', 'heated-pool', 'indoor-pool', 'pool', 'wifi', 'ac', 'rooftop', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.4,
     googleReviewCount: 3563,
     tripadvisorRating: 4.5,
@@ -970,7 +970,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sofitel+Casablanca+Tour+Blanche',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/sofitel-casablanca-tour-blanche.html" },
     address: 'Rue Sidi Belyout, Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Designed to be a "lighthouse" of modern Casablanca, the Tour Blanche reflects the city’s ambition and its deep French architectural roots.',
     neighborhoodOverview: 'Situated at the edge of the business district and the historic old medina, providing perfect access for both work and exploration.',
@@ -992,7 +992,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure valet parking',
       contact: '+212 522 45 62 00'
     },
-    roomFeatures: ['floor-to-ceiling-windows', 'luxury-bedding', 'hermes-bath-products', 'ac'],
+    roomFeatures: ['sea-view'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Old Medina Entrance', distance: '100m', time: '2 min walk', icon: 'city' },
@@ -1035,7 +1035,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Located in one of the iconic Twin Center towers, this hotel defines the Casablanca skyline. It offers spacious, modern rooms with 360-degree views of the city and the ocean, featuring high-end business facilities and one of the city’s most famous panoramic restaurants.',
     pricePerNight: 160,
     lifestyle: 'balanced',
-    amenities: ['Sky-High Panoramic Restaurant', 'Luxury O-SPA', 'Fitness Center', 'Executive Lounge', 'Wifi', 'AC', '5-star', 'rooftop-bar', 'pool', 'spa', 'ocean-view', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['restaurant', 'spa', 'gym', 'bar', 'wifi', 'ac', 'rooftop', 'pool', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.4,
     googleReviewCount: 3660,
     tripadvisorRating: 4.1,
@@ -1075,7 +1075,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kenzi+Tower+Hotel+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/kenzi-tower.html" },
     address: 'Twin Center, Boulevard Mohamed Zerktouni, Casablanca 20100, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'As one of the tallest hotel towers in North Africa, Kenzi Tower is a symbol of Casablanca’s modern economic power and vibrant skyline.',
     neighborhoodOverview: 'Maârif is the heart of Casablanca’s shopping and business life, home to the Twin Center and the city’s famous fashion boulevards.',
@@ -1097,7 +1097,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure underground parking',
       contact: '+212 522 97 80 00'
     },
-    roomFeatures: ['panoramic-windows', 'workspace', 'separate-seating-area', 'ac'],
+    roomFeatures: ['workspace', 'seating-area', 'sea-view'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Twin Center Shopping', distance: '0m', time: 'In-house', icon: 'shopping' },
@@ -1140,7 +1140,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A contemporary 5-star hotel that pays homage to Casablanca’s Art Deco heritage. Located on Boulevard d’Anfa, it features an outdoor swimming pool, a wellness center, Bloom Rooftop Bar, and sleek modern room designs.',
     pricePerNight: 130,
     lifestyle: 'balanced',
-    amenities: ['Outdoor Swimming Pool', 'Modern Fitness Center', 'B-Room Concept', 'Bloom Rooftop Bar', 'Wifi', 'AC', '5-star', 'rooftop-bar', 'pool', 'spa', 'ocean-view', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['pool', 'gym', 'rooftop', 'bar', 'wifi', 'ac', 'spa', 'airport-transfer', '24h-reception', 'workspace', 'ensuite'],
     googleRating: 4.7,
     googleReviewCount: 3200,
     tripadvisorRating: 4.6,
@@ -1180,7 +1180,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Barcelo+Anfa+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/barcelo-anfa-casablanca.html" },
     address: '44 Boulevard d’Anfa, Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
     customStory: 'Designed to be an urban lifestyle hotel, Barceló Anfa merges the historical Art Deco elegance of Casablanca’s white city with modern comfort.',
     neighborhoodOverview: 'Boulevard d’Anfa sits at the crossroads of Centre-Ville and Gauthier, surrounded by financial offices, cafés, and wide Art Deco avenues.',
@@ -1202,7 +1202,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure underground parking',
       contact: '+212 520 00 90 00'
     },
-    roomFeatures: ['smart-lighting', 'rain-shower', 'work-desk', 'ac'],
+    roomFeatures: ['workspace', 'sea-view'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Twin Center', distance: '1.2km', time: '15 min walk', icon: 'building' },
@@ -1245,7 +1245,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A stylish and practical apartment-hotel located just steps away from the iconic Hassan II Mosque. It offers spacious, self-catering studios and apartments with modern amenities, making it the perfect choice for families or long-stay travelers who want to be near the city’s greatest landmark.',
     pricePerNight: 85,
     lifestyle: 'balanced',
-    amenities: ['Fully Equipped Kitchenettes', 'Panoramic Rooftop Terrace', 'Fitness Center', 'On-Site Restaurant', 'Wifi', 'AC', '24h-reception', 'workspace'],
+    amenities: ['kitchenette', 'rooftop', 'gym', 'restaurant', 'wifi', 'ac', '24h-reception', 'workspace'],
     googleRating: 4.0,
     googleReviewCount: 950,
     tripadvisorRating: 4.0,
@@ -1285,7 +1285,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Melliber+Appart+Hotel+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/melliber-appart-39.html" },
     address: '138 Boulevard Moulay Youssef, Angle Rue Tiznit, Casablanca 20200, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Created to bridge the gap between a luxury hotel and a private home, Melliber features 90 Art Deco-inspired studios and suites near the spiritual heart of Casablanca.',
     neighborhoodOverview: 'Located along Boulevard Moulay Youssef next to Sour Jdid and Bourgogne, offering direct access to the Hassan II Mosque esplanade and the coastal Corniche.',
@@ -1307,7 +1307,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure on-site parking',
       contact: '+212 522 49 64 96'
     },
-    roomFeatures: ['kitchenette', 'fridge', 'workspace', 'ac'],
+    roomFeatures: ['minibar', 'workspace', 'terrace'],
     roomTypes: [
       {
         name: 'Classic Studio',
@@ -1367,7 +1367,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A reliable, modern, and practical choice located right next to the Casa Port train station. It offers the signature Ibis "Sweet Bed" comfort and a perfect location for travelers in transit or those who want easy access to the business district and the old medina.',
     pricePerNight: 65,
     lifestyle: 'lean',
-    amenities: ['Sweet Bed by Ibis', 'Modern Bistro Restaurant', 'Vibrant Bar', 'Business Corner', 'Wifi', 'AC', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['restaurant', 'bar', 'workspace', 'wifi', 'ac', 'airport-transfer', '24h-reception'],
     googleRating: 4.3,
     googleReviewCount: 4358,
     tripadvisorRating: 3.8,
@@ -1407,7 +1407,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ibis+Casablanca+City+Center',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/ibis-moussafir-casablanca-city-center.html" },
     address: 'Angle Zaid ou Hmad, Rue Sidi Belyout, Casablanca 20190, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Designed for the modern urban traveler, this Ibis property focuses on the essentials: a great night’s sleep and a prime location beside Casa Port.',
     neighborhoodOverview: 'Located at the gateway to the business district and Casa Port terminal, the area is bustling during the day and provides easy access to the medina.',
@@ -1429,7 +1429,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Nearby public parking',
       contact: '+212 522 46 65 60'
     },
-    roomFeatures: ['sweet-bed', 'workspace', 'soundproof-windows', 'ac'],
+    roomFeatures: ['workspace', 'soundproof'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Casa Port Station', distance: '50m', time: '1 min walk', icon: 'train' },
@@ -1472,7 +1472,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'One of the few traditional riad-style stays in Casablanca, tucked on a quiet street between Mers Sultan and the Habous quarter. It offers an intimate Moroccan courtyard, traditional decor, and calm residential hospitality.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['Traditional Central Patio', 'Homemade Moroccan Breakfast', 'Historic Quarter Proximity', 'Personalized Service', 'Wifi', 'AC'],
+    amenities: ['breakfast', 'wifi', 'ac'],
     googleRating: 4.3,
     googleReviewCount: 180,
     tripadvisorRating: 4.5,
@@ -1511,7 +1511,7 @@ export const casablancaSleep: SleepListing[] = [
     availabilityText: 'Check availability directly',
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Riad+Jnane+Sherazade+8+Rue+de+Belgrade+Casablanca',
     address: '8 Rue de Belgrade, Mers Sultan / Habous, Casablanca 20490, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Built to provide a true Moroccan courtyard sanctuary within the modern architecture of the city, preserving traditional zellige and cedar craftsmanship.',
     neighborhoodOverview: 'Mers Sultan and adjacent Habous (The New Medina) were designed in the early 20th century with arcades, bookshops, olive markets, and historic bakeries.',
@@ -1533,7 +1533,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Nearby public parking',
       contact: '+212 522 82 44 44'
     },
-    roomFeatures: ['traditional-zellige', 'cedar-wood', 'quiet-location', 'ac'],
+    roomFeatures: [],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Habous Olive Market', distance: '450m', time: '6 min walk', icon: 'shopping' },
@@ -1576,7 +1576,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'An upscale boutique all-suite hotel tucked into Casablanca’s chic Triangle d’Or (Racine) district. Features 42 spacious designer suites with private balconies or terraces, a full-service spa with hammam, a fitness center, and Le Gray Restaurant.',
     pricePerNight: 110,
     lifestyle: 'balanced',
-    amenities: ['Full-Service Spa & Hammam', 'Le Gray Restaurant', 'Fitness Center', 'Free Private Parking', 'Wifi', 'AC', 'spa', 'gym', 'parking', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['hammam', 'spa', 'restaurant', 'gym', 'parking', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.4,
     googleReviewCount: 650,
     tripadvisorRating: 4.0,
@@ -1616,7 +1616,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gray+Boutique+Hotel+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/gray-boutique.html" },
     address: 'Angle Rue Ain El Aouda et Rue Abou Al Kacem El Kotbari, Casablanca 20100, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish', 'Italian'],
     customStory: 'Built as an intimate urban sanctuary in Triangle d’Or, Gray Boutique Hotel pairs wood, marble, and pavilion-style suites ranging from 50 to 120 m².',
     neighborhoodOverview: 'Racine (and its Triangle d’Or enclave) is one of Casablanca’s most fashionable, walkable, and safe upscale neighborhoods.',
@@ -1638,7 +1638,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private on-site parking',
       contact: '+212 522 42 78 00'
     },
-    roomFeatures: ['balcony', 'separate-living-area', 'workspace', 'ac'],
+    roomFeatures: ['balcony', 'living-area', 'workspace'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Twin Center', distance: '1.1km', time: '14 min walk', icon: 'building' },
@@ -1681,7 +1681,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A modern all-suite hotel located within the prestigious Anfa Place development. It offers spacious apartments with kitchenettes and direct access to the beachfront promenade, combining the comfort of a 4-star hotel with the independence of private living.',
     pricePerNight: 140,
     lifestyle: 'premium',
-    amenities: ['Direct Beach Access', 'Outdoor Swimming Pool', 'Fully Equipped Kitchenettes', 'Adjacent Luxury Mall', 'Wifi', 'AC', 'ocean-view', 'beachfront', 'pool', 'pet-friendly', '24h-reception'],
+    amenities: ['beachfront', 'pool', 'kitchenette', 'wifi', 'ac', 'pet-friendly', '24h-reception'],
     googleRating: 4.5,
     googleReviewCount: 1552,
     tripadvisorRating: 4.3,
@@ -1721,7 +1721,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pestana+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/pestana-casablanca-suites-amp-residences.html" },
     address: 'Anfa Place Living Resort, Boulevard de la Corniche, Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Portuguese'],
     customStory: 'As part of the Portuguese Pestana group, this hotel brings a relaxed Atlantic resort vibe to the heart of Morocco’s largest city.',
     neighborhoodOverview: 'Ain Diab is Casablanca’s premier entertainment and coastal district, famous for its beach clubs, restaurants, and the scenic promenade.',
@@ -1743,7 +1743,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure on-site parking',
       contact: '+212 522 79 57 00'
     },
-    roomFeatures: ['kitchenette', 'ocean-side-balcony', 'separate-living-area', 'ac'],
+    roomFeatures: ['sea-view', 'balcony', 'living-area'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Anfa Place Mall', distance: '50m', time: '1 min walk', icon: 'shopping' },
@@ -1786,7 +1786,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'An eco-friendly boutique hotel combining modern luxury with a commitment to sustainability. Located in the heart of the artistic Gauthier district, it offers spacious suites with contemporary design, organic spa treatments, and Le Jame’s Rooftop.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['Eco-Certified Luxury Spa', 'Le Jame’s Rooftop', 'Organic Gourmet Restaurant', 'Fitness Center', 'Wifi', 'AC', 'rooftop-bar', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['spa', 'rooftop', 'restaurant', 'gym', 'wifi', 'ac', 'bar', 'airport-transfer', '24h-reception', 'workspace'],
     googleRating: 4.1,
     googleReviewCount: 712,
     tripadvisorRating: 4.0,
@@ -1826,7 +1826,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=JM+Suites+Hotel+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/jm-suites.html" },
     address: '161 Angle Boulevard Rachidi & Moulay Hassan I, Casablanca 20070, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Built with a vision of "responsible luxury," JM Suites was one of the first hotels in Casablanca to integrate sustainable practices without compromising on style.',
     neighborhoodOverview: 'Gauthier is the center of Casablanca’s creative life, filled with art galleries, boutique shops, and the city’s most interesting international restaurants.',
@@ -1848,7 +1848,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure valet parking',
       contact: '+212 522 26 06 66'
     },
-    roomFeatures: ['eco-friendly-materials', 'separate-seating', 'workspace', 'ac'],
+    roomFeatures: ['seating-area', 'workspace'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Villa des Arts', distance: '400m', time: '5 min walk', icon: 'art' },
@@ -1891,7 +1891,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A chic and artistic boutique hotel (also known as Hotel Odyssee Center) offering a creative alternative to Casablanca’s larger corporate hotels. Features eclectic interior design, a library lounge, and a refined central atmosphere near Casa Port.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['Artistic Library Lounge', 'Gourmet Bistro', 'Boutique Design', 'Personalized Concierge', 'Wifi', 'AC', '24h-reception'],
+    amenities: ['bar', 'restaurant', 'concierge', 'wifi', 'ac', '24h-reception'],
     googleRating: 3.9,
     googleReviewCount: 694,
     tripadvisorRating: 3.9,
@@ -1931,7 +1931,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Odyssee+Center+Hotel+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/odyssee-center.html" },
     address: 'Angle Rue Kamal Mohamed et Rue Mohamed Al Quori (Avenue des F.A.R.), Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Conceived as an "urban journey," Odyssee was designed to provide travelers with a sense of discovery and creative inspiration through its unique decor.',
     neighborhoodOverview: 'Located in the historic center near Avenue des F.A.R., the hotel sits between downtown offices and the artisan alleys of the old medina.',
@@ -1953,7 +1953,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Nearby public parking',
       contact: '+212 520 48 38 00'
     },
-    roomFeatures: ['artistic-decor', 'premium-linens', 'quiet-location', 'ac'],
+    roomFeatures: [],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Casa Port Station', distance: '400m', time: '5 min walk', icon: 'train' },
@@ -1996,7 +1996,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A traditional 4-star hotel conveniently situated on Avenue des F.A.R. near the ancient medina walls and Casa Port train station. It offers a blend of classic Moroccan hospitality and modern comforts, featuring an extensive spa and authentic Moroccan and international dining.',
     pricePerNight: 75,
     lifestyle: 'balanced',
-    amenities: ['Traditional Moroccan Spa', 'Authentic Fassi Restaurant', 'Central Business Location', 'Wifi', 'AC', 'spa', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['spa', 'restaurant', 'workspace', 'wifi', 'ac', 'airport-transfer', '24h-reception'],
     googleRating: 3.8,
     googleReviewCount: 1480,
     tripadvisorRating: 3.5,
@@ -2036,7 +2036,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Oum+Palace+Hotel+Spa+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/oum-palace-spa.html" },
     address: '12-14 Avenue des F.A.R., Rue Mohamed Kamal, Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Built to offer a "palace-like" experience for the everyday traveler, Oum Palace emphasizes the richness of Moroccan heritage in a practical city center setting.',
     neighborhoodOverview: 'The area is a melting pot of old and new, where the bustling commercial life of Casablanca meets the timeless traditions of the medina.',
@@ -2058,7 +2058,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure on-site parking',
       contact: '+212 522 20 15 00'
     },
-    roomFeatures: ['traditional-decor', 'workspace', 'satellite-tv', 'ac'],
+    roomFeatures: ['workspace', 'tv'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Old Medina', distance: '150m', time: '2 min walk', icon: 'city' },
@@ -2101,7 +2101,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A luxurious all-suite hotel overlooking the lush Parc de la Ligue Arabe. It offers some of the most spacious and modern accommodations in the city, with a focus on high-end business services and a quiet, prestigious atmosphere.',
     pricePerNight: 125,
     lifestyle: 'premium',
-    amenities: ['Panoramic Fitness Center', 'Executive Dining Room', 'Lush Park Views', 'Luxury Spa Treatments', 'Wifi', 'AC', '5-star', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['gym', 'restaurant', 'spa', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'workspace', 'ensuite'],
     googleRating: 4.2,
     googleReviewCount: 752,
     tripadvisorRating: 4.3,
@@ -2141,7 +2141,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Suite+Hotel+Casa+Diamond+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/suite-casa-diamond.html" },
     address: 'Angle Avenue Hassan II et Rue Osmane Ben Affane, Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Named for its sparkling glass architecture, Casa Diamond was built to be a modern gem overlooking Casablanca’s largest downtown park.',
     neighborhoodOverview: 'Located along Avenue Hassan II bordering Gauthier and Parc de la Ligue Arabe, providing green views with immediate access to the city’s best boulevards.',
@@ -2163,7 +2163,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Secure valet parking',
       contact: '+212 522 22 22 28'
     },
-    roomFeatures: ['floor-to-ceiling-windows', 'separate-living-area', 'luxury-bathrooms', 'ac'],
+    roomFeatures: ['living-area'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Arab League Park', distance: '100m', time: '1 min walk', icon: 'park' },
@@ -2206,7 +2206,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A vibrant and modern boutique experience in the shopping heart of Casablanca. It features stylish apartments with kitchenettes, sleek contemporary design, and a prime location for those who want to be in the middle of the city’s best fashion and dining scene.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['Stylish Kitchenettes', 'Modern Fitness Center', 'Maarif Shopping Access', 'High-Speed Wifi', 'AC', '24h-reception', 'workspace'],
+    amenities: ['kitchenette', 'gym', 'wifi', 'ac', '24h-reception', 'workspace'],
     googleRating: 4.3,
     googleReviewCount: 147,
     tripadvisorRating: 4.2,
@@ -2246,7 +2246,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Down+Town+Hotel+By+BLH+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/downtown-business-and-leisure-hotels.html" },
     address: '14 Rue El Kadi Iass, Maârif, Casablanca 20100, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Created to cater to the "urban nomad," Down Town Hotel focuses on the intersection of style, convenience, and the vibrant energy of Casablanca’s commercial heart.',
     neighborhoodOverview: 'Maârif is the fashion and shopping capital of Casablanca, home to the Twin Center and a high-energy mix of international and local brands.',
@@ -2268,7 +2268,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Nearby public parking',
       contact: '+212 522 99 66 63'
     },
-    roomFeatures: ['modern-kitchenette', 'balcony', 'high-speed-wifi', 'ac'],
+    roomFeatures: ['balcony'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Twin Center', distance: '300m', time: '4 min walk', icon: 'building' },
@@ -2311,7 +2311,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A no-frills budget hostel for backpackers and young travelers, located on Place Ahmed El Bidaoui right next to the Casa Port station and the Old Medina entrance.',
     pricePerNight: 18,
     lifestyle: 'lean',
-    amenities: ['Shared Terrace', 'Shared Communal Kitchen', 'Wifi', 'Locker storage', '24h-reception'],
+    amenities: ['kitchen', 'wifi', '24h-reception'],
     googleRating: 3.5,
     googleReviewCount: 450,
     tripadvisorRating: 2.4,
@@ -2373,7 +2373,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Nearby public parking',
       contact: '+212 522 22 05 51'
     },
-    roomFeatures: ['bunk-beds', 'shared-bathrooms', 'communal-space', 'lockers'],
+    roomFeatures: ['bunk-beds', 'shared-bathrooms', 'lockers', 'terrace'],
     roomTypes: [],
     neighborhoodDistances: [
       { label: 'Casa Port Station', distance: '300m', time: '4 min walk', icon: 'train' },
@@ -2416,7 +2416,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A contemporary city-center hotel on Boulevard du 11 Janvier in downtown Casablanca. Features around 55 air-conditioned rooms and suites with city-view balconies, the White Orchid Spa, a 24-hour fitness center, an on-site restaurant and coffee shop, complimentary buffet breakfast, and free private parking near the Central Market.',
     pricePerNight: 55,
     lifestyle: 'balanced',
-    amenities: ['White Orchid Spa', '24-Hour Fitness Center', 'On-Site Restaurant & Cafe', 'Complimentary Buffet Breakfast', 'Free Private Parking', 'Wifi', 'AC', 'spa', 'gym', 'parking', 'pet-friendly', '24h-reception', 'workspace'],
+    amenities: ['spa', 'gym', 'restaurant', 'breakfast', 'parking', 'wifi', 'ac', 'pet-friendly', '24h-reception', 'workspace', 'heating'],
     googleRating: 4.3,
     googleReviewCount: 1224,
     tripadvisorRating: 3.8,
@@ -2456,7 +2456,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/one-casablanca.html" },
     address: '24 Boulevard du 11 Janvier, Casablanca 20000, Morocco',
     bookingUrl: 'https://www.1hotelcasablanca.com',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Designed as an accessible urban base in Sidi Belyout, One Hotel Casablanca pairs practical business amenities and a full-service spa with walking access to Casablanca’s Art Deco core.',
     neighborhoodOverview: 'Located in central Sidi Belyout near the Central Market, Musée Abderrahman Slaoui, and United Nations Square, with quick tram and taxi connections across the city.',
@@ -2478,7 +2478,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private on-site parking (limited spaces)',
       contact: '+212 522 47 00 77'
     },
-    roomFeatures: ['balcony', 'workspace', 'ac', 'heating'],
+    roomFeatures: ['balcony', 'workspace'],
     roomTypes: [
       {
         name: 'Standard Double Room',
@@ -2544,7 +2544,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A long-standing, budget-friendly downtown hotel on Avenue Lalla Yacout near Casablanca’s Central Market and Mohammed V Square. Offers around 99 air-conditioned guest rooms with private bathrooms, complimentary breakfast, an on-site halal restaurant and lounge bar, 24-hour room service, and free private parking.',
     pricePerNight: 28,
     lifestyle: 'lean',
-    amenities: ['On-Site Restaurant', 'Lounge Bar', 'Complimentary Breakfast', 'Free Private Parking', '24-Hour Room Service', 'Wifi', 'AC', 'parking', '24h-reception', 'halal'],
+    amenities: ['restaurant', 'bar', 'breakfast', 'parking', 'room-service', 'wifi', 'ac', '24h-reception', 'halal', 'heating'],
     googleRating: 2.9,
     googleReviewCount: 1734,
     tripadvisorRating: 3.2,
@@ -2583,7 +2583,7 @@ export const casablancaSleep: SleepListing[] = [
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Majestic+Casablanca',
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/majestic-casablanca3.html" },
     address: '57 Avenue Lalla Yacout, Quartier Liberté, Casablanca 20000, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'One of downtown Casablanca’s established budget hotels, giving travelers simple private rooms right next to the historic Central Market and tram network.',
     neighborhoodOverview: 'Set on bustling Avenue Lalla Yacout in Sidi Belyout, within walking distance of the Central Market, Mohammed V Square, and Casa Port train station.',
@@ -2605,7 +2605,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private on-site parking',
       contact: '+212 522 31 09 51'
     },
-    roomFeatures: ['ac', 'heating'],
+    roomFeatures: [],
     roomTypes: [
       {
         name: 'Standard Single Room',
@@ -2662,7 +2662,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A spacious 4-star coastal hotel set right along Boulevard de la Corniche in Aïn Diab. Features over 180 air-conditioned rooms and suites with private balconies, a seasonal outdoor swimming pool with snack bar, Anfa restaurant serving Moroccan and international dishes, an evening lounge bar, and free private parking.',
     pricePerNight: 65,
     lifestyle: 'balanced',
-    amenities: ['Seasonal Outdoor Swimming Pool', 'Anfa Restaurant', 'Lounge Bar', 'Poolside Snack Bar', 'Complimentary Buffet Breakfast', 'Free Private Parking', 'Meeting & Banquet Rooms', 'Wifi', 'AC', 'pool', 'parking', '24h-reception'],
+    amenities: ['pool', 'restaurant', 'bar', 'breakfast', 'parking', 'workspace', 'wifi', 'ac', '24h-reception', 'heating'],
     googleRating: 3.65,
     googleReviewCount: 1420,
     tripadvisorRating: 3.2,
@@ -2702,7 +2702,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/suisse.html" },
     address: 'Boulevard de la Corniche, Aïn Diab, Casablanca 20600, Morocco',
     bookingUrl: 'https://hotelsuisse.ma/',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'A landmark property along Casablanca’s Atlantic Corniche with 180+ rooms, private balconies, event halls, and direct access to Aïn Diab’s seaside promenade.',
     neighborhoodOverview: 'Situated in the coastal Aïn Diab district along Boulevard de la Corniche, steps from Atlantic beaches, cafes, Anfaplace Mall, and Morocco Mall.',
@@ -2724,7 +2724,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private on-site & valet parking',
       contact: '+212 522 36 02 02'
     },
-    roomFeatures: ['balcony', 'sea-view', 'ac', 'heating'],
+    roomFeatures: ['balcony', 'sea-view'],
     roomTypes: [
       {
         name: 'Standard Double Room',
@@ -2791,7 +2791,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A legendary 1953 Art Deco monument completely reborn in 2024 as Casablanca’s pinnacle ultra-luxury palace. Features 149 lavish rooms, suites, and private apartments, a two-floor 2,510 m² spa with counter-current plunge pool and hammams, and four signature restaurants including panoramic 23rd-floor dining.',
     pricePerNight: 700,
     lifestyle: 'premium',
-    amenities: ['2,510 m² Two-Floor Spa', '29°C Counter-Current Indoor Pool', 'Traditional Hammam', 'Four Signature Restaurants', '23rd-Floor Panoramic Rooftop', '24/7 Fitness Center', 'Free Valet Parking', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'gym', 'rooftop-bar', 'airport-shuttle', 'pet-friendly', 'heated-pool', 'airport-transfer', '24h-reception', 'workspace'],
+    amenities: ['spa', 'indoor-pool', 'pool', 'hammam', 'restaurant', 'rooftop', 'gym', 'parking', 'wifi', 'ac', 'bar', 'airport-transfer', 'pet-friendly', 'heated-pool', '24h-reception', 'workspace', 'ensuite', 'heating'],
     googleRating: 4.6,
     googleReviewCount: 616,
     tripadvisorRating: 4.6,
@@ -2831,7 +2831,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/royal-mansour.html" },
     address: '27 Avenue des Forces Armées Royales, Casablanca 20250, Morocco',
     bookingUrl: 'https://www.royalmansour.com/casablanca/',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Originally opened in 1953 as El Mansour—Casablanca’s first 5-star hotel—the landmark reopened in April 2024 after an 8-year reconstruction, pairing 1950s modernist grandeur with rare Brazilian and Namibian marble, museum-grade art, and a 600-fish Bohemian crystal chandelier.',
     neighborhoodOverview: 'Set along palm-lined Avenue des Forces Armées Royales in central Sidi Belyout, steps from the Central Market, Old Medina, and Casa Port station.',
@@ -2853,7 +2853,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private & valet parking on-site',
       contact: '+212 529 90 03 00'
     },
-    roomFeatures: ['soundproof', 'workspace', 'separate-living-area', 'marble-bathrooms', 'ac', 'heating'],
+    roomFeatures: ['soundproof', 'workspace', 'living-area'],
     roomTypes: [
       {
         name: 'Deluxe Room',
@@ -2928,7 +2928,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'One of Casablanca’s top-rated 4-star lifestyle hotels, blending contemporary Moroccan design with an energetic urban vibe in Centre-Ville. Features over 110 modern rooms and apartments, a wellness center and pool, KAANTINE street-food restaurant, and the lively MISTI le Rooftop bar and dining terrace.',
     pricePerNight: 115,
     lifestyle: 'balanced',
-    amenities: ['MISTI le Rooftop Restaurant & Bar', 'KAANTINE Restaurant', 'Outdoor Pool', 'Fitness & Wellness Center', 'Free Self & Valet Parking', 'Meeting Rooms', 'Wifi', 'AC', 'pool', 'rooftop-bar', 'gym', 'parking', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly', 'vegan-friendly'],
+    amenities: ['rooftop', 'restaurant', 'bar', 'pool', 'gym', 'spa', 'parking', 'workspace', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'halal', 'vegetarian-friendly', 'vegan-friendly', 'heating'],
     googleRating: 4.7,
     googleReviewCount: 848,
     tripadvisorRating: 4.5,
@@ -2968,7 +2968,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/kaan-casablanca.html" },
     address: 'Boulevard Moulay Hassan 1er, Casablanca 20000, Morocco',
     bookingUrl: 'https://kaanhotels.com',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Reimagined from the historic Les Almohades property under Experienciah’s KAAN lifestyle brand, celebrating contemporary Moroccan creativity, art, and street-food culture.',
     neighborhoodOverview: 'Ideally positioned on Boulevard Moulay Hassan 1er—a 5-minute walk from Musée Abderrahman Slaoui, Sacré-Coeur Cathedral, and Parc de la Ligue Arabe, and 10–15 minutes from United Nations Square and Casa Port.',
@@ -2990,7 +2990,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free self-parking & valet on-site',
       contact: '+212 529 08 48 00'
     },
-    roomFeatures: ['soundproof', 'workspace', 'ac', 'heating'],
+    roomFeatures: ['soundproof', 'workspace'],
     roomTypes: [
       {
         name: 'Standard Room',
@@ -3057,7 +3057,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A chic, newly opened (2025) 5-star Art Deco boutique hotel in the heart of Gauthier. Offers 60 refined rooms and suites—some with balconies and views toward Hassan II Mosque—alongside HÉDY restaurant, a rooftop dining terrace, a 24-hour fitness center, and a tranquil spa with Moroccan hammam.',
     pricePerNight: 160,
     lifestyle: 'premium',
-    amenities: ['HÉDY Restaurant & Rooftop Terrace', 'Spa & Moroccan Hammam', '24-Hour Fitness Center', 'Free Valet & On-Site Parking', '2 Bars / Lounges', 'Wifi', 'AC', '5-star', 'spa', 'gym', 'parking', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly'],
+    amenities: ['rooftop', 'restaurant', 'hammam', 'spa', 'gym', 'parking', 'bar', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'workspace', 'halal', 'vegetarian-friendly', 'heating'],
     googleRating: 4.7,
     googleReviewCount: 172,
     tripadvisorRating: 4.6,
@@ -3097,7 +3097,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/le-square-by-onomo-collection.html" },
     address: '31 Angle Rue Moussa Ibnou Noussair et Rue Jean Jaurès, Casablanca 20060, Morocco',
     bookingUrl: 'https://www.onomohotels.com/hotel/le-square-by-onomo-collection/',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Inaugurated in 2025 as ONOMO’s flagship 5-star boutique collection address in Casablanca, celebrating Gauthier’s Art Deco heritage across 60 contemporary rooms and suites.',
     neighborhoodOverview: 'Set in trendy, walkable Gauthier—surrounded by international restaurants, art galleries (Villa des Arts), Sacré-Coeur Cathedral, and Parc de la Ligue Arabe.',
@@ -3119,7 +3119,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free valet & private on-site parking',
       contact: '+212 520 93 22 22'
     },
-    roomFeatures: ['balcony', 'soundproof', 'ac', 'heating'],
+    roomFeatures: ['balcony', 'soundproof', 'terrace'],
     roomTypes: [
       {
         name: 'Superior Room',
@@ -3186,7 +3186,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Barceló Hotel Group’s newly renovated 5-star luxury flagship on Avenue des F.A.R., blending timeless Moroccan art de vivre with contemporary design across 310 rooms and 14 suites. Features a year-round heated swimming pool, an extensive spa with traditional hammams and sauna, and six dining and lounge spaces.',
     pricePerNight: 170,
     lifestyle: 'premium',
-    amenities: ['Year-Round Heated Pool', 'Luxury Spa & Hammam', 'Six Dining & Lounge Spaces', 'Fitness Center', '3-Floor Underground Parking', 'Meeting & Event Halls', 'Wifi', 'AC', '5-star', 'pool', 'spa', 'gym', 'rooftop-bar', 'airport-shuttle', 'heated-pool', 'airport-transfer', '24h-reception', 'workspace', 'halal'],
+    amenities: ['heated-pool', 'pool', 'hammam', 'spa', 'restaurant', 'bar', 'gym', 'parking', 'workspace', 'wifi', 'ac', 'rooftop', 'airport-transfer', '24h-reception', 'halal', 'heating'],
     googleRating: 4.9,
     googleReviewCount: 894,
     tripadvisorRating: 4.8,
@@ -3226,7 +3226,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/golden-tulip-farah-casablanca.html" },
     address: '160 Avenue des Forces Armées Royales, Casablanca 20000, Morocco',
     bookingUrl: 'https://www.barcelo.com/en-ww/royal-hideaway-casablanca/',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
     customStory: 'Completely transformed from an iconic Avenue des F.A.R. tower into Barceló’s premier Royal Hideaway address in Morocco, celebrating craftsmanship, gastronomy, and panoramic urban views.',
     neighborhoodOverview: 'Located in the heart of downtown Sidi Belyout on Avenue des F.A.R., just 250 m from the Central Market and within easy walking distance of Casa Port train station and United Nations Square.',
@@ -3248,7 +3248,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free 3-floor underground parking on-site (limited spots)',
       contact: '+212 522 45 81 00'
     },
-    roomFeatures: ['soundproof', 'workspace', 'sea-view', 'ac', 'heating'],
+    roomFeatures: ['soundproof', 'workspace', 'sea-view'],
     roomTypes: [
       {
         name: 'Deluxe Room',
@@ -3323,7 +3323,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'One of Casablanca’s top-rated family and long-stay aparthotels, tucked on a quiet street just minutes from Hassan II Mosque. Features spacious 1- and 2-bedroom soundproofed apartments with full kitchens, washing machines, private terraces or balconies, free underground parking, and included daily halal breakfast.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['Full Kitchens & Washing Machines', 'Complimentary Halal Breakfast', 'Free Underground Parking', 'Family-Sized Suites', 'Soundproof Rooms', 'Elevator', 'Wifi', 'AC', 'parking', 'airport-shuttle', 'airport-transfer', '24h-reception', 'workspace', 'halal'],
+    amenities: ['kitchen', 'laundry', 'breakfast', 'halal', 'parking', 'elevator', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'workspace', 'kitchenette', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 363,
     tripadvisorRating: 4.5,
@@ -3363,7 +3363,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/family-suites.html" },
     address: '14 Rue de Palmyre, Sour Jdid / Bourgogne, Casablanca 20250, Morocco',
     bookingUrl: 'https://www.booking.com/hotel/ma/family-aparthotel.html',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Built specifically around multi-room apartment living in Casablanca’s Bourgogne–Sour Jdid quarter, giving families and small groups home-scale kitchens paired with hotel breakfast and 24-hour reception.',
     neighborhoodOverview: 'Set in a calm residential pocket between Bourgogne and Sour Jdid—walking distance to Hassan II Mosque, local bakeries, pharmacies, and the Corniche waterfront.',
@@ -3385,7 +3385,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private underground parking on-site',
       contact: '+212 522 27 79 13'
     },
-    roomFeatures: ['kitchenette', 'balcony', 'soundproof', 'separate-living-area', 'ac', 'heating'],
+    roomFeatures: ['balcony', 'soundproof', 'living-area'],
     roomTypes: [
       {
         name: 'One-Bedroom Apartment',
@@ -3444,7 +3444,7 @@ export const casablancaSleep: SleepListing[] = [
     description: "A classic 4-star coastal resort hotel perched right on the Val d’Anfa–Aïn Diab Corniche, steps from the Atlantic beach. Features 137 rooms and suites (many with private ocean-view balconies), a large outdoor swimming pool and kids’ pool, three restaurants, a fitness center, and a spa with traditional hammam.",
     pricePerNight: 105,
     lifestyle: 'balanced',
-    amenities: ['Outdoor Resort Pool & Kids Pool', 'Three On-Site Restaurants', 'Spa & Moroccan Hammam', 'Fitness Center', 'Private Beach Access Proximity', 'Free Valet & Self Parking', 'Wifi', 'AC', 'pool', 'beachfront', 'ocean-view', 'spa', 'gym', 'parking', 'airport-transfer', '24h-reception', 'halal'],
+    amenities: ['pool', 'restaurant', 'hammam', 'spa', 'gym', 'private-beach', 'beachfront', 'parking', 'wifi', 'ac', 'airport-transfer', '24h-reception', 'halal', 'heating'],
     googleRating: 4.1,
     googleReviewCount: 2450,
     tripadvisorRating: 4.0,
@@ -3484,7 +3484,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/club-val-d-anfa.html" },
     address: "Angle Boulevard de l’Océan Atlantique et Boulevard de la Corniche, Val d’Anfa, Casablanca 20050, Morocco",
     bookingUrl: 'https://www.valdanfa.com',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: "One of Casablanca’s signature Corniche resort hotels, pairing Moroccan hospitality and landscaped garden grounds with direct access to the Val d’Anfa oceanfront.",
     neighborhoodOverview: "Located in upscale Val d’Anfa along the Atlantic Corniche—a 1-minute walk to Ain Diab Beach and minutes from Anfaplace Mall and Morocco Mall.",
@@ -3506,7 +3506,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free private & valet parking on-site',
       contact: '+212 522 79 70 70'
     },
-    roomFeatures: ['balcony', 'sea-view', 'ac', 'heating'],
+    roomFeatures: ['balcony', 'sea-view'],
     roomTypes: [
       {
         name: 'Standard Garden / Pool View Room',
@@ -3573,7 +3573,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'Casablanca’s highest-reviewed budget transit hotel, built directly into the Tachfine Center complex just steps from Casa Voyageurs railway station. Offers bright, modern air-conditioned rooms, an on-site restaurant and cafe, 24-hour front desk, and seamless rail connections to Mohammed V Airport, Marrakech, Rabat, and Tangier.',
     pricePerNight: 55,
     lifestyle: 'lean',
-    amenities: ['Steps from Casa Voyageurs Station', 'Connected to Tachfine Mall', 'On-Site Restaurant & Cafe', '24-Hour Front Desk', 'Free Parking Nearby', 'Elevator', 'Wifi', 'AC', 'parking', '24h-reception', 'workspace', 'halal'],
+    amenities: ['restaurant', '24h-reception', 'parking', 'elevator', 'wifi', 'ac', 'workspace', 'halal', 'heating'],
     googleRating: 4.2,
     googleReviewCount: 2431,
     tripadvisorRating: 4.0,
@@ -3613,7 +3613,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/relax-casa-voyageurs.html" },
     address: 'Centre Commercial Tachfine, Angle Boulevard Ibn Tachfine et Boulevard El Ouahid, Roches Noires, Casablanca 20300, Morocco',
     bookingUrl: 'https://www.relaxhotel.ma',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Opened as part of the modern Tachfine Center mixed-use hub in Roches Noires, Relax Hotel delivers clean, consistent 3-star value tailored to rail and airport transit travelers.',
     neighborhoodOverview: 'Located in Roches Noires right at the Casa Voyageurs train and tram hub, with immediate access to Tachfine Mall’s supermarket, food court, cafes, and ATMs.',
@@ -3635,7 +3635,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Free public/mall parking nearby',
       contact: '+212 522 63 32 21'
     },
-    roomFeatures: ['soundproof', 'workspace', 'ac', 'heating'],
+    roomFeatures: ['soundproof', 'workspace'],
     roomTypes: [
       {
         name: 'Standard Double Room',
@@ -3702,7 +3702,7 @@ export const casablancaSleep: SleepListing[] = [
     description: 'A charming, historic budget hotel housed in a restored colonial-era building right inside the Old Medina at Place Ahmed El Bidaoui. Offers 32 private rooms and 5 suites with en-suite bathrooms, traditional Moroccan salon lounges, and a panoramic rooftop terrace overlooking the Medina, port, and Hassan II Mosque.',
     pricePerNight: 42,
     lifestyle: 'lean',
-    amenities: ['Panoramic Rooftop Terrace', 'Historic Colonial Architecture', 'Complimentary Moroccan Breakfast', '24-Hour Front Desk', 'En-Suite Private Rooms', 'Wifi', 'AC', 'airport-transfer', '24h-reception', 'halal'],
+    amenities: ['rooftop', 'breakfast', '24h-reception', 'ensuite', 'wifi', 'ac', 'airport-transfer', 'halal', 'heating'],
     googleRating: 3.9,
     googleReviewCount: 350,
     tripadvisorRating: 3.5,
@@ -3742,7 +3742,7 @@ export const casablancaSleep: SleepListing[] = [
     affiliateLinks: { bookingCom: "https://www.booking.com/hotel/ma/central.html" },
     address: '20 Place Ahmed El Bidaoui, Ancienne Médina, Casablanca 20000, Morocco',
     bookingUrl: 'https://www.hotelcentralcasa.com',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'One of Casablanca’s oldest surviving Medina hotels, renovated to preserve its carved Moroccan reception salons and vintage stairwell while providing private en-suite rooms and a panoramic rooftop.',
     neighborhoodOverview: 'Situated right on Place Ahmed El Bidaoui inside the eastern edge of Ancienne Médina—steps from historic La Sqala fortress, Rick’s Café, and Casa Port train station.',
@@ -3764,7 +3764,7 @@ export const casablancaSleep: SleepListing[] = [
       parking: 'Public parking nearby (paid)',
       contact: '+212 661 16 28 26'
     },
-    roomFeatures: ['ac', 'heating', 'courtyard-view'],
+    roomFeatures: ['courtyard-view', 'terrace'],
     roomTypes: [
       {
         name: 'Standard Single / Double Room',

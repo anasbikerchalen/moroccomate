@@ -809,7 +809,7 @@ export const HomeSearchBar: React.FC<HomeSearchBarProps> = ({
                 {/* Compact Coming Soon Cities Group */}
                 <div className="px-4 py-2 bg-[#FAF7F2] border-b border-[#EFE7DA] text-[11px] font-medium text-[#615B52]">
                   {t('home.moreCitiesSoonLabel', {
-                    defaultValue: 'More cities coming soon — tap any city to browse restaurants',
+                    defaultValue: 'More cities coming soon — tap any city to browse places to eat',
                   })}
                 </div>
                 <div className="px-3.5 py-2.5 flex flex-wrap gap-2 bg-[#FFFDF9]">

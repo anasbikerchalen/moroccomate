@@ -15,11 +15,11 @@
  * - groupTypes:       'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
  * - safetyLevel:      1 | 2 | 3 | 4 | 5
  * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
- * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'sauna' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'nightclub' | 'gym' | 'tennis' | 'yoga' | 'surf' | 'water-park' | 'kids-club' | 'all-inclusive' | 'beachfront' | 'private-beach' | 'swim-up-rooms' | 'parking' | 'kitchen' | 'kitchenette' | 'shared-kitchen' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
  * - dietaryOptions:   'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
  * - coupleIdPolicy:   'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
- * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
- * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
+ * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access' | 'rooftop-access' | 'elevator-access' | 'shared-bathrooms' | 'bunk-beds' | 'lockers' | 'privacy-curtains' | 'seating-area' | 'living-area' | 'minibar' | 'safe' | 'tv'
+ * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Portuguese' | 'Berber / Tamazight'
  * - archetypeAffinity:'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury'
  *
  * FIT CHECK & STAY PAGE CONSISTENCY RULES:
@@ -201,7 +201,7 @@ import type { SleepListing } from '../types'
  *
  *   // ═══════════════════════════════════════════════════
  *
- *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'sauna' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'nightclub' | 'gym' | 'tennis' | 'yoga' | 'surf' | 'water-park' | 'kids-club' | 'all-inclusive' | 'beachfront' | 'private-beach' | 'swim-up-rooms' | 'parking' | 'kitchen' | 'kitchenette' | 'shared-kitchen' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
  *   amenities: ['wifi', 'pool', 'heated-pool', 'ac', 'breakfast', 'rooftop', 'ensuite', 'restaurant', 'gym', 'airport-transfer', 'workspace', '24h-reception'],
  *   tip: '[Short insider tip]',
  *   vibeTags: ['Authentic', 'Quiet', 'Modern'], // Include Hammam, Spa, Garden if applicable
@@ -242,7 +242,7 @@ import type { SleepListing } from '../types'
  *   // ROOM FEATURES & TYPES
  *   // ═══════════════════════════════════════════════════
  *
- *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
+ *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access' | 'rooftop-access' | 'elevator-access' | 'shared-bathrooms' | 'bunk-beds' | 'lockers' | 'privacy-curtains' | 'seating-area' | 'living-area' | 'minibar' | 'safe' | 'tv'
  *   roomFeatures: ['soundproof', 'workspace', 'courtyard-view'],
  *   roomTypes: [
  *     {
@@ -300,7 +300,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "This five-star resort features direct private beach access to the famous golden sands of Saïdia along the sparkling Mediterranean Sea. Guests can enjoy classic all-inclusive luxury with multiple pools, spa, and beachfront dining.",
     pricePerNight: 350,
     lifestyle: "premium",
-    amenities: ["Private Beach Access", "Three Outdoor Pools", "Full-Service Spa", "All-Inclusive Dining"],
+    amenities: ['private-beach', 'beachfront', 'pool', 'spa', 'restaurant', 'all-inclusive', 'ac', 'heating', 'ensuite'],
     googleRating: 4.2,
     googleReviewCount: 2100,
     tripadvisorRating: 4.0,
@@ -339,7 +339,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Radisson+Blu+Resort+Saidia+Beach",
     address: "Station Balnéaire Saïdia, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Radisson Blu Resort Saïdia Beach anchors the modern resort strip, bringing international all-inclusive standards to Morocco’s Mediterranean coast.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -362,7 +362,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free secure on-site parking",
       contact: "+212 536 000 001",
     },
-    roomFeatures: ["sea-view-available", "private-balcony", "ac", "heating", "shower-ensuite", "elevator-access"],
+    roomFeatures: ['sea-view', 'balcony', 'elevator-access'],
     roomTypes: [
       {
               name: "Standard Room",
@@ -430,7 +430,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "Situated on a stunning 14-kilometer stretch of sand, this upscale beachfront resort offers a dynamic family atmosphere, activities, multiple pools, and Mediterranean dining.",
     pricePerNight: 280,
     lifestyle: "premium",
-    amenities: ["Direct Beach Access", "Five Swimming Pools", "Kids Club", "All-Inclusive Packages"],
+    amenities: ['beachfront', 'pool', 'kids-club', 'all-inclusive', 'ac', 'heating', 'ensuite'],
     googleRating: 4.1,
     googleReviewCount: 2390,
     tripadvisorRating: 4.0,
@@ -469,7 +469,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Iberostar+Waves+Saidia",
     address: "Station Balnéaire Saïdia, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Iberostar Waves Saïdia is designed around active family holidays, with pools, kids programming, and easy beachfront dining.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -492,7 +492,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free secure on-site parking",
       contact: "+212 536 000 002",
     },
-    roomFeatures: ["sea-view-available", "family-room", "ac", "heating", "shower-ensuite", "elevator-access"],
+    roomFeatures: ['sea-view', 'elevator-access'],
     roomTypes: [
       {
               name: "Double Room",
@@ -560,7 +560,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A luxury all-inclusive resort offering a tranquil romantic escape on the Mediterranean, with gardens, wellness spa, swim-up bar, and direct beach access.",
     pricePerNight: 290,
     lifestyle: "premium",
-    amenities: ["Direct Beach Access", "Spacious Outdoor Pools", "Moroccan Hammam & Spa", "Swim-up Bar"],
+    amenities: ['beachfront', 'pool', 'spa', 'hammam', 'swim-up-rooms', 'bar', 'ac', 'heating', 'ensuite'],
     googleRating: 4.0,
     googleReviewCount: 1400,
     tripadvisorRating: 4.0,
@@ -599,7 +599,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Be+Live+Collection+Saidia",
     address: "Station Balnéaire Saïdia, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Be Live Collection Saïdia was built as a Mediterranean all-inclusive escape combining beach access, spa rituals, and resort gardens.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -622,7 +622,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free secure on-site parking",
       contact: "+212 536 000 003",
     },
-    roomFeatures: ["garden-view", "pool-view", "ac", "heating", "shower-ensuite", "elevator-access"],
+    roomFeatures: ['garden-view', 'pool-view', 'elevator-access'],
     roomTypes: [
       {
               name: "Standard Room",
@@ -690,7 +690,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A family-focused resort combining garden beauty with marina proximity, modern rooms, pools, kids play areas, and beach shuttle service.",
     pricePerNight: 220,
     lifestyle: "balanced",
-    amenities: ["Two Outdoor Pools", "Saidia Marina Proximity", "Kids Play Area", "Beach Shuttle Service"],
+    amenities: ['pool', 'kids-club', 'ac', 'heating', 'ensuite'],
     googleRating: 3.8,
     googleReviewCount: 960,
     tripadvisorRating: 3.5,
@@ -729,7 +729,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Radisson+Blu+Resort+Saidia+Garden",
     address: "Saïdia Marina, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Radisson Blu Resort Saïdia Garden offers a softer garden-based alternative to the beachfront resorts, with marina access and family facilities.",
     neighborhoodOverview: "Saïdia Marina is a modern resort district with yachts, serviced residences, restaurants, gated apartment communities, and quick access to the main beach by shuttle, bike, or short drive.",
@@ -752,7 +752,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free or secure residence parking",
       contact: "+212 536 000 004",
     },
-    roomFeatures: ["garden-view", "family-room", "ac", "heating", "shower-ensuite", "elevator-access"],
+    roomFeatures: ['garden-view', 'elevator-access'],
     roomTypes: [
       {
               name: "Garden Room",
@@ -820,7 +820,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "Luxury serviced residences near the marina and beachfront, offering a private home feel with five-star resort-style amenities, pool access, and private dining.",
     pricePerNight: 180,
     lifestyle: "balanced",
-    amenities: ["Beachfront Access", "Fully Equipped Kitchens", "Outdoor Pool Access", "Private Beach Area"],
+    amenities: ['beachfront', 'kitchen', 'pool', 'private-beach', 'ac', 'heating'],
     googleRating: 4.1,
     googleReviewCount: 1390,
     tripadvisorRating: 4.0,
@@ -859,7 +859,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Radisson+Blu+Residences+Saidia",
     address: "Saïdia Marina, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Radisson Blu Residences were created for families and longer-stay travelers who want apartment independence with resort backing.",
     neighborhoodOverview: "Saïdia Marina is a modern resort district with yachts, serviced residences, restaurants, gated apartment communities, and quick access to the main beach by shuttle, bike, or short drive.",
@@ -882,7 +882,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free or secure residence parking",
       contact: "+212 536 000 005",
     },
-    roomFeatures: ["kitchen", "marina-view-available", "balcony", "ac", "heating", "elevator-access"],
+    roomFeatures: ['sea-view', 'balcony', 'elevator-access'],
     roomTypes: [
       {
               name: "One-Bedroom Residence",
@@ -950,7 +950,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A classic Mediterranean resort with private beachfront, grand outdoor pool, Andalusian-Moroccan architecture, and local dining.",
     pricePerNight: 220,
     lifestyle: "balanced",
-    amenities: ["Private Beach Access", "Grand Outdoor Pool", "Andalusian Architecture", "On-site Fitness Center"],
+    amenities: ['private-beach', 'beachfront', 'pool', 'gym', 'ac', 'heating', 'ensuite'],
     googleRating: 3.4,
     googleReviewCount: 330,
     tripadvisorRating: 3.5,
@@ -989,7 +989,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Oasis+Saidia+Palace+Blue+Pearl",
     address: "Beachfront, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Oasis Saïdia Palace & Blue Pearl reflects the early generation of grand Mediterranean resort architecture along Saïdia’s coast.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -1012,7 +1012,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free secure on-site parking",
       contact: "+212 536 000 006",
     },
-    roomFeatures: ["beach-view-available", "andalusian-decor", "ac", "heating", "elevator-access", "shower-ensuite"],
+    roomFeatures: ['sea-view', 'elevator-access'],
     roomTypes: [
       {
               name: "Classic Room",
@@ -1080,7 +1080,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A modern spacious beachfront hotel and apartment complex for family seaside escapes, with clean grounds, children’s play areas, and secure environment.",
     pricePerNight: 150,
     lifestyle: "balanced",
-    amenities: ["Front-Row Beach Access", "Spacious Family Apartments", "Children's Playgrounds", "Outdoor Sports Fields"],
+    amenities: ['beachfront', 'spa', 'kids-club', 'ac', 'heating', 'kitchenette'],
     googleRating: 4.4,
     googleReviewCount: 450,
     tripadvisorRating: 4.5,
@@ -1119,7 +1119,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Zephyr+Saidia",
     address: "Beachfront, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Zephyr Saïdia was designed around apartment-style family holidays, giving guests space, play areas, and easy beach pathways.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -1142,7 +1142,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free secure on-site parking",
       contact: "+212 536 000 007",
     },
-    roomFeatures: ["family-apartment", "beach-path-access", "ac", "heating", "elevator-access", "kitchenette-available"],
+    roomFeatures: ['elevator-access'],
     roomTypes: [
       {
               name: "Studio Apartment",
@@ -1210,7 +1210,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A clean aparthotel minutes from the main beach promenade and local shops, with accommodating staff and private apartment-style comfort.",
     pricePerNight: 110,
     lifestyle: "balanced",
-    amenities: ["Beach Promenade Proximity", "Modern Equipped Kitchens", "High-Speed Wi-Fi", "Excellent Guest Service"],
+    amenities: ['beachfront', 'kitchen', 'wifi', 'ac', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 150,
     tripadvisorRating: 4.0,
@@ -1249,7 +1249,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Bella+Address+Apart+Hotel+Saidia",
     address: "City Center, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Bella Address Apart Hotel caters to travelers who want hotel support with the privacy and kitchen comfort of an apartment.",
     neighborhoodOverview: "Saïdia City Center is more local and practical, with shops, cafés, simple guesthouses, local seafood spots, and taxi access to the beach, marina, and nearby nature areas.",
@@ -1272,7 +1272,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Nearby street or residence parking",
       contact: "+212 536 000 008",
     },
-    roomFeatures: ["kitchen", "high-speed-wifi", "balcony-available", "ac", "heating", "elevator-access"],
+    roomFeatures: ['balcony', 'elevator-access'],
     roomTypes: [
       {
               name: "Studio Apartment",
@@ -1336,7 +1336,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A charming intimate boutique stay five minutes from the beach and central attractions, with soundproof rooms, private balconies, and personal atmosphere.",
     pricePerNight: 75,
     lifestyle: "lean",
-    amenities: ["Close to Beach", "Balcony with City Views", "Soundproof Guest Rooms", "Equipped Kitchen Facilities"],
+    amenities: ['beachfront', 'kitchen', 'ac', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 180,
     tripadvisorRating: 4.0,
@@ -1375,7 +1375,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Hotel+Everest+Saidia",
     address: "City Center, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Hotel Everest offers a small, personal alternative to the large resorts, focused on clean rooms, balconies, and quick beach access.",
     neighborhoodOverview: "Saïdia City Center is more local and practical, with shops, cafés, simple guesthouses, local seafood spots, and taxi access to the beach, marina, and nearby nature areas.",
@@ -1398,7 +1398,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free on-site or nearby parking",
       contact: "+212 536 000 009",
     },
-    roomFeatures: ["soundproof", "private-balcony", "city-view", "ac", "heating", "kitchen-access"],
+    roomFeatures: ['soundproof', 'balcony', 'city-view'],
     roomTypes: [
       {
               name: "Balcony Room",
@@ -1462,7 +1462,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A traditional guesthouse offering an authentic Moroccan home experience near town center, with warm hospitality and home-cooked terrace breakfasts.",
     pricePerNight: 85,
     lifestyle: "balanced",
-    amenities: ["Authentic Moroccan Decor", "Sun Terrace", "Home-Cooked Breakfast", "Airport Shuttle Service", "airport-transfer"],
+    amenities: ['breakfast', 'airport-transfer', 'ac', 'heating', 'ensuite'],
     googleRating: 4.4,
     googleReviewCount: 190,
     tripadvisorRating: 4.0,
@@ -1499,7 +1499,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Maison+d%27Hote+a+Saidia",
     address: "City Center, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Maison d’Hôte à Saïdia is a family guesthouse built around Moroccan home cooking, local hospitality, and a quiet alternative to resort stays.",
     neighborhoodOverview: "Saïdia City Center is more local and practical, with shops, cafés, simple guesthouses, local seafood spots, and taxi access to the beach, marina, and nearby nature areas.",
@@ -1522,7 +1522,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free on-site or nearby parking",
       contact: "+212 536 000 010",
     },
-    roomFeatures: ["authentic-decor", "sun-terrace", "ac", "heating", "shower-ensuite", "home-cooked-dinner"],
+    roomFeatures: ['terrace'],
     roomTypes: [
       {
               name: "Double Room",
@@ -1590,7 +1590,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A spacious Mediterranean-style aparthotel near the marina and central beach, with equipped family apartments, large pool, and secure gated atmosphere.",
     pricePerNight: 130,
     lifestyle: "balanced",
-    amenities: ["Large Swimming Pool", "Saidia Marina Proximity", "Fully Equipped Kitchens", "Poolside Bar"],
+    amenities: ['pool', 'kitchen', 'bar', 'ac', 'heating'],
     googleRating: 4.0,
     googleReviewCount: 230,
     tripadvisorRating: 3.5,
@@ -1629,7 +1629,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=La+Perle+Orientale+Saidia",
     address: "Saïdia Marina, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "La Perle Orientale was developed as a gated marina residence for families and groups seeking apartment independence and shared pool access.",
     neighborhoodOverview: "Saïdia Marina is a modern resort district with yachts, serviced residences, restaurants, gated apartment communities, and quick access to the main beach by shuttle, bike, or short drive.",
@@ -1652,7 +1652,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free or secure residence parking",
       contact: "+212 536 000 011",
     },
-    roomFeatures: ["fully-equipped-kitchen", "pool-access", "garden-access", "ac", "heating", "elevator-access"],
+    roomFeatures: ['garden-view', 'elevator-access'],
     roomTypes: [
       {
               name: "One-Bedroom Apartment",
@@ -1720,7 +1720,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A beachfront residence with spacious apartments, direct sea views, mountain backdrops, year-round pool, and 24-hour security.",
     pricePerNight: 120,
     lifestyle: "balanced",
-    amenities: ["Direct Beachfront Access", "Year-round Swimming Pool", "Panoramic Mountain Views", "24-Hour Security"],
+    amenities: ['beachfront', 'pool', 'kitchenette', 'ac', 'heating'],
     googleRating: 4.3,
     googleReviewCount: 350,
     tripadvisorRating: 4.0,
@@ -1759,7 +1759,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Residence+Riad+Saidia",
     address: "Beachfront, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Residence Riad Saïdia offers independent beachfront apartment stays with security, sea views, and family-friendly pool access.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -1782,7 +1782,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Nearby street or residence parking",
       contact: "+212 536 000 012",
     },
-    roomFeatures: ["sea-view", "mountain-view", "kitchenette", "ac", "heating", "elevator-access"],
+    roomFeatures: ['sea-view', 'mountain-view', 'elevator-access'],
     roomTypes: [
       {
               name: "Sea View Apartment",
@@ -1850,7 +1850,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A high-end private residence in a gated luxury community in the Marina, with modern apartments, pool views, premium electronics, and landscaping.",
     pricePerNight: 140,
     lifestyle: "balanced",
-    amenities: ["Gated Community Security", "Multiple Shared Pools", "High-Definition IPTV & Wi-Fi", "Modern Kitchen Appliances"],
+    amenities: ['pool', 'wifi', 'kitchen', 'ac', 'heating'],
     googleRating: 4.6,
     googleReviewCount: 80,
     tripadvisorRating: 4.5,
@@ -1889,7 +1889,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Residence+Tamaris+Luxury+Apartment+Saidia",
     address: "Résidence Tamaris, Saïdia Marina, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Residence Tamaris caters to modern self-catering guests who want gated security, pools, IPTV, and marina dining nearby.",
     neighborhoodOverview: "Saïdia Marina is a modern resort district with yachts, serviced residences, restaurants, gated apartment communities, and quick access to the main beach by shuttle, bike, or short drive.",
@@ -1912,7 +1912,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Nearby street or residence parking",
       contact: "+212 536 000 013",
     },
-    roomFeatures: ["modern-kitchen", "iptv", "pool-view", "ac", "heating", "elevator-access"],
+    roomFeatures: ['tv', 'pool-view', 'elevator-access'],
     roomTypes: [
       {
               name: "Luxury Apartment",
@@ -1980,7 +1980,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A clean two-bedroom apartment close to marina docks, with shared pool, private terrace, and a responsive host.",
     pricePerNight: 95,
     lifestyle: "balanced",
-    amenities: ["Saidia Marina Access", "Shared Swimming Pool", "Private Balcony & Terrace", "Highly Rated Host Service"],
+    amenities: ['pool', 'kitchen', 'ac', 'heating'],
     googleRating: 4.7,
     googleReviewCount: 30,
     tripadvisorRating: 4.5,
@@ -2019,7 +2019,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Chez+Younes+Appartement+Marina+Saidia+Ap8",
     address: "Saïdia Marina, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Chez Younès is a host-managed marina apartment designed for guests who want personal guidance and a secure self-catering stay.",
     neighborhoodOverview: "Saïdia Marina is a modern resort district with yachts, serviced residences, restaurants, gated apartment communities, and quick access to the main beach by shuttle, bike, or short drive.",
@@ -2042,7 +2042,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Nearby street or residence parking",
       contact: "+212 536 000 014",
     },
-    roomFeatures: ["private-terrace", "balcony", "kitchen", "ac", "heating", "pool-access"],
+    roomFeatures: ['terrace', 'balcony'],
     roomTypes: [
       {
               name: "Two-Bedroom Apartment",
@@ -2103,7 +2103,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "An apartment-style stay steps from the sand with sea views, spacious rooms, modern finishes, and fully equipped amenities for independent travelers.",
     pricePerNight: 90,
     lifestyle: "balanced",
-    amenities: ["Direct Beach Access", "Spacious Oceanview Balcony", "Washing Machine & Kitchen", "Modern Streaming Services"],
+    amenities: ['beachfront', 'spa', 'kitchen', 'laundry', 'ac', 'heating'],
     googleRating: 4.4,
     googleReviewCount: 40,
     tripadvisorRating: 4.0,
@@ -2142,7 +2142,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Saidia+Residence+A",
     address: "Beachfront, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Saidia Residence A was built for independent beach stays, giving guests a balcony, kitchen, and direct promenade access.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -2165,7 +2165,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Nearby street or residence parking",
       contact: "+212 536 000 015",
     },
-    roomFeatures: ["oceanview-balcony", "full-kitchen", "washing-machine", "ac", "heating", "elevator-access"],
+    roomFeatures: ['sea-view', 'balcony', 'elevator-access'],
     roomTypes: [
       {
               name: "Oceanview Apartment",
@@ -2226,7 +2226,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "Located near the Moulouya nature reserve, this relaxed stay offers a tranquil escape from resort crowds with apartments, seasonal pool, and garden views.",
     pricePerNight: 75,
     lifestyle: "lean",
-    amenities: ["Seasonal Swimming Pool", "Nature Reserve Proximity", "Spacious Apartments", "Quiet Garden Grounds"],
+    amenities: ['pool', 'spa', 'garden', 'kitchenette', 'ac', 'heating'],
     googleRating: 4.0,
     googleReviewCount: 90,
     tripadvisorRating: 3.5,
@@ -2265,7 +2265,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Les+Jardins+De+La+Moulouya+Saidia",
     address: "Near Moulouya River, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Les Jardins De La Moulouya was developed as a quieter apartment base for travelers interested in gardens and the Moulouya reserve.",
     neighborhoodOverview: "The Moulouya side is quieter and nature-oriented, with garden apartments, seasonal pools, and access to river-mouth birdwatching away from the main resort crowds.",
@@ -2288,7 +2288,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Nearby street or residence parking",
       contact: "+212 536 000 016",
     },
-    roomFeatures: ["garden-view", "apartment-layout", "kitchenette", "ac", "heating", "rooftop-access"],
+    roomFeatures: ['garden-view', 'living-area', 'rooftop-access'],
     roomTypes: [
       {
               name: "Garden Apartment",
@@ -2352,7 +2352,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A renovated beachside riad with lateral sea views, immediate public beach access, authentic styling, room service, and a cozy coffee shop.",
     pricePerNight: 78,
     lifestyle: "lean",
-    amenities: ["Beachfront Proximity", "Halal Breakfast Available", "On-site Coffee Shop", "Authentic Moroccan Styling", "halal"],
+    amenities: ['beachfront', 'breakfast', 'halal', 'ac', 'heating'],
     googleRating: 4.3,
     googleReviewCount: 110,
     tripadvisorRating: 4.0,
@@ -2391,7 +2391,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Riad+Sultana+Saidia",
     address: "Beachfront, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Riad Sultana offers a small, Moroccan-styled alternative to large resorts, focused on beach access and simple hospitality.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -2414,7 +2414,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free on-site or nearby parking",
       contact: "+212 536 000 017",
     },
-    roomFeatures: ["sea-facing-room", "private-patio-available", "authentic-styling", "ac", "heating", "rooftop-access"],
+    roomFeatures: ['sea-view', 'patio-access', 'rooftop-access'],
     roomTypes: [
       {
               name: "Standard Room",
@@ -2482,7 +2482,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A traditional cozy riad in a quiet neighborhood a short drive from the beach, with courtyard garden, restaurant, and personalized boutique atmosphere.",
     pricePerNight: 68,
     lifestyle: "lean",
-    amenities: ["Courtyard Garden", "On-site Restaurant", "Authentic Moroccan Architecture", "Pet-Friendly Policy"],
+    amenities: ['garden', 'restaurant', 'pet-friendly', 'ac', 'heating', 'ensuite'],
     googleRating: 4.2,
     googleReviewCount: 50,
     tripadvisorRating: 4.0,
@@ -2521,7 +2521,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Riad+Koutoubia+Saidia",
     address: "City Center, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Riad Koutoubia was created as a small traditional guesthouse for travelers who prefer a quiet local base over large beachfront resorts.",
     neighborhoodOverview: "Saïdia City Center is more local and practical, with shops, cafés, simple guesthouses, local seafood spots, and taxi access to the beach, marina, and nearby nature areas.",
@@ -2544,7 +2544,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free on-site or nearby parking",
       contact: "+212 536 000 018",
     },
-    roomFeatures: ["courtyard-garden", "authentic-architecture", "ac", "heating", "rooftop-access", "shower-ensuite"],
+    roomFeatures: ['garden-view', 'rooftop-access'],
     roomTypes: [
       {
               name: "Double Room",
@@ -2608,7 +2608,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A peaceful guesthouse less than a kilometer from the public beach, with traditional elements, a sun terrace, and relaxed atmosphere for unplugging.",
     pricePerNight: 85,
     lifestyle: "balanced",
-    amenities: ["Close to Public Beach", "Quiet Sun Terrace", "Traditional Lounge", "Easy Street Parking"],
+    amenities: ['beachfront', 'bar', 'parking', 'ac', 'heating', 'ensuite'],
     googleRating: 4.1,
     googleReviewCount: 60,
     tripadvisorRating: 3.5,
@@ -2647,7 +2647,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Riad+Saidia",
     address: "Beachfront Area, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Riad Saidia provides a relaxed guesthouse alternative near the public beach for travelers who want quiet and local café access.",
     neighborhoodOverview: "Saïdia beachfront is Morocco’s Mediterranean resort strip, known for long golden sand, summer beach clubs, family resorts, water sports, and a relaxed seaside promenade atmosphere.",
@@ -2670,7 +2670,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Free on-site or nearby parking",
       contact: "+212 536 000 019",
     },
-    roomFeatures: ["sun-terrace", "traditional-lounge", "street-parking", "ac", "heating", "shower-ensuite"],
+    roomFeatures: ['terrace', 'seating-area'],
     roomTypes: [
       {
               name: "Double Room",
@@ -2738,7 +2738,7 @@ export const saidiaSleep: SleepListing[] = [
     description: "A spacious modern self-catering apartment a short drive from the historic kasbah and water park, with privacy, modern furnishings, and comfortable living spaces.",
     pricePerNight: 85,
     lifestyle: "balanced",
-    amenities: ["Spacious Living Area", "Kasbah Fortress Proximity", "High-Speed Wi-Fi", "Full Kitchen Appliances"],
+    amenities: ['spa', 'wifi', 'kitchen', 'ac', 'heating'],
     googleRating: 4.0,
     googleReviewCount: 45,
     tripadvisorRating: 3.5,
@@ -2777,7 +2777,7 @@ export const saidiaSleep: SleepListing[] = [
     availabilityText: "Available tonight",
     googleMapsUrl: "https://maps.google.com/?q=Appartement+Mediterranee+Saidia",
     address: "City Center, Saïdia 63600, Morocco",
-    paymentMethods: ["card", "cash"],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ["Arabic", "French", "English"],
     customStory: "Appartement Mediterranee Saidia is built for independent stays, giving guests kitchen, living space, and easy taxi access to local sights.",
     neighborhoodOverview: "Saïdia City Center is more local and practical, with shops, cafés, simple guesthouses, local seafood spots, and taxi access to the beach, marina, and nearby nature areas.",
@@ -2800,7 +2800,7 @@ export const saidiaSleep: SleepListing[] = [
       parking: "Nearby street or residence parking",
       contact: "+212 536 000 020",
     },
-    roomFeatures: ["full-kitchen", "spacious-living-area", "high-speed-wifi", "ac", "heating", "elevator-access"],
+    roomFeatures: ['living-area', 'elevator-access'],
     roomTypes: [
       {
               name: "Entire Apartment",

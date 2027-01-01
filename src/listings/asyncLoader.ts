@@ -3,7 +3,7 @@ import { isListingHiddenOrUnverified } from './utils';
 
 const CITY_HIERARCHY: Record<string, string[]> = {
   marrakech: ['ourika', 'ouzoud', 'imlil_toubkal'],
-  agadir: ['taghazout', 'paradise_valley', 'imsouane', 'taroudant_tafraoute'],
+  agadir: ['taghazout', 'paradise_valley', 'imsouane'],
   casablanca: ['el_jadida', 'oualidia'],
   el_jadida: ['oualidia'],
   tangier: ['asilah', 'tetouan_martil'],
@@ -131,3 +131,49 @@ export function prefetchCityListings(city: string, focus?: string | null): void 
     // Ignore speculative prefetch errors
   });
 }
+
+let allSleepCache: any[] | null = null;
+let allSleepInflight: Promise<any[]> | null = null;
+
+/**
+ * Lazily loads, enriches, and deduplicates all Morocco sleep listings across
+ * every city file. Only invoked on demand (e.g., when switching the stay
+ * comparison picker to "All Morocco" or resolving shared ?stays= links).
+ */
+export async function loadAllSleepListings(): Promise<any[]> {
+  if (allSleepCache) return allSleepCache;
+  if (allSleepInflight) return allSleepInflight;
+
+  allSleepInflight = (async () => {
+    const loaders = Object.values(sleepModules);
+    const [{ enrichListingTags }, ...modules] = await Promise.all([
+      import('../data/controllers'),
+      ...loaders.map((fn) => fn().catch(() => ({}))),
+    ]);
+
+    const seen = new Set<string>();
+    const enriched: any[] = [];
+    for (const mod of modules) {
+      const arr = extractArray(mod);
+      for (const item of arr) {
+        if (!item || isListingHiddenOrUnverified(item)) continue;
+        const dedupeKey = String(item.id || item.name || item.title || '');
+        if (dedupeKey && seen.has(dedupeKey)) continue;
+        if (dedupeKey) seen.add(dedupeKey);
+        enriched.push(
+          enrichListingTags({
+            ...item,
+            title: item.title || item.name,
+          })
+        );
+      }
+    }
+
+    allSleepCache = enriched;
+    allSleepInflight = null;
+    return enriched;
+  })();
+
+  return allSleepInflight;
+}
+

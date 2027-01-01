@@ -24,7 +24,7 @@
  * - closedDays:          'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
  * - seatingTypes:        'indoor' | 'outdoor' | 'rooftop' | 'terrace' | 'courtyard' | 'street-side' | 'garden' | 'beachfront'
  * - viewType:            'ocean' | 'sea' | 'beach' | 'garden' | 'street' | 'city' | 'medina' | 'panoramic' | 'pool' | 'mountain' | 'marina' | 'courtyard' | 'rooftop' | 'interior' | 'none'
- * - languagesSpoken:     'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Amazigh'
+ * - languagesSpoken:     'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Japanese' | 'Berber / Amazigh'
  * - alcoholPolicy:       'serves-alcohol' | 'dry'
  * - halalStatus:         'likely-halal-food' | 'halal-certified' | 'unknown' | 'non-halal'
  * - ramadanFriendly:     'serves-lunch' | 'special-ftour' | 'closed'
@@ -923,7 +923,7 @@ export const marrakechEat: EatListing[] = [
       averageWaitMinutes: 10,
       googlePlaceId: "ChIJuX4rVG3urw0RD8i8J7R2B6U",
       nonCopyrightImage: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -1256,7 +1256,7 @@ export const marrakechEat: EatListing[] = [
       averageWaitMinutes: 20,
       googlePlaceId: "ChIJuXAbl2Xurw0R9pfGiHPcnso",
       nonCopyrightImage: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
-      languagesSpoken: ["English", "French", "Arabic/Darija"],
+      languagesSpoken: ["English", "French", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -1609,7 +1609,7 @@ export const marrakechEat: EatListing[] = [
       averageWaitMinutes: 10,
       googlePlaceId: "ChIJlWv0_m3urw0R5D-k0eQZ1xA",
       nonCopyrightImage: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-      languagesSpoken: ["French", "Arabic/Darija", "English"],
+      languagesSpoken: ["French", "Arabic", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -2161,7 +2161,7 @@ export const marrakechEat: EatListing[] = [
         lat: 31.6164,
         lng: -7.9888
       },
-      languagesSpoken: ["English", "Arabic/Darija", "French"],
+      languagesSpoken: ["English", "Arabic", "French"],
       googleMapsUrl: "https://maps.google.com/?q=Cafe+Clock+Marrakech",
       reservationMethod: ["walk-in", "phone"],
       reservationContact: "+212524378367",
@@ -4565,7 +4565,7 @@ export const marrakechEat: EatListing[] = [
       bookingUrl: "https://daryacout.com/reservations",
       website: "https://daryacout.com",
       instagram: "https://instagram.com/daryacoutmarrakech",
-      languagesSpoken: ["French", "Arabic/Darija", "English"],
+      languagesSpoken: ["French", "Arabic", "English"],
       menu: {
         currency: "MAD",
         lastUpdated: "2026-12",
@@ -4886,7 +4886,7 @@ export const marrakechEat: EatListing[] = [
       bookingUrl: "https://www.nobuhotels.com/marrakech/dining/nobu-restaurant/",
       website: "https://noburestaurants.com/marrakech",
       instagram: "https://instagram.com/nobumarrakech",
-      languagesSpoken: ["English", "French", "Arabic/Darija", "Japanese"],
+      languagesSpoken: ["English", "French", "Arabic", "Japanese"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -5200,7 +5200,7 @@ export const marrakechEat: EatListing[] = [
       bookingUrl: "",
       website: "not-available",
       instagram: "not-available",
-      languagesSpoken: ["Arabic/Darija", "French"],
+      languagesSpoken: ["Arabic", "French"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -5465,7 +5465,7 @@ export const marrakechEat: EatListing[] = [
       bookingUrl: "https://mamounia.com/fr/restaurants-bars/le-marocain/",
       website: "https://mamounia.com",
       instagram: "https://instagram.com/lamamouniamarrakech",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -5783,7 +5783,7 @@ export const marrakechEat: EatListing[] = [
       bookingUrl: "https://www.pestanacr7.com/fr/hotel/pestana-cr7-marrakech",
       website: "https://www.pestanacr7.com",
       instagram: "https://instagram.com/pestanacr7marrakech",
-      languagesSpoken: ["English", "French", "Arabic/Darija", "Spanish"],
+      languagesSpoken: ["English", "French", "Arabic", "Spanish"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -6038,7 +6038,7 @@ export const marrakechEat: EatListing[] = [
       bookingUrl: "https://www.mandarinoriental.com/en/marrakech/marrakech/dine/amensi",
       website: "https://www.mandarinoriental.com",
       instagram: "https://instagram.com/mo_marrakech",
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",
@@ -6299,7 +6299,7 @@ export const marrakechEat: EatListing[] = [
       viewType: "garden",
       bestTimeToVisit: "21:00 for dinner and 22:00 live dance show",
       averageWaitMinutes: 15,
-      languagesSpoken: ["French", "English", "Arabic/Darija"],
+      languagesSpoken: ["French", "English", "Arabic"],
       menu: {
         currency: "MAD",
         lastUpdated: "November 2026",

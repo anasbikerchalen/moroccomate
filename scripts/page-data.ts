@@ -55,6 +55,14 @@ import {
 } from '../src/data/tools/toolsData';
 import { TOOLS_UI_I18N } from '../src/data/tools/toolsUiI18n';
 import {
+  STAY_COMPARE_I18N,
+  STAY_COMPARE_LAST_UPDATED,
+} from '../src/data/stayCompare/stayCompareI18n';
+import {
+  COMPARE_CRITERIA_MAP,
+  DEFAULT_CRITERIA_IDS,
+} from '../src/data/stayCompare/stayCompareCatalog';
+import {
   trimIntentSnippet,
   scoreListingForIntent,
   buildIntentIntroAndFaqs,
@@ -273,6 +281,15 @@ export interface IndexablePage {
     toolsHub?: {
       summary: string;
       tools: Array<{ title: string; kicker: string; summary: string; url: string }>;
+    };
+    compareStaysHub?: {
+      subtitle: string;
+      sampleColumns: [string, string];
+      sampleRows: Array<{ label: string; left: string; right: string }>;
+      guideCards: Array<{ kicker: string; title: string; body: string }>;
+      sampleCaption: string;
+      sampleNote: string;
+      guideHeading: string;
     };
     travelTool?: {
       kicker: string;
@@ -1915,11 +1932,82 @@ export function collectToolsPages(): IndexablePage[] {
   return pages;
 }
 
+export function collectCompareStaysPages(): IndexablePage[] {
+  const agadirSleepIdx = getPlaceIndex('agadir', 'sleep');
+  const allAgadir = Array.from(agadirSleepIdx.bySlug.values());
+  const stayA = allAgadir.find((x: any) => x?.id === 'a-sleep-1') || allAgadir[0];
+  const stayB = allAgadir.find((x: any) => x?.id === 'a-sleep-4') || allAgadir[1];
+
+  return SUPPORTED_LANGS.map((lang) => {
+    const copy = STAY_COMPARE_I18N[lang];
+    const sampleRows =
+      stayA && stayB
+        ? DEFAULT_CRITERIA_IDS.map((id) => {
+            const def = COMPARE_CRITERIA_MAP[id];
+            return {
+              label: copy.criteria[id] || id,
+              left: def ? def.format(stayA, lang, copy).display : '—',
+              right: def ? def.format(stayB, lang, copy).display : '—',
+            };
+          })
+        : [];
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: copy.heroH1,
+      description: copy.seoDescription,
+      applicationCategory: 'TravelApplication',
+      operatingSystem: 'Web',
+      url: `${BASE_URL}${localizePath('/compare-stays', lang)}`,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'MAD',
+      },
+    };
+
+    return {
+      path: localizePath('/compare-stays', lang),
+      basePath: '/compare-stays',
+      lang,
+      hasLocalizedRoutes: true,
+      priority: lang === 'en' ? 0.9 : 0.85,
+      lastUpdated: STAY_COMPARE_LAST_UPDATED,
+      title: copy.seoTitle,
+      description: copy.seoDescription,
+      image: DEFAULT_OG_IMAGE,
+      jsonLd,
+      breadcrumbs: [
+        { name: 'Home', item: '/' },
+        { name: copy.navLabel, item: '/compare-stays' },
+      ],
+      faq: copy.faqs,
+      h1: copy.heroH1,
+      meta: {
+        compareStaysHub: {
+          subtitle: copy.heroSubtitle,
+          sampleColumns: [
+            String(stayA?.name || 'Sofitel Agadir Thalassa Sea & Spa'),
+            String(stayB?.name || 'The View Agadir'),
+          ],
+          sampleRows,
+          guideCards: copy.guideCards,
+          sampleCaption: copy.sampleTableCaption,
+          sampleNote: copy.sampleTableNote,
+          guideHeading: copy.guideHeading,
+        },
+      },
+    };
+  });
+}
+
 /** Every indexable page on the website */
 export function collectAllPages(): IndexablePage[] {
   return [
     ...collectStaticPages(),
     ...collectToolsPages(),
+    ...collectCompareStaysPages(),
     ...collectBlogPages(),
     ...collectSearchIntentPages(),
     ...collectPlacePages(),

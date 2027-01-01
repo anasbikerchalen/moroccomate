@@ -51,7 +51,7 @@ function isShopCarryOnFriendly(shop?: ShopListing | null): boolean {
 function acceptsCards(shop?: ShopListing | null): boolean {
   if (!shop || !Array.isArray(shop.paymentMethods)) return false;
   return shop.paymentMethods.some((m) =>
-    ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'card'].includes(String(m).toLowerCase())
+    ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'credit_card', 'cmi', 'card'].includes(String(m).toLowerCase())
   );
 }
 

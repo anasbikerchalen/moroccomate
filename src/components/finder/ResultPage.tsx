@@ -26,6 +26,7 @@ import {
   Filter,
   Search,
   Scale,
+  Columns3,
 } from 'lucide-react';
 import { getListingLiveStatus } from '../../utils/timeEngine';
 import FilterPanel from './modals/FilterPanel';
@@ -97,6 +98,16 @@ import { getListingRating } from '../../listings/utils';
 import { getEatPriceMetrics } from '../../utils/eatPrice';
 import { useShopCompareStore } from '../../state/shopCompareStore';
 import { ShopCompareFloatingBar } from './shop/ShopCompareModal';
+import {
+  getStayNightlyMad,
+  getUnifiedItemRating,
+  isStayCardPaymentAccepted,
+  matchesStayBudgetTier,
+  matchesStayFamilyFriendly,
+  matchesStayHiddenGem,
+  matchesStayWorkspace,
+} from '../../utils/sleepFilterHelpers';
+import { STAY_COMPARE_I18N } from '../../data/stayCompare/stayCompareI18n';
 
 const getHeroImage = (cat: string | null) => {
   if (cat === 'food' || cat === 'eat') return foodHeroBg;
@@ -431,16 +442,85 @@ export default function ResultPage() {
   }, [loadedCityListings, neighborhood, activeCategory, activeSubCategory, sportIntent, nonTouristicAreas, activeSearchIntent]);
 
   const recommendations = useMemo(() => {
-    // Minimum Rating (hard filter) — hides places below the chosen rating,
-    // so the slider in the filter panel actually does what it promises
+    // Minimum Rating (hard filter) — unified across Google, Booking.com, Tripadvisor & generic rating
     const minRating = filters.rating || 0;
     let base = minRating > 0
-      ? realListings.filter(item => ((item as any).googleRating || (item as any).rating || 0) >= minRating)
+      ? realListings.filter((item) => getUnifiedItemRating(item) >= minRating)
       : realListings;
     // Open Now (hard filter): travelers in-country RIGHT NOW need places currently open
     if (filters.isOpenNow) {
       base = base.filter(isItemOpenNow);
     }
+    // Explicit manual filters (hard filter — keeps rendered list in exact sync with FilterPanel "Show X Matches")
+    const isSleepCat = activeCategory === 'sleep';
+    const manualTagMatch = (item: any, targetRaw: string): boolean => {
+      const target = targetRaw.toLowerCase();
+      const pool = [
+        ...(Array.isArray(item.tags) ? item.tags : []),
+        ...(Array.isArray(item.vibeTags) ? item.vibeTags : []),
+        ...(Array.isArray(item.archetypeAffinity) ? item.archetypeAffinity : []),
+        ...(Array.isArray(item.foodStyles) ? item.foodStyles : []),
+        ...(Array.isArray(item.amenities) ? item.amenities : []),
+        ...(Array.isArray(item.experienceTypes) ? item.experienceTypes : []),
+        ...(Array.isArray(item.productCategories) ? item.productCategories : []),
+        item.type,
+        item.category,
+        item.cuisine,
+        item.neighborhood,
+        item.locationSummary,
+      ]
+        .filter(Boolean)
+        .map((val: any) => String(val).toLowerCase());
+      return (
+        pool.some((val) => val === target || val.includes(target)) ||
+        (Boolean(item.description) && String(item.description).toLowerCase().includes(target))
+      );
+    };
+
+    base = base.filter((item: any) => {
+      if (filters.isVegetarian && !item.isVegetarianFriendly) return false;
+      if (filters.isHalal && !item.isHalal) return false;
+      if (filters.servesAlcohol && !item.servesAlcohol) return false;
+      if (filters.hasPool && !item.hasPool) return false;
+      if (filters.hasAC && !item.hasAC) return false;
+      if (filters.isKidFriendly) {
+        const kidOk = isSleepCat
+          ? matchesStayFamilyFriendly(item)
+          : !!(item.isKidFriendly || (Array.isArray(item.vibeTags) && item.vibeTags.some((v: string) => /famil|kid/i.test(v))));
+        if (!kidOk) return false;
+      }
+      if (filters.isWheelchairAccessible && !(item.isWheelchairAccessible || (Array.isArray(item.vibeTags) && item.vibeTags.includes('step-free')))) return false;
+      if (filters.isVerified && !item.isVerified) return false;
+      if (filters.isFixedPrice && item.pricingModel !== 'fixed') return false;
+      if (filters.isNoHassle && !(item.pricingModel === 'fixed' || item.hasNoPressure === true || item.isLocalFavorite === true)) return false;
+      if (filters.isWorkshop && !(item.workshopVisitable === true || manualTagMatch(item, 'workshop'))) return false;
+      if (filters.isLocalFav && !(item.isLocalFavorite === true || manualTagMatch(item, 'local-favorite'))) return false;
+      if (filters.acceptsCards && !(manualTagMatch(item, 'cards-accepted') || isStayCardPaymentAccepted(item))) return false;
+      if (filters.hasShipping && !item.shipping?.available) return false;
+
+      if (Array.isArray(filters.vibes) && filters.vibes.length > 0) {
+        const ok = filters.vibes.every((v: string) => {
+          if (v.startsWith('price-')) {
+            if (isSleepCat) return matchesStayBudgetTier(item, v);
+            if (activeCategory === 'shopping') {
+              const level = String(item.priceLevel || '').toLowerCase();
+              if (v === 'price-budget') return level === 'budget' || manualTagMatch(item, v);
+              if (v === 'price-mid') return level === 'mid-range' || manualTagMatch(item, v);
+              if (v === 'price-premium') return level === 'premium' || level === 'luxury' || manualTagMatch(item, v);
+            }
+            return manualTagMatch(item, v);
+          }
+          if (isSleepCat && v === 'coworking') return matchesStayWorkspace(item);
+          if (isSleepCat && v === 'off-the-beaten-path') return matchesStayHiddenGem(item);
+          if (isSleepCat && v === 'breakfast') return item.hasBreakfast === true || manualTagMatch(item, 'breakfast');
+          if (isSleepCat && v === 'rooftop') return item.hasRooftop === true || manualTagMatch(item, 'rooftop');
+          return manualTagMatch(item, v);
+        });
+        if (!ok) return false;
+      }
+
+      return true;
+    });
     // Shop Domain (hard filter): separate Artisan & Souks from Everyday Essentials
     if (activeCategory === 'shopping' && (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials')) {
       base = base.filter((item) => getShopDomain(item) === filters.shopDomain);
@@ -512,7 +592,7 @@ export default function ResultPage() {
         const methods = Array.isArray((item as any).paymentMethods) ? (item as any).paymentMethods : [];
         const hasCard =
           methods.some((m: string) =>
-            ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'card'].includes(String(m).toLowerCase())
+            ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'credit_card', 'cmi', 'card'].includes(String(m).toLowerCase())
           ) ||
           (Array.isArray(item.tags) && item.tags.some((t: string) => String(t).toLowerCase() === 'cards-accepted'));
         if (hasCard) matchScore++;
@@ -918,17 +998,27 @@ export default function ResultPage() {
         return b.sortedScore - a.sortedScore;
       });
     } else if (sortBy === 'rating') {
-      return [...scoredWithDistance].sort((a, b) => ((b as any).googleRating || (b as any).rating || 0) - ((a as any).googleRating || (a as any).rating || 0));
+      return [...scoredWithDistance].sort((a, b) => getUnifiedItemRating(b) - getUnifiedItemRating(a));
     } else if (sortBy === 'verified') {
       return [...scoredWithDistance].sort((a, b) => ((b as any).isVerified ? 1 : 0) - ((a as any).isVerified ? 1 : 0));
     } else if (sortBy === 'price_low') {
       return [...scoredWithDistance].sort((a: any, b: any) => {
+        if (activeCategory === 'sleep') {
+          const mA = getStayNightlyMad(a) || Number.MAX_SAFE_INTEGER;
+          const mB = getStayNightlyMad(b) || Number.MAX_SAFE_INTEGER;
+          return mA - mB;
+        }
         const pA = a.priceMultiplier !== undefined ? priceRank(a.priceMultiplier) : priceRank(a.priceLevel);
         const pB = b.priceMultiplier !== undefined ? priceRank(b.priceMultiplier) : priceRank(b.priceLevel);
         return pA - pB;
       });
     } else if (sortBy === 'price_high') {
       return [...scoredWithDistance].sort((a: any, b: any) => {
+        if (activeCategory === 'sleep') {
+          const mA = getStayNightlyMad(a);
+          const mB = getStayNightlyMad(b);
+          return mB - mA;
+        }
         const pA = a.priceMultiplier !== undefined ? priceRank(a.priceMultiplier) : priceRank(a.priceLevel);
         const pB = b.priceMultiplier !== undefined ? priceRank(b.priceMultiplier) : priceRank(b.priceLevel);
         return pB - pA;
@@ -1119,10 +1209,18 @@ export default function ResultPage() {
     if (filters.isOpenNow) pills.push({ key: 'isOpenNow', label: `🕐 ${t('results.filterChips.openNow', { defaultValue: 'Open Now' })}`, onRemove: () => setFilter('isOpenNow', false) });
     if (filters.rating > 0) pills.push({ key: 'rating', label: `⭐ ${filters.rating}★+`, onRemove: () => setFilter('rating', 0) });
     (filters.vibes || []).forEach((vibe: string) => {
+      const sleepBudgetLabels: Record<string, string> = {
+        'price-budget': '💵 < 800 MAD',
+        'price-mid': '💳 800–1,800 MAD',
+        'price-premium': '💎 > 1,800 MAD',
+        coworking: '💻 Workspace',
+        'off-the-beaten-path': '🗺️ Hidden Gem',
+      };
       const tagInfo = TAG_REGISTRY[vibe];
+      const customLabel = activeCategory === 'sleep' ? sleepBudgetLabels[vibe] : undefined;
       pills.push({
         key: `vibe-${vibe}`,
-        label: `${tagInfo?.icon ? tagInfo.icon + ' ' : ''}${tagInfo?.label || vibe.replace(/-/g, ' ')}`,
+        label: customLabel || `${tagInfo?.icon ? tagInfo.icon + ' ' : ''}${tagInfo?.label || vibe.replace(/-/g, ' ')}`,
         onRemove: () => setFilter('vibes', (filters.vibes || []).filter((v: string) => v !== vibe)),
       });
     });
@@ -1252,7 +1350,7 @@ export default function ResultPage() {
     </div>
   );
 
-  const isCityDataEmpty = realListings.length === 0 && !filters.hasPool && !filters.isVegetarian && !filters.isHalal && !filters.isVerified;
+  const isCityDataEmpty = realListings.length === 0 && activeFilterPills.length === 0 && !activeFeatureSlug;
 
   if (isCityDataEmpty) return (
     <div className="py-20 px-6 max-w-5xl mx-auto space-y-12">
@@ -2018,6 +2116,23 @@ export default function ResultPage() {
                             </button>
                           )}
 
+                          {/* Sleep Quick Compare Button */}
+                          {activeCategory === 'sleep' && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                navigateLang(`/compare-stays?stays=${encodeURIComponent(String(item.id || ''))}`);
+                              }}
+                              aria-label={STAY_COMPARE_I18N[lang].navLabel}
+                              title={STAY_COMPARE_I18N[lang].navLabel}
+                              className="inline-flex items-center gap-1 h-8 px-2.5 rounded-full text-[11px] font-bold border bg-white border-[#E0D5C3] text-stone-600 hover:border-[#5E6D3B] hover:text-[#5E6D3B] transition-colors cursor-pointer whitespace-nowrap"
+                            >
+                              <Columns3 className="w-3 h-3 shrink-0" />
+                              <span className="hidden sm:inline">{STAY_COMPARE_I18N[lang].navLabel}</span>
+                            </button>
+                          )}
+
                           {/* Bookmark Button */}
                           <button
                             onClick={(e) => {
@@ -2109,13 +2224,6 @@ export default function ResultPage() {
                             {liveStatus.label}
                           </span>
                         )}
-                        {/* Safety level badge when explicitly set */}
-                        {item.safetyLevel ? (
-                          <span className={cn("inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold normal-case tracking-normal border", item.safetyLevel >= 4 ? "bg-emerald-50 text-emerald-700 border-emerald-200" : item.safetyLevel === 3 ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-red-50 text-red-700 border-red-200")}>
-                            <Shield className="w-3 h-3" />
-                            {t('results.safetyScore', { score: item.safetyLevel })}
-                          </span>
-                        ) : null}
                       </div>
 
                       {/* Description */}

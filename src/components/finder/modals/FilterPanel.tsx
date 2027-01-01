@@ -6,6 +6,16 @@ import { useExploreStore } from '../../../state/exploreStore';
 import { ARCHETYPE_METADATA } from '../../../data/explore/archetypes';
 import { TAG_REGISTRY } from '../../../listings/things/tags';
 import { getShopDomain } from '../../../engine/shopTagRules';
+import { useAppLanguage } from '../../../utils/localeRouting';
+import {
+  getUnifiedItemRating,
+  isStayCardPaymentAccepted,
+  matchesStayBudgetTier,
+  matchesStayFamilyFriendly,
+  matchesStayHiddenGem,
+  matchesStayWorkspace,
+} from '../../../utils/sleepFilterHelpers';
+import { FILTER_PANEL_I18N } from './filterPanelI18n';
 
 interface FilterItemOption {
   id: string;
@@ -26,6 +36,8 @@ interface FilterPanelProps {
 
 export default function FilterPanel({ category, filters, onChange, onClose, items = [] }: FilterPanelProps) {
   const { archetype, setArchetype } = useExploreStore();
+  const lang = useAppLanguage();
+  const copy = FILTER_PANEL_I18N[lang];
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -83,13 +95,13 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
 
   const hasCardsAccepted = (item: any): boolean => {
     if (tagMatchesItem(item, 'cards-accepted')) return true;
-    const methods = Array.isArray(item.paymentMethods) ? item.paymentMethods : [];
-    return methods.some((m: string) =>
-      ['visa', 'mastercard', 'amex', 'apple_pay', 'google_pay', 'card'].includes(String(m).toLowerCase())
-    );
+    return isStayCardPaymentAccepted(item);
   };
 
   const matchesBudgetVibe = (item: any, vibeId: string): boolean => {
+    if (isSleep) {
+      return matchesStayBudgetTier(item, vibeId);
+    }
     if (isShopping) {
       const level = String(item.priceLevel || '').toLowerCase();
       if (vibeId === 'price-budget') return level === 'budget' || tagMatchesItem(item, vibeId);
@@ -99,7 +111,16 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
     return tagMatchesItem(item, vibeId);
   };
 
-  // Compute live match count for current filter selection
+  const matchesVibeOrSpecial = (item: any, vibeId: string): boolean => {
+    if (vibeId.startsWith('price-')) return matchesBudgetVibe(item, vibeId);
+    if (isSleep && vibeId === 'coworking') return matchesStayWorkspace(item);
+    if (isSleep && vibeId === 'off-the-beaten-path') return matchesStayHiddenGem(item);
+    if (isSleep && vibeId === 'breakfast') return item.hasBreakfast === true || tagMatchesItem(item, 'breakfast');
+    if (isSleep && vibeId === 'rooftop') return item.hasRooftop === true || tagMatchesItem(item, 'rooftop');
+    return tagMatchesItem(item, vibeId);
+  };
+
+  // Compute live match count for current filter selection (matches ResultPage hard-filtering)
   const liveMatchCount = useMemo(() => {
     return items.filter(item => {
       if (isShopping && (filters.shopDomain === 'artisan' || filters.shopDomain === 'essentials')) {
@@ -110,8 +131,13 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       if (filters.servesAlcohol && !item.servesAlcohol) return false;
       if (filters.hasPool && !item.hasPool) return false;
       if (filters.hasAC && !item.hasAC) return false;
-      if (filters.isKidFriendly && !(item.isKidFriendly || (item.vibeTags && item.vibeTags.includes('family')))) return false;
-      if (filters.isWheelchairAccessible && !(item.isWheelchairAccessible || (item.vibeTags && item.vibeTags.includes('step-free')))) return false;
+      if (filters.isKidFriendly) {
+        const kidOk = isSleep
+          ? matchesStayFamilyFriendly(item)
+          : !!(item.isKidFriendly || (Array.isArray(item.vibeTags) && item.vibeTags.some((v: string) => /famil|kid/i.test(v))));
+        if (!kidOk) return false;
+      }
+      if (filters.isWheelchairAccessible && !(item.isWheelchairAccessible || (Array.isArray(item.vibeTags) && item.vibeTags.includes('step-free')))) return false;
       if (filters.isVerified && !item.isVerified) return false;
       if (filters.isFixedPrice && item.pricingModel !== 'fixed') return false;
       if (filters.isNoHassle && !(item.pricingModel === 'fixed' || item.hasNoPressure === true || item.isLocalFavorite === true)) return false;
@@ -121,37 +147,34 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       if (filters.hasShipping && !item.shipping?.available) return false;
 
       if (filters.rating > 0) {
-        const r = item.googleRating || item.rating || 0;
-        if (r < filters.rating) return false;
+        if (getUnifiedItemRating(item) < filters.rating) return false;
       }
 
       if (filters.vibes && filters.vibes.length > 0) {
-        const matchesAll = filters.vibes.every((v: string) =>
-          v.startsWith('price-') ? matchesBudgetVibe(item, v) : tagMatchesItem(item, v)
-        );
+        const matchesAll = filters.vibes.every((v: string) => matchesVibeOrSpecial(item, v));
         if (!matchesAll) return false;
       }
 
-      if (archetype && item.archetypeAffinity && !item.archetypeAffinity.includes(archetype)) {
+      if (archetype && !item.archetypeAffinity?.includes(archetype)) {
         return false;
       }
 
       return true;
     }).length;
-  }, [items, filters, archetype, isShopping]);
+  }, [items, filters, archetype, isShopping, isSleep]);
 
   // ── Column 1: Must-Have Amenities by Category ──
   const amenityOptions = useMemo(() => {
     if (isSleep) {
       return [
-        { id: 'hasPool', label: 'Swimming Pool', icon: '🏊', isFlag: true, active: !!filters.hasPool, count: countForFilter(i => i.hasPool === true), toggle: () => updateFilter('hasPool', !filters.hasPool) },
-        { id: 'hasAC', label: 'Air Conditioning', icon: '❄️', isFlag: true, active: !!filters.hasAC, count: countForFilter(i => i.hasAC === true), toggle: () => updateFilter('hasAC', !filters.hasAC) },
-        { id: 'wifi', label: 'Coworking Wi-Fi', icon: '💻', isFlag: false, active: (filters.vibes || []).includes('coworking'), count: countForFilter(i => tagMatchesItem(i, 'coworking') || tagMatchesItem(i, 'wifi')), toggle: () => toggleVibe('coworking') },
-        { id: 'rooftop', label: 'Rooftop Terrace', icon: '🌅', isFlag: false, active: (filters.vibes || []).includes('rooftop'), count: countForFilter(i => i.hasRooftop || tagMatchesItem(i, 'rooftop')), toggle: () => toggleVibe('rooftop') },
-        { id: 'breakfast', label: 'Breakfast Included', icon: '🍳', isFlag: false, active: (filters.vibes || []).includes('breakfast'), count: countForFilter(i => tagMatchesItem(i, 'breakfast')), toggle: () => toggleVibe('breakfast') },
-        { id: 'isKidFriendly', label: 'Family Rooms', icon: '👨‍👩‍👧', isFlag: true, active: !!filters.isKidFriendly, count: countForFilter(i => i.isKidFriendly || tagMatchesItem(i, 'family')), toggle: () => updateFilter('isKidFriendly', !filters.isKidFriendly) },
-        { id: 'isWheelchairAccessible', label: 'Step-Free Access', icon: '♿', isFlag: true, active: !!filters.isWheelchairAccessible, count: countForFilter(i => i.isWheelchairAccessible || tagMatchesItem(i, 'step-free')), toggle: () => updateFilter('isWheelchairAccessible', !filters.isWheelchairAccessible) },
-        { id: 'quiet', label: 'Quiet Courtyard', icon: '🤫', isFlag: false, active: (filters.vibes || []).includes('quiet'), count: countForFilter(i => tagMatchesItem(i, 'quiet')), toggle: () => toggleVibe('quiet') },
+        { id: 'hasPool', label: copy.sleepAmenities.pool, icon: '🏊', isFlag: true, active: !!filters.hasPool, count: countForFilter(i => i.hasPool === true), toggle: () => updateFilter('hasPool', !filters.hasPool) },
+        { id: 'hasAC', label: copy.sleepAmenities.ac, icon: '❄️', isFlag: true, active: !!filters.hasAC, count: countForFilter(i => i.hasAC === true), toggle: () => updateFilter('hasAC', !filters.hasAC) },
+        { id: 'wifi', label: copy.sleepAmenities.workspace, icon: '💻', isFlag: false, active: (filters.vibes || []).includes('coworking'), count: countForFilter(i => matchesStayWorkspace(i)), toggle: () => toggleVibe('coworking') },
+        { id: 'rooftop', label: copy.sleepAmenities.rooftop, icon: '🌅', isFlag: false, active: (filters.vibes || []).includes('rooftop'), count: countForFilter(i => i.hasRooftop === true || tagMatchesItem(i, 'rooftop')), toggle: () => toggleVibe('rooftop') },
+        { id: 'breakfast', label: copy.sleepAmenities.breakfast, icon: '🍳', isFlag: false, active: (filters.vibes || []).includes('breakfast'), count: countForFilter(i => i.hasBreakfast === true || tagMatchesItem(i, 'breakfast')), toggle: () => toggleVibe('breakfast') },
+        { id: 'isKidFriendly', label: copy.sleepAmenities.family, icon: '👨‍👩‍👧', isFlag: true, active: !!filters.isKidFriendly, count: countForFilter(i => matchesStayFamilyFriendly(i)), toggle: () => updateFilter('isKidFriendly', !filters.isKidFriendly) },
+        { id: 'isWheelchairAccessible', label: copy.sleepAmenities.accessible, icon: '♿', isFlag: true, active: !!filters.isWheelchairAccessible, count: countForFilter(i => i.isWheelchairAccessible === true || tagMatchesItem(i, 'step-free')), toggle: () => updateFilter('isWheelchairAccessible', !filters.isWheelchairAccessible) },
+        { id: 'quiet', label: copy.sleepAmenities.quiet, icon: '🤫', isFlag: false, active: (filters.vibes || []).includes('quiet'), count: countForFilter(i => tagMatchesItem(i, 'quiet')), toggle: () => toggleVibe('quiet') },
       ];
     }
     if (isEat) {
@@ -195,14 +218,14 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
   const vibeOptions = useMemo(() => {
     if (isSleep) {
       return [
-        { id: 'riad', label: 'Heritage Riad', icon: '🏺' },
-        { id: 'hotel', label: 'Boutique Hotel', icon: '🏨' },
-        { id: 'desert-camp', label: 'Desert Escape', icon: '🏜️' },
-        { id: 'kasbah', label: 'Ancient Kasbah', icon: '🏰' },
-        { id: 'coastal', label: 'Coastal & Beach', icon: '🌊' },
-        { id: 'mountain', label: 'Mountain Lodge', icon: '⛰️' },
-        { id: 'luxury', label: 'Luxury & 5-Star', icon: '✨' },
-        { id: 'off-the-beaten-path', label: 'Hidden Gem', icon: '🗺️' },
+        { id: 'riad', label: copy.sleepVibes.riad, icon: '🏺' },
+        { id: 'hotel', label: copy.sleepVibes.hotel, icon: '🏨' },
+        { id: 'desert-camp', label: copy.sleepVibes.desertCamp, icon: '🏜️' },
+        { id: 'kasbah', label: copy.sleepVibes.kasbah, icon: '🏰' },
+        { id: 'coastal', label: copy.sleepVibes.coastal, icon: '🌊' },
+        { id: 'mountain', label: copy.sleepVibes.mountain, icon: '⛰️' },
+        { id: 'luxury', label: copy.sleepVibes.luxury, icon: '✨' },
+        { id: 'off-the-beaten-path', label: copy.sleepVibes.hiddenGem, icon: '🗺️' },
       ];
     }
     if (isEat) {
@@ -262,6 +285,8 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
       shopDomain: 'all',
       acceptsCards: false,
       hasShipping: false,
+      isOpenNow: false,
+      search: '',
     });
   };
 
@@ -286,13 +311,10 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-display font-bold text-stone-900 leading-none">Personalize Results</h2>
-                <span className="hidden sm:inline-block bg-[#FAF3EA] text-[#C2613C] border border-[#EADBCE] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
-                  16:9 Widescreen
-                </span>
+                <h2 className="text-lg sm:text-xl font-display font-bold text-stone-900 leading-none">{copy.title}</h2>
               </div>
               <p className="text-[11px] font-bold text-stone-400 uppercase tracking-wider mt-1">
-                Refine {normalizedCategory} selection · <span className="text-[#C2613C]">{liveMatchCount} places match</span>
+                {copy.refinePrefix(normalizedCategory)} · <span className="text-[#C2613C] tabular-nums">{copy.placesMatch(liveMatchCount)}</span>
               </p>
             </div>
           </div>
@@ -300,7 +322,7 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
           <button 
             onClick={onClose} 
             className="w-9 h-9 sm:w-10 sm:h-10 bg-white border border-stone-200 rounded-xl flex items-center justify-center text-stone-400 hover:text-stone-900 hover:border-stone-400 transition-all shadow-xs cursor-pointer"
-            aria-label="Close filters"
+            aria-label={copy.closeAria}
           >
             <X className="w-5 h-5" />
           </button>
@@ -314,7 +336,7 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
             <div className="space-y-4">
               <div className="flex items-center gap-2 pb-2 border-b border-stone-100">
                 <Zap className="w-4 h-4 text-[#C2613C]" />
-                <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">Must-Have Amenities</h3>
+                <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">{copy.amenitiesHeading}</h3>
               </div>
 
               <div className="grid grid-cols-1 gap-2">
@@ -336,7 +358,7 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
 
                     <div className="flex items-center gap-2 shrink-0 ml-2">
                       <span className={cn(
-                        "text-[10px] font-bold px-1.5 py-0.5 rounded-md",
+                        "text-[10px] font-bold px-1.5 py-0.5 rounded-md tabular-nums",
                         opt.active ? "bg-[#C2613C] text-white" : "bg-stone-100 text-stone-400"
                       )}>
                         {opt.count}
@@ -352,13 +374,13 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
             <div className="space-y-4">
               <div className="flex items-center gap-2 pb-2 border-b border-stone-100">
                 <Layers className="w-4 h-4 text-[#C9A84C]" />
-                <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">Property Type & Vibe</h3>
+                <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">{copy.typeVibeHeading}</h3>
               </div>
 
               <div className="grid grid-cols-1 gap-2">
                 {vibeOptions.map((vibe) => {
                   const isActive = activeVibes.includes(vibe.id);
-                  const count = countForFilter(i => tagMatchesItem(i, vibe.id));
+                  const count = countForFilter(i => matchesVibeOrSpecial(i, vibe.id));
                   return (
                     <button
                       key={vibe.id}
@@ -397,15 +419,15 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 pb-1 border-b border-stone-100">
                   <DollarSign className="w-4 h-4 text-emerald-600" />
-                  <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">Budget Tier</h3>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">{copy.budgetHeading}</h3>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className={cn('grid gap-2', isSleep ? 'grid-cols-1' : 'grid-cols-2')}>
                   {[
-                    ...(!isShopping ? [{ id: 'price-free', label: 'Free Access', icon: '🎟️' }] : []),
-                    { id: 'price-budget', label: 'Budget ($)', icon: '💵' },
-                    { id: 'price-mid', label: 'Balanced ($$)', icon: '💳' },
-                    { id: 'price-premium', label: 'Luxury ($$$)', icon: '💎' },
+                    ...(!isShopping && !isSleep ? [{ id: 'price-free', label: copy.budgetFree, icon: '🎟️' }] : []),
+                    { id: 'price-budget', label: isSleep ? copy.budgetLowSleep : copy.budgetLow, icon: '💵' },
+                    { id: 'price-mid', label: isSleep ? copy.budgetMidSleep : copy.budgetMid, icon: '💳' },
+                    { id: 'price-premium', label: isSleep ? copy.budgetHighSleep : copy.budgetHigh, icon: '💎' },
                   ].map((p) => {
                     const isSelected = activeVibes.includes(p.id);
                     const count = countForFilter(i => matchesBudgetVibe(i, p.id));
@@ -432,7 +454,7 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2 pb-1 border-b border-stone-100">
                   <User className="w-4 h-4 text-purple-600" />
-                  <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">Travel Style</h3>
+                  <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">{copy.travelStyleHeading}</h3>
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5">
@@ -468,10 +490,10 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-stone-800">
                     <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                    Minimum Rating
+                    {copy.minRatingHeading}
                   </span>
-                  <span className="text-sm font-display font-bold text-stone-900">
-                    {filters.rating > 0 ? `${filters.rating}★ & above` : 'Any Rating'}
+                  <span className="text-sm font-display font-bold text-stone-900 tabular-nums">
+                    {filters.rating > 0 ? copy.ratingAbove(filters.rating) : copy.anyRating}
                   </span>
                 </div>
 
@@ -481,13 +503,13 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
                       key={score}
                       onClick={() => updateFilter('rating', score === filters.rating ? 0 : score)}
                       className={cn(
-                        "py-1.5 rounded-lg text-xs font-bold transition-all border cursor-pointer text-center",
+                        "py-1.5 rounded-lg text-xs font-bold transition-all border cursor-pointer text-center tabular-nums",
                         (filters.rating || 0) === score
                           ? "bg-[#C9A84C] text-white border-[#C9A84C] shadow-xs"
                           : "bg-white text-stone-600 border-stone-200 hover:border-stone-300"
                       )}
                     >
-                      {score === 0 ? 'Any' : `${score}★+`}
+                      {score === 0 ? copy.anyShort : `${score}★+`}
                     </button>
                   ))}
                 </div>
@@ -504,14 +526,14 @@ export default function FilterPanel({ category, filters, onChange, onClose, item
             onClick={handleResetAll}
             className="px-4 py-2.5 bg-white border border-stone-200 text-stone-500 rounded-xl font-bold uppercase tracking-wider text-xs hover:text-stone-900 hover:border-stone-400 transition-all cursor-pointer shadow-2xs"
           >
-            Reset All
+            {copy.resetAll}
           </button>
 
           <button
             onClick={onClose}
             className="px-6 py-2.5 sm:px-8 sm:py-3 bg-stone-900 text-white rounded-xl font-bold uppercase tracking-wider text-xs hover:bg-[#C2613C] transition-all shadow-md flex items-center gap-2 cursor-pointer"
           >
-            <span>Show {liveMatchCount} Matches</span>
+            <span>{copy.showMatches(liveMatchCount)}</span>
             <span>→</span>
           </button>
         </div>

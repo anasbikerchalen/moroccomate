@@ -137,6 +137,7 @@
     "sitemap": "Mapa del sitio",
     "blog": "Blog",
     "tools": "Herramientas",
+    "compareStays": "Comparar estancias",
     "blogTitle": "Leer el blog de Moroccan Mate",
     "independentGuide": "Guía independiente de Marruecos",
     "chooseLanguage": "Idioma",
@@ -148,8 +149,8 @@
   "home": {
     "brandTagline": "Lugares reales. Vibra local.",
     "personalGuide": "Tu guía personal de Marruecos",
-    "heroTitleLine1": "Los mejores restaurantes,",
-    "heroTitleLine2": "riads y planes en Marruecos",
+    "heroTitleLine1": "Lo mejor de Marruecos:",
+    "heroTitleLine2": "comida, alojamientos, tiendas y planes",
     "destinationLabel": "Destino:",
     "step2PickCity": "Paso 2: Elige tu ciudad",
     "moreCities": "+24 ciudades más",
@@ -164,7 +165,7 @@
     "camelGuidePickCity": "¡Genial! Ahora elige una ciudad arriba.",
     "camelGuideHover": {
       "food": "¿Tajín, comida callejera o azotea? ¡Toca Comer!",
-      "sleep": "Riads tranquilos y costa sin ruido nocturno.",
+      "sleep": "Hoteles, riads y estancias tranquilas en la costa.",
       "things-to-do": "Monumentos, rutas y planes locales sin estafas.",
       "shopping": "Artesanía real y precios justos sin sobrecargos."
     },
@@ -206,14 +207,14 @@
     },
     "categories": {
       "food": {
-        "smallLabel": "Comer y Restaurantes",
+        "smallLabel": "Comer y Cafés",
         "title": "Comer y Gastronomía",
         "description": "Prueba el verdadero Marruecos, desde comida callejera hasta cocina tradicional."
       },
       "sleep": {
-        "smallLabel": "Alojamiento y Riads",
+        "smallLabel": "Alojamientos",
         "title": "Dónde Dormir",
-        "description": "Desde riads con encanto hasta hoteles frente al mar, encuentra tu lugar ideal."
+        "description": "Desde riads y hoteles hasta campamentos y estancias frente al mar."
       },
       "things-to-do": {
         "smallLabel": "Qué hacer",
@@ -234,7 +235,7 @@
     "exploreAllShops": "Ver todas las tiendas de Marrakech →",
     "exploreAllActivities": "Ver todas las actividades →",
     "popularGuidesHeading": "Búsquedas populares y guías por filtro",
-    "searchPlaceholder": "Buscar restaurantes, riads, monumentos o ciudades...",
+    "searchPlaceholder": "Buscar comida, alojamientos, tiendas o ciudades...",
     "searchEmpty": "No se encontraron lugares verificados ni guías para \"{{query}}\".",
     "searchKinds": {
       "city": "Destino",
@@ -543,9 +544,9 @@
     "backToHome": "Volver al inicio",
     "planYourTrip": "Planifica tu viaje",
     "completeJourney": "Completa tu viaje en {{city}}",
-    "exploreAllDining": "Ver todos los restaurantes en {{city}}",
+    "exploreAllDining": "Ver todos los sitios para comer en {{city}}",
     "whereToStay": "Dónde dormir",
-    "whereToStayDesc": "Riads selectos, refugios en el desierto y estancias tranquilas en {{city}}.",
+    "whereToStayDesc": "Hoteles, riads, refugios en el desierto y estancias tranquilas en {{city}}.",
     "exploreStays": "Explorar alojamientos",
     "thingsToDo": "Qué hacer",
     "thingsToDoDesc": "Rutas por la medina, hammams, excursiones y planes locales en {{city}}.",

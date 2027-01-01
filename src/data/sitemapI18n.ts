@@ -68,11 +68,11 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
   en: {
     seoTitle: 'Sitemap — All Morocco Cities, Places & Guides',
     seoDescription:
-      'Organized directory of every city, restaurant, menu, riad, hotel, shop, experience, and travel guide on Moroccan Mate.',
+      'Organized directory of every city, place to eat, menu, stay, shop, experience, and travel guide on Moroccan Mate.',
     kicker: 'Complete Directory',
     title: 'Moroccan Mate Sitemap',
     subtitle:
-      'Explore every curated city guide, verified restaurant and menu, riad, boutique stay, artisan shop, and local experience organized cleanly by destination.',
+      'Explore every curated city guide, verified place to eat and menu, stay, local shop, and experience organized cleanly by destination.',
     xmlLinkLabel: 'XML Sitemap (Search Engines)',
     stats: {
       cities: 'Destinations',
@@ -134,11 +134,11 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
   fr: {
     seoTitle: 'Plan du site — Villes, Adresses & Guides au Maroc',
     seoDescription:
-      'Répertoire organisé de toutes les villes, restaurants, menus, riads, hôtels, boutiques, activités et guides sur Moroccan Mate.',
+      'Répertoire organisé de toutes les villes, adresses où manger, menus, hébergements, boutiques, activités et guides sur Moroccan Mate.',
     kicker: 'Répertoire Complet',
     title: 'Plan du site Moroccan Mate',
     subtitle:
-      'Parcourez chaque guide de ville, restaurant et menu vérifié, riad, hôtel, boutique artisanale et activité locale classés clairement par destination.',
+      'Parcourez chaque guide de ville, adresse gourmande et menu vérifié, hébergement, boutique locale et activité classés clairement par destination.',
     xmlLinkLabel: 'Sitemap XML (Moteurs de recherche)',
     stats: {
       cities: 'Destinations',
@@ -200,11 +200,11 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
   es: {
     seoTitle: 'Mapa del sitio — Ciudades, Lugares y Guías en Marruecos',
     seoDescription:
-      'Directorio organizado de todas las ciudades, restaurantes, cartas, riads, hoteles, tiendas, experiencias y guías en Moroccan Mate.',
+      'Directorio organizado de todas las ciudades, sitios para comer, cartas, alojamientos, tiendas, experiencias y guías en Moroccan Mate.',
     kicker: 'Directorio Completo',
     title: 'Mapa del sitio de Moroccan Mate',
     subtitle:
-      'Explora cada guía de ciudad, restaurante y carta verificada, riad, hotel, tienda artesanal y experiencia local organizada por destino.',
+      'Explora cada guía de ciudad, sitio para comer y carta verificada, alojamiento, tienda local y experiencia organizada por destino.',
     xmlLinkLabel: 'Sitemap XML (Buscadores)',
     stats: {
       cities: 'Destinos',
@@ -266,11 +266,11 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
   de: {
     seoTitle: 'Sitemap — Alle Städte, Orte & Guides für Marokko',
     seoDescription:
-      'Übersichtliches Verzeichnis aller Städte, Restaurants, Speisekarten, Riads, Hotels, Läden, Aktivitäten und Reiseguides auf Moroccan Mate.',
+      'Übersichtliches Verzeichnis aller Städte, Orte zum Essen, Speisekarten, Unterkünfte, Läden, Aktivitäten und Reiseguides auf Moroccan Mate.',
     kicker: 'Gesamtverzeichnis',
     title: 'Moroccan Mate Sitemap',
     subtitle:
-      'Entdecke jeden kuratierten Stadtführer, geprüfte Restaurants und Speisekarten, Riads, Hotels, Handwerksläden und Erlebnisse übersichtlich nach Reiseziel sortiert.',
+      'Entdecke jeden kuratierten Stadtführer, geprüfte Orte zum Essen und Speisekarten, Unterkünfte, lokale Läden und Erlebnisse übersichtlich nach Reiseziel sortiert.',
     xmlLinkLabel: 'XML-Sitemap (Suchmaschinen)',
     stats: {
       cities: 'Reiseziele',
@@ -332,11 +332,11 @@ export const SITEMAP_PAGE_I18N: Record<AppLanguage, SitemapPageCopy> = {
   ar: {
     seoTitle: 'خريطة الموقع — جميع المدن والأماكن والأدلة بالمغرب',
     seoDescription:
-      'دليل منظم لجميع المدن والمطاعم وقوائم الطعام والرياضات والفنادق والمتاجر والتجارب ومقالات السفر على Moroccan Mate.',
+      'دليل منظم لجميع المدن وأماكن الأكل وقوائم الطعام والإقامة والمتاجر والتجارب ومقالات السفر على Moroccan Mate.',
     kicker: 'الدليل الكامل',
     title: 'خريطة موقع Moroccan Mate',
     subtitle:
-      'تصفح كل أدلة المدن والمطاعم وقوائم الطعام الموثقة والرياضات والفنادق والمتاجر التقليدية والتجارب المحلية مرتبة بوضوح حسب الوجهة.',
+      'تصفح كل أدلة المدن وأماكن الأكل وقوائم الطعام الموثقة والإقامات والمتاجر والتجارب المحلية مرتبة بوضوح حسب الوجهة.',
     xmlLinkLabel: 'خريطة XML (لمحركات البحث)',
     stats: {
       cities: 'الوجهات',

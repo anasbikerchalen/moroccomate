@@ -137,6 +137,7 @@
     "sitemap": "Plan du site",
     "blog": "Blog",
     "tools": "Outils",
+    "compareStays": "Comparer séjours",
     "blogTitle": "Lire le blog Moroccan Mate",
     "independentGuide": "Guide indépendant du Maroc",
     "chooseLanguage": "Langue",
@@ -148,8 +149,8 @@
   "home": {
     "brandTagline": "Lieux vrais. Ambiance locale.",
     "personalGuide": "Votre guide personnel du Maroc",
-    "heroTitleLine1": "Les meilleurs restaurants,",
-    "heroTitleLine2": "riads & activités au Maroc",
+    "heroTitleLine1": "Le meilleur du Maroc :",
+    "heroTitleLine2": "bonnes tables, séjours, boutiques & activités",
     "destinationLabel": "Destination :",
     "step2PickCity": "Étape 2 : Choisissez votre ville",
     "moreCities": "+24 autres villes",
@@ -164,7 +165,7 @@
     "camelGuidePickCity": "Parfait ! Choisissez maintenant votre ville ci-dessus.",
     "camelGuideHover": {
       "food": "Tajine, street food ou rooftop ? Cliquez ici !",
-      "sleep": "Riads calmes & séjours face à l'océan, sans bruit.",
+      "sleep": "Hôtels, riads & séjours au calme face à l'océan.",
       "things-to-do": "Monuments, balades & secrets locaux, sans arnaque.",
       "shopping": "Vrai artisanat & prix justes, sans piège à touristes."
     },
@@ -206,14 +207,14 @@
     },
     "categories": {
       "food": {
-        "smallLabel": "Manger & Restaurants",
-        "title": "Restaurants & Gastronomie",
+        "smallLabel": "Manger & Cafés",
+        "title": "Où Manger & Boire",
         "description": "Goûtez au vrai Maroc, de la street food aux tables traditionnelles."
       },
       "sleep": {
-        "smallLabel": "Dormir & Riads",
+        "smallLabel": "Séjours & Hôtels",
         "title": "Hébergements & Séjours",
-        "description": "Des riads de charme aux hôtels face à l'océan, trouvez votre refuge."
+        "description": "Des riads et hôtels aux camps du désert et séjours côtiers."
       },
       "things-to-do": {
         "smallLabel": "Choses à faire",
@@ -234,7 +235,7 @@
     "exploreAllShops": "Toutes les boutiques à Marrakech →",
     "exploreAllActivities": "Toutes les activités →",
     "popularGuidesHeading": "Recherches populaires & Guides par filtre",
-    "searchPlaceholder": "Rechercher restaurants, riads, monuments ou villes...",
+    "searchPlaceholder": "Rechercher où manger, dormir, acheter ou une ville...",
     "searchEmpty": "Aucun lieu vérifié ou guide trouvé pour « {{query}} ».",
     "searchKinds": {
       "city": "Destination",
@@ -543,9 +544,9 @@
     "backToHome": "Retour à l'accueil",
     "planYourTrip": "Planifiez votre voyage",
     "completeJourney": "Complétez votre séjour à {{city}}",
-    "exploreAllDining": "Tous les restaurants à {{city}}",
+    "exploreAllDining": "Toutes les adresses où manger à {{city}}",
     "whereToStay": "Où dormir",
-    "whereToStayDesc": "Riads choisis avec soin, retraites désert et séjours paisibles à {{city}}.",
+    "whereToStayDesc": "Hôtels, riads, retraites désert et séjours paisibles choisis à {{city}}.",
     "exploreStays": "Voir les séjours",
     "thingsToDo": "Choses à faire",
     "thingsToDoDesc": "Visites guidées, hammams, excursions et expériences locales à {{city}}.",

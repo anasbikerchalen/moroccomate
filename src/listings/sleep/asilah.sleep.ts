@@ -15,11 +15,11 @@
  * - groupTypes:       'solo' | 'couple' | 'family' | 'friends' | 'large-groups' | 'seniors' | 'business-friendly' | 'nature-lover'
  * - safetyLevel:      1 | 2 | 3 | 4 | 5
  * - paymentMethods:   'cash' | 'credit_card' | 'visa' | 'mastercard' | 'cmi' | 'apple_pay' | 'google_pay' | 'bank_transfer'
- * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ * - amenities:        'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'sauna' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'nightclub' | 'gym' | 'tennis' | 'yoga' | 'surf' | 'water-park' | 'kids-club' | 'all-inclusive' | 'beachfront' | 'private-beach' | 'swim-up-rooms' | 'parking' | 'kitchen' | 'kitchenette' | 'shared-kitchen' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
  * - dietaryOptions:   'halal' | 'vegetarian' | 'vegan' | 'gluten-free'
  * - coupleIdPolicy:   'marriage-cert-for-moroccans' | 'all-welcome-id-required' | 'check-directly'
- * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
- * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Berber / Tamazight'
+ * - roomFeatures:     'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access' | 'rooftop-access' | 'elevator-access' | 'shared-bathrooms' | 'bunk-beds' | 'lockers' | 'privacy-curtains' | 'seating-area' | 'living-area' | 'minibar' | 'safe' | 'tv'
+ * - languagesSpoken:  'Arabic' | 'French' | 'English' | 'Spanish' | 'German' | 'Italian' | 'Portuguese' | 'Berber / Tamazight'
  * - archetypeAffinity:'first-timer' | 'culture' | 'adventure' | 'relaxed' | 'foodie' | 'budget' | 'luxury'
  *
  * FIT CHECK & STAY PAGE CONSISTENCY RULES:
@@ -201,7 +201,7 @@ import type { SleepListing } from '../types'
  *
  *   // ═══════════════════════════════════════════════════
  *
- *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'gym' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
+ *   // Allowed amenities: 'pool' | 'heated-pool' | 'indoor-pool' | 'hammam' | 'spa' | 'sauna' | 'garden' | 'breakfast' | 'ac' | 'heating' | 'wifi' | 'rooftop' | 'ensuite' | 'restaurant' | 'bar' | 'nightclub' | 'gym' | 'tennis' | 'yoga' | 'surf' | 'water-park' | 'kids-club' | 'all-inclusive' | 'beachfront' | 'private-beach' | 'swim-up-rooms' | 'parking' | 'kitchen' | 'kitchenette' | 'shared-kitchen' | 'elevator' | 'laundry' | 'room-service' | 'pet-friendly' | 'airport-transfer' | 'workspace' | '24h-reception' | 'concierge' | 'tour-desk' | 'halal' | 'vegetarian-friendly' | 'vegan-friendly' | 'gluten-free'
  *   amenities: ['wifi', 'pool', 'heated-pool', 'ac', 'breakfast', 'rooftop', 'ensuite', 'restaurant', 'gym', 'airport-transfer', 'workspace', '24h-reception'],
  *   tip: '[Short insider tip]',
  *   vibeTags: ['Authentic', 'Quiet', 'Modern'], // Include Hammam, Spa, Garden if applicable
@@ -242,7 +242,7 @@ import type { SleepListing } from '../types'
  *   // ROOM FEATURES & TYPES
  *   // ═══════════════════════════════════════════════════
  *
- *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access'
+ *   // Allowed roomFeatures: 'soundproof' | 'workspace' | 'balcony' | 'terrace' | 'fireplace' | 'courtyard-view' | 'garden-view' | 'pool-view' | 'city-view' | 'mountain-view' | 'sea-view' | 'desert-view' | 'patio-access' | 'rooftop-access' | 'elevator-access' | 'shared-bathrooms' | 'bunk-beds' | 'lockers' | 'privacy-curtains' | 'seating-area' | 'living-area' | 'minibar' | 'safe' | 'tv'
  *   roomFeatures: ['soundproof', 'workspace', 'courtyard-view'],
  *   roomTypes: [
  *     {
@@ -300,7 +300,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A luxurious eco-resort perched on wild coastal clifftops and sweeping dunes south of Asilah. This tranquil sanctuary merges minimalist Italian design with warm Moroccan hospitality and dramatic Atlantic views.',
     pricePerNight: 380,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'spa', 'restaurant', 'beach', 'breakfast'],
+    amenities: ['wifi', 'pool', 'spa', 'restaurant', 'beachfront', 'breakfast', 'ac', 'heating'],
     googleRating: 4.8,
     googleReviewCount: 68,
     tripadvisorRating: 4.8,
@@ -340,7 +340,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Check dates for availability',
     googleMapsUrl: 'https://www.google.com/maps/place/35.405567,-6.112458',
     address: 'Sahel Chamali, Asilah, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Italian', 'Spanish'],
     customStory: 'Designed by Italian owner Giacomo Fiermontino, this eco-retreat was built to preserve the wild beauty of the Sahel Chamali cliffs while offering uncompromised luxury.',
     neighborhoodOverview: 'Secluded and wild, the Sahel Chamali area offers untouched coastal beauty south of Asilah.',
@@ -362,7 +362,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Free secure on-site',
       contact: '+212539414019'
     },
-    roomFeatures: ['ac', 'heating', 'infinity-pool', 'ocean-view', 'minibar'],
+    roomFeatures: ['sea-view', 'minibar'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -405,7 +405,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A modern beachfront residence overlooking the ocean and the town\'s seaside promenade. It offers spacious apartments decorated with bright, contemporary coastal touches perfect for groups and families.',
     pricePerNight: 120,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'ac', 'kitchen', 'beach'],
+    amenities: ['wifi', 'ac', 'kitchen', 'beachfront', 'heating'],
     googleRating: 4.7,
     googleReviewCount: 1147,
     tripadvisorRating: 4.5,
@@ -445,7 +445,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.467432,-6.031245',
     address: 'Avenue Moulay Hassan Ben Mehdi, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
     customStory: 'A landmark modern residence in Asilah, Puerto Marina was built to bridge the gap between traditional medina stays and modern beachfront living.',
     neighborhoodOverview: 'Beachfront corniche area with promenade access.',
@@ -467,7 +467,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Available on-site',
       contact: '+212539414414'
     },
-    roomFeatures: ['ac', 'heating', 'sea-view', 'kitchen', 'balcony'],
+    roomFeatures: ['sea-view', 'balcony'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -510,7 +510,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A stunning boutique riad showcasing an exceptional blend of Andalusian elegance and traditional Moroccan architecture. Vibrant plants and a beautiful courtyard pool make the central patio feel like a secret coastal sanctuary.',
     pricePerNight: 110,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant'],
+    amenities: ['wifi', 'pool', 'ac', 'spa', 'breakfast', 'restaurant', 'heating'],
     googleRating: 4.6,
     googleReviewCount: 558,
     tripadvisorRating: 4.5,
@@ -550,7 +550,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.464523,-6.034567',
     address: '7 Rue Ahmed El Mansour, Asilah 90050, Morocco',
-    paymentMethods: ['cash', 'card'],
+    paymentMethods: ['cash', 'credit_card'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
     customStory: 'Riad Oasis was a former merchant family home, meticulously restored by local artisans using traditional lime-plaster and hand-cut tiles.',
     neighborhoodOverview: 'Central medina location near the ramparts.',
@@ -572,7 +572,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public (Gate Bab Kasbah)',
       contact: '+212666414111'
     },
-    roomFeatures: ['ac', 'heating', 'courtyard-view', 'traditional-decor'],
+    roomFeatures: ['courtyard-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -615,7 +615,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A beautifully restored, classic riad offering a peaceful oasis right in the heart of the old medina. Combining traditional courtyard masonry with modern white-and-blue accents, the space feels bright, airy, and deeply relaxing.',
     pricePerNight: 90,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'ac', 'breakfast', 'restaurant'],
+    amenities: ['wifi', 'ac', 'breakfast', 'restaurant', 'heating'],
     googleRating: 4.6,
     googleReviewCount: 743,
     tripadvisorRating: 4.5,
@@ -677,7 +677,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public (Bab el-Houmar)',
       contact: '+212539414000'
     },
-    roomFeatures: ['ac', 'heating', 'courtyard-view'],
+    roomFeatures: ['courtyard-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -719,7 +719,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A gorgeous and elegant riad inspired by classic Arab-Andalusian architecture in a silent street of the old medina. Hand-carved materials and delicate fountain sounds create an exceptionally serene and artistic atmosphere.',
     pricePerNight: 85,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'ac', 'breakfast'],
+    amenities: ['wifi', 'ac', 'breakfast', 'heating'],
     googleRating: 4.6,
     googleReviewCount: 163,
     tripadvisorRating: 4.5,
@@ -759,7 +759,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.464890,-6.034234',
     address: 'Rue de la Kasbah, Asilah 90050, Morocco',
-    paymentMethods: ['cash', 'card'],
+    paymentMethods: ['cash', 'credit_card'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Italian', 'Spanish'],
     customStory: 'Dar Manara was established by an architect-traveler who wanted to create a space that felt like an art gallery you could live in.',
     neighborhoodOverview: 'Quiet medina street near the Kasbah.',
@@ -781,7 +781,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public (Bab el-Bahr)',
       contact: '+212539414114'
     },
-    roomFeatures: ['ac', 'heating', 'traditional-decor'],
+    roomFeatures: [],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -823,7 +823,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A sleek, contemporary seafront aparthotel situated on the coastal promenade just steps from the historic old town. Offering a bright beachside escape, its modern rooms feature subtle Moroccan accents and private kitchenettes.',
     pricePerNight: 160,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'ac', 'kitchen', 'breakfast', 'restaurant', 'bar'],
+    amenities: ['wifi', 'ac', 'kitchen', 'breakfast', 'restaurant', 'bar', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 857,
     tripadvisorRating: 4.0,
@@ -863,7 +863,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.468123,-6.030567',
     address: '32 Avenue Moulay Hassan Ben Mehdi, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Asilah 32 was designed to cater to a new generation of travelers who value minimalist aesthetics and the independence of a serviced apartment.',
     neighborhoodOverview: 'Prime seafront promenade location near the medina.',
@@ -885,7 +885,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'On-street',
       contact: '+212539414432'
     },
-    roomFeatures: ['ac', 'heating', 'sea-view', 'kitchen', 'balcony'],
+    roomFeatures: ['sea-view', 'balcony'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -927,7 +927,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A highly charming boutique hotel located only a brief walk from the sandy shores of Asilah Beach. Its elegant architecture combines clean Arabic lines with soothing white-and-blue coastal tones and traditional brick details.',
     pricePerNight: 95,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'hammam'],
+    amenities: ['wifi', 'ac', 'spa', 'breakfast', 'restaurant', 'bar', 'hammam', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 620,
     tripadvisorRating: 4.5,
@@ -967,7 +967,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.467890,-6.028900',
     address: 'Lot. Nakhla 1, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
     customStory: 'Named after the "Dawn," Al Alba was founded to offer a refined hybrid between a traditional riad and a modern boutique hotel.',
     neighborhoodOverview: 'New town area near the beach and medina.',
@@ -989,7 +989,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Private video-monitored',
       contact: '+212539414000'
     },
-    roomFeatures: ['ac', 'heating', 'garden-view'],
+    roomFeatures: ['garden-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1031,7 +1031,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'An incredibly popular and authentic medina townhouse combining classic whitewashed walls with colorful zellij tiles. Its warm, social atmosphere and cozy central patio offer a perfect coastal retreat for couples.',
     pricePerNight: 67,
     lifestyle: 'lean',
-    amenities: ['wifi', 'ac', 'breakfast'],
+    amenities: ['wifi', 'ac', 'breakfast', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 237,
     tripadvisorRating: 4.5,
@@ -1093,7 +1093,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public',
       contact: '+212666000000'
     },
-    roomFeatures: ['ac', 'heating', 'traditional-decor'],
+    roomFeatures: [],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1135,7 +1135,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A beautifully appointed town residence that seamlessly blends home comfort with artistic Moroccan design. Guests are welcomed into highly aesthetic apartments decorated with hand-embroidered linens and local crafts.',
     pricePerNight: 60,
     lifestyle: 'lean',
-    amenities: ['wifi', 'ac', 'kitchen'],
+    amenities: ['wifi', 'ac', 'kitchen', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 235,
     tripadvisorRating: 4.5,
@@ -1175,7 +1175,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.467123,-6.029876',
     address: 'Rue de la Kasbah, Asilah 90050, Morocco',
-    paymentMethods: ['cash', 'card'],
+    paymentMethods: ['cash', 'credit_card'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Dar Dahbia was once an artist\'s residence, and its thick stone walls still carry the quiet inspiration of the Atlantic.',
     neighborhoodOverview: 'Quiet residential area near the medina.',
@@ -1197,7 +1197,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public',
       contact: '+212539414111'
     },
-    roomFeatures: ['ac', 'heating', 'kitchen', 'sea-view'],
+    roomFeatures: ['sea-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1239,7 +1239,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A highly welcoming, beachfront-facing riad nestled deep within the peaceful stone alleys of the old medina. Its simple, cozy rooms are decorated with hand-woven rugs and bright, cheerful coastal textiles.',
     pricePerNight: 55,
     lifestyle: 'lean',
-    amenities: ['wifi', 'ac', 'breakfast'],
+    amenities: ['wifi', 'ac', 'breakfast', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 629,
     tripadvisorRating: 4.5,
@@ -1301,7 +1301,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'None (Medina)',
       contact: '+212539414222'
     },
-    roomFeatures: ['ac', 'heating', 'rooftop-access'],
+    roomFeatures: ['rooftop-access'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1343,7 +1343,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A highly unique, eco-friendly rural guest house nestled in the countryside just outside of Asilah. Constructed of natural clay, it offers a peaceful farm setting complete with organic dining and a deeply grounding vibe.',
     pricePerNight: 94,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'breakfast', 'restaurant', 'parking'],
+    amenities: ['wifi', 'breakfast', 'restaurant', 'parking', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 270,
     tripadvisorRating: 4.5,
@@ -1405,7 +1405,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Free on-site',
       contact: '+212539414011'
     },
-    roomFeatures: ['heating', 'eco-friendly', 'garden-view'],
+    roomFeatures: ['garden-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1447,7 +1447,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'An exquisite, luxury townhouse boasting premium materials, warm clay tones, and an exclusive seaside deck. Its artistic design is complemented by spectacular ocean views and an in-house relaxation sauna.',
     pricePerNight: 250,
     lifestyle: 'premium',
-    amenities: ['wifi', 'ac', 'sauna', 'kitchen'],
+    amenities: ['wifi', 'ac', 'sauna', 'kitchen', 'heating'],
     googleRating: 4.5,
     googleReviewCount: 96,
     tripadvisorRating: 4.5,
@@ -1487,7 +1487,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.464890,-6.035567',
     address: 'Rue de la Kasbah, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English', 'Spanish'],
     customStory: 'Dar el Maq is a premium private residence opened to travelers who seek the highest level of craftsmanship in the heart of the medina.',
     neighborhoodOverview: 'Medina edge near the sea walls.',
@@ -1509,7 +1509,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public (Gate Bab Kasbah)',
       contact: '+212539414112'
     },
-    roomFeatures: ['ac', 'heating', 'sea-view', 'sauna', 'tadelakt-finish'],
+    roomFeatures: ['sea-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1551,7 +1551,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'An ultra-exclusive, modern private villa featuring a stunning indoor pool and beautiful manicured gardens. This luxurious coastal retreat offers high-end family living with traditional Moroccan hammam access.',
     pricePerNight: 310,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'hammam', 'garden', 'heated-pool'],
+    amenities: ['wifi', 'pool', 'ac', 'hammam', 'garden', 'heated-pool', 'heating', 'indoor-pool'],
     googleRating: 4.5,
     googleReviewCount: 12,
     tripadvisorRating: 4.5,
@@ -1591,7 +1591,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Check dates',
     googleMapsUrl: 'https://www.google.com/maps/place/35.462345,-6.028900',
     address: 'Rue de la Kasbah, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Villa Fares was designed as a modern family oasis, focusing on indoor-outdoor living with its centerpiece indoor pool.',
     neighborhoodOverview: 'Residential area a short drive from medina.',
@@ -1613,7 +1613,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Free private on-site',
       contact: '+212539414113'
     },
-    roomFeatures: ['ac', 'heating', 'indoor-pool', 'garden-view'],
+    roomFeatures: ['garden-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1655,7 +1655,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A magnificent boutique hotel set in a quiet, elevated valley offering sweeping views of the Atlantic Ocean. Its premium design pairs natural materials with high-end comforts and a beautiful outdoor infinity pool.',
     pricePerNight: 260,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant', 'bar'],
+    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant', 'bar', 'heating'],
     googleRating: 4.4,
     googleReviewCount: 21,
     tripadvisorRating: 4.5,
@@ -1695,7 +1695,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.408900,-6.102345',
     address: 'Douar El Hanchat, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Hill Valley was built to showcase the rolling hills of Asilah that meet the Atlantic, offering a boutique experience outside the city noise.',
     neighborhoodOverview: 'Quiet valley location near the coast.',
@@ -1717,7 +1717,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Free secure on-site',
       contact: '+212539414114'
     },
-    roomFeatures: ['ac', 'heating', 'infinity-pool', 'valley-view'],
+    roomFeatures: ['mountain-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1759,7 +1759,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'An exceptionally stylish and modern luxury residence featuring an infinity pool and direct sea views. The spacious, upscale apartments are beautifully decorated to provide a high-end coastal vacation.',
     pricePerNight: 255,
     lifestyle: 'premium',
-    amenities: ['wifi', 'pool', 'ac', 'kitchen'],
+    amenities: ['wifi', 'pool', 'ac', 'kitchen', 'heating'],
     googleRating: 4.4,
     googleReviewCount: 16,
     tripadvisorRating: 4.5,
@@ -1799,7 +1799,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.467890,-6.028900',
     address: 'Lotissement Widadiya, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Asilah Luxury provides a high-end alternative to medina riads, with a focus on sports, swimming, and modern security.',
     neighborhoodOverview: 'Secure gated community near the beach.',
@@ -1821,7 +1821,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Free secure',
       contact: '+212539414115'
     },
-    roomFeatures: ['ac', 'heating', 'sea-view', 'pool-access', 'kitchen'],
+    roomFeatures: ['sea-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1863,7 +1863,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A charming and highly historic medina guesthouse that captures the colorful artistic spirit of Asilah. Cozy Moroccan seating, intricate woodwork, and a tranquil atmosphere make it a comforting old-town haven.',
     pricePerNight: 85,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'ac', 'breakfast'],
+    amenities: ['wifi', 'ac', 'breakfast', 'heating'],
     googleRating: 4.4,
     googleReviewCount: 150,
     tripadvisorRating: 4.5,
@@ -1925,7 +1925,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public (Bab el-Houmar)',
       contact: '+212539414116'
     },
-    roomFeatures: ['ac', 'heating', 'traditional-decor', 'woodwork'],
+    roomFeatures: [],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -1967,7 +1967,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A delightful, newly renovated three-story medina house located right at the quiet entrance of the old town. Its cozy balcony and stunning rooftop deck offer incredible panoramic views of the sea and the white-and-blue streets.',
     pricePerNight: 69,
     lifestyle: 'lean',
-    amenities: ['wifi', 'ac', 'kitchen'],
+    amenities: ['wifi', 'ac', 'kitchen', 'heating'],
     googleRating: 4.3,
     googleReviewCount: 118,
     tripadvisorRating: 4.5,
@@ -2007,7 +2007,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.464123,-6.035890',
     address: '8 Rue Ahmed El Mansour, Asilah 90050, Morocco',
-    paymentMethods: ['cash', 'card'],
+    paymentMethods: ['cash', 'credit_card'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Dar Yema was renovated by a family who wanted a bright, Mediterranean-feeling home in the heart of the medina.',
     neighborhoodOverview: 'Quiet medina entrance near the promenade.',
@@ -2029,7 +2029,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public',
       contact: '+212539414117'
     },
-    roomFeatures: ['ac', 'heating', 'sea-view', 'kitchen', 'rooftop-access'],
+    roomFeatures: ['sea-view', 'rooftop-access'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -2071,7 +2071,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A comfortable, modern hotel located in the town center just a short walk from the old medina and the port. It features classic southern Moroccan-inspired decor, a refreshing outdoor pool, and spacious air-conditioned rooms.',
     pricePerNight: 80,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant', 'bar'],
+    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant', 'bar', 'heating'],
     googleRating: 4.1,
     googleReviewCount: 778,
     tripadvisorRating: 4.0,
@@ -2111,7 +2111,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.467890,-6.028900',
     address: 'Avenue Moulay Ismail, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Hotel Zelis has been a staple of Asilah\'s hospitality since the early 90s, offering a reliable hotel experience with a touch of Southern Moroccan architecture.',
     neighborhoodOverview: 'Central location near medina and port.',
@@ -2133,7 +2133,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'On-site public parking',
       contact: '+212539414118'
     },
-    roomFeatures: ['ac', 'heating', 'pool-access', 'balcony'],
+    roomFeatures: ['balcony'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -2175,7 +2175,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A lively and iconic beachfront hotel located on the northern corniche of Asilah. Featuring traditional tent-themed dining and a large pool area, it is historically popular with visiting painters, writers, and families.',
     pricePerNight: 80,
     lifestyle: 'balanced',
-    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant', 'bar', 'beach'],
+    amenities: ['wifi', 'pool', 'ac', 'breakfast', 'restaurant', 'bar', 'beachfront', 'heating'],
     googleRating: 4.1,
     googleReviewCount: 646,
     tripadvisorRating: 4.0,
@@ -2215,7 +2215,7 @@ export const asilahSleep: SleepListing[] = [
     availabilityText: 'Available tonight',
     googleMapsUrl: 'https://www.google.com/maps/place/35.467123,-6.029876',
     address: 'Route de Tanger, Asilah 90050, Morocco',
-    paymentMethods: ['card', 'cash'],
+    paymentMethods: ['credit_card', 'cash'],
     languagesSpoken: ['Arabic', 'French', 'English'],
     customStory: 'Al Khaima is famous for its tent-style restaurant that once hosted world-renowned writers and painters seeking beachside inspiration.',
     neighborhoodOverview: 'Beachfront corniche area north of the medina.',
@@ -2237,7 +2237,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Free secure private',
       contact: '+212539414119'
     },
-    roomFeatures: ['ac', 'heating', 'sea-view', 'pool-access'],
+    roomFeatures: ['sea-view'],
     roomTypes: [
     ],
     neighborhoodDistances: [
@@ -2279,7 +2279,7 @@ export const asilahSleep: SleepListing[] = [
     description: 'A historic, Spanish-styled guesthouse located directly in front of the medina\'s prominent old rampart gates. Its peaceful central courtyard is filled with lush greenery and evokes a deeply nostalgic, old-world vibe.',
     pricePerNight: 50,
     lifestyle: 'lean',
-    amenities: ['wifi', 'breakfast'],
+    amenities: ['wifi', 'breakfast', 'heating'],
     googleRating: 4.1,
     googleReviewCount: 219,
     tripadvisorRating: 4.0,
@@ -2341,7 +2341,7 @@ export const asilahSleep: SleepListing[] = [
       parking: 'Nearby public (Bab Kasbah)',
       contact: '+212539414120'
     },
-    roomFeatures: ['heating', 'garden-view', 'courtyard-access'],
+    roomFeatures: ['garden-view', 'patio-access'],
     roomTypes: [
     ],
     neighborhoodDistances: [

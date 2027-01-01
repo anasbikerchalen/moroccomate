@@ -28,6 +28,7 @@ import {
   BookOpen,
   Award,
   Check,
+  Columns3,
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { BookingComIcon, BookingComWordmark } from './BookingComLogo';
@@ -72,6 +73,8 @@ import { useConsentStore } from '../../state/consentStore';
 import { getAvailableOriginNeighborhoods, isJemaaElFnaListing } from '../../move-around';
 import { MoveAroundDrawer } from '../move-around/MoveAroundDrawer';
 import { StaggeredCamelSection } from './StaggeredCamelSection';
+import { StayCompareEmbed } from '../compare/StayCompareEmbed';
+import { STAY_COMPARE_I18N } from '../../data/stayCompare/stayCompareI18n';
 
 interface StayDetailViewProps {
   item: any;
@@ -664,6 +667,13 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             available: hasTrustData,
           },
           {
+            id: 'compare',
+            label: STAY_COMPARE_I18N[lang].navLabel,
+            targetId: 'stay-compare-section',
+            icon: <Columns3 className="w-4 h-4" />,
+            available: true,
+          },
+          {
             id: 'faq',
             label: ui.stay.nav.faq,
             targetId: 'stay-faq-section',
@@ -804,6 +814,9 @@ export default function StayDetailView({ item }: StayDetailViewProps) {
             />
           </div>
         )}
+
+        {/* Side-by-Side Stay Comparison */}
+        <StayCompareEmbed item={item} lang={lang} />
 
         {/* Frequently Asked Questions (FAQ) */}
         {stay.visibility?.show_faq !== false && stayFaqs.length > 0 && (
